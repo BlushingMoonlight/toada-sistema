@@ -401,6 +401,34 @@ Dobras cutâneas (Jackson-Pollock 1978):
 
 ---
 
+## 11. Adolescentes (14 a 17 anos)
+
+Seção acrescentada em 19/11/2026, depois que o Jean decidiu pela idade mínima de 14 anos (DEC-012).
+
+### Fato
+
+- **Gasto de energia:** o relatório *Dietary Reference Intakes for Energy* (National Academies, 2023) traz equações
+  próprias de necessidade de energia para 3 a 18 anos, feitas com água duplamente marcada. Nelas, o custo do
+  crescimento é um pequeno acréscimo, de cerca de 1 a 3% do gasto total. As equações estão no capítulo 5 (tabelas 5-15
+  a 5-18). **Os coeficientes não foram conferidos nesta sessão** [secundário]. ([National Academies, cap. 7](https://www.nationalacademies.org/read/26818/chapter/7);
+  [cap. 24](https://www.nationalacademies.org/read/26818/chapter/24))
+- **Mifflin-St Jeor e Katch-McArdle** foram feitas com adultos. Não achei validação para menores de 18 nesta sessão
+  [não confirmado].
+- **Musculação na adolescência:** os posicionamentos de pediatria e de força e condicionamento (AAP, NSCA) consideram o
+  treino de força seguro e útil com supervisão, técnica e progressão gradual [não confirmado; conhecimento prévio, não
+  reconferido].
+
+### Opinião
+
+- Para 14 a 17 anos, **não usar** Mifflin-St Jeor nem Katch-McArdle. Usar as equações do NASEM 2023 para a idade,
+  depois de conferir os coeficientes (Q-032).
+- **Meta de energia = a necessidade estimada** (com o crescimento). Nunca déficit; no máximo um superávit pequeno para
+  quem quer ganhar massa.
+- **Musculação:** sem teste de carga máxima; progressão mais lenta que a de adultos; técnica antes de carga.
+- **Corrida:** a mesma regra dos 30 dias, com saltos menores.
+- **Sal:** não sugerir para adolescentes (só água). Proteína com teto menor que o de adultos. As duas são propostas,
+  sem fonte confirmada (Q-066).
+
 ## Limites que o app nunca ultrapassa sem profissional
 
 **Opinião**, baseada nas fontes acima.
@@ -415,7 +443,7 @@ Dobras cutâneas (Jackson-Pollock 1978):
 8. Sódio: nunca sugerir sal extra para hipertensão, doença renal, doença cardíaca, gravidez ou diurético. Para os demais, só em treino > 2 h ou calor.
 9. Corrida: nenhum treino > 10% mais longo que o maior dos últimos 30 dias.
 10. Musculação: subir no máximo 1 degrau de carga (~2,5–5%) por vez; volume até ~20 séries/músculo/semana.
-11. Bloqueio geral: menores de 18 anos, gestantes, lactantes, IMC < 18,5, histórico de transtorno alimentar, diabetes com insulina, doença cardíaca ou renal → o app não gera meta de déficit; orienta procurar profissional.
+11. Bloqueio geral: de 14 a 17 anos (modo adolescente, DEC-012), gestantes, lactantes, IMC < 18,5, histórico de transtorno alimentar, diabetes com insulina, doença cardíaca ou renal → o app não gera meta de déficit; orienta procurar profissional.
 
 ---
 
