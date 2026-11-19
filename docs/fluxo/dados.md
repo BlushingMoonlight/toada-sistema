@@ -1,0 +1,199 @@
+# Dicionário de dados
+
+Todas as informações que o Boora guarda ou calcula. Escrito em 19/11/2026. É a fonte dos nomes: as telas, o personal,
+os cálculos e o banco usam os nomes daqui. Nome novo entra aqui no mesmo PR que o usa.
+
+Este documento não tem visual. Ele diz **o que** existe, **quando** é pedido, **de onde** vem e **quem** usa.
+
+## Como ler as tabelas
+
+Para caber no iPad, cada coluna usa letras curtas.
+
+| Coluna | Valores |
+| --- | --- |
+| **Obr.** (obrigatória) | **S** sim · **N** não · **C** só em certos casos (está escrito qual) |
+| **Quando** é pedida | **Começo**: na entrada, nos primeiros 2 minutos · **Aos poucos**: o personal pergunta nos dias seguintes · **Antes do uso**: pedida na hora em que a função que precisa dela é usada pela primeira vez · **A cada vez**: faz parte de um registro · **Nunca**: não é pedida (calculada, automática ou de integração) |
+| **Origem** | **Pessoa** (ela digita ou escolhe) · **Foto** (IA de visão) · **Código** (código de barras) · **Cálculo** (fórmula fixa, ver [motor.md](motor.md)) · **IA** (o personal decide ou estima) · **Integração** (Strava, Atalhos do iPhone, previsão do tempo) · **Aparelho** (o próprio celular) |
+| **Usa** (quem usa) | **Motor** (os cálculos) · **Personal** (o contexto da IA) · **Telas** (aparece para a pessoa) · **Avisos** |
+| **Muda** com o tempo | **S** sim (guardamos o histórico) · **N** não ou raramente |
+| **Sens.** (sensível) | **S**: dado de saúde ou ligado a ele (LGPD, art. 11) · **N**: pessoal comum · **—**: não é dado pessoal |
+
+Toda informação que a pessoa dá pode ser vista, corrigida e apagada por ela. Toda informação calculada mostra de onde
+veio e pode ser substituída por um valor que a pessoa informe (o valor dela passa a valer).
+
+## 1. Perfil
+
+| Nome | O que é | Unidade | Obr. | Quando | Origem | Usa | Muda | Sens. |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `nome` | Como a pessoa quer ser chamada | texto | S | Começo | Pessoa | Personal, Telas | N | N |
+| `email` | E-mail da conta (entrar e avisos) | texto | S | Começo | Pessoa | Avisos | N | N |
+| `data_nascimento` | Para a idade e para confirmar maioridade | data | S | Começo | Pessoa | Motor | N | N |
+| `idade` | Calculada da data de nascimento | anos | — | Nunca | Cálculo | Motor, Personal | S | N |
+| `sexo_calculo` | O sexo usado nas fórmulas de gasto (masculino, feminino ou "prefiro não dizer", que usa a média das duas) | opção | S | Começo | Pessoa | Motor | N | S |
+| `fuso_horario` | Para horários de aviso e o "dia" do registro | fuso | S | Nunca | Aparelho | Avisos, Motor | N | N |
+| `cidade` | Para o clima do dia (calor muda água e sal) | texto | N | Aos poucos | Pessoa | Motor, Personal | N | N |
+| `rotina_trabalho` | Quanto se mexe fora do treino: sentado, em pé, braçal | opção | S | Começo | Pessoa | Motor | S | N |
+| `horario_acordar` / `horario_dormir` | Para não falar à noite e para o horário dos avisos | hora | N | Aos poucos | Pessoa | Avisos, Personal | S | N |
+| `experiencia` | Iniciante, voltando, já treina, por modalidade | opção | S | Começo | Pessoa | Motor, Personal | S | N |
+| `canal_aviso` | Por onde o personal fala quando a pessoa não está no app: aviso no aparelho, e-mail, outro (ver [tecnico.md](../pesquisa/tecnico.md)) | opção | N | Aos poucos | Pessoa | Avisos | S | N |
+| `limite_avisos` | Quantas mensagens por dia o personal pode mandar sem ser chamado | número | N | Nunca (padrão) | Pessoa (pode mudar) | Avisos | S | N |
+| `consentimentos` | O que a pessoa autorizou: tratar dados de saúde, avisos, guardar fotos, integração. Com data e versão do texto | lista | S | Começo (saúde) e Antes do uso (o resto) | Pessoa | Todos | S | N |
+| `maior_de_idade` | Confirmação de 18 anos ou mais (ver [regulacao.md](../pesquisa/regulacao.md)) | sim/não | S | Começo | Cálculo (da data) | Motor | N | N |
+
+## 2. Corpo e medidas
+
+| Nome | O que é | Unidade | Obr. | Quando | Origem | Usa | Muda | Sens. |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `altura` | Altura | cm | S | Começo | Pessoa | Motor | N | S |
+| `peso` | Cada pesagem, com data e hora | kg | S | Começo, depois A cada vez | Pessoa ou Integração | Motor, Telas | S | S |
+| `peso_tendencia` | Média que suaviza o sobe e desce do dia a dia | kg | — | Nunca | Cálculo | Motor, Telas, Personal | S | S |
+| `cintura` | Circunferência na altura do umbigo | cm | N | Aos poucos | Pessoa | Motor, Telas | S | S |
+| `pescoco` / `quadril` | Para estimar gordura corporal sem aparelho (quadril só em `sexo_calculo` feminino) | cm | N | Aos poucos | Pessoa | Motor | S | S |
+| `gordura_informada` | % de gordura de um exame (bioimpedância, DEXA, dobras) com a data e o tipo do exame | % | N | Aos poucos | Pessoa | Motor | S | S |
+| `gordura_estimada` | % de gordura estimada pelas medidas (ver [ciencia.md](../pesquisa/ciencia.md)). Sempre marcada como estimativa | % | — | Nunca | Cálculo | Motor, Telas | S | S |
+| `massa_magra` | Peso menos a gordura (informada ou estimada) | kg | — | Nunca | Cálculo | Motor | S | S |
+| `biotipo` | Como a pessoa descreve o próprio corpo (pedido do Jean). Não entra nos cálculos: as fórmulas usam peso, altura, idade e gordura | opção | N | Aos poucos | Pessoa | Personal | S | S |
+| `foto_corpo` | Foto de progresso, só se a pessoa quiser | imagem | N | Nunca (a pessoa toma a iniciativa) | Pessoa | Telas | S | S |
+| `fc_repouso` | Frequência cardíaca em repouso | bpm | N | Nunca (integração) ou Aos poucos | Integração ou Pessoa | Motor | S | S |
+| `triagem_seguranca` | Respostas da triagem antes de treinar (perguntas do tipo PAR-Q+: dor no peito, tontura, problema cardíaco, orientação médica) | sim/não por pergunta | S | Começo | Pessoa | Motor, Personal | S | S |
+| `gestacao` | Grávida, amamentando ou no pós-parto, com a data prevista ou do parto | opção e data | C (só `sexo_calculo` feminino) | Começo | Pessoa | Motor, Personal | S | S |
+| `condicoes_saude` | Diabetes, pressão alta, doença renal, problema cardíaco, outra | lista | N | Antes do uso (antes da primeira sugestão de sal ou de déficit) | Pessoa | Motor, Personal | S | S |
+| `medicamentos_relevantes` | Remédios que mudam o plano (para emagrecer, insulina, para pressão) | lista | N | Aos poucos | Pessoa | Personal | S | S |
+| `lesoes_dores` | Lesão ou dor atual: onde, desde quando, se piora com algum movimento | lista | N | Antes do uso (antes do primeiro treino) e A cada vez | Pessoa | Motor, Personal | S | S |
+| `alerta_seguranca` | Marca que pausa metas e números (ver [ia.md](ia.md), "O que ele nunca faz"). Tem o motivo e a data | estado | — | Nunca | Cálculo ou IA | Motor, Personal, Avisos | S | S |
+
+## 3. Objetivos
+
+| Nome | O que é | Unidade | Obr. | Quando | Origem | Usa | Muda | Sens. |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `objetivo` | O principal: ser mais saudável, perder gordura, ganhar massa, melhorar na corrida ou na bike, manter | opção | S | Começo | Pessoa | Motor, Personal | S | S |
+| `modalidades` | O que a pessoa faz ou quer fazer: musculação, corrida, caminhada, bike | lista | S | Começo | Pessoa | Motor, Personal | S | N |
+| `dias_treino` | Quantos dias por semana dá para treinar | número | S | Começo | Pessoa | Motor | S | N |
+| `dias_horarios_treino` | Quais dias e em que horário | dias e hora | N | Aos poucos | Pessoa | Motor, Avisos | S | N |
+| `tempo_por_treino` | Quanto tempo cabe em cada treino | min | N | Antes do uso (montar o plano) | Pessoa | Motor | S | N |
+| `peso_alvo` | Peso que a pessoa quer, se quiser dizer | kg | N | Aos poucos | Pessoa | Motor | S | S |
+| `ritmo` | Devagar ou moderado (dentro das faixas seguras de [ciencia.md](../pesquisa/ciencia.md)) | opção | N | Aos poucos (padrão: devagar) | Pessoa | Motor | S | N |
+| `evento_alvo` | Uma prova ou data (10 km em março, casamento): nome, data, distância | texto, data, km | N | Aos poucos | Pessoa | Motor, Personal | S | N |
+| `motivo` | Por que a pessoa quer isso, com as palavras dela | texto | N | Aos poucos | Pessoa | Personal | S | S |
+
+## 4. Alimentação
+
+| Nome | O que é | Unidade | Obr. | Quando | Origem | Usa | Muda | Sens. |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `restricoes` | O que não pode comer: alergia, intolerância (lactose, glúten), outra | lista | N | Antes do uso (antes da primeira sugestão de comida) | Pessoa | Motor, Personal | S | S |
+| `escolhas_alimentares` | Vegetariano, vegano, sem carne vermelha, religião | lista | N | Antes do uso | Pessoa | Personal | S | S |
+| `nao_gosta` | O que a pessoa não come por gosto | lista | N | Aos poucos | Pessoa | Personal | S | N |
+| `como_come_hoje` | Quantas refeições, em que horários, o que é típico, onde come (casa, marmita, restaurante) | texto e horários | N | Aos poucos (e aprendido dos registros) | Pessoa e IA | Personal | S | S |
+| `suplementos` | Creatina, proteína em pó, outros | lista | N | Aos poucos | Pessoa | Personal | S | S |
+| `refeicao` | Um registro de comida: data e hora, qual refeição (café, almoço, lanche, jantar, outra), os itens | registro | — | A cada vez | Pessoa, Foto, Código ou IA | Motor, Telas, Personal | S | S |
+| `item_refeicao` | Um alimento da refeição: nome, quantidade, medida (g, unidade, colher, prato), calorias, proteína, carboidrato, gordura, fibra, sódio | registro | — | A cada vez | Foto, Código, base de alimentos ou Pessoa | Motor, Telas | S | S |
+| `origem_registro` | Como o item entrou: foto, código, busca, repetir, texto, voz | opção | — | Nunca | Aparelho | Motor (confiança) | N | N |
+| `confianca_estimativa` | Quanto o número é confiável: alta (código de barras), média (base de alimentos), baixa (foto) | opção | — | Nunca | Cálculo ou IA | Telas, Personal | N | N |
+| `foto_prato` | A foto usada na estimativa. Guardar ou não é questão aberta (ver o fim) | imagem | — | A cada vez | Aparelho | IA | N | S |
+| `alimento` | Item da base: nome, valores por 100 g ou por porção, fonte (Tabela TACO, Open Food Facts, rótulo, IA, pessoa) | registro | — | Nunca | Integração ou Pessoa | Motor | N | — |
+| `alimentos_frequentes` | O que a pessoa mais come, para repetir rápido | lista | — | Nunca | Cálculo | Telas | S | S |
+| `meta_calorias` | Meta de calorias do dia | kcal | — | Nunca | Cálculo (ajuste semanal pela IA, ver [motor.md](motor.md)) | Motor, Telas, Personal | S | S |
+| `meta_proteina` / `meta_carboidrato` / `meta_gordura` | Metas de macronutrientes do dia | g | — | Nunca | Cálculo | Motor, Telas | S | S |
+| `consumo_dia` | Soma do dia: calorias, macros, fibra, sódio | kcal e g | — | Nunca | Cálculo | Telas, Personal | S | S |
+
+## 5. Água e sal
+
+| Nome | O que é | Unidade | Obr. | Quando | Origem | Usa | Muda | Sens. |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `registro_agua` | Cada vez que a pessoa bebe: quantidade e hora | mL | — | A cada vez | Pessoa | Motor, Telas | S | S |
+| `recipiente_padrao` | O copo ou a garrafa que a pessoa usa (um toque registra essa quantidade) | mL | N | Antes do uso (primeiro registro de água) | Pessoa | Telas | S | N |
+| `meta_agua` | Meta do dia: base + treino + calor | mL | — | Nunca | Cálculo | Motor, Telas, Personal | S | S |
+| `clima_dia` | Temperatura máxima e umidade do dia na `cidade` | °C e % | — | Nunca | Integração | Motor | S | — |
+| `suor` | Se a pessoa sua muito e se o suor deixa marca branca (salgado) | opção | N | Aos poucos (depois do primeiro treino longo) | Pessoa | Motor, Personal | N | S |
+| `sodio_dia` | Sódio estimado do dia, somando as refeições. Sempre estimativa | mg | — | Nunca | Cálculo | Motor, Personal | S | S |
+| `sugestao_sal` | Sugestão de sal antes ou durante o treino, quando faz sentido e quando nada em `condicoes_saude` e `gestacao` impede | texto e mg | — | Nunca | Cálculo e IA | Personal, Telas | S | S |
+| `peso_antes_depois` | Peso antes e depois de um treino longo, para estimar o suor perdido | kg | N | Antes do uso (treino longo, se a pessoa quiser) | Pessoa | Motor | S | S |
+
+## 6. Musculação
+
+| Nome | O que é | Unidade | Obr. | Quando | Origem | Usa | Muda | Sens. |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `local_treino` | Academia completa, academia pequena, em casa, ao ar livre | opção | S (para musculação) | Antes do uso (montar o primeiro plano) | Pessoa | Motor | S | N |
+| `equipamentos` | O que tem disponível, quando não é academia completa | lista | N | Antes do uso | Pessoa | Motor | S | N |
+| `exercicio` | Item do catálogo: nome, músculos, equipamento, como fazer, substitutos | registro | — | Nunca | Base do app | Motor, Telas | N | — |
+| `plano_musculacao` | A divisão da semana e, em cada treino, os exercícios com séries, repetições, carga sugerida, descanso e esforço-alvo | plano | — | Nunca | IA (montado com regras fixas, ver [motor.md](motor.md)) | Telas, Personal | S | N |
+| `sessao_treino` | Um treino feito: início, fim, duração, como foi (1 a 5), observação | registro | — | A cada vez | Pessoa | Motor, Telas, Personal | S | S |
+| `serie` | Uma série: exercício, carga, repetições, esforço (quantas faltavam para a falha, opcional), feita ou pulada | registro | — | A cada vez | Pessoa | Motor, Telas | S | N |
+| `carga_maxima_estimada` | Quanto a pessoa levantaria uma vez, estimado pelas séries (estimativa) | kg | — | Nunca | Cálculo | Motor, Telas | S | N |
+| `volume_semana_musculo` | Séries feitas por músculo na semana | séries | — | Nunca | Cálculo | Motor, Personal | S | N |
+| `recordes` | Maior carga, mais repetições, por exercício | kg e reps | — | Nunca | Cálculo | Telas, Personal | S | N |
+
+## 7. Corrida e caminhada
+
+| Nome | O que é | Unidade | Obr. | Quando | Origem | Usa | Muda | Sens. |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `atividade_corrida` | Uma corrida ou caminhada: data, tipo (leve, intervalado, longo, prova, caminhada), distância, duração, ritmo, subida, frequência cardíaca média (se houver), esforço (1 a 10) | registro | — | A cada vez | Pessoa ou Integração | Motor, Telas, Personal | S | S |
+| `ritmo` (corrida) | Minutos por quilômetro, calculado | min/km | — | Nunca | Cálculo | Telas | S | N |
+| `gasto_atividade` | Calorias estimadas da atividade (estimativa) | kcal | — | Nunca | Cálculo (ou Integração) | Motor | S | S |
+| `plano_corrida` | Sessões da semana: tipo, distância ou tempo, ritmo-alvo | plano | — | Nunca | IA (com regras fixas) | Telas, Personal | S | N |
+| `volume_semana_corrida` | Quilômetros e tempo na semana | km e min | — | Nunca | Cálculo | Motor, Personal | S | N |
+| `passos` | Passos do dia | passos | N | Nunca | Integração | Motor | S | S |
+
+## 8. Bike
+
+| Nome | O que é | Unidade | Obr. | Quando | Origem | Usa | Muda | Sens. |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `atividade_bike` | Um pedal: data, tipo (rua, estrada, trilha, ergométrica, aula de bike), distância, duração, velocidade média, subida, potência e frequência cardíaca (se houver), esforço (1 a 10) | registro | — | A cada vez | Pessoa ou Integração | Motor, Telas, Personal | S | S |
+| `gasto_atividade` | O mesmo da corrida | kcal | — | Nunca | Cálculo (ou Integração) | Motor | S | S |
+| `plano_bike` | Sessões da semana: tipo, tempo, intensidade | plano | — | Nunca | IA (com regras fixas) | Telas, Personal | S | N |
+| `volume_semana_bike` | Quilômetros e tempo na semana | km e min | — | Nunca | Cálculo | Motor, Personal | S | N |
+
+## 9. Sono e recuperação
+
+| Nome | O que é | Unidade | Obr. | Quando | Origem | Usa | Muda | Sens. |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `sono` | Horas dormidas na noite | h | N | A cada vez (pergunta da manhã, opcional) | Pessoa ou Integração | Motor, Personal | S | S |
+| `qualidade_sono` | Como dormiu (1 a 5) | escala | N | A cada vez | Pessoa | Personal | S | S |
+| `disposicao` | Como a pessoa está hoje (1 a 5) | escala | N | A cada vez (na pergunta da manhã ou antes do treino) | Pessoa | Motor, Personal | S | S |
+| `dor_muscular` | Dor muscular de treino (1 a 5) e onde | escala e local | N | A cada vez (antes do treino) | Pessoa | Motor, Personal | S | S |
+| `dor_alerta` | Dor que não é de treino: articular, aguda, no peito. Leva a `alerta_seguranca` | texto | — | A cada vez | Pessoa (na conversa ou no treino) | Personal, Motor | S | S |
+
+## 10. Evolução
+
+Quase tudo aqui é calculado a partir dos grupos de cima.
+
+| Nome | O que é | Unidade | Obr. | Quando | Origem | Usa | Muda | Sens. |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `gasto_estimado` | Gasto total do dia estimado (repouso + rotina + treino), e o ajuste pelo peso real com o tempo | kcal | — | Nunca | Cálculo e ajuste semanal (ver [motor.md](motor.md)) | Motor, Telas, Personal | S | S |
+| `constancia` | Dias com treino feito e dias com registro, na semana e no mês | dias | — | Nunca | Cálculo | Telas, Personal | S | N |
+| `aderencia` | Quanto do plano foi feito: treinos, calorias dentro da faixa, água | % | — | Nunca | Cálculo | Personal | S | S |
+| `resumo_semana` | Texto curto do personal sobre a semana: o que andou, o que travou, o que muda | texto | — | Nunca | IA | Telas, Avisos | S | S |
+| `marcos` | Conquistas: primeiro 5 km, recorde, 4 semanas seguidas | lista | — | Nunca | Cálculo | Telas, Personal | S | N |
+| `historico_metas` | Cada mudança de meta: o antes, o depois, o porquê e quem mudou (a pessoa ou o personal com confirmação) | registro | — | Nunca | Cálculo, IA ou Pessoa | Telas, Personal | S | S |
+
+## 11. Conversa e conta
+
+Grupo a mais, que não estava no pedido, mas o personal e a exclusão de dados precisam dele.
+
+| Nome | O que é | Unidade | Obr. | Quando | Origem | Usa | Muda | Sens. |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `mensagem` | Cada mensagem da conversa: quem falou, texto, hora, se foi o personal que começou | registro | — | A cada vez | Pessoa ou IA | Personal, Telas | S | S |
+| `memoria` | Fatos curtos que o personal guardou ("odeia esteira", "treina às 6h") com a data e a mensagem de origem; a pessoa vê e apaga | lista | — | Nunca | IA | Personal, Telas | S | S |
+| `proposta` | Uma mudança que o personal sugeriu e espera confirmação (meta, treino): o que muda, por quê, estado (esperando, aceita, recusada) | registro | — | Nunca | IA | Telas, Motor | S | S |
+| `aviso_enviado` | Cada aviso mandado fora do app: quando, por qual canal, o gatilho, se foi aberto | registro | — | Nunca | Avisos | Avisos, Personal | S | N |
+| `ultimo_uso` | Última vez que a pessoa abriu o app ou registrou algo | data e hora | — | Nunca | Aparelho | Avisos, Personal | S | N |
+| `pedido_exclusao` | Pedido de exclusão da conta: data, prazo, estado | registro | — | Nunca | Pessoa | Sistema | N | N |
+
+## O que nunca é pedido
+
+- Documento de identidade, CPF, endereço completo, telefone (a não ser que o canal de aviso escolhido precise).
+- Exames médicos completos. Se a pessoa quiser informar a gordura de um exame, só o número, a data e o tipo.
+- Ciclo menstrual, a menos que o Jean decida incluir (ver as questões).
+
+## Questões abertas para o Jean
+
+1. **Foto do prato:** guardar a foto (a pessoa revê depois, a IA aprende com a correção) ou apagar logo depois da
+   estimativa (menos risco, menos custo)? Sugestão: apagar e guardar só os itens, com a opção de guardar.
+2. **Foto do corpo:** o Boora deve ter fotos de progresso? São o dado mais sensível do app. Sugestão: não no começo.
+3. **Biotipo:** você pediu "biotipo". As fórmulas não usam biotipo (ectomorfo, mesomorfo, endomorfo não têm base
+   forte). Sugestão: perguntar só como a pessoa se descreve, para o tom do personal, sem entrar nos números. Está bom?
+4. **Ciclo menstrual:** registrar (afeta disposição, retenção de líquido e o peso do dia) ou deixar fora?
+5. **Sexo nas fórmulas:** está bom pedir "o sexo usado nos cálculos" com a opção "prefiro não dizer" (usa a média)?
+6. **Passos e frequência cardíaca:** vale o trabalho de integração (Atalhos do iPhone, Strava) já no lançamento, ou
+   a pessoa digita no começo? Ver [tecnico.md](../pesquisa/tecnico.md).
+7. **Voz:** registrar refeição falando ("comi dois ovos e um pão") entra no lançamento?
