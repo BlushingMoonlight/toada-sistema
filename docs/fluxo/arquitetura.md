@@ -1,7 +1,7 @@
 # Arquitetura (rascunho)
 
-Escrito em 19/11/2026. **Só o rascunho, nada implementado.** Serve para ver se o esqueleto cabe no GitHub Pages + n8n
-+ Postgres (DEC-003) e para a Fase 3 começar com um mapa. As escolhas técnicas vêm de
+Escrito em 19/11/2026. **Só o rascunho, nada implementado.** Serve para ver se o esqueleto cabe na infraestrutura
+decidida (DEC-003: Dokploy na VPS da Hostinger, com n8n, Postgres e Adminer) e na ligação com o GitHub (DEC-005) e para a Fase 3 começar com um mapa. As escolhas técnicas vêm de
 [tecnico.md](../pesquisa/tecnico.md); os nomes dos dados, de [dados.md](dados.md).
 
 ## O desenho
@@ -9,10 +9,20 @@ Escrito em 19/11/2026. **Só o rascunho, nada implementado.** Serve para ver se 
 ```mermaid
 flowchart LR
     A["App no iPhone ou iPad<br/>(site na Tela de Início)"]
-    GP["GitHub Pages<br/>repositório boora"]
-    API["api. do domínio<br/>proxy com HTTPS"]
-    N["n8n<br/>(hospedagem própria)"]
-    DB[("Postgres")]
+    GP["GitHub Pages ou Dokploy<br/>repositório boora (Q-053)"]
+
+    subgraph VPS["VPS Hostinger com Dokploy"]
+        API["Traefik do Dokploy<br/>api. do domínio, HTTPS"]
+        N["n8n"]
+        DB[("Postgres")]
+        AD["Adminer<br/>(desligado fora de uso)"]
+    end
+
+    subgraph GH["GitHub: boora-sistema"]
+        CP["Action: Cópia diária do n8n"]
+        PB["Action: Publicar no banco e no n8n"]
+    end
+
     IA["IA (texto e visão)"]
     OFF["Open Food Facts"]
     EM["E-mail"]
@@ -23,18 +33,27 @@ flowchart LR
     A -- "baixa o app" --> GP
     A -- "chamadas com o token" --> API --> N
     N --> DB
+    AD -.-> DB
     N --> IA
     N --> OFF
     N --> EM
     N --> WP --> A
     N --> CL
     ST --> N
+    CP -- "lê os workflows pela API<br/>e grava em n8n/" --> N
+    PB -- "no Merge: publica workflows<br/>e manda os sql/ ao 00" --> N
 ```
 
-- O app é estático (HTML, JS, CSS e o service worker) no GitHub Pages, em `app.` de um domínio próprio. A API fica em
-  `api.` do mesmo domínio, na frente do n8n (ver [tecnico.md](../pesquisa/tecnico.md), seção 1).
+- **Infraestrutura (DEC-003):** um projeto do Boora no Dokploy da VPS do Jean na Hostinger, com o n8n, o Postgres e o
+  Adminer. O Traefik do Dokploy cuida do HTTPS. O Adminer fica desligado quando não está em uso.
+- O app é estático (HTML, JS, CSS e o service worker), em `app.` de um domínio próprio, servido pelo GitHub Pages ou,
+  como a pesquisa recomenda, pelo próprio Dokploy a partir do repositório `boora` (Q-053, decisão do Jean). A API fica
+  em `api.` do mesmo domínio, na frente do n8n (ver [tecnico.md](../pesquisa/tecnico.md), seção 1).
+- **Ligação com o GitHub (DEC-005), igual à RXSync:** a Action "Cópia diária do n8n" grava os workflows em `n8n/`; a
+  Action "Publicar no banco e no n8n", no Merge, publica os workflows alterados e manda os `sql/` novos ao workflow 00,
+  que os aplica. Segredos no GitHub: `N8N_URL`, `N8N_API_KEY` e `DEPLOY_TOKEN`.
 - Entrada por código de 6 dígitos no e-mail; sessão por token guardado no app, só com o hash no banco.
-- **Todo webhook começa pelo mesmo subworkflow porteiro**, que valida a sessão. Nenhum workflow confia em dado do
+- **Todo webhook começa pelo mesmo subworkflow porteiro (workflow 03)**, que valida a sessão. Nenhum workflow confia em dado do
   pedido para saber quem é a pessoa.
 - **A foto do prato não é guardada** (proposta; questão aberta em [dados.md](dados.md)): o app reduz a foto, o n8n
   manda para a IA, grava os itens e descarta a imagem.
@@ -46,7 +65,7 @@ Nome `NN - Área - Nome`, arquivo com o mesmo nome (ver o `CLAUDE.md`).
 
 | Faixa | Área |
 | --- | --- |
-| 00–09 | Sistema (porteiro, erros, limpeza, cópias) |
+| 00–09 | Sistema (aplicar SQL, erros, limpeza, porteiro) |
 | 10–19 | Conta (entrada, sessão, consentimento, exclusão) |
 | 20–29 | Personal (conversa, contexto, memória, propostas, segurança) |
 | 30–39 | Comida (refeição, foto, código, água, metas) |
@@ -58,9 +77,10 @@ Nome `NN - Área - Nome`, arquivo com o mesmo nome (ver o `CLAUDE.md`).
 
 | Nº | Nome | Disparo | O que faz |
 | --- | --- | --- | --- |
-| 00 | `00 - Sistema - Porteiro` | Chamado por todos os webhooks | Valida o token, devolve a pessoa ou recusa |
+| 00 | `00 - Sistema - Aplicar SQL (GitHub)` | Webhook, chamado só pela Action "Publicar no banco e no n8n" | Confere o token de publicação e a prova do GitHub (OIDC) de que vem da Action na `main`; aplica o SQL numa transação e anota o que já rodou (DEC-005; igual ao 00 da RXSync) |
 | 01 | `01 - Sistema - Falhas` | Erro em qualquer workflow | Registra o tipo do erro (sem dados de saúde) e avisa o Jean |
 | 02 | `02 - Sistema - Limpeza` | Todo dia, de madrugada | Apaga sessões vencidas, códigos usados e dados de contas excluídas no prazo |
+| 03 | `03 - Sistema - Porteiro` | Chamado por todos os webhooks do app | Valida o token, devolve a pessoa ou recusa |
 | 10 | `10 - Conta - Entrar` | Webhook | Manda o código por e-mail; confere o código; cria a sessão |
 | 11 | `11 - Conta - Começo` | Webhook | Recebe as respostas do começo ([entrada.md](entrada.md)), grava perfil, corpo, objetivo, triagem e consentimento |
 | 12 | `12 - Conta - Consentimentos` | Webhook | Dá ou retira um consentimento, com a versão do texto |
@@ -80,7 +100,7 @@ Nome `NN - Área - Nome`, arquivo com o mesmo nome (ver o `CLAUDE.md`).
 | 42 | `42 - Treino - Atividade` | Webhook | Grava corrida, caminhada e bike; calcula o gasto |
 | 43 | `43 - Treino - Integrações` | Webhook (Strava, Atalhos) | Recebe atividades e passos de fora (depois) |
 | 50 | `50 - Avisos - Agenda` | A cada 15 minutos | Vê quem tem gatilho agora ([ia.md](ia.md), seção 3), respeita limites e silêncio, gera o texto e manda para o 51 |
-| 51 | `51 - Avisos - Enviar` | Chamado | Manda pelo canal da pessoa (Web Push ou e-mail) e grava o `aviso_enviado` |
+| 51 | `51 - Avisos - Enviar` | Chamado | Manda pelo canal da pessoa (Web Push ou e-mail) e grava o `aviso_enviado`. Web Push exige assinar com chaves VAPID e cifrar o conteúdo; a RXSync já faz isso no n8n (`central_push`, `painel_push` e `scripts/vapid_teste.mjs` no `rxsync-sistema`) |
 | 52 | `52 - Avisos - Inscrição` | Webhook | Grava ou apaga a inscrição de Web Push do aparelho |
 | 60 | `60 - Evolução - Peso` | Webhook | Grava pesagens e medidas; recalcula a tendência e a gordura estimada |
 | 61 | `61 - Evolução - Semana` | Domingo à tarde | Ajuste da semana ([motor.md](motor.md), seção 7): gasto real, aderência, resumo e propostas |
@@ -104,11 +124,14 @@ restrito.
 | Sono | `registros_dia` (sono, disposição, dor) |
 | Personal | `mensagens`, `memoria`, `propostas` |
 | Avisos | `inscricoes_push`, `avisos_enviados`, `preferencias_avisos` |
-| Sistema | `estado_workflows`, `textos_fixos` (as mensagens de segurança, com versão) |
+| Sistema | `estado_workflows`, `textos_fixos` (as mensagens de segurança, com versão), `sql_aplicados` (o que o workflow 00 já aplicou, com o resumo de cada arquivo) |
 
 O SQL vai em arquivos numerados (`sql/001_...`), um por grupo, na Fase 3.
 
 ## Webhooks que o app chama (rascunho)
+
+No n8n, todo webhook fica em `/webhook/...` (por exemplo, `https://api.dominio/webhook/hoje`), e um parâmetro no
+caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
 
 | Caminho | Workflow | Quando |
 | --- | --- | --- |
@@ -117,7 +140,7 @@ O SQL vai em arquivos numerados (`sql/001_...`), um por grupo, na Fase 3.
 | `GET /hoje` | 23 | Ao abrir o Início |
 | `POST /conversa` | 20 | Cada mensagem |
 | `POST /proposta` | 22 | "Aplicar" ou "Agora não" |
-| `POST /refeicao`, `POST /refeicao/foto`, `GET /produto/{codigo}` | 30, 31, 32 | Registrar comida |
+| `POST /refeicao`, `POST /refeicao/foto`, `GET /produto/:codigo` | 30, 31, 32 | Registrar comida |
 | `POST /agua` | 33 | "+ água" |
 | `POST /meta` | 34 | Mudar uma meta |
 | `GET /treino/hoje`, `POST /treino/serie`, `POST /treino/fim` | 40, 41 | Treino |
@@ -139,19 +162,23 @@ O SQL vai em arquivos numerados (`sql/001_...`), um por grupo, na Fase 3.
 
 ## Segurança e LGPD (o que o rascunho já prevê)
 
-- Banco, n8n e cópias de segurança **no Brasil**, se possível (questão aberta). A IA provavelmente fica fora: é
+- Banco, n8n e cópias de segurança na VPS da Hostinger (DEC-003). **Falta conferir o país da VPS** (Q-061): fora do
+  Brasil, o banco com dados de saúde é transferência internacional. A IA provavelmente fica fora: também é
   transferência internacional e pede as cláusulas-padrão (ver [regulacao.md](../pesquisa/regulacao.md)).
+- O **Adminer** fica desligado no Dokploy quando não está em uso, porque dá acesso direto ao banco com dados de saúde.
+- Os workflows copiados para o `boora-sistema` não levam credenciais (o n8n guarda só a referência delas), e nenhum
+  dado de usuário vai para o GitHub.
 - Criptografia no caminho (HTTPS) e no disco. As execuções do n8n não guardam o conteúdo das chamadas com sucesso.
 - Registro de acesso aos dados sensíveis.
 - Exclusão: o 14 bloqueia na hora; o 02 apaga no prazo; fica só o registro do pedido, sem dado de saúde.
 
 ## Questões abertas para o Jean
 
-1. **Onde hospedar o n8n e o Postgres:** um servidor no Brasil (qual provedor?) ou fora?
+1. ~~Onde hospedar o n8n e o Postgres~~ Respondida: Dokploy na VPS da Hostinger (DEC-003). Falta o país da VPS (Q-061).
 2. **Qual IA:** a pesquisa sugere Claude Haiku 5.5 para a foto e para a conversa, testando contra o Claude Sonnet 5.5
    em 50 fotos de comida brasileira antes de decidir. Ver o custo em [tecnico.md](../pesquisa/tecnico.md).
 3. **Domínio:** qual? (Ver [marca.md](../pesquisa/marca.md).) O desenho precisa de `app.` e `api.` do mesmo domínio.
-4. **Uso comercial do GitHub Pages:** se o Boora for pago, pode ser preciso sair do Pages (ver
-   [tecnico.md](../pesquisa/tecnico.md)). Decidir agora ou na Fase 3?
+4. **Onde servir o app (Q-053):** GitHub Pages ou o Dokploy da mesma VPS? A pesquisa recomenda o Dokploy (ver
+   [tecnico.md](../pesquisa/tecnico.md), seção 1). Você decide depois.
 5. **Faixas dos workflows:** as faixas de 00 a 69 estão boas?
 6. **Avisos de falha para você:** por e-mail, Telegram ou outro canal?
