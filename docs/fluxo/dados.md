@@ -48,7 +48,7 @@ veio e pode ser substituída por um valor que a pessoa informe (o valor dela pas
 | `peso` | Cada pesagem, com data e hora | kg | S | Começo, depois A cada vez | Pessoa ou Integração | Motor, Telas | S | S |
 | `peso_tendencia` | Média que suaviza o sobe e desce do dia a dia | kg | — | Nunca | Cálculo | Motor, Telas, Personal | S | S |
 | `cintura` | Circunferência na altura do umbigo | cm | N | Aos poucos | Pessoa | Motor, Telas | S | S |
-| `pescoco` / `quadril` | Para estimar gordura corporal sem aparelho (quadril só em `sexo_calculo` feminino) | cm | N | Aos poucos | Pessoa | Motor | S | S |
+| `pescoco` / `quadril` | Para estimar gordura corporal sem aparelho (quadril só em `sexo_calculo` feminino ou "prefiro não dizer", que usa a média das duas fórmulas) | cm | N | Aos poucos | Pessoa | Motor | S | S |
 | `gordura_informada` | % de gordura de um exame (bioimpedância, DEXA, dobras) com a data e o tipo do exame | % | N | Aos poucos | Pessoa | Motor | S | S |
 | `gordura_estimada` | % de gordura estimada pelas medidas (ver [ciencia.md](../pesquisa/ciencia.md)). Sempre marcada como estimativa | % | — | Nunca | Cálculo | Motor, Telas | S | S |
 | `massa_magra` | Peso menos a gordura (informada ou estimada) | kg | — | Nunca | Cálculo | Motor | S | S |
@@ -56,7 +56,7 @@ veio e pode ser substituída por um valor que a pessoa informe (o valor dela pas
 | `foto_corpo` | Foto de progresso, só se a pessoa quiser | imagem | N | Nunca (a pessoa toma a iniciativa) | Pessoa | Telas | S | S |
 | `fc_repouso` | Frequência cardíaca em repouso | bpm | N | Nunca (integração) ou Aos poucos | Integração ou Pessoa | Motor | S | S |
 | `triagem_seguranca` | Respostas da triagem antes de treinar (perguntas do tipo PAR-Q+: dor no peito, tontura, problema cardíaco, orientação médica) | sim/não por pergunta | S | Começo | Pessoa | Motor, Personal | S | S |
-| `gestacao` | Grávida, amamentando ou no pós-parto, com a data prevista ou do parto | opção e data | C (só `sexo_calculo` feminino) | Começo | Pessoa | Motor, Personal | S | S |
+| `gestacao` | Grávida, amamentando ou no pós-parto, com a data prevista ou do parto | opção e data | C (`sexo_calculo` feminino ou "prefiro não dizer") | Começo | Pessoa | Motor, Personal | S | S |
 | `condicoes_saude` | Diabetes, pressão alta, doença renal, problema cardíaco, outra | lista | N | Antes do uso (antes da primeira sugestão de sal ou de déficit) | Pessoa | Motor, Personal | S | S |
 | `medicamentos_relevantes` | Remédios que mudam o plano (para emagrecer, insulina, para pressão) | lista | N | Aos poucos | Pessoa | Personal | S | S |
 | `lesoes_dores` | Lesão ou dor atual: onde, desde quando, se piora com algum movimento | lista | N | Antes do uso (antes do primeiro treino) e A cada vez | Pessoa | Motor, Personal | S | S |
@@ -72,7 +72,7 @@ veio e pode ser substituída por um valor que a pessoa informe (o valor dela pas
 | `dias_horarios_treino` | Quais dias e em que horário | dias e hora | N | Aos poucos | Pessoa | Motor, Avisos | S | N |
 | `tempo_por_treino` | Quanto tempo cabe em cada treino | min | N | Antes do uso (montar o plano) | Pessoa | Motor | S | N |
 | `peso_alvo` | Peso que a pessoa quer, se quiser dizer | kg | N | Aos poucos | Pessoa | Motor | S | S |
-| `ritmo` | Devagar ou moderado (dentro das faixas seguras de [ciencia.md](../pesquisa/ciencia.md)) | opção | N | Aos poucos (padrão: devagar) | Pessoa | Motor | S | N |
+| `ritmo_objetivo` | Devagar ou moderado (dentro das faixas seguras de [ciencia.md](../pesquisa/ciencia.md)) | opção | N | Aos poucos (padrão: devagar) | Pessoa | Motor | S | N |
 | `evento_alvo` | Uma prova ou data (10 km em março, casamento): nome, data, distância | texto, data, km | N | Aos poucos | Pessoa | Motor, Personal | S | N |
 | `motivo` | Por que a pessoa quer isso, com as palavras dela | texto | N | Aos poucos | Pessoa | Personal | S | S |
 
@@ -92,7 +92,7 @@ veio e pode ser substituída por um valor que a pessoa informe (o valor dela pas
 | `foto_prato` | A foto usada na estimativa. Guardar ou não é questão aberta (ver o fim) | imagem | — | A cada vez | Aparelho | IA | N | S |
 | `alimento` | Item da base: nome, valores por 100 g ou por porção, fonte (Tabela TACO, Open Food Facts, rótulo, IA, pessoa) | registro | — | Nunca | Integração ou Pessoa | Motor | N | — |
 | `alimentos_frequentes` | O que a pessoa mais come, para repetir rápido | lista | — | Nunca | Cálculo | Telas | S | S |
-| `meta_calorias` | Meta de calorias do dia | kcal | — | Nunca | Cálculo (ajuste semanal pela IA, ver [motor.md](motor.md)) | Motor, Telas, Personal | S | S |
+| `meta_calorias` | Meta de calorias do dia | kcal | — | Nunca | Cálculo (ajuste semanal por fórmula; a IA propõe e a pessoa aplica; ver [motor.md](motor.md)) | Motor, Telas, Personal | S | S |
 | `meta_proteina` / `meta_carboidrato` / `meta_gordura` | Metas de macronutrientes do dia | g | — | Nunca | Cálculo | Motor, Telas | S | S |
 | `consumo_dia` | Soma do dia: calorias, macros, fibra, sódio | kcal e g | — | Nunca | Cálculo | Telas, Personal | S | S |
 
@@ -127,8 +127,8 @@ veio e pode ser substituída por um valor que a pessoa informe (o valor dela pas
 
 | Nome | O que é | Unidade | Obr. | Quando | Origem | Usa | Muda | Sens. |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `atividade_corrida` | Uma corrida ou caminhada: data, tipo (leve, intervalado, longo, prova, caminhada), distância, duração, ritmo, subida, frequência cardíaca média (se houver), esforço (1 a 10) | registro | — | A cada vez | Pessoa ou Integração | Motor, Telas, Personal | S | S |
-| `ritmo` (corrida) | Minutos por quilômetro, calculado | min/km | — | Nunca | Cálculo | Telas | S | N |
+| `atividade_corrida` | Uma corrida ou caminhada: data, tipo (leve, intervalado, longo, prova, caminhada), distância, duração, `ritmo_corrida`, subida, frequência cardíaca média (se houver), esforço (1 a 10) | registro | — | A cada vez | Pessoa ou Integração | Motor, Telas, Personal | S | S |
+| `ritmo_corrida` | Minutos por quilômetro, calculado | min/km | — | Nunca | Cálculo | Telas | S | N |
 | `gasto_atividade` | Calorias estimadas da atividade (estimativa) | kcal | — | Nunca | Cálculo (ou Integração) | Motor | S | S |
 | `plano_corrida` | Sessões da semana: tipo, distância ou tempo, ritmo-alvo | plano | — | Nunca | IA (com regras fixas) | Telas, Personal | S | N |
 | `volume_semana_corrida` | Quilômetros e tempo na semana | km e min | — | Nunca | Cálculo | Motor, Personal | S | N |
