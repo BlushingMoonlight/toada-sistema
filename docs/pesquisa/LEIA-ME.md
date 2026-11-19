@@ -19,6 +19,8 @@ A pesquisa da Fase 1, em paralelo com o esqueleto (`docs/fluxo/`). Ela informa a
 | [tecnico.md](tecnico.md) | GitHub Pages + n8n + Postgres, entrada, avisos no iPhone, câmera, código de barras, bases de alimentos, IA e custo |
 | [regulacao.md](regulacao.md) | LGPD, CONFEF/CREF, CFN/CRN, menores de idade e os sinais de risco |
 | [marca.md](marca.md) | Domínios, INPI, redes sociais e nomes parecidos com Boora |
+| [design-visual.md](design-visual.md) | Fase 2: a linguagem visual dos melhores apps (tipografia, cor, números, escuro, ícones, movimento) e 3 direções |
+| [nome-ia.md](nome-ia.md) | Fase 2: 15 nomes próprios avaliados para a IA, com os 3 favoritos |
 
 ## Atualização
 
