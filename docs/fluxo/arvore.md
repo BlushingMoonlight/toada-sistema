@@ -330,5 +330,5 @@ estão aqui, sem redesenhar.
 4. **O Boora grava corrida com GPS?** A proposta é não gravar (o site no iPhone não grava bem com a tela apagada) e
    registrar depois ou importar. Ver [tecnico.md](../pesquisa/tecnico.md).
 5. **Nomes das seções:** Hoje, Comida, Treino, Evolução, Você. São nomes de trabalho; o texto final é da Fase 2.
-6. **Ordem de implementação:** a ordem abaixo está boa (Q-067)?
+6. **Ordem de implementação:** a ordem da seção acima está boa (Q-067)?
 7. **O que o responsável vê** (R e V12): a proposta é não ver a conversa nem os registros de comida e peso (Q-065).
