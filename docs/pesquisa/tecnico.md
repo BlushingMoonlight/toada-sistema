@@ -374,7 +374,9 @@ Luna US$ 0,47 ou com o `gpt-5.4-mini` US$ 0,35.
 
 **Comparado com a mensalidade (opinião, com uma cotação ilustrativa de R$ 5,50 por dólar, não conferida):** o cenário
 provável dá cerca de R$ 3,35 por pessoa por mês, **17% dos R$ 19,90**. No plano anual (R$ 149,90, cerca de R$ 12,50 por
-mês), 27%. No cenário mais caro, cerca de R$ 9,55: **48% da mensalidade** e 77% do anual por mês. Por isso:
+mês), 27%. No cenário mais caro, cerca de R$ 9,55: **48% da mensalidade** e 77% do anual por mês. **A essa porcentagem soma-se a tarifa do Asaas** em cada cobrança (Pix ou cartão; conferir no painel do Asaas, porque
+as tarifas de 2026 não foram confirmadas nesta sessão). Ela pesa mais no plano mensal, que tem 12 cobranças por ano,
+do que no anual, que tem uma. Por isso:
 
 - conferir o preço do Luna no painel da OpenAI é a primeira coisa antes de implementar (tarefa Q-032);
 - o administrador mostra o custo real de IA por pessoa e no total (DEC-025), para ver cedo se o cenário é o barato ou
@@ -384,12 +386,15 @@ mês), 27%. No cenário mais caro, cerca de R$ 9,55: **48% da mensalidade** e 77
 
 Os preços da Anthropic que estavam aqui (Claude Haiku 5.5 e Sonnet 5.5) saíram da conta pela DEC-016.
 
-### Efeito do cache de prompt (antes da DEC-016, sobre a Anthropic)
+### Efeito do cache (OpenAI)
 
-- Gravar no cache custa 1,25× a entrada (vale 5 min) ou 2× (vale 1 h). Ler do cache custa 0,1× na maioria dos modelos. No Sonnet 5.5, custa 0,05× (US$ 0,10/milhão). ([Anthropic — preços](https://platform.claude.com/docs/en/about-claude/pricing))
-- O cache de 5 min se paga já na primeira leitura. O de 1 h, a partir da segunda.
-- O processamento em lote (Batch API) dá 50% de desconto e serve para o resumo semanal. ([Anthropic — preços](https://platform.claude.com/docs/en/about-claude/pricing))
-- No cenário, o cache **corta pela metade** o custo do Haiku 5.5 (0,33 → 0,16). No Sonnet 5.5, o corte é maior (6,53 → 3,05), porque a conversa pesa mais.
+- Na OpenAI, o cache é **automático**: a parte repetida do começo do pedido (as regras, o perfil) sai mais barata na
+  segunda vez, sem precisar marcar nada. A conta acima já usa o preço de entrada em cache da tabela da seção 6 (10% do
+  preço de entrada, nas fontes secundárias; **não confirmado** na página oficial, que não abriu nesta sessão).
+- Para o cache funcionar, as regras e o perfil ficam sempre no começo do pedido, sempre iguais; o que muda (a mensagem
+  do dia, a foto) vai no fim.
+- O processamento em lote da OpenAI (Batch) costuma ter desconto e serve para o resumo da semana, que não precisa de
+  resposta na hora (conhecimento prévio, não reconferido; conferir o desconto no painel).
 
 ### Opinião
 
