@@ -194,15 +194,17 @@ Divididas por grupo para caber no iPad. Preços consultados em 19/11/2026.
 
 ## Questões abertas para o Jean
 
-1. **Preço.** Grátis com plano pago? Quanto? Referências: Olho no Prato R$ 49,90/ano, Hevy R$ 99,90/ano, Smart Fit Coach R$ 39,90/mês.
-2. **Público inicial.** Iniciante de academia? Quem quer emagrecer? Corredor de rua? Cada um pede um foco diferente.
-3. **Foco do primeiro mês.** Começar pelo treino de musculação, pela foto do prato ou pela água/sal do dia?
-4. **Strava.** Integrar desde o início (o Brasil já usa muito) ou deixar para depois?
-5. **Precisão da comida.** Mostrar caloria exata ou faixa ("entre 600 e 800")? Perguntar sobre óleo e molho sempre?
-6. **Saúde e responsabilidade.** Dicas de sal e água podem ser arriscadas para quem tem pressão alta ou doença renal. Vai ter triagem e aviso? Vai ter nutricionista ou educador físico revisando?
-7. **Sem relógio.** O Boora funciona só com o celular, ou vai ler dados do Apple Watch/Saúde?
-8. **Cobrança num site.** Como cobrar fora da App Store (Pix? cartão?) sendo um site no GitHub Pages?
-9. **Tom da IA.** Personal "bravo" ou "parceiro"? Quantas mensagens por dia quando a pessoa some?
+1. ~~Preço~~ → R$ 19,90/mês ou R$ 149,90/ano, com teste de 7 dias (DEC-013).
+2. ~~Público inicial~~ → todos (DEC-009).
+3. ~~Foco do primeiro mês~~ → tudo desenhado, com a ordem das entregas (DEC-010).
+4. ~~Strava~~ → na entrega 5, só para o próprio atleta e sem treinar IA (DEC-030).
+5. ~~Precisão da comida~~ → número com "~" e a faixa ao tocar (DEC-019); a pergunta do óleo só quando a IA suspeita (DEC-027).
+6. ~~Saúde e responsabilidade~~ → triagem no começo (DEC-027), profissionais por trás (DEC-011).
+7. ~~Sem relógio~~ → funciona só com o celular; integrações na entrega 5 (DEC-010).
+8. ~~Cobrança num site~~ → Asaas, Pix e cartão recorrente (DEC-014).
+9. ~~Tom da IA~~ → parceiro (DEC-020); avisos de quem some pela DEC-028.
+
+Todas respondidas.
 
 ---
 

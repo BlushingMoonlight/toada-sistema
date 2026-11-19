@@ -166,11 +166,12 @@ Consultado em 19/11/2026.
 
 ## Questões abertas para o Jean
 
-1. O Boora vai ter recurso social (treinar junto, encontros)? Se sim, aproxima ainda mais do app "Boora: amizades pra rolês".
-2. Qual domínio você quer como principal: .com.br ou .app?
-3. Topa usar sempre um subtítulo ("Boora: treino e comida com IA") nas lojas, quando o Boora chegar a elas?
-4. Vai pedir a marca em nome de pessoa física ou de empresa (CNPJ)? Isso muda o custo no INPI.
-5. Quer contratar um agente de PI para a busca e o pedido, ou prefere fazer sozinho pelo e-INPI?
+1. ~~Recurso social~~ → não (DEC-017).
+2. **Domínio** → tarefa do Jean: ver se o `boora.com.br` está livre (DEC-031, Q-009).
+3. ~~Subtítulo nas lojas~~ → saiu: o Boora é um site (DEC-031).
+4. e 5. **Marca no INPI** → tarefa do advogado (DEC-031, Q-011).
+
+Nenhuma decisão de produto em aberto; o resto é tarefa.
 
 ---
 
