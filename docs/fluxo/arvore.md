@@ -13,7 +13,10 @@ aparece. Os nomes dos dados vêm de [dados.md](dados.md). Esta árvore serve às
 3. **Uma ação principal por tela.** O resto é secundário.
 4. **No máximo 2 níveis abaixo da seção** até qualquer tela (seção › lista ou índice › item). As telas de passo de
    uma mesma ação (o treino em andamento e o fim do treino; o resultado da foto) não contam como nível.
-5. **O que é de todo dia fica a 1 ou 2 toques do Início.** O raro fica em Você, perto do que ele afeta.
+5. **O que é de todo dia fica a 1 ou 2 toques do Início.** O raro fica em Você, perto do que ele afeta. **Exceção:**
+   a refeição por foto custa 3 toques (abrir, tirar a foto, conferir e salvar), porque o toque da foto e o de conferir
+   o que a IA entendeu são inevitáveis enquanto a refeição só for salva depois de a pessoa ver. Se a Q-039 decidir salvar direto com "Desfazer",
+   ela cai para 2 e a exceção sai.
 6. **O perigoso fica no fim e separado** (excluir conta, apagar dados), nunca ao lado da ação principal.
 7. **Sempre dá para voltar** à tela de cima sem depender do navegador.
 
@@ -130,7 +133,7 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 - **Dados:** foto → IA de visão → base de alimentos (ver [motor.md](motor.md)).
 - **Vai para:** Comida, ou de volta ao Início se veio de lá.
 
-#### Produto do código (C4) — 3 toques do Início
+#### Produto do código (C4) — 3 toques do Início (4 se mudar a porção)
 
 - **Para que serve:** registrar um produto embalado.
 - **Ação principal:** "Salvar" com a porção.
@@ -240,7 +243,7 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 | Tela | Ação principal | O que tem | Toques |
 | --- | --- | --- | --- |
 | Corpo (V2) | "Salvar" | altura, peso, medidas, `sexo_calculo`, `gordura_informada`, `biotipo` | 2 |
-| Objetivos (V3) | "Mudar objetivo" | `objetivo`, `modalidades`, `peso_alvo`, `ritmo`, `evento_alvo`, `motivo`. Mudar o objetivo refaz metas e planos e mostra o antes e o depois para confirmar | 2 |
+| Objetivos (V3) | "Mudar objetivo" | `objetivo`, `modalidades`, `peso_alvo`, `ritmo_objetivo`, `evento_alvo`, `motivo`. Mudar o objetivo refaz metas e planos e mostra o antes e o depois para confirmar | 2 |
 | Comida (V4) | "Salvar" | `restricoes`, `escolhas_alimentares`, `nao_gosta`, `suplementos`, `recipiente_padrao` | 2 |
 | Treino (V5) | "Salvar" | `local_treino`, `equipamentos`, `dias_treino`, `dias_horarios_treino`, `tempo_por_treino`, `experiencia` | 2 |
 | Saúde e segurança (V6) | "Salvar" | `triagem_seguranca`, `gestacao`, `condicoes_saude`, `medicamentos_relevantes`, `lesoes_dores`, e o estado do `alerta_seguranca` | 2 |
@@ -256,11 +259,11 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 | --- | --- | --- |
 | Registrar água | Várias vezes por dia | 1 |
 | Falar com o personal | Todo dia | 1 |
-| Registrar refeição por foto | Todo dia | 3: abrir, foto, salvar (+1 se houver a pergunta do óleo) |
+| Registrar refeição por foto | Todo dia | 3: abrir, foto, salvar (+1 se houver a pergunta do óleo). Exceção à regra 5 |
 | Repetir uma refeição recente | Todo dia | 2: abrir, escolher (salva direto, com "Desfazer") |
 | Começar o treino de hoje | Dia de treino | 1 a 2 |
 | Uma série como sugerida | No treino | 1 |
-| Registrar refeição por código | Toda semana | 3 a 4 |
+| Registrar refeição por código | Toda semana | 3 (4 se mudar a porção) |
 | Registrar corrida ou pedal | Dia de treino | 3 a 5 (com digitação) |
 | Registrar peso | Toda semana | 2 a 3 |
 | Ver a evolução da semana | Toda semana | 1 |
