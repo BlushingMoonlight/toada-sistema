@@ -5,7 +5,7 @@ Consultado em 19/11/2026.
 ## Resumo
 
 - O desenho funciona: site estático, n8n como API (webhooks), Postgres como banco. Ponha a API num subdomínio do mesmo domínio do app (ex.: `api.seudominio`).
-- **Decidido depois desta pesquisa (DEC-003):** o n8n, o Postgres e o Adminer ficam na VPS do Jean na Hostinger, com o **Dokploy**; o proxy com HTTPS é o Traefik do Dokploy. Onde servir o app (GitHub Pages ou Dokploy) fica para o Jean decidir (Q-053); a recomendação está na seção 1.
+- **Decidido depois desta pesquisa:** o n8n, o Postgres e o Adminer ficam na VPS do Jean na Hostinger, com o **Dokploy** (DEC-003); o app fica no **GitHub Pages** (DEC-015), com o risco da regra de uso comercial registrado na seção 1; a IA é a **OpenAI** (DEC-016), com a escolha de modelo e o custo refeitos nas seções 6 e 8 em 19/11/2026.
 - A regra do GitHub Pages pode ser um problema para um produto pago. Os limites (1 GB, 100 GB/mês) são confirmados. A proibição de "SaaS comercial" não foi confirmada hoje.
 - O n8n pode ser o "motor" por trás do app, segundo o FAQ da licença. O usuário nunca pode ver o n8n. Use a hospedagem própria com fila (queue mode) quando crescer.
 - Entrada: **código de 6 dígitos por e-mail** digitado no app. O link mágico abre no Safari, fora do app instalado. Passkey fica para depois.
@@ -13,7 +13,7 @@ Consultado em 19/11/2026.
 - Notificação: Web Push no iPhone/iPad só funciona com o app na Tela de Início (iOS 16.4+). Como reserva: e-mail e Telegram (grátis). WhatsApp oficial custa por mensagem fora da janela.
 - Código de barras: o Safari não tem `BarcodeDetector` ativado. Recomendo o polyfill **`barcode-detector`** (ZXing em WebAssembly, MIT, atualizado em 15/11/2026).
 - Foto do prato: erro típico de **30–50%** nas calorias, só com a foto. Melhora muito quando o peso ou a porção é confirmado.
-- Custo de IA por foto: cerca de **US$ 0,0005 (Claude Haiku 5.5)** a **US$ 0,01 (Claude Sonnet 5.5)**. Por usuário/mês: cerca de **US$ 0,16 a US$ 3**, conforme o modelo e o cache.
+- IA pela OpenAI (DEC-016): texto com o **`gpt-5.6-luna`** (o que a RXSync usa) e foto com o modelo que vencer o teste de 50 fotos (`gpt-5.4-mini` contra o `gpt-5.6-luna`). Custo por foto: de **US$ 0,001 a US$ 0,005**. Por usuário/mês: de **US$ 0,35 a US$ 1,74**, conforme o preço do Luna, que diverge entre as fontes. Isso dá de 10% a 48% da mensalidade de R$ 19,90 (seção 8).
 - Apple Saúde e Health Connect não têm API web. A Strava tem API, mas proíbe treinar IA com os dados e só deixa mostrar os dados ao próprio atleta.
 
 > **Limite desta pesquisa.** Nesta sessão, o acesso direto a vários sites oficiais ficou bloqueado pela rede (webkit.org, docs.github.com, docs.n8n.io, strava.com, ai.google.dev, developers.openai.com, openfoodfacts.org). Usei buscas na web, que leem trechos dessas páginas. A cota de buscas acabou antes do fim. Onde não confirmei, escrevi **"não confirmado"**. Onde uso conhecimento anterior sem conferir hoje, escrevi **"conhecimento prévio, não reconferido"**.
@@ -44,19 +44,25 @@ api.seudominio  ── Traefik do Dokploy (HTTPS) → n8n (webhooks)
 - **Ligação com o GitHub (DEC-005):** a cópia diária dos workflows para `n8n/` e a publicação no Merge, igual à RXSync.
 - Falta conferir em que país fica a VPS (LGPD; Q-061).
 
-### Onde servir o app: três opções (recomendação; o Jean decide, Q-053)
+### Onde servir o app: decidido pelo GitHub Pages (DEC-015)
+
+O Jean decidiu manter o app no **GitHub Pages**. As três opções que estavam na mesa:
 
 | Opção | Como | A favor | Contra |
 | --- | --- | --- | --- |
-| A. GitHub Pages | Como hoje | Grátis, nada para manter | A regra de uso comercial (abaixo); `app.` e `api.` em servidores diferentes |
-| B. Sair do Pages na Fase 3 | Cloudflare Pages, Netlify ou outro | Adia a decisão | Mais um serviço para cuidar |
-| **C. Dokploy (recomendada)** | O Dokploy publica o site a partir do próprio repositório `boora`, num container estático na mesma VPS, a cada push na `main` | Resolve a regra de uso comercial; `app.` e `api.` no mesmo servidor e no mesmo IP (ver a sessão, seção 2); um lugar só para cuidar | A VPS vira ponto único de falha: se ela cair, o app e a API caem juntos (o que já acontece com a API) |
+| **A. GitHub Pages (escolhida)** | Como hoje | Grátis, nada para manter | A regra de uso comercial (abaixo); `app.` e `api.` em servidores diferentes |
+| B. Outro serviço estático | Cloudflare Pages, Netlify ou outro | — | Mais um serviço para cuidar |
+| C. Dokploy | O Dokploy publica o site a partir do repositório `boora`, num container estático na mesma VPS | Sem a regra de uso comercial; `app.` e `api.` no mesmo servidor | A VPS vira ponto único de falha |
 
-Na opção C, o repositório `boora` continua público e no GitHub; só muda quem publica.
+**O risco registrado (DEC-015).** Pelo texto que se conhece da documentação do GitHub (conhecimento prévio, não
+reconferido: a página não abriu nesta sessão), o Pages não serve como hospedagem grátis para um negócio on-line ou um
+SaaS comercial. O Boora é pago (DEC-013). O que pode acontecer: o GitHub pedir para tirar o site ou desligar o Pages do
+repositório. **A saída está pronta:** a opção C, o Dokploy, publica o mesmo repositório `boora` na VPS, sem mudar o
+código do app. Basta apontar o `app.` do domínio para a VPS. O risco é baixo de impacto porque a troca leva poucas horas,
+mas convém fazer a troca antes de crescer, se o GitHub avisar.
 
-**Por que o mesmo IP importa (conhecimento prévio, não reconferido):** desde o Safari 16.4, um cookie gravado por um
-servidor com IP diferente do site principal pode ter a validade cortada para 7 dias (proteção contra "IP cloaking" do
-ITP). Com `app.` e `api.` no mesmo servidor, o cookie de sessão HttpOnly volta a ser uma opção estável.
+**A sessão com o app no Pages:** como a recomendação da seção 2 é o token no armazenamento do app (no cabeçalho
+`Authorization`), e não um cookie, a diferença de IP entre `app.` e `api.` não afeta a sessão.
 
 ### Fatos
 
@@ -235,38 +241,55 @@ Fonte: [registro npm](https://www.npmjs.com/) (metadados de cada pacote).
 - Precisão de apps como o Cal AI: **não confirmado** (não achei estudo independente).
 - Resumo honesto: **só com a foto, o erro fica em 30–50%.** Saber o peso ou a porção corta o erro pela metade.
 
-### Custo por foto — fatos de preço
+### Custo por foto: OpenAI (DEC-016, refeito em 19/11/2026)
 
-| Modelo | Entrada / Saída (US$ por milhão de tokens) | Fonte e data |
-|---|---|---|
-| Claude Haiku 5.5 (prompt ≤ 100 mil tokens) | 0,10 / 0,50 | [Anthropic — preços](https://platform.claude.com/docs/en/about-claude/pricing), 19/11/2026 |
-| Claude Haiku 4.5 | 1,00 / 5,00 | idem |
-| Claude Sonnet 5.5 | 2,00 / 10,00 | idem |
-| GPT-5.4 nano | 0,20 / 1,25 | [OpenAI — anúncio](https://openai.com/index/introducing-gpt-5-4-mini-and-nano/); página de preços não aberta |
-| GPT-5.4 mini | 0,75 / 4,50 | idem |
-| Gemini 3.1 Flash-Lite | 0,25 / 1,50 | [Google — guia Gemini 3](https://ai.google.dev/gemini-api/docs/gemini-3); **não confirmado** na página de preços |
+**A referência firme:** a RXSync, que também usa a OpenAI, usa o **`gpt-5.6-luna`** nas conversas e o **`gpt-4o-mini`**
+para ler fotos e PDFs (`rxsync-sistema`, workflow 10 e `docs/mapa/atendimento.md`, consultados em 19/11/2026).
 
-- **Tokens de imagem no Claude:** `⌈largura/28⌉ × ⌈altura/28⌉`. Uma foto de 1000×1000 px = 1.296 tokens. Nos modelos 4.7+ o lado maior vai até 2.576 px (até 4.784 tokens). Fotos maiores são reduzidas. ([Anthropic — Vision](https://platform.claude.com/docs/en/build-with-claude/vision))
-- **Gemini:** 258 tokens por imagem (documentação do Google, citada na busca). Para fotos grandes e para o Gemini 3, a contagem pode ser outra: **não confirmado**.
-- **OpenAI:** contagem de tokens de imagem **não confirmada**. Na conta abaixo uso 1.296, igual ao Claude, só como suposição.
+| Modelo | Entrada / em cache / saída (US$ por milhão de tokens) | Fonte |
+| --- | --- | --- |
+| `gpt-5.6-luna` | **0,20 / 0,02 / 1,20** ou **1,00 / 0,10 / 6,00**: as fontes divergem; uma fala num corte de preço em 30/07/2026 | [CloudZero](https://www.cloudzero.com/blog/openai-pricing/), [getapipulse](https://www.getapipulse.com/blog-chatgpt-api-cost.html), [benchlm](https://benchlm.ai/openai/api-pricing); **não confirmado** na página oficial |
+| `gpt-5.4-mini` | 0,75 / 0,075 / 4,50 | [OpenAI, anúncio](https://openai.com/index/introducing-gpt-5-4-mini-and-nano/) e [therundown](https://www.therundown.ai/tools/gpt-5-4-mini-nano) [secundário] |
+| `gpt-5.4-nano` | 0,20 / 0,02 / 1,25 (visão não confirmada) | idem |
+| `gpt-4o-mini` | 0,15 / — / 0,60 | conhecimento prévio, não reconferido |
+
+- **A página oficial de preços da OpenAI (`developers.openai.com`) não abriu nesta sessão.** Os preços acima são de
+  fontes secundárias e precisam ser conferidos no painel da OpenAI antes de decidir (tarefa Q-032).
+- **Tokens de imagem:** os modelos da família GPT-5 contam a imagem em pedaços de 32 × 32 px. Uma foto de 1000 × 1000 px
+  dá cerca de 1.024 pedaços; relatos da comunidade citam um multiplicador de 1,2 no `gpt-5-mini`, o que daria cerca de
+  1.229 tokens (**não confirmado**; [fórum da OpenAI](https://community.openai.com/t/responses-api-gpt-5-nano-ignores-the-detail-parameter-on-image-inputs/1371216)).
+  No `gpt-4o-mini`, a imagem custa muito mais tokens: cerca de 25.500 para 1000 × 1000 px em detalhe alto
+  (conhecimento prévio, não reconferido).
+- Se o `gpt-5.6-luna` aceita imagem: **não confirmado**. A RXSync usa outro modelo para as fotos.
 
 ### A conta (por foto)
 
-Suposições: foto reduzida no celular para 1000×1000 px (1.296 tokens). Instruções do sistema: 1.500 tokens. Texto do usuário: 100 tokens. Resposta em JSON com itens e porções: 400 tokens (incluindo algum raciocínio interno; pode ser mais).
+Suposições: foto reduzida no celular para 1000 × 1000 px; instruções do sistema, 1.500 tokens; texto do usuário,
+100 tokens; resposta em JSON com os itens e as porções, 400 tokens. Entrada = 1.500 + 1.229 + 100 = **2.829 tokens**
+(no `gpt-4o-mini`, 27.101). Saída = **400 tokens**.
 
-- Entrada = 1.500 + 1.296 + 100 = 2.896 tokens. Saída = 400 tokens.
-- **Haiku 5.5:** 2.896 × 0,10/1M + 400 × 0,50/1M = 0,00029 + 0,00020 = **US$ 0,00049** (US$ 0,49 por mil fotos).
+| Modelo | Conta | US$ por foto | US$ por 1.000 fotos |
+| --- | --- | --- | --- |
+| `gpt-5.6-luna` (preço baixo) | 2.829 × 0,20 + 400 × 1,20 | 0,0011 | 1,05 |
+| `gpt-5.6-luna` (preço alto) | 2.829 × 1,00 + 400 × 6,00 | 0,0052 | 5,23 |
+| `gpt-5.4-mini` | 2.829 × 0,75 + 400 × 4,50 | 0,0039 | 3,92 |
+| `gpt-4o-mini` | 27.101 × 0,15 + 400 × 0,60 | 0,0043 | 4,31 |
 
-| Modelo | US$ por foto | US$ por 1.000 fotos |
-|---|---|---|
-| Claude Haiku 5.5 | 0,00049 | 0,49 |
-| Gemini 3.1 Flash-Lite (258 tokens/imagem) | 0,00106 | 1,06 |
-| GPT-5.4 nano | 0,00108 | 1,08 |
-| GPT-5.4 mini | 0,00397 | 3,97 |
-| Claude Haiku 4.5 | 0,00490 | 4,90 |
-| Claude Sonnet 5.5 | 0,00979 | 9,79 |
+Valores em dólar (as contas estão por milhão de tokens). Converta pela cotação do dia.
 
-Valores em dólar. Converta pela cotação do dia.
+### O teste das 50 fotos (DEC-016)
+
+Antes de escolher o modelo das fotos, um teste com **50 fotos de comida brasileira** entre dois modelos da OpenAI:
+
+- **os dois modelos:** o `gpt-5.4-mini` contra o `gpt-5.6-luna`. Se o Luna não aceitar imagem, entra no lugar dele o
+  `gpt-4o-mini`, que a RXSync já usa para fotos;
+- **as fotos:** pratos comuns (arroz e feijão, PF, marmita, lanche, salada, fruta, prato com fritura e com molho),
+  com o peso real de cada item medido numa balança de cozinha;
+- **o que medir:** se a IA acertou os itens; o erro da porção em medida caseira; o erro das calorias depois da
+  conversão pela TACO (`motor.md`: a IA só reconhece, a base calcula, DEC-029); quantas vezes a pergunta do óleo
+  apareceu quando devia; tempo de resposta; custo real (a resposta da API traz os tokens);
+- **como decidir:** o mais barato que não for pior em itens certos e em erro de calorias por mais de 5 pontos
+  percentuais.
 
 ### Como melhorar (opinião)
 
@@ -274,9 +297,9 @@ Valores em dólar. Converta pela cotação do dia.
 2. **Porções em medida caseira:** "2 colheres de servir de arroz", "1 concha de feijão", "1 filé médio". A IA escolhe a medida, e a TACO converte para gramas.
 3. **Referência de tamanho:** pedir o garfo ou a mão na foto ajuda a estimar volume (não confirmado em estudo).
 4. **Código de barras primeiro** para industrializados. Não gaste visão com o que tem tabela.
-5. **Mostrar uma faixa** ("~550 kcal, entre 450 e 650") em vez de um número falso exato.
+5. **Número com "~" e a faixa ao tocar** ("~550 kcal"; ao tocar, "entre 450 e 650"), como decidido na DEC-019.
 6. **Aprender com o usuário:** "seu prato de sempre" vira um atalho.
-7. Testar o Haiku 5.5 contra o Sonnet 5.5 em 50 fotos reais de comida brasileira antes de decidir.
+7. Fazer o teste das 50 fotos (acima) antes de escolher o modelo das fotos.
 
 ---
 
@@ -325,32 +348,43 @@ Valores em dólar. Converta pela cotação do dia.
 
 Com cache: 80% da entrada da conversa e 3.000 tokens das proativas lidos do cache. Fotos sem cache (são espaçadas no dia). A conta não inclui a escrita no cache (1,25× o preço de entrada, só na primeira vez) nem o raciocínio interno extra.
 
-### Exemplo de conta (Haiku 5.5, com cache)
+### A conta com a OpenAI (DEC-016, refeita em 19/11/2026)
 
-- Fotos: 90 × US$ 0,00049 = **US$ 0,044**
-- Conversa: 300 × [(1.410 × 0,10 + 5.640 × 0,01 + 250 × 0,50) / 1M] = 300 × US$ 0,000322 = **US$ 0,097**
-- Resumo: 4,3 × [(20.000 × 0,10 + 1.500 × 0,50) / 1M] = **US$ 0,012**
-- Proativas: 45 × [(1.000 × 0,10 + 3.000 × 0,01 + 150 × 0,50) / 1M] = **US$ 0,009**
-- **Total ≈ US$ 0,16 por usuário/mês**
+O mesmo cenário de 30 dias acima. Texto (conversa, resumo, avisos) com o `gpt-5.6-luna`; fotos com o `gpt-5.6-luna`
+ou com o `gpt-5.4-mini`. O cache da OpenAI é automático para a parte repetida do começo do pedido; a conta usa 80% da
+entrada da conversa e 3.000 tokens das proativas lidos do cache, com o preço de entrada em cache da tabela da seção 6.
+
+**Luna no preço baixo (US$ 0,20 / 0,02 / 1,20):**
+- Conversa: 300 × [(1.410 × 0,20 + 5.640 × 0,02 + 250 × 1,20) / 1M] = 300 × US$ 0,000695 = **US$ 0,21**
+- Resumo da semana: 4,3 × [(20.000 × 0,20 + 1.500 × 1,20) / 1M] = **US$ 0,025**
+- Avisos: 45 × [(1.000 × 0,20 + 3.000 × 0,02 + 150 × 1,20) / 1M] = **US$ 0,020**
+- Fotos com o Luna: 90 × 0,0011 = **US$ 0,094**; com o `gpt-5.4-mini`: 90 × 0,0039 = **US$ 0,35**
+
+**Luna no preço alto (US$ 1,00 / 0,10 / 6,00):** conversa US$ 1,04; resumo US$ 0,12; avisos US$ 0,10; fotos com o
+Luna US$ 0,47 ou com o `gpt-5.4-mini` US$ 0,35.
 
 ### Faixas
 
-| Faixa | Modelos | US$/usuário/mês |
-|---|---|---|
-| Barato | Haiku 5.5 em tudo, com cache | **0,16** |
-| Barato sem cache | Haiku 5.5 em tudo | 0,33 |
-| Médio | Sonnet 5.5 nas fotos + Haiku 5.5 no resto, com cache | **1,00** |
-| Médio (outro fornecedor) | GPT-5.4 mini em tudo, com cache | 1,31 |
-| Médio (geração anterior) | Haiku 4.5 em tudo, com cache | 1,62 |
-| Caro | Sonnet 5.5 em tudo, com cache | **3,05** |
-| Caro sem cache | Sonnet 5.5 em tudo | 6,53 |
+| Cenário | Texto | Fotos | US$ por pessoa por mês |
+| --- | --- | --- | --- |
+| Mais barato | Luna, preço baixo | Luna | **0,35** |
+| Provável | Luna, preço baixo | `gpt-5.4-mini` | **0,61** |
+| Caro | Luna, preço alto | `gpt-5.4-mini` | **1,62** |
+| Mais caro | Luna, preço alto | Luna | **1,74** |
 
-Preços da Anthropic consultados em 19/11/2026 ([preços](https://platform.claude.com/docs/en/about-claude/pricing)) e
-conferidos pelo Claude Code na tabela de referência de preços da Anthropic que ele usa, atualizada em 03/11/2026
-(Haiku 5.5: US$ 0,10 / 0,50 até 100 mil tokens, US$ 0,50 / 2,50 acima; Sonnet 5.5: US$ 2 / 10; Haiku 4.5: US$ 1 / 5).
-Não deu para tirar um print da página: o acesso direto a ela estava bloqueado pela rede desta sessão. Preços da OpenAI segundo o [anúncio do GPT-5.4 mini/nano](https://openai.com/index/introducing-gpt-5-4-mini-and-nano/).
+**Comparado com a mensalidade (opinião, com uma cotação ilustrativa de R$ 5,50 por dólar, não conferida):** o cenário
+provável dá cerca de R$ 3,35 por pessoa por mês, **17% dos R$ 19,90**. No plano anual (R$ 149,90, cerca de R$ 12,50 por
+mês), 27%. No cenário mais caro, cerca de R$ 9,55: **48% da mensalidade** e 77% do anual por mês. Por isso:
 
-### Efeito do cache de prompt — fatos
+- conferir o preço do Luna no painel da OpenAI é a primeira coisa antes de implementar (tarefa Q-032);
+- o administrador mostra o custo real de IA por pessoa e no total (DEC-025), para ver cedo se o cenário é o barato ou
+  o caro;
+- quem usa muito mais que o cenário (dezenas de fotos por dia) pesa mais; vale um limite diário de fotos e de
+  mensagens, com um aviso claro, se o custo real pedir.
+
+Os preços da Anthropic que estavam aqui (Claude Haiku 5.5 e Sonnet 5.5) saíram da conta pela DEC-016.
+
+### Efeito do cache de prompt (antes da DEC-016, sobre a Anthropic)
 
 - Gravar no cache custa 1,25× a entrada (vale 5 min) ou 2× (vale 1 h). Ler do cache custa 0,1× na maioria dos modelos. No Sonnet 5.5, custa 0,05× (US$ 0,10/milhão). ([Anthropic — preços](https://platform.claude.com/docs/en/about-claude/pricing))
 - O cache de 5 min se paga já na primeira leitura. O de 1 h, a partir da segunda.
@@ -359,7 +393,8 @@ Não deu para tirar um print da página: o acesso direto a ela estava bloqueado 
 
 ### Opinião
 
-- O custo de IA **não é o gargalo** com Haiku 5.5. Use Sonnet 5.5 só onde a qualidade provar que vale (talvez as fotos).
+- Com a OpenAI, o custo de IA **pode pesar** na mensalidade, conforme o preço do Luna (ver "Faixas"). Use o modelo mais
+  caro só onde o teste das 50 fotos provar que vale.
 - Prenda o "perfil + regras do treinador" no começo do prompt, sempre igual, para o cache funcionar.
 - Resuma o histórico da conversa a cada ~20 mensagens para não crescer sem limite.
 
@@ -369,39 +404,64 @@ Não deu para tirar um print da página: o acesso direto a ela estava bloqueado 
 
 **Fase 2 (primeira versão com usuários de teste):**
 
-1. Domínio próprio: `api.` no Dokploy da VPS (n8n + Postgres, Traefik com HTTPS; DEC-003) e `app.` no GitHub Pages ou, como recomendado, no próprio Dokploy (Q-053).
+1. Domínio próprio: `api.` no Dokploy da VPS (n8n + Postgres, Traefik com HTTPS; DEC-003) e `app.` no GitHub Pages (DEC-015).
 2. Entrada por código de 6 dígitos por e-mail. Token opaco no app, hash no banco.
 3. Um fluxo "porteiro" no n8n valida o token em toda chamada. CORS restrito ao domínio do app.
 4. Código de barras: `barcode-detector` + Open Food Facts + campo para digitar o número.
-5. Foto do prato: Claude Haiku 5.5, em dois passos (a IA sugere, o usuário confirma), com porções em medida caseira e TACO para os gramas. Não guardar a foto.
+5. Foto do prato: o modelo da OpenAI que vencer o teste das 50 fotos (seção 6), em dois passos (a IA sugere, o usuário confirma), com porções em medida caseira e a TACO para os gramas. Não guardar a foto (DEC-029).
 6. Notificação: Web Push no app instalado (VAPID e cifragem, como na RXSync), com e-mail de reserva.
 7. Medir: latência do n8n, taxa de confirmação das fotos e custo real por usuário (a resposta da API traz os tokens usados).
 8. Ligação do n8n com o GitHub (DEC-005) antes do primeiro workflow.
 
 **Fase 3 (abrir para mais gente):**
 
-1. Se o app ainda estiver no GitHub Pages e for pago: mudar para o Dokploy (opção C da seção 1).
+1. Se o GitHub avisar sobre a regra de uso comercial: mudar o app para o Dokploy (opção C da seção 1).
 2. n8n em queue mode. Avaliar mover a rota mais usada (registro rápido) para um serviço pequeno fora do n8n, se a latência incomodar.
 3. Strava (OAuth + webhooks) depois de ler o acordo atual. Atalho do iPhone para o Apple Saúde.
 4. Passkey como opção extra.
-5. WhatsApp de utilidade, se o e-mail e o push não segurarem os usuários.
+5. Sem WhatsApp (DEC-028): avisos pelo aparelho e e-mail para quem some.
 6. Termos de uso e política de privacidade com base na LGPD (dado de saúde).
+
+---
+
+## 10. A OpenAI e a LGPD (DEC-016)
+
+### Fatos
+
+- Os servidores da OpenAI ficam fora do Brasil: mandar a conversa e as fotos para ela é **transferência internacional**
+  de dados pessoais sensíveis (LGPD, arts. 33 a 36). Ver `regulacao.md`, seção 1.
+- A Resolução CD/ANPD nº 19/2024 trouxe as cláusulas-padrão brasileiras; o prazo para incorporá-las aos contratos
+  terminou em 23/08/2025 ([Confidata](https://confidata.com.br/blog/clausulas-contratuais-padrao-sccs-transferencia)).
+  Alguns provedores publicam as cláusulas da ANPD nos termos deles (o Google publica, por exemplo:
+  [Google](https://business.safety.google/lgpd/terms/sccs/p2c)).
+- **Não achei** se a OpenAI oferece as cláusulas-padrão da ANPD no acordo de tratamento de dados (DPA) dela. A RXSync
+  registra a OpenAI como transferência internacional (`rxsync-sistema`, `docs/lgpd/controladora.md`).
+- Pela API, a OpenAI não usa os dados para treinar os modelos por padrão (conhecimento prévio, não reconferido).
+
+### Opinião
+
+- **Tarefa do advogado (DEC-031):** pedir à OpenAI o DPA vigente e conferir se há as cláusulas-padrão da ANPD ou outro
+  instrumento aceito. Sem isso, a transferência fica sem base.
+- Mandar à OpenAI só o que a tarefa precisa: para a foto, a foto reduzida e as restrições; para a conversa, o contexto
+  de `docs/fluxo/ia.md`, sem nome completo, e-mail nem telefone.
 
 ---
 
 ## Questões abertas para o Jean
 
-1. Onde servir o app: GitHub Pages ou Dokploy (recomendado)? (Q-053)
-2. Já tem domínio próprio? (Ele é necessário para a sessão funcionar bem.)
-3. ~~O n8n vai rodar num servidor seu ou no n8n Cloud?~~ Respondida: Dokploy na VPS da Hostinger (DEC-003). Falta saber
-   em que país fica a VPS (Q-061).
-4. Aceita não guardar as fotos dos pratos?
-5. Qual a tolerância a erro nas calorias? Prefere mostrar faixa ("450–650 kcal") ou número?
-6. O usuário vai aceitar confirmar os itens da foto (um toque a mais)?
-7. Vale pagar o WhatsApp (cerca de US$ 0,0068 por mensagem de utilidade) para as mensagens de "sumiu"?
-8. A integração com Strava é prioridade? Ela traz risco nos termos sobre IA.
-9. Quer pedir autorização à USP (TBCA) ou começar só com TACO + Open Food Facts?
-10. Pode testar em iPhone e iPad reais (instalação, push, câmera, passkey) antes de cada fase?
+1. ~~Onde servir o app~~ → GitHub Pages, com o risco registrado na seção 1 (DEC-015).
+2. **Domínio próprio** → tarefa do Jean (DEC-031, Q-009).
+3. ~~Onde roda o n8n~~ → Dokploy na VPS da Hostinger (DEC-003). O país da VPS é tarefa (Q-061).
+4. ~~Guardar as fotos~~ → apagadas depois da estimativa (DEC-029).
+5. ~~Faixa ou número~~ → número com "~" e a faixa ao tocar (DEC-019).
+6. ~~Confirmar os itens da foto~~ → "conferir e Salvar" (DEC-027).
+7. ~~WhatsApp~~ → não (DEC-028).
+8. ~~Strava~~ → entrega 5, só para o próprio atleta, sem treinar IA (DEC-030).
+9. ~~TBCA ou TACO~~ → TACO e Open Food Facts, com a base própria (DEC-030).
+10. **Testar em iPhone e iPad** → tarefa do Jean (DEC-031, Q-060).
+
+Nenhuma decisão de produto em aberto. Conferir os preços da OpenAI no painel dela é a primeira tarefa antes de
+implementar (Q-032).
 
 ---
 
@@ -410,6 +470,13 @@ Não deu para tirar um print da página: o acesso direto a ela estava bloqueado 
 - Anthropic — Preços: https://platform.claude.com/docs/en/about-claude/pricing (19/11/2026)
 - Anthropic — Vision (tokens de imagem): https://platform.claude.com/docs/en/build-with-claude/vision (19/11/2026)
 - OpenAI — GPT-5.4 mini e nano: https://openai.com/index/introducing-gpt-5-4-mini-and-nano/
+- Preços da OpenAI em 2026 (secundárias, 19/11/2026): https://www.cloudzero.com/blog/openai-pricing/ ·
+  https://www.getapipulse.com/blog-chatgpt-api-cost.html · https://benchlm.ai/openai/api-pricing ·
+  https://www.therundown.ai/tools/gpt-5-4-mini-nano
+- Fórum da OpenAI, tokens de imagem no GPT-5: https://community.openai.com/t/responses-api-gpt-5-nano-ignores-the-detail-parameter-on-image-inputs/1371216
+- Cláusulas-padrão da ANPD (19/11/2026): https://confidata.com.br/blog/clausulas-contratuais-padrao-sccs-transferencia ·
+  https://business.safety.google/lgpd/terms/sccs/p2c
+- RXSync (referência de modelos da OpenAI): `rxsync-sistema`, workflow 10 e `docs/mapa/atendimento.md` (19/11/2026)
 - Google — Guia Gemini 3: https://ai.google.dev/gemini-api/docs/gemini-3
 - Google — Preços Gemini: https://ai.google.dev/gemini-api/docs/pricing (não aberta hoje)
 - GitHub Docs — Limites do Pages: https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits
