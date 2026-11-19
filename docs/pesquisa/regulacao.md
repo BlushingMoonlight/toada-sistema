@@ -2,7 +2,7 @@
 
 Consultado em 19/11/2026.
 
-> **Aviso:** isto é pesquisa, não é parecer jurídico. Eu não sou advogado. Antes de lançar, valide com advogado de proteção de dados e de direito da saúde.
+> **Aviso:** isto é pesquisa, não é parecer jurídico. A validação jurídica antes de lançar é **tarefa jurídica do Jean** (DEC-036), que é formado em Direito.
 
 > **Limite desta pesquisa:** as buscas funcionaram. Mas a leitura direta de páginas foi bloqueada pela rede desta sessão (planalto.gov.br, gov.br/anpd, cfn.org.br, camara.leg.br, acog.org e outros). Por isso, muitos fatos vêm de resumos de busca, escritórios de advocacia e imprensa, e não do texto oficial. Onde não confirmei no texto oficial, eu digo.
 
@@ -173,15 +173,15 @@ anterior desta pesquisa (18 anos na primeira versão) foi substituída por essa 
 
 ### Opinião
 
-- Um app de academia e corpo **pode atrair adolescentes**. Isso pode configurar "acesso provável". Leia o guia da ANPD de out/2026 com o advogado.
+- Um app de academia e corpo **pode atrair adolescentes**. Isso pode configurar "acesso provável". Ler o guia da ANPD de out/2026 é tarefa jurídica do Jean (DEC-036).
 - ~~Recomendo idade mínima de 18 anos na v1.~~ Substituída pela DEC-012 (14 anos).
 - Com 14 anos, o Boora é um serviço de acesso provável por adolescentes e, na prática, direcionado também a eles. Leitura
   prudente: **aplicar a regra do vínculo com o responsável para quem tem de 14 a 16 anos**, mesmo que ela acabe
-  valendo só para redes sociais. É o lado seguro da divergência. Confirmar com o advogado (Q-065).
+  valendo só para redes sociais. É o lado seguro da divergência. Confirmar é tarefa jurídica do Jean (Q-065, DEC-036).
 - **Decisão do Jean (DEC-035):** o Boora vai além: o vínculo vale **de 14 a 17 anos**, com a mesma área do
   responsável em toda a faixa. Cobre as duas leituras da lei e o contrato com menor da assinatura (DEC-024).
 - Não dá para confiar só na data de nascimento digitada. Num site, não existe o sinal de idade da loja de apps; o método
-  (por exemplo, a confirmação pelo responsável no vínculo, ou um serviço de aferição) é questão para o advogado (Q-064).
+  (por exemplo, a confirmação pelo responsável no vínculo, ou um serviço de aferição) é tarefa jurídica do Jean (Q-064, DEC-036).
 - Dados de saúde de adolescentes: minimizar ainda mais. O responsável vê configurações e consentimentos, não a
   conversa nem os registros de comida e peso, a menos que o adolescente compartilhe (proposta; Q-065).
 - **Nunca** déficit calórico para menor. Crescimento e risco de transtorno alimentar pedem profissional.
@@ -280,14 +280,14 @@ Frase fixa sugerida: "O Boora dá sugestões gerais e estimativas. Não substitu
 ## Questões abertas para o Jean
 
 1. ~~Responsáveis técnicos~~ → vai ter profissionais, sem o desenho depender deles (DEC-011).
-2. **Advogado** → tarefa (DEC-031, Q-006).
-3. **DPO** → tarefa do advogado (DEC-031, Q-013).
+2. **Revisão jurídica** → tarefa jurídica do Jean (DEC-031, DEC-036, Q-006).
+3. **DPO** → tarefa jurídica do Jean (DEC-036, Q-013).
 4. ~~IA e servidor~~ → OpenAI (DEC-016) e Dokploy na VPS (DEC-003). Cláusulas-padrão com a OpenAI e país da VPS: tarefas (DEC-031).
-5. ~~Idade~~ → 14 anos, com o modo adolescente (DEC-012). Aferição e vínculo: tarefas do advogado (Q-064, Q-065).
+5. ~~Idade~~ → 14 anos, com o modo adolescente (DEC-012). Aferição e vínculo: tarefas jurídicas do Jean (Q-064, Q-065).
 6. ~~Fotos de corpo~~ → só para 18 ou mais, por iniciativa da pessoa (DEC-029).
 7. ~~Gravidez, doença renal, insulina~~ → aceita, com funções limitadas (DEC-022).
 8. ~~Sal e água~~ → sal só nas condições do motor; nunca de 14 a 17 (DEC-029).
-9. **Res. CFN 856/2026** e 10. **PL 2338/2023** → tarefa do advogado (DEC-031, Q-018).
+9. **Res. CFN 856/2026** e 10. **PL 2338/2023** → tarefa jurídica do Jean (DEC-036, Q-018).
 
 Nenhuma decisão de produto em aberto; o resto é tarefa.
 

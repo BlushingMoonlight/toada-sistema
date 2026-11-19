@@ -25,10 +25,11 @@ Não mudam o fluxo; são coisas a fazer.
 **Do Jean**
 - **Q-061** Ver no painel da Hostinger em que país fica a VPS (LGPD: fora do Brasil, o banco é transferência
   internacional).
-- **Q-009** Ver no registro.br se o `boora.com.br` está livre (e o `.app`).
+- **Q-009** Ver no registro.br se o `boora.com.br` está livre; senão, o `boora.app` ou parecido (DEC-038). O desenho
+  não depende disso.
 - **Q-060** Testar num iPhone e num iPad de verdade antes de cada entrega.
 
-**Para o advogado**
+**Tarefas jurídicas do Jean (DEC-036)**
 - **Q-006** Revisão geral de proteção de dados e saúde antes do lançamento (fortemente recomendada pelos 14 anos),
   incluindo o texto da devolução (DEC-034).
 - **Q-064** Como aferir a idade além da autodeclaração (ECA Digital e Decreto 12.880/2026).
@@ -42,10 +43,10 @@ Não mudam o fluxo; são coisas a fazer.
 - As cláusulas-padrão da ANPD com a OpenAI (DEC-016) e com o Asaas, se for o caso.
 
 **De pesquisa**
-- **Q-063** O nome próprio da IA (pesquisa curta de nomes).
-- **Q-032** Segunda rodada para conferir os números marcados [não confirmado], incluindo o NASEM 2023 e os preços da
-  OpenAI (a página oficial estava bloqueada).
-- A pesquisa visual da Fase 2 (`design-visual.md`).
+- **Q-063** O nome próprio da IA (pesquisa curta de nomes): `docs/pesquisa/nome-ia.md`, Fase 2.
+- **Q-032** Segunda rodada para conferir os números marcados [não confirmado], incluindo o NASEM 2023. O preço da OpenAI
+  não entra: o custo real é medido na prática pela área do administrador (DEC-037).
+- A pesquisa visual da Fase 2: `docs/pesquisa/design-visual.md`.
 
 ## Respondidas
 
