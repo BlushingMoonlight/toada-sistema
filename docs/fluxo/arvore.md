@@ -26,6 +26,9 @@ do mesmo jeito e marcado na seção "Ordem de implementação", no fim.
 
 ## A árvore
 
+Os nomes que a pessoa lê (definitivos, DEC-049) estão em [voz.md](../design/voz.md), seção 6. Aqui ficam os nomes de
+trabalho e o código de cada tela (H, C2, V13), que os outros documentos usam.
+
 ```mermaid
 flowchart TD
     H["Hoje (início)"]

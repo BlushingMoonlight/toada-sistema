@@ -8,7 +8,7 @@ documento diz **como** mostrar.
   componentes), `assets/design/boora.js` (a data, o tema e a faixa das calorias), `assets/icones/phosphor.svg`, as
   fontes em `assets/fontes/`, a marca em `assets/marca/` e a página `prototipo/componentes/`, com cada componente em
   todos os estados.
-- **Aqui:** estas regras, a marca ([marca.md](marca.md)), as capturas e a cópia do verificador
+- **Aqui:** estas regras, a voz e os textos ([voz.md](voz.md)), a marca ([marca.md](marca.md)), as capturas e a cópia do verificador
   (`scripts/verificar_design.mjs`; a fonte da regra fica no `boora`).
 
 ## 1. Os tokens são a única fonte
@@ -147,7 +147,9 @@ A página `prototipo/componentes/` mostra cada um em todos os estados:
 5. rolagem para o lado;
 6. mais de um botão principal por tela;
 7. dia da semana escrito à mão ou errado;
-8. palavra proibida (`regulacao.md`, seção 8): "personal trainer", "treinador", "dieta", "prescrição", "plano alimentar", "cardápio", "nutricionista virtual", "garantido", "antes e depois", promessa de resultado e fala do corpo como defeito.
+8. palavra proibida (`regulacao.md`, seção 8): "personal trainer", "treinador", "dieta", "prescrição", "plano alimentar", "cardápio", "nutricionista virtual", "garantido", "antes e depois", promessa de resultado e fala do corpo como defeito; e, da
+   voz ([voz.md](voz.md)), "personal", culpa ("você falhou", "perdeu a sequência") e gênero para a pessoa ("bem-vindo",
+   "cansado(a)").
 
 Fica de fora `prototipo/direcoes/`, o registro da etapa 1 com as direções não escolhidas.
 

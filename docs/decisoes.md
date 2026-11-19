@@ -3,7 +3,20 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-049**.
+Próximo número livre: **DEC-050**.
+
+## DEC-049 — A voz e os textos do Boora (Fase 2, etapa 3)
+
+19/11/2026. Pedido da etapa 3 do prompt da Fase 2. Vale com o Merge do Jean. `docs/design/voz.md` passa a ser a fonte
+dos textos que a pessoa lê:
+
+1. **Duas vozes:** o Boora (a interface, neutra e curta) e a Dani (primeira pessoa, no feminino, DEC-042).
+2. **Sem gênero para a pessoa** ("Que bom ter você aqui", nunca "bem-vindo(a)"): o Boora não sabe o gênero de ninguém.
+3. **Os nomes definitivos** das seções, das telas e dos botões (voz.md, seção 6). As cinco seções ficam como estavam
+   (Hoje, Comida, Treino, Evolução, Você). Mudam: C3 "Confira a refeição", T4 "Treino feito", T5 "Corrida de hoje",
+   V3 "Objetivo", V4 "Preferências de comida", V5 "Como você treina", V9 "Apps conectados", R3 "Permissões e limites",
+   e o passo 4 do começo, "Qual nome a Dani usa com você?". Nos documentos de fluxo, as telas seguem pelo código.
+4. **As mensagens fixas de segurança** ficam como **rascunho para o Jean revisar** (voz.md, seção 7; tarefa Q-016).
 
 ## DEC-048 — Duas regras do sistema de design vindas da revisão do #25
 
