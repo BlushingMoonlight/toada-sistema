@@ -102,9 +102,9 @@ forte para `#7C8594`.
 
 - **Área segura do notch e da barra de gestos:** a tela usa `--seguro-*` (`env(safe-area-inset-*)`, com
   `viewport-fit=cover`), no topo, embaixo e dos lados (iPhone deitado).
-- **Teclado:** campo de 16 px ou mais (sem zoom); o campo em foco precisa ficar visível acima do teclado. Na Fase 3,
-  a ação fixa embaixo acompanha o `visualViewport` ou se esconde enquanto o teclado estiver aberto. Isso vai ser
-  conferido nas telas da etapa 4.
+- **Teclado:** campo de 16 px ou mais (sem zoom); o campo em foco precisa ficar visível acima do teclado. Nas telas da
+  etapa 4, a ação fixa embaixo acompanha o `visualViewport` ou se esconde enquanto o teclado estiver aberto, e isso é
+  conferido num iPhone de verdade (tarefa Q-060).
 - Sem a barra do Safari, todo nível abaixo do primeiro tem "‹ Voltar" (`.voltar`).
 
 ## 9. Ícones
