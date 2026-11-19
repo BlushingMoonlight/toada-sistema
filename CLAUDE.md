@@ -1,0 +1,77 @@
+# Instruções para o Claude neste repositório
+
+O Boora é um app para quem quer evoluir na academia, com uma IA que age como personal trainer o tempo todo. O produto
+está em [`docs/produto/visao.md`](docs/produto/visao.md). Este repositório (privado) guarda os documentos, os
+workflows do n8n, o SQL e os scripts. O site, que no começo é o próprio app em HTML, fica no `BlushingMoonlight/boora`
+(público, GitHub Pages).
+
+## Como trabalhar
+
+- O dono, Jean, trabalha **só pelo iPad**. Toda entrega é um **pull request em português**, pequeno e fácil de ler no
+  iPad, no modelo [`.github/pull_request_template.md`](.github/pull_request_template.md).
+- **Nunca** faça merge nem push direto na `main`. Quem faz o Merge é o Jean, depois do revisor (outro Claude, no app).
+- Diagramas em Mermaid dentro do Markdown (o GitHub mostra no iPad). Nada de imagem que o Jean não consiga abrir.
+- Tudo o que você não souber vai para "Questões abertas para o Jean", no fim do documento, e não para dentro do texto
+  como se estivesse decidido.
+
+## Primeiro o fluxo, depois o design
+
+O método é o centro do projeto ([`docs/fluxo/LEIA-ME.md`](docs/fluxo/LEIA-ME.md)):
+
+1. **O fluxo, sem visual.** Quem usa, o que precisa resolver, em que ordem as informações aparecem, onde é o lugar
+   natural, quantos toques do início até lá. Nos documentos de `docs/fluxo/` **não** se escreve cor, fonte, tamanho,
+   ícone nem nome de componente visual (cartão, modal, carrossel, aba).
+2. **O encaixe**: em que ponto da árvore ([`docs/fluxo/arvore.md`](docs/fluxo/arvore.md)) a tela ou a ação entra, com
+   os nomes do dicionário ([`docs/fluxo/dados.md`](docs/fluxo/dados.md)).
+3. **Só então o visual** (layout, UI, UX e UX writing), que começa na Fase 2, depois que o Jean aprovar a Fase 1.
+
+Todo PR que muda tela, ação ou texto que a pessoa lê mostra a árvore e os toques (seção "Fluxo e design" do modelo).
+
+**O esqueleto é completo (DEC-010):** nos documentos de fluxo não existe "fica para depois". Tudo o que o Boora faz fica
+desenhado; o que não entra na primeira entrega é marcado com a ordem de implementação (`docs/fluxo/arvore.md`).
+
+## Nomes e pastas
+
+- `n8n/`: um arquivo por workflow. Nome do workflow `NN - Área - Nome`, e o arquivo com o mesmo nome
+  (`10 - Conta - Entrar.json`). Nós em português, começando pelo que fazem ("Ler perfil"). Nos textos, cite o workflow
+  pelo número ("o workflow 20"). Faixas de número: a proposta está em
+  [`docs/fluxo/arquitetura.md`](docs/fluxo/arquitetura.md) e vale quando o Jean aprovar.
+- `sql/`: numerado `NNN_assunto.sql` (`001_perfil.sql`), sempre o próximo número livre. **Um arquivo aplicado nunca é
+  editado**: para corrigir, crie outro. Cada arquivo começa com um cabeçalho (o que é, quem usa, se pode rodar de novo)
+  e tem um comentário por coluna.
+- **n8n e GitHub (DEC-005):** a Action "Cópia diária do n8n" grava os workflows em `n8n/`, e a Action "Publicar no
+  banco e no n8n" publica, no Merge, os workflows alterados e aplica os `sql/` novos pelo workflow 00 ("Aplicar SQL").
+  Antes de editar um workflow, peça uma cópia nova do n8n e trabalhe em cima dela; nunca edite só na tela do n8n o
+  que está no repositório.
+- **Infraestrutura (DEC-003):** Dokploy na VPS da Hostinger (n8n, Postgres e Adminer; Traefik com HTTPS). O Adminer
+  fica desligado quando não está em uso.
+- `scripts/`: scripts de apoio (conferências, geração de listas). Cada um explica no topo o que faz e como rodar.
+- `docs/`: `produto/` (o que é o Boora), `fluxo/` (o esqueleto: dados, telas, jornadas, IA, motor, arquitetura),
+  `pesquisa/` (design, concorrentes, ciência, técnica, regulação, marca).
+
+## Decisões, questões e Issues
+
+- Toda decisão entra em [`docs/decisoes.md`](docs/decisoes.md) como `DEC-NNN` (o próximo número no topo), no mesmo PR
+  que a aplica. Decisão que muda outra marca a antiga como "substituída por DEC-NNN".
+- Perguntas para o Jean ficam no fim de cada documento e, juntas, em
+  [`docs/questoes-abertas.md`](docs/questoes-abertas.md). Quando ele responde, a resposta vira `DEC-NNN` e a questão
+  sai da lista.
+- **Issues só neste repositório.** O `boora` é público.
+
+## Dados de saúde são sensíveis
+
+Peso, medidas, fotos, alimentação, restrições, lesões, gravidez, sono e treinos são **dados pessoais sensíveis**
+(LGPD, art. 11). Por isso:
+
+- nunca coloque dado de usuário, token, senha ou chave em PR, Issue, commit, log ou no repositório `boora`;
+- peça só o que é usado, e diga para que é usado; a pessoa vê, corrige e apaga tudo;
+- **a partir de 14 anos (DEC-012):** de 14 a 17, o modo adolescente (sem perda de peso nem déficit, sem fotos do
+  corpo, configuração mais protetiva, ECA Digital); nunca escreva algo que valha para adultos sem conferir a faixa;
+- o personal nunca se apresenta como nutricionista nem como profissional de educação física, nunca promete resultado e
+  segue os limites de [`docs/pesquisa/regulacao.md`](docs/pesquisa/regulacao.md) (sinais de risco: pausa, não sugere
+  números e indica um profissional).
+
+## Fases
+
+- **Fase 1** (agora): estrutura, pesquisa e esqueleto. Sem código do app.
+- **Fase 2**: juntar fluxo e design (layout, UI, UX e UX writing). Só começa com a Fase 1 aprovada.

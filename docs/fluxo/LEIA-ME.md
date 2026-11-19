@@ -1,0 +1,44 @@
+# Fluxo: o esqueleto do Boora
+
+Esta pasta descreve **o que** o Boora tem e **como** a pessoa usa, sem nenhum visual. É o passo 1 do método: primeiro
+o fluxo, depois o design.
+
+## A regra desta pasta
+
+Aqui se escreve só o que a pessoa vê, o que ela faz, em que ordem e com quantos toques, e de onde cada dado vem e para
+onde vai. **Não** se escreve:
+
+- cor, fonte, tamanho, espaçamento ou ícone;
+- nome de componente visual (cartão, modal, carrossel, aba, gaveta, botão flutuante);
+- posição na tela ("no canto", "embaixo") além da ordem em que as coisas aparecem.
+
+Em vez de "um cartão com o resumo do dia", escreva "o resumo do dia: calorias, água e o treino de hoje, nesta ordem".
+O jeito de mostrar é a Fase 2.
+
+## Os documentos, na ordem de leitura
+
+| Documento | O que responde |
+| --- | --- |
+| [dados.md](dados.md) | Que informações existem, de onde vêm, quando são pedidas, quem usa e o que é sensível |
+| [entrada.md](entrada.md) | O começo do app: o mínimo para começar e o que o personal pergunta depois |
+| [arvore.md](arvore.md) | As seções, telas e ações, e a quantos toques cada uma fica do início |
+| [jornadas.md](jornadas.md) | As situações do dia a dia, passo a passo, com a conta dos toques |
+| [ia.md](ia.md) | O personal: o que sabe, o que faz sozinho, quando fala, o tom e o que nunca faz |
+| [motor.md](motor.md) | Como os dados viram metas, planos e ajustes (fórmula fixa ou IA) |
+| [arquitetura.md](arquitetura.md) | Rascunho dos workflows do n8n, tabelas, webhooks e avisos |
+
+## Como contar os toques
+
+- O ponto de partida é o **início** do app (a primeira tela depois de abrir), com a pessoa já dentro da conta.
+- Conta cada toque que a pessoa faz até chegar ao que queria, incluindo o de confirmar. Digitar um texto conta como um
+  toque (o de abrir o teclado e escrever); tirar a foto conta como um toque.
+- Meta: o que é de **todo dia** fica a **1 ou 2 toques**; o resto, a **até 3**.
+
+## Termos usados
+
+- **Personal**: a IA do Boora, do jeito que a pessoa a vê. (O nome que aparece para a pessoa ainda depende de
+  `docs/pesquisa/regulacao.md`.)
+- **Início**: a primeira tela do app.
+- **Registro**: qualquer coisa que a pessoa anota (refeição, água, treino, peso, sono).
+- **Meta**: um número-alvo (calorias, proteína, água, passos, carga).
+- **Plano**: o conjunto de treinos e metas de uma semana.
