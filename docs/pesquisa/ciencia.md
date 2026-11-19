@@ -497,11 +497,13 @@ Não consultados nesta sessão (cota de buscas acabou): SBME, Ministério da Sa�
 
 ## Questões abertas para o Jean
 
-1. Liberar `pacompendium.com` e `pmc.ncbi.nlm.nih.gov` na rede da sessão para conferir os METs e os números marcados [não confirmado]?
-2. Quanto do exercício o app "devolve" em comida: 0%, 50% ou 75%?
-3. Pedimos % de gordura ao usuário? Se sim, de qual método aceitamos para ligar Katch-McArdle?
-4. A foto com IA de gordura entra no app agora (com faixa larga) ou espera validação?
-5. Quais condições de saúde o cadastro pergunta (hipertensão, rim, gravidez, diabetes, transtorno alimentar) para travar metas e sal?
-6. Os pisos de 1.200/1.500 kcal ficam fixos ou sobem com a TMR?
-7. Vale uma revisão das metas por nutricionista e profissional de educação física (CRN/CREF) antes do lançamento?
-8. Fazer uma segunda rodada de pesquisa com fontes brasileiras (SBME, Ministério da Saúde) e sobre sono/RIR/deload?
+1. ~~Liberar a rede para conferir os números~~ → segunda rodada de pesquisa, como tarefa (DEC-029 e DEC-031).
+2. ~~Quanto do exercício volta em comida~~ → 50% (DEC-029).
+3. ~~% de gordura~~ → opcional, de exame ou pela fórmula da Marinha (DEC-029).
+4. ~~Gordura por foto~~ → não (DEC-029).
+5. ~~Quais condições de saúde~~ → as de `docs/fluxo/entrada.md`; gravidez, doença renal e insulina com funções limitadas (DEC-022).
+6. ~~Pisos de 1.200/1.500 kcal~~ → o maior entre o piso e o gasto em repouso (DEC-029).
+7. ~~Revisão por profissionais~~ → vai ter profissionais (DEC-011).
+8. ~~Segunda rodada com fontes brasileiras~~ → sim, como tarefa (DEC-031).
+
+Todas respondidas.

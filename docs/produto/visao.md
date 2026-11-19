@@ -45,12 +45,19 @@ arroz. Quer alguém que diga o que fazer hoje e que perceba quando ela sumiu.
   acompanha; quando aparece um sinal de risco (dor no peito, lesão, gravidez, sinais de transtorno alimentar, déficit
   extremo), pausa as metas e indica um profissional. O detalhe está em `docs/pesquisa/regulacao.md`.
 - Não promete resultado ("perca 10 kg em 30 dias").
-- Não é rede social. O foco é a pessoa e o personal dela.
+- Não é rede social: não tem recurso social, nem treinar junto, nem ranking (DEC-017). O foco é a pessoa e a IA dela.
+
+## Como se paga
+
+- Assinatura com **teste grátis de 7 dias**, tudo liberado no teste: **R$ 19,90 por mês** ou **R$ 149,90 por ano**
+  (DEC-013), cobrada pelo **Asaas** com Pix ou cartão recorrente (DEC-014). De 14 a 17 anos, quem paga é o
+  responsável (DEC-024). O desenho está em `docs/fluxo/assinatura.md`.
+- Sem página de venda: o site abre direto no começo do app (DEC-023).
 
 ## Como é feito
 
 - O site é o próprio app, em HTML, usado no celular e no iPad e instalado na Tela de Início (repositório `boora`).
-- O servidor é o n8n e o banco é Postgres, no Dokploy da VPS do Jean (DEC-003); os workflows e o SQL ficam no
+- O app fica no GitHub Pages (DEC-015). O servidor é o n8n e o banco é Postgres, no Dokploy da VPS do Jean (DEC-003); os workflows e o SQL ficam no
   repositório `boora-sistema` (DEC-005).
 - A Fase 1 desenha o esqueleto **completo**: tudo o que o Boora faz fica desenhado agora, com a ordem de
   implementação (DEC-010). O visual vem na Fase 2, na direção "Painel do dia" com o tom do "Treinador silencioso"
@@ -60,6 +67,6 @@ arroz. Quer alguém que diga o que fazer hoje e que perceba quando ela sumiu.
 
 1. ~~Público inicial~~ → todos desde o lançamento (DEC-009).
 2. ~~Foco do lançamento~~ → tudo no esqueleto, com a ordem de implementação (DEC-010).
-3. **Modelo de negócio:** grátis com assinatura? Teste grátis? Quanto? (Ver `docs/pesquisa/concorrentes.md`; Q-003.)
+3. ~~Modelo de negócio~~ → assinatura com teste de 7 dias, R$ 19,90/mês ou R$ 149,90/ano (DEC-013).
 4. ~~Idade mínima~~ → 14 anos, com o modo adolescente de 14 a 17 (DEC-012).
 5. ~~Profissionais por trás~~ → sim, sem o desenho depender deles (DEC-011).

@@ -389,12 +389,14 @@ alegações delas, sem verificação independente.
 
 ## Questões abertas para o Jean
 
-1. ~~Qual das três direções?~~ Respondida: **Painel do dia, com o tom do Treinador silencioso** (DEC-006).
-2. ~~A tela inicial abre no chat ou no "Hoje"?~~ Respondida: no **Hoje**; a conversa fica a 1 toque, sem ser seção (DEC-007).
-3. A IA pode mudar treino e metas sozinha, ou sempre pede "Aplicar"?
-4. Quantos avisos por dia no máximo, e em quais horários?
-5. Quando a pessoa some: quantas mensagens até o personal ficar quieto?
-6. Mostrar o peso do dia ou só a tendência por padrão?
-7. Tom do personal: um só, ou a pessoa escolhe (mais leve / mais direto), como no Oura?
-8. O código de barras é essencial no começo, sabendo que no iPhone precisa de biblioteca extra?
-9. Haverá sequências (dias seguidos) ou só constância semanal?
+1. ~~Qual das três direções?~~ Respondida: Painel do dia, com o tom do Treinador silencioso (DEC-006).
+2. ~~A tela inicial abre no chat ou no "Hoje"?~~ Respondida: no Hoje (DEC-007).
+3. ~~A IA muda treino e metas sozinha?~~ Respondida: só os ajustes pequenos do dia; o resto com "Aplicar" (DEC-028).
+4. ~~Quantos avisos por dia?~~ Respondida: até 2 para adultos e 1 de 14 a 17, com silêncio à noite (DEC-028).
+5. ~~Quando a pessoa some?~~ Respondida: 2 e 5 dias, silêncio depois de 7 (DEC-028).
+6. ~~Peso do dia ou tendência?~~ Respondida: a tendência, com o peso do dia em segundo plano (DEC-027).
+7. ~~Tom?~~ Respondida: parceiro, ajustável, e a IA se adapta com o tempo (DEC-020).
+8. ~~Código de barras no começo?~~ Respondida: tudo está desenhado, com a ordem das entregas (DEC-010).
+9. ~~Sequências?~~ Respondida: só constância semanal (DEC-027).
+
+Todas respondidas. A pesquisa visual da Fase 2 é uma tarefa (DEC-031).

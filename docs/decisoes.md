@@ -3,7 +3,157 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-013**.
+Próximo número livre: **DEC-032**.
+
+## DEC-031 — O que não é decisão de produto vira tarefa, fora do esqueleto
+
+19/11/2026. Proposta do revisor, aceita pelo Jean. As questões que não mudam o fluxo saem da lista de questões e
+viram tarefas em `docs/questoes-abertas.md` ("Tarefas fora do esqueleto"):
+
+- **do Jean:** Q-061 (país da VPS, no painel da Hostinger), Q-009 (ver no registro.br se o `boora.com.br` está livre) e
+  Q-060 (testar em iPhone e iPad);
+- **para o advogado:** Q-006, Q-064, Q-065, Q-013 (encarregado de dados), Q-016 (quem revisa as mensagens de
+  segurança), Q-018 e Q-011 (INPI);
+- **de pesquisa:** Q-063 (nome da IA), Q-032 (conferir os números, incluindo o NASEM 2023) e a pesquisa visual da Fase 2.
+
+A Q-010 (subtítulo de loja) sai da lista: o Boora é um site.
+
+## DEC-030 — Técnica: Strava, bases de alimentos, exclusão e faixas dos workflows
+
+19/11/2026. Propostas do revisor, aceitas pelo Jean.
+
+- **Q-056:** Strava na entrega 5, mostrando os dados só ao próprio atleta e sem treinar IA com eles.
+- **Q-057:** Tabela TACO e Open Food Facts, com uma base própria dos produtos lidos pela foto da tabela nutricional. Sem
+  enviar ao Open Food Facts por enquanto.
+- **Q-058:** a exclusão da conta espera **7 dias**, para dar tempo de desfazer, e depois apaga.
+- **Q-059:** as faixas dos workflows de `docs/fluxo/arquitetura.md` passam a valer, com mais uma, **70–79, para a
+  assinatura e o administrador**. Os avisos de falha ficam só na área do administrador (DEC-018).
+
+## DEC-029 — Dados e motor
+
+19/11/2026. Propostas do revisor, aceitas pelo Jean.
+
+- **Q-015 e Q-066:** a sugestão de sal só existe nas condições de `docs/fluxo/motor.md`. De 14 a 17 anos, nunca: só água.
+- **Q-019:** a foto do prato é apagada depois da estimativa.
+- **Q-020:** foto do corpo só para 18 anos ou mais, por iniciativa da pessoa.
+- **Q-021:** o biotipo serve só para o tom da IA, fora das contas.
+- **Q-023:** "sexo usado nos cálculos", com "prefiro não dizer".
+- **Q-024:** a % de gordura é opcional, de exame ou pela fórmula da Marinha. Estimativa de gordura por foto, não.
+- **Q-027:** volta para a meta do dia **50%** das calorias estimadas do treino.
+- **Q-028:** fatores de rotina de **1,2 a 1,4**, corrigidos pelo ajuste da semana.
+- **Q-029:** o ajuste pelo peso começa depois de **3 semanas**, com no máximo **150 kcal por semana**.
+- **Q-030:** o piso de calorias é o **maior** entre 1.200 kcal (feminino) ou 1.500 kcal (masculino) e o gasto em
+  repouso estimado.
+- **Q-031:** a IA só reconhece os itens da foto; a base de alimentos calcula os números.
+- **Q-032:** sim, segunda rodada de pesquisa para conferir os números, incluindo o NASEM 2023 (vira tarefa, DEC-031).
+
+## DEC-028 — A IA e os avisos
+
+19/11/2026. Propostas do revisor, aceitas pelo Jean.
+
+- **Q-046:** a IA faz sozinha só os ajustes pequenos do dia; o resto vira proposta com "Aplicar".
+- **Q-047:** a IA registra o que a pessoa conta na conversa, com "Desfazer".
+- **Q-048:** até **2 avisos por dia para adultos e 1 de 14 a 17**, com silêncio à noite. O "bom dia" vem desligado.
+- **Q-049:** quem some recebe mensagem em 2 e em 5 dias, e silêncio depois de 7.
+- **Q-050:** e-mail para quem some, se a pessoa permitiu. Sem WhatsApp.
+- **Q-052:** o resumo da semana sai no domingo às 19h.
+
+## DEC-027 — Começo e telas
+
+19/11/2026. Propostas do revisor, aceitas pelo Jean.
+
+- **Q-017:** a triagem no começo fica como está.
+- **Q-035:** a conta no fim do começo, pelo código por e-mail. Entrar com Apple ou Google fica desenhado e vai para a
+  entrega 5.
+- **Q-036:** peso obrigatório, com "não sei agora". Sem peso, a IA pergunta no dia seguinte e as metas esperam.
+- **Q-037 e Q-038:** o calendário "aos poucos" e a ação principal que muda com o momento ficam como estão.
+- **Q-039:** a foto passa por "conferir e Salvar". A pergunta do óleo só aparece quando a IA suspeita de fritura ou
+  molho.
+- **Q-041:** o padrão é a tendência do peso; o peso do dia aparece em segundo plano.
+- **Q-042:** só constância semanal, sem contar dias seguidos.
+- **Q-044:** sem GPS. A corrida é registrada depois ou importada.
+- **Q-045:** as seções ficam Hoje, Comida, Treino, Evolução e Você (nomes de trabalho).
+- **Q-062:** a primeira semana é um modelo pronto, calculado no aparelho. Nada sai do aparelho antes da conta.
+- **Q-067:** a ordem das entregas fica como está, com a **assinatura e a área do administrador na entrega 1**.
+
+## DEC-026 — `docs/fluxo/funcionalidades.md`, a lista única
+
+19/11/2026. Pedido do Jean (registrado pelo revisor). `docs/fluxo/funcionalidades.md` é a lista única de tudo o que o
+Boora faz, com a entrega de cada item, no jeito do catálogo da RXSync. Todo PR que acrescenta, tira ou muda uma
+funcionalidade atualiza a lista no mesmo PR.
+
+## DEC-025 — Área do administrador
+
+19/11/2026. Pedido do Jean (registrado pelo revisor). Uma área só do Jean, no jeito da Central da RXSync: pessoas e
+assinaturas, custo de IA por pessoa e no total, falhas dos workflows (o único lugar dos avisos de falha, DEC-018),
+alertas de segurança em número (sem conteúdo de saúde) e os textos fixos de segurança com versão. Desenho em
+`docs/fluxo/administrador.md`. Entra na entrega 1 (DEC-027).
+
+## DEC-024 — Assinatura no esqueleto; de 14 a 17, quem paga é o responsável
+
+19/11/2026. Pedido do Jean (registrado pelo revisor). O esqueleto ganha a assinatura: o teste de 7 dias, os planos
+mensal e anual pelo Asaas, o que acontece no fim do teste, no atraso e no cancelamento, e onde a pessoa vê e muda a
+assinatura (em Você). **De 14 a 17 anos, quem paga é o responsável** (contrato com menor), pela área do responsável
+da DEC-012. Desenho em `docs/fluxo/assinatura.md`. Entra na entrega 1 (DEC-027).
+
+## DEC-023 — Sem página de venda
+
+19/11/2026. Decisão do Jean. O site abre direto no começo do app (`docs/fluxo/entrada.md`). Não há página de venda.
+
+## DEC-022 — Gravidez, doença renal e insulina: aceita, com funções limitadas
+
+19/11/2026. Responde a Q-014. O Boora aceita essas pessoas, com funções limitadas: sem déficit, sem sal, sem proteína
+alta e sempre indicando o médico (`docs/fluxo/motor.md` e `docs/fluxo/ia.md`, seção 7). Decisão do Jean.
+
+## DEC-021 — Ciclo menstrual: opcional, para todas
+
+19/11/2026. Responde a Q-022. O registro do ciclo menstrual existe, é opcional e vale para todas, inclusive de 14 a 17
+anos. De 14 a 17, serve só para explicar disposição e oscilação, e nunca é ligado a meta de peso (nota do revisor).
+Decisão do Jean.
+
+## DEC-020 — Tom: parceiro, ajustável, e a IA se adapta com o tempo
+
+19/11/2026. Responde a Q-051. O tom padrão é **parceiro**. A pessoa pode ajustar, e a IA se adapta a ela com o tempo,
+sem forçar. Junto com a DEC-009 (ajuste pela experiência). Decisão do Jean.
+
+## DEC-019 — Calorias da foto: número com "aprox.", e a faixa ao tocar
+
+19/11/2026. Responde a Q-040. As calorias estimadas pela foto aparecem como número aproximado ("~650 kcal"). A faixa
+("entre 550 e 750") aparece ao tocar no número. Decisão do Jean.
+
+## DEC-018 — Avisos de falha só na área do administrador
+
+19/11/2026. Responde a parte de avisos da Q-059. As falhas dos workflows aparecem **só** na área do administrador
+(DEC-025): sem Telegram e sem e-mail. Decisão do Jean.
+
+## DEC-017 — Sem recurso social
+
+19/11/2026. Responde a Q-007. O Boora não tem recurso social (treinar junto, encontros, ranking). Isso também afasta o
+Boora do app "Boora: amizades pra rolês" (`docs/pesquisa/marca.md`). Decisão do Jean.
+
+## DEC-016 — IA pela OpenAI, como na RXSync
+
+19/11/2026. Responde a Q-055. A IA do Boora (conversa, foto do prato, resumo da semana e avisos) usa a **OpenAI**,
+como a RXSync. A escolha de modelo, a conta de custo e o teste com 50 fotos de comida brasileira entre dois modelos dela
+estão em `docs/pesquisa/tecnico.md` (seções 6 e 8). A OpenAI fica fora do Brasil: é transferência internacional, e
+falta conferir com ela as cláusulas-padrão da ANPD (tarefa do advogado, DEC-031). Substitui a recomendação anterior da
+pesquisa (Claude). Decisão do Jean.
+
+## DEC-015 — O app fica no GitHub Pages
+
+19/11/2026. Responde a Q-053 e confirma a DEC-003. O app continua servido pelo **GitHub Pages**. O risco da regra de
+uso comercial do Pages fica registrado em `docs/pesquisa/tecnico.md` (seção 1), com o caminho de saída (o Dokploy) se um
+dia for preciso. Decisão do Jean.
+
+## DEC-014 — Cobrança pelo Asaas
+
+19/11/2026. Responde a Q-004. A cobrança é pelo **Asaas**, como na RXSync: Pix e cartão recorrente. O desenho está em
+`docs/fluxo/assinatura.md`. Decisão do Jean.
+
+## DEC-013 — Assinatura com teste de 7 dias: R$ 19,90 por mês ou R$ 149,90 por ano
+
+19/11/2026. Responde a Q-003. O Boora é por assinatura, com **teste grátis de 7 dias** e tudo liberado no teste.
+Planos: **R$ 19,90 por mês** ou **R$ 149,90 por ano**. Decisão do Jean.
 
 ## DEC-012 — Idade mínima: 14 anos, com regras próprias de 14 a 17
 
@@ -95,8 +245,8 @@ dele é o `boora`. O servidor é o n8n (webhooks) e o banco é Postgres.
 Postgres e o Adminer. O proxy com HTTPS é o Traefik do próprio Dokploy. O Adminer fica desligado quando não está em
 uso. Falta conferir em que país está a VPS, por causa da LGPD (Q-061).
 
-**Onde o app é servido:** por enquanto, no GitHub Pages. A pesquisa recomenda servir pelo Dokploy, na mesma VPS, a
-partir do próprio repositório `boora` (ver `docs/pesquisa/tecnico.md`). O Jean decide depois (Q-053).
+**Onde o app é servido:** no GitHub Pages (confirmado pela DEC-015). A pesquisa recomendava servir pelo Dokploy,
+na mesma VPS, a partir do próprio repositório `boora` (ver `docs/pesquisa/tecnico.md`).
 
 O detalhe e os riscos estão em `docs/pesquisa/tecnico.md` e o rascunho em `docs/fluxo/arquitetura.md`. Pedido do Jean.
 

@@ -277,16 +277,17 @@ Frase fixa sugerida: "O Boora dá sugestões gerais e estimativas. Não substitu
 
 ## Questões abertas para o Jean
 
-1. **Responsáveis técnicos:** vamos ter um **nutricionista (CRN)** e um **profissional de educação física (CREF)** responsáveis pelos modelos que a IA usa? Na minha leitura, reduz muito o risco com os conselhos.
-2. **Advogado:** consultar advogado de proteção de dados e saúde antes do lançamento? (Recomendo: sim.)
-3. **DPO:** quem será o encarregado? Interno ou serviço externo?
-4. **IA e servidor:** qual provedor de IA e em que país? Ele assina as cláusulas-padrão da ANPD? O Postgres e o n8n ficam no Brasil?
-5. ~~**Idade:** confirmamos 18+?~~ Respondida: 14 anos, com o modo adolescente (DEC-012). Seguem abertos o método de aferição (Q-064) e o alcance do vínculo com o responsável (Q-065).
-6. **Fotos de corpo:** entram na v1 ou ficam de fora?
-7. **Gravidez, doença renal, insulina:** o app aceita esses usuários com funções limitadas ou recusa?
-8. **Sal e água:** limitar "ajuste de sal" só a informação geral?
-9. **Vigência do código do CFN (Res. 856/2026):** confirmar a data e ler a seção de IA no texto oficial.
-10. **PL 2338/2023:** acompanhar. Se aprovado, saúde pode ser "alto risco" e trazer novas obrigações.
+1. ~~Responsáveis técnicos~~ → vai ter profissionais, sem o desenho depender deles (DEC-011).
+2. **Advogado** → tarefa (DEC-031, Q-006).
+3. **DPO** → tarefa do advogado (DEC-031, Q-013).
+4. ~~IA e servidor~~ → OpenAI (DEC-016) e Dokploy na VPS (DEC-003). Cláusulas-padrão com a OpenAI e país da VPS: tarefas (DEC-031).
+5. ~~Idade~~ → 14 anos, com o modo adolescente (DEC-012). Aferição e vínculo: tarefas do advogado (Q-064, Q-065).
+6. ~~Fotos de corpo~~ → só para 18 ou mais, por iniciativa da pessoa (DEC-029).
+7. ~~Gravidez, doença renal, insulina~~ → aceita, com funções limitadas (DEC-022).
+8. ~~Sal e água~~ → sal só nas condições do motor; nunca de 14 a 17 (DEC-029).
+9. **Res. CFN 856/2026** e 10. **PL 2338/2023** → tarefa do advogado (DEC-031, Q-018).
+
+Nenhuma decisão de produto em aberto; o resto é tarefa.
 
 ---
 
