@@ -137,8 +137,8 @@ esqueleto completo (DEC-010). Sem visual (ver [LEIA-ME.md](LEIA-ME.md)).
 | --- | --- | --- | --- | --- | --- | --- |
 | 11.01 | Modo adolescente | Sem perda de peso, déficit, peso-alvo, foto do corpo nem sal; configuração mais protetiva | entrada; motor.md; ia.md | adolescente | 1 | DEC-012 |
 | 11.02 | Equações de energia para adolescentes | NASEM 2023, sem Mifflin-St Jeor | motor.md, peças 1 e 2 | rotina | 1 | DEC-012 |
-| 11.03 | Convite ao responsável | De 14 a 16; até confirmar, a IA, as fotos e os avisos ficam fechados | entrada, passo 15; workflow 15 | adolescente, responsável | 1 | DEC-012 |
-| 11.04 | Área do responsável | Vínculo, configurações, consentimentos, avisos, tempo de uso, encerrar | R a R5 | responsável | 1 | DEC-012 |
+| 11.03 | Convite ao responsável | De 14 a 17; até confirmar, a IA, as fotos e os avisos ficam fechados | entrada, passo 15; workflow 15 | adolescente, responsável | 1 | DEC-012, DEC-035 |
+| 11.04 | Área do responsável | A mesma de 14 a 17: vínculo, configurações, consentimentos, avisos, tempo de uso, assinatura, encerrar | R a R6 | responsável | 1 | DEC-012, DEC-035 |
 | 11.05 | Responsável na conta | Quem é, o estado do vínculo, "Compartilhar com o responsável" | V12 | adolescente | 1 | DEC-012 |
 | 11.06 | Aos 18 anos | Avisa os dois, encerra o vínculo, oferece rever os objetivos e assumir a assinatura | entrada; [assinatura.md](assinatura.md) | adolescente, responsável | 1 | DEC-012, DEC-024 |
 
@@ -146,14 +146,14 @@ esqueleto completo (DEC-010). Sem visual (ver [LEIA-ME.md](LEIA-ME.md)).
 
 | # | Funcionalidade | O que faz | Onde | Quem | Entrega | DEC |
 | --- | --- | --- | --- | --- | --- | --- |
-| 12.01 | Teste de 7 dias | Tudo liberado; avisos nos dias 5 e 7 | assinatura.md; workflow 71 | pessoa, adolescente | 1 | DEC-013 |
+| 12.01 | Teste de 7 dias | Sem cartão, tudo liberado; avisos nos dias 5 e 7 | assinatura.md; workflow 71 | pessoa, adolescente | 1 | DEC-013, DEC-032 |
 | 12.02 | Assinar | Mensal (R$ 19,90) ou anual (R$ 149,90); Pix ou cartão, pagos no Asaas | V13; workflow 70 | pessoa | 1 | DEC-013, DEC-014 |
 | 12.03 | O responsável paga | De 14 a 17; o adolescente nunca vê o pagamento | R6; workflow 70 | responsável | 1 | DEC-024 |
 | 12.04 | Atraso | 7 dias funcionando, avisos, depois pausa; volta ao pagar | assinatura.md; workflows 70 e 71 | pessoa, responsável | 1 | DEC-014 |
-| 12.05 | Cancelar | Vale até o fim do período pago; sem pressão para ficar | V13; workflow 70 | pessoa, responsável | 1 | DEC-013 |
+| 12.05 | Cancelar | Vale até o fim do período pago; sem pressão para ficar; devolução inteira só nos 7 dias de arrependimento | V13; workflow 70 | pessoa, responsável | 1 | DEC-013, DEC-034 |
 | 12.06 | Trocar de plano ou de forma | Plano no próximo ciclo; forma pela página do Asaas | V13; workflow 70 | pessoa, responsável | 1 | DEC-014 |
 | 12.07 | Pagamentos e recibos | A lista com o recibo do Asaas | V13 | pessoa, responsável | 1 | DEC-014 |
-| 12.08 | Conta pausada | Só para ver, baixar e excluir; os dados ficam 90 dias (proposta, Q-069) | assinatura.md; workflow 71 | pessoa, adolescente | 1 | DEC-013 |
+| 12.08 | Conta pausada | Só para ver, baixar e excluir; os dados ficam 90 dias, com e-mails 30 e 7 dias antes | assinatura.md; workflow 71 | pessoa, adolescente | 1 | DEC-033 |
 
 ## 13. Administrador
 
@@ -193,5 +193,4 @@ esqueleto completo (DEC-010). Sem visual (ver [LEIA-ME.md](LEIA-ME.md)).
 
 ## Questões abertas para o Jean
 
-Nenhuma decisão de produto nova aqui. As questões da assinatura (Q-068 a Q-071) estão em
-[assinatura.md](assinatura.md).
+Nenhuma. As questões de produto da Fase 1 estão zeradas (DEC-032 a DEC-035).
