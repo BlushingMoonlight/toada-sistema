@@ -4,7 +4,8 @@ Consultado em 19/11/2026.
 
 ## Resumo
 
-- O desenho funciona: site estático no GitHub Pages, n8n como API (webhooks), Postgres como banco. Ponha a API num subdomínio do mesmo domínio do app (ex.: `api.seudominio`).
+- O desenho funciona: site estático, n8n como API (webhooks), Postgres como banco. Ponha a API num subdomínio do mesmo domínio do app (ex.: `api.seudominio`).
+- **Decidido depois desta pesquisa (DEC-003):** o n8n, o Postgres e o Adminer ficam na VPS do Jean na Hostinger, com o **Dokploy**; o proxy com HTTPS é o Traefik do Dokploy. Onde servir o app (GitHub Pages ou Dokploy) fica para o Jean decidir (Q-053); a recomendação está na seção 1.
 - A regra do GitHub Pages pode ser um problema para um produto pago. Os limites (1 GB, 100 GB/mês) são confirmados. A proibição de "SaaS comercial" não foi confirmada hoje.
 - O n8n pode ser o "motor" por trás do app, segundo o FAQ da licença. O usuário nunca pode ver o n8n. Use a hospedagem própria com fila (queue mode) quando crescer.
 - Entrada: **código de 6 dígitos por e-mail** digitado no app. O link mágico abre no Safari, fora do app instalado. Passkey fica para depois.
@@ -27,13 +28,35 @@ Consultado em 19/11/2026.
 iPhone/iPad (app na Tela de Início)
    │  HTTPS, fetch() com Authorization: Bearer <token>
    ▼
-app.seudominio  ── GitHub Pages (HTML/JS/CSS, service worker)
-api.seudominio  ── proxy reverso (Caddy/Nginx) → n8n (webhooks)
+app.seudominio  ── GitHub Pages ou Dokploy (HTML/JS/CSS, service worker)
+api.seudominio  ── Traefik do Dokploy (HTTPS) → n8n (webhooks)
                                          │
                                          ├── Postgres (dados)
                                          ├── IA (Claude / outros)
                                          └── Open Food Facts, e-mail, push
 ```
+
+### Decidido (DEC-003)
+
+- **Servidor:** a VPS do Jean na Hostinger, com o Dokploy. Um projeto do Boora com o n8n, o Postgres e o Adminer. O
+  proxy com HTTPS é o **Traefik** do Dokploy (não Caddy nem Nginx). O **Adminer fica desligado** quando não está em uso:
+  ele dá acesso direto ao banco com dados de saúde.
+- **Ligação com o GitHub (DEC-005):** a cópia diária dos workflows para `n8n/` e a publicação no Merge, igual à RXSync.
+- Falta conferir em que país fica a VPS (LGPD; Q-061).
+
+### Onde servir o app: três opções (recomendação; o Jean decide, Q-053)
+
+| Opção | Como | A favor | Contra |
+| --- | --- | --- | --- |
+| A. GitHub Pages | Como hoje | Grátis, nada para manter | A regra de uso comercial (abaixo); `app.` e `api.` em servidores diferentes |
+| B. Sair do Pages na Fase 3 | Cloudflare Pages, Netlify ou outro | Adia a decisão | Mais um serviço para cuidar |
+| **C. Dokploy (recomendada)** | O Dokploy publica o site a partir do próprio repositório `boora`, num container estático na mesma VPS, a cada push na `main` | Resolve a regra de uso comercial; `app.` e `api.` no mesmo servidor e no mesmo IP (ver a sessão, seção 2); um lugar só para cuidar | A VPS vira ponto único de falha: se ela cair, o app e a API caem juntos (o que já acontece com a API) |
+
+Na opção C, o repositório `boora` continua público e no GitHub; só muda quem publica.
+
+**Por que o mesmo IP importa (conhecimento prévio, não reconferido):** desde o Safari 16.4, um cookie gravado por um
+servidor com IP diferente do site principal pode ter a validade cortada para 7 dias (proteção contra "IP cloaking" do
+ITP). Com `app.` e `api.` no mesmo servidor, o cookie de sessão HttpOnly volta a ser uma opção estável.
 
 ### Fatos
 
@@ -115,6 +138,9 @@ api.seudominio  ── proxy reverso (Caddy/Nginx) → n8n (webhooks)
 - **WhatsApp (API oficial) no Brasil, em USD por mensagem:** marketing US$ 0,0625. Utilidade, autenticação e serviço US$ 0,0068. Fontes de terceiros citam a tabela "List rates in USD" da Meta. ([Vectalk, 29/10/2026](https://vectalk.com.br/blog/en/whatsapp-api-pricing-brazil/), [Blueticks](https://blueticks.co/blog/whatsapp-business-api-pricing-2026)) — **não confirmado na Meta**.
 - **WhatsApp — regras:** fora da janela de 24 h desde a última mensagem do usuário, a empresa só pode mandar modelo aprovado (conhecimento prévio, não reconferido). Uma fonte diz que, desde 01/10/2026, respostas livres dentro da janela são cobradas como "serviço", com 1.000 grátis por número por mês ([Vectalk](https://vectalk.com.br/blog/en/whatsapp-api-pricing-brazil/)) — **não confirmado**.
 - **WhatsApp — política para IA:** pelo que conheço (não reconferido), a Meta restringiu em 2026 assistentes de IA de uso geral na API Business. Um treinador de IA focado num tema talvez seja aceito. **Não confirmado.**
+- **Web Push a partir do n8n:** mandar um push exige assinar o pedido com chaves **VAPID** e cifrar o conteúdo
+  (RFC 8291). A RXSync já faz isso a partir do n8n (tabelas `central_push` e `painel_push`, e
+  `scripts/vapid_teste.mjs` no `rxsync-sistema`); serve de referência para o workflow de envio do Boora.
 - **Telegram:** a Bot API é grátis. O bot só pode escrever depois que o usuário inicia a conversa (conhecimento prévio, não reconferido).
 
 ### Comparação
@@ -319,7 +345,10 @@ Com cache: 80% da entrada da conversa e 3.000 tokens das proativas lidos do cach
 | Caro | Sonnet 5.5 em tudo, com cache | **3,05** |
 | Caro sem cache | Sonnet 5.5 em tudo | 6,53 |
 
-Preços da Anthropic consultados em 19/11/2026 ([preços](https://platform.claude.com/docs/en/about-claude/pricing)). Preços da OpenAI segundo o [anúncio do GPT-5.4 mini/nano](https://openai.com/index/introducing-gpt-5-4-mini-and-nano/).
+Preços da Anthropic consultados em 19/11/2026 ([preços](https://platform.claude.com/docs/en/about-claude/pricing)) e
+conferidos pelo Claude Code na tabela de referência de preços da Anthropic que ele usa, atualizada em 03/11/2026
+(Haiku 5.5: US$ 0,10 / 0,50 até 100 mil tokens, US$ 0,50 / 2,50 acima; Sonnet 5.5: US$ 2 / 10; Haiku 4.5: US$ 1 / 5).
+Não deu para tirar um print da página: o acesso direto a ela estava bloqueado pela rede desta sessão. Preços da OpenAI segundo o [anúncio do GPT-5.4 mini/nano](https://openai.com/index/introducing-gpt-5-4-mini-and-nano/).
 
 ### Efeito do cache de prompt — fatos
 
@@ -340,17 +369,18 @@ Preços da Anthropic consultados em 19/11/2026 ([preços](https://platform.claud
 
 **Fase 2 (primeira versão com usuários de teste):**
 
-1. Domínio próprio: `app.` no GitHub Pages e `api.` num servidor com n8n próprio + Postgres + proxy com HTTPS.
+1. Domínio próprio: `api.` no Dokploy da VPS (n8n + Postgres, Traefik com HTTPS; DEC-003) e `app.` no GitHub Pages ou, como recomendado, no próprio Dokploy (Q-053).
 2. Entrada por código de 6 dígitos por e-mail. Token opaco no app, hash no banco.
 3. Um fluxo "porteiro" no n8n valida o token em toda chamada. CORS restrito ao domínio do app.
 4. Código de barras: `barcode-detector` + Open Food Facts + campo para digitar o número.
 5. Foto do prato: Claude Haiku 5.5, em dois passos (a IA sugere, o usuário confirma), com porções em medida caseira e TACO para os gramas. Não guardar a foto.
-6. Notificação: Web Push no app instalado, com e-mail de reserva.
+6. Notificação: Web Push no app instalado (VAPID e cifragem, como na RXSync), com e-mail de reserva.
 7. Medir: latência do n8n, taxa de confirmação das fotos e custo real por usuário (a resposta da API traz os tokens usados).
+8. Ligação do n8n com o GitHub (DEC-005) antes do primeiro workflow.
 
 **Fase 3 (abrir para mais gente):**
 
-1. Rever o GitHub Pages se o app for pago (Cloudflare Pages, Netlify ou o mesmo servidor).
+1. Se o app ainda estiver no GitHub Pages e for pago: mudar para o Dokploy (opção C da seção 1).
 2. n8n em queue mode. Avaliar mover a rota mais usada (registro rápido) para um serviço pequeno fora do n8n, se a latência incomodar.
 3. Strava (OAuth + webhooks) depois de ler o acordo atual. Atalho do iPhone para o Apple Saúde.
 4. Passkey como opção extra.
@@ -361,9 +391,10 @@ Preços da Anthropic consultados em 19/11/2026 ([preços](https://platform.claud
 
 ## Questões abertas para o Jean
 
-1. O Boora vai ser pago? Se for, aceita sair do GitHub Pages?
+1. Onde servir o app: GitHub Pages ou Dokploy (recomendado)? (Q-053)
 2. Já tem domínio próprio? (Ele é necessário para a sessão funcionar bem.)
-3. O n8n vai rodar num servidor seu (VPS) ou no n8n Cloud? O Cloud cobra por execução e encarece rápido.
+3. ~~O n8n vai rodar num servidor seu ou no n8n Cloud?~~ Respondida: Dokploy na VPS da Hostinger (DEC-003). Falta saber
+   em que país fica a VPS (Q-061).
 4. Aceita não guardar as fotos dos pratos?
 5. Qual a tolerância a erro nas calorias? Prefere mostrar faixa ("450–650 kcal") ou número?
 6. O usuário vai aceitar confirmar os itens da foto (um toque a mais)?
