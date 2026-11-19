@@ -1,0 +1,280 @@
+# Árvore: seções, telas e ações
+
+Escrito em 19/11/2026. Sem visual (ver [LEIA-ME.md](LEIA-ME.md)): aqui está **o que** existe e **onde**, não **como**
+aparece. Os nomes dos dados vêm de [dados.md](dados.md). Esta árvore serve às três direções de design de
+[design.md](../pesquisa/design.md); o que muda entre elas é o jeito de mostrar, não as telas.
+
+## As regras da árvore
+
+1. **Cinco seções no primeiro nível:** Hoje, Comida, Treino, Evolução e Você. Trocar de seção é 1 toque, de qualquer
+   tela.
+2. **O personal está a 1 toque de qualquer tela** ("Falar com o personal"). A conversa não é uma seção: ela acompanha
+   a pessoa. Quando a conversa é aberta de uma tela, o personal sabe de onde ela veio ("você estava vendo o almoço").
+3. **Uma ação principal por tela.** O resto é secundário.
+4. **No máximo 2 níveis abaixo da seção** até qualquer tela (seção › lista ou índice › item). As telas de passo de
+   uma mesma ação (o treino em andamento e o fim do treino; o resultado da foto) não contam como nível.
+5. **O que é de todo dia fica a 1 ou 2 toques do Início.** O raro fica em Você, perto do que ele afeta.
+6. **O perigoso fica no fim e separado** (excluir conta, apagar dados), nunca ao lado da ação principal.
+7. **Sempre dá para voltar** à tela de cima sem depender do navegador.
+
+## A árvore
+
+```mermaid
+flowchart TD
+    H["Hoje (início)"]
+    P(["Conversa com o personal<br/>1 toque de qualquer tela"])
+    C["Comida"]
+    T["Treino"]
+    E["Evolução"]
+    V["Você"]
+
+    H --- C
+    H --- T
+    H --- E
+    H --- V
+    H -.-> P
+
+    C --> C2["Registrar refeição<br/>(foto, código, buscar, repetir, escrever)"]
+    C2 --> C3["O que foi entendido<br/>(resultado da foto)"]
+    C2 --> C4["Produto do código"]
+    C --> C6["Refeição"]
+    C --> C7["Água e sal do dia"]
+    C --> C8["Metas do dia"]
+
+    T --> T2["Treino de hoje"]
+    T2 --> T3["Treino em andamento"]
+    T3 --> T4["Fim do treino"]
+    T --> T5["Corrida, caminhada ou bike de hoje"]
+    T --> T6["Registrar atividade"]
+    T --> T7["Histórico"]
+    T --> T8["Exercício"]
+    T --> T9["Plano da semana"]
+
+    E --> E2["Peso e medidas"]
+    E --> E3["Força"]
+    E --> E4["Corrida e bike"]
+    E --> E5["Resumos da semana"]
+
+    V --> V2["Corpo"]
+    V --> V3["Objetivos"]
+    V --> V4["Comida: restrições e escolhas"]
+    V --> V5["Treino: local, equipamentos, dias"]
+    V --> V6["Saúde e segurança"]
+    V --> V7["O que o personal sabe"]
+    V --> V8["Avisos"]
+    V --> V9["Integrações"]
+    V --> V10["Privacidade e dados"]
+    V10 --> V11["Excluir conta"]
+```
+
+## As telas
+
+Cada tela tem: para que serve, **a ação principal**, o que mostra (na ordem: o que precisa da pessoa, depois o
+conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e **a quantos toques fica do Início**.
+
+### Hoje (H) — 0 toques
+
+- **Para que serve:** saber o que fazer hoje e fazer o próximo passo.
+- **Ação principal:** o próximo passo do dia, que muda com o momento: "Começar o treino" em dia de treino ainda não
+  feito, perto do horário de treinar; nos outros momentos, "Registrar refeição".
+- **Ações rápidas (até 3):** "Registrar refeição" (quando não for a principal), "+ água" (um toque registra o
+  `recipiente_padrao`), "Falar com o personal".
+- **O que mostra, nesta ordem:**
+  1. o que espera a pessoa, uma coisa por vez: uma `proposta` do personal para confirmar, a pergunta do dia ([entrada.md](entrada.md)),
+     ou um `alerta_seguranca`;
+  2. a mensagem do personal para hoje (uma ou duas frases: o que importa hoje e por quê);
+  3. o treino de hoje (o que é, quanto tempo) ou "descanso";
+  4. comida de hoje: calorias e proteína consumidas e a meta;
+  5. água de hoje e a meta (com o motivo, quando a meta subiu: "dia de corrida", "calor");
+  6. de manhã, a pergunta opcional de sono e disposição.
+- **Dados:** `plano_*`, `consumo_dia`, `meta_*`, `registro_agua`, `mensagem`, `proposta`, `alerta_seguranca`.
+- **Vai para:** Treino de hoje (T2 ou T5), Registrar refeição (C2), conversa (P), Comida (C), Água (C7).
+
+### Conversa com o personal (P) — 1 toque de qualquer tela
+
+- **Para que serve:** perguntar, contar, pedir mudança, receber as propostas.
+- **Ação principal:** escrever (ou falar) uma mensagem.
+- **O que mostra:** a conversa, da mais antiga para a mais nova; as `proposta` pendentes ficam na conversa com
+  "Aplicar" e "Agora não", e o "por quê" junto; o personal pode mostrar um resumo (o dia, a semana) dentro da conversa.
+- **Dados:** `mensagem`, `proposta`, `memoria` e o contexto de [ia.md](ia.md).
+- **Vai para:** qualquer tela que o personal citar ("abre o treino de hoje"), voltando para a conversa.
+- **Registrar pela conversa:** a pessoa pode escrever "comi um pão com ovo" ou "corri 5 km em 30 min" e o personal
+  registra (com "Desfazer").
+
+### Comida (C) — 1 toque
+
+- **Para que serve:** ver e mudar o que foi comido no dia.
+- **Ação principal:** "Registrar refeição".
+- **O que mostra:** o dia escolhido (hoje por padrão; ir para outro dia); as refeições do dia com as calorias de cada
+  uma; o total do dia contra as metas (calorias, proteína, carboidrato, gordura); água e sal do dia.
+- **Dados:** `refeicao`, `item_refeicao`, `consumo_dia`, `meta_*`, `registro_agua`, `sodio_dia`.
+- **Vai para:** C2, C6, C7, C8.
+
+#### Registrar refeição (C2) — 1 toque do Início (ação rápida) ou 2 pela seção
+
+- **Para que serve:** registrar uma refeição do jeito mais rápido.
+- **Ação principal:** tirar a foto (a câmera já abre aqui).
+- **Os outros jeitos, na mesma tela:** ler código de barras, buscar um alimento, repetir uma refeição recente
+  (`alimentos_frequentes`), escrever ou falar.
+- **Qual refeição:** sugerida pela hora (café, almoço, lanche, jantar), e dá para trocar.
+- **Vai para:** C3 (foto), C4 (código), lista de busca (dentro de C2), Comida (repetir salva direto, com "Desfazer").
+
+#### O que foi entendido (C3) — 2 toques do Início
+
+- **Para que serve:** conferir o que a IA viu na foto.
+- **Ação principal:** "Salvar" (já marcado como pronto; a pessoa só confere).
+- **O que mostra:** os itens que a IA viu, com a quantidade em medida caseira (colher, unidade, concha) e as calorias de
+  cada; o total; a `confianca_estimativa`; quando a IA suspeita de gordura escondida (fritura, molho), uma pergunta de
+  um toque ("teve óleo ou manteiga?").
+- **Ações:** mudar a quantidade de um item, trocar um item, tirar ou acrescentar.
+- **Dados:** foto → IA de visão → base de alimentos (ver [motor.md](motor.md)).
+- **Vai para:** Comida, ou de volta ao Início se veio de lá.
+
+#### Produto do código (C4) — 3 toques do Início
+
+- **Para que serve:** registrar um produto embalado.
+- **Ação principal:** "Salvar" com a porção.
+- **O que mostra:** o nome do produto, a tabela por porção e a porção sugerida (a última que a pessoa usou ou a do
+  rótulo). Se o código não for encontrado: tirar foto da tabela nutricional (a IA lê) ou buscar pelo nome.
+- **Dados:** Open Food Facts e a base própria (ver [tecnico.md](../pesquisa/tecnico.md)).
+
+#### Refeição (C6) — 2 toques
+
+- Ver e mudar uma refeição registrada. **Ação principal:** "Salvar". No fim e separado: "Apagar refeição" (com
+  "Desfazer").
+
+#### Água e sal do dia (C7) — 2 toques
+
+- **Para que serve:** ver a água do dia, mudar um registro, entender a meta.
+- **Ação principal:** "+ água" (`recipiente_padrao`); outra quantidade a um toque a mais.
+- **O que mostra:** quanto bebeu e a meta; por que a meta é essa hoje (base + treino + calor); o sódio estimado do
+  dia (sempre como estimativa); a `sugestao_sal`, quando houver; os registros do dia, para corrigir.
+
+#### Metas do dia (C8) — 2 toques
+
+- **Para que serve:** ver e mudar as metas de comida e de água.
+- **Ação principal:** "Mudar meta".
+- **O que mostra:** cada meta, de onde veio ("estimado pela sua altura, peso, idade e treinos") e a última mudança
+  (`historico_metas`). Mudar uma meta pede confirmação, e o personal explica o efeito; abaixo do limite seguro de
+  [ciencia.md](../pesquisa/ciencia.md), não aceita e diz por quê.
+
+### Treino (T) — 1 toque
+
+- **Para que serve:** ver a semana de treino e começar o de hoje.
+- **Ação principal:** "Começar o treino de hoje" (ou "Registrar atividade" em dia sem plano).
+- **O que mostra:** os dias da semana, cada um com o que está planejado e o que foi feito; a constância da semana.
+- **Dados:** `plano_musculacao`, `plano_corrida`, `plano_bike`, `sessao_treino`, `atividade_*`.
+- **Vai para:** T2, T5, T6, T7, T9.
+
+#### Treino de hoje, musculação (T2) — 1 toque do Início (ação principal) ou 2 pela seção
+
+- **Para que serve:** saber o que vai fazer e começar.
+- **Ação principal:** "Começar".
+- **O que mostra:** os exercícios na ordem, com séries, repetições e carga sugerida; o tempo estimado; antes de
+  começar, a pergunta opcional "como você está?" (`disposicao`, `dor_muscular`, `dor_alerta`). Com disposição baixa ou
+  dor, o personal propõe uma versão mais leve.
+- **Ações:** trocar um exercício (por um substituto do catálogo), mudar a ordem, encurtar o treino.
+
+#### Treino em andamento (T3) — tela de uso
+
+- **Para que serve:** fazer o treino sem pensar.
+- **Ação principal:** "Feita" na série atual, já com a carga e as repetições sugeridas (um toque quando foi como o
+  sugerido).
+- **O que mostra:** o exercício atual, a série atual, o que fez da última vez neste exercício, o descanso contando
+  depois de "Feita", o próximo exercício.
+- **Ações:** mudar carga ou repetições antes de "Feita"; dizer quanto ainda dava (opcional); pular a série; trocar o
+  exercício; "Senti dor" (leva a `dor_alerta`, ver [ia.md](ia.md)); terminar o treino.
+- **Toques por série:** 1 (como sugerido) ou 2 a 3 (com ajuste).
+
+#### Fim do treino (T4)
+
+- **Ação principal:** "Salvar".
+- **O que mostra:** duração, séries feitas, recordes do dia, a pergunta "como foi?" (1 a 5) e um espaço para observação.
+
+#### Corrida, caminhada ou bike de hoje (T5) — 1 ou 2 toques
+
+- **Para que serve:** saber o que fazer e se preparar.
+- **Ação principal:** "Registrar como foi" (depois da atividade). O Boora não grava o percurso: a pessoa usa o
+  relógio, o Strava ou o celular, e registra aqui ou importa (ver [tecnico.md](../pesquisa/tecnico.md)).
+- **O que mostra:** o que fazer (tipo, distância ou tempo, ritmo ou intensidade); o preparo do dia: água antes,
+  `sugestao_sal` quando faz sentido, o que comer antes; o clima, quando for relevante.
+
+#### Registrar atividade (T6) — 2 toques
+
+- **Ação principal:** "Salvar".
+- **O que pede:** tipo (corrida, caminhada, bike, outra), distância, tempo, esforço (1 a 10). O resto (subida,
+  frequência cardíaca) é opcional. Uma atividade importada já vem preenchida e só pede confirmação.
+
+#### Histórico (T7), Exercício (T8) e Plano da semana (T9) — 2 toques
+
+- **Histórico:** todas as sessões e atividades, da mais nova para a mais antiga. Ação principal: abrir uma.
+- **Exercício:** como fazer, os músculos, o histórico de cargas e o recorde. Ação principal: "Ver como fazer".
+- **Plano da semana:** a divisão, os dias, os horários. Ação principal: "Pedir mudança ao personal" (a mudança vira
+  uma `proposta`). Mudar o dia de um treino é direto (sem proposta).
+
+### Evolução (E) — 1 toque
+
+- **Para que serve:** ver que está andando.
+- **Ação principal:** "Registrar peso".
+- **O que mostra, nesta ordem:** o resumo da semana do personal (`resumo_semana`); constância (dias com treino na
+  semana e no mês); peso pela tendência (o peso do dia em segundo plano); força (recordes recentes); corrida e bike
+  (volume da semana); `marcos`.
+- **Vai para:** E2, E3, E4, E5.
+
+#### Peso e medidas (E2), Força (E3), Corrida e bike (E4), Resumos da semana (E5) — 2 toques
+
+- **Peso e medidas:** a tendência ao longo do tempo, as pesagens e as medidas (cintura e as outras), a gordura estimada
+  (sempre marcada como estimativa). Ação principal: "Registrar peso" ou "Registrar medida".
+- **Força:** por exercício, a carga ao longo do tempo e a carga máxima estimada. Ação principal: abrir um exercício (T8).
+- **Corrida e bike:** volume por semana, ritmo ou velocidade, a maior distância. Ação principal: abrir uma atividade.
+- **Resumos da semana:** todos os resumos, da semana mais nova para a mais antiga. Ação principal: abrir um resumo.
+
+### Você (V) — 1 toque
+
+- **Para que serve:** ver e mudar tudo o que o Boora sabe e como ele se comporta.
+- **Ação principal:** nenhuma ação única; é um índice. Cada linha mostra o estado ("3 restrições", "Avisos: até 2 por
+  dia").
+- **O que mostra, nesta ordem:** Corpo; Objetivos; Comida; Treino; Saúde e segurança; O que o personal sabe; Avisos;
+  Integrações; Privacidade e dados; e, por último, sair da conta.
+
+| Tela | Ação principal | O que tem | Toques |
+| --- | --- | --- | --- |
+| Corpo (V2) | "Salvar" | altura, peso, medidas, `sexo_calculo`, `gordura_informada`, `biotipo` | 2 |
+| Objetivos (V3) | "Mudar objetivo" | `objetivo`, `modalidades`, `peso_alvo`, `ritmo`, `evento_alvo`, `motivo`. Mudar o objetivo refaz metas e planos e mostra o antes e o depois para confirmar | 2 |
+| Comida (V4) | "Salvar" | `restricoes`, `escolhas_alimentares`, `nao_gosta`, `suplementos`, `recipiente_padrao` | 2 |
+| Treino (V5) | "Salvar" | `local_treino`, `equipamentos`, `dias_treino`, `dias_horarios_treino`, `tempo_por_treino`, `experiencia` | 2 |
+| Saúde e segurança (V6) | "Salvar" | `triagem_seguranca`, `gestacao`, `condicoes_saude`, `medicamentos_relevantes`, `lesoes_dores`, e o estado do `alerta_seguranca` | 2 |
+| O que o personal sabe (V7) | "Apagar" (em cada item) | a `memoria`, item por item, com a data; apagar um item ou tudo | 2 |
+| Avisos (V8) | "Salvar" | `canal_aviso`, `limite_avisos`, horários de silêncio (de `horario_dormir` a `horario_acordar`), quais tipos de aviso receber | 2 |
+| Integrações (V9) | "Conectar" | Strava, Atalhos do iPhone; o que cada uma traz; desconectar | 2 |
+| Privacidade e dados (V10) | "Baixar meus dados" | os `consentimentos` (e retirar cada um), o que é guardado e onde; no fim e separado, "Excluir conta" | 2 |
+| Excluir conta (V11) | "Excluir conta e dados" | o que será apagado, quando, e o que não dá para desfazer; confirmação escrevendo uma palavra | 3 |
+
+## Resumo dos toques (do Início)
+
+| O que | Frequência | Toques |
+| --- | --- | --- |
+| Registrar água | Várias vezes por dia | 1 |
+| Falar com o personal | Todo dia | 1 |
+| Registrar refeição por foto | Todo dia | 3: abrir, foto, salvar (+1 se houver a pergunta do óleo) |
+| Repetir uma refeição recente | Todo dia | 2: abrir, escolher (salva direto, com "Desfazer") |
+| Começar o treino de hoje | Dia de treino | 1 a 2 |
+| Uma série como sugerida | No treino | 1 |
+| Registrar refeição por código | Toda semana | 3 a 4 |
+| Registrar corrida ou pedal | Dia de treino | 3 a 5 (com digitação) |
+| Registrar peso | Toda semana | 2 a 3 |
+| Ver a evolução da semana | Toda semana | 1 |
+| Mudar uma meta | Raro | 3 a 4 |
+| Mudar de objetivo | Raro | 3 a 4 |
+| Excluir conta | Raro | 5 |
+
+## Questões abertas para o Jean
+
+1. **A conversa como seção ou como companhia?** A proposta é a conversa a 1 toque de qualquer tela, sem ser seção.
+   A outra opção (direção "Conversa primeiro" de [design.md](../pesquisa/design.md)) é a conversa ser o próprio Início.
+2. **A ação principal do Início muda com o momento** (treino ou refeição). Está bom, ou prefere uma ação fixa?
+3. **Foto salva sozinha?** A proposta é a pessoa só conferir e tocar "Salvar". A alternativa é salvar direto, com
+   "Desfazer" (1 toque a menos, mais erros passando).
+4. **O Boora grava corrida com GPS?** A proposta é não gravar (o site no iPhone não grava bem com a tela apagada) e
+   registrar depois ou importar. Ver [tecnico.md](../pesquisa/tecnico.md).
+5. **Nomes das seções:** Hoje, Comida, Treino, Evolução, Você. São nomes de trabalho; o texto final é da Fase 2.
