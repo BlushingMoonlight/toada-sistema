@@ -3,7 +3,33 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-032**.
+Próximo número livre: **DEC-036**.
+
+## DEC-035 — Aos 17, o responsável tem a mesma área de 14 a 16: o vínculo vale de 14 a 17
+
+19/11/2026. Responde a Q-071, **diferente da proposta** (que era o responsável só como quem paga). O vínculo com o
+responsável vale **de 14 a 17 anos**: aos 17, o responsável tem a mesma área de 14 a 16 (vê e muda as configurações,
+os consentimentos, os avisos e o tempo de uso, e pode excluir a conta) e paga a assinatura (DEC-024). Até o
+responsável confirmar, aos 17 valem as mesmas travas de 14 a 16: a conversa com a IA, as fotos e os avisos ficam
+fechados, e os dados não sobem ao servidor. Muda a DEC-012 na parte do vínculo ("contas de até 16 anos"), que passa a
+ser de 14 a 17. Decisão do Jean.
+
+## DEC-034 — Devolução só nos 7 dias de arrependimento
+
+19/11/2026. Responde a Q-070. O valor pago é devolvido por inteiro se a pessoa desistir **dentro dos 7 dias** da
+primeira cobrança (CDC, art. 49). Depois disso, o plano anual vale até o fim do ano pago, **sem devolução
+proporcional**. Confirmar o texto com o advogado (tarefa Q-006). Decisão do Jean.
+
+## DEC-033 — Conta pausada guarda os dados por 90 dias
+
+19/11/2026. Responde a Q-069. Quem não paga depois do teste, ou cancela, fica com a conta **pausada**: vê tudo, baixa
+e apaga os dados, mas não registra nada nem conversa com a IA. Os dados ficam **90 dias** e depois são apagados, com
+um e-mail **30 dias** e outro **7 dias** antes. Decisão do Jean.
+
+## DEC-032 — Teste sem cartão
+
+19/11/2026. Responde a Q-068. O teste de 7 dias começa **sem cartão**; a pessoa escolhe o plano e paga no fim do
+teste. Decisão do Jean.
 
 ## DEC-031 — O que não é decisão de produto vira tarefa, fora do esqueleto
 
@@ -165,7 +191,7 @@ guarda nada. De **14 a 17 anos**, a conta fica no **modo adolescente**:
 - tom e avisos adequados à idade: menos avisos, silêncio à noite mais longo, nada sobre corpo ou peso nas mensagens;
 - **ECA Digital** (Lei 15.211/2025 e Decreto 12.880/2026): a configuração padrão é a mais protetiva; há ferramentas
   de supervisão para o responsável; nada de perfilamento para publicidade; contas de até 16 anos ficam vinculadas a
-  um responsável legal (o alcance dessa regra fora das redes sociais ainda precisa ser confirmado);
+  um responsável legal (**mudado pela DEC-035: o vínculo vale de 14 a 17**);
 - a idade não fica só na autodeclaração: o método de aferição está em aberto (Q-064).
 
 O detalhe está em `docs/pesquisa/regulacao.md` (seção 5) e nos documentos de `docs/fluxo/`. O revisor recomenda

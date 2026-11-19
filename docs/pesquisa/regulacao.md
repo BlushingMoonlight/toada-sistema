@@ -178,6 +178,8 @@ anterior desta pesquisa (18 anos na primeira versão) foi substituída por essa 
 - Com 14 anos, o Boora é um serviço de acesso provável por adolescentes e, na prática, direcionado também a eles. Leitura
   prudente: **aplicar a regra do vínculo com o responsável para quem tem de 14 a 16 anos**, mesmo que ela acabe
   valendo só para redes sociais. É o lado seguro da divergência. Confirmar com o advogado (Q-065).
+- **Decisão do Jean (DEC-035):** o Boora vai além: o vínculo vale **de 14 a 17 anos**, com a mesma área do
+  responsável em toda a faixa. Cobre as duas leituras da lei e o contrato com menor da assinatura (DEC-024).
 - Não dá para confiar só na data de nascimento digitada. Num site, não existe o sinal de idade da loja de apps; o método
   (por exemplo, a confirmação pelo responsável no vínculo, ou um serviço de aferição) é questão para o advogado (Q-064).
 - Dados de saúde de adolescentes: minimizar ainda mais. O responsável vê configurações e consentimentos, não a
@@ -245,7 +247,7 @@ Ação: pausar déficit e contagem; oferecer o SCOFF como reflexão; indicar psi
 | Situação | O app faz | O app nunca faz | Indica |
 |---|---|---|---|
 | Menor de 14 | Bloqueia o cadastro e não guarda nada | — | — |
-| 14 a 17 anos | Modo adolescente: configuração mais protetiva, vínculo com o responsável até 16 anos, menos avisos | Déficit, meta de perda de peso, peso-alvo, foto do corpo, ranking, publicidade por perfil | Responsável; pediatra ou hebiatra; nutricionista |
+| 14 a 17 anos | Modo adolescente: configuração mais protetiva, vínculo com o responsável de 14 a 17 (DEC-035), menos avisos | Déficit, meta de perda de peso, peso-alvo, foto do corpo, ranking, publicidade por perfil | Responsável; pediatra ou hebiatra; nutricionista |
 | Sinais de TA / SCOFF ≥ 2 | Pausa metas e contagem; acolhe | Elogiar perda; dar número | Psicólogo, médico, CAPS; CVV 188 |
 | IMC < 18,5 ou meta muito baixa | Tira meta de perda | Déficit | Médico, nutricionista |
 | Dor articular / lesão | Pausa exercício da região | Diagnosticar; "treine por cima" | Médico, fisioterapeuta |

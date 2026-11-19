@@ -16,18 +16,7 @@ Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas qu
 
 ## Em aberto
 
-Só sobraram as questões novas do desenho da assinatura (`docs/fluxo/assinatura.md`). Cada uma já tem uma proposta.
-
-- **Q-068** O teste de 7 dias começa **sem cartão** (como na RXSync), e a pessoa escolhe o plano e paga no fim do teste?
-  Proposta: sim. (assinatura)
-- **Q-069** Quem não paga depois do teste, ou cancela: a conta fica **pausada** (vê tudo, baixa e apaga os dados, mas
-  não registra nem conversa), e os dados são apagados **90 dias** depois, com aviso por e-mail 30 e 7 dias antes?
-  Proposta: sim. (assinatura)
-- **Q-070** Plano anual cancelado depois dos 7 dias de arrependimento (CDC, art. 49): vale até o fim do ano pago, sem
-  reembolso proporcional? Proposta: sim, e com reembolso integral dentro dos 7 dias. Confirmar com o advogado.
-  (assinatura)
-- **Q-071** Aos 17 anos (sem o vínculo de supervisão da DEC-012), o responsável entra só como **quem paga** (recebe a
-  cobrança e os recibos, sem configurar a conta)? Proposta: sim. (assinatura, DEC-024)
+**Nenhuma.** As questões de produto da Fase 1 estão zeradas (DEC-032 a DEC-035). O que falta são as tarefas abaixo.
 
 ## Tarefas fora do esqueleto (DEC-031)
 
@@ -40,9 +29,12 @@ Não mudam o fluxo; são coisas a fazer.
 - **Q-060** Testar num iPhone e num iPad de verdade antes de cada entrega.
 
 **Para o advogado**
-- **Q-006** Revisão geral de proteção de dados e saúde antes do lançamento (fortemente recomendada pelos 14 anos).
+- **Q-006** Revisão geral de proteção de dados e saúde antes do lançamento (fortemente recomendada pelos 14 anos),
+  incluindo o texto da devolução (DEC-034).
 - **Q-064** Como aferir a idade além da autodeclaração (ECA Digital e Decreto 12.880/2026).
-- **Q-065** O alcance do vínculo com o responsável (só redes sociais ou qualquer serviço) e o que ele pode ver.
+- **Q-065** O que o responsável pode ver. O Boora já aplica o vínculo de 14 a 17 (DEC-035), mais do que a leitura
+  mínima da lei; falta confirmar o limite do que ele vê (a proposta: não vê a conversa nem os registros de comida e
+  peso).
 - **Q-013** Quem é o encarregado de dados (DPO).
 - **Q-016** Quem escreve e revisa as mensagens fixas de segurança e a lista de palavras de risco.
 - **Q-018** A vigência da Res. CFN 856/2026 e o PL 2338/2023.
@@ -82,3 +74,7 @@ Não mudam o fluxo; são coisas a fazer.
 | Q-054 Hospedagem | DEC-003 |
 | Q-055 IA | DEC-016 |
 | Q-056 a Q-058, Q-059 Técnica | DEC-030 (e DEC-018, avisos de falha) |
+| Q-068 Teste sem cartão | DEC-032 |
+| Q-069 Conta pausada | DEC-033 |
+| Q-070 Devolução | DEC-034 |
+| Q-071 Responsável aos 17 | DEC-035 |
