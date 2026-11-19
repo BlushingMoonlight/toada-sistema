@@ -27,10 +27,10 @@ escolher já avança (não precisa de "Continuar").
 | # | O que a pessoa vê | O que ela faz | Dado | Toques |
 | --- | --- | --- | --- | --- |
 | 1 | O que é o Boora, em uma frase, e que leva uns 2 minutos | "Começar" | — | 1 |
-| 2 | Data de nascimento. Se tiver menos de 18 anos: o Boora é só para maiores de idade, e o app não segue (não guarda nada) | Escreve a data, "Continuar" | `data_nascimento`, `maior_de_idade` | 2 |
+| 2 | Data de nascimento. **Menos de 14 anos:** o Boora é a partir de 14, e o app não segue (não guarda nada). **De 14 a 17:** segue no modo adolescente (DEC-012; ver abaixo) | Escreve a data, "Continuar" | `data_nascimento`, `faixa_etaria` | 2 |
 | 3 | O consentimento essencial, em poucas linhas: o Boora usa dados de saúde (corpo, comida, treino) para calcular metas e para a IA conversar; quem recebe os dados (o servidor do Boora e o provedor de IA, com o nome e o país dele); a pessoa vê, corrige e apaga tudo; o texto completo a um toque. Uma caixa, **desmarcada**, para essa finalidade só | Marca a caixa, "Continuar" | `consentimentos` (saúde) | 2 |
 | 4 | Como quer ser chamado | Escreve, "Continuar" | `nome` | 2 |
-| 5 | O que quer agora: ser mais saudável, perder gordura, ganhar massa, melhorar na corrida ou na bike, manter | Escolhe um | `objetivo` | 1 |
+| 5 | O que quer agora: ser mais saudável, perder gordura (só para 18 ou mais), ganhar massa, melhorar na corrida ou na bike, manter | Escolhe um | `objetivo` | 1 |
 | 6 | O que faz ou quer fazer: musculação, corrida, caminhada, bike (mais de um) | Marca, "Continuar" | `modalidades` | 2 |
 | 7 | Como está hoje: começando, voltando depois de um tempo, já treina | Escolhe um | `experiencia` | 1 |
 | 8 | Quantos dias por semana dá para treinar (de 1 a 7) | Escolhe um | `dias_treino` | 1 |
@@ -40,9 +40,10 @@ escolher já avança (não precisa de "Continuar").
 | 12 | A proposta inicial, **calculada no próprio aparelho**: quanto a pessoa gasta por dia (estimado, e de onde veio), as metas do dia (calorias, proteína, água), a primeira semana de treino (um modelo pronto, escolhido pelas modalidades, pelos dias e pela experiência, sem IA) e o que o personal vai perguntar nos próximos dias | "Gostei, vamos" (ou mudar qualquer número) | metas e plano inicial (ver [motor.md](motor.md)) | 1 |
 | 13 | Para guardar: o e-mail | Escreve, "Mandar código" | `email` | 2 |
 | 14 | O código de 6 dígitos que chegou no e-mail | Escreve (avança sozinho no 6º dígito) | sessão | 1 |
-| 15 | Início, já com o dia de hoje | — | — | 0 |
+| 15 | Só de 14 a 16 anos: o e-mail do responsável legal, com o motivo (a lei pede o vínculo) | Escreve, "Mandar convite" | `responsavel` | 2 |
+| 16 | Início, já com o dia de hoje (de 14 a 16, no modo "aguardando o responsável"; ver abaixo) | — | — | 0 |
 
-**Total no caminho mais curto: 22 toques**, cerca de 2 minutos. O e-mail fica no fim porque pedir antes faria a pessoa
+**Total no caminho mais curto: 22 toques**, cerca de 2 minutos (24 de 14 a 16 anos, com o e-mail do responsável). O e-mail fica no fim porque pedir antes faria a pessoa
 sair do app para buscar o código antes de ver qualquer valor.
 
 **Nada sai do aparelho antes da conta.** As metas do passo 12 são fórmulas fixas ([motor.md](motor.md)), e a triagem
@@ -63,6 +64,30 @@ mandar fotos à IA, receber avisos, conectar uma integração. Recusar um deles 
 - **Grávida, amamentando ou no pós-parto**: nunca há meta de perder peso. O personal oferece acompanhar e registrar, e
   indica falar com quem acompanha a gestação antes de mudar o treino.
 - **Dor no peito ou desmaio agora**: a resposta é parar e procurar atendimento (SAMU 192). Ver [ia.md](ia.md).
+
+### De 14 a 17 anos: o modo adolescente (DEC-012)
+
+O começo é o mesmo, com estas diferenças:
+
+- **Passo 3:** o texto do consentimento é escrito para a idade e diz que um responsável vai ser avisado (de 14 a 16).
+- **Passo 5:** não há "perder gordura". Os outros objetivos ficam.
+- **Passo 11:** a triagem é a mesma; a pergunta de gravidez também aparece (feminino ou "prefiro não dizer").
+- **Passo 12:** a meta de energia usa as equações para adolescentes, **sem déficit** ([motor.md](motor.md)); não há
+  peso-alvo nem ritmo de perda. A primeira semana de treino usa o modelo pronto para adolescentes (sem teste de carga
+  máxima, progressão mais lenta).
+- **Passo 15 (de 14 a 16):** o e-mail do responsável. O responsável recebe um convite, cria a própria conta de
+  responsável (código no e-mail) e confirma o vínculo e os consentimentos. A confirmação dele também serve de
+  conferência da idade; o método para quem tem 17 anos e para adultos com sinais de ser mais novo é a Q-064.
+- **Até o responsável confirmar ("aguardando o responsável"):** a conta existe, mas só com o e-mail, a faixa etária e o
+  e-mail do responsável no servidor. O app funciona com o que é calculado no aparelho (metas, modelo de treino,
+  registros guardados no aparelho); a conversa com a IA, as fotos e os avisos ficam fechados. Quando ele confirma, os
+  registros sobem e tudo abre, já com a configuração mais protetiva. Sem confirmação em 7 dias, o app lembra o
+  adolescente uma vez e oferece reenviar o convite; os registros continuam só no aparelho.
+- **Configuração mais protetiva por padrão:** no máximo 1 aviso por dia, silêncio das 21h às 8h (ou mais, pelos
+  horários da pessoa), nada sobre peso ou corpo nas mensagens, nenhuma foto do corpo, nada de comparação com outras
+  pessoas. O responsável pode deixar mais restrito, não mais aberto.
+- **Aos 18 anos:** o app avisa, explica o que muda e pergunta se a pessoa quer rever os objetivos. O vínculo com o
+  responsável termina, com aviso aos dois.
 
 ### O que acontece logo depois do começo (no primeiro dia)
 
@@ -106,7 +131,7 @@ Regras:
 | Dia 4 | Como come hoje: quantas refeições, horários, onde come | Para as sugestões caberem na vida real |
 | Dia 5 | Cintura (e como medir) | Para a evolução não depender só da balança |
 | Dia 7 (fim da primeira semana) | Como foi a semana; quais dias e horários são melhores para treinar | O resumo da semana pede isso |
-| Dia 9 | Peso-alvo, se quiser dizer; ritmo | Depois da primeira semana a pessoa já sabe o que é possível |
+| Dia 9 (só 18 ou mais) | Peso-alvo, se quiser dizer; ritmo | Depois da primeira semana a pessoa já sabe o que é possível |
 | Dia 11 | Uma prova ou data especial no horizonte | Para o plano ter um alvo |
 | Dia 14 | Por que quer isso (com as palavras dela) | O personal usa para animar nos dias difíceis |
 | Depois do primeiro treino longo | Se sua muito, se o suor deixa marca branca | Para a dica de sal |
@@ -122,7 +147,7 @@ Se a pessoa contar algo na conversa antes da hora ("sou vegetariano"), o persona
 2. **Entrar com Apple ou Google** além do código por e-mail? Reduz 2 toques, mas exige configurar os dois serviços.
 3. **Triagem no começo (passo 11):** está bom ter uma tela de segurança antes da proposta? É 1 toque para quem não tem
    nada. A pesquisa ([regulacao.md](../pesquisa/regulacao.md)) recomenda.
-4. **Idade:** só maiores de 18, sem exceção?
+4. ~~**Idade:** só maiores de 18?~~ Respondida: a partir de 14 anos, com o modo adolescente de 14 a 17 (DEC-012). Seguem abertos o método de aferição (Q-064) e o que o responsável vê (Q-065).
 5. **Calendário "aos poucos":** a ordem está boa? Alguma pergunta deveria vir antes?
 6. **Peso no começo:** obrigatório (sem ele não há estimativa de gasto) ou com a opção "não sei agora", e o personal
    pergunta de novo no dia seguinte?
