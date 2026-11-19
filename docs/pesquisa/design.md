@@ -298,6 +298,13 @@ no iPad, e não depende 100% da qualidade da IA em cada resposta. A decisão é 
 
 ---
 
+## O que este documento não cobre
+
+A **linguagem visual** (tipografia, cor, densidade, modo escuro e referências de tela dos apps de 2026) fica para um
+`design-visual.md`, no começo da Fase 2, quando o Jean escolher a direção (Q-033). Este documento cobre os padrões de
+uso e de interação. A pergunta "dados só no aparelho ou num servidor" saiu das questões: a arquitetura já decidiu
+por um servidor com entrada (DEC-003).
+
 ## Fontes
 
 Todas consultadas em 19/11/2026.
@@ -389,6 +396,5 @@ alegações delas, sem verificação independente.
 5. Quando a pessoa some: quantas mensagens até o personal ficar quieto?
 6. Mostrar o peso do dia ou só a tendência por padrão?
 7. Tom do personal: um só, ou a pessoa escolhe (mais leve / mais direto), como no Oura?
-8. Os dados ficam só no aparelho ou também num servidor (com login)?
-9. O código de barras é essencial no começo, sabendo que no iPhone precisa de biblioteca extra?
-10. Haverá sequências (dias seguidos) ou só constância semanal?
+8. O código de barras é essencial no começo, sabendo que no iPhone precisa de biblioteca extra?
+9. Haverá sequências (dias seguidos) ou só constância semanal?
