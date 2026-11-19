@@ -14,7 +14,7 @@ Para caber no iPad, cada coluna usa letras curtas.
 | **Obr.** (obrigatória) | **S** sim · **N** não · **C** só em certos casos (está escrito qual) |
 | **Quando** é pedida | **Começo**: na entrada, nos primeiros 2 minutos · **Aos poucos**: o personal pergunta nos dias seguintes · **Antes do uso**: pedida na hora em que a função que precisa dela é usada pela primeira vez · **A cada vez**: faz parte de um registro · **Nunca**: não é pedida (calculada, automática ou de integração) |
 | **Origem** | **Pessoa** (ela digita ou escolhe) · **Foto** (IA de visão) · **Código** (código de barras) · **Cálculo** (fórmula fixa, ver [motor.md](motor.md)) · **IA** (o personal decide ou estima) · **Integração** (Strava, Atalhos do iPhone, previsão do tempo) · **Aparelho** (o próprio celular) |
-| **Usa** (quem usa) | **Motor** (os cálculos) · **Personal** (o contexto da IA) · **Telas** (aparece para a pessoa) · **Avisos** |
+| **Usa** (quem usa) | **Motor** (os cálculos) · **Personal** (o contexto da IA) · **Telas** (aparece para a pessoa) · **Avisos** · **Sistema** (rotinas do servidor) · **Administrador** (a área do Jean, [administrador.md](administrador.md)) |
 | **Muda** com o tempo | **S** sim (guardamos o histórico) · **N** não ou raramente |
 | **Sens.** (sensível) | **S**: dado de saúde ou ligado a ele (LGPD, art. 11) · **N**: pessoal comum · **—**: não é dado pessoal |
 
@@ -36,6 +36,7 @@ veio e pode ser substituída por um valor que a pessoa informe (o valor dela pas
 | `horario_acordar` / `horario_dormir` | Para não falar à noite e para o horário dos avisos | hora | N | Aos poucos | Pessoa | Avisos, Personal | S | N |
 | `experiencia` | Iniciante, voltando, já treina, por modalidade | opção | S | Começo | Pessoa | Motor, Personal | S | N |
 | `canal_aviso` | Por onde o personal fala quando a pessoa não está no app: aviso no aparelho, e-mail, outro (ver [tecnico.md](../pesquisa/tecnico.md)) | opção | N | Aos poucos | Pessoa | Avisos | S | N |
+| `tom_preferido` | Parceiro (padrão), mais leve ou mais direto; a IA também se adapta com o tempo, sem forçar (DEC-020) | opção | N | Aos poucos | Pessoa e IA | Personal | S | N |
 | `limite_avisos` | Quantas mensagens por dia o personal pode mandar sem ser chamado (de 14 a 17, o padrão é menor e o responsável pode baixar) | número | N | Nunca (padrão) | Pessoa (pode mudar) | Avisos | S | N |
 | `consentimentos` | O que a pessoa autorizou: tratar dados de saúde, avisos, guardar fotos, integração. Com data e versão do texto | lista | S | Começo (saúde) e Antes do uso (o resto) | Pessoa | Todos | S | N |
 | `faixa_etaria` | A faixa que muda as regras do app: **14 a 16** (modo adolescente com vínculo ao responsável), **17** (modo adolescente) ou **18 ou mais**. Abaixo de 14, o app não segue (DEC-012) | opção | S | Começo | Cálculo (da data) | Motor, Personal, Avisos, Telas | S | S |
@@ -47,12 +48,12 @@ veio e pode ser substituída por um valor que a pessoa informe (o valor dela pas
 | Nome | O que é | Unidade | Obr. | Quando | Origem | Usa | Muda | Sens. |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `altura` | Altura | cm | S | Começo | Pessoa | Motor | N | S |
-| `peso` | Cada pesagem, com data e hora | kg | S | Começo, depois A cada vez | Pessoa ou Integração | Motor, Telas | S | S |
+| `peso` | Cada pesagem, com data e hora. No começo, aceita "não sei agora": as metas esperam e a IA pergunta no dia seguinte (DEC-027) | kg | S | Começo, depois A cada vez | Pessoa ou Integração | Motor, Telas | S | S |
 | `peso_tendencia` | Média que suaviza o sobe e desce do dia a dia | kg | — | Nunca | Cálculo | Motor, Telas, Personal | S | S |
 | `cintura` | Circunferência na altura do umbigo | cm | N | Aos poucos | Pessoa | Motor, Telas | S | S |
 | `pescoco` / `quadril` | Para estimar gordura corporal sem aparelho (quadril só em `sexo_calculo` feminino ou "prefiro não dizer", que usa a média das duas fórmulas) | cm | N | Aos poucos | Pessoa | Motor | S | S |
 | `gordura_informada` | % de gordura de um exame (bioimpedância, DEXA, dobras) com a data e o tipo do exame | % | N | Aos poucos | Pessoa | Motor | S | S |
-| `gordura_estimada` | % de gordura estimada pelas medidas (ver [ciencia.md](../pesquisa/ciencia.md)). Sempre marcada como estimativa | % | — | Nunca | Cálculo | Motor, Telas | S | S |
+| `gordura_estimada` | % de gordura estimada pelas medidas, pela fórmula da Marinha (ver [ciencia.md](../pesquisa/ciencia.md)); nunca por foto (DEC-029). Sempre marcada como estimativa | % | — | Nunca | Cálculo | Motor, Telas | S | S |
 | `massa_magra` | Peso menos a gordura (informada ou estimada) | kg | — | Nunca | Cálculo | Motor | S | S |
 | `biotipo` | Como a pessoa descreve o próprio corpo (pedido do Jean). Não entra nos cálculos: as fórmulas usam peso, altura, idade e gordura | opção | N | Aos poucos | Pessoa | Personal | S | S |
 | `foto_corpo` | Foto de progresso, só se a pessoa quiser. **Nunca de 14 a 17 anos** | imagem | C (só 18 ou mais) | Nunca (a pessoa toma a iniciativa) | Pessoa | Telas | S | S |
@@ -91,7 +92,7 @@ veio e pode ser substituída por um valor que a pessoa informe (o valor dela pas
 | `item_refeicao` | Um alimento da refeição: nome, quantidade, medida (g, unidade, colher, prato), calorias, proteína, carboidrato, gordura, fibra, sódio | registro | — | A cada vez | Foto, Código, base de alimentos ou Pessoa | Motor, Telas | S | S |
 | `origem_registro` | Como o item entrou: foto, código, busca, repetir, texto, voz | opção | — | Nunca | Aparelho | Motor (confiança) | N | N |
 | `confianca_estimativa` | Quanto o número é confiável: alta (código de barras), média (base de alimentos), baixa (foto) | opção | — | Nunca | Cálculo ou IA | Telas, Personal | N | N |
-| `foto_prato` | A foto usada na estimativa. Guardar ou não é questão aberta (ver o fim) | imagem | — | A cada vez | Aparelho | IA | N | S |
+| `foto_prato` | A foto usada na estimativa. **Apagada logo depois da estimativa** (DEC-029); ficam só os itens | imagem | — | A cada vez | Aparelho | IA | N | S |
 | `alimento` | Item da base: nome, valores por 100 g ou por porção, fonte (Tabela TACO, Open Food Facts, rótulo, IA, pessoa) | registro | — | Nunca | Integração ou Pessoa | Motor | N | — |
 | `alimentos_frequentes` | O que a pessoa mais come, para repetir rápido | lista | — | Nunca | Cálculo | Telas | S | S |
 | `meta_calorias` | Meta de calorias do dia | kcal | — | Nunca | Cálculo (ajuste semanal por fórmula; a IA propõe e a pessoa aplica; ver [motor.md](motor.md)) | Motor, Telas, Personal | S | S |
@@ -153,6 +154,7 @@ veio e pode ser substituída por um valor que a pessoa informe (o valor dela pas
 | `qualidade_sono` | Como dormiu (1 a 5) | escala | N | A cada vez | Pessoa | Personal | S | S |
 | `disposicao` | Como a pessoa está hoje (1 a 5) | escala | N | A cada vez (na pergunta da manhã ou antes do treino) | Pessoa | Motor, Personal | S | S |
 | `dor_muscular` | Dor muscular de treino (1 a 5) e onde | escala e local | N | A cada vez (antes do treino) | Pessoa | Motor, Personal | S | S |
+| `ciclo_menstrual` | Início de cada ciclo e, se a pessoa quiser, os dias de sintomas. Opcional, para todas, inclusive de 14 a 17 (DEC-021). Serve para explicar disposição e o sobe e desce do peso; de 14 a 17, nunca ligado a meta de peso | registro | N | Aos poucos (oferta única no mês 1) e A cada vez | Pessoa | Personal, Motor (só a explicação do peso do dia) | S | S |
 | `dor_alerta` | Dor que não é de treino: articular, aguda, no peito. Leva a `alerta_seguranca` | texto | — | A cada vez | Pessoa (na conversa ou no treino) | Personal, Motor | S | S |
 
 ## 10. Evolução
@@ -179,25 +181,45 @@ Grupo a mais, que não estava no pedido, mas o personal e a exclusão de dados p
 | `proposta` | Uma mudança que o personal sugeriu e espera confirmação (meta, treino): o que muda, por quê, estado (esperando, aceita, recusada) | registro | — | Nunca | IA | Telas, Motor | S | S |
 | `aviso_enviado` | Cada aviso mandado fora do app: quando, por qual canal, o gatilho, se foi aberto | registro | — | Nunca | Avisos | Avisos, Personal | S | N |
 | `ultimo_uso` | Última vez que a pessoa abriu o app ou registrou algo | data e hora | — | Nunca | Aparelho | Avisos, Personal | S | N |
-| `pedido_exclusao` | Pedido de exclusão da conta: data, prazo, estado | registro | — | Nunca | Pessoa | Sistema | N | N |
+| `pedido_exclusao` | Pedido de exclusão da conta: data, prazo (7 dias para desfazer, DEC-030), estado | registro | — | Nunca | Pessoa | Sistema | N | N |
+
+## 12. Assinatura
+
+O desenho está em [assinatura.md](assinatura.md). **O Boora não guarda** o número do cartão nem o CPF: os dois vão
+direto ao Asaas.
+
+| Nome | O que é | Unidade | Obr. | Quando | Origem | Usa | Muda | Sens. |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `assinatura` | Plano (mensal ou anual), estado (teste, ativa, atrasada, cancelada, pausada), início e fim do teste, próximo vencimento, forma (Pix ou cartão, sem número), quem paga (a pessoa ou o responsável) e os códigos do cliente e da assinatura no Asaas | registro | S | Começo (o teste) e Antes do uso (assinar) | Pessoa, Integração (Asaas) e Cálculo | Telas, Avisos, Administrador | S | N |
+| `pagamento` | Cada cobrança: data, valor, estado (pendente, paga, vencida, devolvida) e o link do recibo do Asaas | registro | — | Nunca | Integração (Asaas) | Telas, Administrador | S | N |
+| `motivo_cancelamento` | Por que a pessoa cancelou, se quiser dizer (uma escolha) | opção | N | A cada vez (ao cancelar) | Pessoa | Administrador (só a contagem) | N | N |
+
+## 13. Administrador
+
+O desenho está em [administrador.md](administrador.md). Nada de conteúdo de saúde entra aqui.
+
+| Nome | O que é | Unidade | Obr. | Quando | Origem | Usa | Muda | Sens. |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `uso_ia` | Cada chamada à IA: a pessoa, a função (conversa, foto, resumo, aviso), o modelo, os tokens (entrada, em cache, saída) e o custo. Nunca o texto | registro | — | Nunca | Sistema | Administrador | S | N |
+| `preco_ia` | O preço por milhão de tokens de cada modelo, mudado pelo Jean quando a OpenAI muda | registro | — | Nunca | Administrador | Sistema | S | — |
+| `falha` | Cada falha de workflow: o número do workflow, o tipo do erro, quando, quantas vezes, se foi resolvida (DEC-018). Nunca o conteúdo | registro | — | Nunca | Sistema | Administrador | S | — |
+| `texto_fixo` | As mensagens de segurança e a lista de palavras de risco, com cada versão (rascunho, publicada, data) | registro | — | Nunca | Administrador | Personal, Motor | S | — |
+| `registro_admin` | Cada entrada e ação do administrador, com o antes e o depois (12 meses) | registro | — | Nunca | Sistema | Administrador | N | N |
 
 ## O que nunca é pedido
 
-- Documento de identidade, CPF, endereço completo, telefone (a não ser que o canal de aviso escolhido precise).
+- Documento de identidade, endereço completo, telefone. O CPF só de quem paga, na hora de assinar, e ele vai direto ao
+  Asaas sem ficar no Boora ([assinatura.md](assinatura.md)).
 - Exames médicos completos. Se a pessoa quiser informar a gordura de um exame, só o número, a data e o tipo.
-- Ciclo menstrual, a menos que o Jean decida incluir (ver as questões).
 
 ## Questões abertas para o Jean
 
-1. **Foto do prato:** guardar a foto (a pessoa revê depois, a IA aprende com a correção) ou apagar logo depois da
-   estimativa (menos risco, menos custo)? Sugestão: apagar e guardar só os itens, com a opção de guardar.
-2. **Foto do corpo:** o Boora deve ter fotos de progresso? São o dado mais sensível do app. Sugestão: só para 18 ou
-   mais e por iniciativa da pessoa; nunca de 14 a 17 (DEC-012).
-3. **Biotipo:** você pediu "biotipo". As fórmulas não usam biotipo (ectomorfo, mesomorfo, endomorfo não têm base
-   forte). Sugestão: perguntar só como a pessoa se descreve, para o tom do personal, sem entrar nos números. Está bom?
-4. **Ciclo menstrual:** registrar (afeta disposição, retenção de líquido e o peso do dia) ou deixar fora?
-5. **Sexo nas fórmulas:** está bom pedir "o sexo usado nos cálculos" com a opção "prefiro não dizer" (usa a média)?
-6. ~~Passos, frequência cardíaca e voz no lançamento?~~ Respondida: tudo está desenhado (DEC-010). A integração (Atalhos
-   do iPhone, Strava) e a voz têm o lugar delas na ordem de implementação ([arvore.md](arvore.md)).
-7. **Responsável (14 a 16 anos):** o que ele vê e controla? A proposta está em `responsavel` e em
-   [arvore.md](arvore.md) (Q-065).
+Todas respondidas:
+
+1. ~~Foto do prato~~ → apagada depois da estimativa (DEC-029).
+2. ~~Foto do corpo~~ → só para 18 ou mais, por iniciativa da pessoa (DEC-029).
+3. ~~Biotipo~~ → só para o tom, fora das contas (DEC-029).
+4. ~~Ciclo menstrual~~ → opcional, para todas; de 14 a 17, nunca ligado a meta de peso (DEC-021).
+5. ~~Sexo nas fórmulas~~ → "sexo usado nos cálculos", com "prefiro não dizer" (DEC-029).
+6. ~~Passos, frequência cardíaca e voz~~ → tudo desenhado, com a ordem das entregas (DEC-010).
+7. ~~O que o responsável vê~~ → a proposta de `responsavel` fica; o alcance do vínculo é tarefa do advogado (DEC-031).

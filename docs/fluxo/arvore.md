@@ -73,12 +73,16 @@ flowchart TD
     V --> V10["Privacidade e dados"]
     V10 --> V11["Excluir conta"]
     V --> V12["Responsável<br/>(14 a 17 anos)"]
+    V --> V13["Assinatura"]
 
     R["Área do responsável<br/>(outra conta)"]
     R --> R2["Adolescente vinculado"]
     R2 --> R3["Configurações e consentimentos"]
     R2 --> R4["Avisos e tempo de uso"]
     R2 --> R5["Encerrar o vínculo ou excluir a conta"]
+    R2 --> R6["Assinatura (o responsável paga)"]
+
+    ADM["Área do administrador<br/>(só o Jean, administrador.md)"]
 ```
 
 ## As telas
@@ -94,8 +98,9 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 - **Ações rápidas (até 3):** "Registrar refeição" (quando não for a principal), "+ água" (um toque registra o
   `recipiente_padrao`), "Falar com o personal".
 - **O que mostra, nesta ordem:**
-  1. o que espera a pessoa, uma coisa por vez: uma `proposta` do personal para confirmar, a pergunta do dia ([entrada.md](entrada.md)),
-     ou um `alerta_seguranca`;
+  1. o que espera a pessoa, uma coisa por vez, nesta prioridade: um `alerta_seguranca`; um pagamento atrasado ou a
+     conta pausada ([assinatura.md](assinatura.md)); o fim do teste (a partir do dia 5); uma `proposta` do personal
+     para confirmar; a pergunta do dia ([entrada.md](entrada.md));
   2. a mensagem do personal para hoje (uma ou duas frases: o que importa hoje e por quê);
   3. o treino de hoje (o que é, quanto tempo) ou "descanso";
   4. comida de hoje: calorias e proteína consumidas e a meta;
@@ -138,8 +143,9 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 - **Para que serve:** conferir o que a IA viu na foto.
 - **Ação principal:** "Salvar" (já marcado como pronto; a pessoa só confere).
 - **O que mostra:** os itens que a IA viu, com a quantidade em medida caseira (colher, unidade, concha) e as calorias de
-  cada; o total; a `confianca_estimativa`; quando a IA suspeita de gordura escondida (fritura, molho), uma pergunta de
-  um toque ("teve óleo ou manteiga?").
+  cada; o total como número aproximado ("~650 kcal"), com a faixa ao tocar no número (DEC-019); a
+  `confianca_estimativa`; só quando a IA suspeita de gordura escondida (fritura, molho), uma pergunta de um toque
+  ("teve óleo ou manteiga?", DEC-027).
 - **Ações:** mudar a quantidade de um item, trocar um item, tirar ou acrescentar.
 - **Dados:** foto → IA de visão → base de alimentos (ver [motor.md](motor.md)).
 - **Vai para:** Comida, ou de volta ao Início se veio de lá.
@@ -231,7 +237,7 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 - **Para que serve:** ver que está andando.
 - **Ação principal:** "Registrar peso".
 - **O que mostra, nesta ordem:** o resumo da semana do personal (`resumo_semana`); constância (dias com treino na
-  semana e no mês); peso pela tendência (o peso do dia em segundo plano); força (recordes recentes); corrida e bike
+  semana e no mês, sem contar dias seguidos, DEC-027); peso pela tendência (o peso do dia em segundo plano); força (recordes recentes); corrida e bike
   (volume da semana); `marcos`.
 - **Vai para:** E2, E3, E4, E5.
 
@@ -249,7 +255,7 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 - **Ação principal:** nenhuma ação única; é um índice. Cada linha mostra o estado ("3 restrições", "Avisos: até 2 por
   dia").
 - **O que mostra, nesta ordem:** Corpo; Objetivos; Comida; Treino; Saúde e segurança; O que o personal sabe; Avisos;
-  Integrações; Privacidade e dados; de 14 a 17 anos, Responsável; e, por último, sair da conta.
+  Integrações; Assinatura; Privacidade e dados; de 14 a 17 anos, Responsável; e, por último, sair da conta.
 
 | Tela | Ação principal | O que tem | Toques |
 | --- | --- | --- | --- |
@@ -263,6 +269,7 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 | Integrações (V9) | "Conectar" | Strava, Atalhos do iPhone; o que cada uma traz; desconectar | 2 |
 | Privacidade e dados (V10) | "Baixar meus dados" | os `consentimentos` (e retirar cada um), o que é guardado e onde; no fim e separado, "Excluir conta" | 2 |
 | Excluir conta (V11) | "Excluir conta e dados" | o que será apagado, quando, e o que não dá para desfazer; confirmação escrevendo uma palavra | 3 |
+| Assinatura (V13) | "Assinar" (no teste ou pausada); "Trocar de plano" (ativa) | o estado, o plano, quem paga, o próximo pagamento, a forma, os pagamentos com recibo, "Trocar a forma de pagamento" e, no fim e separado, "Cancelar assinatura". De 14 a 17, só o estado e quem paga, com "Pedir para o responsável assinar" ([assinatura.md](assinatura.md)) | 2 |
 | Responsável (V12), só de 14 a 17 | "Reenviar convite" (enquanto não confirmado) | quem é o responsável, o estado do vínculo, o que ele vê e controla, e "Compartilhar com o responsável" para o que o adolescente quiser mostrar (a proposta de [dados.md](dados.md), `responsavel`; Q-065) | 2 |
 
 ### O que muda de 14 a 17 anos (modo adolescente, DEC-012)
@@ -277,6 +284,17 @@ As telas são as mesmas, com estas diferenças:
 - **Até o responsável confirmar (14 a 16):** a conversa, as fotos e os avisos ficam fechados, e o Hoje explica por
   quê, com "Reenviar convite" ([entrada.md](entrada.md)).
 
+### Pausada (assinatura)
+
+Quando a assinatura está pausada ([assinatura.md](assinatura.md)), as telas são as mesmas, só para ver: o Hoje explica
+o que dá para fazer, com "Assinar" como ação principal; registrar, falar com a IA e os avisos ficam fechados; baixar
+os dados e excluir a conta continuam.
+
+### Área do administrador
+
+Fora da árvore da pessoa, num endereço próprio e só para o Jean. O desenho completo está em
+[administrador.md](administrador.md).
+
 ### Área do responsável (R) — outra conta
 
 O responsável entra pelo convite (código no e-mail) e vê só o que é dele.
@@ -284,9 +302,10 @@ O responsável entra pelo convite (código no e-mail) e vê só o que é dele.
 - **Para que serve:** acompanhar e ajustar o que a lei e a família pedem, sem ler a vida do adolescente.
 - **Ação principal:** no primeiro acesso, "Confirmar o vínculo"; depois, abrir o adolescente vinculado.
 - **O que mostra:** o adolescente vinculado (R2), com o estado da conta; as configurações e os consentimentos (R3), que
-  ele pode deixar mais restritos; os avisos e o tempo de uso (R4); e, no fim e separado, encerrar o vínculo ou excluir a
-  conta do adolescente (R5).
-- **O que não mostra** (proposta, Q-065): a conversa, os registros de comida e de peso e a memória, a não ser o que o
+  ele pode deixar mais restritos; os avisos e o tempo de uso (R4); a assinatura, que ele paga (R6, DEC-024); e, no fim e
+  separado, encerrar o vínculo ou excluir a conta do adolescente (R5). Aos 17, o responsável entra só como quem paga,
+  com R6 (proposta, Q-071).
+- **O que não mostra** (proposta; o alcance é tarefa do advogado, DEC-031): a conversa, os registros de comida e de peso e a memória, a não ser o que o
   adolescente compartilhar.
 - **Toques:** confirmar o vínculo, 3 (abrir o convite, digitar o código, confirmar); qualquer tela, até 2.
 
@@ -306,6 +325,8 @@ O responsável entra pelo convite (código no e-mail) e vê só o que é dele.
 | Ver a evolução da semana | Toda semana | 1 |
 | Mudar uma meta | Raro | 3 a 4 |
 | Mudar de objetivo | Raro | 3 a 4 |
+| Assinar (no fim do teste) | Uma vez | 5, mais o pagamento no Asaas |
+| Cancelar a assinatura | Raro | 4 a 5 |
 | Excluir conta | Raro | 5 |
 
 ## Ordem de implementação (DEC-010)
@@ -315,20 +336,20 @@ estão aqui, sem redesenhar.
 
 | Entrega | O que entra | Telas |
 | --- | --- | --- |
-| 1. Base | Começo (com o modo adolescente e o responsável), Hoje, conversa, comida (foto, código de barras, busca, repetir, texto), água, metas, segurança, avisos básicos (treino, sumiu), Você e privacidade, a ligação do n8n com o GitHub | H, P, C, C2, C3, C4, C6, C7, C8, V a V12, R a R5 |
+| 1. Base | Começo (com o modo adolescente e o responsável), Hoje, conversa, comida (foto, código de barras, busca, repetir, texto), água, metas, segurança, avisos básicos (treino, sumiu), Você e privacidade, **assinatura** e **área do administrador** (DEC-027), a ligação do n8n com o GitHub | H, P, C, C2, C3, C4, C6, C7, C8, V a V13, R a R6, administrador |
 | 2. Musculação | Planos, treino de hoje, treino em andamento, fim do treino, histórico, exercício, plano da semana | T, T2, T3, T4, T7, T8, T9 |
 | 3. Corrida, caminhada e bike | Planos, preparo do dia (água, sal e comida), registro, clima | T5, T6 |
 | 4. Evolução | Peso pela tendência, medidas, gordura estimada, força, corrida e bike, resumo da semana, ajuste da semana, marcos | E, E2, E3, E4, E5 |
-| 5. Voz e integrações | Registrar falando; Strava e Atalhos do iPhone (atividades, passos, peso) | C2 (voz), T6 (importação), V9 |
+| 5. Voz e integrações | Registrar falando; Strava e Atalhos do iPhone (atividades, passos, peso); entrar com Apple ou Google (DEC-027) | C2 (voz), T6 (importação), V9, passo 13 da entrada |
 
 ## Questões abertas para o Jean
 
-1. ~~A conversa como seção ou como companhia?~~ Respondida: companhia a 1 toque, e o Início é o Hoje (DEC-007).
-2. **A ação principal do Início muda com o momento** (treino ou refeição). Está bom, ou prefere uma ação fixa?
-3. **Foto salva sozinha?** A proposta é a pessoa só conferir e tocar "Salvar". A alternativa é salvar direto, com
-   "Desfazer" (1 toque a menos, mais erros passando).
-4. **O Boora grava corrida com GPS?** A proposta é não gravar (o site no iPhone não grava bem com a tela apagada) e
-   registrar depois ou importar. Ver [tecnico.md](../pesquisa/tecnico.md).
-5. **Nomes das seções:** Hoje, Comida, Treino, Evolução, Você. São nomes de trabalho; o texto final é da Fase 2.
-6. **Ordem de implementação:** a ordem da seção acima está boa (Q-067)?
-7. **O que o responsável vê** (R e V12): a proposta é não ver a conversa nem os registros de comida e peso (Q-065).
+Todas respondidas:
+
+1. ~~A conversa como seção ou como companhia~~ → companhia a 1 toque, e o Início é o Hoje (DEC-007).
+2. ~~A ação principal do Início muda com o momento~~ → fica (DEC-027).
+3. ~~Foto salva sozinha~~ → "conferir e Salvar" (DEC-027).
+4. ~~GPS~~ → sem GPS; registrar depois ou importar (DEC-027).
+5. ~~Nomes das seções~~ → Hoje, Comida, Treino, Evolução, Você (nomes de trabalho, DEC-027).
+6. ~~Ordem de implementação~~ → fica, com a assinatura e o administrador na entrega 1 (DEC-027).
+7. ~~O que o responsável vê~~ → a proposta fica; o alcance é tarefa do advogado (DEC-031).
