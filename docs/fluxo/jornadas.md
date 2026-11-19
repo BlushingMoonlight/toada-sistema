@@ -15,16 +15,16 @@ aos sábados.
 
 | # | Onde | O que acontece | Toques |
 | --- | --- | --- | --- |
-| 1 | Entrada | O começo inteiro ([entrada.md](entrada.md)): idade, consentimento, nome, objetivo, modalidades, experiência, dias, corpo, rotina, triagem, proposta, e-mail e código | 21 |
+| 1 | Entrada | O começo inteiro ([entrada.md](entrada.md)): idade, consentimento, nome, objetivo, modalidades, experiência, dias, corpo, rotina, triagem, proposta, e-mail e código | 22 |
 | 2 | Hoje (H) | A mensagem do personal: "Hoje é dia de treino A. Antes dele, quero saber onde você treina." | 0 |
 | 3 | Hoje (H) | A pergunta antes do uso: onde treina (academia completa), quanto tempo (1 hora), alguma dor agora (não) | 3 |
 | 4 | Hoje (H) | O personal ajusta o treino A e mostra: "Pronto. Quando for treinar, é só tocar em Começar." | 0 |
-| 5 | Hoje (H) | Na hora do almoço, a Ana registra a primeira refeição por foto (jornada 2) | 2 |
+| 5 | Hoje (H) | Na hora do almoço, a Ana registra a primeira refeição por foto (jornada 2). Por ser a primeira, antes da câmera vem o consentimento das fotos ([entrada.md](entrada.md), "Antes do uso") | 4 (3 da foto + 1 do consentimento) |
 | 6 | Hoje (H) | Depois do primeiro registro, o personal explica como pôr o Boora na Tela de Início, com os passos do iPhone | 3 (fora do app: compartilhar, "Adicionar à Tela de Início", "Adicionar") |
-| 7 | Hoje (H), já aberto pela Tela de Início | "Posso te lembrar do treino amanhã às 18h?" → "Sim" → a permissão do iPhone → "Permitir" | 2 |
+| 7 | Hoje (H), já aberto pela Tela de Início | "Posso te lembrar do treino amanhã às 18h?" → "Sim" (é o consentimento dos avisos) → a permissão do iPhone → "Permitir" | 2 |
 | 8 | Treino | O primeiro treino (jornada 5) | ver jornada 5 |
 
-**Total até ter o app instalado e os avisos ligados:** 21 + 3 + 2 + 3 + 2 = **31 toques**, espalhados pelo dia. Nada
+**Total até ter o app instalado e os avisos ligados:** 22 + 3 + 4 + 3 + 2 = **34 toques**, espalhados pelo dia. Nada
 disso é pedido de uma vez. Antes do passo 6 há uma coisa de cada vez na tela.
 
 **O que pode dar errado:**
@@ -45,7 +45,8 @@ disso é pedido de uma vez. Antes do passo 6 há uma coisa de cada vez na tela.
 | 4 | C3 | Confere e toca "Salvar" | 1 |
 | 5 | Hoje (H) | Volta ao Início com o total do dia atualizado e, se fizer sentido, uma frase do personal ("boa de proteína!") | 0 |
 
-**Total: 3 toques** (1 para abrir, 1 da foto, 1 para salvar). Com a pergunta do óleo: **4**. Se a IA errar um item:
+**Total: 3 toques** (1 para abrir, 1 da foto, 1 para salvar). Com a pergunta do óleo: **4**. Só na primeira foto:
++1 do consentimento das fotos. Se a IA errar um item:
 +2 (abrir o item, mudar a quantidade).
 
 **O que pode dar errado:**
@@ -162,7 +163,7 @@ Dois caminhos:
 | --- | --- | --- | --- |
 | 1 | Qualquer tela | "Falar com o personal" | 1 |
 | 2 | Conversa (P) | Escreve: "quero começar a ganhar massa" | 1 |
-| 3 | P | O personal faz uma ou duas perguntas (ritmo, se quer manter a corrida) e mostra a `proposta`: o objetivo, as metas novas (o antes e o depois), o plano novo e o porquê | 1 a 2 |
+| 3 | P | O personal faz uma ou duas perguntas (`ritmo_objetivo`, se quer manter a corrida) e mostra a `proposta`: o objetivo, as metas novas (o antes e o depois), o plano novo e o porquê | 1 a 2 |
 | 4 | P | "Aplicar" | 1 |
 
 **Total: 4 a 5 toques.**
@@ -212,7 +213,7 @@ de que houve consentimento e exclusão) fica sem dados de saúde. Ver [regulacao
 
 | Jornada | Toques |
 | --- | --- |
-| 1. Primeiro dia (até instalar e ligar avisos) | 31, espalhados pelo dia (21 no começo) |
+| 1. Primeiro dia (até instalar e ligar avisos) | 34, espalhados pelo dia (22 no começo) |
 | 2. Refeição por foto | 3 (4 com a pergunta do óleo) |
 | 3. Código de barras | 3 |
 | 4. Dia de corrida | 7 no dia (4 com importação) |
