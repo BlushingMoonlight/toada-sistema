@@ -10,7 +10,7 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-081**.
+Próximo número livre: **Q-119**.
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
@@ -49,6 +49,57 @@ Não mudam o fluxo; são coisas a fazer.
 - **Q-032** Segunda rodada para conferir os números marcados [não confirmado], incluindo o NASEM 2023. O preço da OpenAI
   não entra: o custo real é medido na prática pela área do administrador (DEC-037).
 - A pesquisa visual da Fase 2: `docs/pesquisa/design-visual.md`.
+
+## Em aberto: frente profissional (a pesquisa)
+
+As questões das quatro pesquisas da frente profissional. O contexto de cada uma está no fim do documento citado. Elas
+viram decisões no encaixe no fluxo (parte 3 da frente), antes dos protocolos irem ao CRN e ao CREF.
+
+**[nutricao-profissional.md](pesquisa/nutricao-profissional.md)**
+- **Q-081** Gestação e lactação.
+- **Q-082** Modo profissional.
+- **Q-083** Sinal de baixa energia.
+- **Q-084** Suplementos.
+- **Q-085** Doença renal.
+- **Q-086** Conferir os números.
+
+**[treino-profissional.md](pesquisa/treino-profissional.md)**
+- **Q-087** Triagem: a PAR-Q+ brasileira completa.
+- **Q-088** Quem é o profissional com CREF e o que assina.
+- **Q-089** Deload.
+- **Q-090** Testes de campo no app.
+- **Q-091** Zonas de corrida.
+- **Q-092** Corrida de 14 a 17 anos.
+- **Q-093** Catálogo de exercícios.
+- **Q-094** Provas.
+- **Q-095** Conferência das fontes.
+
+**[avaliacao-e-perguntas.md](pesquisa/avaliacao-e-perguntas.md)**
+- **Q-096** Segurança antes do primeiro déficit.
+- **Q-097** SCOFF.
+- **Q-098** Local de treino no começo.
+- **Q-099** Corrida na proposta.
+- **Q-100** Experiência por modalidade.
+- **Q-101** Campo novo para o maior treino recente.
+- **Q-102** Inferir em vez de perguntar.
+- **Q-103** Pescoço e quadril.
+- **Q-104** Nome.
+- **Q-105** Dias sem registro.
+- **Q-106** Histórico de peso e dietas anteriores.
+- **Q-107** Remédio para emagrecer.
+
+**[informacoes-uteis.md](pesquisa/informacoes-uteis.md)**
+- **Q-108** "Por que este número".
+- **Q-109** Gasto estimado visível.
+- **Q-110** Meta de proteína por refeição.
+- **Q-111** Ideias de refeição com trocas.
+- **Q-112** Retorno do mês.
+- **Q-113** Testes repetidos.
+- **Q-114** Carga por esforço × minutos.
+- **Q-115** Cintura pela altura com faixa.
+- **Q-116** De 14 a 17, calorias.
+- **Q-117** Relatório para levar ao profissional.
+- **Q-118** Micronutrientes.
 
 ## Respondidas
 
