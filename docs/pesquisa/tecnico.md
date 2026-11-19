@@ -254,7 +254,7 @@ para ler fotos e PDFs (`rxsync-sistema`, workflow 10 e `docs/mapa/atendimento.md
 | `gpt-4o-mini` | 0,15 / — / 0,60 | conhecimento prévio, não reconferido |
 
 - **A página oficial de preços da OpenAI (`developers.openai.com`) não abriu nesta sessão.** Os preços acima são de
-  fontes secundárias e precisam ser conferidos no painel da OpenAI antes de decidir (tarefa Q-032).
+  fontes secundárias. O custo real vai ser medido na prática pela área do administrador (DEC-037).
 - **Tokens de imagem:** os modelos da família GPT-5 contam a imagem em pedaços de 32 × 32 px. Uma foto de 1000 × 1000 px
   dá cerca de 1.024 pedaços; relatos da comunidade citam um multiplicador de 1,2 no `gpt-5-mini`, o que daria cerca de
   1.229 tokens (**não confirmado**; [fórum da OpenAI](https://community.openai.com/t/responses-api-gpt-5-nano-ignores-the-detail-parameter-on-image-inputs/1371216)).
@@ -378,7 +378,7 @@ mês), 27%. No cenário mais caro, cerca de R$ 9,55: **48% da mensalidade** e 77
 as tarifas de 2026 não foram confirmadas nesta sessão). Ela pesa mais no plano mensal, que tem 12 cobranças por ano,
 do que no anual, que tem uma. Por isso:
 
-- conferir o preço do Luna no painel da OpenAI é a primeira coisa antes de implementar (tarefa Q-032);
+- o custo real é medido na prática, pela área do administrador, com os tokens de cada chamada (DEC-037);
 - o administrador mostra o custo real de IA por pessoa e no total (DEC-025), para ver cedo se o cenário é o barato ou
   o caro;
 - quem usa muito mais que o cenário (dezenas de fotos por dia) pesa mais; vale um limite diário de fotos e de
@@ -465,8 +465,7 @@ Os preços da Anthropic que estavam aqui (Claude Haiku 5.5 e Sonnet 5.5) saíram
 9. ~~TBCA ou TACO~~ → TACO e Open Food Facts, com a base própria (DEC-030).
 10. **Testar em iPhone e iPad** → tarefa do Jean (DEC-031, Q-060).
 
-Nenhuma decisão de produto em aberto. Conferir os preços da OpenAI no painel dela é a primeira tarefa antes de
-implementar (Q-032).
+Nenhuma decisão de produto em aberto. O custo real da IA é medido na prática pela área do administrador (DEC-037).
 
 ---
 

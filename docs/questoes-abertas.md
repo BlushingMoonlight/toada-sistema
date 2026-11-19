@@ -10,13 +10,24 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-072**.
+Próximo número livre: **Q-080**.
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
 ## Em aberto
 
-**Nenhuma.** As questões de produto da Fase 1 estão zeradas (DEC-032 a DEC-035). O que falta são as tarefas abaixo.
+As questões de produto da Fase 1 estão zeradas (DEC-032 a DEC-035). Estas são da **Fase 2, etapa 1** (a escolha
+visual e o nome da IA). As duas primeiras destravam a etapa 2.
+
+- **Q-072** Qual direção visual: A "Painel calmo", B "Noite de treino", C "Papel quente" ou uma mistura (por exemplo,
+  A com o calor de C)? A pesquisa recomenda a A. (`docs/design/direcoes.md`, `docs/pesquisa/design-visual.md`)
+- **Q-073** Qual nome para a IA: um dos 3 favoritos (Tuca, Dani, Ari) ou outro da lista? (`docs/pesquisa/nome-ia.md`)
+- **Q-074** A IA tem gênero ou é neutra? Com nome neutro, as frases evitam "o" e "a" ("Aqui é Tuca"). (nome-ia)
+- **Q-075** A pessoa pode trocar o nome da IA? (nome-ia)
+- **Q-076** O app abre no tema do aparelho (claro ou escuro) ou tem um tema padrão? (design-visual)
+- **Q-077** Vermelho só para erro e sinal de risco, nunca para comida, peso e treino? A pesquisa recomenda. (design-visual)
+- **Q-078** Ícones: Phosphor (mais amigável) ou Lucide (mais neutro)? Os dois são de licença aberta. (design-visual)
+- **Q-079** Já existe cor, fonte ou logo da marca Boora que o visual precisa respeitar? (design-visual)
 
 ## Tarefas fora do esqueleto (DEC-031)
 
@@ -25,10 +36,11 @@ Não mudam o fluxo; são coisas a fazer.
 **Do Jean**
 - **Q-061** Ver no painel da Hostinger em que país fica a VPS (LGPD: fora do Brasil, o banco é transferência
   internacional).
-- **Q-009** Ver no registro.br se o `boora.com.br` está livre (e o `.app`).
+- **Q-009** Ver no registro.br se o `boora.com.br` está livre; senão, o `boora.app` ou parecido (DEC-038). O desenho
+  não depende disso.
 - **Q-060** Testar num iPhone e num iPad de verdade antes de cada entrega.
 
-**Para o advogado**
+**Tarefas jurídicas do Jean (DEC-036)**
 - **Q-006** Revisão geral de proteção de dados e saúde antes do lançamento (fortemente recomendada pelos 14 anos),
   incluindo o texto da devolução (DEC-034).
 - **Q-064** Como aferir a idade além da autodeclaração (ECA Digital e Decreto 12.880/2026).
@@ -38,14 +50,15 @@ Não mudam o fluxo; são coisas a fazer.
 - **Q-013** Quem é o encarregado de dados (DPO).
 - **Q-016** Quem escreve e revisa as mensagens fixas de segurança e a lista de palavras de risco.
 - **Q-018** A vigência da Res. CFN 856/2026 e o PL 2338/2023.
-- **Q-011** O pedido da marca no INPI (pessoa física ou CNPJ; com ou sem agente).
+- **Q-011** O pedido da marca no INPI (pessoa física ou CNPJ; com ou sem agente), e a busca do nome escolhido para a
+  IA nas classes 9, 41, 42 e 44 (Q-073).
 - As cláusulas-padrão da ANPD com a OpenAI (DEC-016) e com o Asaas, se for o caso.
 
 **De pesquisa**
-- **Q-063** O nome próprio da IA (pesquisa curta de nomes).
-- **Q-032** Segunda rodada para conferir os números marcados [não confirmado], incluindo o NASEM 2023 e os preços da
-  OpenAI (a página oficial estava bloqueada).
-- A pesquisa visual da Fase 2 (`design-visual.md`).
+- **Q-063** O nome próprio da IA (pesquisa curta de nomes): `docs/pesquisa/nome-ia.md`, Fase 2.
+- **Q-032** Segunda rodada para conferir os números marcados [não confirmado], incluindo o NASEM 2023. O preço da OpenAI
+  não entra: o custo real é medido na prática pela área do administrador (DEC-037).
+- A pesquisa visual da Fase 2: `docs/pesquisa/design-visual.md`.
 
 ## Respondidas
 

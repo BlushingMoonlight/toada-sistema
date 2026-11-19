@@ -78,5 +78,25 @@ Peso, medidas, fotos, alimentação, restrições, lesões, gravidez, sono e tre
 
 ## Fases
 
-- **Fase 1** (agora): estrutura, pesquisa e esqueleto. Sem código do app.
-- **Fase 2**: juntar fluxo e design (layout, UI, UX e UX writing). Só começa com a Fase 1 aprovada.
+- **Fase 1** (fechada): estrutura, pesquisa e esqueleto completo (`docs/fluxo/`), DEC-001 a DEC-035.
+- **Fase 2** (agora): juntar fluxo e design (visual, UI, UX e UX writing). Regras na seção abaixo.
+- **Fase 3**: o servidor (n8n, Postgres e o Dokploy) e a IA de verdade.
+
+## Fase 2: design (DEC-039)
+
+- **O fluxo manda.** As telas, as ações principais, a ordem das informações e os toques são os de `docs/fluxo/`. O
+  design decide **como** mostrar, nunca **o quê**. Se o design precisar mudar o fluxo (uma tela, uma ação, um toque), a
+  mudança entra primeiro em `docs/fluxo/`, com DEC nova, no mesmo par de PRs. Nada muda calado.
+- **Sem servidor.** Nada de n8n, banco nem IA de verdade. As telas são HTML estático com dados de exemplo inventados
+  (a Ana de `jornadas.md`, um adolescente de 15 anos com a mãe, o Jean no administrador).
+- **Onde fica cada coisa:** os protótipos, os tokens e os componentes no `boora` (público, `prototipo/` com `noindex`
+  e fora do sitemap); os documentos de design (`docs/design/`) e as capturas (`docs/design/capturas/`) aqui.
+- **Os tokens são a única fonte** de cor, tamanho de fonte, espaço, raio, sombra e tempo de animação
+  (`boora/assets/design/tokens.css`). O `verificar_design.mjs` bloqueia valor fora dos tokens, alvo menor que 44 px,
+  contraste abaixo do mínimo, texto abaixo de 12 px e palavra proibida.
+- **Capturas** de cada tela em 390 px (iPhone) e 820 px (iPad), em claro e escuro, feitas com Playwright e linkadas na
+  descrição do PR, para o Jean ver no iPad antes do Merge.
+- **Estados:** cada tela com o caso normal, vazio, erro e, onde existir, o de 14 a 17 anos.
+- **PR em par:** quando a entrega mexe no `boora` e no `boora-sistema`, os dois PRs se citam e dizem a ordem do Merge.
+- **Toda entrega termina com os links de Merge em ordem**, dizendo qual repositório entra primeiro quando houver par.
+- **Jurídico:** o Jean é formado em Direito; o que antes ia "ao advogado" é **tarefa jurídica do Jean** (DEC-036).

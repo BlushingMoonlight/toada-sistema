@@ -35,7 +35,7 @@ as telas em [arvore.md](arvore.md) e os workflows em [arquitetura.md](arquitetur
   diária (atraso, suspensão, reativação, cancelamento).
 - **Direito de arrependimento (CDC, art. 49):** numa compra feita fora do estabelecimento (pela internet), a pessoa
   pode desistir em 7 dias e receber tudo de volta (conhecimento consolidado; a aplicação a assinaturas com teste grátis
-  é tarefa do advogado).
+  é tarefa jurídica do Jean, DEC-036).
 
 ## Os estados da assinatura
 
@@ -137,7 +137,7 @@ stateDiagram-v2
 
 - A IA **não** tenta segurar a pessoa com desconto nem insiste. Ela pode perguntar uma vez o motivo, e só.
 - **Plano anual cancelado depois dos 7 dias:** vale até o fim do ano pago, sem devolução proporcional (DEC-034; o texto
-  vai ao advogado, tarefa Q-006).
+  é tarefa jurídica do Jean, Q-006, DEC-036).
 - **Dentro dos 7 dias:** a devolução é do valor inteiro, pedida em Você › Assinatura ou pela conversa; o Boora pede a
   devolução ao Asaas, e a conta fica pausada.
 - **Excluir a conta** ([jornadas.md](jornadas.md), jornada 9) também cancela a assinatura no Asaas.

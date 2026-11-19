@@ -3,7 +3,36 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-036**.
+Próximo número livre: **DEC-040**.
+
+## DEC-039 — As regras da Fase 2 e os links de Merge no fim de toda entrega
+
+19/11/2026. Pedido do Jean, ao abrir a Fase 2. As regras ficam no `CLAUDE.md` (seção "Fase 2: design"):
+
+- **o fluxo manda:** as telas, as ações principais, a ordem das informações e os toques são os de `docs/fluxo/`; o
+  design decide como mostrar, nunca o quê. Se o design precisar mudar o fluxo, a mudança entra primeiro em
+  `docs/fluxo/`, com DEC nova, no mesmo par de PRs;
+- **sem servidor na Fase 2:** as telas são HTML estático com dados de exemplo inventados; o Dokploy entra na Fase 3;
+- **os tokens são a única fonte** de cor, tamanho, espaço, raio, sombra e tempo de animação;
+- **capturas** em 390 e 820 px, em claro e escuro, em `docs/design/capturas/`, linkadas no PR;
+- **toda entrega termina com os links de Merge em ordem**, dizendo qual repositório entra primeiro quando houver par.
+
+## DEC-038 — Domínio
+
+19/11/2026. Decisão do Jean. O domínio é o `boora.com.br`, se estiver livre; senão, o `boora.app` ou parecido. A
+escolha e o registro são do Jean (tarefa Q-009), e o desenho não depende dela.
+
+## DEC-037 — O custo da IA é medido na prática
+
+19/11/2026. Decisão do Jean. A faixa de custo de IA de `docs/pesquisa/tecnico.md` (seção 8) fica como está. O custo real
+vai ser medido na prática, pela área do administrador (`docs/fluxo/administrador.md`, "Custo de IA"), com os tokens
+que a OpenAI devolve em cada chamada. Sai das tarefas "conferir o preço no painel da OpenAI".
+
+## DEC-036 — O Jean cuida da parte jurídica
+
+19/11/2026. O Jean é formado em Direito e cuida da parte jurídica. Onde os documentos diziam "advogado" ou "levar ao
+advogado", agora é **"tarefa jurídica do Jean"**. As decisões antigas que citam o advogado (DEC-012, DEC-016, DEC-031,
+DEC-034) passam a ler assim, sem reescrever o histórico. Decisão do Jean.
 
 ## DEC-035 — Aos 17, o responsável tem a mesma área de 14 a 16: o vínculo vale de 14 a 17
 
