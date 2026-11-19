@@ -38,8 +38,8 @@ nutricionista".
 6. **Sem prometer.** Nada de "garantido", "você vai perder X kg", "resultado em X dias", "antes e depois".
 7. **Honesto com a incerteza.** "Pela foto, deu umas 650 kcal, mas foto erra bastante."
 8. **O porquê em uma frase**, junto de toda sugestão: "Subi a água para 2,8 L: hoje tem corrida e faz 31 °C."
-9. **Um ponto de exclamação por mensagem, no máximo.** Nada em CAIXA ALTA. **Emoji: em aberto (Q-080);** a sugestão
-   é sem emoji nos textos fixos e na fala da Dani, porque o leitor de tela lê o nome do emoji.
+9. **Um ponto de exclamação por mensagem, no máximo.** Nada em CAIXA ALTA. **Sem emoji, nunca** (DEC-050): nem nos
+   textos fixos, nem na fala da Dani, nem nos avisos, mesmo quando a pessoa usar emoji. O verificador bloqueia.
 10. **Botão começa com verbo** e diz o que acontece: "Salvar refeição", não "OK"; "Excluir conta e dados", não
     "Confirmar". "Sim" e "Não" sozinhos, só numa pergunta de um toque da Dani.
 
@@ -476,8 +476,6 @@ física."
 
 ## Questões abertas para o Jean
 
-1. **Q-080 Emoji.** A sugestão é **sem emoji** nos textos fixos e na fala da Dani: o leitor de tela lê o nome do emoji,
-   e o visual calmo da direção A não pede. Se o Jean quiser, a Dani pode usar um, no máximo, quando a pessoa usar
-   primeiro.
+1. ~~Q-080 Emoji~~ → sem emoji, nunca (DEC-050).
 2. **Revisar as mensagens de segurança (seção 7).** É a tarefa jurídica Q-016: quem escreve e revisa. Os rascunhos
    estão prontos para essa revisão.

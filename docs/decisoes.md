@@ -3,7 +3,13 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-050**.
+Próximo número livre: **DEC-051**.
+
+## DEC-050 — Sem emoji, nunca
+
+19/11/2026. Responde a Q-080 (resposta do Jean, registrada pelo revisor no PR #28). O Boora não usa emoji: nem nos
+textos fixos, nem na fala da Dani, nem nos avisos, **mesmo quando a pessoa usar emoji**. O `verificar_design.mjs`
+bloqueia emoji nos textos das telas (`docs/design/voz.md`, seção 2). Decisão do Jean.
 
 ## DEC-049 — A voz e os textos do Boora (Fase 2, etapa 3)
 

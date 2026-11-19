@@ -16,8 +16,7 @@ Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas qu
 
 ## Em aberto
 
-- **Q-080 Emoji** (`docs/design/voz.md`, seção 2). A Dani e os textos fixos usam emoji? Sugestão: **não**, porque o
-  leitor de tela lê o nome do emoji e o visual calmo não pede; no máximo um, quando a pessoa usar primeiro.
+**Nenhuma.** A Q-080 (emoji) foi respondida (DEC-050).
 
 ## Tarefas fora do esqueleto (DEC-031)
 
@@ -82,6 +81,7 @@ Não mudam o fluxo; são coisas a fazer.
 | Q-070 Devolução | DEC-034 |
 | Q-071 Responsável aos 17 | DEC-035 |
 | Q-063 e Q-073 Nome da IA | DEC-041 (Dani) |
+| Q-080 Emoji | DEC-050 |
 | Q-072 Direção visual | DEC-040 |
 | Q-074 Gênero da IA | DEC-042 |
 | Q-075 Trocar o nome | DEC-043 |
