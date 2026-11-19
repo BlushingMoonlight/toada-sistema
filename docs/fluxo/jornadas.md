@@ -175,7 +175,7 @@ O que muda: `objetivo`, `meta_*`, `plano_*`, e uma linha nova em `historico_meta
 mostra a data da mudança.
 
 **O que pode dar errado:** um objetivo que esbarra num limite seguro (perder peso com IMC já baixo, perder peso
-na gravidez) é recusado com explicação e indicação de profissional.
+na gravidez, perder peso de 14 a 17 anos) é recusado com explicação e indicação de profissional.
 
 ## 8. Ver a evolução da semana
 
@@ -209,6 +209,37 @@ na gravidez) é recusado com explicação e indicação de profissional.
 apagados do banco no prazo; as cópias de segurança expiram no ciclo delas; o que a lei obriga a guardar (o registro
 de que houve consentimento e exclusão) fica sem dados de saúde. Ver [regulacao.md](../pesquisa/regulacao.md).
 
+## 10. Um adolescente de 15 anos começa (com o responsável)
+
+**Situação:** o Lucas, 15 anos, quer ganhar massa e correr melhor. A mãe dele é a responsável legal. Pela DEC-012, a
+conta dele fica no modo adolescente, vinculada à mãe ([entrada.md](entrada.md)).
+
+| # | Quem | Onde | O que acontece | Toques |
+| --- | --- | --- | --- | --- |
+| 1 | Lucas | Entrada | O começo inteiro, com as diferenças da idade: sem "perder gordura", meta de energia sem déficit, modelo de treino para adolescentes | 22 |
+| 2 | Lucas | Entrada, passo 15 | O e-mail da mãe, com o motivo (a lei pede o vínculo); "Mandar convite" | 2 |
+| 3 | Lucas | Hoje (H) | Modo "aguardando o responsável": vê as metas e a semana de treino calculadas no aparelho e registra água e treino ali; a conversa, as fotos e os avisos ficam fechados, com o porquê | 0 |
+| 4 | Mãe | E-mail | O convite: quem pediu, o que é o Boora, o que ela vai ver e controlar e o que não vai ver | 1 (abrir) |
+| 5 | Mãe | Área do responsável (R) | Digita o código que chegou no e-mail | 1 |
+| 6 | Mãe | R | Confere a configuração (já no nível mais protetivo) e os consentimentos; "Confirmar o vínculo" | 1 |
+| 7 | Lucas | Hoje (H) | Tudo abre. Os registros do aparelho sobem, e a IA se apresenta pelo nome (DEC-008) e propõe ajustes à primeira semana | 0 |
+
+**Total: 24 toques do Lucas, 3 da mãe.**
+
+**O que muda no dia a dia do Lucas:** no máximo 1 aviso por dia, nunca à noite; nada sobre peso ou corpo nas
+mensagens; a evolução mostra primeiro a constância, a força e a corrida; nunca há déficit nem peso-alvo.
+
+**O que pode dar errado:**
+- **A mãe não confirma em 7 dias:** o app lembra o Lucas uma vez e oferece reenviar ou trocar o e-mail. Os registros
+  continuam só no aparelho.
+- **E-mail errado:** "Reenviar convite" em Você › Responsável (V12) deixa trocar o e-mail.
+- **O Lucas pede para perder peso:** a IA explica, sem números, que nessa idade o Boora não faz meta de perda de peso, e
+  propõe outro foco (força, corrida, comer bem). Se aparecerem sinais de transtorno alimentar, vale a seção 7 de
+  [ia.md](ia.md).
+- **A data digitada parece falsa** (por exemplo, um adulto que se comporta como alguém mais novo): o procedimento da
+  aferição de idade (Q-064).
+- **O Lucas faz 18 anos:** o app avisa os dois, o vínculo termina e ele pode rever os objetivos.
+
 ## Resumo
 
 | Jornada | Toques |
@@ -222,6 +253,7 @@ de que houve consentimento e exclusão) fica sem dados de saúde. Ver [regulacao
 | 7. Mudar de objetivo | 4 a 5 |
 | 8. Evolução da semana | 1 a 3 |
 | 9. Excluir conta | 5 (3 pela conversa) |
+| 10. Adolescente de 15 anos começa | 24 do adolescente e 3 do responsável |
 
 ## Questões abertas para o Jean
 
