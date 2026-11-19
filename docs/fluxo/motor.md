@@ -43,6 +43,8 @@ flowchart TD
         L2["Corrida e bike: sessões da semana"]
     end
 
+    PR["Plano aprovado: proposta para<br/>a pessoa aplicar (ou plano inicial)"]
+
     subgraph DIA["O dia"]
         D1["Foto → IA de visão → itens<br/>→ base de alimentos → números"]
         D2["Consumo do dia"]
@@ -69,6 +71,7 @@ flowchart TD
     M3 & M4 --> D3
     P1 --> L1 & L2
     L1 & L2 --> S1
+    S1 -- "não (plano)" --> PR --> D3
     D2 --> D3
     K5 & D2 --> A1
     P2 --> A2
@@ -97,8 +100,8 @@ flowchart TD
 
 ### 3. Metas — fórmula fixa, dentro dos limites
 
-- **Calorias** = gasto estimado ± o ritmo do `objetivo`:
-  - perder gordura: um déficit que dá a perda semanal do `ritmo`, dentro da faixa segura;
+- **Calorias** = gasto estimado ± o `ritmo_objetivo`:
+  - perder gordura: um déficit que dá a perda semanal do `ritmo_objetivo`, dentro da faixa segura;
   - ganhar massa: um superávit pequeno;
   - saúde ou manter: o gasto;
   - melhorar na corrida ou na bike: o gasto, com mais carboidrato nos dias de treino longo.
@@ -134,7 +137,11 @@ A IA monta e ajusta os planos; regras fixas limitam o que ela pode montar:
   sugerida da próxima série é uma regra fixa sobre o que foi feito.
 - **Corrida e bike:** sessões pelos `dias_treino`, pela `experiencia` e pelo `evento_alvo`; nenhum treino mais longo
   que o limite em relação ao maior dos últimos 30 dias; a maior parte em intensidade leve.
-- O plano sai da IA, passa pela conferência de segurança e só então vira `proposta` (ou plano inicial, no começo).
+- O plano sai da IA, passa pela conferência de segurança e só então vira `proposta`; aplicada, ele chega ao dia da
+  pessoa (o nó "Plano aprovado" do fluxograma).
+- **A primeira semana é a exceção:** no começo, antes da conta, o plano é um modelo pronto (sem IA), escolhido no
+  próprio aparelho pelas `modalidades`, pelos `dias_treino` e pela `experiencia`, e as metas são calculadas ali mesmo
+  ([entrada.md](entrada.md), passo 12). Depois da conta, a IA ajusta o modelo e o que mudar chega como `proposta`.
 
 ### 6. Registro do dia
 
