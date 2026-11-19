@@ -389,8 +389,8 @@ alegações delas, sem verificação independente.
 
 ## Questões abertas para o Jean
 
-1. Qual das três direções (Conversa primeiro, Painel do dia, Treinador silencioso) ou qual mistura?
-2. A tela inicial abre no chat ou no painel "Hoje"?
+1. ~~Qual das três direções?~~ Respondida: **Painel do dia, com o tom do Treinador silencioso** (DEC-006).
+2. ~~A tela inicial abre no chat ou no "Hoje"?~~ Respondida: no **Hoje**; a conversa fica a 1 toque, sem ser seção (DEC-007).
 3. A IA pode mudar treino e metas sozinha, ou sempre pede "Aplicar"?
 4. Quantos avisos por dia no máximo, e em quais horários?
 5. Quando a pessoa some: quantas mensagens até o personal ficar quieto?
