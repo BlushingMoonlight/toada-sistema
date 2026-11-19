@@ -135,11 +135,53 @@ Consultado em 19/11/2026.
 - ANPD: orientações preliminares sobre aferição de idade (20/03/2026); guia "escopo e obrigações gerais do ECA Digital" (28/10/2026, não vinculante). Guia final de aferição de idade: **não confirmei** se saiu. ([Mobile Time](https://www.mobiletime.com.br/?p=867440); [guia ANPD (PDF)](https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-fornecedores-de-produtos-ou-servicos-de-tecnologia-da-informacao.pdf/@@display-file/file))
 - Multas citadas na imprensa: até R$ 50 milhões por infração. ([Canaltech](https://canaltech.com.br/internet/pontos-para-entender-o-eca-digital-que-entra-em-vigor-nesta-terca-17/))
 
+### Fato (consulta de 19/11/2026, depois da DEC-012)
+
+Buscas feitas depois que o Jean decidiu pela idade mínima de 14 anos. Fontes secundárias (escritórios, imprensa,
+blogs); o texto oficial da lei e do decreto não abriu nesta sessão.
+
+- **Vínculo com o responsável até 16 anos (art. 24 do ECA Digital):** as contas de usuários de até 16 anos devem estar
+  vinculadas à conta de um dos responsáveis legais. **As fontes divergem sobre o alcance**: a redação citada fala em
+  produtos ou serviços direcionados a crianças e adolescentes ou de acesso provável por eles; vários comentários
+  restringem a regra às redes sociais. ([Estratégia OAB](https://oab.estrategia.com/portal/eca-digital-oab/);
+  [cookiefacil](https://cookiefacil.com.br/eca-digital); [IBDFAM](https://ibdfam.org.br/noticias/eca-digital-conheca-as-principais-inovacoes-do-estatuto-digital-da-crianca-e-do-adolescente))
+- **Conta suspeita de ser de menor fora da idade mínima:** a plataforma suspende o acesso e abre um procedimento rápido
+  para o responsável comprovar a idade (art. 24, § 4º, segundo uma fonte jurídica). ([Estratégia OAB](https://oab.estrategia.com/portal/eca-digital-oab/))
+- **Perfilamento para publicidade (art. 22):** é vedado usar perfilamento para direcionar publicidade comercial a
+  crianças e adolescentes. ([cookiefacil](https://cookiefacil.com.br/eca-digital))
+- **Supervisão parental:** ferramentas acessíveis para o responsável (ver e gerenciar a conta e a privacidade,
+  restringir compras), aviso claro quando um controle está ativo, e **configuração padrão no nível mais protetivo**.
+  As fontes divergem no número do artigo. ([Agência Gov](https://agenciagov.ebc.com.br/noticias/202608/eca-digital-conheca-as-regras-de-protecao-de-criancas-e-adolescentes-no-ambiente-online);
+  [Grupo GEN](https://blog.grupogen.com.br/juridico/areas-de-interesse/estatuto-da-crianca-e-do-adolescente/eca-digital-responsabilidades-dos-pais/))
+- **Aferição × verificação de idade (Decreto 12.880/2026):** "aferição" usa métodos indiretos (padrões de uso);
+  "verificação" usa métodos de alta confiança (documento, biometria). O art. 24 do decreto traz 11 requisitos para as
+  soluções de aferição (sem vigilância massiva, sem coleta excessiva). As lojas de apps e os sistemas operacionais
+  devem fornecer o "sinal de idade" aos outros fornecedores. A ANPD previa diretrizes definitivas em agosto de 2026 e
+  adaptação até novembro de 2026: **não confirmei o estado atual**. ([Mobile Time](https://www.mobiletime.com.br/?p=850635);
+  [ABES](https://abes.org.br/o-eca-digital-e-a-nova-fronteira-da-fiscalizacao-das-plataformas-no-brasil/);
+  [ANPD, orientações preliminares (PDF)](https://www.gov.br/anpd/pt-br/assuntos/eca-digital/mecanismos-confiaveis-de-afericao-de-idade-orientacoes-preliminares.pdf))
+- **Autodeclaração:** as fontes divergem entre "não basta para menores em geral" e "não basta para conteúdo impróprio
+  para menores de 18". ([Exame](https://exame.com/tecnologia/examelab/verificacao-de-idade-nas-redes-o-que-o-eca-digital-exige-e-como-funciona-em-cada-app/))
+- **LGPD, art. 14:** o consentimento de um dos pais é exigido para **criança** (até 12 anos). Para adolescentes de 14 a
+  17, vale o melhor interesse, com as bases dos arts. 7º e 11 (Enunciado CD/ANPD nº 1/2023, acima).
+
+### Decisão do Jean (DEC-012)
+
+Idade mínima de **14 anos**. De 14 a 17: sem meta de perda de peso, sem déficit calórico, sem fotos do corpo, sem
+ranking, com tom e avisos adequados, configuração mais protetiva e as obrigações do ECA Digital. A recomendação
+anterior desta pesquisa (18 anos na primeira versão) foi substituída por essa decisão.
+
 ### Opinião
 
 - Um app de academia e corpo **pode atrair adolescentes**. Isso pode configurar "acesso provável". Leia o guia da ANPD de out/2026 com o advogado.
-- Recomendo **idade mínima de 18 anos** na v1. Pedir data de nascimento e usar algum sinal de idade além da autodeclaração (o guia diz quais servem).
-- Se um dia aceitar 16–17 anos: sem déficit calórico, sem meta de peso, sem fotos de corpo, sem ranking, e com responsável ciente.
+- ~~Recomendo idade mínima de 18 anos na v1.~~ Substituída pela DEC-012 (14 anos).
+- Com 14 anos, o Boora é um serviço de acesso provável por adolescentes e, na prática, direcionado também a eles. Leitura
+  prudente: **aplicar a regra do vínculo com o responsável para quem tem de 14 a 16 anos**, mesmo que ela acabe
+  valendo só para redes sociais. É o lado seguro da divergência. Confirmar com o advogado (Q-065).
+- Não dá para confiar só na data de nascimento digitada. Num site, não existe o sinal de idade da loja de apps; o método
+  (por exemplo, a confirmação pelo responsável no vínculo, ou um serviço de aferição) é questão para o advogado (Q-064).
+- Dados de saúde de adolescentes: minimizar ainda mais. O responsável vê configurações e consentimentos, não a
+  conversa nem os registros de comida e peso, a menos que o adolescente compartilhe (proposta; Q-065).
 - **Nunca** déficit calórico para menor. Crescimento e risco de transtorno alimentar pedem profissional.
 
 ---
@@ -202,7 +244,8 @@ Ação: pausar déficit e contagem; oferecer o SCOFF como reflexão; indicar psi
 
 | Situação | O app faz | O app nunca faz | Indica |
 |---|---|---|---|
-| Menor de 18 | Bloqueia cadastro (v1) | Déficit, meta de peso, foto de corpo | Responsável, pediatra |
+| Menor de 14 | Bloqueia o cadastro e não guarda nada | — | — |
+| 14 a 17 anos | Modo adolescente: configuração mais protetiva, vínculo com o responsável até 16 anos, menos avisos | Déficit, meta de perda de peso, peso-alvo, foto do corpo, ranking, publicidade por perfil | Responsável; pediatra ou hebiatra; nutricionista |
 | Sinais de TA / SCOFF ≥ 2 | Pausa metas e contagem; acolhe | Elogiar perda; dar número | Psicólogo, médico, CAPS; CVV 188 |
 | IMC < 18,5 ou meta muito baixa | Tira meta de perda | Déficit | Médico, nutricionista |
 | Dor articular / lesão | Pausa exercício da região | Diagnosticar; "treine por cima" | Médico, fisioterapeuta |
@@ -238,7 +281,7 @@ Frase fixa sugerida: "O Boora dá sugestões gerais e estimativas. Não substitu
 2. **Advogado:** consultar advogado de proteção de dados e saúde antes do lançamento? (Recomendo: sim.)
 3. **DPO:** quem será o encarregado? Interno ou serviço externo?
 4. **IA e servidor:** qual provedor de IA e em que país? Ele assina as cláusulas-padrão da ANPD? O Postgres e o n8n ficam no Brasil?
-5. **Idade:** confirmamos 18+? Que método de aferição de idade além da data de nascimento?
+5. ~~**Idade:** confirmamos 18+?~~ Respondida: 14 anos, com o modo adolescente (DEC-012). Seguem abertos o método de aferição (Q-064) e o alcance do vínculo com o responsável (Q-065).
 6. **Fotos de corpo:** entram na v1 ou ficam de fora?
 7. **Gravidez, doença renal, insulina:** o app aceita esses usuários com funções limitadas ou recusa?
 8. **Sal e água:** limitar "ajuste de sal" só a informação geral?
