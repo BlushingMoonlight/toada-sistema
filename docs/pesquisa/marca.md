@@ -122,7 +122,7 @@ Consultado em 19/11/2026.
 **Princípio da especialidade (simples):** uma marca protege o nome **só no ramo** em que foi registrada. Duas marcas iguais podem conviver se os ramos forem bem diferentes e não houver risco de o consumidor confundir uma com a outra. Exemplo: "BOORA Architects" (arquitetura) e "Boora" (app de treino). A exceção é a marca de "alto renome", que vale para todos os ramos.
 
 **Lojas de apps:**
-- **Apple:** o nome do app precisa ser único **por idioma/localização** na App Store. Se já existir, o App Store Connect mostra o erro "the App Name you entered has already been used". Fonte: fóruns de desenvolvedores Apple e mensagem de erro relatada pela comunidade. **Não confirmei o texto oficial.** Na prática: "Boora" puro provavelmente está ocupado em pt-BR. Já "Boora: Personal com IA" é um nome diferente e tende a passar.
+- **Apple:** o nome do app precisa ser único **por idioma/localização** na App Store. Se já existir, o App Store Connect mostra o erro "the App Name you entered has already been used". Fonte: fóruns de desenvolvedores Apple e mensagem de erro relatada pela comunidade. **Não confirmei o texto oficial.** Na prática: "Boora" puro provavelmente está ocupado em pt-BR. Já "Boora: treino e comida com IA" é um nome diferente e tende a passar.
 - **Google:** o título tem até 30 caracteres e deve ser "único". A loja proíbe nome que confunda ou imite outro app. Pelo que achei, ela não bloqueia nomes duplicados de forma automática ([ajuda do Play Console](https://support.google.com/googleplay/android-developer/answer/13393723?hl=en)).
 
 **Confusão com "Bora":** "bora" é gíria comum. Por isso é marca fraca e tem dezenas de usos. Isso **ajuda**, porque ninguém deve ter exclusividade sobre "bora" sozinho. Mas também **atrapalha**, porque quem procurar "boora" na loja pode cair num "bora" e vice-versa.
@@ -130,7 +130,7 @@ Consultado em 19/11/2026.
 | Conflito | Onde | Classe/área | Risco | Por quê | O que fazer |
 |---|---|---|---|---|---|
 | App "Boora: amizades pra rolês" | App Store e Play, BR | 9 / 45 (social), cita "treino" | **Alto** | Mesmo nome exato, mesmo país, mesmas lojas. Público jovem que sai pra treinar. | Buscar no INPI se há pedido dele. Usar subtítulo diferente. Considerar advogado. |
-| boora.space (site do app) | web | social | Médio | Mesmo nome. Busca no Google mistura os dois. | Garantir .com.br/.app próprios e investir em SEO com "personal IA". |
+| boora.space (site do app) | web | social | Médio | Mesmo nome. Busca no Google mistura os dois. | Garantir .com.br/.app próprios e investir em SEO com "treino e comida com IA". |
 | BoraFit | lojas | 9 / 44 (nutrição) | Médio | Nome parecido ("Bora Fit") e ramo vizinho (dieta/IA). | Checar INPI "BORAFIT". Evitar o nome "Boora Fit". |
 | boora.com (BOORA Architects) | web, EUA | arquitetura | Baixo | Ramo e país diferentes. | Não usar .com como principal. |
 | Apps "Bora" (transporte, governo, recompensas) | lojas BR | 9 / 39 / 35 | Baixo | Ramos diferentes. "Bora" é termo comum. | Nada além de monitorar. |
@@ -159,7 +159,7 @@ Consultado em 19/11/2026.
 2. **Hoje:** checar e registrar **boora.com.br** (cerca de R$ 40/ano no registro.br), se estiver livre. Se não estiver, tentar **boora.app** ou **useboora.com** / **getboora.app** como reserva.
 3. **Hoje:** reservar @ no Instagram e no TikTok. Se @boora estiver ocupado, usar um @ fixo nas duas redes, por exemplo @booraapp ou @boora.app.
 4. **Se o INPI estiver limpo:** pedir a marca "BOORA" (mista, com logo, ou nominativa) nas classes **9 e 41** primeiro, e depois na **44**. O pedido de quem chega primeiro tem prioridade.
-5. **Nas lojas:** usar o nome com subtítulo, ex.: "Boora: personal trainer IA". Evita o bloqueio de nome duplicado e reduz a confusão com o app social.
+5. **Nas lojas (mais tarde):** usar o nome com subtítulo, ex.: "Boora: treino e comida com IA". Evita o bloqueio de nome duplicado e afasta do app social "Boora: amizades pra rolês". Não use "personal trainer": a `regulacao.md` (seção 8) recomenda não usar essa expressão no que o público lê. No começo o Boora é um site e não está nas lojas, então o subtítulo só pesa depois; **o urgente são o domínio e o @** (passos 2 e 3).
 6. **Se o INPI mostrar "BOORA" do app social na classe 9 ou 45:** falar com um advogado antes de lançar.
 
 ---
@@ -168,7 +168,7 @@ Consultado em 19/11/2026.
 
 1. O Boora vai ter recurso social (treinar junto, encontros)? Se sim, aproxima ainda mais do app "Boora: amizades pra rolês".
 2. Qual domínio você quer como principal: .com.br ou .app?
-3. Topa usar sempre um subtítulo ("Boora: personal IA") nas lojas?
+3. Topa usar sempre um subtítulo ("Boora: treino e comida com IA") nas lojas, quando o Boora chegar a elas?
 4. Vai pedir a marca em nome de pessoa física ou de empresa (CNPJ)? Isso muda o custo no INPI.
 5. Quer contratar um agente de PI para a busca e o pedido, ou prefere fazer sozinho pelo e-INPI?
 
