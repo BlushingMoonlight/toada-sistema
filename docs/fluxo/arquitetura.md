@@ -28,7 +28,7 @@ flowchart LR
     EM["E-mail"]
     WP["Web Push<br/>(Apple, Google)"]
     CL["Clima"]
-    ST["Strava e Atalhos<br/>(depois)"]
+    ST["Strava e Atalhos<br/>(entrega 5)"]
 
     A -- "baixa o app" --> GP
     A -- "chamadas com o token" --> API --> N
@@ -86,6 +86,7 @@ Nome `NN - Área - Nome`, arquivo com o mesmo nome (ver o `CLAUDE.md`).
 | 12 | `12 - Conta - Consentimentos` | Webhook | Dá ou retira um consentimento, com a versão do texto |
 | 13 | `13 - Conta - Meus dados` | Webhook | Monta o arquivo com todos os dados da pessoa (direito de acesso e portabilidade) |
 | 14 | `14 - Conta - Excluir` | Webhook | Bloqueia a conta, agenda a exclusão, manda o e-mail |
+| 15 | `15 - Conta - Responsável` | Webhook | De 14 a 16 anos (DEC-012): manda o convite ao responsável, confirma o vínculo e a conferência da idade, guarda os consentimentos e as configurações que ele controla, e abre a conta do adolescente; avisa os dois aos 18 anos |
 | 20 | `20 - Personal - Conversa` | Webhook | Monta o contexto ([ia.md](ia.md)), chama a IA, passa a resposta pela segurança, grava a mensagem, a memória e a proposta |
 | 21 | `21 - Personal - Segurança` | Chamado pelo 20, 22, 30 e 41 | A conferência de segurança de [motor.md](motor.md): limites, alertas, palavras de risco |
 | 22 | `22 - Personal - Aplicar proposta` | Webhook | Aplica ou recusa uma proposta; grava `historico_metas` |
@@ -98,7 +99,7 @@ Nome `NN - Área - Nome`, arquivo com o mesmo nome (ver o `CLAUDE.md`).
 | 40 | `40 - Treino - Plano` | Chamado e webhook | Monta ou ajusta os planos (IA dentro de regras) |
 | 41 | `41 - Treino - Sessão` | Webhook | Grava séries e sessões; devolve a carga sugerida |
 | 42 | `42 - Treino - Atividade` | Webhook | Grava corrida, caminhada e bike; calcula o gasto |
-| 43 | `43 - Treino - Integrações` | Webhook (Strava, Atalhos) | Recebe atividades e passos de fora (depois) |
+| 43 | `43 - Treino - Integrações` | Webhook (Strava, Atalhos) | Recebe atividades, passos e peso de fora (Strava, Atalhos do iPhone) |
 | 50 | `50 - Avisos - Agenda` | A cada 15 minutos | Vê quem tem gatilho agora ([ia.md](ia.md), seção 3), respeita limites e silêncio, gera o texto e manda para o 51 |
 | 51 | `51 - Avisos - Enviar` | Chamado | Manda pelo canal da pessoa (Web Push ou e-mail) e grava o `aviso_enviado`. Web Push exige assinar com chaves VAPID e cifrar o conteúdo; a RXSync já faz isso no n8n (`central_push`, `painel_push` e `scripts/vapid_teste.mjs` no `rxsync-sistema`) |
 | 52 | `52 - Avisos - Inscrição` | Webhook | Grava ou apaga a inscrição de Web Push do aparelho |
@@ -115,7 +116,7 @@ restrito.
 
 | Grupo | Tabelas |
 | --- | --- |
-| Conta | `pessoas` (perfil comum), `sessoes`, `codigos_entrada`, `consentimentos`, `exclusoes` |
+| Conta | `pessoas` (perfil comum, com a `faixa_etaria`), `responsaveis` (a conta do responsável), `vinculos` (adolescente, responsável, estado, consentimentos e configurações), `afericoes_idade`, `sessoes`, `codigos_entrada`, `consentimentos`, `exclusoes` |
 | Corpo e saúde | `corpo` (altura, `sexo_calculo`), `pesagens`, `medidas`, `saude` (triagem, gestação, condições, remédios), `lesoes`, `alertas_seguranca` |
 | Objetivos e metas | `objetivos`, `metas_dia`, `historico_metas` |
 | Comida | `refeicoes`, `itens_refeicao`, `alimentos` (TACO, Open Food Facts, próprios), `preferencias_comida` |
@@ -149,12 +150,15 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
 | `POST /avisos/inscricao` | 52 | Ligar os avisos |
 | `POST /perfil` | 11 | Você (as páginas de ajuste) |
 | `POST /consentimento`, `GET /meus-dados`, `POST /excluir` | 12, 13, 14 | Privacidade |
+| `POST /responsavel/convite`, `POST /responsavel/confirmar`, `POST /responsavel/config` | 15 | Vínculo com o responsável (14 a 16 anos) |
 
 ## Avisos
 
 - **Canal principal:** Web Push no app instalado na Tela de Início (iOS e iPadOS 16.4 ou mais novo). **Reserva:**
-  e-mail, se a pessoa escolher. WhatsApp e Telegram ficam para depois (ver [tecnico.md](../pesquisa/tecnico.md),
-  seção 3, e as questões).
+  e-mail, se a pessoa escolher. WhatsApp e Telegram não fazem parte do desenho; só entram se o Jean decidir (Q-050;
+  ver [tecnico.md](../pesquisa/tecnico.md), seção 3).
+- **De 14 a 17 anos:** o workflow 50 aplica os limites mais protetivos de [ia.md](ia.md) (1 por dia, silêncio maior,
+  nada sobre peso ou corpo) e os que o responsável escolher; de 14 a 16, nenhum aviso antes do vínculo confirmado.
 - **Quem decide:** o workflow 50, pelas regras de [ia.md](ia.md) (gatilhos, limite por dia, silêncio à noite,
   prioridade). O texto é gerado pela IA, menos os de segurança, que são fixos.
 - **Conteúdo do aviso:** sem número de peso, de caloria nem de saúde no texto que aparece na tela bloqueada. Exemplo:
@@ -171,6 +175,18 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
 - Criptografia no caminho (HTTPS) e no disco. As execuções do n8n não guardam o conteúdo das chamadas com sucesso.
 - Registro de acesso aos dados sensíveis.
 - Exclusão: o 14 bloqueia na hora; o 02 apaga no prazo; fica só o registro do pedido, sem dado de saúde.
+
+## Ordem de implementação (DEC-010)
+
+Tudo acima está desenhado. Os workflows entram na mesma ordem das entregas de [arvore.md](arvore.md) (proposta; Q-067):
+
+| Entrega | Workflows |
+| --- | --- |
+| 1. Base | 00, 01, 02, 03 (sistema e ligação com o GitHub); 10 a 15 (conta e responsável); 20 a 23 (personal); 30 a 34 (comida e água); 50 a 52 (avisos) |
+| 2. Musculação | 40 e 41 |
+| 3. Corrida, caminhada e bike | 42 e 63 (clima) |
+| 4. Evolução | 60, 61 e 62 |
+| 5. Voz e integrações | 43, e a voz no 30 |
 
 ## Questões abertas para o Jean
 
