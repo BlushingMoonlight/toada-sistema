@@ -9,7 +9,7 @@ decidida (DEC-003: Dokploy na VPS da Hostinger, com n8n, Postgres e Adminer) e n
 ```mermaid
 flowchart LR
     A["App no iPhone ou iPad<br/>(site na Tela de Início)"]
-    GP["GitHub Pages ou Dokploy<br/>repositório boora (Q-053)"]
+    GP["GitHub Pages<br/>repositório boora (DEC-015)"]
 
     subgraph VPS["VPS Hostinger com Dokploy"]
         API["Traefik do Dokploy<br/>api. do domínio, HTTPS"]
@@ -23,7 +23,9 @@ flowchart LR
         PB["Action: Publicar no banco e no n8n"]
     end
 
-    IA["IA (texto e visão)"]
+    IA["OpenAI<br/>(texto e visão, DEC-016)"]
+    AS["Asaas<br/>(cobrança, DEC-014)"]
+    ADM["Área do administrador<br/>(só o Jean)"]
     OFF["Open Food Facts"]
     EM["E-mail"]
     WP["Web Push<br/>(Apple, Google)"]
@@ -40,6 +42,9 @@ flowchart LR
     N --> WP --> A
     N --> CL
     ST --> N
+    N --> AS
+    AS -- "avisos de pagamento" --> N
+    ADM -- "sessão do Jean" --> API
     CP -- "lê os workflows pela API<br/>e grava em n8n/" --> N
     PB -- "no Merge: publica workflows<br/>e manda os sql/ ao 00" --> N
 ```
@@ -59,7 +64,7 @@ flowchart LR
   manda para a IA, grava os itens e descarta a imagem.
 - Chaves (IA, e-mail, push) só nas credenciais do n8n. Nada no repositório `boora`.
 
-## Faixas de número dos workflows (proposta)
+## Faixas de número dos workflows (DEC-030)
 
 Nome `NN - Área - Nome`, arquivo com o mesmo nome (ver o `CLAUDE.md`).
 
@@ -72,21 +77,22 @@ Nome `NN - Área - Nome`, arquivo com o mesmo nome (ver o `CLAUDE.md`).
 | 40–49 | Treino (planos, sessões, atividades, integrações) |
 | 50–59 | Avisos (agenda, envio, resumo da semana) |
 | 60–69 | Evolução (peso, tendência, ajuste da semana) |
+| 70–79 | Assinatura e administrador |
 
 ## Workflows (rascunho)
 
 | Nº | Nome | Disparo | O que faz |
 | --- | --- | --- | --- |
 | 00 | `00 - Sistema - Aplicar SQL (GitHub)` | Webhook, chamado só pela Action "Publicar no banco e no n8n" | Confere o token de publicação e a prova do GitHub (OIDC) de que vem da Action na `main`; aplica o SQL numa transação e anota o que já rodou (DEC-005; igual ao 00 da RXSync) |
-| 01 | `01 - Sistema - Falhas` | Erro em qualquer workflow | Registra o tipo do erro (sem dados de saúde) e avisa o Jean |
-| 02 | `02 - Sistema - Limpeza` | Todo dia, de madrugada | Apaga sessões vencidas, códigos usados e dados de contas excluídas no prazo |
+| 01 | `01 - Sistema - Falhas` | Erro em qualquer workflow | Registra o tipo do erro (sem dados de saúde) na tabela `falhas`; o aviso aparece **só** na área do administrador (DEC-018) |
+| 02 | `02 - Sistema - Limpeza` | Todo dia, de madrugada | Apaga sessões vencidas, códigos usados e os dados das contas excluídas depois dos 7 dias para desfazer (DEC-030) |
 | 03 | `03 - Sistema - Porteiro` | Chamado por todos os webhooks do app | Valida o token, devolve a pessoa ou recusa |
 | 10 | `10 - Conta - Entrar` | Webhook | Manda o código por e-mail; confere o código; cria a sessão |
 | 11 | `11 - Conta - Começo` | Webhook | Recebe as respostas do começo ([entrada.md](entrada.md)), grava perfil, corpo, objetivo, triagem e consentimento |
 | 12 | `12 - Conta - Consentimentos` | Webhook | Dá ou retira um consentimento, com a versão do texto |
 | 13 | `13 - Conta - Meus dados` | Webhook | Monta o arquivo com todos os dados da pessoa (direito de acesso e portabilidade) |
 | 14 | `14 - Conta - Excluir` | Webhook | Bloqueia a conta, agenda a exclusão, manda o e-mail |
-| 15 | `15 - Conta - Responsável` | Webhook | De 14 a 16 anos (DEC-012): manda o convite ao responsável, confirma o vínculo e a conferência da idade, guarda os consentimentos e as configurações que ele controla, e abre a conta do adolescente; avisa os dois aos 18 anos |
+| 15 | `15 - Conta - Responsável` | Webhook | De 14 a 17 anos (DEC-012, DEC-035): manda o convite ao responsável, confirma o vínculo e a conferência da idade, guarda os consentimentos e as configurações que ele controla, e abre a conta do adolescente; avisa os dois aos 18 anos |
 | 20 | `20 - Personal - Conversa` | Webhook | Monta o contexto ([ia.md](ia.md)), chama a IA, passa a resposta pela segurança, grava a mensagem, a memória e a proposta |
 | 21 | `21 - Personal - Segurança` | Chamado pelo 20, 22, 30 e 41 | A conferência de segurança de [motor.md](motor.md): limites, alertas, palavras de risco |
 | 22 | `22 - Personal - Aplicar proposta` | Webhook | Aplica ou recusa uma proposta; grava `historico_metas` |
@@ -107,6 +113,11 @@ Nome `NN - Área - Nome`, arquivo com o mesmo nome (ver o `CLAUDE.md`).
 | 61 | `61 - Evolução - Semana` | Domingo à tarde | Ajuste da semana ([motor.md](motor.md), seção 7): gasto real, aderência, resumo e propostas |
 | 62 | `62 - Evolução - Dados` | Webhook | Devolve os números da seção Evolução |
 | 63 | `63 - Evolução - Clima` | Todo dia, de manhã | Busca o clima das cidades das pessoas |
+| 70 | `70 - Assinatura - Cobrança` | Webhook (app e Asaas) | Cria o cliente e a assinatura no Asaas (o CPF passa direto, sem ficar no banco), devolve o link de pagamento, troca de plano e de forma, cancela; recebe os avisos do Asaas (`/asaas`, com o token do webhook conferido e cada evento tratado uma vez só) e muda o estado da assinatura ([assinatura.md](assinatura.md)) |
+| 71 | `71 - Assinatura - Rotina diária` | Todo dia, de manhã | Fim do teste (avisos dos dias 5 e 7, pausa no dia 8), atraso (aviso e pausa no dia 8), aviso ao responsável de 14 a 17, e-mails 30 e 7 dias antes de apagar uma conta pausada, e a exclusão depois de 90 dias pausada |
+| 75 | `75 - Admin - Entrada` | Webhook | Senha, código no e-mail, lembrança do aparelho, sessão e bloqueio do administrador ([administrador.md](administrador.md)) |
+| 76 | `76 - Admin - Telas e ações` | Webhook | Lê as telas do administrador e faz as ações, com o nível de confirmação e o registro; nunca devolve conteúdo de saúde |
+| 77 | `77 - Admin - Custo de IA` | Todo dia, de madrugada | Soma os tokens de cada chamada à IA (`uso_ia`, gravada pelo 20, 31, 50 e 61) vezes o preço do modelo (`precos_ia`) |
 
 ## Tabelas (rascunho)
 
@@ -125,6 +136,8 @@ restrito.
 | Sono | `registros_dia` (sono, disposição, dor) |
 | Personal | `mensagens`, `memoria`, `propostas` |
 | Avisos | `inscricoes_push`, `avisos_enviados`, `preferencias_avisos` |
+| Assinatura | `assinaturas` (plano, estado, datas, forma, quem paga, códigos do Asaas), `pagamentos`, `asaas_eventos_vistos` (cada aviso do Asaas tratado uma vez só) |
+| Administrador | `admin_acesso`, `admin_sessoes`, `admin_lembrancas`, `admin_registro`, `admin_chaves`, `falhas`, `uso_ia`, `precos_ia` |
 | Sistema | `estado_workflows`, `textos_fixos` (as mensagens de segurança, com versão), `sql_aplicados` (o que o workflow 00 já aplicou, com o resumo de cada arquivo) |
 
 O SQL vai em arquivos numerados (`sql/001_...`), um por grupo, na Fase 3.
@@ -150,15 +163,18 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
 | `POST /avisos/inscricao` | 52 | Ligar os avisos |
 | `POST /perfil` | 11 | Você (as páginas de ajuste) |
 | `POST /consentimento`, `GET /meus-dados`, `POST /excluir` | 12, 13, 14 | Privacidade |
-| `POST /responsavel/convite`, `POST /responsavel/confirmar`, `POST /responsavel/config` | 15 | Vínculo com o responsável (14 a 16 anos) |
+| `POST /responsavel/convite`, `POST /responsavel/confirmar`, `POST /responsavel/config` | 15 | Vínculo com o responsável (14 a 17 anos) |
+| `POST /assinatura/assinar`, `POST /assinatura/trocar`, `POST /assinatura/cancelar`, `GET /assinatura` | 70 | Assinatura (a pessoa ou o responsável) |
+| `POST /asaas` | 70 | Avisos do Asaas (não é chamado pelo app) |
+| `POST /admin/entrar`, `POST /admin/codigo`, `POST /admin/acao`, `GET /admin/tela` | 75, 76 | Área do administrador |
 
 ## Avisos
 
 - **Canal principal:** Web Push no app instalado na Tela de Início (iOS e iPadOS 16.4 ou mais novo). **Reserva:**
-  e-mail, se a pessoa escolher. WhatsApp e Telegram não fazem parte do desenho; só entram se o Jean decidir (Q-050;
-  ver [tecnico.md](../pesquisa/tecnico.md), seção 3).
+  e-mail, se a pessoa permitiu. Sem WhatsApp nem Telegram (DEC-028).
+- **Avisos de falha:** só na área do administrador, sem e-mail nem Telegram (DEC-018).
 - **De 14 a 17 anos:** o workflow 50 aplica os limites mais protetivos de [ia.md](ia.md) (1 por dia, silêncio maior,
-  nada sobre peso ou corpo) e os que o responsável escolher; de 14 a 16, nenhum aviso antes do vínculo confirmado.
+  nada sobre peso ou corpo) e os que o responsável escolher; de 14 a 17, nenhum aviso antes do vínculo confirmado (DEC-035).
 - **Quem decide:** o workflow 50, pelas regras de [ia.md](ia.md) (gatilhos, limite por dia, silêncio à noite,
   prioridade). O texto é gerado pela IA, menos os de segurança, que são fixos.
 - **Conteúdo do aviso:** sem número de peso, de caloria nem de saúde no texto que aparece na tela bloqueada. Exemplo:
@@ -167,34 +183,39 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
 ## Segurança e LGPD (o que o rascunho já prevê)
 
 - Banco, n8n e cópias de segurança na VPS da Hostinger (DEC-003). **Falta conferir o país da VPS** (Q-061): fora do
-  Brasil, o banco com dados de saúde é transferência internacional. A IA provavelmente fica fora: também é
-  transferência internacional e pede as cláusulas-padrão (ver [regulacao.md](../pesquisa/regulacao.md)).
+  Brasil, o banco com dados de saúde é transferência internacional. A IA é a OpenAI, fora do Brasil (DEC-016): também é
+  transferência internacional e pede as cláusulas-padrão (tarefa do advogado, DEC-031; ver
+  [tecnico.md](../pesquisa/tecnico.md), seção 10).
+- **Pagamento:** o número do cartão e o CPF nunca passam pelo banco do Boora; vão direto ao Asaas
+  ([assinatura.md](assinatura.md)).
+- **Administrador:** a área nunca devolve conteúdo de saúde; os alertas de segurança só em número
+  ([administrador.md](administrador.md)).
 - O **Adminer** fica desligado no Dokploy quando não está em uso, porque dá acesso direto ao banco com dados de saúde.
 - Os workflows copiados para o `boora-sistema` não levam credenciais (o n8n guarda só a referência delas), e nenhum
   dado de usuário vai para o GitHub.
 - Criptografia no caminho (HTTPS) e no disco. As execuções do n8n não guardam o conteúdo das chamadas com sucesso.
 - Registro de acesso aos dados sensíveis.
-- Exclusão: o 14 bloqueia na hora; o 02 apaga no prazo; fica só o registro do pedido, sem dado de saúde.
+- Exclusão: o 14 bloqueia na hora e cancela a assinatura no Asaas; o 02 apaga depois dos 7 dias para desfazer (DEC-030); fica só o registro do pedido, sem dado de saúde.
 
 ## Ordem de implementação (DEC-010)
 
-Tudo acima está desenhado. Os workflows entram na mesma ordem das entregas de [arvore.md](arvore.md) (proposta; Q-067):
+Tudo acima está desenhado. Os workflows entram na mesma ordem das entregas de [arvore.md](arvore.md) (DEC-027):
 
 | Entrega | Workflows |
 | --- | --- |
-| 1. Base | 00, 01, 02, 03 (sistema e ligação com o GitHub); 10 a 15 (conta e responsável); 20 a 23 (personal); 30 a 34 (comida e água); 50 a 52 (avisos) |
+| 1. Base | 00, 01, 02, 03 (sistema e ligação com o GitHub); 10 a 15 (conta e responsável); 20 a 23 (personal); 30 a 34 (comida e água); 50 a 52 (avisos); 70 e 71 (assinatura); 75 a 77 (administrador) |
 | 2. Musculação | 40 e 41 |
 | 3. Corrida, caminhada e bike | 42 e 63 (clima) |
 | 4. Evolução | 60, 61 e 62 |
-| 5. Voz e integrações | 43, e a voz no 30 |
+| 5. Voz e integrações | 43, a voz no 30 e entrar com Apple ou Google no 10 |
 
 ## Questões abertas para o Jean
 
-1. ~~Onde hospedar o n8n e o Postgres~~ Respondida: Dokploy na VPS da Hostinger (DEC-003). Falta o país da VPS (Q-061).
-2. **Qual IA:** a pesquisa sugere Claude Haiku 5.5 para a foto e para a conversa, testando contra o Claude Sonnet 5.5
-   em 50 fotos de comida brasileira antes de decidir. Ver o custo em [tecnico.md](../pesquisa/tecnico.md).
-3. **Domínio:** qual? (Ver [marca.md](../pesquisa/marca.md).) O desenho precisa de `app.` e `api.` do mesmo domínio.
-4. **Onde servir o app (Q-053):** GitHub Pages ou o Dokploy da mesma VPS? A pesquisa recomenda o Dokploy (ver
-   [tecnico.md](../pesquisa/tecnico.md), seção 1). Você decide depois.
-5. **Faixas dos workflows:** as faixas de 00 a 69 estão boas?
-6. **Avisos de falha para você:** por e-mail, Telegram ou outro canal?
+Todas respondidas:
+
+1. ~~Onde hospedar~~ → Dokploy na VPS da Hostinger (DEC-003). O país da VPS é tarefa do Jean (Q-061, DEC-031).
+2. ~~Qual IA~~ → a OpenAI (DEC-016); o modelo das fotos sai do teste das 50 fotos ([tecnico.md](../pesquisa/tecnico.md)).
+3. **Domínio** → tarefa do Jean (Q-009, DEC-031).
+4. ~~Onde servir o app~~ → GitHub Pages (DEC-015).
+5. ~~Faixas dos workflows~~ → valem, com a 70–79 (DEC-030).
+6. ~~Avisos de falha~~ → só na área do administrador (DEC-018).

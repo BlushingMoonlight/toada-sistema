@@ -41,7 +41,7 @@ disso é pedido de uma vez. Antes do passo 6 há uma coisa de cada vez na tela.
 | --- | --- | --- | --- |
 | 1 | Hoje (H) | "Registrar refeição" (é a ação principal na hora do almoço) | 1 |
 | 2 | Registrar refeição (C2) | A câmera já está aberta; a refeição sugerida é "almoço" pela hora. Tira a foto | 1 |
-| 3 | O que foi entendido (C3) | A IA mostra: arroz (4 colheres), feijão (1 concha), frango grelhado (1 filé médio), salada de alface e tomate; o total e a confiança "baixa a média" | 0 |
+| 3 | O que foi entendido (C3) | A IA mostra: arroz (4 colheres), feijão (1 concha), frango grelhado (1 filé médio), salada de alface e tomate; o total como "~650 kcal" (a faixa aparece ao tocar, DEC-019) e a confiança "baixa a média". Sem fritura nem molho, a pergunta do óleo não aparece (DEC-027) | 0 |
 | 4 | C3 | Confere e toca "Salvar" | 1 |
 | 5 | Hoje (H) | Volta ao Início com o total do dia atualizado e, se fizer sentido, uma frase do personal ("boa de proteína!") | 0 |
 
@@ -89,7 +89,7 @@ na triagem não marcou pressão alta, doença renal nem problema no coração.
 | 4 | Sábado, 6h | Hoje (H) | "+ água" duas vezes | 2 |
 | 5 | Sábado, 8h30 | Hoje (H) | "Registrar como foi" (a ação principal depois do horário da corrida) | 1 |
 | 6 | | Registrar atividade (T6) | Distância (10), tempo (62 min), esforço (7); "Salvar". Se veio do Strava ou de um Atalho, já está preenchido e só confirma | 4 (ou 1) |
-| 7 | | Hoje (H) | O personal comenta a corrida, sugere repor água e comer, e as calorias do dia se ajustam ao gasto da corrida | 0 |
+| 7 | | Hoje (H) | O personal comenta a corrida, sugere repor água e comer, e a meta de calorias do dia sobe com metade do gasto estimado da corrida (DEC-029) | 0 |
 
 **Total no sábado: 7 toques** (4 se a corrida foi importada). Sexta: 1.
 
@@ -199,14 +199,14 @@ na gravidez, perder peso de 14 a 17 anos) é recusado com explicação e indica�
 | 1 | Hoje (H) | "Você" | 1 |
 | 2 | Você (V) | "Privacidade e dados" | 1 |
 | 3 | Privacidade e dados (V10) | No fim e separado: "Excluir conta". Antes dele, a opção "Baixar meus dados" | 1 |
-| 4 | Excluir conta (V11) | O que será apagado (tudo: perfil, corpo, comida, treinos, conversa, memória, fotos), o prazo, o que não dá para desfazer, e que um pedido pela conversa também vale | 0 |
+| 4 | Excluir conta (V11) | O que será apagado (tudo: perfil, corpo, comida, treinos, conversa, memória, fotos), que a assinatura é cancelada junto, que há **7 dias para desfazer** (DEC-030) e que um pedido pela conversa também vale | 0 |
 | 5 | V11 | Escreve a palavra pedida ("EXCLUIR") e toca "Excluir conta e dados" | 2 |
-| 6 | | Sai da conta. Chega um e-mail confirmando o pedido e, depois, a exclusão | 0 |
+| 6 | | Sai da conta. Chega um e-mail confirmando o pedido, com "Desfazer" válido por 7 dias; no 8º dia, a exclusão | 0 |
 
 **Total: 5 toques.** Pela conversa ("quero apagar minha conta"), o personal leva direto à tela V11: 3 toques.
 
-**O que acontece por trás** (detalhe em [arquitetura.md](arquitetura.md)): a conta é bloqueada na hora; os dados são
-apagados do banco no prazo; as cópias de segurança expiram no ciclo delas; o que a lei obriga a guardar (o registro
+**O que acontece por trás** (detalhe em [arquitetura.md](arquitetura.md)): a conta é bloqueada na hora e a assinatura é
+cancelada no Asaas; os dados são apagados do banco depois dos 7 dias para desfazer (DEC-030); as cópias de segurança expiram no ciclo delas; o que a lei obriga a guardar (o registro
 de que houve consentimento e exclusão) fica sem dados de saúde. Ver [regulacao.md](../pesquisa/regulacao.md).
 
 ## 10. Um adolescente de 15 anos começa (com o responsável)
@@ -240,6 +240,58 @@ mensagens; a evolução mostra primeiro a constância, a força e a corrida; nun
   aferição de idade (Q-064).
 - **O Lucas faz 18 anos:** o app avisa os dois, o vínculo termina e ele pode rever os objetivos.
 
+## 11. O fim do teste e assinar
+
+**Situação:** a Ana está no 5º dia do teste ([assinatura.md](assinatura.md)).
+
+| # | Quando | Onde | O que acontece | Toques |
+| --- | --- | --- | --- | --- |
+| 1 | Dia 5 | Hoje (H) | Primeiro na tela, depois de qualquer alerta: o teste acaba em 2 dias, o que ela fez na semana e os dois planos | 0 |
+| 2 | Dia 6 | Hoje (H) | "Assinar" | 1 |
+| 3 | | Assinatura (V13) | Escolhe o anual (R$ 149,90) | 1 |
+| 4 | | V13 | Escolhe Pix | 1 |
+| 5 | | V13 | Nome e CPF; "Ir para o pagamento" | 2 |
+| 6 | | Página do Asaas | Copia o código Pix e paga no app do banco (fora do Boora), autorizando o Pix Automático | fora do app |
+| 7 | | Hoje (H) | O Asaas confirma; a assinatura fica ativa e a IA agradece em uma frase | 0 |
+
+**Total: 5 toques no Boora**, mais o pagamento no banco.
+
+**O que pode dar errado:**
+- **Ela não assina:** no dia 7, o último aviso; no dia 8, a conta fica pausada, com tudo visível e "Assinar" como ação
+  principal do Hoje.
+- **O Pix não chega:** o pagamento fica pendente; o Hoje mostra "Pagar agora" com o mesmo código, até o Asaas confirmar.
+- **Ela pagou, mas o aviso do Asaas atrasou:** o estado só muda com o aviso do Asaas, nunca pela resposta imediata; a
+  rotina diária (workflow 71) confere as pendentes.
+
+## 12. Pagamento atrasado
+
+**Situação:** o cartão do Bruno (assinatura mensal) foi recusado no vencimento.
+
+| # | Quando | Onde | O que acontece | Toques |
+| --- | --- | --- | --- | --- |
+| 1 | Dia do atraso | Aviso no aparelho | "O pagamento do Boora não passou. Dá para resolver em um minuto." | 1 (abrir) |
+| 2 | | Hoje (H) | Primeiro: o pagamento não passou, com "Pagar agora" e "Trocar a forma de pagamento". Tudo continua funcionando | 0 |
+| 3 | | Hoje (H) | "Trocar a forma de pagamento" | 1 |
+| 4 | | Página do Asaas | Outro cartão (fora do Boora) | fora do app |
+| 5 | | Hoje (H) | O Asaas confirma; tudo volta ao normal, sem mensagem de culpa | 0 |
+
+**Total: 2 toques no Boora.** Sem resolver: um aviso no dia 5 e, no dia 8, a conta pausada. Pagou depois: volta na hora.
+
+## 13. O responsável assina para um adolescente de 15 anos
+
+**Situação:** o Lucas (jornada 10) está no 5º dia do teste. Quem paga é a mãe (DEC-024).
+
+| # | Quem | Onde | O que acontece | Toques |
+| --- | --- | --- | --- | --- |
+| 1 | Lucas | Hoje (H) | O teste acaba em 2 dias, e o pagamento é com a responsável; ele vê só isso, sem valores de pagamento | 0 |
+| 2 | Mãe | E-mail | O teste do Lucas acaba em 2 dias, com os planos e o link para a área do responsável | 1 (abrir) |
+| 3 | Mãe | Área do responsável (R6) | "Assinar"; escolhe o plano e a forma | 3 |
+| 4 | Mãe | R6 | Nome e CPF **dela**; "Ir para o pagamento" | 2 |
+| 5 | Mãe | Página do Asaas | Paga (fora do Boora) | fora do app |
+| 6 | Lucas | Hoje (H) | A conta segue ativa; ele vê "assinatura paga pela responsável" em Você › Assinatura | 0 |
+
+**Total: 6 toques da mãe, 0 do Lucas.** Aos 17 é igual: o vínculo e a área do responsável valem de 14 a 17 (DEC-035).
+
 ## Resumo
 
 | Jornada | Toques |
@@ -254,15 +306,19 @@ mensagens; a evolução mostra primeiro a constância, a força e a corrida; nun
 | 8. Evolução da semana | 1 a 3 |
 | 9. Excluir conta | 5 (3 pela conversa) |
 | 10. Adolescente de 15 anos começa | 24 do adolescente e 3 do responsável |
+| 11. Fim do teste e assinar | 5, mais o pagamento no banco |
+| 12. Pagamento atrasado | 2, mais o novo cartão no Asaas |
+| 13. O responsável assina (15 anos) | 6 do responsável, 0 do adolescente |
 
 ## Questões abertas para o Jean
 
-1. **Quem some:** 2 dias para a primeira mensagem, 5 para a segunda e silêncio depois de 7. Está bom?
-2. **Horário do resumo da semana:** domingo às 19h?
-3. **Sem avisos ligados:** usar o e-mail para a mensagem de quem sumiu? Ou nada?
-4. **Produtos lidos pela foto da tabela:** entram numa base própria do Boora e, se você quiser, são enviados ao Open
-   Food Facts (base aberta)? Ver a licença em [tecnico.md](../pesquisa/tecnico.md).
-5. **Prazo da exclusão:** apagar na hora ou depois de alguns dias (para desfazer um engano)? A lei fala em prazo
-   razoável; ver [regulacao.md](../pesquisa/regulacao.md).
-6. **Calorias que voltam com o exercício:** depois da corrida, a meta do dia sobe com o gasto estimado? Quanto
-   (tudo, metade)? Ver [ciencia.md](../pesquisa/ciencia.md).
+Todas respondidas:
+
+1. ~~Quem some~~ → 2 e 5 dias, silêncio depois de 7 (DEC-028).
+2. ~~Resumo da semana~~ → domingo às 19h (DEC-028).
+3. ~~Sem avisos ligados~~ → e-mail para quem some, se a pessoa permitiu; sem WhatsApp (DEC-028).
+4. ~~Produtos lidos pela foto da tabela~~ → base própria; sem enviar ao Open Food Facts por enquanto (DEC-030).
+5. ~~Prazo da exclusão~~ → 7 dias para desfazer (DEC-030).
+6. ~~Calorias do exercício~~ → 50% (DEC-029).
+
+As questões da assinatura foram respondidas (DEC-032 a DEC-035; ver [assinatura.md](assinatura.md)).

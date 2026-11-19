@@ -96,8 +96,8 @@ cima delas.
 
 ### 2. Gasto do dia — fórmula fixa
 
-- **Rotina:** repouso × um fator baixo escolhido pela `rotina_trabalho` (ver [ciencia.md](../pesquisa/ciencia.md),
-  seção 2; o fator exato está entre as questões, porque a fonte dele não foi confirmada).
+- **Rotina:** repouso × um fator de **1,2 a 1,4**, pela `rotina_trabalho` (1,2 mais sentado, 1,3 mais em pé, 1,4
+  trabalho braçal), corrigido depois pelo ajuste da semana (DEC-029).
 - **Treinos:** para corrida, caminhada e bike, **MET líquido (MET − 1) × peso × horas**, com os METs do Compendium
   2024 pela velocidade ou intensidade. Se a atividade veio de integração com calorias medidas, usa o número dela.
   Musculação: um valor por minuto de treino, marcado como a estimativa mais fraca.
@@ -114,17 +114,23 @@ cima delas.
   - ganhar massa: um superávit pequeno;
   - saúde ou manter: o gasto;
   - melhorar na corrida ou na bike: o gasto, com mais carboidrato nos dias de treino longo.
-- **Piso e teto** de [ciencia.md](../pesquisa/ciencia.md) ("Limites que o app nunca ultrapassa"): nunca abaixo do piso
-  nem do gasto em repouso; déficit nunca acima do máximo.
+- **Piso e teto** de [ciencia.md](../pesquisa/ciencia.md) ("Limites que o app nunca ultrapassa"): o piso é o **maior**
+  entre 1.200 kcal (feminino) ou 1.500 kcal (masculino; com "prefiro não dizer", 1.500) e o gasto em repouso estimado
+  (DEC-029); déficit nunca acima do máximo.
+- **Sem peso informado** ("não sei agora" no começo, DEC-027): não há meta de calorias nem de proteína até o primeiro
+  peso; a água usa uma base sem o peso.
 - **Proteína** em g/kg (faixa pelo objetivo); **gordura** com um mínimo da energia; **carboidrato** é o resto.
-- **Calorias dos treinos:** como parte do gasto do treino volta para a meta do dia é uma questão aberta.
+- **Calorias dos treinos:** volta para a meta do dia **50%** das calorias estimadas do treino (DEC-029), porque a
+  estimativa por MET erra para mais.
+- **Gravidez, doença renal e diabetes com insulina** (aceitos com funções limitadas, DEC-022): sem déficit, sem sal e
+  sem proteína alta; as metas ficam no gasto estimado, e a IA lembra de falar com o médico.
 - **14 a 17:** calorias = o gasto estimado (saúde, manter, corrida ou bike) ou o gasto mais um superávit pequeno
   (ganhar massa). **Nunca déficit**; não existem "perder gordura", `peso_alvo` nem `ritmo_objetivo`. Proteína dentro da
-  faixa, com um teto menor que o de adultos (proposta; Q-066).
+  faixa, com um teto menor que o de adultos (proposta; os números entram na segunda rodada de pesquisa, DEC-031).
 - **Água** = base pelo peso + reposição pelo tempo de treino + acréscimo por calor (`clima_dia`), com um teto.
 - **Sal:** a `sugestao_sal` só existe quando **todas** valem: treino longo ou calor (pela faixa de
   [ciencia.md](../pesquisa/ciencia.md)); `condicoes_saude` respondido e sem pressão alta, doença renal ou cardíaca;
-  sem `gestacao`; sem alerta; **18 anos ou mais** (de 14 a 17, nunca há sugestão de sal, só de água; proposta, Q-066).
+  sem `gestacao`; sem alerta; **18 anos ou mais** (de 14 a 17, nunca há sugestão de sal, só de água; DEC-029).
   O `sodio_dia` estimado pode reforçar ("comeu pouco sal ontem"), nunca criar a sugestão sozinho.
 
 ### 4. Conferência de segurança — regra fixa
@@ -175,8 +181,8 @@ Todo domingo (e quando a pessoa muda algo grande):
 
 1. **Peso pela tendência** (média que suaviza o dia a dia) — fórmula fixa.
 2. **Gasto real estimado** — fórmula fixa: compara o que a pessoa comeu (o registrado) com o que o peso pela tendência
-   fez. Só começa a valer com pelo menos 2 a 3 semanas de registros e pesagens, e o ajuste por semana é pequeno e
-   limitado. Com poucos registros, não ajusta. É a ideia do "gasto adaptativo" de [ciencia.md](../pesquisa/ciencia.md).
+   fez. Só começa a valer depois de **3 semanas** de registros e pesagens, e muda a meta em **no máximo 150 kcal por
+   semana** (DEC-029). Com poucos registros, não ajusta. É a ideia do "gasto adaptativo" de [ciencia.md](../pesquisa/ciencia.md).
 3. **Aderência e constância** — fórmula fixa.
 4. **Resumo e propostas** — IA: escreve o `resumo_semana` (o que andou, o que travou, o que muda) e, se for o caso,
    uma `proposta` (nova meta de calorias pelo gasto real, mais volume, uma semana mais leve).
@@ -210,16 +216,13 @@ para a idade; se o peso cai, o motor não comemora e a IA olha os sinais da seç
 
 ## Questões abertas para o Jean
 
+Todas respondidas:
 
-1. **Calorias do treino:** quanto do gasto estimado do treino volta para a meta do dia: tudo, metade ou nada? (A
-   pesquisa cita de 0 a 75%.)
-2. **Fator da rotina:** os fatores usados pelas calculadoras (1,2 a 1,9) não tiveram a fonte confirmada. Usar só os
-   mais baixos (1,2 a 1,4) e deixar o ajuste da semana corrigir?
-3. **Gasto real:** depois de quantas semanas o ajuste pelo peso começa a valer, e qual o máximo de mudança por semana?
-4. **IA dá as calorias da foto direto ou só reconhece os itens?** A proposta é só reconhecer (a base calcula). É
-   mais lento de construir e mais confiável.
-5. **Lista de palavras de risco:** quem escreve e revisa?
-6. **Segunda rodada de conferência dos números** de [ciencia.md](../pesquisa/ciencia.md) marcados como não
-   confirmados, antes da Fase 3?
-7. **Adolescentes (Q-066):** sem sugestão de sal e com proteína de teto menor, de 14 a 17? E conferir as equações do
-   NASEM 2023 na segunda rodada (Q-032)?
+1. ~~Calorias do treino~~ → 50% (DEC-029).
+2. ~~Fator da rotina~~ → 1,2 a 1,4, corrigido pelo ajuste da semana (DEC-029).
+3. ~~Gasto real~~ → depois de 3 semanas, no máximo 150 kcal por semana (DEC-029).
+4. ~~Calorias da foto~~ → a IA só reconhece; a base calcula (DEC-029).
+5. ~~Lista de palavras de risco~~ → quem revisa é tarefa do advogado (Q-016, DEC-031); publicada pela área do
+   administrador ([administrador.md](administrador.md)).
+6. ~~Segunda rodada~~ → sim, como tarefa (Q-032, DEC-031).
+7. ~~Adolescentes~~ → sem sal (DEC-029); a proteína e o NASEM 2023 entram na segunda rodada (DEC-031).

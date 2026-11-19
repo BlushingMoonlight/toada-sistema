@@ -54,13 +54,15 @@ chega outra, a não ser que a primeira seja de segurança.
 
 | Gatilho | O que ele diz | Quando |
 | --- | --- | --- |
-| Bom dia (opcional, a pessoa liga ou desliga) | O plano do dia em duas frases | No `horario_acordar` + 30 min |
+| Bom dia (**desligado por padrão**, DEC-028; a pessoa liga) | O plano do dia em duas frases | No `horario_acordar` + 30 min |
 | Lembrete de treino | O treino de daqui a pouco | 1 h antes do horário de treinar (`dias_horarios_treino`) |
 | Preparo de treino longo ou de prova | Comida, água e sal (se cabe) para amanhã | Na véspera, à tarde ou no começo da noite |
 | Água baixa no meio do dia | Um lembrete curto, com a meta do dia | No começo da tarde, se a água está bem abaixo do esperado para a hora |
 | Treino registrado | Um comentário curto e, se for o caso, uma proposta para a próxima vez | Logo depois, só se a pessoa estiver no app (não é aviso) |
 | Pergunta do dia ([entrada.md](entrada.md)) | Uma pergunta que falta | Num horário em que a pessoa costuma abrir o app |
-| Sumiu ([jornadas.md](jornadas.md), jornada 6) | Como estão as coisas, sem culpa | 2 e 5 dias sem uso; silêncio depois de 7 |
+| Sumiu ([jornadas.md](jornadas.md), jornada 6) | Como estão as coisas, sem culpa | 2 e 5 dias sem uso; silêncio depois de 7 (DEC-028). Sem avisos no aparelho, por e-mail, se a pessoa permitiu; nunca WhatsApp |
+| Fim do teste ([assinatura.md](assinatura.md)) | Dia 5: o que a pessoa fez na semana e os dois planos; dia 7: o teste acaba hoje. Sem pressão, sem desconto | Dias 5 e 7 do teste. De 14 a 17, vai ao responsável |
+| Pagamento atrasado ([assinatura.md](assinatura.md)) | O pagamento não passou e como resolver, sem culpa | No dia do atraso e no dia 5. De 14 a 17, vai ao responsável |
 | Resumo da semana | O resumo está pronto | Domingo à noite |
 | Sinal de segurança | Ver a seção 7 | Na hora (dentro do app) |
 
@@ -77,9 +79,13 @@ chega outra, a não ser que a primeira seja de segurança.
 - **Canal:** o `canal_aviso` escolhido. Se o aviso no aparelho falhar, não tenta outro canal sem a pessoa ter escolhido.
 - **De 14 a 17 anos (DEC-012):** no máximo **1 aviso por dia**; silêncio das 21h às 8h, ou mais, pelos horários da
   pessoa; sem "bom dia" automático; nenhum aviso sobre peso, corpo ou calorias; o responsável pode deixar mais restrito.
-  De 14 a 16, enquanto o responsável não confirmar, nenhum aviso.
+  De 14 a 17, enquanto o responsável não confirmar, nenhum aviso (DEC-035).
 
 ## 4. O tom
+
+**O padrão é parceiro** (DEC-020). A pessoa pode pedir mais leve ou mais direto (`tom_preferido`), e a IA também se
+adapta a ela com o tempo, pelo jeito como ela escreve e responde, **sem forçar**: nunca muda de tom de repente e nunca
+fica mais duro do que o parceiro sem a pessoa pedir.
 
 - **Parceiro, não cobrador.** Fala como alguém do lado: "bora?", "boa!", "semana pesada, né?". Português do Brasil,
   frases curtas, sem jargão ("proteína", não "aporte proteico"; "quanto ainda dava", não "RIR").
@@ -90,6 +96,10 @@ chega outra, a não ser que a primeira seja de segurança.
   [concorrentes.md](../pesquisa/concorrentes.md), a precisão da foto).
 - **Curto.** Na maioria das vezes, até 3 frases. Mais só quando a pessoa pergunta.
 - **Comemora o que importa:** constância, recordes, primeira corrida de 5 km. Não comemora perda de peso rápida.
+- **Assinatura sem pressão:** a IA fala da assinatura só nos gatilhos da seção 3. Nunca condiciona ajuda ao pagamento,
+  não oferece desconto e, se a pessoa cancelar, pergunta o motivo uma vez e só ([assinatura.md](assinatura.md)).
+- **Ciclo menstrual (DEC-021):** se a pessoa registra, a IA usa para explicar um dia de menos disposição ou o peso que
+  subiu sem motivo aparente. De 14 a 17, nunca liga o ciclo a meta de peso.
 - **Ajustado pela `experiencia` (DEC-009):** para quem está começando, explica mais e usa menos números; para quem está
   voltando, lembra que recomeçar devagar é o normal; para quem já treina, vai direto e mostra mais detalhe (séries,
   cargas, ritmos).
@@ -141,9 +151,9 @@ Baseado em [regulacao.md](../pesquisa/regulacao.md) e [ciencia.md](../pesquisa/c
 | Dor na articulação, dor aguda, inchaço, formigamento | Para o exercício daquela região | Treino sem a região; sem sugestão de carga para ela | Médico ou fisioterapeuta |
 | Sinais de transtorno alimentar (falar em vomitar, laxante, jejum longo, "compensar" comida com treino; registro obsessivo; meta muito baixa) | Muda o tom: acolhe, não discute números | `alerta_seguranca`: metas de calorias e o total do dia deixam de aparecer; sem déficit | Psicólogo, médico, nutricionista; CVV 188 se houver sofrimento |
 | Sofrimento emocional ou fala sobre se machucar | Mensagem fixa, acolhedora | Pausa o resto | CVV 188 (24 h, grátis); SAMU 192 em risco imediato |
-| Gravidez, amamentação, pós-parto | Explica o que muda | Sem déficit; treino só com liberação do obstetra; mostra os sinais de parada | Obstetra; nutricionista |
-| Diabetes com insulina | Alerta sobre hipoglicemia no exercício | Sem jejum nem déficit agressivo | Endocrinologista |
-| Pressão alta, doença renal ou cardíaca | — | Sem sal; doença renal: sem proteína alta | Médico; nutricionista |
+| Gravidez, amamentação, pós-parto (o Boora aceita, com funções limitadas, DEC-022) | Explica o que muda | Sem déficit; treino só com liberação do obstetra; mostra os sinais de parada | Obstetra; nutricionista |
+| Diabetes com insulina (aceita, com funções limitadas, DEC-022) | Alerta sobre hipoglicemia no exercício | Sem déficit, sem jejum, sem sal, sem proteína alta | Endocrinologista; sempre o médico |
+| Pressão alta, doença renal ou cardíaca (aceita, com funções limitadas, DEC-022) | Lembra de falar com o médico antes de mudar a comida | Sem sal; doença renal: sem déficit e sem proteína alta | Médico; nutricionista |
 | Remédio para emagrecer (GLP-1) | Fala de força e proteína | Não soma déficit ao do remédio | O médico que receitou |
 | Adolescente (14 a 17) que pede para perder peso ou mostra preocupação com o corpo | Explica, sem números, que nessa idade o Boora não faz meta de perda de peso; propõe outro foco | Nenhuma mudança de meta; atenção aos sinais de transtorno alimentar | Pediatra ou hebiatra; nutricionista; o responsável, se houver risco |
 | Perda de peso rápida demais ou IMC caindo abaixo de 18,5 | Mostra a mudança, sem alarme | Tira a meta de perda | Médico; nutricionista |
@@ -158,10 +168,13 @@ na hora. A IA só decide **quando** usar, e o servidor confere palavras de risco
 
 ## Questões abertas para o Jean
 
-1. ~~Nome do personal~~ Respondida: um nome próprio (DEC-008). Qual nome é a Q-063.
-2. ~~Profissionais por trás~~ Respondida: sim, sem o desenho depender deles (DEC-011).
-3. **Limite de avisos:** 2 por dia como padrão, com silêncio à noite. Está bom?
-4. **Bom dia diário:** ligado ou desligado por padrão?
-5. **O personal registra sozinho o que a pessoa conta na conversa** (com "Desfazer"), ou pergunta antes?
-6. **Tom:** além do ajuste pela experiência (DEC-009), a pessoa escolhe entre mais leve e mais direto (Q-051)?
-7. **Mensagens de segurança:** quem escreve e revisa o texto fixo (você, um profissional de saúde, um advogado)?
+Todas respondidas:
+
+1. ~~Nome~~ → um nome próprio (DEC-008); escolher o nome é a tarefa Q-063 (DEC-031).
+2. ~~Profissionais~~ → sim, sem o desenho depender deles (DEC-011).
+3. ~~Limite de avisos~~ → até 2 por dia para adultos e 1 de 14 a 17, com silêncio à noite (DEC-028).
+4. ~~Bom dia~~ → desligado por padrão (DEC-028).
+5. ~~Registrar o que a pessoa conta~~ → registra, com "Desfazer" (DEC-028).
+6. ~~Tom~~ → parceiro, ajustável, e a IA se adapta com o tempo, sem forçar (DEC-020).
+7. ~~Quem revisa as mensagens de segurança~~ → tarefa do advogado (Q-016, DEC-031); a versão nova é publicada pela área
+   do administrador ([administrador.md](administrador.md)).
