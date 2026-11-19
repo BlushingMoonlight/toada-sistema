@@ -10,7 +10,7 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-061**.
+Próximo número livre: **Q-062**.
 
 Entre parênteses, os documentos de onde a questão veio (`docs/pesquisa/` ou `docs/fluxo/`). Cada um tem as
 suas questões no fim, com mais contexto.
@@ -84,7 +84,7 @@ suas questões no fim, com mais contexto.
 
 - **Q-046** A IA muda metas e treino sozinha ou sempre pede "Aplicar"? A proposta é: só os ajustes pequenos do dia sozinha. (design, ia)
 - **Q-047** Registrar sozinho o que a pessoa conta na conversa (com "Desfazer") ou perguntar antes? (ia)
-- **Q-048** No máximo 2 avisos por dia, silêncio à noite? Bom dia diário ligado ou desligado por padrão? (design, ia)
+- **Q-048** No máximo 2 avisos por dia, silêncio à noite? (Atenção: o `ia.md` propõe 2 por dia e o `design.md`, 1.) Bom dia diário ligado ou desligado por padrão? (design, ia)
 - **Q-049** Quem some: mensagens depois de 2 e 5 dias, e silêncio depois de 7? (design, jornadas)
 - **Q-050** Sem avisos ligados: e-mail para quem some, ou nada? Pagar o WhatsApp? (jornadas, tecnico)
 - **Q-051** Um tom só (parceiro) ou a pessoa escolhe? "Bravo" ou "parceiro"? (design, concorrentes, ia)
@@ -92,11 +92,15 @@ suas questões no fim, com mais contexto.
 
 ### H. Técnica
 
-- **Q-053** Uso comercial do GitHub Pages: se o Boora for pago, aceita sair dele? Decidir agora ou na Fase 3? (tecnico, arquitetura)
-- **Q-054** Onde hospedar o n8n e o Postgres: no Brasil (qual provedor?) ou fora? Servidor próprio ou n8n Cloud? (tecnico, regulacao, arquitetura)
+- **Q-053** Onde servir o app: no GitHub Pages (hoje) ou pelo Dokploy, na mesma VPS, a partir do repositório `boora`? A pesquisa recomenda o Dokploy: evita a regra do Pages contra uso comercial, deixa `app.` e `api.` no mesmo servidor (a sessão fica mais simples no Safari) e é um lugar só para cuidar. (tecnico, arquitetura, DEC-003)
 - **Q-055** Qual IA, e em que país? Ela assina as cláusulas-padrão da ANPD? Testar o Haiku 5.5 contra o Sonnet 5.5 em 50 fotos? (regulacao, arquitetura)
 - **Q-056** Strava desde o início, mesmo com os termos sobre IA? (concorrentes, tecnico)
 - **Q-057** Pedir autorização à USP para a TBCA ou começar só com TACO e Open Food Facts? Produtos lidos pela foto da tabela nutricional: base própria e envio ao Open Food Facts? (tecnico, jornadas)
 - **Q-058** Exclusão de conta: na hora ou depois de alguns dias, para dar tempo de desfazer? (jornadas)
 - **Q-059** As faixas de número dos workflows (00 a 69) estão boas? Por onde receber os avisos de falha? (arquitetura)
 - **Q-060** Dá para testar num iPhone e num iPad de verdade antes de cada fase? (tecnico)
+- **Q-061** Em que país está a VPS da Hostinger? Se for fora do Brasil, o banco com dados de saúde é transferência internacional (LGPD, arts. 33 a 36). (DEC-003, regulacao)
+
+## Respondidas
+
+- **Q-054** Onde hospedar o n8n e o Postgres → Dokploy na VPS da Hostinger (DEC-003).

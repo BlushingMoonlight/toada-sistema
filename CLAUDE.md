@@ -36,6 +36,12 @@ Todo PR que muda tela, ação ou texto que a pessoa lê mostra a árvore e os to
 - `sql/`: numerado `NNN_assunto.sql` (`001_perfil.sql`), sempre o próximo número livre. **Um arquivo aplicado nunca é
   editado**: para corrigir, crie outro. Cada arquivo começa com um cabeçalho (o que é, quem usa, se pode rodar de novo)
   e tem um comentário por coluna.
+- **n8n e GitHub (DEC-005):** a Action "Cópia diária do n8n" grava os workflows em `n8n/`, e a Action "Publicar no
+  banco e no n8n" publica, no Merge, os workflows alterados e aplica os `sql/` novos pelo workflow 00 ("Aplicar SQL").
+  Antes de editar um workflow, peça uma cópia nova do n8n e trabalhe em cima dela; nunca edite só na tela do n8n o
+  que está no repositório.
+- **Infraestrutura (DEC-003):** Dokploy na VPS da Hostinger (n8n, Postgres e Adminer; Traefik com HTTPS). O Adminer
+  fica desligado quando não está em uso.
 - `scripts/`: scripts de apoio (conferências, geração de listas). Cada um explica no topo o que faz e como rodar.
 - `docs/`: `produto/` (o que é o Boora), `fluxo/` (o esqueleto: dados, telas, jornadas, IA, motor, arquitetura),
   `pesquisa/` (design, concorrentes, ciência, técnica, regulação, marca).
