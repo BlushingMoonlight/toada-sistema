@@ -269,7 +269,7 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 | Integrações (V9) | "Conectar" | Strava, Atalhos do iPhone; o que cada uma traz; desconectar | 2 |
 | Privacidade e dados (V10) | "Baixar meus dados" | os `consentimentos` (e retirar cada um), o que é guardado e onde; no fim e separado, "Excluir conta" | 2 |
 | Excluir conta (V11) | "Excluir conta e dados" | o que será apagado, quando, e o que não dá para desfazer; confirmação escrevendo uma palavra | 3 |
-| Assinatura (V13) | "Assinar" (no teste ou pausada); "Trocar de plano" (ativa) | o estado, o plano, quem paga, o próximo pagamento, a forma, os pagamentos com recibo, "Trocar a forma de pagamento" e, no fim e separado, "Cancelar assinatura". De 14 a 17, só o estado e quem paga, com "Pedir para o responsável assinar" ([assinatura.md](assinatura.md)) | 2 |
+| Assinatura (V13) | "Assinar" (no teste ou pausada); "Trocar de plano" (ativa) | o estado, o plano, quem paga, o próximo pagamento, a forma, os pagamentos com recibo, "Trocar a forma de pagamento" e, no fim e separado, "Cancelar assinatura". De 14 a 17, só o estado e quem paga, com "Avisar o responsável" quando o teste estiver acabando ou um pagamento atrasar ([assinatura.md](assinatura.md)) | 2 |
 | Responsável (V12), só de 14 a 17 | "Reenviar convite" (enquanto não confirmado) | quem é o responsável, o estado do vínculo, o que ele vê e controla, e "Compartilhar com o responsável" para o que o adolescente quiser mostrar (a proposta de [dados.md](dados.md), `responsavel`; Q-065) | 2 |
 
 ### O que muda de 14 a 17 anos (modo adolescente, DEC-012)
@@ -281,7 +281,7 @@ As telas são as mesmas, com estas diferenças:
   semana; sem peso-alvo; sem gordura estimada em destaque.
 - **Você:** sem fotos do corpo, peso-alvo nem ritmo de perda; aparece "Responsável" (V12).
 - **Avisos:** os limites mais protetivos de [ia.md](ia.md).
-- **Até o responsável confirmar (14 a 16):** a conversa, as fotos e os avisos ficam fechados, e o Hoje explica por
+- **Até o responsável confirmar (14 a 17, DEC-035):** a conversa, as fotos e os avisos ficam fechados, e o Hoje explica por
   quê, com "Reenviar convite" ([entrada.md](entrada.md)).
 
 ### Pausada (assinatura)
@@ -303,8 +303,7 @@ O responsável entra pelo convite (código no e-mail) e vê só o que é dele.
 - **Ação principal:** no primeiro acesso, "Confirmar o vínculo"; depois, abrir o adolescente vinculado.
 - **O que mostra:** o adolescente vinculado (R2), com o estado da conta; as configurações e os consentimentos (R3), que
   ele pode deixar mais restritos; os avisos e o tempo de uso (R4); a assinatura, que ele paga (R6, DEC-024); e, no fim e
-  separado, encerrar o vínculo ou excluir a conta do adolescente (R5). Aos 17, o responsável entra só como quem paga,
-  com R6 (proposta, Q-071).
+  separado, encerrar o vínculo ou excluir a conta do adolescente (R5). A área é a mesma de 14 a 17 anos (DEC-035).
 - **O que não mostra** (proposta; o alcance é tarefa do advogado, DEC-031): a conversa, os registros de comida e de peso e a memória, a não ser o que o
   adolescente compartilhar.
 - **Toques:** confirmar o vínculo, 3 (abrir o convite, digitar o código, confirmar); qualquer tela, até 2.

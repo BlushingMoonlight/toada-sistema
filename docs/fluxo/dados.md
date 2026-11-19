@@ -39,9 +39,9 @@ veio e pode ser substituída por um valor que a pessoa informe (o valor dela pas
 | `tom_preferido` | Parceiro (padrão), mais leve ou mais direto; a IA também se adapta com o tempo, sem forçar (DEC-020) | opção | N | Aos poucos | Pessoa e IA | Personal | S | N |
 | `limite_avisos` | Quantas mensagens por dia o personal pode mandar sem ser chamado (de 14 a 17, o padrão é menor e o responsável pode baixar) | número | N | Nunca (padrão) | Pessoa (pode mudar) | Avisos | S | N |
 | `consentimentos` | O que a pessoa autorizou: tratar dados de saúde, avisos, guardar fotos, integração. Com data e versão do texto | lista | S | Começo (saúde) e Antes do uso (o resto) | Pessoa | Todos | S | N |
-| `faixa_etaria` | A faixa que muda as regras do app: **14 a 16** (modo adolescente com vínculo ao responsável), **17** (modo adolescente) ou **18 ou mais**. Abaixo de 14, o app não segue (DEC-012) | opção | S | Começo | Cálculo (da data) | Motor, Personal, Avisos, Telas | S | S |
+| `faixa_etaria` | A faixa que muda as regras do app: **14 a 17** (modo adolescente, com vínculo ao responsável, DEC-035) ou **18 ou mais**. Abaixo de 14, o app não segue (DEC-012) | opção | S | Começo | Cálculo (da data) | Motor, Personal, Avisos, Telas | S | S |
 | `afericao_idade` | Como a idade foi conferida além da data digitada (método e resultado; o método é a Q-064) | registro | C (14 a 17 e casos suspeitos) | Começo | Cálculo ou integração | Sistema | N | N |
-| `responsavel` | O vínculo com o responsável legal: e-mail, estado (convidado, confirmado, recusado), data, os consentimentos dados por ele e as configurações que ele controla | registro | C (14 a 16; para 17, opcional) | Começo | Pessoa e responsável | Sistema, Avisos | S | N |
+| `responsavel` | O vínculo com o responsável legal: e-mail, estado (convidado, confirmado, recusado), data, os consentimentos dados por ele e as configurações que ele controla | registro | C (14 a 17, DEC-035) | Começo | Pessoa e responsável | Sistema, Avisos | S | N |
 
 ## 2. Corpo e medidas
 

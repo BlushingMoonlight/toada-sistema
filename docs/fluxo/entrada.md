@@ -39,16 +39,16 @@ escolher já avança (não precisa de "Continuar").
 | 11 | Triagem: uma lista curta de situações (dor no peito, tontura ou desmaio, problema no coração, pressão alta sem controle, médico já disse para evitar exercício, problema nos ossos ou articulações que piora com exercício). Se `sexo_calculo` for feminino ou "prefiro não dizer", também: grávida, amamentando ou no pós-parto | "Nenhuma destas" ou marca as que valem e "Continuar" | `triagem_seguranca`, `gestacao` | 1 (nenhuma) ou 3 |
 | 12 | A proposta inicial, **calculada no próprio aparelho**: quanto a pessoa gasta por dia (estimado, e de onde veio), as metas do dia (calorias, proteína, água), a primeira semana de treino (um modelo pronto, escolhido pelas modalidades, pelos dias e pela experiência, sem IA) e o que o personal vai perguntar nos próximos dias | "Gostei, vamos" (ou mudar qualquer número) | metas e plano inicial (ver [motor.md](motor.md)) | 1 |
 | 13 | Para guardar: o e-mail (ou, na entrega 5, "Entrar com Apple" ou "Entrar com Google", que trocam os passos 13 e 14 por 1 toque, DEC-027) | Escreve, "Mandar código" | `email` | 2 |
-| 14 | O código de 6 dígitos que chegou no e-mail. A conta é criada e **começa o teste grátis de 7 dias**, tudo liberado ([assinatura.md](assinatura.md); de 14 a 16 anos, o teste começa quando o responsável confirma) | Escreve (avança sozinho no 6º dígito) | sessão | 1 |
-| 15 | Só de 14 a 16 anos: o e-mail do responsável legal, com o motivo (a lei pede o vínculo) | Escreve, "Mandar convite" | `responsavel` | 2 |
-| 16 | Início, já com o dia de hoje (de 14 a 16, no modo "aguardando o responsável"; ver abaixo) | — | — | 0 |
+| 14 | O código de 6 dígitos que chegou no e-mail. A conta é criada e **começa o teste grátis de 7 dias**, tudo liberado ([assinatura.md](assinatura.md); de 14 a 17 anos, o teste começa quando o responsável confirma) | Escreve (avança sozinho no 6º dígito) | sessão | 1 |
+| 15 | Só de 14 a 17 anos (DEC-035): o e-mail do responsável legal, com o motivo (a lei pede o vínculo) | Escreve, "Mandar convite" | `responsavel` | 2 |
+| 16 | Início, já com o dia de hoje (de 14 a 17, no modo "aguardando o responsável"; ver abaixo) | — | — | 0 |
 
-**Total no caminho mais curto: 22 toques**, cerca de 2 minutos (24 de 14 a 16 anos, com o e-mail do responsável). O e-mail fica no fim porque pedir antes faria a pessoa
+**Total no caminho mais curto: 22 toques**, cerca de 2 minutos (24 de 14 a 17 anos, com o e-mail do responsável). O e-mail fica no fim porque pedir antes faria a pessoa
 sair do app para buscar o código antes de ver qualquer valor.
 
 **Nada sai do aparelho antes da conta.** As metas do passo 12 são fórmulas fixas ([motor.md](motor.md)), e a triagem
 é uma regra fixa; as duas rodam no próprio aparelho. A primeira semana de treino é um modelo pronto, sem IA. Só depois
-do passo 14 as respostas vão para o servidor (de 14 a 16 anos, só depois que o responsável confirmar); aí a IA ajusta a primeira semana ao que a pessoa disse, e o que mudar
+do passo 14 as respostas vão para o servidor (de 14 a 17 anos, só depois que o responsável confirmar); aí a IA ajusta a primeira semana ao que a pessoa disse, e o que mudar
 chega como `proposta`. Se a pessoa fechar o app antes do passo 14, nada foi enviado.
 
 **Os outros consentimentos são pedidos antes do uso**, cada um com a sua caixa desmarcada (ver a tabela "Antes do uso"):
@@ -69,15 +69,15 @@ mandar fotos à IA, receber avisos, conectar uma integração. Recusar um deles 
 
 O começo é o mesmo, com estas diferenças:
 
-- **Passo 3:** o texto do consentimento é escrito para a idade e diz que um responsável vai ser avisado (de 14 a 16).
+- **Passo 3:** o texto do consentimento é escrito para a idade e diz que um responsável vai ser avisado.
 - **Passo 5:** não há "perder gordura". Os outros objetivos ficam.
 - **Passo 11:** a triagem é a mesma; a pergunta de gravidez também aparece (feminino ou "prefiro não dizer").
 - **Passo 12:** a meta de energia usa as equações para adolescentes, **sem déficit** ([motor.md](motor.md)); não há
   peso-alvo nem ritmo de perda. A primeira semana de treino usa o modelo pronto para adolescentes (sem teste de carga
   máxima, progressão mais lenta).
-- **Passo 15 (de 14 a 16):** o e-mail do responsável. O responsável recebe um convite, cria a própria conta de
+- **Passo 15 (de 14 a 17, DEC-035):** o e-mail do responsável. O responsável recebe um convite, cria a própria conta de
   responsável (código no e-mail) e confirma o vínculo e os consentimentos. A confirmação dele também serve de
-  conferência da idade; o método para quem tem 17 anos e para adultos com sinais de ser mais novo é a Q-064.
+  conferência da idade; o método para adultos com sinais de ser mais novos é a tarefa Q-064 (advogado).
 - **Até o responsável confirmar ("aguardando o responsável"):** a conta existe, mas só com o e-mail, a faixa etária e o
   e-mail do responsável no servidor. O app funciona com o que é calculado no aparelho (metas, modelo de treino,
   registros guardados no aparelho); a conversa com a IA, as fotos e os avisos ficam fechados. Quando ele confirma, os

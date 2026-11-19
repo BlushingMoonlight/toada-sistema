@@ -290,8 +290,7 @@ mensagens; a evolução mostra primeiro a constância, a força e a corrida; nun
 | 5 | Mãe | Página do Asaas | Paga (fora do Boora) | fora do app |
 | 6 | Lucas | Hoje (H) | A conta segue ativa; ele vê "assinatura paga pela responsável" em Você › Assinatura | 0 |
 
-**Total: 6 toques da mãe, 0 do Lucas.** Aos 17, sem vínculo de supervisão, o Lucas tocaria "Pedir para o responsável
-assinar" (1 toque e o e-mail dela), e ela assinaria como só quem paga (Q-071).
+**Total: 6 toques da mãe, 0 do Lucas.** Aos 17 é igual: o vínculo e a área do responsável valem de 14 a 17 (DEC-035).
 
 ## Resumo
 
@@ -322,4 +321,4 @@ Todas respondidas:
 5. ~~Prazo da exclusão~~ → 7 dias para desfazer (DEC-030).
 6. ~~Calorias do exercício~~ → 50% (DEC-029).
 
-As questões da assinatura (Q-068 a Q-071) estão em [assinatura.md](assinatura.md).
+As questões da assinatura foram respondidas (DEC-032 a DEC-035; ver [assinatura.md](assinatura.md)).

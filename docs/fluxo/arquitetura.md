@@ -92,7 +92,7 @@ Nome `NN - Área - Nome`, arquivo com o mesmo nome (ver o `CLAUDE.md`).
 | 12 | `12 - Conta - Consentimentos` | Webhook | Dá ou retira um consentimento, com a versão do texto |
 | 13 | `13 - Conta - Meus dados` | Webhook | Monta o arquivo com todos os dados da pessoa (direito de acesso e portabilidade) |
 | 14 | `14 - Conta - Excluir` | Webhook | Bloqueia a conta, agenda a exclusão, manda o e-mail |
-| 15 | `15 - Conta - Responsável` | Webhook | De 14 a 16 anos (DEC-012): manda o convite ao responsável, confirma o vínculo e a conferência da idade, guarda os consentimentos e as configurações que ele controla, e abre a conta do adolescente; avisa os dois aos 18 anos |
+| 15 | `15 - Conta - Responsável` | Webhook | De 14 a 17 anos (DEC-012, DEC-035): manda o convite ao responsável, confirma o vínculo e a conferência da idade, guarda os consentimentos e as configurações que ele controla, e abre a conta do adolescente; avisa os dois aos 18 anos |
 | 20 | `20 - Personal - Conversa` | Webhook | Monta o contexto ([ia.md](ia.md)), chama a IA, passa a resposta pela segurança, grava a mensagem, a memória e a proposta |
 | 21 | `21 - Personal - Segurança` | Chamado pelo 20, 22, 30 e 41 | A conferência de segurança de [motor.md](motor.md): limites, alertas, palavras de risco |
 | 22 | `22 - Personal - Aplicar proposta` | Webhook | Aplica ou recusa uma proposta; grava `historico_metas` |
@@ -163,7 +163,7 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
 | `POST /avisos/inscricao` | 52 | Ligar os avisos |
 | `POST /perfil` | 11 | Você (as páginas de ajuste) |
 | `POST /consentimento`, `GET /meus-dados`, `POST /excluir` | 12, 13, 14 | Privacidade |
-| `POST /responsavel/convite`, `POST /responsavel/confirmar`, `POST /responsavel/config` | 15 | Vínculo com o responsável (14 a 16 anos) |
+| `POST /responsavel/convite`, `POST /responsavel/confirmar`, `POST /responsavel/config` | 15 | Vínculo com o responsável (14 a 17 anos) |
 | `POST /assinatura/assinar`, `POST /assinatura/trocar`, `POST /assinatura/cancelar`, `GET /assinatura` | 70 | Assinatura (a pessoa ou o responsável) |
 | `POST /asaas` | 70 | Avisos do Asaas (não é chamado pelo app) |
 | `POST /admin/entrar`, `POST /admin/codigo`, `POST /admin/acao`, `GET /admin/tela` | 75, 76 | Área do administrador |
@@ -174,7 +174,7 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
   e-mail, se a pessoa permitiu. Sem WhatsApp nem Telegram (DEC-028).
 - **Avisos de falha:** só na área do administrador, sem e-mail nem Telegram (DEC-018).
 - **De 14 a 17 anos:** o workflow 50 aplica os limites mais protetivos de [ia.md](ia.md) (1 por dia, silêncio maior,
-  nada sobre peso ou corpo) e os que o responsável escolher; de 14 a 16, nenhum aviso antes do vínculo confirmado.
+  nada sobre peso ou corpo) e os que o responsável escolher; de 14 a 17, nenhum aviso antes do vínculo confirmado (DEC-035).
 - **Quem decide:** o workflow 50, pelas regras de [ia.md](ia.md) (gatilhos, limite por dia, silêncio à noite,
   prioridade). O texto é gerado pela IA, menos os de segurança, que são fixos.
 - **Conteúdo do aviso:** sem número de peso, de caloria nem de saúde no texto que aparece na tela bloqueada. Exemplo:

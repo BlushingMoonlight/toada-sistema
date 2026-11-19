@@ -79,7 +79,7 @@ chega outra, a não ser que a primeira seja de segurança.
 - **Canal:** o `canal_aviso` escolhido. Se o aviso no aparelho falhar, não tenta outro canal sem a pessoa ter escolhido.
 - **De 14 a 17 anos (DEC-012):** no máximo **1 aviso por dia**; silêncio das 21h às 8h, ou mais, pelos horários da
   pessoa; sem "bom dia" automático; nenhum aviso sobre peso, corpo ou calorias; o responsável pode deixar mais restrito.
-  De 14 a 16, enquanto o responsável não confirmar, nenhum aviso.
+  De 14 a 17, enquanto o responsável não confirmar, nenhum aviso (DEC-035).
 
 ## 4. O tom
 
