@@ -28,7 +28,7 @@ escolher já avança (não precisa de "Continuar").
 | --- | --- | --- | --- | --- |
 | 1 | O que é o Boora, em uma frase, e que leva uns 2 minutos | "Começar" | — | 1 |
 | 2 | Data de nascimento. Se tiver menos de 18 anos: o Boora é só para maiores de idade, e o app não segue (não guarda nada) | Escreve a data, "Continuar" | `data_nascimento`, `maior_de_idade` | 2 |
-| 3 | O que o Boora guarda e para quê, em 3 linhas: dados de saúde (corpo, comida, treino) para calcular metas e conversar; a pessoa vê, corrige e apaga tudo; o texto completo a um toque | "Concordo" | `consentimentos` (saúde) | 1 |
+| 3 | O consentimento essencial, em poucas linhas: o Boora usa dados de saúde (corpo, comida, treino) para calcular metas e para a IA conversar; quem recebe os dados (o servidor do Boora e o provedor de IA, com o nome e o país dele); a pessoa vê, corrige e apaga tudo; o texto completo a um toque. Uma caixa, **desmarcada**, para essa finalidade só | Marca a caixa, "Continuar" | `consentimentos` (saúde) | 2 |
 | 4 | Como quer ser chamado | Escreve, "Continuar" | `nome` | 2 |
 | 5 | O que quer agora: ser mais saudável, perder gordura, ganhar massa, melhorar na corrida ou na bike, manter | Escolhe um | `objetivo` | 1 |
 | 6 | O que faz ou quer fazer: musculação, corrida, caminhada, bike (mais de um) | Marca, "Continuar" | `modalidades` | 2 |
@@ -36,15 +36,22 @@ escolher já avança (não precisa de "Continuar").
 | 8 | Quantos dias por semana dá para treinar (de 1 a 7) | Escolhe um | `dias_treino` | 1 |
 | 9 | O corpo: sexo usado nos cálculos (com "prefiro não dizer"), altura, peso | Escolhe, escreve dois números, "Continuar" | `sexo_calculo`, `altura`, `peso` | 4 |
 | 10 | Fora do treino, o dia é: mais sentado, mais em pé, trabalho braçal | Escolhe um | `rotina_trabalho` | 1 |
-| 11 | Triagem: uma lista curta de situações (dor no peito, tontura ou desmaio, problema no coração, pressão alta sem controle, médico já disse para evitar exercício, problema nos ossos ou articulações que piora com exercício). Se `sexo_calculo` for feminino, também: grávida, amamentando ou no pós-parto | "Nenhuma destas" ou marca as que valem e "Continuar" | `triagem_seguranca`, `gestacao` | 1 (nenhuma) ou 3 |
-| 12 | A proposta do personal: quanto a pessoa gasta por dia (estimado, e de onde veio), as metas do dia (calorias, proteína, água), a primeira semana de treino e o que ele vai perguntar nos próximos dias | "Gostei, vamos" (ou mudar qualquer número) | metas e planos (ver [motor.md](motor.md)) | 1 |
+| 11 | Triagem: uma lista curta de situações (dor no peito, tontura ou desmaio, problema no coração, pressão alta sem controle, médico já disse para evitar exercício, problema nos ossos ou articulações que piora com exercício). Se `sexo_calculo` for feminino ou "prefiro não dizer", também: grávida, amamentando ou no pós-parto | "Nenhuma destas" ou marca as que valem e "Continuar" | `triagem_seguranca`, `gestacao` | 1 (nenhuma) ou 3 |
+| 12 | A proposta inicial, **calculada no próprio aparelho**: quanto a pessoa gasta por dia (estimado, e de onde veio), as metas do dia (calorias, proteína, água), a primeira semana de treino (um modelo pronto, escolhido pelas modalidades, pelos dias e pela experiência, sem IA) e o que o personal vai perguntar nos próximos dias | "Gostei, vamos" (ou mudar qualquer número) | metas e plano inicial (ver [motor.md](motor.md)) | 1 |
 | 13 | Para guardar: o e-mail | Escreve, "Mandar código" | `email` | 2 |
 | 14 | O código de 6 dígitos que chegou no e-mail | Escreve (avança sozinho no 6º dígito) | sessão | 1 |
 | 15 | Início, já com o dia de hoje | — | — | 0 |
 
-**Total no caminho mais curto: 21 toques**, cerca de 2 minutos. O e-mail fica no fim porque pedir antes faria a pessoa
-sair do app para buscar o código antes de ver qualquer valor. Até o passo 14, as respostas ficam só no aparelho; o
-consentimento do passo 3 cobre esse tempo.
+**Total no caminho mais curto: 22 toques**, cerca de 2 minutos. O e-mail fica no fim porque pedir antes faria a pessoa
+sair do app para buscar o código antes de ver qualquer valor.
+
+**Nada sai do aparelho antes da conta.** As metas do passo 12 são fórmulas fixas ([motor.md](motor.md)), e a triagem
+é uma regra fixa; as duas rodam no próprio aparelho. A primeira semana de treino é um modelo pronto, sem IA. Só depois
+do passo 14 as respostas vão para o servidor; aí a IA ajusta a primeira semana ao que a pessoa disse, e o que mudar
+chega como `proposta`. Se a pessoa fechar o app antes do passo 14, nada foi enviado.
+
+**Os outros consentimentos são pedidos antes do uso**, cada um com a sua caixa desmarcada (ver a tabela "Antes do uso"):
+mandar fotos à IA, receber avisos, conectar uma integração. Recusar um deles não impede o resto do app.
 
 ### Quando a triagem pede cuidado (passo 11)
 
@@ -82,6 +89,9 @@ Regras:
 | --- | --- | --- |
 | Antes do primeiro treino de musculação | Onde treina; se não for academia completa, o que tem; quanto tempo por treino; se tem alguma dor ou lesão agora | `local_treino`, `equipamentos`, `tempo_por_treino`, `lesoes_dores` |
 | Antes da primeira corrida ou pedal planejado | Se tem alguma dor ou lesão agora; a maior distância ou tempo que fez no último mês | `lesoes_dores`, histórico inicial |
+| Antes da primeira foto de refeição | Se autoriza mandar a foto à IA para estimar a refeição (quem recebe e em que país; a foto é apagada depois) | `consentimentos` (fotos) |
+| Antes de ligar os avisos | Se autoriza o Boora a mandar mensagens fora do app, por qual canal e em que horários | `consentimentos` (avisos), `canal_aviso` |
+| Antes de conectar uma integração | O que a integração traz e para quê | `consentimentos` (integração) |
 | Antes da primeira sugestão de comida | O que não pode comer; escolhas (vegetariano, vegano, outras) | `restricoes`, `escolhas_alimentares` |
 | Antes da primeira dica de sal ou de déficit maior | Se tem pressão alta, doença renal, diabetes ou problema no coração | `condicoes_saude` |
 | No primeiro registro de água | O tamanho do copo ou da garrafa que mais usa | `recipiente_padrao` |
@@ -116,3 +126,9 @@ Se a pessoa contar algo na conversa antes da hora ("sou vegetariano"), o persona
 5. **Calendário "aos poucos":** a ordem está boa? Alguma pergunta deveria vir antes?
 6. **Peso no começo:** obrigatório (sem ele não há estimativa de gasto) ou com a opção "não sei agora", e o personal
    pergunta de novo no dia seguinte?
+7. **Primeira semana sem IA (passo 12):** escolhi um modelo pronto de treino, calculado no aparelho, para nada sair
+   dele antes da conta. A outra saída é mandar ao servidor uma sessão anônima, sem e-mail, apagada se a conta não for
+   criada: a primeira semana já sairia sob medida, mas os dados de saúde sairiam do aparelho antes da conta. Fica a
+   escolha do modelo pronto?
+8. **Provedor de IA no consentimento (passo 3):** o texto cita o nome e o país do provedor, que ainda não foi escolhido
+   (Q-055 na #15).
