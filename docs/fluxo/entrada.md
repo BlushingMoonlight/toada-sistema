@@ -1,0 +1,118 @@
+# Entrada: o começo do app
+
+Escrito em 19/11/2026. Sem visual (ver [LEIA-ME.md](LEIA-ME.md)). Os nomes dos dados vêm de [dados.md](dados.md).
+
+## A ideia
+
+O começo pede **só o mínimo para o personal montar a primeira semana**, em uns 2 minutos. Tudo o mais é perguntado
+**aos poucos**, nos dias seguintes, quando a pergunta faz sentido (antes de montar o primeiro treino, antes da primeira
+sugestão de comida, antes da primeira dica de sal). É assim que o Boora fica completo e simples ao mesmo tempo: o app
+sabe muito, mas a pessoa nunca preenche um formulário longo.
+
+Três regras:
+
+1. **Valor antes do cadastro.** A pessoa vê a primeira semana proposta antes de criar a conta. A conta é pedida para
+   guardar o que já foi feito.
+2. **Segurança antes dos números.** Idade, consentimento e triagem vêm antes de qualquer meta. Se algo na triagem pede
+   cuidado, o personal não mostra números até a pessoa ter a liberação de um profissional (ver
+   [regulacao.md](../pesquisa/regulacao.md)).
+3. **Toda pergunta tem saída.** "Agora não" (pergunta de novo depois) ou "Prefiro não dizer" (não pergunta mais),
+   exceto as obrigatórias do começo.
+
+## O começo, passo a passo
+
+Cada passo é uma tela com uma pergunta e uma ação principal ("Continuar"). Quando a resposta é uma escolha única,
+escolher já avança (não precisa de "Continuar").
+
+| # | O que a pessoa vê | O que ela faz | Dado | Toques |
+| --- | --- | --- | --- | --- |
+| 1 | O que é o Boora, em uma frase, e que leva uns 2 minutos | "Começar" | — | 1 |
+| 2 | Data de nascimento. Se tiver menos de 18 anos: o Boora é só para maiores de idade, e o app não segue (não guarda nada) | Escreve a data, "Continuar" | `data_nascimento`, `maior_de_idade` | 2 |
+| 3 | O que o Boora guarda e para quê, em 3 linhas: dados de saúde (corpo, comida, treino) para calcular metas e conversar; a pessoa vê, corrige e apaga tudo; o texto completo a um toque | "Concordo" | `consentimentos` (saúde) | 1 |
+| 4 | Como quer ser chamado | Escreve, "Continuar" | `nome` | 2 |
+| 5 | O que quer agora: ser mais saudável, perder gordura, ganhar massa, melhorar na corrida ou na bike, manter | Escolhe um | `objetivo` | 1 |
+| 6 | O que faz ou quer fazer: musculação, corrida, caminhada, bike (mais de um) | Marca, "Continuar" | `modalidades` | 2 |
+| 7 | Como está hoje: começando, voltando depois de um tempo, já treina | Escolhe um | `experiencia` | 1 |
+| 8 | Quantos dias por semana dá para treinar (de 1 a 7) | Escolhe um | `dias_treino` | 1 |
+| 9 | O corpo: sexo usado nos cálculos (com "prefiro não dizer"), altura, peso | Escolhe, escreve dois números, "Continuar" | `sexo_calculo`, `altura`, `peso` | 4 |
+| 10 | Fora do treino, o dia é: mais sentado, mais em pé, trabalho braçal | Escolhe um | `rotina_trabalho` | 1 |
+| 11 | Triagem: uma lista curta de situações (dor no peito, tontura ou desmaio, problema no coração, pressão alta sem controle, médico já disse para evitar exercício, problema nos ossos ou articulações que piora com exercício). Se `sexo_calculo` for feminino, também: grávida, amamentando ou no pós-parto | "Nenhuma destas" ou marca as que valem e "Continuar" | `triagem_seguranca`, `gestacao` | 1 (nenhuma) ou 3 |
+| 12 | A proposta do personal: quanto a pessoa gasta por dia (estimado, e de onde veio), as metas do dia (calorias, proteína, água), a primeira semana de treino e o que ele vai perguntar nos próximos dias | "Gostei, vamos" (ou mudar qualquer número) | metas e planos (ver [motor.md](motor.md)) | 1 |
+| 13 | Para guardar: o e-mail | Escreve, "Mandar código" | `email` | 2 |
+| 14 | O código de 6 dígitos que chegou no e-mail | Escreve (avança sozinho no 6º dígito) | sessão | 1 |
+| 15 | Início, já com o dia de hoje | — | — | 0 |
+
+**Total no caminho mais curto: 21 toques**, cerca de 2 minutos. O e-mail fica no fim porque pedir antes faria a pessoa
+sair do app para buscar o código antes de ver qualquer valor. Até o passo 14, as respostas ficam só no aparelho; o
+consentimento do passo 3 cobre esse tempo.
+
+### Quando a triagem pede cuidado (passo 11)
+
+- **Marcou alguma situação**: o passo 12 muda. O personal explica, sem alarde, que antes de propor treino e metas a
+  pessoa deve conversar com um médico, e pergunta se ela já tem liberação. "Já tenho liberação" segue para o passo 12
+  normal, com o registro da resposta. "Ainda não" leva ao Início no modo cuidado: a pessoa pode registrar comida, água
+  e atividades, mas o personal não sugere números de déficit, cargas nem intensidade, e lembra da liberação depois de
+  alguns dias.
+- **Grávida, amamentando ou no pós-parto**: nunca há meta de perder peso. O personal oferece acompanhar e registrar, e
+  indica falar com quem acompanha a gestação antes de mudar o treino.
+- **Dor no peito ou desmaio agora**: a resposta é parar e procurar atendimento (SAMU 192). Ver [ia.md](ia.md).
+
+### O que acontece logo depois do começo (no primeiro dia)
+
+Uma coisa por vez, nesta ordem, cada uma só quando a anterior foi resolvida ou dispensada:
+
+1. **Instalar na Tela de Início** (no iPhone e no iPad): o personal explica que assim o app abre como um app e pode
+   mandar avisos. É pedido depois do primeiro registro, não antes (ver [tecnico.md](../pesquisa/tecnico.md)).
+2. **Avisos**: só pedidos com o app já na Tela de Início, e com o motivo ("posso te lembrar do treino de amanhã às
+   7h?"). A permissão do aparelho só aparece depois do "sim" da pessoa.
+
+## Aos poucos: o que o personal pergunta depois
+
+Regras:
+
+- **No máximo uma pergunta por dia** que o personal faz sem ser chamado (fora as que aparecem "antes do uso").
+- A pergunta vem junto de um motivo ("para eu acertar a água dos dias de corrida, ...").
+- "Agora não": volta em 7 dias. "Prefiro não dizer": não volta mais. Duas vezes "Agora não" na mesma pergunta: não volta
+  mais; a informação fica editável no perfil.
+- A pessoa pode responder tudo de uma vez quando quiser, no perfil ("Você" na [arvore.md](arvore.md)).
+
+### Antes do uso (pedidas na hora em que a função precisa)
+
+| Quando | O que pergunta | Dados |
+| --- | --- | --- |
+| Antes do primeiro treino de musculação | Onde treina; se não for academia completa, o que tem; quanto tempo por treino; se tem alguma dor ou lesão agora | `local_treino`, `equipamentos`, `tempo_por_treino`, `lesoes_dores` |
+| Antes da primeira corrida ou pedal planejado | Se tem alguma dor ou lesão agora; a maior distância ou tempo que fez no último mês | `lesoes_dores`, histórico inicial |
+| Antes da primeira sugestão de comida | O que não pode comer; escolhas (vegetariano, vegano, outras) | `restricoes`, `escolhas_alimentares` |
+| Antes da primeira dica de sal ou de déficit maior | Se tem pressão alta, doença renal, diabetes ou problema no coração | `condicoes_saude` |
+| No primeiro registro de água | O tamanho do copo ou da garrafa que mais usa | `recipiente_padrao` |
+| Antes do primeiro treino longo (mais de 1 hora, ver [ciencia.md](../pesquisa/ciencia.md)) | Se quer se pesar antes e depois para ver quanto suou | `peso_antes_depois` |
+
+### Calendário sugerido (sem ser chamado)
+
+| Quando | O que pergunta | Por que agora |
+| --- | --- | --- |
+| Dia 2 | Horário de acordar e de dormir | Para não falar à noite e acertar os lembretes |
+| Dia 3 | Cidade | Para o calor do dia entrar na meta de água |
+| Dia 4 | Como come hoje: quantas refeições, horários, onde come | Para as sugestões caberem na vida real |
+| Dia 5 | Cintura (e como medir) | Para a evolução não depender só da balança |
+| Dia 7 (fim da primeira semana) | Como foi a semana; quais dias e horários são melhores para treinar | O resumo da semana pede isso |
+| Dia 9 | Peso-alvo, se quiser dizer; ritmo | Depois da primeira semana a pessoa já sabe o que é possível |
+| Dia 11 | Uma prova ou data especial no horizonte | Para o plano ter um alvo |
+| Dia 14 | Por que quer isso (com as palavras dela) | O personal usa para animar nos dias difíceis |
+| Depois do primeiro treino longo | Se sua muito, se o suor deixa marca branca | Para a dica de sal |
+| Mês 1 | Pescoço e quadril; se tem % de gordura de algum exame | Para a estimativa de gordura |
+| Mês 1 | Remédios que mudam o plano; suplementos | Para o personal não sugerir o que não combina |
+
+Se a pessoa contar algo na conversa antes da hora ("sou vegetariano"), o personal guarda e não pergunta de novo.
+
+## Questões abertas para o Jean
+
+1. **Conta no fim ou no começo?** A sugestão é no fim (passo 13), para a pessoa ver a proposta antes. O risco: se ela
+   fechar o app antes do passo 14, perde as respostas (ficam só no aparelho).
+2. **Entrar com Apple ou Google** além do código por e-mail? Reduz 2 toques, mas exige configurar os dois serviços.
+3. **Triagem no começo (passo 11):** está bom ter uma tela de segurança antes da proposta? É 1 toque para quem não tem
+   nada. A pesquisa ([regulacao.md](../pesquisa/regulacao.md)) recomenda.
+4. **Idade:** só maiores de 18, sem exceção?
+5. **Calendário "aos poucos":** a ordem está boa? Alguma pergunta deveria vir antes?
+6. **Peso no começo:** obrigatório (sem ele não há estimativa de gasto) ou com a opção "não sei agora", e o personal
+   pergunta de novo no dia seguinte?
