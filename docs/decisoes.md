@@ -3,7 +3,61 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-006**.
+Próximo número livre: **DEC-013**.
+
+## DEC-012 — Idade mínima: 14 anos, com regras próprias de 14 a 17
+
+19/11/2026. Responde a Q-012. O Boora aceita pessoas a partir de **14 anos**. Abaixo de 14, o app não segue e não
+guarda nada. De **14 a 17 anos**, a conta fica no **modo adolescente**:
+
+- sem meta de perda de peso e sem déficit calórico; sem peso-alvo; sem fotos do corpo; sem ranking nem comparação;
+- as metas de energia usam equações próprias para adolescentes, não as de adultos (ver `docs/fluxo/motor.md`);
+- tom e avisos adequados à idade: menos avisos, silêncio à noite mais longo, nada sobre corpo ou peso nas mensagens;
+- **ECA Digital** (Lei 15.211/2025 e Decreto 12.880/2026): a configuração padrão é a mais protetiva; há ferramentas
+  de supervisão para o responsável; nada de perfilamento para publicidade; contas de até 16 anos ficam vinculadas a
+  um responsável legal (o alcance dessa regra fora das redes sociais ainda precisa ser confirmado);
+- a idade não fica só na autodeclaração: o método de aferição está em aberto (Q-064).
+
+O detalhe está em `docs/pesquisa/regulacao.md` (seção 5) e nos documentos de `docs/fluxo/`. O revisor recomenda
+fortemente levar este ponto ao advogado (Q-006). Decisão do Jean.
+
+## DEC-011 — Profissionais responsáveis: sim, mas o desenho não depende deles
+
+19/11/2026. Responde a Q-005. O Boora vai ter profissionais (nutricionista e profissional de educação física), mas o
+desenho não depende deles: a IA faz tudo. Os **limites de segurança e as mensagens de segurança continuam como regra e
+texto fixos, conferidos pelo servidor** (`docs/fluxo/motor.md` e `docs/fluxo/ia.md`, seção 7); a IA opera dentro deles
+e não os substitui. Decisão do Jean, com a nota do revisor.
+
+## DEC-010 — Escopo: tudo no esqueleto, com a ordem de implementação
+
+19/11/2026. Responde a Q-002. **Tudo** entra no esqueleto completo agora: musculação, corrida e caminhada, bike,
+comida por foto, código de barras, texto e voz, água e sal, evolução, avisos e integrações. O fluxo inteiro fica fechado
+antes da implementação, sem adaptação depois: nos documentos de fluxo não existe "fica para depois". A implementação vem
+por PRs, na ordem marcada em `docs/fluxo/arvore.md` ("Ordem de implementação"); o que não for na primeira entrega fica
+desenhado do mesmo jeito. Responde também a Q-025, a Q-026 e a Q-043 (o que entra "no lançamento"): tudo está desenhado,
+e a ordem proposta está na árvore. Decisão do Jean.
+
+## DEC-009 — Público: todos, desde o lançamento
+
+19/11/2026. Responde a Q-001. O Boora é para iniciantes, para quem está voltando e para quem já treina, desde o
+lançamento. O tom e o nível de detalhe se ajustam pela `experiencia` (ver `docs/fluxo/ia.md`). Decisão do Jean.
+
+## DEC-008 — A IA tem um nome próprio
+
+19/11/2026. Responde a Q-008. A IA do Boora tem um **nome próprio**, ainda a escolher (Q-063; pode virar uma pesquisa
+curta de nomes). No que a pessoa lê, ela nunca é apresentada como "personal trainer" nem "treinador"
+(`docs/pesquisa/regulacao.md`, seção 8). Nos documentos, "personal" continua como nome de trabalho. Decisão do Jean.
+
+## DEC-007 — O app abre no Hoje; a conversa fica a 1 toque
+
+19/11/2026. Responde a Q-034. A primeira tela é o **Hoje**. A conversa com a IA fica a 1 toque de qualquer tela e não é
+uma seção (`docs/fluxo/arvore.md`). Decisão do Jean.
+
+## DEC-006 — Direção de design: Painel do dia, com o tom do Treinador silencioso
+
+19/11/2026. Responde a Q-033. A direção da Fase 2 é o **Painel do dia** (`docs/pesquisa/design.md`, seção 8) com o tom
+do **Treinador silencioso**: o Início é o Hoje, a IA aparece em propostas confirmáveis, a conversa fica a 1 toque,
+poucos avisos e nenhuma culpa. Decisão do Jean.
 
 ## DEC-005 — Ligação do n8n com o GitHub, igual à da RXSync
 

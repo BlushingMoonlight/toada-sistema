@@ -10,7 +10,7 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-063**.
+Próximo número livre: **Q-068**.
 
 Entre parênteses, os documentos de onde a questão veio (`docs/pesquisa/` ou `docs/fluxo/`). Cada um tem as
 suas questões no fim, com mais contexto.
@@ -19,24 +19,23 @@ suas questões no fim, com mais contexto.
 
 ### A. Produto e negócio
 
-- **Q-001** Público inicial: iniciantes, quem já treina, quem quer emagrecer, corredores, ou todos? (visao, concorrentes)
-- **Q-002** Foco do lançamento: tudo junto ou começar por uma parte (treino, foto do prato, água e sal)? (visao, concorrentes)
 - **Q-003** Modelo de negócio e preço: grátis com plano pago? Teste grátis? Quanto? Referências: R$ 49,90 a R$ 99,90 por ano. (visao, concorrentes)
 - **Q-004** Como cobrar (Pix, cartão) sendo um site? (concorrentes)
-- **Q-005** Vai ter nutricionista (CRN) e profissional de educação física (CREF) responsáveis? (visao, regulacao, ciencia, ia)
-- **Q-006** Consultar advogado de proteção de dados e saúde antes do lançamento? A pesquisa recomenda que sim. (regulacao)
+- **Q-006** Consultar advogado de proteção de dados e saúde antes do lançamento? A pesquisa recomenda que sim, e com a idade mínima de 14 anos (DEC-012) o revisor recomenda fortemente. (regulacao)
 - **Q-007** O Boora vai ter recurso social (treinar junto)? Isso aproxima do app "Boora" que já existe. (marca)
 
 ### B. Nome e marca
 
-- **Q-008** Nome do personal para a pessoa: um nome próprio, "seu assistente Boora", ou "personal" depois de falar com um advogado? (ia, regulacao)
+- **Q-063** Qual é o nome próprio da IA? Fazer uma pesquisa curta de nomes (disponibilidade, conflito com marcas, som em português)? (DEC-008)
 - **Q-009** Domínio principal: .com.br ou .app? (marca, tecnico, arquitetura)
 - **Q-010** Usar sempre um subtítulo nas lojas ("Boora: …")? (marca)
 - **Q-011** Pedir a marca no INPI como pessoa física ou com CNPJ? Com um agente de propriedade industrial ou sozinho? (marca)
 
 ### C. Regulação e segurança
 
-- **Q-012** Só maiores de 18, sem exceção? Como confirmar a idade além da data de nascimento? (visao, entrada, regulacao)
+- **Q-064** Como aferir a idade além da autodeclaração (ECA Digital e Decreto 12.880/2026)? Num site, não há o sinal de idade da loja de apps. Levar ao advogado junto com a Q-006. (DEC-012, regulacao, entrada)
+- **Q-065** Vínculo com o responsável: vale para todos de 14 a 16 anos (a leitura ampla do art. 24 do ECA Digital) ou só para redes sociais? O que o responsável vê: a proposta é configurações, consentimentos, avisos, tempo de uso e exclusão, mas não a conversa nem os registros de comida e peso, a menos que o adolescente compartilhe. (DEC-012, regulacao, entrada, arvore)
+- **Q-066** Adolescentes: sem sugestão de sal (só água) e proteína com teto menor? As equações de energia do NASEM 2023 para 14 a 18 anos entram na segunda rodada (Q-032). (DEC-012, motor, ciencia)
 - **Q-013** Quem é o encarregado de dados (DPO): interno ou serviço externo? (regulacao)
 - **Q-014** Gravidez, doença renal, insulina: o app aceita essas pessoas com funções limitadas ou recusa? (regulacao)
 - **Q-015** O "ajuste de sal" fica só como informação geral? (regulacao)
@@ -52,8 +51,6 @@ suas questões no fim, com mais contexto.
 - **Q-022** Ciclo menstrual: registrar ou deixar fora? (dados)
 - **Q-023** "Sexo usado nos cálculos", com "prefiro não dizer"? (dados)
 - **Q-024** % de gordura: pedir? De qual método? Estimar por foto agora ou esperar validação? (ciencia)
-- **Q-025** Registrar refeição por voz no lançamento? (dados)
-- **Q-026** Passos e frequência cardíaca por integração já no lançamento? Ler Apple Watch e Saúde? (dados, concorrentes)
 
 ### E. Ciência e motor
 
@@ -66,8 +63,6 @@ suas questões no fim, com mais contexto.
 
 ### F. Começo e telas
 
-- **Q-033** Direção de design: Conversa primeiro, Painel do dia, Treinador silencioso ou uma mistura? (design)
-- **Q-034** O personal como seção ou como companhia a 1 toque? O app abre na conversa ou no Hoje? (design, arvore)
 - **Q-035** Conta no fim do começo (proposta) ou no início? Entrar com Apple ou Google também? (entrada)
 - **Q-036** Peso obrigatório no começo ou "não sei agora"? (entrada)
 - **Q-037** A ordem do calendário "aos poucos" está boa? (entrada)
@@ -76,9 +71,9 @@ suas questões no fim, com mais contexto.
 - **Q-040** Calorias em faixa ("600 a 800") ou em número? (concorrentes, tecnico)
 - **Q-041** Peso do dia ou só a tendência por padrão? (design)
 - **Q-042** Sequência de dias seguidos ou só constância semanal? (design)
-- **Q-043** O código de barras é essencial já no começo? (design)
 - **Q-044** O Boora grava corrida com GPS? A proposta é não: registrar depois ou importar. (arvore)
 - **Q-045** Os nomes de trabalho das seções: Hoje, Comida, Treino, Evolução, Você. (arvore)
+- **Q-067** Ordem de implementação: está boa a ordem proposta em `arvore.md` (entrega 1: conta, Hoje, conversa, comida e água; 2: musculação; 3: corrida, caminhada e bike; 4: evolução e ajuste da semana; 5: voz e integrações)? (DEC-010, arvore)
 - **Q-062** Primeira semana antes da conta: um modelo pronto de treino calculado no aparelho, sem IA (proposta: nada sai do aparelho antes da conta), ou uma sessão anônima no servidor, apagada se a conta não for criada (sai sob medida, mas os dados saem antes)? (entrada, motor)
 
 ### G. Personal e avisos
@@ -105,3 +100,10 @@ suas questões no fim, com mais contexto.
 ## Respondidas
 
 - **Q-054** Onde hospedar o n8n e o Postgres → Dokploy na VPS da Hostinger (DEC-003).
+- **Q-033** Direção de design → Painel do dia, com o tom do Treinador silencioso (DEC-006).
+- **Q-034** O que abre primeiro → o Hoje; a conversa a 1 toque, sem ser seção (DEC-007).
+- **Q-008** Nome da IA → um nome próprio, a escolher (DEC-008; o nome é a Q-063).
+- **Q-001** Público → todos desde o lançamento; o tom se ajusta pela experiência (DEC-009).
+- **Q-002** Escopo → tudo no esqueleto, com a ordem de implementação (DEC-010). Junto: Q-025 (voz), Q-026 (integrações) e Q-043 (código de barras no começo).
+- **Q-005** Profissionais → sim, mas o desenho não depende deles; limites e mensagens de segurança fixos (DEC-011).
+- **Q-012** Idade mínima → 14 anos, com o modo adolescente de 14 a 17 (DEC-012; a aferição é a Q-064 e o responsável, a Q-065).

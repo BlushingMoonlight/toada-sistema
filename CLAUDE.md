@@ -27,6 +27,9 @@ O método é o centro do projeto ([`docs/fluxo/LEIA-ME.md`](docs/fluxo/LEIA-ME.m
 
 Todo PR que muda tela, ação ou texto que a pessoa lê mostra a árvore e os toques (seção "Fluxo e design" do modelo).
 
+**O esqueleto é completo (DEC-010):** nos documentos de fluxo não existe "fica para depois". Tudo o que o Boora faz fica
+desenhado; o que não entra na primeira entrega é marcado com a ordem de implementação (`docs/fluxo/arvore.md`).
+
 ## Nomes e pastas
 
 - `n8n/`: um arquivo por workflow. Nome do workflow `NN - Área - Nome`, e o arquivo com o mesmo nome
@@ -62,6 +65,8 @@ Peso, medidas, fotos, alimentação, restrições, lesões, gravidez, sono e tre
 
 - nunca coloque dado de usuário, token, senha ou chave em PR, Issue, commit, log ou no repositório `boora`;
 - peça só o que é usado, e diga para que é usado; a pessoa vê, corrige e apaga tudo;
+- **a partir de 14 anos (DEC-012):** de 14 a 17, o modo adolescente (sem perda de peso nem déficit, sem fotos do
+  corpo, configuração mais protetiva, ECA Digital); nunca escreva algo que valha para adultos sem conferir a faixa;
 - o personal nunca se apresenta como nutricionista nem como profissional de educação física, nunca promete resultado e
   segue os limites de [`docs/pesquisa/regulacao.md`](docs/pesquisa/regulacao.md) (sinais de risco: pausa, não sugere
   números e indica um profissional).

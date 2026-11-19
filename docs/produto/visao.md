@@ -5,12 +5,15 @@ está decidido fica nas questões do fim.
 
 ## Em uma frase
 
-O Boora é um personal trainer com IA que conhece a pessoa a fundo e acompanha o dia dela inteiro: o treino, a comida,
+O Boora é um acompanhamento com IA (um personal, no nome de trabalho; para o público, a IA tem um nome próprio,
+DEC-008) que conhece a pessoa a fundo e acompanha o dia dela inteiro: o treino, a comida,
 a água e o descanso, para ela evoluir na academia sem trabalho manual.
 
 ## Para quem é
 
-Para quem quer evoluir na academia: começar, voltar, ganhar massa, perder gordura ou só ser mais saudável. A pessoa
+Para quem quer evoluir na academia: começar, voltar, ganhar massa, perder gordura ou só ser mais saudável. **Todos
+desde o lançamento**: iniciantes, quem está voltando e quem já treina (DEC-009). A partir de **14 anos**; de 14 a 17,
+com o modo adolescente, sem perda de peso nem déficit (DEC-012). A pessoa
 treina musculação, corre ou caminha, pedala, ou mistura tudo. Ela não quer preencher planilha nem pesar cada grão de
 arroz. Quer alguém que diga o que fazer hoje e que perceba quando ela sumiu.
 
@@ -37,7 +40,8 @@ arroz. Quer alguém que diga o que fazer hoje e que perceba quando ela sumiu.
 
 ## O que o Boora não é
 
-- Não é nutricionista nem profissional de educação física, e não se apresenta assim. Estima, registra, sugere e
+- Não é nutricionista nem profissional de educação física, e não se apresenta assim. O Boora vai ter profissionais
+  por trás, mas a IA faz tudo dentro de limites e mensagens de segurança fixos (DEC-011). Estima, registra, sugere e
   acompanha; quando aparece um sinal de risco (dor no peito, lesão, gravidez, sinais de transtorno alimentar, déficit
   extremo), pausa as metas e indica um profissional. O detalhe está em `docs/pesquisa/regulacao.md`.
 - Não promete resultado ("perca 10 kg em 30 dias").
@@ -48,14 +52,14 @@ arroz. Quer alguém que diga o que fazer hoje e que perceba quando ela sumiu.
 - O site é o próprio app, em HTML, usado no celular e no iPad e instalado na Tela de Início (repositório `boora`).
 - O servidor é o n8n e o banco é Postgres, no Dokploy da VPS do Jean (DEC-003); os workflows e o SQL ficam no
   repositório `boora-sistema` (DEC-005).
-- A Fase 1 desenha o esqueleto e faz a pesquisa. O visual vem na Fase 2.
+- A Fase 1 desenha o esqueleto **completo**: tudo o que o Boora faz fica desenhado agora, com a ordem de
+  implementação (DEC-010). O visual vem na Fase 2, na direção "Painel do dia" com o tom do "Treinador silencioso"
+  (DEC-006).
 
 ## Questões abertas para o Jean
 
-1. **Público inicial:** iniciantes, quem já treina, ou os dois desde o começo? Muda o tom e a primeira pergunta.
-2. **Foco do lançamento:** tudo junto (treino, corrida, bike, comida, água) ou começar por uma parte e abrir o resto
-   depois?
-3. **Modelo de negócio:** grátis com assinatura? Teste grátis? Quanto? (Ver `docs/pesquisa/concorrentes.md`.)
-4. **Idade mínima:** só maiores de 18 anos no começo? (Ver `docs/pesquisa/regulacao.md`.)
-5. **Profissionais por trás:** o Boora vai ter um nutricionista e um profissional de educação física responsáveis, ou
-   só a IA com limites claros?
+1. ~~Público inicial~~ → todos desde o lançamento (DEC-009).
+2. ~~Foco do lançamento~~ → tudo no esqueleto, com a ordem de implementação (DEC-010).
+3. **Modelo de negócio:** grátis com assinatura? Teste grátis? Quanto? (Ver `docs/pesquisa/concorrentes.md`; Q-003.)
+4. ~~Idade mínima~~ → 14 anos, com o modo adolescente de 14 a 17 (DEC-012).
+5. ~~Profissionais por trás~~ → sim, sem o desenho depender deles (DEC-011).
