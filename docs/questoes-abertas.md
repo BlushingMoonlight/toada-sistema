@@ -10,7 +10,7 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-062**.
+Próximo número livre: **Q-063**.
 
 Entre parênteses, os documentos de onde a questão veio (`docs/pesquisa/` ou `docs/fluxo/`). Cada um tem as
 suas questões no fim, com mais contexto.
@@ -79,6 +79,7 @@ suas questões no fim, com mais contexto.
 - **Q-043** O código de barras é essencial já no começo? (design)
 - **Q-044** O Boora grava corrida com GPS? A proposta é não: registrar depois ou importar. (arvore)
 - **Q-045** Os nomes de trabalho das seções: Hoje, Comida, Treino, Evolução, Você. (arvore)
+- **Q-062** Primeira semana antes da conta: um modelo pronto de treino calculado no aparelho, sem IA (proposta: nada sai do aparelho antes da conta), ou uma sessão anônima no servidor, apagada se a conta não for criada (sai sob medida, mas os dados saem antes)? (entrada, motor)
 
 ### G. Personal e avisos
 
