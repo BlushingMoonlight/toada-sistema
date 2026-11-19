@@ -16,18 +16,7 @@ Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas qu
 
 ## Em aberto
 
-As questões de produto da Fase 1 estão zeradas (DEC-032 a DEC-035). Estas são da **Fase 2, etapa 1** (a escolha
-visual e o nome da IA). As duas primeiras destravam a etapa 2.
-
-- **Q-072** Qual direção visual: A "Painel calmo", B "Noite de treino", C "Papel quente" ou uma mistura (por exemplo,
-  A com o calor de C)? A pesquisa recomenda a A. (`docs/design/direcoes.md`, `docs/pesquisa/design-visual.md`)
-- **Q-073** Qual nome para a IA: um dos 3 favoritos (Tuca, Dani, Ari) ou outro da lista? (`docs/pesquisa/nome-ia.md`)
-- **Q-074** A IA tem gênero ou é neutra? Com nome neutro, as frases evitam "o" e "a" ("Aqui é Tuca"). (nome-ia)
-- **Q-075** A pessoa pode trocar o nome da IA? (nome-ia)
-- **Q-076** O app abre no tema do aparelho (claro ou escuro) ou tem um tema padrão? (design-visual)
-- **Q-077** Vermelho só para erro e sinal de risco, nunca para comida, peso e treino? A pesquisa recomenda. (design-visual)
-- **Q-078** Ícones: Phosphor (mais amigável) ou Lucide (mais neutro)? Os dois são de licença aberta. (design-visual)
-- **Q-079** Já existe cor, fonte ou logo da marca Boora que o visual precisa respeitar? (design-visual)
+**Nenhuma.** As questões da Fase 2, etapa 1, foram respondidas (DEC-040 a DEC-047).
 
 ## Tarefas fora do esqueleto (DEC-031)
 
@@ -50,12 +39,11 @@ Não mudam o fluxo; são coisas a fazer.
 - **Q-013** Quem é o encarregado de dados (DPO).
 - **Q-016** Quem escreve e revisa as mensagens fixas de segurança e a lista de palavras de risco.
 - **Q-018** A vigência da Res. CFN 856/2026 e o PL 2338/2023.
-- **Q-011** O pedido da marca no INPI (pessoa física ou CNPJ; com ou sem agente), e a busca do nome escolhido para a
-  IA nas classes 9, 41, 42 e 44 (Q-073).
+- **Q-011** O pedido da marca no INPI (pessoa física ou CNPJ; com ou sem agente), e a busca de "Dani" (o nome da IA,
+  DEC-041) nas classes 9, 41 e 44.
 - As cláusulas-padrão da ANPD com a OpenAI (DEC-016) e com o Asaas, se for o caso.
 
 **De pesquisa**
-- **Q-063** O nome próprio da IA (pesquisa curta de nomes): `docs/pesquisa/nome-ia.md`, Fase 2.
 - **Q-032** Segunda rodada para conferir os números marcados [não confirmado], incluindo o NASEM 2023. O preço da OpenAI
   não entra: o custo real é medido na prática pela área do administrador (DEC-037).
 - A pesquisa visual da Fase 2: `docs/pesquisa/design-visual.md`.
@@ -91,3 +79,11 @@ Não mudam o fluxo; são coisas a fazer.
 | Q-069 Conta pausada | DEC-033 |
 | Q-070 Devolução | DEC-034 |
 | Q-071 Responsável aos 17 | DEC-035 |
+| Q-063 e Q-073 Nome da IA | DEC-041 (Dani) |
+| Q-072 Direção visual | DEC-040 |
+| Q-074 Gênero da IA | DEC-042 |
+| Q-075 Trocar o nome | DEC-043 |
+| Q-076 Tema | DEC-044 |
+| Q-077 Vermelho | DEC-045 |
+| Q-078 Ícones | DEC-046 |
+| Q-079 Marca | DEC-047 |

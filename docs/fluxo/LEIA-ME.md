@@ -20,10 +20,10 @@ O jeito de mostrar é a Fase 2.
 | Documento | O que responde |
 | --- | --- |
 | [dados.md](dados.md) | Que informações existem, de onde vêm, quando são pedidas, quem usa e o que é sensível |
-| [entrada.md](entrada.md) | O começo do app: o mínimo para começar e o que o personal pergunta depois |
+| [entrada.md](entrada.md) | O começo do app: o mínimo para começar e o que a Dani pergunta depois |
 | [arvore.md](arvore.md) | As seções, telas e ações, e a quantos toques cada uma fica do início |
 | [jornadas.md](jornadas.md) | As situações do dia a dia, passo a passo, com a conta dos toques |
-| [ia.md](ia.md) | O personal: o que sabe, o que faz sozinho, quando fala, o tom e o que nunca faz |
+| [ia.md](ia.md) | A Dani: o que sabe, o que faz sozinho, quando fala, o tom e o que nunca faz |
 | [motor.md](motor.md) | Como os dados viram metas, planos e ajustes (fórmula fixa ou IA) |
 | [arquitetura.md](arquitetura.md) | Rascunho dos workflows do n8n, tabelas, webhooks e avisos |
 | [assinatura.md](assinatura.md) | O teste de 7 dias, os planos, o Asaas, o atraso, o cancelamento e o responsável que paga de 14 a 17 |
@@ -39,8 +39,8 @@ O jeito de mostrar é a Fase 2.
 
 ## Termos usados
 
-- **Personal**: a IA do Boora, do jeito que a pessoa a vê. (O nome que aparece para a pessoa ainda depende de
-  `docs/pesquisa/regulacao.md`.)
+- **Dani**: a IA do Boora (DEC-041), no feminino (DEC-042). Nunca "personal trainer" nem "treinador" no que a pessoa
+  lê. "Personal" ainda aparece em nomes internos (a área dos workflows 20 a 29 e a coluna "Usa" de `dados.md`).
 - **Início**: a primeira tela do app.
 - **Registro**: qualquer coisa que a pessoa anota (refeição, água, treino, peso, sono).
 - **Meta**: um número-alvo (calorias, proteína, água, passos, carga).

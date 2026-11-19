@@ -5,8 +5,7 @@ está decidido fica nas questões do fim.
 
 ## Em uma frase
 
-O Boora é um acompanhamento com IA (um personal, no nome de trabalho; para o público, a IA tem um nome próprio,
-DEC-008) que conhece a pessoa a fundo e acompanha o dia dela inteiro: o treino, a comida,
+O Boora é um acompanhamento com IA, a **Dani** (DEC-041), que conhece a pessoa a fundo e acompanha o dia dela inteiro: o treino, a comida,
 a água e o descanso, para ela evoluir na academia sem trabalho manual.
 
 ## Para quem é

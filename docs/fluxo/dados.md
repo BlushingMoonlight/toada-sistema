@@ -1,6 +1,6 @@
 # Dicionário de dados
 
-Todas as informações que o Boora guarda ou calcula. Escrito em 19/11/2026. É a fonte dos nomes: as telas, o personal,
+Todas as informações que o Boora guarda ou calcula. Escrito em 19/11/2026. É a fonte dos nomes: as telas, a Dani,
 os cálculos e o banco usam os nomes daqui. Nome novo entra aqui no mesmo PR que o usa.
 
 Este documento não tem visual. Ele diz **o que** existe, **quando** é pedido, **de onde** vem e **quem** usa.
@@ -12,8 +12,8 @@ Para caber no iPad, cada coluna usa letras curtas.
 | Coluna | Valores |
 | --- | --- |
 | **Obr.** (obrigatória) | **S** sim · **N** não · **C** só em certos casos (está escrito qual) |
-| **Quando** é pedida | **Começo**: na entrada, nos primeiros 2 minutos · **Aos poucos**: o personal pergunta nos dias seguintes · **Antes do uso**: pedida na hora em que a função que precisa dela é usada pela primeira vez · **A cada vez**: faz parte de um registro · **Nunca**: não é pedida (calculada, automática ou de integração) |
-| **Origem** | **Pessoa** (ela digita ou escolhe) · **Foto** (IA de visão) · **Código** (código de barras) · **Cálculo** (fórmula fixa, ver [motor.md](motor.md)) · **IA** (o personal decide ou estima) · **Integração** (Strava, Atalhos do iPhone, previsão do tempo) · **Aparelho** (o próprio celular) |
+| **Quando** é pedida | **Começo**: na entrada, nos primeiros 2 minutos · **Aos poucos**: a Dani pergunta nos dias seguintes · **Antes do uso**: pedida na hora em que a função que precisa dela é usada pela primeira vez · **A cada vez**: faz parte de um registro · **Nunca**: não é pedida (calculada, automática ou de integração) |
+| **Origem** | **Pessoa** (ela digita ou escolhe) · **Foto** (IA de visão) · **Código** (código de barras) · **Cálculo** (fórmula fixa, ver [motor.md](motor.md)) · **IA** (a Dani decide ou estima) · **Integração** (Strava, Atalhos do iPhone, previsão do tempo) · **Aparelho** (o próprio celular) |
 | **Usa** (quem usa) | **Motor** (os cálculos) · **Personal** (o contexto da IA) · **Telas** (aparece para a pessoa) · **Avisos** · **Sistema** (rotinas do servidor) · **Administrador** (a área do Jean, [administrador.md](administrador.md)) |
 | **Muda** com o tempo | **S** sim (guardamos o histórico) · **N** não ou raramente |
 | **Sens.** (sensível) | **S**: dado de saúde ou ligado a ele (LGPD, art. 11) · **N**: pessoal comum · **—**: não é dado pessoal |
@@ -35,9 +35,10 @@ veio e pode ser substituída por um valor que a pessoa informe (o valor dela pas
 | `rotina_trabalho` | Quanto se mexe fora do treino: sentado, em pé, braçal | opção | S | Começo | Pessoa | Motor | S | N |
 | `horario_acordar` / `horario_dormir` | Para não falar à noite e para o horário dos avisos | hora | N | Aos poucos | Pessoa | Avisos, Personal | S | N |
 | `experiencia` | Iniciante, voltando, já treina, por modalidade | opção | S | Começo | Pessoa | Motor, Personal | S | N |
-| `canal_aviso` | Por onde o personal fala quando a pessoa não está no app: aviso no aparelho, e-mail, outro (ver [tecnico.md](../pesquisa/tecnico.md)) | opção | N | Aos poucos | Pessoa | Avisos | S | N |
+| `tema` | Claro, escuro ou como o aparelho (padrão, DEC-044) | opção | N | Nunca (padrão) | Pessoa (pode mudar em Aparência) | Telas | S | N |
+| `canal_aviso` | Por onde a Dani fala quando a pessoa não está no app: aviso no aparelho, e-mail, outro (ver [tecnico.md](../pesquisa/tecnico.md)) | opção | N | Aos poucos | Pessoa | Avisos | S | N |
 | `tom_preferido` | Parceiro (padrão), mais leve ou mais direto; a IA também se adapta com o tempo, sem forçar (DEC-020) | opção | N | Aos poucos | Pessoa e IA | Personal | S | N |
-| `limite_avisos` | Quantas mensagens por dia o personal pode mandar sem ser chamado (de 14 a 17, o padrão é menor e o responsável pode baixar) | número | N | Nunca (padrão) | Pessoa (pode mudar) | Avisos | S | N |
+| `limite_avisos` | Quantas mensagens por dia a Dani pode mandar sem ser chamado (de 14 a 17, o padrão é menor e o responsável pode baixar) | número | N | Nunca (padrão) | Pessoa (pode mudar) | Avisos | S | N |
 | `consentimentos` | O que a pessoa autorizou: tratar dados de saúde, avisos, guardar fotos, integração. Com data e versão do texto | lista | S | Começo (saúde) e Antes do uso (o resto) | Pessoa | Todos | S | N |
 | `faixa_etaria` | A faixa que muda as regras do app: **14 a 17** (modo adolescente, com vínculo ao responsável, DEC-035) ou **18 ou mais**. Abaixo de 14, o app não segue (DEC-012) | opção | S | Começo | Cálculo (da data) | Motor, Personal, Avisos, Telas | S | S |
 | `afericao_idade` | Como a idade foi conferida além da data digitada (método e resultado; o método é a Q-064) | registro | C (14 a 17 e casos suspeitos) | Começo | Cálculo ou integração | Sistema | N | N |
@@ -63,7 +64,7 @@ veio e pode ser substituída por um valor que a pessoa informe (o valor dela pas
 | `condicoes_saude` | Diabetes, pressão alta, doença renal, problema cardíaco, outra | lista | N | Antes do uso (antes da primeira sugestão de sal ou de déficit) | Pessoa | Motor, Personal | S | S |
 | `medicamentos_relevantes` | Remédios que mudam o plano (para emagrecer, insulina, para pressão) | lista | N | Aos poucos | Pessoa | Personal | S | S |
 | `lesoes_dores` | Lesão ou dor atual: onde, desde quando, se piora com algum movimento | lista | N | Antes do uso (antes do primeiro treino) e A cada vez | Pessoa | Motor, Personal | S | S |
-| `alerta_seguranca` | Marca que pausa metas e números (ver [ia.md](ia.md), "O que ele nunca faz"). Tem o motivo e a data | estado | — | Nunca | Cálculo ou IA | Motor, Personal, Avisos | S | S |
+| `alerta_seguranca` | Marca que pausa metas e números (ver [ia.md](ia.md), "O que ela nunca faz"). Tem o motivo e a data | estado | — | Nunca | Cálculo ou IA | Motor, Personal, Avisos | S | S |
 
 ## 3. Objetivos
 
@@ -166,19 +167,19 @@ Quase tudo aqui é calculado a partir dos grupos de cima.
 | `gasto_estimado` | Gasto total do dia estimado (repouso + rotina + treino), e o ajuste pelo peso real com o tempo | kcal | — | Nunca | Cálculo e ajuste semanal (ver [motor.md](motor.md)) | Motor, Telas, Personal | S | S |
 | `constancia` | Dias com treino feito e dias com registro, na semana e no mês | dias | — | Nunca | Cálculo | Telas, Personal | S | N |
 | `aderencia` | Quanto do plano foi feito: treinos, calorias dentro da faixa, água | % | — | Nunca | Cálculo | Personal | S | S |
-| `resumo_semana` | Texto curto do personal sobre a semana: o que andou, o que travou, o que muda | texto | — | Nunca | IA | Telas, Avisos | S | S |
+| `resumo_semana` | Texto curto da Dani sobre a semana: o que andou, o que travou, o que muda | texto | — | Nunca | IA | Telas, Avisos | S | S |
 | `marcos` | Conquistas: primeiro 5 km, recorde, 4 semanas seguidas | lista | — | Nunca | Cálculo | Telas, Personal | S | N |
-| `historico_metas` | Cada mudança de meta: o antes, o depois, o porquê e quem mudou (a pessoa ou o personal com confirmação) | registro | — | Nunca | Cálculo, IA ou Pessoa | Telas, Personal | S | S |
+| `historico_metas` | Cada mudança de meta: o antes, o depois, o porquê e quem mudou (a pessoa ou a Dani com confirmação) | registro | — | Nunca | Cálculo, IA ou Pessoa | Telas, Personal | S | S |
 
 ## 11. Conversa e conta
 
-Grupo a mais, que não estava no pedido, mas o personal e a exclusão de dados precisam dele.
+Grupo a mais, que não estava no pedido, mas a Dani e a exclusão de dados precisam dele.
 
 | Nome | O que é | Unidade | Obr. | Quando | Origem | Usa | Muda | Sens. |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `mensagem` | Cada mensagem da conversa: quem falou, texto, hora, se foi o personal que começou | registro | — | A cada vez | Pessoa ou IA | Personal, Telas | S | S |
-| `memoria` | Fatos curtos que o personal guardou ("odeia esteira", "treina às 6h") com a data e a mensagem de origem; a pessoa vê e apaga | lista | — | Nunca | IA | Personal, Telas | S | S |
-| `proposta` | Uma mudança que o personal sugeriu e espera confirmação (meta, treino): o que muda, por quê, estado (esperando, aceita, recusada) | registro | — | Nunca | IA | Telas, Motor | S | S |
+| `mensagem` | Cada mensagem da conversa: quem falou, texto, hora, se foi a Dani que começou | registro | — | A cada vez | Pessoa ou IA | Personal, Telas | S | S |
+| `memoria` | Fatos curtos que a Dani guardou ("odeia esteira", "treina às 6h") com a data e a mensagem de origem; a pessoa vê e apaga | lista | — | Nunca | IA | Personal, Telas | S | S |
+| `proposta` | Uma mudança que a Dani sugeriu e espera confirmação (meta, treino): o que muda, por quê, estado (esperando, aceita, recusada) | registro | — | Nunca | IA | Telas, Motor | S | S |
 | `aviso_enviado` | Cada aviso mandado fora do app: quando, por qual canal, o gatilho, se foi aberto | registro | — | Nunca | Avisos | Avisos, Personal | S | N |
 | `ultimo_uso` | Última vez que a pessoa abriu o app ou registrou algo | data e hora | — | Nunca | Aparelho | Avisos, Personal | S | N |
 | `pedido_exclusao` | Pedido de exclusão da conta: data, prazo (7 dias para desfazer, DEC-030), estado | registro | — | Nunca | Pessoa | Sistema | N | N |
