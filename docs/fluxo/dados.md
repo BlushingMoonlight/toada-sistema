@@ -36,9 +36,11 @@ veio e pode ser substituída por um valor que a pessoa informe (o valor dela pas
 | `horario_acordar` / `horario_dormir` | Para não falar à noite e para o horário dos avisos | hora | N | Aos poucos | Pessoa | Avisos, Personal | S | N |
 | `experiencia` | Iniciante, voltando, já treina, por modalidade | opção | S | Começo | Pessoa | Motor, Personal | S | N |
 | `canal_aviso` | Por onde o personal fala quando a pessoa não está no app: aviso no aparelho, e-mail, outro (ver [tecnico.md](../pesquisa/tecnico.md)) | opção | N | Aos poucos | Pessoa | Avisos | S | N |
-| `limite_avisos` | Quantas mensagens por dia o personal pode mandar sem ser chamado | número | N | Nunca (padrão) | Pessoa (pode mudar) | Avisos | S | N |
+| `limite_avisos` | Quantas mensagens por dia o personal pode mandar sem ser chamado (de 14 a 17, o padrão é menor e o responsável pode baixar) | número | N | Nunca (padrão) | Pessoa (pode mudar) | Avisos | S | N |
 | `consentimentos` | O que a pessoa autorizou: tratar dados de saúde, avisos, guardar fotos, integração. Com data e versão do texto | lista | S | Começo (saúde) e Antes do uso (o resto) | Pessoa | Todos | S | N |
-| `maior_de_idade` | Confirmação de 18 anos ou mais (ver [regulacao.md](../pesquisa/regulacao.md)) | sim/não | S | Começo | Cálculo (da data) | Motor | N | N |
+| `faixa_etaria` | A faixa que muda as regras do app: **14 a 16** (modo adolescente com vínculo ao responsável), **17** (modo adolescente) ou **18 ou mais**. Abaixo de 14, o app não segue (DEC-012) | opção | S | Começo | Cálculo (da data) | Motor, Personal, Avisos, Telas | S | S |
+| `afericao_idade` | Como a idade foi conferida além da data digitada (método e resultado; o método é a Q-064) | registro | C (14 a 17 e casos suspeitos) | Começo | Cálculo ou integração | Sistema | N | N |
+| `responsavel` | O vínculo com o responsável legal: e-mail, estado (convidado, confirmado, recusado), data, os consentimentos dados por ele e as configurações que ele controla | registro | C (14 a 16; para 17, opcional) | Começo | Pessoa e responsável | Sistema, Avisos | S | N |
 
 ## 2. Corpo e medidas
 
@@ -53,7 +55,7 @@ veio e pode ser substituída por um valor que a pessoa informe (o valor dela pas
 | `gordura_estimada` | % de gordura estimada pelas medidas (ver [ciencia.md](../pesquisa/ciencia.md)). Sempre marcada como estimativa | % | — | Nunca | Cálculo | Motor, Telas | S | S |
 | `massa_magra` | Peso menos a gordura (informada ou estimada) | kg | — | Nunca | Cálculo | Motor | S | S |
 | `biotipo` | Como a pessoa descreve o próprio corpo (pedido do Jean). Não entra nos cálculos: as fórmulas usam peso, altura, idade e gordura | opção | N | Aos poucos | Pessoa | Personal | S | S |
-| `foto_corpo` | Foto de progresso, só se a pessoa quiser | imagem | N | Nunca (a pessoa toma a iniciativa) | Pessoa | Telas | S | S |
+| `foto_corpo` | Foto de progresso, só se a pessoa quiser. **Nunca de 14 a 17 anos** | imagem | C (só 18 ou mais) | Nunca (a pessoa toma a iniciativa) | Pessoa | Telas | S | S |
 | `fc_repouso` | Frequência cardíaca em repouso | bpm | N | Nunca (integração) ou Aos poucos | Integração ou Pessoa | Motor | S | S |
 | `triagem_seguranca` | Respostas da triagem antes de treinar (perguntas do tipo PAR-Q+: dor no peito, tontura, problema cardíaco, orientação médica) | sim/não por pergunta | S | Começo | Pessoa | Motor, Personal | S | S |
 | `gestacao` | Grávida, amamentando ou no pós-parto, com a data prevista ou do parto | opção e data | C (`sexo_calculo` feminino ou "prefiro não dizer") | Começo | Pessoa | Motor, Personal | S | S |
@@ -66,13 +68,13 @@ veio e pode ser substituída por um valor que a pessoa informe (o valor dela pas
 
 | Nome | O que é | Unidade | Obr. | Quando | Origem | Usa | Muda | Sens. |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `objetivo` | O principal: ser mais saudável, perder gordura, ganhar massa, melhorar na corrida ou na bike, manter | opção | S | Começo | Pessoa | Motor, Personal | S | S |
+| `objetivo` | O principal: ser mais saudável, perder gordura (só 18 ou mais), ganhar massa, melhorar na corrida ou na bike, manter | opção | S | Começo | Pessoa | Motor, Personal | S | S |
 | `modalidades` | O que a pessoa faz ou quer fazer: musculação, corrida, caminhada, bike | lista | S | Começo | Pessoa | Motor, Personal | S | N |
 | `dias_treino` | Quantos dias por semana dá para treinar | número | S | Começo | Pessoa | Motor | S | N |
 | `dias_horarios_treino` | Quais dias e em que horário | dias e hora | N | Aos poucos | Pessoa | Motor, Avisos | S | N |
 | `tempo_por_treino` | Quanto tempo cabe em cada treino | min | N | Antes do uso (montar o plano) | Pessoa | Motor | S | N |
-| `peso_alvo` | Peso que a pessoa quer, se quiser dizer | kg | N | Aos poucos | Pessoa | Motor | S | S |
-| `ritmo_objetivo` | Devagar ou moderado (dentro das faixas seguras de [ciencia.md](../pesquisa/ciencia.md)) | opção | N | Aos poucos (padrão: devagar) | Pessoa | Motor | S | N |
+| `peso_alvo` | Peso que a pessoa quer, se quiser dizer. Não existe de 14 a 17 anos | kg | C (só 18 ou mais) | Aos poucos | Pessoa | Motor | S | S |
+| `ritmo_objetivo` | Devagar ou moderado (dentro das faixas seguras de [ciencia.md](../pesquisa/ciencia.md)). Não existe de 14 a 17 anos | opção | C (só 18 ou mais) | Aos poucos (padrão: devagar) | Pessoa | Motor | S | N |
 | `evento_alvo` | Uma prova ou data (10 km em março, casamento): nome, data, distância | texto, data, km | N | Aos poucos | Pessoa | Motor, Personal | S | N |
 | `motivo` | Por que a pessoa quer isso, com as palavras dela | texto | N | Aos poucos | Pessoa | Personal | S | S |
 
@@ -189,11 +191,13 @@ Grupo a mais, que não estava no pedido, mas o personal e a exclusão de dados p
 
 1. **Foto do prato:** guardar a foto (a pessoa revê depois, a IA aprende com a correção) ou apagar logo depois da
    estimativa (menos risco, menos custo)? Sugestão: apagar e guardar só os itens, com a opção de guardar.
-2. **Foto do corpo:** o Boora deve ter fotos de progresso? São o dado mais sensível do app. Sugestão: não no começo.
+2. **Foto do corpo:** o Boora deve ter fotos de progresso? São o dado mais sensível do app. Sugestão: só para 18 ou
+   mais e por iniciativa da pessoa; nunca de 14 a 17 (DEC-012).
 3. **Biotipo:** você pediu "biotipo". As fórmulas não usam biotipo (ectomorfo, mesomorfo, endomorfo não têm base
    forte). Sugestão: perguntar só como a pessoa se descreve, para o tom do personal, sem entrar nos números. Está bom?
 4. **Ciclo menstrual:** registrar (afeta disposição, retenção de líquido e o peso do dia) ou deixar fora?
 5. **Sexo nas fórmulas:** está bom pedir "o sexo usado nos cálculos" com a opção "prefiro não dizer" (usa a média)?
-6. **Passos e frequência cardíaca:** vale o trabalho de integração (Atalhos do iPhone, Strava) já no lançamento, ou
-   a pessoa digita no começo? Ver [tecnico.md](../pesquisa/tecnico.md).
-7. **Voz:** registrar refeição falando ("comi dois ovos e um pão") entra no lançamento?
+6. ~~Passos, frequência cardíaca e voz no lançamento?~~ Respondida: tudo está desenhado (DEC-010). A integração (Atalhos
+   do iPhone, Strava) e a voz têm o lugar delas na ordem de implementação ([arvore.md](arvore.md)).
+7. **Responsável (14 a 16 anos):** o que ele vê e controla? A proposta está em `responsavel` e em
+   [arvore.md](arvore.md) (Q-065).
