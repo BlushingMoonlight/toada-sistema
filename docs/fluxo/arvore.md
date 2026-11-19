@@ -12,8 +12,8 @@ do mesmo jeito e marcado na seção "Ordem de implementação", no fim.
 
 1. **Cinco seções no primeiro nível:** Hoje, Comida, Treino, Evolução e Você. Trocar de seção é 1 toque, de qualquer
    tela.
-2. **O personal está a 1 toque de qualquer tela** ("Falar com o personal"). A conversa não é uma seção: ela acompanha
-   a pessoa. Quando a conversa é aberta de uma tela, o personal sabe de onde ela veio ("você estava vendo o almoço").
+2. **A Dani está a 1 toque de qualquer tela** ("Falar com a Dani"). A conversa não é uma seção: ela acompanha
+   a pessoa. Quando a conversa é aberta de uma tela, a Dani sabe de onde ela veio ("você estava vendo o almoço").
 3. **Uma ação principal por tela.** O resto é secundário.
 4. **No máximo 2 níveis abaixo da seção** até qualquer tela (seção › lista ou índice › item). As telas de passo de
    uma mesma ação (o treino em andamento e o fim do treino; o resultado da foto) não contam como nível.
@@ -29,7 +29,7 @@ do mesmo jeito e marcado na seção "Ordem de implementação", no fim.
 ```mermaid
 flowchart TD
     H["Hoje (início)"]
-    P(["Conversa com o personal<br/>1 toque de qualquer tela"])
+    P(["Conversa com a Dani<br/>1 toque de qualquer tela"])
     C["Comida"]
     T["Treino"]
     E["Evolução"]
@@ -67,13 +67,14 @@ flowchart TD
     V --> V4["Comida: restrições e escolhas"]
     V --> V5["Treino: local, equipamentos, dias"]
     V --> V6["Saúde e segurança"]
-    V --> V7["O que o personal sabe"]
+    V --> V7["O que a Dani sabe"]
     V --> V8["Avisos"]
     V --> V9["Integrações"]
     V --> V10["Privacidade e dados"]
     V10 --> V11["Excluir conta"]
     V --> V12["Responsável<br/>(14 a 17 anos)"]
     V --> V13["Assinatura"]
+    V --> V14["Aparência"]
 
     R["Área do responsável<br/>(outra conta)"]
     R --> R2["Adolescente vinculado"]
@@ -96,12 +97,12 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 - **Ação principal:** o próximo passo do dia, que muda com o momento: "Começar o treino" em dia de treino ainda não
   feito, perto do horário de treinar; nos outros momentos, "Registrar refeição".
 - **Ações rápidas (até 3):** "Registrar refeição" (quando não for a principal), "+ água" (um toque registra o
-  `recipiente_padrao`), "Falar com o personal".
+  `recipiente_padrao`), "Falar com a Dani".
 - **O que mostra, nesta ordem:**
   1. o que espera a pessoa, uma coisa por vez, nesta prioridade: um `alerta_seguranca`; um pagamento atrasado ou a
-     conta pausada ([assinatura.md](assinatura.md)); o fim do teste (a partir do dia 5); uma `proposta` do personal
+     conta pausada ([assinatura.md](assinatura.md)); o fim do teste (a partir do dia 5); uma `proposta` da Dani
      para confirmar; a pergunta do dia ([entrada.md](entrada.md));
-  2. a mensagem do personal para hoje (uma ou duas frases: o que importa hoje e por quê);
+  2. a mensagem da Dani para hoje (uma ou duas frases: o que importa hoje e por quê);
   3. o treino de hoje (o que é, quanto tempo) ou "descanso";
   4. comida de hoje: calorias e proteína consumidas e a meta;
   5. água de hoje e a meta (com o motivo, quando a meta subiu: "dia de corrida", "calor");
@@ -109,15 +110,15 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 - **Dados:** `plano_*`, `consumo_dia`, `meta_*`, `registro_agua`, `mensagem`, `proposta`, `alerta_seguranca`.
 - **Vai para:** Treino de hoje (T2 ou T5), Registrar refeição (C2), conversa (P), Comida (C), Água (C7).
 
-### Conversa com o personal (P) — 1 toque de qualquer tela
+### Conversa com a Dani (P) — 1 toque de qualquer tela
 
 - **Para que serve:** perguntar, contar, pedir mudança, receber as propostas.
 - **Ação principal:** escrever (ou falar) uma mensagem.
 - **O que mostra:** a conversa, da mais antiga para a mais nova; as `proposta` pendentes ficam na conversa com
-  "Aplicar" e "Agora não", e o "por quê" junto; o personal pode mostrar um resumo (o dia, a semana) dentro da conversa.
+  "Aplicar" e "Agora não", e o "por quê" junto; a Dani pode mostrar um resumo (o dia, a semana) dentro da conversa.
 - **Dados:** `mensagem`, `proposta`, `memoria` e o contexto de [ia.md](ia.md).
-- **Vai para:** qualquer tela que o personal citar ("abre o treino de hoje"), voltando para a conversa.
-- **Registrar pela conversa:** a pessoa pode escrever "comi um pão com ovo" ou "corri 5 km em 30 min" e o personal
+- **Vai para:** qualquer tela que a Dani citar ("abre o treino de hoje"), voltando para a conversa.
+- **Registrar pela conversa:** a pessoa pode escrever "comi um pão com ovo" ou "corri 5 km em 30 min" e a Dani
   registra (com "Desfazer").
 
 ### Comida (C) — 1 toque
@@ -175,7 +176,7 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 - **Para que serve:** ver e mudar as metas de comida e de água.
 - **Ação principal:** "Mudar meta".
 - **O que mostra:** cada meta, de onde veio ("estimado pela sua altura, peso, idade e treinos") e a última mudança
-  (`historico_metas`). Mudar uma meta pede confirmação, e o personal explica o efeito; abaixo do limite seguro de
+  (`historico_metas`). Mudar uma meta pede confirmação, e a Dani explica o efeito; abaixo do limite seguro de
   [ciencia.md](../pesquisa/ciencia.md), não aceita e diz por quê.
 
 ### Treino (T) — 1 toque
@@ -192,7 +193,7 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 - **Ação principal:** "Começar".
 - **O que mostra:** os exercícios na ordem, com séries, repetições e carga sugerida; o tempo estimado; antes de
   começar, a pergunta opcional "como você está?" (`disposicao`, `dor_muscular`, `dor_alerta`). Com disposição baixa ou
-  dor, o personal propõe uma versão mais leve.
+  dor, a Dani propõe uma versão mais leve.
 - **Ações:** trocar um exercício (por um substituto do catálogo), mudar a ordem, encurtar o treino.
 
 #### Treino em andamento (T3) — tela de uso
@@ -229,14 +230,14 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 
 - **Histórico:** todas as sessões e atividades, da mais nova para a mais antiga. Ação principal: abrir uma.
 - **Exercício:** como fazer, os músculos, o histórico de cargas e o recorde. Ação principal: "Ver como fazer".
-- **Plano da semana:** a divisão, os dias, os horários. Ação principal: "Pedir mudança ao personal" (a mudança vira
+- **Plano da semana:** a divisão, os dias, os horários. Ação principal: "Pedir mudança à Dani" (a mudança vira
   uma `proposta`). Mudar o dia de um treino é direto (sem proposta).
 
 ### Evolução (E) — 1 toque
 
 - **Para que serve:** ver que está andando.
 - **Ação principal:** "Registrar peso".
-- **O que mostra, nesta ordem:** o resumo da semana do personal (`resumo_semana`); constância (dias com treino na
+- **O que mostra, nesta ordem:** o resumo da semana da Dani (`resumo_semana`); constância (dias com treino na
   semana e no mês, sem contar dias seguidos, DEC-027); peso pela tendência (o peso do dia em segundo plano); força (recordes recentes); corrida e bike
   (volume da semana); `marcos`.
 - **Vai para:** E2, E3, E4, E5.
@@ -254,8 +255,8 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 - **Para que serve:** ver e mudar tudo o que o Boora sabe e como ele se comporta.
 - **Ação principal:** nenhuma ação única; é um índice. Cada linha mostra o estado ("3 restrições", "Avisos: até 2 por
   dia").
-- **O que mostra, nesta ordem:** Corpo; Objetivos; Comida; Treino; Saúde e segurança; O que o personal sabe; Avisos;
-  Integrações; Assinatura; Privacidade e dados; de 14 a 17 anos, Responsável; e, por último, sair da conta.
+- **O que mostra, nesta ordem:** Corpo; Objetivos; Comida; Treino; Saúde e segurança; O que a Dani sabe; Avisos;
+  Integrações; Aparência; Assinatura; Privacidade e dados; de 14 a 17 anos, Responsável; e, por último, sair da conta.
 
 | Tela | Ação principal | O que tem | Toques |
 | --- | --- | --- | --- |
@@ -264,9 +265,10 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 | Comida (V4) | "Salvar" | `restricoes`, `escolhas_alimentares`, `nao_gosta`, `suplementos`, `recipiente_padrao` | 2 |
 | Treino (V5) | "Salvar" | `local_treino`, `equipamentos`, `dias_treino`, `dias_horarios_treino`, `tempo_por_treino`, `experiencia` | 2 |
 | Saúde e segurança (V6) | "Salvar" | `triagem_seguranca`, `gestacao`, `condicoes_saude`, `medicamentos_relevantes`, `lesoes_dores`, e o estado do `alerta_seguranca` | 2 |
-| O que o personal sabe (V7) | "Apagar" (em cada item) | a `memoria`, item por item, com a data; apagar um item ou tudo | 2 |
+| O que a Dani sabe (V7) | "Apagar" (em cada item) | a `memoria`, item por item, com a data; apagar um item ou tudo | 2 |
 | Avisos (V8) | "Salvar" | `canal_aviso`, `limite_avisos`, horários de silêncio (de `horario_dormir` a `horario_acordar`), quais tipos de aviso receber | 2 |
 | Integrações (V9) | "Conectar" | Strava, Atalhos do iPhone; o que cada uma traz; desconectar | 2 |
+| Aparência (V14) | "Salvar" (salva ao escolher) | o tema: "Como o aparelho" (padrão), "Claro" ou "Escuro" (DEC-044) | 2 |
 | Privacidade e dados (V10) | "Baixar meus dados" | os `consentimentos` (e retirar cada um), o que é guardado e onde; no fim e separado, "Excluir conta" | 2 |
 | Excluir conta (V11) | "Excluir conta e dados" | o que será apagado, quando, e o que não dá para desfazer; confirmação escrevendo uma palavra | 3 |
 | Assinatura (V13) | "Assinar" (no teste ou pausada); "Trocar de plano" (ativa) | o estado, o plano, quem paga, o próximo pagamento, a forma, os pagamentos com recibo, "Trocar a forma de pagamento" e, no fim e separado, "Cancelar assinatura". De 14 a 17, só o estado e quem paga, com "Avisar o responsável" quando o teste estiver acabando ou um pagamento atrasar ([assinatura.md](assinatura.md)) | 2 |
@@ -313,7 +315,7 @@ O responsável entra pelo convite (código no e-mail) e vê só o que é dele.
 | O que | Frequência | Toques |
 | --- | --- | --- |
 | Registrar água | Várias vezes por dia | 1 |
-| Falar com o personal | Todo dia | 1 |
+| Falar com a Dani | Todo dia | 1 |
 | Registrar refeição por foto | Todo dia | 3: abrir, foto, salvar (+1 se houver a pergunta do óleo). Exceção à regra 5 |
 | Repetir uma refeição recente | Todo dia | 2: abrir, escolher (salva direto, com "Desfazer") |
 | Começar o treino de hoje | Dia de treino | 1 a 2 |

@@ -4,7 +4,7 @@ Escrito em 19/11/2026. Sem visual (ver [LEIA-ME.md](LEIA-ME.md)). Os nomes dos d
 
 ## A ideia
 
-O começo pede **só o mínimo para o personal montar a primeira semana**, em uns 2 minutos. Tudo o mais é perguntado
+O começo pede **só o mínimo para a Dani montar a primeira semana**, em uns 2 minutos. Tudo o mais é perguntado
 **aos poucos**, nos dias seguintes, quando a pergunta faz sentido (antes de montar o primeiro treino, antes da primeira
 sugestão de comida, antes da primeira dica de sal). É assim que o Boora fica completo e simples ao mesmo tempo: o app
 sabe muito, mas a pessoa nunca preenche um formulário longo.
@@ -14,7 +14,7 @@ Três regras:
 1. **Valor antes do cadastro.** A pessoa vê a primeira semana proposta antes de criar a conta. A conta é pedida para
    guardar o que já foi feito.
 2. **Segurança antes dos números.** Idade, consentimento e triagem vêm antes de qualquer meta. Se algo na triagem pede
-   cuidado, o personal não mostra números até a pessoa ter a liberação de um profissional (ver
+   cuidado, a Dani não mostra números até a pessoa ter a liberação de um profissional (ver
    [regulacao.md](../pesquisa/regulacao.md)).
 3. **Toda pergunta tem saída.** "Agora não" (pergunta de novo depois) ou "Prefiro não dizer" (não pergunta mais),
    exceto as obrigatórias do começo.
@@ -37,7 +37,7 @@ escolher já avança (não precisa de "Continuar").
 | 9 | O corpo: sexo usado nos cálculos (com "prefiro não dizer"), altura, peso (com "não sei agora": as metas esperam, e a IA pergunta o peso no dia seguinte, DEC-027) | Escolhe, escreve dois números, "Continuar" | `sexo_calculo`, `altura`, `peso` | 4 |
 | 10 | Fora do treino, o dia é: mais sentado, mais em pé, trabalho braçal | Escolhe um | `rotina_trabalho` | 1 |
 | 11 | Triagem: uma lista curta de situações (dor no peito, tontura ou desmaio, problema no coração, pressão alta sem controle, médico já disse para evitar exercício, problema nos ossos ou articulações que piora com exercício). Se `sexo_calculo` for feminino ou "prefiro não dizer", também: grávida, amamentando ou no pós-parto | "Nenhuma destas" ou marca as que valem e "Continuar" | `triagem_seguranca`, `gestacao` | 1 (nenhuma) ou 3 |
-| 12 | A proposta inicial, **calculada no próprio aparelho**: quanto a pessoa gasta por dia (estimado, e de onde veio), as metas do dia (calorias, proteína, água), a primeira semana de treino (um modelo pronto, escolhido pelas modalidades, pelos dias e pela experiência, sem IA) e o que o personal vai perguntar nos próximos dias | "Gostei, vamos" (ou mudar qualquer número) | metas e plano inicial (ver [motor.md](motor.md)) | 1 |
+| 12 | A proposta inicial, **calculada no próprio aparelho**: quanto a pessoa gasta por dia (estimado, e de onde veio), as metas do dia (calorias, proteína, água), a primeira semana de treino (um modelo pronto, escolhido pelas modalidades, pelos dias e pela experiência, sem IA) e o que a Dani vai perguntar nos próximos dias | "Gostei, vamos" (ou mudar qualquer número) | metas e plano inicial (ver [motor.md](motor.md)) | 1 |
 | 13 | Para guardar: o e-mail (ou, na entrega 5, "Entrar com Apple" ou "Entrar com Google", que trocam os passos 13 e 14 por 1 toque, DEC-027) | Escreve, "Mandar código" | `email` | 2 |
 | 14 | O código de 6 dígitos que chegou no e-mail. A conta é criada e **começa o teste grátis de 7 dias**, tudo liberado ([assinatura.md](assinatura.md); de 14 a 17 anos, o teste começa quando o responsável confirma) | Escreve (avança sozinho no 6º dígito) | sessão | 1 |
 | 15 | Só de 14 a 17 anos (DEC-035): o e-mail do responsável legal, com o motivo (a lei pede o vínculo) | Escreve, "Mandar convite" | `responsavel` | 2 |
@@ -56,12 +56,12 @@ mandar fotos à IA, receber avisos, conectar uma integração. Recusar um deles 
 
 ### Quando a triagem pede cuidado (passo 11)
 
-- **Marcou alguma situação**: o passo 12 muda. O personal explica, sem alarde, que antes de propor treino e metas a
+- **Marcou alguma situação**: o passo 12 muda. A Dani explica, sem alarde, que antes de propor treino e metas a
   pessoa deve conversar com um médico, e pergunta se ela já tem liberação. "Já tenho liberação" segue para o passo 12
   normal, com o registro da resposta. "Ainda não" leva ao Início no modo cuidado: a pessoa pode registrar comida, água
-  e atividades, mas o personal não sugere números de déficit, cargas nem intensidade, e lembra da liberação depois de
+  e atividades, mas a Dani não sugere números de déficit, cargas nem intensidade, e lembra da liberação depois de
   alguns dias.
-- **Grávida, amamentando ou no pós-parto**: nunca há meta de perder peso. O personal oferece acompanhar e registrar, e
+- **Grávida, amamentando ou no pós-parto**: nunca há meta de perder peso. A Dani oferece acompanhar e registrar, e
   indica falar com quem acompanha a gestação antes de mudar o treino.
 - **Dor no peito ou desmaio agora**: a resposta é parar e procurar atendimento (SAMU 192). Ver [ia.md](ia.md).
 
@@ -93,16 +93,16 @@ O começo é o mesmo, com estas diferenças:
 
 Uma coisa por vez, nesta ordem, cada uma só quando a anterior foi resolvida ou dispensada:
 
-1. **Instalar na Tela de Início** (no iPhone e no iPad): o personal explica que assim o app abre como um app e pode
+1. **Instalar na Tela de Início** (no iPhone e no iPad): a Dani explica que assim o app abre como um app e pode
    mandar avisos. É pedido depois do primeiro registro, não antes (ver [tecnico.md](../pesquisa/tecnico.md)).
 2. **Avisos**: só pedidos com o app já na Tela de Início, e com o motivo ("posso te lembrar do treino de amanhã às
    7h?"). A permissão do aparelho só aparece depois do "sim" da pessoa.
 
-## Aos poucos: o que o personal pergunta depois
+## Aos poucos: o que a Dani pergunta depois
 
 Regras:
 
-- **No máximo uma pergunta por dia** que o personal faz sem ser chamado (fora as que aparecem "antes do uso").
+- **No máximo uma pergunta por dia** que a Dani faz sem ser chamado (fora as que aparecem "antes do uso").
 - A pergunta vem junto de um motivo ("para eu acertar a água dos dias de corrida, ...").
 - "Agora não": volta em 7 dias. "Prefiro não dizer": não volta mais. Duas vezes "Agora não" na mesma pergunta: não volta
   mais; a informação fica editável no perfil.
@@ -133,14 +133,14 @@ Regras:
 | Dia 7 (fim da primeira semana) | Como foi a semana; quais dias e horários são melhores para treinar | O resumo da semana pede isso |
 | Dia 9 (só 18 ou mais) | Peso-alvo, se quiser dizer; ritmo | Depois da primeira semana a pessoa já sabe o que é possível |
 | Dia 11 | Uma prova ou data especial no horizonte | Para o plano ter um alvo |
-| Dia 14 | Por que quer isso (com as palavras dela) | O personal usa para animar nos dias difíceis |
+| Dia 14 | Por que quer isso (com as palavras dela) | A Dani usa para animar nos dias difíceis |
 | Depois do primeiro treino longo | Se sua muito, se o suor deixa marca branca | Para a dica de sal |
 | Mês 1 | Pescoço e quadril; se tem % de gordura de algum exame | Para a estimativa de gordura |
 | Mês 1 (`sexo_calculo` feminino ou "prefiro não dizer") | Se quer registrar o ciclo menstrual (opcional, DEC-021) | Explica dias de menos disposição e o sobe e desce do peso; de 14 a 17, nunca ligado a meta de peso |
 | Dia 3 depois de muitas mensagens | Se o tom está bom ou se prefere mais leve ou mais direto (DEC-020) | A IA se adapta com o tempo, sem forçar |
-| Mês 1 | Remédios que mudam o plano; suplementos | Para o personal não sugerir o que não combina |
+| Mês 1 | Remédios que mudam o plano; suplementos | Para a Dani não sugerir o que não combina |
 
-Se a pessoa contar algo na conversa antes da hora ("sou vegetariano"), o personal guarda e não pergunta de novo.
+Se a pessoa contar algo na conversa antes da hora ("sou vegetariano"), a Dani guarda e não pergunta de novo.
 
 ## Questões abertas para o Jean
 

@@ -3,7 +3,57 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-040**.
+Próximo número livre: **DEC-049**.
+
+## DEC-048 — Duas regras do sistema de design vindas da revisão do #25
+
+19/11/2026. Notas do revisor, levadas à etapa 2 (`docs/design/sistema.md`):
+
+1. **Uma ação principal por tela também no visual.** Só a ação principal da tela (a da `arvore.md`) usa o botão cheio
+   na cor de destaque. "Aplicar" de uma proposta usa o botão suave, e "Agora não" o botão de texto. O
+   `verificar_design.mjs` bloqueia mais de um botão principal visível por tela.
+2. **O dia da semana é gerado a partir da data**, nunca escrito à mão (19/11/2026 é uma quinta-feira; as direções
+   tinham "Terça").
+
+## DEC-047 — A marca Boora é criada agora, com o sistema de design
+
+19/11/2026. Responde a Q-079. Não existia marca. O logo, as cores e a fonte da marca são criados na Fase 2, junto com o
+sistema de design, na direção A (`docs/design/marca.md`). Decisão do Jean.
+
+## DEC-046 — Ícones Phosphor
+
+19/11/2026. Responde a Q-078. Os ícones do Boora são os do **Phosphor** (licença MIT). Decisão do Jean.
+
+## DEC-045 — Vermelho só para erro e sinal de risco
+
+19/11/2026. Responde a Q-077. O vermelho aparece **só** em erro e em sinal de risco (alerta de segurança), nunca em
+comida, peso ou treino. Meta não cumprida não é erro. Decisão do Jean.
+
+## DEC-044 — O tema segue o aparelho; a pessoa pode fixar um
+
+19/11/2026. Responde a Q-076. O Boora abre no tema do aparelho (claro ou escuro). A pessoa pode fixar "Claro" ou
+"Escuro" em Você › Aparência, uma tela nova (V14 em `docs/fluxo/arvore.md`, o dado `tema` em `dados.md` e o item 10.09
+de `funcionalidades.md`). Decisão do Jean.
+
+## DEC-043 — A pessoa não troca o nome da IA
+
+19/11/2026. Responde a Q-075. O nome é sempre Dani. Decisão do Jean.
+
+## DEC-042 — A Dani é feminina
+
+19/11/2026. Responde a Q-074. Nos textos, "a Dani" (`docs/design/voz.md`, na etapa 3). Decisão do Jean.
+
+## DEC-041 — A IA se chama Dani
+
+19/11/2026. Responde a Q-073 e completa a DEC-008. Nos documentos de fluxo, "o personal" virou "a Dani"; "Personal"
+fica só em nomes internos (a área dos workflows 20 a 29 e a coluna "Usa" de `dados.md`). Antes de usar o nome em
+público, a busca de "Dani" no INPI (classes 9, 41 e 44) é **tarefa jurídica do Jean**. Decisão do Jean.
+
+## DEC-040 — Direção visual A, "Painel calmo"
+
+19/11/2026. Responde a Q-072. O visual do Boora segue a direção **A · Painel calmo** (`docs/design/direcoes.md`):
+neutro e claro, destaque azul, Plus Jakarta Sans nos títulos e Inter no texto e nos números. As direções B e C ficam
+só como registro. Decisão do Jean.
 
 ## DEC-039 — As regras da Fase 2 e os links de Merge no fim de toda entrega
 

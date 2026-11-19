@@ -130,6 +130,7 @@ esqueleto completo (DEC-010). Sem visual (ver [LEIA-ME.md](LEIA-ME.md)).
 | 10.06 | Consentimentos e meus dados | Retirar cada consentimento; baixar todos os dados | V10; workflows 12 e 13 | pessoa, adolescente | 1 | — |
 | 10.07 | Excluir a conta | 7 dias para desfazer; cancela a assinatura | V11; workflow 14 | pessoa, adolescente | 1 | DEC-030 |
 | 10.08 | Foto do corpo | Só para 18 ou mais, por iniciativa da pessoa | V2 | pessoa | 4 | DEC-029 |
+| 10.09 | Aparência | O tema segue o aparelho; a pessoa pode fixar claro ou escuro | V14 | pessoa, adolescente | 1 | DEC-044 |
 
 ## 11. Modo adolescente e responsável
 

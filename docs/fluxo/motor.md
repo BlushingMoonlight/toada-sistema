@@ -1,8 +1,8 @@
 # Motor: como os dados viram metas, planos e ajustes
 
 Escrito em 19/11/2026. Sem visual. As fórmulas e as faixas estão em [ciencia.md](../pesquisa/ciencia.md); aqui fica
-**o caminho dos dados** e **quem faz cada conta**: uma fórmula fixa (o servidor calcula, sempre igual) ou a IA (o
-personal decide dentro de regras).
+**o caminho dos dados** e **quem faz cada conta**: uma fórmula fixa (o servidor calcula, sempre igual) ou a IA (a
+Dani decide dentro de regras).
 
 A regra principal: **número que afeta a saúde sai de fórmula fixa e passa pela conferência de segurança.** A IA
 escolhe, explica e propõe, mas não inventa o número nem passa dos limites.
@@ -48,7 +48,7 @@ flowchart TD
     subgraph DIA["O dia"]
         D1["Foto → IA de visão → itens<br/>→ base de alimentos → números"]
         D2["Consumo do dia"]
-        D3["O personal: mensagem do dia,<br/>avisos, conversa"]
+        D3["A Dani: mensagem do dia,<br/>avisos, conversa"]
     end
 
     subgraph SEMANA["Ajuste da semana"]
@@ -144,7 +144,7 @@ Roda **antes** de qualquer número ou plano chegar à pessoa, e **depois** de qu
 - procura palavras de risco nas mensagens da pessoa (dor no peito, desmaio, vomitar, laxante, se machucar) por uma
   lista fixa, além do que a IA perceber.
 
-Se algo falha, o número não sai: o personal recebe o motivo e usa a resposta da seção 7 de [ia.md](ia.md).
+Se algo falha, o número não sai: a Dani recebe o motivo e usa a resposta da seção 7 de [ia.md](ia.md).
 
 ### 5. Planos — a IA, dentro de regras fixas
 

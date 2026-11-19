@@ -72,7 +72,7 @@ Peso, medidas, fotos, alimentação, restrições, lesões, gravidez, sono e tre
 - peça só o que é usado, e diga para que é usado; a pessoa vê, corrige e apaga tudo;
 - **a partir de 14 anos (DEC-012):** de 14 a 17, o modo adolescente (sem perda de peso nem déficit, sem fotos do
   corpo, configuração mais protetiva, ECA Digital); nunca escreva algo que valha para adultos sem conferir a faixa;
-- o personal nunca se apresenta como nutricionista nem como profissional de educação física, nunca promete resultado e
+- a Dani (a IA, DEC-041) nunca se apresenta como nutricionista nem como profissional de educação física, nunca promete resultado e
   segue os limites de [`docs/pesquisa/regulacao.md`](docs/pesquisa/regulacao.md) (sinais de risco: pausa, não sugere
   números e indica um profissional).
 
