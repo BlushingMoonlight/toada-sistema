@@ -46,7 +46,7 @@ suas questões no fim, com mais contexto.
 ### D. Dados
 
 - **Q-019** Foto do prato: guardar ou apagar depois da estimativa? A sugestão é apagar. (dados, tecnico)
-- **Q-020** Fotos do corpo entram? A sugestão é não, no começo. (dados, regulacao)
+- **Q-020** Fotos do corpo entram? A sugestão é: só para 18 ou mais, por iniciativa da pessoa; nunca de 14 a 17 (DEC-012). (dados, regulacao)
 - **Q-021** Biotipo só para o tom do personal, fora dos números? (dados)
 - **Q-022** Ciclo menstrual: registrar ou deixar fora? (dados)
 - **Q-023** "Sexo usado nos cálculos", com "prefiro não dizer"? (dados)
@@ -90,7 +90,7 @@ suas questões no fim, com mais contexto.
 
 - **Q-053** Onde servir o app: no GitHub Pages (hoje) ou pelo Dokploy, na mesma VPS, a partir do repositório `boora`? A pesquisa recomenda o Dokploy: evita a regra do Pages contra uso comercial, deixa `app.` e `api.` no mesmo servidor (a sessão fica mais simples no Safari) e é um lugar só para cuidar. (tecnico, arquitetura, DEC-003)
 - **Q-055** Qual IA, e em que país? Ela assina as cláusulas-padrão da ANPD? Testar o Haiku 5.5 contra o Sonnet 5.5 em 50 fotos? (regulacao, arquitetura)
-- **Q-056** Strava desde o início, mesmo com os termos sobre IA? (concorrentes, tecnico)
+- **Q-056** Integrar o Strava, mesmo com os termos sobre IA? Está desenhado na entrega 5 (DEC-010). (concorrentes, tecnico)
 - **Q-057** Pedir autorização à USP para a TBCA ou começar só com TACO e Open Food Facts? Produtos lidos pela foto da tabela nutricional: base própria e envio ao Open Food Facts? (tecnico, jornadas)
 - **Q-058** Exclusão de conta: na hora ou depois de alguns dias, para dar tempo de desfazer? (jornadas)
 - **Q-059** As faixas de número dos workflows (00 a 69) estão boas? Por onde receber os avisos de falha? (arquitetura)
