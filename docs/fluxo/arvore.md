@@ -1,8 +1,12 @@
 # Árvore: seções, telas e ações
 
 Escrito em 19/11/2026. Sem visual (ver [LEIA-ME.md](LEIA-ME.md)): aqui está **o que** existe e **onde**, não **como**
-aparece. Os nomes dos dados vêm de [dados.md](dados.md). Esta árvore serve às três direções de design de
-[design.md](../pesquisa/design.md); o que muda entre elas é o jeito de mostrar, não as telas.
+aparece. Os nomes dos dados vêm de [dados.md](dados.md). A direção de design escolhida é o **Painel do
+dia, com o tom do Treinador silencioso** (DEC-006): o Início é o Hoje e a conversa fica a 1 toque (DEC-007). O jeito de
+mostrar é da Fase 2.
+
+**A árvore é completa (DEC-010):** tudo o que o Boora faz está aqui. O que não entra na primeira entrega está desenhado
+do mesmo jeito e marcado na seção "Ordem de implementação", no fim.
 
 ## As regras da árvore
 
@@ -68,6 +72,13 @@ flowchart TD
     V --> V9["Integrações"]
     V --> V10["Privacidade e dados"]
     V10 --> V11["Excluir conta"]
+    V --> V12["Responsável<br/>(14 a 17 anos)"]
+
+    R["Área do responsável<br/>(outra conta)"]
+    R --> R2["Adolescente vinculado"]
+    R2 --> R3["Configurações e consentimentos"]
+    R2 --> R4["Avisos e tempo de uso"]
+    R2 --> R5["Encerrar o vínculo ou excluir a conta"]
 ```
 
 ## As telas
@@ -238,12 +249,12 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 - **Ação principal:** nenhuma ação única; é um índice. Cada linha mostra o estado ("3 restrições", "Avisos: até 2 por
   dia").
 - **O que mostra, nesta ordem:** Corpo; Objetivos; Comida; Treino; Saúde e segurança; O que o personal sabe; Avisos;
-  Integrações; Privacidade e dados; e, por último, sair da conta.
+  Integrações; Privacidade e dados; de 14 a 17 anos, Responsável; e, por último, sair da conta.
 
 | Tela | Ação principal | O que tem | Toques |
 | --- | --- | --- | --- |
-| Corpo (V2) | "Salvar" | altura, peso, medidas, `sexo_calculo`, `gordura_informada`, `biotipo` | 2 |
-| Objetivos (V3) | "Mudar objetivo" | `objetivo`, `modalidades`, `peso_alvo`, `ritmo_objetivo`, `evento_alvo`, `motivo`. Mudar o objetivo refaz metas e planos e mostra o antes e o depois para confirmar | 2 |
+| Corpo (V2) | "Salvar" | altura, peso, medidas, `sexo_calculo`, `gordura_informada`, `biotipo` (fotos do corpo só para 18 ou mais) | 2 |
+| Objetivos (V3) | "Mudar objetivo" | `objetivo`, `modalidades`, `peso_alvo` e `ritmo_objetivo` (só 18 ou mais), `evento_alvo`, `motivo`. Mudar o objetivo refaz metas e planos e mostra o antes e o depois para confirmar | 2 |
 | Comida (V4) | "Salvar" | `restricoes`, `escolhas_alimentares`, `nao_gosta`, `suplementos`, `recipiente_padrao` | 2 |
 | Treino (V5) | "Salvar" | `local_treino`, `equipamentos`, `dias_treino`, `dias_horarios_treino`, `tempo_por_treino`, `experiencia` | 2 |
 | Saúde e segurança (V6) | "Salvar" | `triagem_seguranca`, `gestacao`, `condicoes_saude`, `medicamentos_relevantes`, `lesoes_dores`, e o estado do `alerta_seguranca` | 2 |
@@ -252,6 +263,32 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 | Integrações (V9) | "Conectar" | Strava, Atalhos do iPhone; o que cada uma traz; desconectar | 2 |
 | Privacidade e dados (V10) | "Baixar meus dados" | os `consentimentos` (e retirar cada um), o que é guardado e onde; no fim e separado, "Excluir conta" | 2 |
 | Excluir conta (V11) | "Excluir conta e dados" | o que será apagado, quando, e o que não dá para desfazer; confirmação escrevendo uma palavra | 3 |
+| Responsável (V12), só de 14 a 17 | "Reenviar convite" (enquanto não confirmado) | quem é o responsável, o estado do vínculo, o que ele vê e controla, e "Compartilhar com o responsável" para o que o adolescente quiser mostrar (a proposta de [dados.md](dados.md), `responsavel`; Q-065) | 2 |
+
+### O que muda de 14 a 17 anos (modo adolescente, DEC-012)
+
+As telas são as mesmas, com estas diferenças:
+
+- **Hoje e Comida:** a meta de energia nunca tem déficit; sem "perder gordura".
+- **Evolução:** a constância, a força e a corrida vêm antes; o peso fica só em "Peso e medidas" e nunca no resumo da
+  semana; sem peso-alvo; sem gordura estimada em destaque.
+- **Você:** sem fotos do corpo, peso-alvo nem ritmo de perda; aparece "Responsável" (V12).
+- **Avisos:** os limites mais protetivos de [ia.md](ia.md).
+- **Até o responsável confirmar (14 a 16):** a conversa, as fotos e os avisos ficam fechados, e o Hoje explica por
+  quê, com "Reenviar convite" ([entrada.md](entrada.md)).
+
+### Área do responsável (R) — outra conta
+
+O responsável entra pelo convite (código no e-mail) e vê só o que é dele.
+
+- **Para que serve:** acompanhar e ajustar o que a lei e a família pedem, sem ler a vida do adolescente.
+- **Ação principal:** no primeiro acesso, "Confirmar o vínculo"; depois, abrir o adolescente vinculado.
+- **O que mostra:** o adolescente vinculado (R2), com o estado da conta; as configurações e os consentimentos (R3), que
+  ele pode deixar mais restritos; os avisos e o tempo de uso (R4); e, no fim e separado, encerrar o vínculo ou excluir a
+  conta do adolescente (R5).
+- **O que não mostra** (proposta, Q-065): a conversa, os registros de comida e de peso e a memória, a não ser o que o
+  adolescente compartilhar.
+- **Toques:** confirmar o vínculo, 3 (abrir o convite, digitar o código, confirmar); qualquer tela, até 2.
 
 ## Resumo dos toques (do Início)
 
@@ -271,13 +308,27 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 | Mudar de objetivo | Raro | 3 a 4 |
 | Excluir conta | Raro | 5 |
 
+## Ordem de implementação (DEC-010)
+
+Tudo acima está desenhado. A implementação vem por PRs, nesta ordem (proposta; Q-067). Cada entrega usa as telas como
+estão aqui, sem redesenhar.
+
+| Entrega | O que entra | Telas |
+| --- | --- | --- |
+| 1. Base | Começo (com o modo adolescente e o responsável), Hoje, conversa, comida (foto, código de barras, busca, repetir, texto), água, metas, segurança, avisos básicos (treino, sumiu), Você e privacidade, a ligação do n8n com o GitHub | H, P, C, C2, C3, C4, C6, C7, C8, V a V12, R a R5 |
+| 2. Musculação | Planos, treino de hoje, treino em andamento, fim do treino, histórico, exercício, plano da semana | T, T2, T3, T4, T7, T8, T9 |
+| 3. Corrida, caminhada e bike | Planos, preparo do dia (água, sal e comida), registro, clima | T5, T6 |
+| 4. Evolução | Peso pela tendência, medidas, gordura estimada, força, corrida e bike, resumo da semana, ajuste da semana, marcos | E, E2, E3, E4, E5 |
+| 5. Voz e integrações | Registrar falando; Strava e Atalhos do iPhone (atividades, passos, peso) | C2 (voz), T6 (importação), V9 |
+
 ## Questões abertas para o Jean
 
-1. **A conversa como seção ou como companhia?** A proposta é a conversa a 1 toque de qualquer tela, sem ser seção.
-   A outra opção (direção "Conversa primeiro" de [design.md](../pesquisa/design.md)) é a conversa ser o próprio Início.
+1. ~~A conversa como seção ou como companhia?~~ Respondida: companhia a 1 toque, e o Início é o Hoje (DEC-007).
 2. **A ação principal do Início muda com o momento** (treino ou refeição). Está bom, ou prefere uma ação fixa?
 3. **Foto salva sozinha?** A proposta é a pessoa só conferir e tocar "Salvar". A alternativa é salvar direto, com
    "Desfazer" (1 toque a menos, mais erros passando).
 4. **O Boora grava corrida com GPS?** A proposta é não gravar (o site no iPhone não grava bem com a tela apagada) e
    registrar depois ou importar. Ver [tecnico.md](../pesquisa/tecnico.md).
 5. **Nomes das seções:** Hoje, Comida, Treino, Evolução, Você. São nomes de trabalho; o texto final é da Fase 2.
+6. **Ordem de implementação:** a ordem abaixo está boa (Q-067)?
+7. **O que o responsável vê** (R e V12): a proposta é não ver a conversa nem os registros de comida e peso (Q-065).
