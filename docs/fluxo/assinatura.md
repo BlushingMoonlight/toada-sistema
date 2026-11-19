@@ -12,6 +12,8 @@ as telas em [arvore.md](arvore.md) e os workflows em [arquitetura.md](arquitetur
 - **De 14 a 17 anos, quem paga é o responsável** (contrato com menor), pela área do responsável (DEC-024, DEC-012).
 - **Sem página de venda:** o site abre direto no começo do app (DEC-023). Preço e teste aparecem dentro do app, na hora
   certa.
+- Teste **sem cartão** (DEC-032); conta pausada guarda os dados **90 dias** (DEC-033); devolução só nos **7 dias de
+  arrependimento** (DEC-034); o responsável tem a mesma área **de 14 a 17** (DEC-035).
 - Entra na entrega 1 (DEC-027).
 
 ## Fatos do Asaas (consulta de 19/11/2026)
@@ -39,7 +41,7 @@ as telas em [arvore.md](arvore.md) e os workflows em [arquitetura.md](arquitetur
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Teste: conta criada (de 14 a 16 anos, com o responsável confirmado)
+    [*] --> Teste: conta criada (de 14 a 17 anos, com o responsável confirmado)
     Teste --> Ativa: pagou no teste ou no fim dele
     Teste --> Pausada: o teste acabou sem pagamento
     Ativa --> Atrasada: cobrança vencida (cartão recusado, Pix não pago)
@@ -48,7 +50,7 @@ stateDiagram-v2
     Ativa --> Cancelada: pediu para cancelar
     Cancelada --> Pausada: acabou o período pago
     Pausada --> Ativa: assinou de novo
-    Pausada --> Apagada: 90 dias pausada (Q-069)
+    Pausada --> Apagada: 90 dias pausada (DEC-033)
     Ativa --> Apagada: excluiu a conta (7 dias para desfazer, DEC-030)
     Pausada --> Apagada: excluiu a conta
 ```
@@ -64,9 +66,9 @@ stateDiagram-v2
 
 ## O teste de 7 dias
 
-- **Quando começa:** na criação da conta (passo 14 da [entrada.md](entrada.md)). De 14 a 16 anos, quando o
+- **Quando começa:** na criação da conta (passo 14 da [entrada.md](entrada.md)). De 14 a 17 anos, quando o
   responsável confirma o vínculo, porque antes disso a IA, as fotos e os avisos ficam fechados.
-- **Sem cartão no começo** (proposta, como na RXSync; Q-068): a pessoa não paga nada para testar e escolhe o plano no
+- **Sem cartão no começo** (DEC-032, como na RXSync): a pessoa não paga nada para testar e escolhe o plano no
   fim do teste.
 - **Tudo liberado** (DEC-013).
 - **Avisos do fim do teste**, dentro dos limites de [ia.md](ia.md):
@@ -99,11 +101,11 @@ stateDiagram-v2
 ## De 14 a 17 anos: o responsável paga (DEC-024)
 
 - O adolescente **nunca** vê a tela de pagamento nem digita dados de pagamento.
-- **De 14 a 16:** o responsável já está vinculado (DEC-012). No fim do teste, ele recebe o aviso e assina pela área do
-  responsável (R, em [arvore.md](arvore.md)): escolhe o plano e a forma, digita o nome e o CPF **dele** e paga no Asaas.
-- **Aos 17:** não há vínculo de supervisão (DEC-012), mas o contrato é com menor. No fim do teste, o adolescente toca
-  "Pedir para o responsável assinar" e digita o e-mail dele; o responsável recebe o convite, cria a conta de
-  responsável só como **quem paga** (proposta; Q-071) e assina.
+- **De 14 a 17, igual em toda a faixa (DEC-035):** o responsável já está vinculado desde o começo (o mesmo vínculo e a
+  mesma área, aos 17 também). No fim do teste, ele recebe o aviso e assina pela área do responsável (R6, em
+  [arvore.md](arvore.md)): escolhe o plano e a forma, digita o nome e o CPF **dele** e paga no Asaas.
+- **O teste só começa com o responsável confirmado**, porque antes disso a IA, as fotos e os avisos ficam fechados
+  (DEC-035).
 - **O que o adolescente vê:** o estado da assinatura (teste, ativa, pausada) e quem paga. Nunca valores de cartão nem
   dados do responsável.
 - **Atraso e cancelamento:** os avisos de cobrança vão ao responsável. O adolescente vê só que a conta vai pausar e
@@ -128,13 +130,16 @@ stateDiagram-v2
 | 1 | Hoje | "Você" | 1 |
 | 2 | Você | "Assinatura" | 1 |
 | 3 | Assinatura | No fim e separado: "Cancelar assinatura" | 1 |
-| 4 | Cancelar | O que acontece: vale até o fim do período pago (a data); depois, a conta fica pausada; os dados ficam guardados por 90 dias (Q-069); dá para voltar a assinar. Dentro dos 7 dias da primeira cobrança: a devolução do valor (CDC, art. 49; Q-070). Uma pergunta opcional: por que está saindo (uma escolha) | 0 a 1 |
+| 4 | Cancelar | O que acontece: vale até o fim do período pago (a data); depois, a conta fica pausada; os dados ficam guardados por 90 dias (DEC-033); dá para voltar a assinar. Dentro dos 7 dias da primeira cobrança: a devolução do valor inteiro (CDC, art. 49; DEC-034). Uma pergunta opcional: por que está saindo (uma escolha) | 0 a 1 |
 | 5 | Cancelar | "Cancelar assinatura" (o Boora cancela no Asaas) | 1 |
 
 **Total: 4 a 5 toques.** Cancelar pela conversa ("quero cancelar") leva direto ao passo 4.
 
 - A IA **não** tenta segurar a pessoa com desconto nem insiste. Ela pode perguntar uma vez o motivo, e só.
-- **Plano anual cancelado depois dos 7 dias:** vale até o fim do ano pago, sem reembolso proporcional (proposta; Q-070).
+- **Plano anual cancelado depois dos 7 dias:** vale até o fim do ano pago, sem devolução proporcional (DEC-034; o texto
+  vai ao advogado, tarefa Q-006).
+- **Dentro dos 7 dias:** a devolução é do valor inteiro, pedida em Você › Assinatura ou pela conversa; o Boora pede a
+  devolução ao Asaas, e a conta fica pausada.
 - **Excluir a conta** ([jornadas.md](jornadas.md), jornada 9) também cancela a assinatura no Asaas.
 
 ## Trocar de plano ou de forma de pagamento
@@ -149,7 +154,7 @@ stateDiagram-v2
 
 - A pessoa vê tudo o que já registrou, baixa os dados e pode excluir a conta.
 - Não registra nada novo, não conversa com a IA, e a IA não manda avisos (só os e-mails sobre os dados, abaixo).
-- **Os dados ficam guardados 90 dias** depois de pausada (proposta; Q-069), com um e-mail 30 dias e outro 7 dias antes
+- **Os dados ficam guardados 90 dias** depois de pausada (DEC-033), com um e-mail 30 dias e outro 7 dias antes
   de apagar. Assinou de novo: volta tudo como estava.
 - De 14 a 17 anos, os e-mails vão ao responsável e ao adolescente.
 
@@ -165,8 +170,9 @@ Detalhe em [arquitetura.md](arquitetura.md) (faixa 70–79, DEC-030):
 
 ## Questões abertas para o Jean
 
-1. **Q-068** O teste começa sem cartão, e a pessoa paga no fim? Proposta: sim, como na RXSync.
-2. **Q-069** Conta pausada guarda os dados por 90 dias, com e-mails 30 e 7 dias antes de apagar? Proposta: sim.
-3. **Q-070** Plano anual cancelado depois dos 7 dias de arrependimento vale até o fim do ano pago, sem reembolso
-   proporcional; dentro dos 7 dias, devolução integral? Proposta: sim. Confirmar com o advogado.
-4. **Q-071** Aos 17, o responsável entra só como quem paga, sem configurar a conta? Proposta: sim.
+Todas respondidas:
+
+1. ~~Q-068 Teste sem cartão~~ → sim (DEC-032).
+2. ~~Q-069 Conta pausada~~ → 90 dias, com e-mails 30 e 7 dias antes (DEC-033).
+3. ~~Q-070 Devolução~~ → só nos 7 dias de arrependimento; o anual vale até o fim, sem devolução proporcional (DEC-034).
+4. ~~Q-071 Responsável aos 17~~ → a mesma área de 14 a 16; o vínculo vale de 14 a 17 (DEC-035).
