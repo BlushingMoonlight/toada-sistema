@@ -82,12 +82,17 @@ flowchart TD
 
 ## As peças
 
+**Limites por idade (DEC-012).** Antes de qualquer conta, o motor olha a `faixa_etaria`. De 14 a 17 anos, valem as
+regras marcadas "**14 a 17**" em cada peça abaixo; elas vencem qualquer outra regra e nenhuma proposta da IA passa por
+cima delas.
+
 ### 1. Gasto em repouso — fórmula fixa
 
 - Padrão: **Mifflin-St Jeor** (peso, altura, idade, `sexo_calculo`). Com "prefiro não dizer", a média das duas versões.
 - Com `gordura_informada` de um exame confiável: **Katch-McArdle** (massa magra).
 - A `gordura_estimada` pelas medidas **não** liga a Katch-McArdle: o erro dela é grande demais para isso.
 - O resultado é **estimativa** e a tela diz isso ("estimado pela sua altura, peso e idade").
+- **14 a 17:** Mifflin-St Jeor e Katch-McArdle **não** são usadas (foram feitas com adultos). Ver a peça 2.
 
 ### 2. Gasto do dia — fórmula fixa
 
@@ -97,6 +102,10 @@ flowchart TD
   2024 pela velocidade ou intensidade. Se a atividade veio de integração com calorias medidas, usa o número dela.
   Musculação: um valor por minuto de treino, marcado como a estimativa mais fraca.
 - **Gasto estimado do dia** = repouso + rotina + treinos (`gasto_estimado`).
+- **14 a 17:** o gasto do dia sai das equações para adolescentes do NASEM 2023 (idade, `sexo_calculo`, altura, peso e
+  nível de atividade, com o custo do crescimento). Os coeficientes ainda precisam ser conferidos
+  ([ciencia.md](../pesquisa/ciencia.md), seção 11; Q-032). Os treinos entram pelo nível de atividade, não somados por
+  MET, para não contar duas vezes.
 
 ### 3. Metas — fórmula fixa, dentro dos limites
 
@@ -109,16 +118,20 @@ flowchart TD
   nem do gasto em repouso; déficit nunca acima do máximo.
 - **Proteína** em g/kg (faixa pelo objetivo); **gordura** com um mínimo da energia; **carboidrato** é o resto.
 - **Calorias dos treinos:** como parte do gasto do treino volta para a meta do dia é uma questão aberta.
+- **14 a 17:** calorias = o gasto estimado (saúde, manter, corrida ou bike) ou o gasto mais um superávit pequeno
+  (ganhar massa). **Nunca déficit**; não existem "perder gordura", `peso_alvo` nem `ritmo_objetivo`. Proteína dentro da
+  faixa, com um teto menor que o de adultos (proposta; Q-066).
 - **Água** = base pelo peso + reposição pelo tempo de treino + acréscimo por calor (`clima_dia`), com um teto.
 - **Sal:** a `sugestao_sal` só existe quando **todas** valem: treino longo ou calor (pela faixa de
   [ciencia.md](../pesquisa/ciencia.md)); `condicoes_saude` respondido e sem pressão alta, doença renal ou cardíaca;
-  sem `gestacao`; sem alerta. O `sodio_dia` estimado pode reforçar ("comeu pouco sal ontem"), nunca criar a sugestão
-  sozinho.
+  sem `gestacao`; sem alerta; **18 anos ou mais** (de 14 a 17, nunca há sugestão de sal, só de água; proposta, Q-066).
+  O `sodio_dia` estimado pode reforçar ("comeu pouco sal ontem"), nunca criar a sugestão sozinho.
 
 ### 4. Conferência de segurança — regra fixa
 
 Roda **antes** de qualquer número ou plano chegar à pessoa, e **depois** de qualquer proposta da IA:
 
+- confere a `faixa_etaria` e as regras de 14 a 17 (sem déficit, sem sal, sem peso-alvo, sem teste de carga máxima);
 - confere o `alerta_seguranca`, a triagem, a gestação, as condições de saúde e as lesões;
 - confere cada número contra os limites de [ciencia.md](../pesquisa/ciencia.md);
 - confere o plano de treino: salto de volume na corrida, salto de carga, exercício para uma região com lesão;
@@ -137,6 +150,8 @@ A IA monta e ajusta os planos; regras fixas limitam o que ela pode montar:
   sugerida da próxima série é uma regra fixa sobre o que foi feito.
 - **Corrida e bike:** sessões pelos `dias_treino`, pela `experiencia` e pelo `evento_alvo`; nenhum treino mais longo
   que o limite em relação ao maior dos últimos 30 dias; a maior parte em intensidade leve.
+- **14 a 17:** sem teste de carga máxima nem série até a falha; progressão mais lenta (repetições antes de carga,
+  degraus menores); técnica antes de carga; na corrida, saltos menores que os de adultos.
 - O plano sai da IA, passa pela conferência de segurança e só então vira `proposta`; aplicada, ele chega ao dia da
   pessoa (o nó "Plano aprovado" do fluxograma).
 - **A primeira semana é a exceção:** no começo, antes da conta, o plano é um modelo pronto (sem IA), escolhido no
@@ -168,12 +183,16 @@ Todo domingo (e quando a pessoa muda algo grande):
 5. **Conferência de segurança** sobre a proposta.
 6. **A pessoa aplica ou não.** Aplicada, vira as metas e os planos da semana seguinte e entra em `historico_metas`.
 
+**14 a 17:** ganhar peso é esperado no crescimento. O ajuste da semana nunca propõe calorias abaixo do gasto estimado
+para a idade; se o peso cai, o motor não comemora e a IA olha os sinais da seção 7 de [ia.md](ia.md).
+
 ## Fórmula fixa ou IA
 
 | Cálculo | Quem faz | Por quê |
 | --- | --- | --- |
 | Idade, IMC, relação cintura/altura | Fórmula fixa | Conta simples |
-| Gasto em repouso | Fórmula fixa | Fórmula com fonte |
+| Faixa etária e as regras de 14 a 17 | Fórmula fixa | Vencem qualquer outra regra (DEC-012) |
+| Gasto em repouso | Fórmula fixa | Fórmula com fonte (de 14 a 17, as equações do NASEM 2023) |
 | Gasto da rotina e dos treinos | Fórmula fixa | Fatores e METs com fonte |
 | Gordura estimada | Fórmula fixa | Fórmula da Marinha (estimativa) |
 | Peso pela tendência | Fórmula fixa | Média móvel |
@@ -191,6 +210,7 @@ Todo domingo (e quando a pessoa muda algo grande):
 
 ## Questões abertas para o Jean
 
+
 1. **Calorias do treino:** quanto do gasto estimado do treino volta para a meta do dia: tudo, metade ou nada? (A
    pesquisa cita de 0 a 75%.)
 2. **Fator da rotina:** os fatores usados pelas calculadoras (1,2 a 1,9) não tiveram a fonte confirmada. Usar só os
@@ -201,3 +221,5 @@ Todo domingo (e quando a pessoa muda algo grande):
 5. **Lista de palavras de risco:** quem escreve e revisa?
 6. **Segunda rodada de conferência dos números** de [ciencia.md](../pesquisa/ciencia.md) marcados como não
    confirmados, antes da Fase 3?
+7. **Adolescentes (Q-066):** sem sugestão de sal e com proteína de teto menor, de 14 a 17? E conferir as equações do
+   NASEM 2023 na segunda rodada (Q-032)?
