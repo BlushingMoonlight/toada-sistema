@@ -71,12 +71,16 @@ flowchart TD
 - **Para que serve:** ver em segundos se precisa fazer algo.
 - **Ação principal:** abrir a primeira coisa que espera o Jean.
 - **O que mostra, nesta ordem:**
-  1. o que espera o Jean: falhas abertas (DEC-018), atrasos de pagamento de hoje, versão de texto fixo esperando
+  1. **se o servidor não respondeu**, isso vem antes de tudo: "O servidor não respondeu às HH:MM", com a última vez que
+     respondeu (ver "Falhas", abaixo);
+  2. **as rotinas:** a última cópia diária do n8n e a última rodada de cada rotina (assinatura, avisos, ajuste da semana,
+     custo de IA, limpeza), com destaque quando uma atrasa **mais de 26 horas**;
+  3. o que espera o Jean: falhas abertas (DEC-018), atrasos de pagamento de hoje, versão de texto fixo esperando
      publicação;
-  2. os números do dia: pessoas ativas na semana, em teste, assinantes (mensal e anual), pausadas;
-  3. o mês: receita, testes que viraram assinatura, cancelamentos, **custo de IA e a porcentagem dele sobre a
+  4. os números do dia: pessoas ativas na semana, em teste, assinantes (mensal e anual), pausadas;
+  5. o mês: receita, testes que viraram assinatura, cancelamentos, **custo de IA e a porcentagem dele sobre a
      receita**;
-  4. alertas de segurança da semana, em número (sem pessoa).
+  6. alertas de segurança da semana, em número (sem pessoa).
 
 ### Pessoas — 1 toque
 
@@ -123,6 +127,14 @@ flowchart TD
 - **O que mostra:** cada falha com o workflow (pelo número), o tipo do erro, quando aconteceu e quantas vezes repetiu.
   Nunca o conteúdo da execução (pode ter dado de saúde).
 - **Falha (2 toques):** o detalhe técnico sem dado pessoal e "Marcar como resolvida" (nível 0, com "Desfazer").
+- **Quando o próprio servidor cai (o n8n ou o Postgres):** a área não consegue pedir nada ao servidor, então não
+  daria para mostrar a pior falha. Por isso:
+  - a página do administrador é estática (no GitHub Pages, como o app) e, ao abrir, **tenta falar com o servidor**.
+    Sem resposta, ela mostra primeiro, no Hoje: "O servidor não respondeu às HH:MM", com a última vez que respondeu,
+    guardada no próprio aparelho;
+  - as rotinas com mais de 26 horas sem rodar aparecem em destaque no Hoje (item 2 acima), mesmo quando o servidor
+    responde: é o sinal de que algo parou sem dar erro;
+  - continua sem e-mail e sem Telegram (DEC-018): o aviso aparece quando o Jean abre a área.
 
 ### Segurança das pessoas — 1 toque
 
@@ -148,7 +160,7 @@ flowchart TD
 - **Chaves (2 toques):** liga e desliga, com nível 2 e registro. Por exemplo: a cobrança em teste ou em produção no
   Asaas; desligar a foto do prato numa emergência de custo (o app explica que a foto está indisponível e oferece a
   busca e o código de barras).
-- O estado dos workflows: a última execução de cada rotina (cópia do n8n, rotina da assinatura, avisos, ajuste da
+- O estado dos workflows (o resumo também está no Hoje): a última execução de cada rotina (cópia do n8n, rotina da assinatura, avisos, ajuste da
   semana).
 
 ## Toques
@@ -156,6 +168,8 @@ flowchart TD
 | O que | Toques do Hoje do administrador |
 | --- | --- |
 | Ver se há falha nova | 0 (está no Hoje) |
+| Ver se o servidor caiu | 0 (é a primeira coisa do Hoje quando não responde) |
+| Ver se uma rotina parou (mais de 26 horas) | 0 (está no Hoje) |
 | Abrir uma falha e marcar como resolvida | 2 |
 | Achar uma pessoa e reenviar o link de pagamento | 3 (Pessoas, buscar, a ação) |
 | Ver o custo de IA do mês | 1 |
