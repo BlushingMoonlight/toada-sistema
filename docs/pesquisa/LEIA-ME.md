@@ -26,6 +26,9 @@ prepara os protocolos de `conhecimento/`. Ela informa as decisões; não decide 
 | [treino-profissional.md](treino-profissional.md) | Frente profissional: como um profissional de educação física prescreve (avaliação, periodização, volume, progressão, corrida e bike, lesões, adolescentes) |
 | [avaliacao-e-perguntas.md](avaliacao-e-perguntas.md) | Frente profissional: o que se pergunta, o que mais muda o resultado e o que dá para inferir dos registros |
 | [informacoes-uteis.md](informacoes-uteis.md) | Frente profissional: o que os profissionais e os melhores apps mostram, e a pergunta que cada informação responde |
+| [exames-laboratoriais.md](exames-laboratoriais.md) | Frente profissional (1B): a área do exame de sangue (marcadores, leitura pela IA com confirmação, valores críticos, guarda dos dados, 14 a 17) |
+| [medidas-corporais.md](medidas-corporais.md) | Frente profissional (1B): as medidas completas do corpo (perimetria e como medir sozinho, bioimpedância, dobras, foto do corpo) |
+| [micronutrientes.md](micronutrientes.md) | Frente profissional (1B): o que as bases e a foto cobrem, as referências, os que importam para quem treina e a ligação com os exames |
 
 ## Atualização
 

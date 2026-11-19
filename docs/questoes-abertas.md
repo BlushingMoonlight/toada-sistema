@@ -10,7 +10,7 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-119**.
+Próximo número livre: **Q-152**. (A Q-129 ficou sem uso.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
@@ -51,6 +51,9 @@ Não mudam o fluxo; são coisas a fazer.
 - A pesquisa visual da Fase 2: `docs/pesquisa/design-visual.md`.
 
 ## Em aberto: frente profissional (a pesquisa)
+
+**Respondidas em 19/11/2026:** o Jean aceitou as propostas do revisor para todas (comentário no PR #30). Elas saem
+daqui quando virarem DEC, no encaixe no fluxo (Parte 3).
 
 As questões das quatro pesquisas da frente profissional. O contexto de cada uma está no fim do documento citado. Elas
 viram decisões no encaixe no fluxo (parte 3 da frente), antes dos protocolos irem ao CRN e ao CREF.
@@ -100,6 +103,49 @@ viram decisões no encaixe no fluxo (parte 3 da frente), antes dos protocolos ir
 - **Q-116** De 14 a 17, calorias.
 - **Q-117** Relatório para levar ao profissional.
 - **Q-118** Micronutrientes.
+
+## Em aberto: frente profissional (a pesquisa 1B)
+
+As questões das três pesquisas novas que o Jean pediu (exames, medidas e micronutrientes). O contexto de cada uma está
+no fim do documento citado. Elas viram decisões no encaixe no fluxo (parte 3 da frente).
+
+**[exames-laboratoriais.md](pesquisa/exames-laboratoriais.md)**
+- **Q-119** Para quem e em que entrega.
+- **Q-120** A lista de valores críticos.
+- **Q-121** O arquivo original.
+- **Q-122** O que vai para a OpenAI.
+- **Q-123** De 14 a 17 anos.
+- **Q-124** O que a Dani diz sobre o exame.
+- **Q-125** Exame e micronutrientes.
+- **Q-126** Fora da faixa, mas não crítico.
+- **Q-127** Hormônios.
+- **Q-128** Conferir as fontes.
+
+**[medidas-corporais.md](pesquisa/medidas-corporais.md)**
+- **Q-130** O ponto da cintura.
+- **Q-131** Quais medidas entram na seção.
+- **Q-132** O lado do corpo.
+- **Q-133** Quando a Dani diz "mudou".
+- **Q-134** Importar a bioimpedância pela foto.
+- **Q-135** Quais campos da bioimpedância guardar.
+- **Q-136** Dobras cutâneas.
+- **Q-137** Foto do corpo e IA.
+- **Q-138** Marinha ou Exército.
+- **Q-139** O que medir de 14 a 17.
+- **Q-140** IMC por idade como sinal interno.
+
+**[micronutrientes.md](pesquisa/micronutrientes.md)**
+- **Q-141** Números fora do Modo profissional.
+- **Q-142** Sódio do dia.
+- **Q-143** Pedir a TBCA à USP.
+- **Q-144** Qual referência usar.
+- **Q-145** Quais nutrientes no Modo profissional.
+- **Q-146** Texto fixo para vegetarianos e veganos.
+- **Q-147** Exame fora da faixa.
+- **Q-148** Suplemento acima do teto.
+- **Q-149** Grupos de 14 a 17.
+- **Q-150** Gestação.
+- **Q-151** Conferir as fontes.
 
 ## Respondidas
 
