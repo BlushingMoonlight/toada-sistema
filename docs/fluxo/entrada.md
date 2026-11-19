@@ -48,7 +48,7 @@ sair do app para buscar o código antes de ver qualquer valor.
 
 **Nada sai do aparelho antes da conta.** As metas do passo 12 são fórmulas fixas ([motor.md](motor.md)), e a triagem
 é uma regra fixa; as duas rodam no próprio aparelho. A primeira semana de treino é um modelo pronto, sem IA. Só depois
-do passo 14 as respostas vão para o servidor; aí a IA ajusta a primeira semana ao que a pessoa disse, e o que mudar
+do passo 14 as respostas vão para o servidor (de 14 a 16 anos, só depois que o responsável confirmar); aí a IA ajusta a primeira semana ao que a pessoa disse, e o que mudar
 chega como `proposta`. Se a pessoa fechar o app antes do passo 14, nada foi enviado.
 
 **Os outros consentimentos são pedidos antes do uso**, cada um com a sua caixa desmarcada (ver a tabela "Antes do uso"):
