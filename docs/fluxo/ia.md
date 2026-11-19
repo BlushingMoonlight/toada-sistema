@@ -84,6 +84,8 @@ chega outra, a não ser que a primeira seja de segurança.
 
 ## 4. O tom
 
+Os exemplos de cada tom, as variações e o texto de cada tela estão em [voz.md](../design/voz.md).
+
 **O padrão é parceiro** (DEC-020). A pessoa pode pedir mais leve ou mais direto (`tom_preferido`), e a IA também se
 adapta a ela com o tempo, pelo jeito como ela escreve e responde, **sem forçar**: nunca muda de tom de repente e nunca
 fica mais duro do que o parceiro sem a pessoa pedir.
@@ -164,7 +166,7 @@ leves) tiram o alerta. Para dor no peito e sinais de transtorno alimentar, o ale
 `historico_metas`.
 
 **As mensagens de segurança são fixas** (DEC-011), escritas e revisadas por gente, guardadas no sistema, e não geradas pela IA
-na hora. A IA só decide **quando** usar, e o servidor confere palavras de risco por conta própria (ver
+na hora (os rascunhos para o Jean revisar estão em [voz.md](../design/voz.md), seção 7). A IA só decide **quando** usar, e o servidor confere palavras de risco por conta própria (ver
 [motor.md](motor.md)).
 
 ## Questões abertas para o Jean

@@ -10,13 +10,14 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-080**.
+Próximo número livre: **Q-081**.
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
 ## Em aberto
 
-**Nenhuma.** As questões da Fase 2, etapa 1, foram respondidas (DEC-040 a DEC-047).
+- **Q-080 Emoji** (`docs/design/voz.md`, seção 2). A Dani e os textos fixos usam emoji? Sugestão: **não**, porque o
+  leitor de tela lê o nome do emoji e o visual calmo não pede; no máximo um, quando a pessoa usar primeiro.
 
 ## Tarefas fora do esqueleto (DEC-031)
 
@@ -37,7 +38,8 @@ Não mudam o fluxo; são coisas a fazer.
   mínima da lei; falta confirmar o limite do que ele vê (a proposta: não vê a conversa nem os registros de comida e
   peso).
 - **Q-013** Quem é o encarregado de dados (DPO).
-- **Q-016** Quem escreve e revisa as mensagens fixas de segurança e a lista de palavras de risco.
+- **Q-016** Quem escreve e revisa as mensagens fixas de segurança e a lista de palavras de risco. Os rascunhos para
+  revisar estão em `docs/design/voz.md`, seção 7 (DEC-049).
 - **Q-018** A vigência da Res. CFN 856/2026 e o PL 2338/2023.
 - **Q-011** O pedido da marca no INPI (pessoa física ou CNPJ; com ou sem agente), e a busca de "Dani" (o nome da IA,
   DEC-041) nas classes 9, 41 e 44.

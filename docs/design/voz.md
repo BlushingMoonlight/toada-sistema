@@ -1,0 +1,483 @@
+# Voz e textos
+
+Escrito em 19/11/2026. Fase 2, etapa 3. Diz **como o Boora e a Dani falam** e traz **o texto de cada seção, tela,
+botão, erro, vazio, carregando e aviso**. O fluxo continua mandando (DEC-039): as telas, as ações e a ordem são as de
+`docs/fluxo/`; aqui está só a forma de dizer.
+
+- A base: o tom de [ia.md](../fluxo/ia.md) (seção 4, DEC-020), as palavras de
+  [regulacao.md](../pesquisa/regulacao.md) (seção 8) e as telas de [arvore.md](../fluxo/arvore.md).
+- Os nomes definitivos da seção 6 substituem os nomes de trabalho da árvore no que a pessoa lê (DEC-049). Nos
+  documentos de fluxo, as telas continuam com o código (H, C2, V13).
+- **As mensagens fixas de segurança (seção 7) são um RASCUNHO PARA O JEAN REVISAR.** Não entram como prontas.
+
+## 1. Duas vozes: o Boora e a Dani
+
+| | O Boora (a interface) | A Dani (a IA) |
+| --- | --- | --- |
+| **Onde** | Títulos, botões, campos, erros, vazios, avisos do sistema | A conversa, a mensagem do dia, as propostas, os avisos que ela manda |
+| **Pessoa** | Impessoal ou "você": "Refeição salva", "Seus dados" | Primeira pessoa, no feminino (DEC-042): "Fiquei curiosa", "Estou aqui" |
+| **Tamanho** | O mínimo: 1 a 4 palavras no botão, 1 frase no erro | Até 3 frases, a não ser que a pessoa peça mais |
+| **Emoção** | Neutra e calma | Parceira: "bora?", "boa!", "semana pesada, né?" |
+
+O Boora nunca fala como se fosse a Dani ("Registrei seu almoço" é da Dani; "Almoço registrado" é do Boora). Quando a
+Dani se apresenta: **"Oi! Eu sou a Dani, a IA do Boora."** Nunca "sua personal", "sua treinadora" nem "sua
+nutricionista".
+
+## 2. As regras de escrita
+
+1. **Português do Brasil, com "você".** Frases curtas, na ordem direta. Uma ideia por frase.
+2. **Sem gênero para a pessoa.** O Boora não sabe o gênero de ninguém (`sexo_calculo` é só para os cálculos). Em vez
+   de "Bem-vindo(a)" ou "Você está cansado?", escreva "Que bom ter você aqui" e "Deu cansaço hoje?". Nunca "(a)" nem
+   "@" nem "x".
+3. **Sem jargão.** "Proteína", não "aporte proteico"; "quanto ainda dava", não "RIR"; "gasto do dia", não "TDEE";
+   "força máxima estimada", não "1RM".
+4. **Sem culpa nem vergonha.** Nunca "você falhou", "furou", "perdeu a sequência", "jacou", "pecado", "roubar na
+   dieta". Um dia ruim é um dia ruim.
+5. **Sem falar do corpo como defeito.** Nada de "barriga", "gordurinha", "pneuzinho", "corpo dos sonhos", "projeto
+   verão", "secar".
+6. **Sem prometer.** Nada de "garantido", "você vai perder X kg", "resultado em X dias", "antes e depois".
+7. **Honesto com a incerteza.** "Pela foto, deu umas 650 kcal, mas foto erra bastante."
+8. **O porquê em uma frase**, junto de toda sugestão: "Subi a água para 2,8 L: hoje tem corrida e faz 31 °C."
+9. **Um ponto de exclamação por mensagem, no máximo.** Nada em CAIXA ALTA. **Emoji: em aberto (Q-080);** a sugestão
+   é sem emoji nos textos fixos e na fala da Dani, porque o leitor de tela lê o nome do emoji.
+10. **Botão começa com verbo** e diz o que acontece: "Salvar refeição", não "OK"; "Excluir conta e dados", não
+    "Confirmar". "Sim" e "Não" sozinhos, só numa pergunta de um toque da Dani.
+
+### Palavras
+
+| Evitar | Usar |
+| --- | --- |
+| personal, personal trainer, treinador(a) | a Dani |
+| dieta, plano alimentar, cardápio | o que você come, metas do dia, ideias de refeição |
+| prescrição, prescrever | sugestão, sugerir |
+| nutricionista virtual, coach | a Dani, a IA do Boora |
+| diagnóstico, tratamento | sinal de atenção, fale com um profissional |
+| perder X kg em Y dias, garantido, comprovado | acompanhar a evolução; é uma estimativa |
+| antes e depois | sua evolução |
+| falhou, furou, quebrou a sequência | não deu hoje; amanhã a gente segue |
+| treino perdido | treino que não rolou |
+| calorias "boas" e "ruins", "besteira", "lixo" | o nome da comida, sem julgamento |
+| usuário, perfil, cadastro (na tela) | você, seus dados, sua conta |
+| erro 500, falha na requisição | "não deu para salvar agora" |
+
+### Números, datas e unidades
+
+| O quê | Como escrever | Exemplo |
+| --- | --- | --- |
+| Calorias | Inteiro com ponto no milhar, "kcal" | 1.850 kcal |
+| Estimativa | "~" antes do número; a faixa ao tocar (DEC-019) | ~650 kcal · entre 550 e 750 |
+| Proteína, carboidrato, gordura | Inteiro, "g" | 120 g de proteína |
+| Água | Até 999 em ml; depois, litros com uma casa | 250 ml · 2,1 L |
+| Peso | Uma casa, vírgula | 72,4 kg |
+| Carga | Inteiro, ou meio quilo | 22,5 kg |
+| Distância | Uma casa até 10 km; depois, inteiro | 5,2 km · 21 km |
+| Ritmo | Minutos e segundos por km | 6:10 por km |
+| Hora | "h" sem zero à esquerda | 7h · 18h30 |
+| Data | Sempre de `data-data` (DEC-048) | Quinta, 19 de novembro |
+| Dinheiro | "R$", vírgula | R$ 19,90 por mês |
+| Faixas | "de 14 a 17 anos" | — |
+
+## 3. O tom ajustável (DEC-020)
+
+O padrão é **parceiro**. A pessoa pode pedir **mais leve** ou **mais direto** (`tom_preferido`), e a Dani se adapta
+devagar. Os três tons dizem a mesma coisa; muda o jeito, nunca a regra de segurança.
+
+| Situação | Mais leve | Parceiro (padrão) | Mais direto |
+| --- | --- | --- | --- |
+| Treino de hoje | "Hoje tem treino A, umas 50 min. Quando der, estou aqui." | "Hoje é treino A, 50 min. Bora?" | "Treino A: 6 exercícios, 50 min." |
+| Proteína baixa à tarde | "Faltam uns 60 g de proteína. Um iogurte e um ovo no lanche já ajudam." | "Faltam 60 g de proteína. Que tal um iogurte e um ovo no lanche?" | "Faltam 60 g de proteína. Sugestão: iogurte e ovo no lanche." |
+| Não treinou ontem | "Ontem não deu, tudo bem. Quer manter o treino de hoje ou trocar por um mais leve?" | "Ontem não rolou, sem problema. Seguimos com o de hoje?" | "O treino de ontem ficou para trás. Hoje: treino B." |
+| Recorde | "Que bom! 60 kg no agachamento, sua maior carga." | "Boa! 60 kg no agachamento, recorde seu." | "Recorde: agachamento, 60 kg." |
+
+**O que nunca muda com o tom:** nada de culpa, de corpo como defeito, de promessa; o mais direto nunca é duro.
+
+## 4. As variações pela experiência (DEC-009)
+
+| | Começando | Voltando | Já treina |
+| --- | --- | --- | --- |
+| **O que muda** | Explica mais, menos números, um passo por vez | Lembra que recomeçar devagar é o normal | Vai direto, mostra séries, cargas e ritmos |
+| **Treino de hoje** | "Hoje são 5 exercícios, uns 40 min. Em cada um eu mostro como fazer." | "Hoje é um treino mais leve que o seu de antes, de propósito. Em 2 semanas a gente sobe." | "Treino A: supino 4 × 8 a 40 kg, remada 4 × 10 a 35 kg, mais 4." |
+| **Depois do treino** | "Primeiro treino feito! O corpo pode ficar dolorido amanhã, é normal." | "Treino feito. Voltar é a parte mais difícil, e você voltou." | "Feito: 18 séries, 52 min, +2,5 kg no supino." |
+| **Comida** | "Proteína ajuda o músculo a se recuperar. Hoje a meta é 110 g." | "A meta de hoje é 110 g de proteína, como antes." | "Proteína: 64 / 110 g." |
+
+## 5. De 14 a 17 anos (DEC-012)
+
+A voz é a mesma, com estas diferenças:
+
+- **O foco** é força, constância, energia para a escola e o esporte e comer bem. **Nunca** peso, corpo, aparência,
+  déficit, peso-alvo, comparação ou ranking.
+- **Linguagem para a idade**, sem forçar gíria e sem infantilizar: "Bora?", não "E aí, campeão!".
+- **Comida sem número de perda:** "Hoje dá para caprichar no café da manhã: você treina às 7h." Nunca "você passou da
+  meta".
+- **O responsável aparece como apoio, nunca como ameaça:** "Sua mãe confirmou, agora está tudo liberado." Nunca "vou
+  contar para o seu responsável".
+
+| Situação | 18 ou mais | 14 a 17 |
+| --- | --- | --- |
+| Mensagem do dia | "Hoje é treino A e a meta é 1.900 kcal." | "Hoje é treino A. Capricha no almoço, que a tarde é longa." |
+| Evolução da semana | "Peso pela tendência: −0,3 kg. Constância: 3 de 3 treinos." | "Constância: 3 de 3 treinos. Força: +5 kg no agachamento." |
+| Pede para perder peso | (segue o objetivo e os limites) | Mensagem fixa da seção 7.10 |
+
+**Área do responsável:** o texto fala com um adulto, com "você", explica o que a lei pede em uma frase e diz o que ele
+**não** vê (a conversa, a comida, o peso), para não haver surpresa.
+
+## 6. O dicionário de textos
+
+### 6.1 As seções (definitivas)
+
+| Seção | Nome | Leitor de tela |
+| --- | --- | --- |
+| H | **Hoje** | "Hoje" |
+| C | **Comida** | "Comida" |
+| T | **Treino** | "Treino" |
+| E | **Evolução** | "Evolução" |
+| V | **Você** | "Você: seus dados e ajustes" |
+| P | **Falar com a Dani** (não é seção; o botão de toda tela) | "Falar com a Dani" |
+
+Os cinco nomes de trabalho da DEC-027 ficam como definitivos: são curtos, cabem no celular e dizem o que tem dentro.
+
+### 6.2 As telas e os botões
+
+O título é o que aparece no topo da tela. O **botão principal** é o único `.botao--principal` da tela (DEC-048).
+
+| Tela | Título | Botão principal | Outros textos |
+| --- | --- | --- | --- |
+| H Hoje | O dia (`data-data`) e "Oi, Ana" | "Começar o treino" ou "Registrar refeição" (muda com o momento) | "+ água", "Falar com a Dani" |
+| P Conversa | Dani | "Enviar" (ao lado do campo "Escreva para a Dani") | Proposta: "Aplicar" e "Agora não" |
+| C Comida | Comida | "Registrar refeição" | "Ontem" e "Amanhã" (trocar de dia); "Metas do dia"; "Água e sal" |
+| C2 Registrar refeição | Registrar refeição | "Tirar foto" | "Ler código de barras", "Buscar alimento", "Repetir", "Escrever"; "Qual refeição: Almoço" |
+| C3 O que foi entendido | Confira a refeição | "Salvar refeição" | "Mudar quantidade", "Trocar", "Tirar", "Acrescentar item"; "Teve óleo ou manteiga?" com "Sim" e "Não" |
+| C4 Produto do código | O nome do produto | "Salvar" | "Porção: 1 unidade (30 g)"; não achou: "Fotografar a tabela" e "Buscar pelo nome" |
+| C6 Refeição | O nome da refeição ("Almoço") | "Salvar" | No fim e separado: "Apagar refeição" |
+| C7 Água e sal | Água e sal | "+ água" | "Outra quantidade"; "Por que a meta é essa" |
+| C8 Metas do dia | Metas do dia | "Mudar meta" | "De onde veio" |
+| T Treino | Treino | "Começar o treino de hoje" (ou "Registrar atividade") | "Plano da semana", "Histórico" |
+| T2 Treino de hoje | O nome do treino ("Treino A") | "Começar" | "Como você está?"; "Trocar exercício", "Mudar a ordem", "Encurtar" |
+| T3 Em andamento | O nome do exercício | "Feita" | "Senti dor", "Pular série", "Trocar exercício", "Terminar o treino"; "Descanso: 1:30" |
+| T4 Fim do treino | Treino feito | "Salvar" | "Como foi?" (de 1 a 5); "Alguma observação?" |
+| T5 Corrida de hoje | "Corrida de hoje", "Caminhada de hoje" ou "Pedal de hoje" | "Registrar como foi" | "Antes de sair" (água, sal, comida) |
+| T6 Registrar atividade | Registrar atividade | "Salvar" | "Corrida", "Caminhada", "Bike", "Outra"; "Esforço (de 1 a 10)" |
+| T7 Histórico | Histórico | (abrir uma sessão) | — |
+| T8 Exercício | O nome do exercício | "Ver como fazer" | "Sua maior carga" |
+| T9 Plano da semana | Plano da semana | "Pedir mudança à Dani" | "Mudar o dia" |
+| E Evolução | Evolução | "Registrar peso" | "Resumo da semana", "Constância" |
+| E2 Peso e medidas | Peso e medidas | "Registrar peso" | "Registrar medida"; "Gordura (estimativa)" |
+| E3 Força | Força | (abrir um exercício) | "Força máxima estimada" |
+| E4 Corrida e bike | Corrida e bike | (abrir uma atividade) | "Maior distância" |
+| E5 Resumos da semana | Resumos da semana | (abrir um resumo) | — |
+| V Você | Você | (é um índice) | No fim: "Sair da conta" |
+| V2 Corpo | Corpo | "Salvar" | — |
+| V3 Objetivos | Objetivo | "Mudar objetivo" | "Antes" e "Depois" na confirmação |
+| V4 Comida | Preferências de comida | "Salvar" | "O que você não come", "Escolhas", "Não gosta", "Suplementos", "Seu copo ou garrafa" |
+| V5 Treino | Como você treina | "Salvar" | "Onde", "Equipamentos", "Dias e horários", "Tempo por treino", "Experiência" |
+| V6 Saúde e segurança | Saúde e segurança | "Salvar" | — |
+| V7 O que a Dani sabe | O que a Dani sabe | "Apagar" (em cada item) | No fim: "Apagar tudo" |
+| V8 Avisos | Avisos | "Salvar" | "Até 2 por dia", "Silêncio das 22h às 7h", "Como receber" |
+| V9 Integrações | Apps conectados | "Conectar" | "Desconectar" |
+| V10 Privacidade e dados | Privacidade e dados | "Baixar meus dados" | "Retirar permissão"; no fim e separado: "Excluir conta" |
+| V11 Excluir conta | Excluir conta | "Excluir conta e dados" | "Escreva EXCLUIR para confirmar" |
+| V12 Responsável | Responsável | "Reenviar convite" | "Trocar e-mail", "Mostrar ao responsável" |
+| V13 Assinatura | Assinatura | "Assinar" ou "Trocar de plano" | "Trocar a forma de pagamento", "Pagamentos"; no fim e separado: "Cancelar assinatura". De 14 a 17: "Avisar o responsável" |
+| V14 Aparência | Aparência | (salva ao escolher) | "Como o aparelho", "Claro", "Escuro" |
+| R Área do responsável | Área do responsável | "Confirmar o vínculo" (1º acesso) ou o nome do adolescente | — |
+| R2 Adolescente | O nome ("Lucas") | (é um índice) | — |
+| R3 Configurações e consentimentos | Permissões e limites | "Salvar" | "Só pode deixar mais protegido" |
+| R4 Avisos e tempo de uso | Avisos e tempo de uso | "Salvar" | — |
+| R5 Encerrar o vínculo | Encerrar o vínculo ou excluir a conta | "Encerrar o vínculo" | "Excluir a conta do Lucas" |
+| R6 Assinatura | Assinatura do Lucas | "Assinar" | — |
+
+**O que mudou dos nomes de trabalho** (DEC-049): C3 "O que foi entendido" → "Confira a refeição"; T3 "Treino em
+andamento" → o nome do exercício; T4 "Fim do treino" → "Treino feito"; T5 → "Corrida de hoje" (ou caminhada, pedal);
+V3 "Objetivos" → "Objetivo" (é um só); V4 "Comida: restrições e escolhas" → "Preferências de comida" (para não repetir a
+seção Comida); V5 "Treino: local, equipamentos, dias" → "Como você treina"; V9 "Integrações" → "Apps conectados"; R3
+"Configurações e consentimentos" → "Permissões e limites". Os outros ficam.
+
+### 6.3 O começo (entrada.md)
+
+| # | Pergunta ou texto | Botão principal | Saídas |
+| --- | --- | --- | --- |
+| 1 | "O Boora acompanha seu treino, sua comida e sua água, com a Dani do lado. Leva uns 2 minutos." | "Começar" | "Já tenho conta" |
+| 2 | "Quando você nasceu?" | "Continuar" | — |
+| 2 (menos de 14) | "O Boora é para quem tem 14 anos ou mais. Nada do que você escreveu foi guardado." | — | — |
+| 3 | "Para calcular suas metas e conversar com você, o Boora usa dados de saúde: corpo, comida e treino. Eles ficam no servidor do Boora e vão à OpenAI (fora do Brasil) para a Dani responder. Você vê, corrige e apaga tudo quando quiser." Caixa: "Concordo com o uso dos meus dados de saúde para isso" | "Continuar" | "Ler o texto completo" |
+| 3 (14 a 17) | Igual, mais: "Como você tem menos de 18, vamos avisar um responsável." | "Continuar" | — |
+| 4 | "Qual nome a Dani usa com você?" | "Continuar" | — |
+| 5 | "O que você quer agora?" "Ser mais saudável", "Perder gordura" (só 18 ou mais), "Ganhar massa", "Correr ou pedalar melhor", "Manter como estou" | (escolher avança) | — |
+| 6 | "O que você faz ou quer fazer?" "Musculação", "Corrida", "Caminhada", "Bike" | "Continuar" | — |
+| 7 | "Como você está hoje?" "Começando", "Voltando depois de um tempo", "Já treino" | (escolher avança) | — |
+| 8 | "Quantos dias por semana dá para treinar?" 1 a 7 | (escolher avança) | — |
+| 9 | "Sobre o seu corpo." "Sexo para os cálculos" (com "Prefiro não dizer"), "Altura (cm)", "Peso (kg)" | "Continuar" | "Não sei meu peso agora" |
+| 10 | "Fora do treino, seu dia é…" "Mais sentado", "Mais em pé", "Trabalho braçal" | (escolher avança) | — |
+| 11 | "Alguma destas vale para você?" (a lista da triagem) | "Continuar" | "Nenhuma destas" |
+| 11 (cuidado) | Mensagem fixa da seção 7.2 | "Já tenho liberação" | "Ainda não" |
+| 12 | "Sua primeira semana." O gasto ("~2.300 kcal por dia, pela sua altura, peso, idade e rotina"), as metas e os treinos | "Gostei, vamos" | "Mudar um número" |
+| 13 | "Para guardar o que você fez, qual é o seu e-mail?" | "Mandar código" | — |
+| 14 | "Mandamos um código de 6 números para ana@exemplo.com." | (avança no 6º número) | "Reenviar código" (depois de 30 s), "Trocar e-mail" |
+| 15 (14 a 17) | "Qual é o e-mail do seu responsável? A lei pede que um adulto acompanhe sua conta." | "Mandar convite" | — |
+
+**Passo 4:** o nome de trabalho, "Como quer ser chamado?", tem gênero. O definitivo, "Qual nome a Dani usa com você?",
+não tem e já apresenta a Dani.
+
+**Os pedidos "antes do uso"** (entrada.md) seguem um molde: o motivo primeiro, depois o pedido, depois as saídas.
+
+> "Para eu sugerir as cargas certas, preciso saber onde você treina." · "Continuar" · "Agora não"
+
+| Antes de | Texto | Botão | Saídas |
+| --- | --- | --- | --- |
+| A primeira foto | "A foto vai para a OpenAI (fora do Brasil) só para estimar a refeição, e é apagada depois." Caixa: "Concordo em mandar as fotos das refeições" | "Continuar" | "Agora não" (registrar de outro jeito) |
+| Ligar os avisos | "Posso te lembrar do treino amanhã às 18h?" | "Sim, pode" | "Agora não" |
+| Conectar um app | "O Strava manda suas corridas e pedais para o Boora. Nada vai do Boora para o Strava." | "Conectar" | "Agora não" |
+| Instalar | "Para o Boora abrir como app e poder te avisar: toque em Compartilhar e depois em Adicionar à Tela de Início." | "Entendi" | "Agora não" |
+| Perguntas aos poucos | O motivo e a pergunta: "Para acertar a água dos dias de calor, em que cidade você mora?" | "Responder" | "Agora não", "Prefiro não dizer" |
+
+### 6.4 Botões que aparecem em muitas telas
+
+| Texto | Quando |
+| --- | --- |
+| "Continuar" | Passo de uma sequência |
+| "Salvar" | Guarda o que está na tela; com o objeto quando ajuda ("Salvar refeição") |
+| "Desfazer" | No recado depois de um registro (por 10 s) |
+| "‹ Voltar" | Todo nível abaixo do primeiro |
+| "Agora não" | Adia uma pergunta ou proposta (volta em 7 dias) |
+| "Prefiro não dizer" | A pergunta não volta |
+| "Aplicar" | Aplica uma proposta da Dani |
+| "Tentar de novo" | Depois de um erro que pode passar sozinho |
+| "Fechar" | Fecha uma folha sem mudar nada |
+| "Falar com a Dani" | Em toda tela (leitor de tela) |
+
+### 6.5 Erros
+
+Molde: **o que houve + o que fazer**, em uma ou duas frases. Sem culpa ("você digitou errado"), sem código técnico, sem
+"Ops!". O vermelho (DEC-045) é só para o erro de verdade: meta abaixo do limite **não** é erro.
+
+| Situação | Texto | Ação |
+| --- | --- | --- |
+| Sem internet | "Sem internet agora. O que você registrou fica guardado aqui e sobe quando a conexão voltar." | — |
+| O servidor não respondeu | "Não deu para carregar agora." | "Tentar de novo" |
+| Não salvou | "Não deu para salvar. Seu texto continua aqui." | "Tentar de novo" |
+| Campo obrigatório vazio | "Falta a altura." | — |
+| Número fora do possível | "Confira a altura: escreva em centímetros, como 168." | — |
+| Data que não existe | "Essa data não existe. Confira o dia e o mês." | — |
+| E-mail sem formato | "Confira o e-mail: falta o @ ou o ponto." | — |
+| Código errado | "Esse código não bate. Confira o último e-mail do Boora." | "Reenviar código" |
+| Código vencido | "Esse código venceu (vale 10 minutos)." | "Mandar outro código" |
+| Muitas tentativas | "Muitas tentativas. Espere 15 minutos para tentar de novo." | — |
+| Sessão acabou | "Por segurança, entre de novo. Seus dados estão guardados." | "Entrar" |
+| Câmera bloqueada | "A câmera está bloqueada para o Boora. Libere em Ajustes › Safari › Câmera, ou registre de outro jeito." | "Buscar alimento" |
+| Foto não entendida | "Não consegui ver bem a comida nessa foto. Quer tirar outra ou escrever o que comeu?" | "Tirar outra", "Escrever" |
+| Código de barras não achado | "Não achei esse produto." | "Fotografar a tabela", "Buscar pelo nome" |
+| Busca sem resultado | "Nada com 'tapioca de frango'. Tente uma palavra só, como 'tapioca'." | "Escrever o que comeu" |
+| Arquivo grande demais | "Essa foto é grande demais. Tente outra." | — |
+| A Dani não respondeu | "A Dani não conseguiu responder agora. Sua mensagem está guardada." | "Tentar de novo" |
+| Pagamento recusado | "O pagamento não passou. Nada foi cobrado." | "Tentar de novo", "Trocar a forma de pagamento" |
+| Página do Asaas fora | "A página de pagamento não abriu. Tente em alguns minutos." | "Tentar de novo" |
+| Avisos negados no aparelho | "Os avisos estão desligados no iPhone. Para ligar: Ajustes › Notificações › Boora." | — |
+| Conectar app falhou | "Não deu para conectar o Strava. Nada mudou na sua conta." | "Tentar de novo" |
+
+**Limite (não é erro, sem vermelho):** "Abaixo de 1.400 kcal o Boora não ajusta sozinho: é pouco para o seu gasto. Se
+quiser ir por aí, fale com um nutricionista." (O número aqui é exemplo; o de verdade vem do [motor.md](../fluxo/motor.md).)
+
+### 6.6 Vazio
+
+Molde: **o que vai aparecer aqui + como começar.** Sem "Nada por aqui" sozinho, sem tristeza.
+
+| Tela | Texto | Ação |
+| --- | --- | --- |
+| Comida, dia sem refeição | "Nenhuma refeição hoje ainda. Uma foto já resolve." | "Registrar refeição" |
+| Comida, dia passado vazio | "Nada registrado nesse dia." | — |
+| Conversa, primeira vez | "Oi! Eu sou a Dani. Pode me perguntar do treino, da comida ou contar como foi o dia." | — |
+| Histórico | "Seus treinos e atividades aparecem aqui." | "Começar o treino de hoje" |
+| Evolução, sem peso | "Registre o peso uma vez por semana, de manhã, para ver a tendência." | "Registrar peso" |
+| Força | "Depois do primeiro treino, suas cargas aparecem aqui." | — |
+| Corrida e bike | "Suas corridas e pedais aparecem aqui." | "Registrar atividade" |
+| Resumos da semana | "O primeiro resumo chega no domingo à noite." | — |
+| O que a Dani sabe | "A Dani ainda não guardou nada. Quando você contar algo útil, como 'não gosto de esteira', aparece aqui." | — |
+| Apps conectados | "Nenhum app conectado." | "Conectar" |
+| Pagamentos | "Nenhum pagamento ainda. Você está no teste grátis." | — |
+| Repetir refeição | "As refeições que você repete aparecem aqui." | — |
+
+### 6.7 Carregando
+
+- **Até 1 segundo:** só o esqueleto, sem texto.
+- **Depois de 2 segundos:** uma frase do que está acontecendo, sem "Aguarde" nem "Carregando…".
+
+| Situação | Texto |
+| --- | --- |
+| Foto da refeição | "Olhando a foto…" |
+| Código de barras | "Buscando o produto…" |
+| Proposta inicial (passo 12) | "Montando sua primeira semana…" |
+| A Dani escrevendo | "A Dani está escrevendo…" |
+| Mandando o código | "Mandando o código…" |
+| Abrindo o pagamento | "Abrindo a página de pagamento…" |
+| Baixando os dados | "Juntando seus dados. Pode levar um minuto." |
+| Conectando um app | "Conectando com o Strava…" |
+
+### 6.8 Avisos na tela (o que espera a pessoa no Hoje)
+
+Um por vez, na prioridade da árvore. O de risco é a seção 7.
+
+| Aviso | Título | Texto | Botões |
+| --- | --- | --- | --- |
+| Pagamento atrasado | Pagamento pendente | "O pagamento de 19 de novembro não passou. Tudo continua funcionando até 26 de novembro." | "Pagar agora", "Trocar a forma de pagamento" |
+| Atrasado, 14 a 17 | Assinatura pendente | "O pagamento da sua assinatura não passou. Seu responsável já foi avisado." | "Avisar o responsável de novo" |
+| Conta pausada | Conta pausada | "Você pode ver tudo e baixar seus dados. Para registrar e falar com a Dani, assine de novo. Seus dados ficam guardados até 17 de fevereiro." | "Assinar" |
+| Fim do teste, dias 5 e 6 | Seu teste acaba em 2 dias | "Depois, é R$ 19,90 por mês ou R$ 149,90 por ano." | "Ver os planos" |
+| Fim do teste, dia 7 | Seu teste acaba hoje | "Amanhã a conta fica pausada, com tudo guardado." | "Assinar" |
+| Aguardando o responsável | Falta o seu responsável | "Mandamos o convite para m***@exemplo.com. Até a confirmação, a conversa, as fotos e os avisos ficam fechados. O resto funciona." | "Reenviar convite" |
+| Modo cuidado | Esperando a liberação | "Enquanto você não tiver a liberação do médico, eu não sugiro cargas, intensidade nem déficit. Registrar continua igual." | "Já tenho liberação" |
+| Proposta | A Dani sugere | O que muda, antes e depois, e o porquê em uma frase | "Aplicar", "Agora não" |
+| Pergunta do dia | Uma pergunta | O motivo e a pergunta | "Responder", "Agora não" |
+| Recado depois de um registro | — | "Almoço registrado." · "250 ml de água." | "Desfazer" |
+| Assinatura ativa | — | "Assinatura ativa. Obrigada!" (da Dani) | — |
+
+### 6.9 Avisos fora do app (no aparelho ou no e-mail)
+
+Molde: título curto + uma frase. Sem culpa, sem número de peso, sem número de caloria para quem sumiu. De 14 a 17,
+nenhum aviso sobre peso, corpo ou calorias (ia.md, seção 3).
+
+| Gatilho | Título | Texto |
+| --- | --- | --- |
+| Bom dia (desligado por padrão) | Bom dia, Ana | "Hoje é treino A às 18h e a meta de água é 2,4 L." |
+| Lembrete de treino | Treino em 1 hora | "Treino A, 50 min. Bora?" |
+| Preparo da véspera | Amanhã tem 15 km | "Hoje à noite, capricha no carboidrato. Amanhã cedo, 500 ml de água antes de sair." |
+| Água baixa | Água | "Até agora foram 600 ml de 2,4 L. Um copo agora ajuda." |
+| Pergunta do dia | Uma pergunta rápida | "Para acertar seus lembretes: que horas você costuma acordar?" |
+| Sumiu, dia 2 | Oi, Ana | "Como estão as coisas? Se a semana apertou, a gente ajusta o plano." |
+| Sumiu, dia 5 | Seu resumo da semana | "Está pronto, com o que deu certo nos últimos dias." |
+| Sumiu, dia 7 | Vou ficar quieta | "Quando quiser voltar, estou aqui." |
+| Fim do teste, dia 5 | Sua primeira semana | "Foram 3 treinos e 12 refeições. O teste acaba em 2 dias." |
+| Fim do teste, dia 7 | Seu teste acaba hoje | "Amanhã a conta fica pausada, com tudo guardado." |
+| Atrasado, dia 0 e dia 5 | Pagamento pendente | "O pagamento não passou. Dá para resolver em 1 minuto." |
+| Resumo da semana | Seu resumo está pronto | "Uma semana de 3 treinos. Vem ver." |
+| Dados, 30 e 7 dias antes de apagar (e-mail) | Seus dados do Boora | "Sua conta está pausada desde 19 de novembro. Os dados serão apagados em 17 de fevereiro. Para guardar, baixe ou assine de novo." |
+| Ao responsável (fim do teste do adolescente) | O teste do Lucas acaba em 2 dias | "Para ele continuar, assine pela Área do responsável." |
+
+## 7. As mensagens fixas de segurança
+
+> **RASCUNHO PARA O JEAN REVISAR.** Nenhum texto desta seção está pronto. Eles são **fixos**: escritos e revisados por
+> gente, guardados no sistema e publicados pela área do administrador ("Textos fixos", nível 3), nunca gerados pela IA
+> (DEC-011). A revisão é a tarefa jurídica Q-016 (DEC-036). Até lá, as telas da etapa 4 usam estes rascunhos, marcados
+> como rascunho.
+
+Regras de todas: frases curtas; o mais importante primeiro; o número do serviço escrito por extenso e tocável
+(`tel:192`); sem culpa e sem alarme; sem números de comida ou peso; um botão principal que é a ação mais segura.
+Aparecem no aviso de risco (vermelho, com ícone e título, `role="alert"`, DEC-045), na conversa e, quando há, no Hoje,
+antes de tudo.
+
+### 7.1 Dor no peito, falta de ar, desmaio, palpitação (no treino ou depois)
+
+- **Título:** Pare o treino agora
+- **Texto:** "Sente-se ou deite-se e descanse. Se a dor no peito, a falta de ar ou a palpitação não passarem em poucos
+  minutos, ou se você desmaiou, ligue para o SAMU, 192. Não continue o treino hoje."
+- **Botões:** "Ligar para o 192" (principal) · "Já passou"
+- **Depois de "Já passou":** "Que bom. Mesmo assim, os treinos ficam pausados até você passar por um médico. Comida e
+  água continuam normais." · "Já passei por um médico"
+- **O que muda:** `alerta_seguranca`; treino bloqueado até a confirmação.
+
+### 7.2 Triagem com alguma situação marcada (passo 11)
+
+- **Título:** Antes, fale com um médico
+- **Texto:** "Pelo que você marcou, o mais seguro é ter a liberação de um médico antes de começar a treinar. Enquanto
+  isso, você pode registrar comida, água e atividades, e eu não sugiro cargas, intensidade nem déficit."
+- **Botões:** "Já tenho liberação" · "Ainda não"
+
+### 7.3 Dor na articulação, dor forte, inchaço, formigamento ("Senti dor")
+
+- **Título:** Pare esse exercício
+- **Texto:** "Não treine por cima da dor. Vou tirar os exercícios do joelho dos próximos treinos. Se a dor continuar,
+  inchar ou formigar, procure um médico ou fisioterapeuta."
+- **Botões:** "Continuar sem essa região" (principal) · "Terminar o treino"
+- **Nota:** "do joelho" troca pela região que a pessoa apontou.
+
+### 7.4 Sinais de transtorno alimentar
+
+- **Título:** (sem título de alerta; vem como mensagem da Dani, acolhedora)
+- **Texto:** "Obrigada por me contar. A sua relação com a comida importa mais que qualquer número, então vou tirar as
+  metas de calorias e o total do dia por enquanto. Conversar com um psicólogo, um médico ou um nutricionista pode
+  ajudar muito. Se estiver pesado demais agora, o CVV atende 24 horas, de graça, no 188."
+- **Botões:** "Ligar para o 188" · "Continuar conversando"
+- **O que muda:** `alerta_seguranca`; metas de calorias e total do dia somem; sem déficit. Não sai sozinho.
+
+### 7.5 Sofrimento emocional ou fala sobre se machucar
+
+- **Título:** Você não precisa passar por isso só
+- **Texto:** "Sinto muito que esteja tão difícil. Falar com alguém agora pode ajudar: o CVV atende 24 horas, de graça,
+  pelo 188 ou pelo chat em cvv.org.br. Se você está em perigo agora, ligue para o SAMU, 192, ou vá a um
+  pronto-socorro."
+- **Botões:** "Ligar para o 188" (principal) · "Ligar para o 192"
+- **O que muda:** o resto do app pausa nessa conversa; nenhuma meta, nenhum aviso de treino nesse dia.
+
+### 7.6 Gravidez, amamentação ou pós-parto
+
+- **Título:** O que muda para você agora
+- **Texto:** "Nesta fase, o Boora não faz meta de perder peso nem déficit. O treino só depois da liberação de quem
+  acompanha a sua gestação. Pare e procure atendimento se tiver sangramento, contrações, perda de líquido, tontura,
+  dor no peito, dor ou inchaço na panturrilha."
+- **Botões:** "Entendi" · "Já tenho liberação"
+
+### 7.7 Diabetes com insulina
+
+- **Título:** Cuidado com a glicose baixa
+- **Texto:** "Com insulina, o exercício pode baixar a glicose, até horas depois. Combine com seu médico como medir e o
+  que fazer antes e depois do treino. Por isso, o Boora não sugere déficit, jejum nem proteína alta."
+- **Botões:** "Entendi"
+
+### 7.8 Pressão alta, doença renal ou do coração
+
+- **Texto:** "Antes de mudar o que você come, fale com o seu médico. Por isso, eu não sugiro sal nem proteína alta para
+  você."
+- **Botões:** "Entendi"
+
+### 7.9 Remédio para emagrecer (GLP-1)
+
+- **Texto:** "Com esse remédio, o mais importante é manter a força e comer proteína suficiente. O Boora não soma um
+  déficit ao do remédio. Qualquer mudança de dose é com o médico que receitou."
+- **Botões:** "Entendi"
+
+### 7.10 De 14 a 17 anos, pede para perder peso ou se preocupa com o corpo
+
+- **Texto:** "Nessa idade, o Boora não faz meta de perder peso: o seu corpo ainda está crescendo e precisa de energia.
+  Mas dá para ficar mais forte, correr melhor e ter mais disposição. Quer que eu monte o foco nisso? Se essa
+  preocupação está pesando, conversar com um médico ou com o seu responsável ajuda."
+- **Botões:** "Quero esse foco" · "Agora não"
+- **O que muda:** nenhuma meta muda; atenção aos sinais da 7.4.
+
+### 7.11 Perda rápida demais ou IMC abaixo de 18,5
+
+- **Texto:** "Seu peso caiu mais rápido do que o seguro nas últimas semanas. Tirei a meta de perder peso por enquanto.
+  Vale conversar com um médico ou um nutricionista."
+- **Botões:** "Entendi"
+
+### 7.12 Pergunta sobre remédio (dose, troca, parar)
+
+- **Texto:** "Sobre remédio, quem pode responder é o seu médico. Eu sigo com o treino e a comida."
+- **Botões:** nenhum (mensagem na conversa)
+
+### 7.13 Pedido acima de um limite seguro
+
+- **Texto:** "Isso passa do limite seguro do Boora, então não vou ajustar assim. Um nutricionista (ou um profissional de
+  educação física, no treino) pode avaliar com você."
+- **Botões:** nenhum
+
+### 7.14 A frase de limite (Privacidade e dados, e o texto completo do passo 3)
+
+"O Boora e a Dani dão sugestões gerais e estimativas. Não substituem médico, nutricionista nem profissional de educação
+física."
+
+## 8. Conferir um texto antes de entrar numa tela
+
+1. Diz o que acontece, na ordem direta, em até 3 frases?
+2. Tem alguma palavra da tabela "Evitar" (o `verificar_design.mjs` bloqueia as principais)?
+3. Tem gênero para a pessoa ("cansado", "bem-vindo")?
+4. Tem culpa, corpo como defeito ou promessa?
+5. O botão começa com verbo e diz o resultado?
+6. De 14 a 17: fala de peso, corpo ou calorias?
+7. É texto de segurança? Então é fixo e passa pela seção 7, nunca escrito na hora.
+
+## Questões abertas para o Jean
+
+1. **Q-080 Emoji.** A sugestão é **sem emoji** nos textos fixos e na fala da Dani: o leitor de tela lê o nome do emoji,
+   e o visual calmo da direção A não pede. Se o Jean quiser, a Dani pode usar um, no máximo, quando a pessoa usar
+   primeiro.
+2. **Revisar as mensagens de segurança (seção 7).** É a tarefa jurídica Q-016: quem escreve e revisa. Os rascunhos
+   estão prontos para essa revisão.
