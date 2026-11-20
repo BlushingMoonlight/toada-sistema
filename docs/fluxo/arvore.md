@@ -249,8 +249,9 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 #### Ideias de refeição do dia (C9) — 2 toques (DEC-063, DEC-052)
 
 - **Para que serve:** responder "o que eu como hoje?".
-- **Ação principal:** "Registrar esta": repete a ideia como refeição, com as porções de costume da pessoa (as últimas
-  que ela usou) e "Desfazer"; as porções se mudam depois em C6.
+- **Ação principal:** registrar a próxima refeição, com o nome dela ("Registrar o almoço", DEC-073); as outras
+  refeições do dia têm "Registrar esta". Registrar repete a ideia como refeição, com as porções de costume da pessoa
+  (as últimas que ela usou) e "Desfazer"; as porções se mudam depois em C6.
 - **O que mostra, nesta ordem:**
   1. as refeições do dia por horário (pelo `como_come_hoje`), cada uma por **grupos** ("um cereal, uma leguminosa, uma
      proteína e verduras"), com um exemplo pronto;
@@ -258,7 +259,7 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
   3. o que foi respeitado: `restricoes`, `escolhas_alimentares`, `nao_gosta`.
 - **Dados:** `ideias_refeicao` (workflow 35), `alimentos_frequentes`, `restricoes`, `escolhas_alimentares`,
   `nao_gosta`.
-- **Vai para:** Comida (depois de "Registrar esta"), C6 (para mudar a porção), conversa (pedir outra ideia).
+- **Vai para:** Comida (depois de registrar), C6 (para mudar a porção), conversa (pedir outra ideia).
 - **Nunca:** "plano alimentar", "cardápio" ou "dieta" com o Modo profissional desligado (DEC-052).
 - **De 14 a 17 e com sinal de transtorno alimentar:** só as ideias, sem números.
 - **No Modo profissional** (protocolo aprovado pelo CRN): a mesma tela vira o **plano de refeições com substituições**
@@ -323,7 +324,8 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 
 - **Para que serve:** saber o que fazer e se preparar.
 - **Ação principal:** "Registrar como foi" (depois da atividade). O Boora não grava o percurso: a pessoa usa o
-  relógio, o Strava ou o celular, e registra aqui ou importa (ver [tecnico.md](../pesquisa/tecnico.md)).
+  relógio ou o celular, e registra aqui; com a Polar ou a Zepp conectada, o treino chega importado (DEC-075; o encaixe
+  está em [integracoes-relogios.md](../pesquisa/integracoes-relogios.md)).
 - **O que mostra:** o que fazer (tipo, distância ou tempo, ritmo ou intensidade); o preparo do dia: água antes,
   `sugestao_sal` quando faz sentido, o que comer antes; o clima, quando for relevante.
 - **Muda (DEC-059):** a intensidade vem pelas **zonas da fala e do esforço** ("dá para conversar", "frases curtas",
@@ -520,7 +522,7 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 | Saúde e segurança (V6) | "Salvar" | `triagem_seguranca`, `gestacao`, `condicoes_saude`, `medicamentos_relevantes`, `lesoes_dores`, `historico_ta` (DEC-061), `historico_peso` (opcional, 18 ou mais, DEC-062), `suplementos` com a dose que a pessoa usa (para o teto, DEC-056), e o estado do `alerta_seguranca` (com "Já fui atendido" no caso de exame crítico) | 2 |
 | O que a Dani sabe (V7) | "Apagar" (em cada item) | a `memoria`, item por item, com a data; apagar um item ou tudo | 2 |
 | Avisos (V8) | "Salvar" | `canal_aviso`, `limite_avisos`, horários de silêncio (de `horario_dormir` a `horario_acordar`; das 21h às 8h até a pessoa confirmar os horários, DEC-062), quais tipos de aviso receber | 2 |
-| Integrações (V9) | "Conectar" | Strava, Atalhos do iPhone; o que cada uma traz; desconectar | 2 |
+| Integrações (V9) | "Conectar" | Polar e Zepp (DEC-075); o que cada uma traz; desconectar | 2 |
 | Aparência (V14) | "Salvar" (salva ao escolher) | o tema: "Como o aparelho" (padrão), "Claro" ou "Escuro" (DEC-044) | 2 |
 | Privacidade e dados (V10) | "Baixar meus dados" | os `consentimentos` (e retirar cada um, inclusive o dos exames), o que é guardado e onde; no fim e separado, "Excluir conta" | 2 |
 | Excluir conta (V11) | "Excluir conta e dados" | o que será apagado, quando, e o que não dá para desfazer; confirmação escrevendo uma palavra | 3 |
@@ -644,7 +646,7 @@ estão aqui, sem redesenhar. A frente profissional (20/11/2026) acrescenta itens
 | 2. Musculação | Planos, treino de hoje, treino em andamento, fim do treino, histórico, exercício, plano da semana. **Frente profissional:** o ciclo do treino e o deload, o catálogo com padrão de movimento e região que carrega, o teste de campo | T, T2, T3, T4, T7, T8, T9, T10 |
 | 3. Corrida, caminhada e bike | Planos, preparo do dia (água, sal e comida), registro, clima. **Frente profissional:** as zonas pela fala e pelo esforço, os planos até 21 km, o longão de 14 a 17 com no máximo 5% | T5, T6 |
 | 4. Evolução | Peso pela tendência, medidas, gordura estimada, força, corrida e bike, resumo da semana, ajuste da semana, marcos. **Frente profissional:** a cintura pela altura, a carga da semana, as medidas do corpo e a bioimpedância, os exames (e os do adolescente, pelo responsável), o retorno do mês e o relatório para o profissional, os testes, e os itens do Modo profissional (plano de refeições com substituições, proteína por refeição, miligramas, dobras uma a uma, maratona e ultra, sugestão por exame, acréscimo da gestação) | E, E2, E3, E4, E5, E6, E6a, E7, E7a, E7b, E8, E9, R7; C9 e C10 no Modo profissional |
-| 5. Voz e integrações | Registrar falando; Strava e Atalhos do iPhone (atividades, passos, peso); entrar com Apple ou Google (DEC-027) | C2 (voz), T6 (importação), V9, passo 15 da entrada |
+| 5. Voz e integrações | Registrar falando; Polar e Zepp (DEC-075); entrar com Apple ou Google (DEC-027) | C2 (voz), T6 (importação), V9, passo 15 da entrada |
 
 ## Questões abertas para o Jean
 

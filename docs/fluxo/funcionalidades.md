@@ -71,7 +71,7 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 | 3.09 | Registrar falando | A voz vira texto e segue o caminho da conversa | C2; workflow 30 | pessoa, adolescente | 5 | desenhado | DEC-010 |
 | 3.10 | Metas do dia | Calorias, proteína, carboidrato e gordura, com de onde vieram e o piso; pelos protocolos aprovados, com o protocolo de cada número | C8; workflow 34 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-029, DEC-053 |
 | 3.11 | Gasto estimado visível | O gasto estimado, com a linha das semanas e o porquê de cada mudança | C8, PQ; workflow 34 | pessoa | 1 | desenhado na Fase 2 | DEC-063 |
-| 3.12 | Ideias de refeição do dia | Por horário e por grupos, com trocas da mesma família, respeitando restrições, escolhas e o que não gosta; "Registrar esta" com "Desfazer"; a proteína por refeição como comentário da Dani | C9; workflow 35 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-063 |
+| 3.12 | Ideias de refeição do dia | Por horário e por grupos, com trocas da mesma família, respeitando restrições, escolhas e o que não gosta; "Registrar o almoço" (o nome da próxima refeição, DEC-073) e "Registrar esta" com "Desfazer"; a proteína por refeição como comentário da Dani | C9; workflow 35 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-063 |
 | 3.13 | Grupos da semana | Dias com fonte de ferro, porções de frutas e verduras e os grupos do Guia Alimentar; de 14 a 17, só os grupos, e o responsável não vê | C10; workflow 36 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-064 |
 
 ## 4. Água e sal
@@ -105,7 +105,7 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 | 6.01 | Plano de corrida | Sessões da semana; nenhum treino muito maior que o mais longo dos últimos 30 dias; começa do maior treino recente; até 21 km (maratona e ultra só no Modo profissional, 15.12) | T, T5; workflow 40 | pessoa, adolescente | 3 | desenhado | DEC-059, DEC-061 |
 | 6.02 | Preparo do dia | Comida, água e sal (se cabe) antes de um treino longo | T5 | pessoa, adolescente | 3 | desenhado | — |
 | 6.03 | Registrar como foi | Distância, tempo, esforço; sem GPS | T6; workflow 42 | pessoa, adolescente | 3 | desenhado | DEC-027 |
-| 6.04 | Importar | Strava e Atalhos do iPhone; os dados só para o próprio atleta | T6, V9; workflow 43 | pessoa, adolescente | 5 | desenhado | DEC-030 |
+| 6.04 | Importar | Da Polar e da Zepp (DEC-075); os dados só para a própria pessoa | T6, V9; workflow 43 | pessoa, adolescente | 5 | desenhado | DEC-075 a DEC-078 |
 | 6.05 | Zonas pela fala e pelo esforço | As zonas pela fala e pelo esforço percebido; a frequência cardíaca por fórmula é opcional, com aviso | T5, PQ; workflow 40 | pessoa, adolescente | 3 | desenhado | DEC-059 |
 | 6.06 | Longão de 14 a 17 | O treino longo sobe no máximo 5% por vez | motor.md; workflow 40 | adolescente | 3 | desenhado | DEC-059 |
 | 6.07 | Teste de campo | Oferta única e opcional depois de 2 semanas: correr ou caminhar 12 minutos em ritmo confortável; só 18 ou mais e sem triagem positiva | entrada, "Aos poucos"; T5 | pessoa | 2 | desenhado | DEC-060 |
@@ -116,7 +116,7 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 7.01 | Plano de bike | Sessões da semana: tipo, tempo, intensidade; começa do maior treino recente | T, T5; workflow 40 | pessoa, adolescente | 3 | desenhado | DEC-061 |
 | 7.02 | Registrar o pedal | Rua, estrada, trilha, ergométrica, aula; distância, tempo, esforço | T6; workflow 42 | pessoa, adolescente | 3 | desenhado | — |
-| 7.03 | Importar | Strava e Atalhos do iPhone | T6, V9; workflow 43 | pessoa, adolescente | 5 | desenhado | DEC-030 |
+| 7.03 | Importar | Da Polar e da Zepp (DEC-075) | T6, V9; workflow 43 | pessoa, adolescente | 5 | desenhado | DEC-075 a DEC-078 |
 
 ## 8. Evolução
 
@@ -155,7 +155,7 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 | 10.02 | Mudar de objetivo | Antes e depois, para confirmar | V3, P | pessoa, adolescente | 1 | desenhado | — |
 | 10.03 | Saúde e segurança | Triagem, condições, remédios, lesões, gravidez; transtorno alimentar (já teve ou trata), histórico de peso (opcional) e suplementos com a dose | V6 | pessoa, adolescente | 1 | desenhado | DEC-022, DEC-056, DEC-061, DEC-062 |
 | 10.04 | Avisos | Canal, limite, horários de silêncio, tipos | V8 | pessoa, adolescente | 1 | desenhado | DEC-028 |
-| 10.05 | Integrações | Conectar e desconectar o Strava e os Atalhos | V9 | pessoa, adolescente | 5 | desenhado | DEC-030 |
+| 10.05 | Integrações | Conectar e desconectar a Polar e a Zepp (DEC-075) | V9 | pessoa, adolescente | 5 | desenhado | DEC-075 a DEC-078 |
 | 10.06 | Consentimentos e meus dados | Retirar cada consentimento; baixar todos os dados | V10; workflows 12 e 13 | pessoa, adolescente | 1 | desenhado | — |
 | 10.07 | Excluir a conta | 7 dias para desfazer; cancela a assinatura | V11; workflow 14 | pessoa, adolescente | 1 | desenhado | DEC-030 |
 | 10.08 | Foto do corpo | Só para 18 ou mais, por iniciativa da pessoa; nunca vai à IA; cifrada, sem lembrete; lado a lado só quando a pessoa pede | V2, E6 | pessoa | 4 | desenhado | DEC-029, DEC-066 |

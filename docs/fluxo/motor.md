@@ -21,7 +21,7 @@ flowchart TD
         P1["Pessoa: perfil, corpo, objetivo,<br/>triagem, restrições, suplementos"]
         P2["Registros do dia: comida, água,<br/>treino, esforço, peso, sono"]
         P3["Foto e código de barras"]
-        P4["Integrações: Strava, Atalhos,<br/>clima"]
+        P4["Integrações: Polar, Zepp,<br/>clima"]
         P5["Medidas e exames confirmados<br/>pela pessoa"]
     end
 

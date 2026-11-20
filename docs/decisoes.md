@@ -3,7 +3,62 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-072**.
+Próximo número livre: **DEC-079**.
+
+## DEC-078 — Cada dado do relógio tem um uso, e a Dani analisa o treino como um profissional
+
+20/11/2026. Decisão do Jean (frente das integrações com relógios). O que a Polar e a Zepp entregam só entra no Boora se
+tiver um uso: um cálculo do motor, uma análise da Dani, uma tela de Evolução ou um sinal de segurança. A Dani analisa
+os treinos como um profissional de educação física experiente: compara a sessão com as anteriores parecidas e mostra a
+evolução (a passada maior, a oscilação vertical menor, a cadência maior, a frequência cardíaca menor no mesmo ritmo; a
+recuperação e o sono que explicam um treino ruim), sempre dentro dos protocolos e com o "por quê". O que é cada dado,
+o que é melhora de verdade e o que é ruído do sensor estão em
+[integracoes-relogios.md](pesquisa/integracoes-relogios.md); o encaixe no fluxo vem depois da leitura, um PR por
+documento.
+
+## DEC-077 — O Atalho do iPhone e o Apple Saúde saem, sem plano B
+
+20/11/2026. Decisão do Jean. O Atalho do iPhone e o Apple Saúde saem do Boora. Se a Zepp recusar a parceria, quem usa
+Amazfit fica sem integração e registra à mão, como quem não tem relógio. Não há plano B. Aplicado em `tecnico.md`
+(seção 7), `arvore.md`, `arquitetura.md`, `motor.md`, `dados.md`, `jornadas.md` e `funcionalidades.md`.
+
+## DEC-076 — A Strava sai do Boora
+
+20/11/2026. Decisão do Jean. A Strava sai de todos os documentos. Substitui a parte da Strava da DEC-030 (Q-056).
+Aplicado em `arvore.md`, `dados.md`, `jornadas.md`, `arquitetura.md`, `motor.md`, `funcionalidades.md`, `voz.md` e
+`tecnico.md` (o histórico da Strava fica só nas fontes do `tecnico.md` e nas pesquisas de concorrentes, que descrevem o
+mercado).
+
+## DEC-075 — As integrações são só duas: Polar e Zepp
+
+20/11/2026. Decisão do Jean. O Boora se conecta a dois fabricantes de relógio, e só a eles:
+
+- **Polar:** pela AccessLink (API v3), com OAuth 2.0 e webhooks.
+- **Zepp (Amazfit):** pela parceria de dados da Zepp (dev.huami.com), que só aceita empresa, por OAuth 2.0.
+
+O levantamento está em [integracoes-relogios.md](pesquisa/integracoes-relogios.md). Esta frente vem antes da etapa 6
+(Treino), porque muda o esqueleto: primeiro o encaixe no fluxo, depois o layout. Criar o cliente na Polar e pedir a
+parceria da Zepp com o CNPJ são tarefas do Jean, perto do lançamento.
+
+## DEC-074 — No plano por equivalentes, cada troca dá a mesma proteína
+
+20/11/2026. Correção do revisor no PR #62, aceita pelo Jean. No "Plano alimentar do dia" do Modo profissional, as
+substituições de um grupo têm de dar a mesma proteína, e a refeição tem de fechar a meta dela. Os exemplos do protótipo
+foram refeitos (almoço: 90 g de frango, 80 g de patinho ou 4 ovos e 1 fatia de queijo, cerca de 29 g cada; jantar: 4
+ovos e 1 fatia de queijo, 1 lata de atum ou 90 g de frango, cerca de 29 g cada). Quando o protocolo de equivalentes
+for implementado, os exemplos saem dele, nunca escritos à mão.
+
+## DEC-073 — O botão principal das Ideias leva o nome da refeição
+
+20/11/2026. Resposta do Jean à Q-166 (revisão do PR #62). Nas Ideias de refeição do dia (C9), o botão principal leva o
+nome da próxima refeição ("Registrar o almoço"), e as outras refeições ficam com "Registrar esta". Aplicado em
+`arvore.md`, `voz.md`, `jornadas.md`, `arquitetura.md` e `funcionalidades.md`.
+
+## DEC-072 — O consentimento da primeira foto é um botão só
+
+20/11/2026. Resposta do Jean à Q-165 (revisão do PR #62). Antes da primeira foto, o texto do uso das fotos fica logo
+acima de **um botão só, "Autorizo e tirar a foto"**: 1 toque, como conta a jornada 1. Aplicado em `voz.md`, em
+`design/telas.md` e na tela `consentimento-fotos` do protótipo.
 
 ## DEC-071 — A mensagem da dor no peito manda ligar na hora
 
@@ -439,7 +494,8 @@ A Q-010 (subtítulo de loja) sai da lista: o Boora é um site.
 
 19/11/2026. Propostas do revisor, aceitas pelo Jean.
 
-- **Q-056:** Strava na entrega 5, mostrando os dados só ao próprio atleta e sem treinar IA com eles.
+- ~~**Q-056:** Strava na entrega 5, mostrando os dados só ao próprio atleta e sem treinar IA com eles.~~
+  Substituída por DEC-076 (a Strava sai) e DEC-075 (só Polar e Zepp).
 - **Q-057:** Tabela TACO e Open Food Facts, com uma base própria dos produtos lidos pela foto da tabela nutricional. Sem
   enviar ao Open Food Facts por enquanto.
 - **Q-058:** a exclusão da conta espera **7 dias**, para dar tempo de desfazer, e depois apaga.

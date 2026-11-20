@@ -251,7 +251,7 @@ Daí, direto da fórmula [confirmado, é aritmética]:
 | Gasto real do dia | Comida registrada × peso pela tendência | 2 a 4 semanas (o Boora usa 3, DEC-029) | Alta, se houver pesagem 3+ vezes por semana e registro constante |
 | Nível de atividade fora do treino | O gasto real menos repouso e treinos | 3 semanas | Média; é um resíduo, carrega o erro dos outros |
 | Nível real de musculação | Cargas e repetições das primeiras sessões (força estimada por kg do corpo) | 1 a 3 sessões por exercício | Média a alta |
-| Nível de corrida ou bike | Ritmo, distância e frequência das atividades (ou do Strava) | 1 a 2 semanas; na hora, com integração | Alta |
+| Nível de corrida ou bike | Ritmo, distância e frequência das atividades (ou do relógio: Polar ou Zepp, DEC-075) | 1 a 2 semanas; na hora, com integração | Alta |
 | Dias e horários de treino | Hora das sessões registradas | 2 semanas | Alta |
 | Horário de acordar e dormir | Primeiro e último registro e uso do app | 1 a 2 semanas | Média (aproximada) |
 | Refeições típicas e horários | Hora e tipo das refeições | 1 a 2 semanas | Alta para quem registra |
@@ -364,7 +364,7 @@ Legenda de momento: **Começo** (os 2 minutos); **Antes do uso** (na hora em que
 | Dias e horários de treino | EF | Médio: avisos e encaixe | Sim, em 2 semanas | Inferir, com confirmação | `dias_horarios_treino` |
 | Tempo por treino | EF | Alto: número de exercícios e séries | Sim, da duração das sessões em 2 semanas | Antes do uso; ver seção 8 | `tempo_por_treino` |
 | Local e equipamentos | EF | Alto: quais exercícios cabem | Em parte, dos exercícios feitos | Antes do uso; ver seção 8 | `local_treino`, `equipamentos` |
-| Maior corrida ou pedal recente | EF | Alto para segurança (regra dos 30 dias) | Sim, com Strava, na hora | Antes do uso (ou da integração) | novo (hoje "histórico inicial") |
+| Maior corrida ou pedal recente | EF | Alto para segurança (regra dos 30 dias) | Sim, com a Polar ou a Zepp (DEC-075), na hora | Antes do uso (ou da integração) | novo (hoje "histórico inicial") |
 | Nível de atividade fora do treino | Os dois | Alto: 300 kcal entre 1,2 e 1,4 | Sim, pelo gasto real em 3 semanas; passos com integração | Começo (3 opções), corrigido por inferência | `rotina_trabalho` |
 | Triagem do tipo PAR-Q+ | EF (e médico) | Alto: decide se há números | Não | Começo | `triagem_seguranca` |
 | Gravidez, amamentação, pós-parto | Os dois | Alto: sem déficit, sem sal | Não | Começo | `gestacao` |

@@ -151,6 +151,7 @@ O título é o que aparece no topo da tela. O **botão principal** é o único `
 | C6 Refeição | O nome da refeição ("Almoço") | "Salvar" | No fim e separado: "Apagar refeição" |
 | C7 Água e sal | Água e sal | "+ água" | "Outra quantidade"; "Por que a meta é essa" |
 | C8 Metas do dia | Metas do dia | "Mudar meta" | "De onde veio" |
+| C9 Ideias de refeição do dia | Ideias de refeição do dia | O nome da próxima refeição: "Registrar o almoço" (DEC-073) | "Registrar esta" nas outras refeições; a troca de cada grupo |
 | T Treino | Treino | "Começar o treino de hoje" (ou "Registrar atividade") | "Plano da semana", "Histórico" |
 | T2 Treino de hoje | O nome do treino ("Treino A") | "Começar" | "Como você está?"; "Trocar exercício", "Mudar a ordem", "Encurtar" |
 | T3 Em andamento | O nome do exercício | "Feita" | "Senti dor", "Pular série", "Trocar exercício", "Terminar o treino"; "Descanso: 1:30" |
@@ -227,9 +228,9 @@ não tem e já apresenta a Dani.
 
 | Antes de | Texto | Botão | Saídas |
 | --- | --- | --- | --- |
-| A primeira foto | "A foto vai para a OpenAI (fora do Brasil) só para estimar a refeição, e é apagada depois." Caixa: "Concordo em mandar as fotos das refeições" | "Continuar" | "Agora não" (registrar de outro jeito) |
+| A primeira foto (DEC-072) | "A foto vai para a OpenAI (fora do Brasil) só para estimar a refeição, e é apagada depois." O texto fica logo acima do botão, e o botão é a autorização: 1 toque | "Autorizo e tirar a foto" | "Agora não" (registrar de outro jeito) |
 | Ligar os avisos | "Posso te lembrar do treino amanhã às 18h?" | "Sim, pode" | "Agora não" |
-| Conectar um app | "O Strava manda suas corridas e pedais para o Boora. Nada vai do Boora para o Strava." | "Conectar" | "Agora não" |
+| Conectar um relógio | Rascunho até o encaixe (DEC-075): "A Polar manda seus treinos, o sono e a recuperação para o Boora. Nada vai do Boora para a Polar." O consentimento de cada relógio, com o que entra e para quê, vem no encaixe | "Conectar" | "Agora não" |
 | Instalar | "Para o Boora abrir como app e poder te avisar: toque em Compartilhar e depois em Adicionar à Tela de Início." | "Entendi" | "Agora não" |
 | Perguntas aos poucos | O motivo e a pergunta: "Para acertar a água dos dias de calor, em que cidade você mora?" | "Responder" | "Agora não", "Prefiro não dizer" |
 
@@ -275,7 +276,7 @@ Molde: **o que houve + o que fazer**, em uma ou duas frases. Sem culpa ("você d
 | Pagamento recusado | "O pagamento não passou. Nada foi cobrado." | "Tentar de novo", "Trocar a forma de pagamento" |
 | Página do Asaas fora | "A página de pagamento não abriu. Tente em alguns minutos." | "Tentar de novo" |
 | Avisos negados no aparelho | "Os avisos estão desligados no iPhone. Para ligar: Ajustes › Notificações › Boora." | — |
-| Conectar app falhou | "Não deu para conectar o Strava. Nada mudou na sua conta." | "Tentar de novo" |
+| Conectar relógio falhou | "Não deu para conectar a Polar. Nada mudou na sua conta." | "Tentar de novo" |
 
 **Limite (não é erro, sem vermelho):** "Abaixo de 1.400 kcal o Boora não ajusta sozinho: é pouco para o seu gasto. Se
 quiser ir por aí, fale com um nutricionista." (O número aqui é exemplo; o de verdade vem do [motor.md](../fluxo/motor.md).)
@@ -313,7 +314,7 @@ Molde: **o que vai aparecer aqui + como começar.** Sem "Nada por aqui" sozinho,
 | Mandando o código | "Mandando o código…" |
 | Abrindo o pagamento | "Abrindo a página de pagamento…" |
 | Baixando os dados | "Juntando seus dados. Pode levar um minuto." |
-| Conectando um app | "Conectando com o Strava…" |
+| Conectando um relógio | "Conectando com a Polar…" |
 
 ### 6.8 Avisos na tela (o que espera a pessoa no Hoje)
 

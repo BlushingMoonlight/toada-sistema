@@ -125,7 +125,7 @@ na triagem não marcou pressão alta, doença renal nem problema no coração.
 | 3 | Sábado, 6h | Hoje (H) | A meta de água do dia já subiu, com o motivo ("corrida + calor"). A mensagem da Dani lembra a água antes de sair | 0 |
 | 4 | Sábado, 6h | Hoje (H) | "+ água" duas vezes | 2 |
 | 5 | Sábado, 8h30 | Hoje (H) | "Registrar como foi" (a ação principal depois do horário da corrida) | 1 |
-| 6 | | Registrar atividade (T6) | Distância (10), tempo (62 min), esforço (7); "Salvar". Se veio do Strava ou de um Atalho, já está preenchido e só confirma | 4 (ou 1) |
+| 6 | | Registrar atividade (T6) | Distância (10), tempo (62 min), esforço (7); "Salvar". Se veio da Polar ou da Zepp (DEC-075), já está preenchido e só confirma | 4 (ou 1) |
 | 7 | | Hoje (H) | A Dani comenta a corrida, sugere repor água e comer, e a meta de calorias do dia sobe com metade do gasto estimado da corrida (DEC-029) | 0 |
 
 **Total no sábado: 7 toques** (4 se a corrida foi importada). Sexta: 1.
@@ -481,7 +481,7 @@ semana em E4.
 | 2 | Comida (C) | "Ideias de refeição do dia" | 1 |
 | 3 | Ideias de refeição do dia (C9) | O almoço por grupos: um cereal, uma leguminosa, uma proteína e verduras, com o exemplo "arroz, feijão, frango e salada"; respeita o que ela não gosta (peixe) | 0 |
 | 4 | C9 | Troca o arroz por mandioca (mesma família) | 1 |
-| 5 | C9 | Depois de comer, "Registrar esta": a refeição entra com as porções de costume dela, com "Desfazer" | 1 |
+| 5 | C9 | Depois de comer, "Registrar o almoço" (DEC-073): a refeição entra com as porções de costume dela, com "Desfazer" | 1 |
 | 6 | Comida (C) | O total do dia atualizado | 0 |
 
 **Total: 4 toques** (3 sem troca; só ver, 2). Mudar uma porção: abrir a refeição (C6), +2.
