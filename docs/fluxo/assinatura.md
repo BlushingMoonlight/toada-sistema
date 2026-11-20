@@ -66,7 +66,7 @@ stateDiagram-v2
 
 ## O teste de 7 dias
 
-- **Quando começa:** na criação da conta (passo 14 da [entrada.md](entrada.md)). De 14 a 17 anos, quando o
+- **Quando começa:** na criação da conta (passo 16 da [entrada.md](entrada.md), DEC-061). De 14 a 17 anos, quando o
   responsável confirma o vínculo, porque antes disso a IA, as fotos e os avisos ficam fechados.
 - **Sem cartão no começo** (DEC-032, como na RXSync): a pessoa não paga nada para testar e escolhe o plano no
   fim do teste.
