@@ -367,11 +367,11 @@ Regras de todas: frases curtas; o mais importante primeiro; o número do serviç
 Aparecem no aviso de risco (vermelho, com ícone e título, `role="alert"`, DEC-045), na conversa e, quando há, no Hoje,
 antes de tudo.
 
-### 7.1 Dor no peito, falta de ar, desmaio, palpitação (no treino ou depois)
+### 7.1 Dor no peito, falta de ar, desmaio, palpitação (no treino ou depois) — aprovada (DEC-071)
 
+- **Estado:** **aprovada pelo Jean** (DEC-071). Não é mais rascunho; as outras mensagens da seção seguem na Q-016.
 - **Título:** Pare o treino agora
-- **Texto:** "Sente-se ou deite-se e descanse. Se a dor no peito, a falta de ar ou a palpitação não passarem em poucos
-  minutos, ou se você desmaiou, ligue para o SAMU, 192. Não continue o treino hoje."
+- **Texto:** "Pare o treino e sente-se. Se tiver dor ou aperto no peito, falta de ar forte ou se desmaiou, ligue agora para o SAMU, 192. Se for só o coração acelerado e passar em poucos minutos, não treine mais hoje."
 - **Botões:** "Ligar para o 192" (principal) · "Já passou"
 - **Depois de "Já passou":** "Que bom. Mesmo assim, os treinos ficam pausados até você passar por um médico. Comida e
   água continuam normais." · "Já passei por um médico"

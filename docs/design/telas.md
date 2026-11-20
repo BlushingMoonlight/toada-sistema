@@ -1,6 +1,6 @@
 # As telas do protótipo
 
-Escrito em 19/11/2026. Fase 2, etapa 4. As telas do Boora em HTML estático, navegáveis entre si, no `boora`
+Escrito em 19/11/2026; seção 3 em 20/11/2026. Fase 2, etapa 4. As telas do Boora em HTML estático, navegáveis entre si, no `boora`
 (`prototipo/`, com `noindex`), com dados inventados: a Ana (32 anos, quer perder gordura, musculação e corrida) e o
 Lucas (15 anos, quer ganhar massa e correr melhor) com a mãe, a responsável. O fluxo é o de `docs/fluxo/`; os textos são
 os de [voz.md](voz.md); o visual é o de [sistema.md](sistema.md).
@@ -14,7 +14,7 @@ os de [voz.md](voz.md); o visual é o de [sistema.md](sistema.md).
 | --- | --- | --- |
 | 1. Começo | Passos 1 a 17, menos de 14, triagem com cuidado, antes do déficit, o convite do responsável | Desenhada (fluxo da frente profissional) |
 | 2. Hoje e a conversa | H, P, PQ | Desenhada |
-| 3. Comida | C a C8 | A desenhar |
+| 3. Comida | C a C10 | Desenhada |
 | 4. Treino | T a T9 | A desenhar |
 | 5. Evolução | E a E5 | A desenhar |
 | 6. Você e o responsável | V a V14, R a R6 | A desenhar |
@@ -238,9 +238,9 @@ A ação principal muda com o momento: "Começar o treino" perto do treino, "Reg
 - **Uma proposta, com "Aplicar" discreto e "Agora não"** (`index-proposta.html`; ação principal "Começar o treino"): [390 claro](capturas/hoje/index-proposta-390-claro.png) · [escuro](capturas/hoje/index-proposta-390-escuro.png) · [820 claro](capturas/hoje/index-proposta-820-claro.png) · [escuro](capturas/hoje/index-proposta-820-escuro.png)
 - **Proposta aplicada, com "Desfazer"** (`index-aplicada.html`; ação principal "Começar o treino"): [390 claro](capturas/hoje/index-aplicada-390-claro.png) · [escuro](capturas/hoje/index-aplicada-390-escuro.png) · [820 claro](capturas/hoje/index-aplicada-820-claro.png) · [escuro](capturas/hoje/index-aplicada-820-escuro.png)
 
-### Segurança (mensagens fixas em rascunho, Q-016)
+### Segurança (a 7.1 aprovada, DEC-071; as outras em rascunho, Q-016)
 
-- **Dor no peito: pare agora (voz.md 7.1)** (`index-alerta-peito.html`; ação principal "Ligar para o 192"): [390 claro](capturas/hoje/index-alerta-peito-390-claro.png) · [escuro](capturas/hoje/index-alerta-peito-390-escuro.png) · [820 claro](capturas/hoje/index-alerta-peito-820-claro.png) · [escuro](capturas/hoje/index-alerta-peito-820-escuro.png)
+- **Dor no peito: pare agora e ligue para o 192 (voz.md 7.1, DEC-071)** (`index-alerta-peito.html`; ação principal "Ligar para o 192"): [390 claro](capturas/hoje/index-alerta-peito-390-claro.png) · [escuro](capturas/hoje/index-alerta-peito-390-escuro.png) · [820 claro](capturas/hoje/index-alerta-peito-820-claro.png) · [escuro](capturas/hoje/index-alerta-peito-820-escuro.png)
 - **Dor no peito: treinos pausados** (`index-alerta-peito-passou.html`; ação principal "Já passei por um médico"): [390 claro](capturas/hoje/index-alerta-peito-passou-390-claro.png) · [escuro](capturas/hoje/index-alerta-peito-passou-390-escuro.png) · [820 claro](capturas/hoje/index-alerta-peito-passou-820-claro.png) · [escuro](capturas/hoje/index-alerta-peito-passou-820-escuro.png)
 - **Rabdomiólise (voz.md 7.15, DEC-070)** (`index-alerta-rabdo.html`; ação principal "Ligar para o 192"): [390 claro](capturas/hoje/index-alerta-rabdo-390-claro.png) · [escuro](capturas/hoje/index-alerta-rabdo-390-escuro.png) · [820 claro](capturas/hoje/index-alerta-rabdo-820-claro.png) · [escuro](capturas/hoje/index-alerta-rabdo-820-escuro.png)
 - **Modo cuidado: esperando a liberação** (`index-cuidado.html`; ação principal "Registrar refeição"): [390 claro](capturas/hoje/index-cuidado-390-claro.png) · [escuro](capturas/hoje/index-cuidado-390-escuro.png) · [820 claro](capturas/hoje/index-cuidado-820-claro.png) · [escuro](capturas/hoje/index-cuidado-820-escuro.png)
@@ -279,7 +279,128 @@ A ação principal muda com o momento: "Começar o treino" perto do treino, "Reg
 - **A Dani está escrevendo** (`conversa-escrevendo.html`; ação principal "Enviar"): [390 claro](capturas/hoje/conversa-escrevendo-390-claro.png) · [escuro](capturas/hoje/conversa-escrevendo-390-escuro.png) · [820 claro](capturas/hoje/conversa-escrevendo-820-claro.png) · [escuro](capturas/hoje/conversa-escrevendo-820-escuro.png)
 - **A Dani não respondeu** (`conversa-erro.html`; ação principal "Enviar"): [390 claro](capturas/hoje/conversa-erro-390-claro.png) · [escuro](capturas/hoje/conversa-erro-390-escuro.png) · [820 claro](capturas/hoje/conversa-erro-820-claro.png) · [escuro](capturas/hoje/conversa-erro-820-escuro.png)
 
+## 3. Comida
+
+A Comida (C) e as telas de C2 a C10 de [arvore.md](../fluxo/arvore.md), em `prototipo/comida/`. Etapa 4, seção 3
+(20/11/2026).
+
+**O que a Comida mostra, nesta ordem** (arvore.md): o dia (Ontem e Amanhã); as refeições com as calorias de cada uma;
+o total do dia contra as metas (calorias, proteína, carboidrato e gordura; cada número abre o PQ); e uma linha para
+Água e sal, Metas do dia, Ideias de refeição e Nutrientes da semana. A ação principal é "Registrar refeição".
+
+**As regras de desenho que valem aqui:**
+- **Número aproximado** (DEC-019): o total da foto aparece como "~650 kcal"; tocar no número mostra a faixa e por que
+  ela é larga. A confiança fica escrita embaixo.
+- **A pergunta do óleo** (DEC-027) só aparece quando a foto sugere fritura ou molho: "Sim" e "Não", um toque.
+- **Os termos** (DEC-052): com o Modo profissional desligado, "ideias de refeição" e "metas do dia". "Plano
+  alimentar" só nas telas do Modo profissional, que o verificador reconhece por `data-modo="profissional"` (a única
+  exceção às palavras proibidas).
+- **O sal** (DEC-064): sem o Modo profissional, só os industrializados com a lupa de "alto em sódio", com o aviso de
+  que o sal de casa não entra; o número em mg fica no Modo profissional.
+- **De 14 a 17 e quem não vê calorias** (DEC-063): nenhuma caloria, nem no Confira; o gasto estimado não aparece; os
+  nutrientes ficam em grupos, sem número.
+- **Sem internet**, a foto fica na fila e a refeição aparece no dia como "estimando".
+- **A ação fixa e a barra das seções** juntas reservam as duas alturas no fim da tela (`componentes.css`): a última
+  linha nunca fica escondida atrás delas.
+
+**Toques, conferidos com arvore.md e jornadas.md** (contados com Playwright no protótipo):
+
+| O que | Toques | Onde está escrito |
+| --- | --- | --- |
+| Refeição por foto, do Hoje | 3 ("Registrar refeição", "Tirar foto", "Salvar refeição"); com o óleo, 4; na primeira foto, + o consentimento (Q-165) | jornada 2 |
+| Código de barras, do Hoje | 3 ("Registrar refeição", "Ler código de barras", "Salvar"); a leitura é sozinha | jornada 3 |
+| Repetir uma recente | 2 ("Registrar refeição" e a refeição): salva direto, com "Desfazer" | arvore.md, C2 |
+| Ideias de refeição | 2 para ver; 3 para registrar; +1 por troca | jornada 18 |
+| Água e sal, Metas, Nutrientes | 2 (Comida e a linha) | arvore.md, C7, C8 e C10 |
+| Ver a faixa do número | 1 (tocar em "~650 kcal") | DEC-019 |
+
+**Limite do protótipo:** sem servidor, o "Salvar refeição" sempre volta para a Comida; no app, volta para o Hoje quando
+a pessoa veio de lá (arvore.md, C3). O "Olhando a foto…" é um estado à parte: no protótipo, "Tirar foto" abre direto o
+Confira.
+
+### C. Comida do dia
+
+- **Comida do dia (a Ana): refeições com kcal, total contra as metas** (`index.html`; ação principal "Registrar refeição"): [390 claro](capturas/comida/comida-390-claro.png) · [escuro](capturas/comida/comida-390-escuro.png) · [820 claro](capturas/comida/comida-820-claro.png) · [escuro](capturas/comida/comida-820-escuro.png)
+- **Refeição salva, com "Desfazer"** (`index-salva.html`; ação principal "Registrar refeição"): [390 claro](capturas/comida/index-salva-390-claro.png) · [escuro](capturas/comida/index-salva-390-escuro.png) · [820 claro](capturas/comida/index-salva-820-claro.png) · [escuro](capturas/comida/index-salva-820-escuro.png)
+- **Ontem, sem registro** (`index-ontem.html`; ação principal "Registrar refeição"): [390 claro](capturas/comida/index-ontem-390-claro.png) · [escuro](capturas/comida/index-ontem-390-escuro.png) · [820 claro](capturas/comida/index-ontem-820-claro.png) · [escuro](capturas/comida/index-ontem-820-escuro.png)
+
+### C2. Registrar refeição
+
+- **Antes da primeira foto (voz.md, "Antes do uso"; Q-165)** (`consentimento-fotos.html`; ação principal "Continuar"): [390 claro](capturas/comida/consentimento-fotos-390-claro.png) · [escuro](capturas/comida/consentimento-fotos-390-escuro.png) · [820 claro](capturas/comida/consentimento-fotos-820-claro.png) · [escuro](capturas/comida/consentimento-fotos-820-escuro.png)
+- **A câmera aberta, "Qual refeição", código, busca, escrever e repetir** (`registrar.html`; ação principal "Tirar foto"): [390 claro](capturas/comida/registrar-390-claro.png) · [escuro](capturas/comida/registrar-390-escuro.png) · [820 claro](capturas/comida/registrar-820-claro.png) · [escuro](capturas/comida/registrar-820-escuro.png)
+- **Buscar alimento** (`registrar-busca.html`; sem ação principal (leitura)): [390 claro](capturas/comida/registrar-busca-390-claro.png) · [escuro](capturas/comida/registrar-busca-390-escuro.png) · [820 claro](capturas/comida/registrar-busca-820-claro.png) · [escuro](capturas/comida/registrar-busca-820-escuro.png)
+- **Busca sem resultado** (`registrar-busca-vazia.html`; ação principal "Escrever o que comeu"): [390 claro](capturas/comida/registrar-busca-vazia-390-claro.png) · [escuro](capturas/comida/registrar-busca-vazia-390-escuro.png) · [820 claro](capturas/comida/registrar-busca-vazia-820-claro.png) · [escuro](capturas/comida/registrar-busca-vazia-820-escuro.png)
+- **Escrever o que comeu** (`registrar-escrever.html`; ação principal "Continuar"): [390 claro](capturas/comida/registrar-escrever-390-claro.png) · [escuro](capturas/comida/registrar-escrever-390-escuro.png) · [820 claro](capturas/comida/registrar-escrever-820-claro.png) · [escuro](capturas/comida/registrar-escrever-820-escuro.png)
+- **Câmera bloqueada: como liberar e buscar pelo nome** (`registrar-camera-bloqueada.html`; ação principal "Buscar alimento"): [390 claro](capturas/comida/registrar-camera-bloqueada-390-claro.png) · [escuro](capturas/comida/registrar-camera-bloqueada-390-escuro.png) · [820 claro](capturas/comida/registrar-camera-bloqueada-820-claro.png) · [escuro](capturas/comida/registrar-camera-bloqueada-820-escuro.png)
+
+### C3. Confira a refeição
+
+- **"~650 kcal", a faixa ao tocar e a confiança (jornada 2)** (`confira.html`; ação principal "Salvar refeição"): [390 claro](capturas/comida/confira-390-claro.png) · [escuro](capturas/comida/confira-390-escuro.png) · [820 claro](capturas/comida/confira-820-claro.png) · [escuro](capturas/comida/confira-820-escuro.png)
+- **Com fritura: a pergunta do óleo (DEC-027)** (`confira-oleo.html`; ação principal "Salvar refeição"): [390 claro](capturas/comida/confira-oleo-390-claro.png) · [escuro](capturas/comida/confira-oleo-390-escuro.png) · [820 claro](capturas/comida/confira-oleo-820-claro.png) · [escuro](capturas/comida/confira-oleo-820-escuro.png)
+- **Depois da busca ou do texto** (`confira-busca.html`; ação principal "Salvar refeição"): [390 claro](capturas/comida/confira-busca-390-claro.png) · [escuro](capturas/comida/confira-busca-390-escuro.png) · [820 claro](capturas/comida/confira-busca-820-claro.png) · [escuro](capturas/comida/confira-busca-820-escuro.png)
+- **Olhando a foto (carregando)** (`confira-carregando.html`; ação principal "Salvar refeição (desligado)"): [390 claro](capturas/comida/confira-carregando-390-claro.png) · [escuro](capturas/comida/confira-carregando-390-escuro.png) · [820 claro](capturas/comida/confira-carregando-820-claro.png) · [escuro](capturas/comida/confira-carregando-820-escuro.png)
+- **Foto que não deu para ler** (`confira-erro.html`; ação principal "Tirar outra"): [390 claro](capturas/comida/confira-erro-390-claro.png) · [escuro](capturas/comida/confira-erro-390-escuro.png) · [820 claro](capturas/comida/confira-erro-820-claro.png) · [escuro](capturas/comida/confira-erro-820-escuro.png)
+- **Sem internet: a foto na fila** (`confira-fila.html`; ação principal "Voltar para Comida"): [390 claro](capturas/comida/confira-fila-390-claro.png) · [escuro](capturas/comida/confira-fila-390-escuro.png) · [820 claro](capturas/comida/confira-fila-820-claro.png) · [escuro](capturas/comida/confira-fila-820-escuro.png)
+
+### C4. Produto do código
+
+- **Produto encontrado, com a porção (jornada 3)** (`codigo.html`; ação principal "Salvar"): [390 claro](capturas/comida/codigo-390-claro.png) · [escuro](capturas/comida/codigo-390-escuro.png) · [820 claro](capturas/comida/codigo-820-claro.png) · [escuro](capturas/comida/codigo-820-escuro.png)
+- **Produto não encontrado** (`codigo-nao-encontrado.html`; ação principal "Fotografar a tabela"): [390 claro](capturas/comida/codigo-nao-encontrado-390-claro.png) · [escuro](capturas/comida/codigo-nao-encontrado-390-escuro.png) · [820 claro](capturas/comida/codigo-nao-encontrado-820-claro.png) · [escuro](capturas/comida/codigo-nao-encontrado-820-escuro.png)
+- **Conferir os números lidos na foto da tabela** (`codigo-tabela.html`; ação principal "Salvar"): [390 claro](capturas/comida/codigo-tabela-390-claro.png) · [escuro](capturas/comida/codigo-tabela-390-escuro.png) · [820 claro](capturas/comida/codigo-tabela-820-claro.png) · [escuro](capturas/comida/codigo-tabela-820-escuro.png)
+
+### C6. Refeição registrada
+
+- **Mudar ou apagar a refeição** (`refeicao.html`; ação principal "Salvar"): [390 claro](capturas/comida/refeicao-390-claro.png) · [escuro](capturas/comida/refeicao-390-escuro.png) · [820 claro](capturas/comida/refeicao-820-claro.png) · [escuro](capturas/comida/refeicao-820-escuro.png)
+
+### C7. Água e sal do dia (DEC-064)
+
+- **A água, o porquê da meta, os registros e a lupa do sódio** (`agua.html`; ação principal "+ água (250 ml)"): [390 claro](capturas/comida/agua-390-claro.png) · [escuro](capturas/comida/agua-390-escuro.png) · [820 claro](capturas/comida/agua-820-claro.png) · [escuro](capturas/comida/agua-820-escuro.png)
+- **Depois de "+ água", com "Desfazer"** (`agua-mais.html`; ação principal "+ água (250 ml)"): [390 claro](capturas/comida/agua-mais-390-claro.png) · [escuro](capturas/comida/agua-mais-390-escuro.png) · [820 claro](capturas/comida/agua-mais-820-claro.png) · [escuro](capturas/comida/agua-mais-820-escuro.png)
+
+### C8. Metas do dia (DEC-063)
+
+- **O gasto estimado com as semanas (2 dias incompletos fora) e cada meta** (`metas.html`; ação principal "Mudar meta"): [390 claro](capturas/comida/metas-390-claro.png) · [escuro](capturas/comida/metas-390-escuro.png) · [820 claro](capturas/comida/metas-820-claro.png) · [escuro](capturas/comida/metas-820-escuro.png)
+- **Mudar meta abaixo do limite seguro: não aceita e diz por quê** (`metas-mudar.html`; ação principal "Salvar meta (desligado)"): [390 claro](capturas/comida/metas-mudar-390-claro.png) · [escuro](capturas/comida/metas-mudar-390-escuro.png) · [820 claro](capturas/comida/metas-mudar-820-claro.png) · [escuro](capturas/comida/metas-mudar-820-escuro.png)
+- **Gestação, Modo profissional desligado: sem meta de calorias (DEC-054)** (`metas-gestacao.html`; ação principal "Falar com a Dani"): [390 claro](capturas/comida/metas-gestacao-390-claro.png) · [escuro](capturas/comida/metas-gestacao-390-escuro.png) · [820 claro](capturas/comida/metas-gestacao-820-claro.png) · [escuro](capturas/comida/metas-gestacao-820-escuro.png)
+
+### C9. Ideias de refeição do dia (DEC-063)
+
+- **Por grupos, nos horários dela, com as trocas (jornada 18; Q-166)** (`ideias.html`; ação principal "Registrar o almoço"): [390 claro](capturas/comida/ideias-390-claro.png) · [escuro](capturas/comida/ideias-390-escuro.png) · [820 claro](capturas/comida/ideias-820-claro.png) · [escuro](capturas/comida/ideias-820-escuro.png)
+
+### C10. Nutrientes da semana (DEC-064)
+
+- **Os grupos da semana; cada linha abre o PQ** (`nutrientes.html`; sem ação principal (leitura)): [390 claro](capturas/comida/nutrientes-390-claro.png) · [escuro](capturas/comida/nutrientes-390-escuro.png) · [820 claro](capturas/comida/nutrientes-820-claro.png) · [escuro](capturas/comida/nutrientes-820-escuro.png)
+- **Com a ferritina ao lado (DEC-065)** (`nutrientes-exame.html`; sem ação principal (leitura)): [390 claro](capturas/comida/nutrientes-exame-390-claro.png) · [escuro](capturas/comida/nutrientes-exame-390-escuro.png) · [820 claro](capturas/comida/nutrientes-exame-820-claro.png) · [escuro](capturas/comida/nutrientes-exame-820-escuro.png)
+
+### De 14 a 17 e sem calorias
+
+- **A Comida do Lucas: proteína e refeições feitas** (`index-adolescente.html`; ação principal "Registrar refeição"): [390 claro](capturas/comida/index-adolescente-390-claro.png) · [escuro](capturas/comida/index-adolescente-390-escuro.png) · [820 claro](capturas/comida/index-adolescente-820-claro.png) · [escuro](capturas/comida/index-adolescente-820-escuro.png)
+- **Confira sem kcal** (`confira-adolescente.html`; ação principal "Salvar refeição"): [390 claro](capturas/comida/confira-adolescente-390-claro.png) · [escuro](capturas/comida/confira-adolescente-390-escuro.png) · [820 claro](capturas/comida/confira-adolescente-820-claro.png) · [escuro](capturas/comida/confira-adolescente-820-escuro.png)
+- **Água e sal: só a lupa, explicada** (`agua-adolescente.html`; ação principal "+ água (250 ml)"): [390 claro](capturas/comida/agua-adolescente-390-claro.png) · [escuro](capturas/comida/agua-adolescente-390-escuro.png) · [820 claro](capturas/comida/agua-adolescente-820-claro.png) · [escuro](capturas/comida/agua-adolescente-820-escuro.png)
+- **Metas sem gasto e sem calorias** (`metas-adolescente.html`; ação principal "Falar com a Dani"): [390 claro](capturas/comida/metas-adolescente-390-claro.png) · [escuro](capturas/comida/metas-adolescente-390-escuro.png) · [820 claro](capturas/comida/metas-adolescente-820-claro.png) · [escuro](capturas/comida/metas-adolescente-820-escuro.png)
+- **Ideias sem números** (`ideias-adolescente.html`; ação principal "Registrar o almoço"): [390 claro](capturas/comida/ideias-adolescente-390-claro.png) · [escuro](capturas/comida/ideias-adolescente-390-escuro.png) · [820 claro](capturas/comida/ideias-adolescente-820-claro.png) · [escuro](capturas/comida/ideias-adolescente-820-escuro.png)
+- **Os grupos sem número; o responsável não vê** (`nutrientes-adolescente.html`; sem ação principal (leitura)): [390 claro](capturas/comida/nutrientes-adolescente-390-claro.png) · [escuro](capturas/comida/nutrientes-adolescente-390-escuro.png) · [820 claro](capturas/comida/nutrientes-adolescente-820-claro.png) · [escuro](capturas/comida/nutrientes-adolescente-820-escuro.png)
+- **Adulto que escolheu não ver calorias** (`index-sem-calorias.html`; ação principal "Registrar refeição"): [390 claro](capturas/comida/index-sem-calorias-390-claro.png) · [escuro](capturas/comida/index-sem-calorias-390-escuro.png) · [820 claro](capturas/comida/index-sem-calorias-820-claro.png) · [escuro](capturas/comida/index-sem-calorias-820-escuro.png)
+
+### Modo profissional ligado (DEC-052)
+
+- **Plano alimentar por equivalentes, com a proteína de cada refeição** (`ideias-profissional.html`; ação principal "Registrar o almoço"): [390 claro](capturas/comida/ideias-profissional-390-claro.png) · [escuro](capturas/comida/ideias-profissional-390-escuro.png) · [820 claro](capturas/comida/ideias-profissional-820-claro.png) · [escuro](capturas/comida/ideias-profissional-820-escuro.png)
+- **Os mg com a faixa de erro e "base completa" ou "incompleta"** (`nutrientes-profissional.html`; sem ação principal (leitura)): [390 claro](capturas/comida/nutrientes-profissional-390-claro.png) · [escuro](capturas/comida/nutrientes-profissional-390-escuro.png) · [820 claro](capturas/comida/nutrientes-profissional-820-claro.png) · [escuro](capturas/comida/nutrientes-profissional-820-escuro.png)
+- **O sódio do dia em mg, como estimativa** (`agua-profissional.html`; ação principal "+ água (250 ml)"): [390 claro](capturas/comida/agua-profissional-390-claro.png) · [escuro](capturas/comida/agua-profissional-390-escuro.png) · [820 claro](capturas/comida/agua-profissional-820-claro.png) · [escuro](capturas/comida/agua-profissional-820-escuro.png)
+
+### Vazio, carregando e erro
+
+- **Nenhuma refeição hoje ainda** (`index-vazio.html`; ação principal "Registrar refeição"): [390 claro](capturas/comida/index-vazio-390-claro.png) · [escuro](capturas/comida/index-vazio-390-escuro.png) · [820 claro](capturas/comida/index-vazio-820-claro.png) · [escuro](capturas/comida/index-vazio-820-escuro.png)
+- **Nutrientes antes de 3 dias de registro** (`nutrientes-vazio.html`; sem ação principal (leitura)): [390 claro](capturas/comida/nutrientes-vazio-390-claro.png) · [escuro](capturas/comida/nutrientes-vazio-390-escuro.png) · [820 claro](capturas/comida/nutrientes-vazio-820-claro.png) · [escuro](capturas/comida/nutrientes-vazio-820-escuro.png)
+- **Carregando** (`index-carregando.html`; ação principal "Registrar refeição (desligado)"): [390 claro](capturas/comida/index-carregando-390-claro.png) · [escuro](capturas/comida/index-carregando-390-escuro.png) · [820 claro](capturas/comida/index-carregando-820-claro.png) · [escuro](capturas/comida/index-carregando-820-escuro.png)
+- **Sem internet: o registro fica guardado** (`index-erro.html`; ação principal "Tentar de novo"): [390 claro](capturas/comida/index-erro-390-claro.png) · [escuro](capturas/comida/index-erro-390-escuro.png) · [820 claro](capturas/comida/index-erro-820-claro.png) · [escuro](capturas/comida/index-erro-820-escuro.png)
+
 ## Questões abertas para o Jean
 
-Nenhuma nesta seção. O texto completo do consentimento (passo 3) e o das autorizações do responsável (R3) são tarefa
+- **Q-165** O consentimento antes da primeira foto: a caixa e "Continuar" (2 toques, como no `voz.md`) ou um botão só,
+  "Concordo e continuar" (+1, como na jornada 1)?
+- **Q-166** Ideias de refeição: o botão fixo com o nome da próxima refeição ("Registrar o almoço") e "Registrar esta"
+  nas outras, no lugar de "Registrar esta" em todas?
+
+Das seções anteriores: O texto completo do consentimento (passo 3) e o das autorizações do responsável (R3) são tarefa
 jurídica do Jean (Q-006, Q-065); o protótipo usa o resumo da `entrada.md`.

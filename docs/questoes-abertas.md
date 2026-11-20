@@ -10,13 +10,17 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-165**. (A Q-129 ficou sem uso.)
+Próximo número livre: **Q-167**. (A Q-129 ficou sem uso.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
 ## Em aberto
 
-**Nenhuma.** A Q-080 (emoji) foi respondida (DEC-050).
+- **Q-165** O consentimento antes da primeira foto: o `voz.md` pede a caixa "Concordo em mandar as fotos das refeições"
+  e "Continuar" (2 toques); a jornada 1 conta +1. Manter a caixa (consentimento expresso, LGPD art. 11) e corrigir a
+  jornada para +2, ou trocar por um botão só, "Concordo e continuar" (+1)? O protótipo usa a caixa (`design/telas.md`).
+- **Q-166** Ideias de refeição (C9): a árvore chama a ação principal de "Registrar esta". O protótipo põe no botão fixo
+  o nome da próxima refeição ("Registrar o almoço") e "Registrar esta" nas outras. Pode ficar assim (`design/telas.md`)?
 
 ## Tarefas fora do esqueleto (DEC-031)
 
@@ -44,7 +48,7 @@ Não mudam o fluxo; são coisas a fazer.
   peso).
 - **Q-013** Quem é o encarregado de dados (DPO).
 - **Q-016** Quem escreve e revisa as mensagens fixas de segurança e a lista de palavras de risco. Os rascunhos para
-  revisar estão em `docs/design/voz.md`, seção 7 (DEC-049).
+  revisar estão em `docs/design/voz.md`, seção 7 (DEC-049). A 7.1 (dor no peito) já foi aprovada (DEC-071).
 - **Q-018** A vigência da Res. CFN 856/2026 e o PL 2338/2023.
 - **Q-011** O pedido da marca no INPI (pessoa física ou CNPJ; com ou sem agente), e a busca de "Dani" (o nome da IA,
   DEC-041) nas classes 9, 41 e 44.

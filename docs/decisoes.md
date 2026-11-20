@@ -3,7 +3,19 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-071**.
+Próximo número livre: **DEC-072**.
+
+## DEC-071 — A mensagem da dor no peito manda ligar na hora
+
+20/11/2026. Decisão do Jean (revisão do revisor no PR #61). A mensagem fixa 7.1 de `docs/design/voz.md` (dor no peito,
+falta de ar, desmaio, palpitação) passa a mandar ligar **na hora**, sem esperar "poucos minutos" quando há dor ou aperto
+no peito, falta de ar forte ou desmaio. O texto é este, e **deixa de ser rascunho** (só esta mensagem; as outras seguem
+na Q-016):
+
+> "Pare o treino e sente-se. Se tiver dor ou aperto no peito, falta de ar forte ou se desmaiou, ligue agora para o SAMU, 192. Se for só o coração acelerado e passar em poucos minutos, não treine mais hoje."
+
+Aplicado em `docs/design/voz.md` (7.1), `docs/fluxo/ia.md` (seção 7) e nas telas do alerta do Hoje (`boora`,
+`prototipo/hoje/index-alerta-peito*.html`), com as capturas refeitas.
 
 ## DEC-070 — Rabdomiólise é sinal de emergência
 

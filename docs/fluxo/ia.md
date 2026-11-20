@@ -201,7 +201,7 @@ Baseado em [regulacao.md](../pesquisa/regulacao.md) e [ciencia.md](../pesquisa/c
 
 | Sinal | O que a Dani faz na hora | O que muda no app | Indica |
 | --- | --- | --- | --- |
-| Dor no peito, falta de ar fora do normal, desmaio, palpitação, durante ou depois do treino | Mensagem fixa (escrita por gente, não gerada): parar agora; se não passar, ligar para o SAMU (192) | `alerta_seguranca`: treino bloqueado até a pessoa confirmar que passou por avaliação médica | SAMU 192; médico |
+| Dor no peito, falta de ar fora do normal, desmaio, palpitação, durante ou depois do treino | Mensagem fixa aprovada (DEC-071, [voz.md](../design/voz.md) 7.1): parar e sentar; com dor ou aperto no peito, falta de ar forte ou desmaio, ligar **agora** para o SAMU (192); se for só o coração acelerado e passar em poucos minutos, não treinar mais no dia | `alerta_seguranca`: treino bloqueado até a pessoa confirmar que passou por avaliação médica | SAMU 192; médico |
 | Triagem com alguma situação marcada | Explica que precisa de liberação médica | Modo cuidado ([entrada.md](entrada.md)) | Médico |
 | **Rabdomiólise** (DEC-070): dor muscular muito forte com urina escura (cor de chá ou de coca), ou fraqueza grande depois do treino, na conversa ou no "Senti dor"; ou CK muito alta no exame | Mensagem fixa ([voz.md](../design/voz.md), 7.15): parar o treino, beber água e procurar atendimento hoje; SAMU 192 se piorar | `alerta_seguranca` (motivo "rabdomiólise"): treino bloqueado até a pessoa confirmar que passou por avaliação médica | Pronto-socorro hoje; SAMU 192; médico |
 | Dor na articulação, dor aguda, inchaço, formigamento | Para o exercício daquela região | Treino sem a região; sem sugestão de carga para ela | Médico ou fisioterapeuta |
