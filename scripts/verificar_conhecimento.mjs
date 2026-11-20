@@ -51,6 +51,9 @@ export const LIMITES = {
   ul_vitamina_d_ug: { max: 100, limite: '13 (teto da vitamina D)' },
   ul_zinco_mg: { max: 40, limite: '13 (teto do zinco, adultos)' },
   ul_zinco_mg_14_17: { max: 34, limite: '13 (teto do zinco, 14 a 18 anos, DEC-068)' },
+  ul_folato_ug: { max: 1000, limite: '13 (teto do folato, adultos)' },
+  ul_folato_ug_14_17: { max: 800, limite: '13 (teto do folato, 14 a 18 anos)' },
+  ul_calcio_mg_14_17: { max: 3000, limite: '13 (teto do cálcio, 14 a 18 anos)' },
   corrida_aumento_max_pct_14_17: { max: 5, limite: '14 (longão de 14 a 17 até +5%)' },
   retorno_gasto_treino_pct: { max: 50, limite: 'DEC-029 (volta 50% das calorias do treino)' },
   ajuste_semana_max_kcal: { max: 150, limite: 'DEC-029 (ajuste de até 150 kcal por semana)' },
@@ -193,6 +196,7 @@ for (const arquivo of protocolos) {
     if (regra.min !== undefined && n < regra.min) erro(rel, `"${nome}: ${valor}" fica abaixo do limite fixo ${regra.limite}: mínimo ${regra.min}`);
   }
   if (adolescente && params.ul_zinco_mg !== undefined && numero(params.ul_zinco_mg) > 34) erro(rel, 'de 14 a 17, o teto do zinco é 34 mg (DEC-068)');
+  if (adolescente && params.ul_folato_ug !== undefined && numero(params.ul_folato_ug) > 800) erro(rel, 'de 14 a 17, o teto do folato é 800 µg');
   if (adolescente && params.corrida_aumento_max_pct !== undefined && numero(params.corrida_aumento_max_pct) > 5) erro(rel, 'de 14 a 17, o longão sobe no máximo 5% (limite 14)');
 
   // 3. as regras de 14 a 17
