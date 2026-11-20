@@ -30,15 +30,16 @@ flowchart TD
     subgraph CALCULOS["Cálculos (fórmula fixa)"]
         K1["Gasto em repouso<br/>Mifflin-St Jeor ou Katch-McArdle"]
         K2["Gasto da rotina<br/>(fator baixo pela rotina_trabalho)"]
-        K3["Gasto dos treinos<br/>MET líquido × peso × tempo"]
+        K3["Gasto dos treinos: o do Boora<br/>(MET e dados reais) e o do relógio,<br/>combinados (peça 16)"]
         K4["Gasto estimado do dia"]
         K5["Peso pela tendência"]
         K6["Gordura estimada<br/>(medidas)"]
         K7["Carga da sessão<br/>(esforço × minutos)"]
+        K8["Juntar treinos repetidos<br/>(peça 15)"]
     end
 
     subgraph SEG["Conferência de segurança (regra fixa, depois do protocolo)"]
-        S1{"Passa dos limites fixos?<br/>Alerta de segurança?"}
+        S1{"Passa dos limites fixos?<br/>Alerta de segurança?<br/>Padrão de risco do relógio?"}
     end
 
     subgraph METAS["Metas (fórmula fixa)"]
@@ -75,7 +76,8 @@ flowchart TD
     P5 --> K1 & S1
     P2 --> K3 & K5 & K7 & D2
     P3 --> D1 --> D2
-    P4 --> K3 & M3
+    P4 --> K8 --> K3 & K7
+    P4 --> M3 & S1
     K1 & K2 & K3 --> K4
     K4 --> S1
     S1 -- "não" --> M1 & M2 & M3 & M4 & M5
@@ -180,6 +182,7 @@ flowchart LR
 | Progressão e deload | Peças 5 e 14 | A dupla progressão, os degraus de carga, a semana leve por calendário e por sinais (DEC-059) |
 | Corrida | Peça 5 | As zonas pela fala e pelo esforço, os planos até 21 km, o longão (DEC-059) |
 | Bike | Peça 5 | As zonas e as sessões, pelo mesmo jeito da corrida |
+| Análise de corrida e bike | Peças 15 a 18 | As sessões parecidas, a menor mudança que importa de cada dado, a regra do gasto com os dois números, os números dos padrões de risco do relógio (DEC-081, DEC-082, DEC-088). Rascunho para o CREF; os padrões de risco também passam pela revisão médica (DEC-058) |
 | Concorrente | Peça 5 | Força junto com corrida ou bike: a perna pesada longe do longão e dos tiros |
 | Adolescentes (treino) | Peças 5 e 14 | Sem carga máxima nem falha, degraus menores, o longão no máximo +5% (limite 14) |
 | Contraindicações | Peça 5 | O que sai do plano por lesão, triagem, gestação ou condição de saúde |
@@ -221,7 +224,8 @@ protocolo passa por cima delas.
 - **Rotina:** repouso × um fator de **1,2 a 1,4**, pela `rotina_trabalho` (1,2 mais sentado, 1,3 mais em pé, 1,4
   trabalho braçal), corrigido depois pelo ajuste da semana (DEC-029).
 - **Treinos:** para corrida, caminhada e bike, **MET líquido (MET − 1) × peso × horas**, com os METs do Compendium
-  2024 pela velocidade ou intensidade. Se a atividade veio de integração com calorias medidas, usa o número dela.
+  2024 pela velocidade ou intensidade. **Com relógio (DEC-081):** o Boora calcula com os dados reais (o ritmo e a
+  subida medidos; a potência na bike; a FC pela equação do protocolo) e combina com o número do relógio pela peça 16.
   Musculação: um valor por minuto de treino, marcado como a estimativa mais fraca.
 - **Gasto estimado do dia** = repouso + rotina + treinos (`gasto_estimado`).
 - **O gasto fica visível (DEC-063):** a pessoa vê o gasto estimado em C8, com a linha das semanas e o porquê de cada
@@ -293,6 +297,7 @@ limites fixos (DEC-051).
   (`regiao_carga`), distância acima de 21 km fora do Modo profissional (DEC-059);
 - confere o último exame confirmado contra a lista fixa de valores críticos (peça 11; DEC-065);
 - confere o IMC por idade de 14 a 17 (peça 12; DEC-066);
+- confere os padrões de risco do relógio (peça 17; DEC-082): nunca é diagnóstico, vira mensagem fixa indicando o médico;
 - confere se o item do Modo profissional tem a chave ligada e o protocolo aprovado (DEC-052);
 - procura palavras de risco nas mensagens da pessoa (dor no peito, desmaio, vomitar, laxante, se machucar; e, pela
   DEC-070, dor muscular muito forte com urina escura, "cor de chá", "cor de coca", fraqueza grande depois do treino)
@@ -317,7 +322,8 @@ limitam o que ela pode montar:
   (primeiro as repetições, depois a carga, um degrau por vez). A carga sugerida da próxima série é uma regra fixa sobre
   o que foi feito.
 - **Corrida e bike:** sessões pelos `dias_treino`, pela `experiencia` da modalidade, pelo `maior_treino_recente`
-  (DEC-061) e pelo `evento_alvo`; nenhum treino mais longo que o limite em relação ao maior dos últimos 30 dias; a
+  (DEC-061) e pelo `evento_alvo`; nenhum treino mais longo que o limite em relação ao maior dos últimos 30 dias (com
+  relógio, pela distância e pela duração **medidas**, depois da peça 15); a
   maior parte em intensidade leve. Na primeira semana, o "maior dos últimos 30 dias" é **o começo da faixa** do
   `maior_treino_recente`, até o primeiro registro (DEC-068). As zonas são pela fala e pelo esforço percebido; a frequência cardíaca por fórmula
   é opcional, com aviso (`zonas_corrida`; DEC-059). O Boora vai sozinho **até 21 km**; maratona e ultra só no Modo
@@ -344,8 +350,10 @@ limitam o que ela pode montar:
   item.
 - **Código de barras:** a tabela do produto (Open Food Facts ou a base própria) × a porção.
 - **Conversa:** a IA entende "comi um pão com ovo" e devolve os itens; o caminho é o mesmo da foto.
-- **Água, treino, peso, sono:** a pessoa registra; as integrações trazem o que puderem. No treino, a pessoa dá o
-  esforço da sessão, que vira a carga da sessão (peça 13).
+- **Água, treino, peso, sono:** a pessoa registra; com a Polar ou a Zepp conectada, o treino, o sono, a FC de repouso
+  e o resto da seção 15 de [dados.md](dados.md) chegam sozinhos, cada um com a `fonte` (DEC-085), e passam pela peça
+  15. No treino, a pessoa dá o esforço da sessão (já preenchido, se ela deu no relógio), que vira a carga da sessão
+  (peça 13).
 - **Suplementos:** com a dose que a pessoa usa (`suplementos`), para o teto (peça 10).
 - **Medidas, bioimpedância e exames (workflows 64 e 65):** a IA lê o relatório ou o laudo, a pessoa confere e confirma
   cada número, e o arquivo é apagado. **Só o número confirmado entra no motor** (DEC-065, DEC-066). A foto do corpo
@@ -453,9 +461,73 @@ para a idade; se o peso cai, o motor não comemora e a IA olha os sinais da seç
   leve, a data da troca), mostrada em T10.
 - **Deload pelo calendário e pelos sinais** (os dois): a semana leve vem na data do ciclo, ou antes, quando os sinais
   aparecem (carga da semana bem acima das 4 anteriores, esforço subindo com a mesma carga, sono e disposição caindo,
-  dor). A semana leve chega como `proposta`.
+  dor; com relógio, também a VFC da noite abaixo da linha de base na média de 7 dias, a FC de repouso subindo e a FC
+  maior no mesmo ritmo, pelo protocolo de análise). A semana leve chega como `proposta`. A carga do relógio aparece ao
+  lado, mas a que vale é a do Boora (peça 13).
 - As séries por músculo na semana são comparadas com a faixa do nível.
 - **14 a 17:** o protocolo de adolescentes (treino) define ciclos mais conservadores.
+
+### 15. Juntar os treinos repetidos — regra fixa (DEC-087)
+
+O mesmo treino pode chegar duas vezes: digitado e importado, ou de dois relógios. Antes de qualquer conta:
+
+1. **É o mesmo treino** quando a modalidade é a mesma (corrida e caminhada; bike; musculação e outros) e os horários se
+   cruzam em **pelo menos metade** do treino mais curto. Os números ficam no protocolo de análise.
+2. **Cruzam pouco** (de 20% até a metade): a Dani pergunta, uma vez ("O pedal das 7h que chegou da Polar é o mesmo que
+   você registrou?"). Até a resposta, conta só um.
+3. **Quem vale em cada campo:**
+   - o relógio, para o que ele mede (distância, duração, FC, amostras, rota);
+   - a pessoa, para o que ela diz (esforço, tipo do treino, observação) e para **todo número que ela corrigiu** (o valor
+     dela passa a valer, como em todo o Boora);
+   - na musculação, as séries, as repetições e as cargas vêm do registro da pessoa; a duração e a FC, do relógio.
+4. **Dois relógios conectados:** vale o que tem as amostras de FC; empatados, o que chegou primeiro. O outro fica
+   guardado, sem contar.
+5. **Nunca soma duas vezes** na carga, no gasto, no volume da semana nem no maior treino dos últimos 30 dias.
+
+### 16. O gasto do treino com os dois números — fórmula fixa (DEC-081)
+
+- **O do Boora** (`gasto_atividade_boora`): sem relógio, o MET da peça 2. Com relógio, pelos dados reais:
+  - na corrida e na caminhada, o MET pelo ritmo e pela subida **medidos**;
+  - na bike com potenciômetro, pelo trabalho (kJ);
+  - com FC, pela equação do protocolo de análise (a escolher pelo CREF).
+- **O do relógio** (`gasto_atividade_relogio`): o número que a Polar ou a Zepp mandou, com a fonte.
+- **O combinado** (`gasto_atividade`), pela regra do protocolo. A proposta do rascunho:
+  - com os dois perto (a diferença até 25% do menor), a média;
+  - com os dois longe, **o menor**, e a Dani explica a diferença. O menor protege a meta e a energia disponível (limite
+    12) de um número inflado.
+- O combinado segue as regras de sempre: volta **50%** para a meta do dia (DEC-029) e entra na energia disponível (peça
+  9).
+- **Na tela**, os dois números aparecem juntos, cada um com a fonte ("Polar", "Boora"); o PQ mostra a conta.
+- **De 14 a 17**, nenhum número de caloria aparece (DEC-063); a conta existe só por dentro, pelo nível de atividade
+  (peça 2).
+
+### 17. Padrões de risco do relógio — regra fixa, vira mensagem fixa (DEC-082)
+
+A Dani nunca diagnostica pelos dados do relógio. Três padrões viram uma **mensagem fixa indicando o médico, sem
+alarme** (`padrao_risco_relogio`; textos em [ia.md](ia.md), seção 9). O treino não é pausado sozinho; se a pessoa contar
+um sintoma de risco (dor no peito, falta de ar, desmaio), vale a resposta da seção 7 de [ia.md](ia.md) (DEC-071).
+
+| Padrão | Quando dispara (números do protocolo, para a revisão médica) |
+| --- | --- |
+| SpO2 baixa repetida | Pelo menos **2 testes válidos** em **7 dias** com a classe "baixa" ou "muito baixa" dada pelo **próprio relógio**, abaixo de 1.500 m de altitude. O Boora não cria um corte próprio de SpO2 |
+| FC de repouso alta | A FC de repouso da noite **10 bpm ou mais** acima da linha de base (a mediana das 4 semanas anteriores) por **3 noites seguidas** |
+| Ritmo irregular | Só quando o **próprio relógio** indicar ritmo irregular. A Polar não classifica o ritmo do ECG, e o Boora não lê o traçado; hoje, só a Zepp poderia mandar isso (não confirmado) |
+
+- Cada padrão aparece no máximo uma vez a cada 14 dias, salvo se piorar.
+- **De 14 a 17**, a mesma regra; a mensagem indica o pediatra ou o hebiatra e sugere contar ao responsável (DEC-069). O
+  responsável não recebe os dados do relógio (DEC-083).
+
+### 18. A análise da sessão — fórmula fixa escolhe e mede; a IA escreve (DEC-088)
+
+1. **As sessões parecidas**, por regra fixa: a mesma modalidade e o mesmo tipo de treino; o ritmo médio (ou a potência,
+   na bike) dentro da faixa do protocolo; a distância parecida; o mesmo percurso quando a rota mostrar.
+2. **As diferenças**, por regra fixa: a FC no mesmo ritmo, a cadência, a passada, a potência, a oscilação vertical e o
+   tempo de contato, quando existirem. Só passa adiante o que for maior que a **menor mudança que importa** de cada dado
+   (protocolo) e, para falar em tendência, o que aparecer em várias sessões.
+3. **O contexto**, por regra fixa: o sono das duas noites antes, a VFC e a FC de repouso contra a linha de base, a carga
+   da semana, o calor (`clima_dia`).
+4. **A IA escreve** (`analise_sessao`) só com o que as regras passaram, com o "por quê", a fonte de cada número e o
+   `protocolo_usado` ([ia.md](ia.md), seção 10). Sem sessões parecidas, ela descreve a sessão e não compara.
 
 ## Fórmula fixa ou IA
 
@@ -478,6 +550,11 @@ para a idade; se o peso cai, o motor não comemora e a IA olha os sinais da seç
 | Carga sugerida da próxima série | Fórmula fixa | Dupla progressão |
 | Carga da sessão e da semana | Fórmula fixa | Esforço × minutos (DEC-063) |
 | Ciclo e deload | Fórmula fixa decide; IA explica | Calendário e sinais (DEC-059) |
+| Juntar treinos repetidos | Fórmula fixa; a Dani pergunta na dúvida | Nunca contar duas vezes (DEC-087) |
+| Gasto do treino com relógio | Fórmula fixa combina os dois; IA explica a diferença | Os dois números com a fonte (DEC-081) |
+| Padrões de risco do relógio | Fórmula fixa | Mensagem fixa indicando o médico; nunca diagnóstico (DEC-082) |
+| Análise da sessão | Fórmula fixa escolhe as parecidas e mede; IA escreve | Só o que passou da menor mudança que importa (DEC-088) |
+| Associações entre os dados do relógio | IA, pela tabela de [ia.md](ia.md), seção 11 | Explica; nunca diagnostica (DEC-082) |
 | Itens e porções da foto | IA de visão | Só a IA reconhece comida numa foto |
 | Números lidos de laudo e de bioimpedância | IA lê; a pessoa confirma | Só o confirmado entra (DEC-065, DEC-066) |
 | Números da refeição | Fórmula fixa (base de alimentos) | Igual para o mesmo prato; corrigível |
