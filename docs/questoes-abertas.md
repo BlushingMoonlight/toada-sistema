@@ -27,7 +27,7 @@ documento citado.
 - **Q-157** ([entrada.md](fluxo/entrada.md)) Quem diz no passo 13 que já teve ou trata transtorno alimentar continua
   vendo as calorias? Sugestão: elas somem por padrão.
 - **Q-158** ([entrada.md](fluxo/entrada.md)) "Prefiro não dizer" no passo 13 segue com o ritmo "devagar" e um lembrete,
-  ou vale como "sim"? Sugestão: vale como "sim" (sem déficit) até a pessoa responder.
+  ou vale como "sim"? Sugestão: segue com o ritmo "devagar" e um lembrete.
 - **Q-159** ([motor.md](fluxo/motor.md)) Energia disponível sem gordura medida: usar a gordura estimada e, sem ela, a
   regra substituta de `nutricao-profissional.md`?
 - **Q-160** ([motor.md](fluxo/motor.md)) Os tetos de suplemento de 14 a 17 (o zinco de 14 a 18 anos parece ser 34 mg,
