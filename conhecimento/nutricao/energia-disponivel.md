@@ -1,6 +1,6 @@
 ---
 id: nutricao.energia-disponivel
-versao: 0.1.0
+versao: 0.1.1
 titulo: Energia disponível baixa
 area: nutricao
 assina: CRN
@@ -13,7 +13,7 @@ modo_profissional: nao
 estado: rascunho
 aprovado_por:
 aprovado_em:
-decisoes: DEC-012, DEC-035, DEC-051, DEC-055, DEC-062, DEC-066, DEC-068
+decisoes: DEC-012, DEC-035, DEC-051, DEC-055, DEC-062, DEC-066, DEC-068, DEC-081
 fontes:
   - docs/pesquisa/nutricao-profissional.md (seção 10)
   - docs/pesquisa/ciencia.md (limite 12)
@@ -50,7 +50,7 @@ a peça 9 de `docs/fluxo/motor.md` com o limite fixo 12, que é o mesmo conteúd
 
 - O que comeu: o registrado, **só nos dias completos** (a regra de dia incompleto de `nutricao.necessidades`,
   DEC-062). Dia sem registro nunca entra como zero.
-- O gasto do exercício: o gasto estimado dos treinos do dia (MET líquido, ou o número medido da integração), **inteiro**
+- O gasto do exercício: o gasto estimado dos treinos do dia (MET líquido, ou, com relógio, o gasto combinado de `treino.analise-corrida-bike`, DEC-081), **inteiro**
   (não os 50% que voltam para a meta).
 - Só começa depois de **2 semanas** de registro.
 - A massa magra, nesta ordem (Q-159, DEC-068):
