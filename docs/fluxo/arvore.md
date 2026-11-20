@@ -437,7 +437,9 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 - **Vai para:** E7a ("Enviar exame"), E7b (um marcador).
 - **Antes do primeiro envio:** o consentimento próprio dos exames (o que vai à IA, quem recebe e em que país, que o
   arquivo é apagado), com o texto do Jean ([exames-laboratoriais.md](../pesquisa/exames-laboratoriais.md)).
-- **De 14 a 17:** o adolescente não envia; só o responsável, pela Área do responsável (R7). Sem hormônios.
+- **De 14 a 17 (DEC-069):** o adolescente não envia; só o responsável, pela Área do responsável (R7). Depois de
+  confirmado, o adolescente vê o exame aqui, com os mesmos textos fixos por marcador dos adultos, com a indicação ao
+  pediatra ou hebiatra; sem os grupos ao lado, sem sugestão e sem hormônios.
 - **Entrega:** 4.
 
 ##### Conferir o exame (E7a) — tela de passo
@@ -534,7 +536,7 @@ As telas são as mesmas, com estas diferenças:
 - **Treino:** o longão sobe no máximo 5% por vez (DEC-059); sem teste de campo (DEC-060).
 - **Evolução:** a constância, a força e a corrida vêm antes; o peso fica só em "Peso e cintura" e nunca no resumo da
   semana; sem peso-alvo; sem gordura estimada em destaque. Medidas do corpo (E6): só a altura. Exames (E7): só o
-  responsável envia. Testes (E9): não aparecem. Retorno do mês (E8): sem peso nem corpo.
+  responsável envia; o adolescente vê com os textos fixos e a indicação ao pediatra (DEC-069). Testes (E9): não aparecem. Retorno do mês (E8): sem peso nem corpo.
 - **Você:** sem fotos do corpo, peso-alvo nem ritmo de perda; sem `historico_peso`; aparece "Responsável" (V12).
 - **Avisos:** os limites mais protetivos de [ia.md](ia.md).
 - **Até o responsável confirmar (14 a 17, DEC-035):** a conversa, as fotos e os avisos ficam fechados, e o Hoje explica por
@@ -587,15 +589,16 @@ O responsável entra pelo convite (código no e-mail) e vê só o que é dele.
   adolescente compartilhar.
 - **Toques:** confirmar o vínculo, 3 (abrir o convite, digitar o código, confirmar); qualquer tela, até 2.
 
-#### Exames do adolescente (R7) — 2 toques da área do responsável (DEC-065)
+#### Exames do adolescente (R7) — 2 toques da área do responsável (DEC-065, DEC-069)
 
 - **Para que serve:** o responsável guardar um exame de sangue do adolescente, quando quiser.
 - **Ação principal:** "Enviar exame" (o mesmo passo de conferir de E7a).
 - **O que mostra:** os exames enviados por ele, com a faixa do laudo só quando ela é da idade (sem faixa da idade, sem
   "dentro" nem "fora"); a indicação ao pediatra ou hebiatra; nutricionista para comida.
-- **Regras:** sem hormônios; o exame nunca é ligado a peso ou corpo; sem sugestão de comida por causa do exame; a Dani
-  não lê o exame. Valor crítico: a mesma mensagem fixa e o mesmo alerta, e o responsável é avisado junto com o
-  adolescente.
+- **Regras (DEC-069):** depois de confirmado, o exame tem os mesmos textos fixos por marcador dos adultos, para o
+  responsável e para o adolescente, sem texto gerado pela IA e sem "você tem"; a indicação é o pediatra ou hebiatra;
+  sem hormônios; o exame nunca é ligado a peso ou corpo; sem sugestão de comida ou suplemento por causa do exame. Valor
+  crítico: a mesma mensagem fixa e o mesmo alerta, para o adolescente e para o responsável.
 - **Entrega:** 4.
 
 ## Resumo dos toques (do Início)

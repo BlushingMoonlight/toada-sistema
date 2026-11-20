@@ -1,6 +1,6 @@
 ---
 id: exames.valores-criticos
-versao: 0.1.0
+versao: 0.2.0
 titulo: Os valores críticos do exame de sangue, a mensagem fixa e o alerta
 area: exames
 assina: CRM
@@ -13,7 +13,7 @@ modo_profissional: nao
 estado: rascunho
 aprovado_por:
 aprovado_em:
-decisoes: DEC-065, DEC-058, DEC-051, DEC-011
+decisoes: DEC-070, DEC-069, DEC-065, DEC-058, DEC-051, DEC-011
 fontes:
   - docs/pesquisa/exames-laboratoriais.md (seção 5, a tabela "Cada marcador" e a Conferência de 19/11/2026)
   - docs/fluxo/motor.md (peças 4 e 11)
@@ -41,6 +41,7 @@ parametros:
   plaquetas_criticas_baixas_10e9_l: 40
   plaquetas_criticas_altas_10e9_l: 1000
   creatinina_critica_adulto: nao
+  ck_critica_multiplo_limite_superior: 5
   corte_inclui_o_proprio_valor: sim
   marca_critico_do_laudo_vale: sim
   conferencia_extra_antes_do_alerta: sim
@@ -100,7 +101,12 @@ corte, ele conta como crítico e passa pela conferência a mais (proposta, para 
 2. **O sinal "<" ou ">"**: "> 500" de glicose é crítico; "< 40" de glicose também. Um valor com sinal é crítico quando
    todo o intervalo que ele indica está no lado crítico (proposta).
 
-**Não disparam** (fora da lista): cálcio iônico (a lista é de cálcio total), glóbulos brancos, TSH, CK sem sinal,
+**CK (rabdomiólise, DEC-070):** dispara com CK de **5 vezes ou mais o limite superior da faixa do laudo**
+(`ck_critica_multiplo_limite_superior: 5`) [proposta: é o critério mais usado para definir rabdomiólise; o corte vai
+para a revisão do médico, Q-153]. Leva à mensagem fixa 7.15 de `voz.md` e ao `alerta_seguranca` (motivo
+"rabdomiólise"), com o treino pausado até a pessoa confirmar que passou por um médico.
+
+**Não disparam** (fora da lista): cálcio iônico (a lista é de cálcio total), glóbulos brancos, TSH,
 creatinina e TFG. TFG abaixo de 30 segue [fora-da-faixa.md](fora-da-faixa.md).
 
 ### 4. O caminho do valor crítico
@@ -204,5 +210,4 @@ Para o médico (Q-153):
    outra unidade (seção 2), também é proposta, sem fonte.
 8. **Faixas pediátricas** de crítico (14 a 17): as listas têm faixas por idade [secundário]; aqui vale a de adulto até
    a revisão.
-9. **CK com urina escura e dor forte** (rabdomiólise): proposta de sinal na seção 7 de `ia.md`, não número
-   ([marcadores.md](marcadores.md), "Para o revisor").
+9. **O corte de CK** (DEC-070): a proposta é 5 vezes o limite superior do laudo. O médico confirma ou troca (Q-153).
