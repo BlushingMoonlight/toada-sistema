@@ -2,6 +2,40 @@
 
 Consultado em 19/11/2026.
 
+## Conferência de 20/11/2026
+
+Conferi nas fontes primárias (resumo oficial no PubMed, texto do NICE NG246, texto da Resolução CFN 600/2018) os itens
+que viram número no app. **8 itens passaram a [confirmado]**: CFN 600/2018 (Anexo II), ISSN 0,25 g/kg, Moesgaard
+2022, Foster 2001 (novo), Haddad 2017 (36 estudos), Patel 2021, NICE 1.9.5 (adultos com IMC abaixo de 35) e NICE 1.9.14
+(as três faixas). Harkin 2016 já estava [confirmado] e ganhou o link do PubMed (d = 0,40 bate). Ficaram [confirmado no
+resumo], conferidos agora: Scott e Nowlis 2013 (meta em faixa) e AAP 2016 (foco no estilo de vida, não no peso).
+
+**Correções:**
+
+- **Cintura pela altura, faixa saudável: "abaixo de 0,5" → "0,4 a 0,49"** (NICE NG246, recomendação 1.9.14:
+  https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity).
+  **Muda a proposta da tabela e do Resumo:** o NICE não classifica valores abaixo de 0,4, então o app não deve chamar
+  0,38 de "saudável". O que fica abaixo de 0,4 precisa de outro texto (sem rótulo).
+- Meta em faixa, Resumo: "perder 1 a 2 kg" → "perder 2 a 4 libras na semana, cerca de 1 a 2 kg" (Scott e Nowlis, 2013,
+  resumo). **Atenção:** é o exemplo do estudo, e 1 a 2 kg por semana passa da faixa segura de `ciencia.md` (0,5 a 1% do
+  peso por semana). O que o Boora tira do estudo é o formato em faixa, não o número.
+- sRPE: "funciona melhor que frequência cardíaca em musculação e intervalado" não está no resumo de Haddad (2017) nem
+  achei no texto da revisão; passou para [secundário]. A validade (36 estudos) e o método de Foster (2001) ficaram
+  [confirmado].
+- Scott e Nowlis: "sem diferença no peso perdido" não está no resumo; veio da nota da universidade (WashU); passou para
+  [secundário].
+
+**Origem do 0,4 g/kg por refeição** (o documento usa 0,25 g/kg da ISSN, e o 0,4 g/kg circula em outros textos):
+Schoenfeld e Aragon, 2018 (https://pubmed.ncbi.nlm.nih.gov/29497353/), resumo oficial: 0,4 g/kg por refeição em pelo
+menos 4 refeições, para chegar a pelo menos 1,6 g/kg/dia; com 2,2 g/kg/dia, até 0,55 g/kg por refeição. É revisão
+narrativa, não posição de entidade. A ISSN (Jäger 2017) dá 0,25 g/kg ou 20 a 40 g por refeição como recomendação
+geral. O número que o documento usa (0,25, da ISSN) continua certo; o 0,4 é um alvo mais alto de outra fonte.
+
+**Continua sem confirmar:** os números da AAP 2016 (2 vezes mais excesso de peso, 1,5 vez mais compulsão), porque o
+texto completo é pago (publications.aap.org recusa, 403) e a cópia da Stony Brook saiu do ar (404); o artigo de Scott e
+Nowlis (pago, Journal of Consumer Research); CONFEF 046/2002 e ACSM (não tentei, fora da prioridade; acsm.org recusa);
+as páginas dos apps e as "práticas comuns" (não viram número no app).
+
 **Método.** Li antes `docs/fluxo/arvore.md`, `jornadas.md`, `dados.md`, `docs/pesquisa/design.md` (seção 3),
 `concorrentes.md` e `ciencia.md`. Depois busquei na web (WebSearch) artigos, revisões, documentos de entidades e a
 central de ajuda de cada app. Na maior parte, li o resumo do artigo ou a página oficial pelo que a busca trouxe, e não o
@@ -26,11 +60,11 @@ administrador, desligada). Fora dele, o Boora fala em "ideias de refeição" e "
 2. **Tendência, não o número do dia.** O peso sobe e desce até 1 kg de um dia para o outro e tem ritmo semanal (sobe no
    fim de semana). A tendência responde "estou perdendo de verdade?"; o peso do dia não.
 3. **A pergunta mais útil para quem quer perder gordura é dupla:** tendência de peso + cintura. A cintura pela altura
-   (abaixo de 0,5) é a medida simples que o NICE recomenda para adultos.
+   (0,4 a 0,49 é a faixa saudável) é a medida simples que o NICE recomenda para adultos.
 4. **Gasto adaptativo é o que torna a meta confiável.** O MacroFactor calcula o gasto real com o que a pessoa comeu e a
    tendência do peso, e leva de 14 a 30 dias para firmar. Mostrar esse gasto e o porquê da mudança responde "minha meta
    está certa?".
-5. **Metas por faixa mantêm a pessoa no jogo.** Um estudo com meta em faixa ("perder 1 a 2 kg") mostrou mais gente
+5. **Metas por faixa mantêm a pessoa no jogo.** Um estudo com meta em faixa ("perder 2 a 4 libras na semana", cerca de 1 a 2 kg) mostrou mais gente
    continuando do que com meta de um número só, sem diferença no quanto perdeu.
 6. **No treino, o que responde "estou ficando mais forte?"** é a carga e as repetições por exercício ao longo do tempo,
    os recordes e as séries por músculo na semana (o que Hevy e Fitbod mostram).
@@ -59,8 +93,10 @@ administrador, desligada). Fora dele, o Boora fala em "ideias de refeição" e "
 - No Brasil, a prescrição dietética é privativa do nutricionista (Lei 8.234/1991), e o novo Código de Ética do CFN
   proíbe sistema automatizado no lugar dele (já em `regulacao.md`).
 - A Resolução CFN 600/2018 define as atividades do nutricionista por área; na de consultório, cabe a ele fazer a
-  avaliação e o diagnóstico nutricional em consulta. A lista completa das atividades fica no Anexo II, que **não abri**
-  [não confirmado no detalhe] ([CFN, Res. 600/2018](https://cfn.org.br/wp-content/uploads/resolucoes/Res_600_2018.htm)).
+  avaliação e o diagnóstico nutricional em consulta. No Anexo II (Nutrição Clínica, subárea D, Ambulatórios e
+  Consultórios), as atividades obrigatórias incluem o diagnóstico de nutrição (D.1.1), a prescrição dietética (D.1.2) e
+  o registro da evolução nutricional em prontuário (D.1.3)
+  [confirmado] ([CFN, Res. 600/2018, Anexo II](https://cfn.org.br/wp-content/uploads/resolucoes/Res_600_2018.htm)).
 - O Processo de Cuidado em Nutrição da Academy of Nutrition and Dietetics tem quatro passos: avaliação, diagnóstico,
   intervenção e **monitoramento e avaliação**. No quarto passo, o profissional escolhe indicadores que mudam com o
   cuidado (peso, altura, IMC, histórico de peso, consumo) e decide se continua ou dá alta [confirmado]
@@ -70,7 +106,8 @@ administrador, desligada). Fora dele, o Boora fala em "ideias de refeição" e "
   mas que a complexidade pode atrapalhar a adesão, e que precisa ser adaptada à cultura local [secundário]
   ([Khan e outros, 2017, PMC5673747](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5673747/)).
 - Distribuição de proteína: a ISSN sugere cerca de 0,25 g/kg por refeição (20 a 40 g), a cada 3 a 4 horas, dentro de
-  1,4 a 2,0 g/kg/dia [confirmado no resumo] ([Jäger e outros, 2017](https://pubmed.ncbi.nlm.nih.gov/28642676/)).
+  1,4 a 2,0 g/kg/dia [confirmado] ([Jäger e outros, 2017](https://pubmed.ncbi.nlm.nih.gov/28642676/), resumo oficial;
+  [PMC5477153](https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153/)).
 
 ### O que costuma estar na entrega do nutricionista (prática comum)
 
@@ -108,7 +145,8 @@ administrador, desligada). Fora dele, o Boora fala em "ideias de refeição" e "
   [confirmado].
 - Periodização: meta-análise de 35 estudos achou ganho maior de força máxima com treino periodizado (efeito 0,31), mas
   **sem diferença na massa muscular** (0,13, não significativo). A periodização ondulada ajudou mais só em treinados
-  [confirmado no resumo] ([Moesgaard e outros, 2022](https://pubmed.ncbi.nlm.nih.gov/35044672/)).
+  [confirmado] ([Moesgaard e outros, 2022](https://pubmed.ncbi.nlm.nih.gov/35044672/), resumo oficial: força 0,31
+  [IC 0,04 a 0,57]; massa 0,13 [IC −0,10 a 0,36]; ondulada em treinados 0,61, em não treinados 0,06).
 - Volume: 10 a 20 séries por músculo por semana é a faixa comum citada (Hevy e Fitbod); a base científica está em
   `ciencia.md`, seção 8 [secundário].
 
@@ -149,7 +187,7 @@ administrador, desligada). Fora dele, o Boora fala em "ideias de refeição" e "
 - Garmin compara a carga dos últimos dias com a de longo prazo: abaixo de 0,8 é baixa, 0,8 a 1,4 ideal, 1,5 a 1,9 alta, 2,0 ou mais muito alta; separa a carga em aeróbica leve, aeróbica forte e anaeróbica, e diz o que falta ("falta aeróbico forte"). Dá para **pausar** o estado de treino se a pessoa está doente ou lesionada [confirmado] ([Garmin, carga aguda](https://www8.garmin.com/manuals/webhelp/GUID-7AD1A592-9044-4D84-9688-7B5209F85BFF/EN-US/GUID-AEDB0872-C5A1-4378-86D5-2239734B59E8.html); [Garmin, estado de treino](https://www8.garmin.com/manuals-apac/webhelp/forerunner965/EN-SG/GUID-8224236E-D732-45DA-BE5B-620E9F0D370F-3127.html)).
 - WHOOP: recuperação de 0 a 100% com variabilidade da frequência cardíaca, frequência em repouso, sono e respiração, sempre comparada com a linha de base da própria pessoa; esforço do dia de 0 a 21 [secundário] ([WHOOP](https://www.whoop.com/thelocker/how-does-whoop-recovery-work-101/)).
 - A razão de carga aguda e crônica foi criticada como previsor de lesão: sem estudo causal e com problemas de cálculo; outros ainda defendem [confirmado no resumo] ([Impellizzeri e outros, 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7534938); [editorial 2021](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8138569/)).
-- Carga por esforço × minutos (sRPE, Foster 2001): 36 estudos confirmam validade e boa confiabilidade em vários esportes; funciona melhor que frequência cardíaca em musculação e intervalado [confirmado no resumo] ([Haddad e outros, 2017](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5673663/)).
+- Carga por esforço × minutos (sRPE, Foster 2001): o método foi validado contra a frequência cardíaca em bicicleta (contínuo e intervalado) e basquete [confirmado] ([Foster e outros, 2001](https://pubmed.ncbi.nlm.nih.gov/11708692/)); 36 estudos confirmam validade e boa confiabilidade em vários esportes, com a escala CR-10 modificada por Foster (0 a 10) [confirmado] ([Haddad e outros, 2017](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5673663/)). "Funciona melhor que frequência cardíaca em musculação e intervalado" não está no resumo nem achei no texto da revisão [secundário].
 
 **Fitbod, Hevy e Strong (musculação)**
 - Fitbod dá a cada músculo uma recuperação de 0 a 100%, estimada pelas séries, repetições e carga; até 7 dias para recuperar; monta o treino com os músculos mais descansados; dá para ajustar à mão [confirmado] ([Fitbod, recuperação](https://help.fitbod.me/hc/en-us/articles/360006269014-Muscle-Recovery)).
@@ -174,12 +212,12 @@ administrador, desligada). Fora dele, o Boora fala em "ideias de refeição" e "
 ### Fato
 
 - **Auto-monitoramento:** revisão de 22 estudos achou associação consistente entre registrar (comida, exercício, peso) e perder peso, mas com evidência fraca pela qualidade dos estudos [confirmado] ([Burke e outros, 2011](https://pubmed.ncbi.nlm.nih.gov/21185970/)).
-- **Digital:** revisão de 39 ensaios: mais registro digital associado a mais perda de peso em 74% das vezes; poucos programas tiveram registro em 75% ou mais dos dias; o digital teve mais adesão que o papel em 21 de 34 comparações [confirmado no resumo] ([Patel e outros, 2021, Obesity](https://busqueda.bvsalud.org/portal/resource/es/mdl-33624440)).
+- **Digital:** revisão de 39 ensaios: mais registro digital associado a mais perda de peso em 74% das vezes; poucos programas tiveram registro em 75% ou mais dos dias; o digital teve mais adesão que o papel em 21 de 34 comparações [confirmado] ([Patel e outros, 2021, Obesity](https://pubmed.ncbi.nlm.nih.gov/33624440/), resumo oficial; [BVS](https://busqueda.bvsalud.org/portal/resource/es/mdl-33624440)).
 - **Técnicas de mudança de comportamento:** em 122 avaliações, o auto-monitoramento foi a técnica que mais explicou a diferença entre estudos (13%); juntar auto-monitoramento com outra técnica de autorregulação (meta, retorno sobre o desempenho, rever a meta) deu efeito maior (0,42 contra 0,26) [confirmado] ([Michie e outros, 2009](https://pubmed.ncbi.nlm.nih.gov/19916637/)).
-- **Acompanhar o progresso:** 138 experimentos (19.951 pessoas): estimular a pessoa a acompanhar o progresso aumenta o acompanhamento (d = 1,98) e a chance de chegar ao objetivo (d = 0,40); o efeito é maior quando o registro fica **gravado** ou é compartilhado [confirmado] ([Harkin e outros, 2016](https://eprints.whiterose.ac.uk/id/eprint/87431/)).
+- **Acompanhar o progresso:** 138 experimentos (19.951 pessoas): estimular a pessoa a acompanhar o progresso aumenta o acompanhamento (d = 1,98) e a chance de chegar ao objetivo (d = 0,40); o efeito é maior quando o registro fica **gravado** ou é compartilhado [confirmado] ([Harkin e outros, 2016](https://pubmed.ncbi.nlm.nih.gov/26479070/), resumo oficial: d = 1,98 [IC 1,71 a 2,24] e d = 0,40 [IC 0,32 a 0,48]; [texto](https://eprints.whiterose.ac.uk/id/eprint/87431/)).
 - **Pesar-se:** meta-análise: pesar-se dentro de um programa com outras ações deu cerca de 3,3 kg a mais de perda; pesar-se sozinho não teve efeito; diário e menos que diário deram resultado parecido [confirmado] ([Madigan e outros, 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4546162); [errata](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4815132/)).
 - **O peso oscila:** em 80 adultos, o peso subiu no fim de semana e caiu nos dias úteis [confirmado] ([Orsama e outros, 2014](https://pubmed.ncbi.nlm.nih.gov/24504358/)). Variar 1 kg entre dias seguidos é comum [secundário].
-- **Meta em faixa:** quem tinha meta em faixa (perder 2 a 4 libras na semana) voltou a se inscrever no programa mais do que quem tinha um número só, **sem diferença no peso perdido** [confirmado no resumo] ([Scott e Nowlis, 2013](https://profiles.wustl.edu/en/publications/the-effect-of-goal-specificity-on-consumer-goal-reengagement/)).
+- **Meta em faixa:** quem tinha meta em faixa (perder 2 a 4 libras na semana, cerca de 1 a 2 kg) retomou a meta mais do que quem tinha um número só (perder 3 libras) [confirmado no resumo] ([Scott e Nowlis, 2013](https://profiles.wustl.edu/en/publications/the-effect-of-goal-specificity-on-consumer-goal-reengagement/)). No programa de perda de peso, mais gente se reinscreveu, **sem diferença no peso perdido** [secundário: nota da universidade, não o artigo, que é pago] ([WashU, 2013](https://source.washu.edu/2013/06/why-is-it-easier-to-lose-24-pounds-rather-than-3-pounds/)). O "2 a 4 libras" é o exemplo do estudo, não uma faixa para o Boora (a faixa segura fica em `ciencia.md`).
 - **Sequência:** quebrar uma sequência reduz um pouco a motivação (já em `design.md`) [secundário].
 - **Risco com transtorno alimentar:**
   - 493 universitários: usar contador de calorias e de exercício se associou a sintomas de transtorno; o de exercício se destacou [confirmado no resumo] ([Simpson e Mazzeo, 2017](https://pubmed.ncbi.nlm.nih.gov/28214452/)).
@@ -201,8 +239,10 @@ administrador, desligada). Fora dele, o Boora fala em "ideias de refeição" e "
 
 - A Academia Americana de Pediatria (2016) pede para pais e profissionais **não incentivarem dieta**, nem pular
   refeição, nem falar do peso do adolescente; recomenda focar em comer bem, se mexer e fazer refeições em família. Fazer
-  dieta se associou a 2 vezes mais risco de excesso de peso e 1,5 vez mais compulsão [secundário]
-  ([Golden e outros, 2016, cópia](https://renaissance.stonybrookmedicine.edu/sites/default/files/Preventing%20Obesity%20and%20Eathing%20Disorders%202016.pdf);
+  dieta se associou a 2 vezes mais risco de excesso de peso e 1,5 vez mais compulsão [secundário]. O resumo oficial
+  confirma o foco no estilo de vida, e não no peso [confirmado no resumo]
+  ([Golden e outros, 2016, PubMed](https://pubmed.ncbi.nlm.nih.gov/27550979/);
+  [Golden e outros, 2016, cópia](https://renaissance.stonybrookmedicine.edu/sites/default/files/Preventing%20Obesity%20and%20Eathing%20Disorders%202016.pdf);
   [Stanford](https://med.stanford.edu/news/all-news/2016/08/new-guidelines-offer-one-approach-to-prevent-teen-obesity-eating-disorders.html)).
 - Projeto EAT: em meninas, pesar-se com frequência previu mais comportamento alimentar de risco e compulsão 5 anos
   depois; em meninos, não. A medida foi uma frase ("eu me peso muito"), não a contagem [confirmado no resumo]
@@ -237,7 +277,7 @@ por transtorno alimentar.
 | Peso do dia ao lado da tendência, com o porquê da diferença ("sal, carboidrato, ciclo") | Por que a balança subiu hoje se fiz tudo certo? | MacroFactor (parcial) | Explicar reduz a reação ao número do dia (opinião; sem estudo) | E2 | `peso`, `peso_tendencia`, `sodio_dia`, `ciclo_menstrual` | Muda: sem número em destaque. TA: sem |
 | Ritmo atual contra a faixa segura (0,5 a 1% do peso por semana) | Estou indo rápido demais ou devagar demais? | MacroFactor; nutricionista | Faixas de `ciencia.md`; meta em faixa mantém a pessoa (Scott e Nowlis 2013) | E2, C8 | `peso_tendencia`, `ritmo_objetivo` | Sem. TA: sem |
 | Cintura ao longo do tempo | Estou perdendo gordura da barriga, mesmo se o peso parou? | Nutricionista e profissional de EF (avaliação) | Medida simples; ligada a risco de saúde (NICE) | E2 | `cintura` | Só se pedir. TA: sem |
-| Cintura pela altura, com a faixa (abaixo de 0,5; 0,5 a 0,59; 0,6 ou mais) | Meu risco de saúde está melhorando? | NICE (orientação), poucos apps | Recomendado pelo NICE para adultos com IMC abaixo de 35 | E2 | `cintura`, `altura`, novo: `cintura_altura` | Sem (faixa adulta). TA: sem |
+| Cintura pela altura, com a faixa (0,4 a 0,49; 0,5 a 0,59; 0,6 ou mais) | Meu risco de saúde está melhorando? | NICE (orientação), poucos apps | Recomendado pelo NICE para adultos com IMC abaixo de 35 [confirmado] (NG246, 1.9.5 e 1.9.14) | E2 | `cintura`, `altura`, novo: `cintura_altura` | Sem (faixa adulta). TA: sem |
 | Peso e cintura juntos ("peso parado, cintura −2 cm") | Estou trocando gordura por músculo? | Profissional de EF na reavaliação | Opinião: é a pergunta mais comum de quem treina força | E2, `resumo_semana` | `peso_tendencia`, `cintura` | Sem. TA: sem |
 | Gordura estimada, sempre como estimativa e com a margem | Quanto do meu peso é gordura? | Nutricionista (dobras, bioimpedância); apps raramente | Fórmula da Marinha erra ~3 a 4 pontos (`ciencia.md`) | E2 | `gordura_estimada`, `gordura_informada` | Sem destaque (já em `arvore.md`). TA: sem |
 | Massa magra ao longo do tempo | Estou mantendo músculo enquanto perco peso? | Nutricionista com bioimpedância | Depende da gordura estimada; erro somado (opinião) | E2 | `massa_magra` | Sem. TA: sem |
@@ -403,6 +443,7 @@ Todas consultadas em 19/11/2026.
 - Moesgaard e outros, 2022. Periodization. https://pubmed.ncbi.nlm.nih.gov/35044672/
 
 **Carga de treino**
+- Foster e outros, 2001. A new approach to monitoring exercise training. https://pubmed.ncbi.nlm.nih.gov/11708692/
 - Haddad e outros, 2017. Session-RPE Method. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5673663/
 - Impellizzeri e outros, 2020. ACWR. https://pmc.ncbi.nlm.nih.gov/articles/PMC7534938
 - Editorial 2021, ACWR. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8138569/

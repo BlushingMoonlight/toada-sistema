@@ -2,6 +2,23 @@
 
 Consultado em 19/11/2026.
 
+## Conferência de 20/11/2026
+
+Só a fórmula da Marinha (seção 9). PMC abriu pela API do NCBI; apps.dtic.mil (403), o site do DoD (DoDI 1308.3) e
+nap.nationalacademies.org não abriram.
+
+- **Passaram a [confirmado]: 3 itens.** Coeficientes da Marinha na forma oficial do DoD (em polegadas, homens e
+  mulheres); pontos de medida (umbigo nos homens; cintura mais fina e quadril nas mulheres); equação nova do Exército
+  (2023, uma medida no umbigo). Fontes: Foulis 2023 (PMC10282178) e Potter e Friedl 2025 (PMC12208061), que
+  reproduzem a DoDI 1308.3 e o ALARACT 053/2024.
+- **Correções:** nenhum número do texto estava errado. A forma em cm (densidade) passa a [secundário], e a **forma
+  oficial em polegadas** entra no texto. Algumas cópias trazem 1,29679 (mulheres); 1,29579, como está no texto, é o que bate com a forma oficial.
+- **Muda a proposta para o motor:** usar a forma oficial do DoD em polegadas (cm ÷ 2,54), que é a que tem fonte
+  oficial. A diferença para a forma em cm é pequena (até 0,4 ponto), menor que o erro da fórmula (3 a 4 pontos).
+- **Continua sem confirmar:** o texto da DoDI 1308.3 e os relatórios de Hodgdon e Beckett (DTIC bloqueado). Um
+  resumo de busca do relatório de Hodgdon e Friedl (1999, DTIC ADA370158) dá erro padrão de 3,52 pontos (594
+  homens) e 3,61 (202 mulheres) contra o modelo de 4 compartimentos; não abri o PDF.
+
 ## Conferência de 19/11/2026
 
 Rodada curta (cerca de 20 consultas). A leitura direta de páginas falhou de novo nesta sessão: nationalacademies.org,
@@ -363,12 +380,33 @@ Corrida:
 
 ### Fato
 
-Fórmula da Marinha dos EUA (Hodgdon e Beckett, 1984). Coeficientes **[não confirmados nesta sessão; conferir no relatório DTIC]**:
+Fórmula da Marinha dos EUA (Hodgdon e Beckett, 1984), na forma oficial do DoD (DoDI 1308.3, 2002), medidas em
+**polegadas** **[confirmado: reproduzida com a fonte por Foulis 2023 e por Potter e Friedl 2025, ambos do Exército]**:
+
+```
+Homens:   %G = 86,010 × log10(abdômen − pescoço) − 70,041 × log10(altura) + 36,76
+Mulheres: %G = 163,205 × log10(cintura + quadril − pescoço) − 97,684 × log10(altura) − 78,387
+```
+
+Com medidas em cm, divida cada medida por 2,54 antes do log (é como Foulis 2023 escreve:
+`86,010 × log10((abdômen − pescoço)/2,54) − 70,041 × log10(altura/2,54) + 36,76`). Pontos: homem, abdômen **no umbigo**;
+mulher, cintura na parte **mais fina** e quadril na parte mais larga dos glúteos (AR 600-9) **[confirmado]**.
+— https://pmc.ncbi.nlm.nih.gov/articles/PMC10282178 ; https://pmc.ncbi.nlm.nih.gov/articles/PMC12208061
+
+Forma em cm com densidade (Siri), a mais publicada em calculadoras **[secundário]**:
 
 ```
 Homens (cm):   %G = 495 / (1,0324 − 0,19077 × log10(cintura − pescoço) + 0,15456 × log10(altura)) − 450
 Mulheres (cm): %G = 495 / (1,29579 − 0,35004 × log10(cintura + quadril − pescoço) + 0,22100 × log10(altura)) − 450
 ```
+
+- As duas formas dão quase o mesmo número (diferença de até 0,4 ponto em seis casos testados). Algumas cópias trazem
+  1,29679 na equação das mulheres; isso dá cerca de 0,5 ponto a menos e parece erro de cópia. Use **1,29579** ou,
+  melhor, a forma oficial em polegadas.
+- Exército dos EUA desde 2023 (Diretiva 2023-11, ALARACT 053/2024): uma medida só, no umbigo, com peso em libras e
+  abdômen em polegadas, sem altura nem idade **[confirmado: reproduzida por Potter e Friedl 2025]**:
+  homens `%G = −26,97 − 0,12 × peso + 1,99 × abdômen`; mulheres `%G = −9,15 − 0,015 × peso + 1,27 × abdômen`.
+  Estudo de origem (1.904 soldados, DEXA): https://pubmed.ncbi.nlm.nih.gov/38646612/
 
 - Erro padrão: homens ~3,5 pontos (validação cruzada 2,7); mulheres ~4,0 pontos, contra pesagem hidrostática **[confirmado]**. — https://apps.dtic.mil/sti/pdfs/ADA143890.pdf
 - Contra DEXA (militares, 2023): erro 3,4 pontos (homens) e 4,1 (mulheres); subestima; ruim para acompanhar mudanças em poucas semanas **[confirmado]**. — https://pmc.ncbi.nlm.nih.gov/articles/PMC10282178

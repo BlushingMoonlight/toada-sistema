@@ -2,6 +2,33 @@
 
 Consultado em 19/11/2026.
 
+## Conferência de 20/11/2026
+
+Rodada com cerca de 20 consultas. Abriram: PubMed e PMC (pela API do NCBI), o PDF da OMS de 2008 e o PDF das
+Diretrizes da ABESO de 2016. Não abriram: apps.dtic.mil (403), esd.whs.mil (DoDI 1308.3), nap.nationalacademies.org.
+
+- **Passaram a [confirmado]: 10 itens.** Fita que não estica, 100 g e fim da expiração (OMS 2008); quadril na parte
+  mais larga (OMS 2008); cortes de cintura 94/80 e 102/88 cm (OMS 2008, tabela A1); cintura pelo quadril 0,90/0,85
+  (OMS 2008, tabela A1); ABESO 2016: cintura pela altura 0,5 e ponto da cintura; pontos da Marinha (umbigo nos
+  homens; cintura mais fina e quadril nas mulheres); coeficientes da Marinha (em polegadas); equação do Exército
+  de 2023; erro padrão de Jackson, Pollock e Ward em mulheres. Passaram de [não confirmado] a [secundário]: metas de
+  erro da ISAK, duas medidas e a terceira, lado direito, erro de cerca de 1%.
+- **Correções:**
+  - Metas de erro da ISAK: "cerca de 1% para perímetros e 5% a 7,5% para dobras" → nível 1: 7,5% (dobras) e 1,5%
+    (outras); níveis 2 e 3: 5% e 1% (Ryan-Stewart 2022, citando a ISAK; secundário).
+  - Exército 2023: "com sexo, idade e peso" → **com sexo e peso**; a idade não entra na equação (Potter e Friedl
+    2025, que reproduzem o ALARACT 053/2024).
+  - ABESO 2016: a cintura pelo quadril aparece sem número de corte; o 0,90/0,85 vem da OMS. O ponto da cintura na
+    ABESO aceita dois lugares (o maior perímetro ou o ponto médio).
+- **Atenção (muda a forma de citar, não o número):** a OMS de 2008 diz que os cortes de 94/80 e 102/88 cm eram **um
+  exemplo** (população europeia), e não recomendação da OMS. Citar como "IDF e ATP III", nunca como "corte da OMS".
+- **Atenção para o motor:** a forma oficial da fórmula da Marinha (DoDI 1308.3) é em **polegadas**; com medidas em
+  cm, dividir cada medida por 2,54 antes do log. A forma em cm com densidade (495/D − 450) é de fonte secundária e dá
+  quase o mesmo número (diferença menor que 0,4 ponto nos testes). Ver [ciencia.md](ciencia.md), seção 9.
+- **Continua sem confirmar:** detalhes dos pontos ISAK (manual pago); o texto da DoDI 1308.3 e o relatório original
+  de Hodgdon e Beckett (DTIC e o site do DoD bloqueados); artigo original de Petroski (tese, não achada aberta); dose
+  do DEXA; resoluções do CFN e do CONFEF.
+
 Aviso: o Boora não é nutricionista nem profissional de educação física. Este documento descreve **como as medidas do
 corpo são feitas e o que elas informam**, para servir de base à nova seção de medidas corporais e a protocolos que um
 profissional (CRN ou CREF) vai revisar e assinar no "Modo profissional". Nada aqui passa por cima dos limites fixos de
@@ -70,12 +97,20 @@ manda a regra da sessão). Por isso, como em [ciencia.md](ciencia.md), cada núm
   - **NIH (EUA):** topo da crista ilíaca [secundário]. ([Statistics Canada, OMS contra NIH](https://www150.statcan.gc.ca/n1/pub/82-003-x/2012003/article/11707-eng.htm))
   - **Exército dos EUA (desde 2023):** uma medida só, na altura do umbigo [confirmado no site do Exército].
 - O STEPS pede **fita que não estica** e tensão constante de cerca de 100 g, e algumas respirações normais antes
-  [secundário]. O **quadril** vai na parte mais larga dos glúteos, fita paralela ao chão [secundário].
-  ([PhenX, cintura](https://www.phenxtoolkit.org/protocols/view/21602))
+  [secundário]. O relatório da OMS de 2008 repete: fita que não estica, tensão de 100 g, leitura no fim de uma
+  expiração normal [confirmado, p. 14 do PDF]. O **quadril** vai na parte mais larga dos glúteos, fita paralela ao
+  chão [confirmado, OMS 2008, p. 14 do PDF]. ([PhenX, cintura](https://www.phenxtoolkit.org/protocols/view/21602);
+  [OMS 2008, PDF](https://iris.who.int/bitstreams/ca408ade-05c9-4b7c-8967-6ee5b5e0ccd8/download))
 - Um estudo de 2009 testou 11 formas de medir a cintura e concluiu que o lugar, a postura, a fase da respiração e o
   tempo desde a última refeição precisam ser padronizados [confirmado no resumo]. ([Obesity 2009, via BVS](https://pesquisa.bvsalud.org/sms/resource/pt/mdl-19165166))
-- A ABESO usa a cintura e a cintura pela altura (corte de 0,50) e a cintura pelo quadril (0,90 homens; 0,85
-  mulheres) [secundário]. O ponto exato de medida da diretriz não foi conferido. ([Afya, síntese](https://portal.afya.com.br/endocrinologia/diagnostico-estadiamento-e-manejo-da-obesidade-sintese-de-recomendacoes-atuais))
+- A ABESO usa a cintura e a cintura pela altura (corte de 0,5: a cintura menor que a metade da altura, "não
+  confirmado em crianças e adolescentes") [confirmado, Diretrizes ABESO 2016, p. 18]. A cintura pelo quadril (0,90
+  homens; 0,85 mulheres) [secundário]: a diretriz de 2016 cita a cintura pelo quadril, mas sem número de corte.
+  **Ponto da cintura na ABESO 2016:** aceita dois, o "maior perímetro abdominal entre a última costela e a crista
+  ilíaca" (atribuído à OMS) ou o ponto médio entre a última costela e a crista ilíaca (Diretriz Brasileira de
+  Síndrome Metabólica); quadril no maior diâmetro, sobre os trocânteres [confirmado, p. 17].
+  ([Afya, síntese](https://portal.afya.com.br/endocrinologia/diagnostico-estadiamento-e-manejo-da-obesidade-sintese-de-recomendacoes-atuais);
+  [ABESO 2016, PDF](https://abeso.org.br/wp-content/uploads/2019/12/Diretrizes-Download-Diretrizes-Brasileiras-de-Obesidade-2016.pdf))
 
 **Os pontos, em palavras simples** (ISAK e OMS; os detalhes marcados não foram conferidos no manual):
 
@@ -88,7 +123,7 @@ manda a regra da sessão). Por isso, como em [ciencia.md](ciencia.md), cada núm
 | Tórax | Altura do meio do osso do peito (mesoesternal) [secundário] | Fim de uma expiração normal |
 | Cintura | Ponto médio entre a última costela e o topo do osso do quadril (OMS, NICE) [confirmado] | Em pé, barriga solta, fim da expiração |
 | Abdômen | Na altura do umbigo [secundário] | Igual à cintura |
-| Quadril | Parte mais larga dos glúteos [secundário] | Pés juntos, glúteos soltos |
+| Quadril | Parte mais larga dos glúteos [confirmado, OMS 2008] | Pés juntos, glúteos soltos |
 | Coxa proximal | 1 cm abaixo da prega do glúteo [secundário] | Em pé, peso nas duas pernas |
 | Coxa medial | Meio entre o quadril (trocantério) e o joelho (tibial lateral) [secundário] | Em pé, peso nas duas pernas |
 | Panturrilha | Maior volta da perna [secundário] | Em pé, peso nas duas pernas, sem apertar a pele |
@@ -129,10 +164,13 @@ Jean (Q-130).
 - **Fita com mola (Gulick):** a mola dá a mesma tensão toda vez. Só achei a afirmação dos fabricantes, sem estudo que
   compare com a fita comum [secundário].
 - **Erro técnico de medida (ETM):** é o índice de precisão usado na antropometria; a ISAK o usa no credenciamento
-  [secundário]. As metas da ISAK que lembro (cerca de 1% para perímetros e 5% a 7,5% para dobras, conforme o nível)
-  **não foram achadas** nesta sessão [não confirmado]. O erro aceitável depende da idade e da população medida
+  [secundário]. Metas de erro técnico da ISAK para o credenciamento: nível 1, até 7,5% nas dobras e 1,5% nas outras
+  medidas; níveis 2 e 3, até 5% nas dobras e 1% nas outras [secundário, citado das orientações da ISAK em
+  [Ryan-Stewart 2022, Appl Sci](https://eprints.soton.ac.uk/497486/1/applsci-12-03056.pdf)]. O erro aceitável depende da idade e da população medida
   [secundário]. ([Ulijaszek e Kerr, Br J Nutr 1999](https://www.cambridge.org/core/journals/british-journal-of-nutrition/article/div-classtitleanthropometric-measurement-error-and-the-assessment-of-nutritional-statusdiv/402C85D95FBDB910A21ED28874775BC2))
-- O avaliador mede cada ponto duas vezes e, se diferem demais, a terceira; usa a média ou a mediana [não confirmado].
+- O avaliador mede cada ponto duas vezes, do lado direito; se diferem mais de 5% (dobras) ou 1% (outras medidas),
+  faz a terceira; usa a média (duas) ou a mediana (três) [secundário, protocolo ISAK descrito em
+  [Appl Sci 2022, PMC9144069](https://pmc.ncbi.nlm.nih.gov/articles/PMC9144069)].
 
 ### Opinião: o guia de medir sozinho
 
@@ -140,13 +178,13 @@ Jean (Q-130).
 2. **Mesma fita:** de costura, que não estica; de preferência sempre a mesma. Fita com mola ajuda, mas não é preciso.
 3. **A fita:** direto na pele, paralela ao chão (conferir no espelho), encostada em toda a volta sem afundar a pele.
 4. **Postura e respiração:** em pé, pés juntos, barriga solta; ler no fim de uma expiração normal.
-5. **Lado:** sempre o mesmo (o direito, como na ISAK [não confirmado], ou o escolhido pela pessoa e guardado).
+5. **Lado:** sempre o mesmo (o direito, como na ISAK [secundário], ou o escolhido pela pessoa e guardado).
 6. **Duas medidas:** medir duas vezes; se diferirem mais de 1 cm, medir a terceira. Vale a média.
 7. **Anotar o ponto:** "ponto médio" ou "umbigo"; "relaxado" ou "contraído".
 
 **Quanto se espera de erro (opinião, montada com os fatos acima):** com o guia, a cintura medida pela pessoa deve
 repetir dentro de cerca de 1 a 2 cm; o profissional treinado erra menos, perto de 1% da medida (cerca de 1 cm numa
-cintura de 90 cm) [não confirmado]. O pescoço é o mais difícil de medir sozinho.
+cintura de 90 cm) [secundário: é a meta da ISAK para os níveis 2 e 3]. O pescoço é o mais difícil de medir sozinho.
 
 ### O que isso muda no Boora
 
@@ -165,19 +203,29 @@ quando ela é feita. O app pede duas leituras e guarda a média. Cada medida gua
 - A meta-análise de Ashwell (2012, mais de 300 mil adultos) achou a cintura pela altura melhor que o IMC e a cintura
   sozinha para risco cardiometabólico (já em [ciencia.md](ciencia.md), seção 9) [confirmado].
 - **Cintura sozinha:** cortes de 94 e 102 cm (homens) e 80 e 88 cm (mulheres) aparecem em várias diretrizes (IDF,
-  ATP III) [secundário]. O relatório da OMS de 2008 sobre cintura e cintura pelo quadril existe, mas os números não
-  foram conferidos nele [não confirmado]. ([OMS, relatório](https://who.int/publications/i/item/9789241501491))
-- **Cintura pelo quadril:** 0,90 ou mais (homens) e 0,85 ou mais (mulheres) [secundário]. Precisa de duas medidas,
+  ATP III) [secundário]. O relatório da OMS de 2008 traz os mesmos números (tabela A1): acima de 94/80 cm, risco
+  aumentado; acima de 102/88 cm, risco muito aumentado [confirmado, p. 34 do PDF]. **Atenção:** a própria OMS diz
+  que esses cortes eram um exemplo (população europeia) e "não recomendações da OMS". ABESO 2016: 94/80 cm pela
+  IDF e 102/88 cm pelo ATP III [confirmado, p. 17 e 18]. ([OMS, relatório](https://who.int/publications/i/item/9789241501491);
+  [PDF](https://iris.who.int/bitstreams/ca408ade-05c9-4b7c-8967-6ee5b5e0ccd8/download))
+- **Cintura pelo quadril:** 0,90 ou mais (homens) e 0,85 ou mais (mulheres), risco muito aumentado [confirmado,
+  OMS 2008, tabela A1, p. 34 do PDF]. Precisa de duas medidas,
   e o quadril muda com músculo do glúteo.
 
 ### Fato: composição
 
 - **Fórmula da Marinha** (pescoço, cintura, altura; e quadril nas mulheres): erro de 3,5 a 4,0 pontos contra pesagem
   hidrostática, e de 3,4 a 4,1 contra DEXA; ruim para mudanças de poucas semanas ([ciencia.md](ciencia.md), seção 9)
-  [confirmado]. Os coeficientes ainda estão sem conferência.
-- Na Marinha, o homem mede o abdômen **no umbigo**, e a mulher, a cintura na parte **mais fina** [não confirmado].
-- O **Exército dos EUA** (Diretiva 2023-11) trocou o método de várias fitas por uma só medida no umbigo, com sexo,
-  idade e peso (sem altura). Um estudo interno com 2.690 soldados achou 35% de resultados errados no método antigo
+  [confirmado]. Coeficientes conferidos em 20/11/2026 (em polegadas, a forma oficial do DoD; ver
+  [ciencia.md](ciencia.md), seção 9) [confirmado em artigos do Exército que reproduzem a DoDI 1308.3].
+- Na Marinha (e no Exército até 2023), o homem mede o abdômen **no umbigo**, e a mulher, a cintura na parte **mais
+  fina** e o quadril na parte mais larga dos glúteos [confirmado, Foulis 2023, que segue a AR 600-9].
+  ([Foulis 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10282178))
+- O **Exército dos EUA** (Diretiva 2023-11) trocou o método de várias fitas por uma só medida no umbigo, com sexo e
+  peso (sem altura; a idade não entra na equação). Equação (ALARACT 053/2024), peso em libras e abdômen em
+  polegadas: homens, %G = −26,97 − 0,12 × peso + 1,99 × abdômen; mulheres, %G = −9,15 − 0,015 × peso + 1,27 ×
+  abdômen [confirmado, reproduzida por Potter e Friedl 2025, Mil Med]. ([Potter e Friedl 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12208061);
+  estudo de origem: [Taylor 2024, Obes Sci Pract](https://pubmed.ncbi.nlm.nih.gov/38646612/)) Um estudo interno com 2.690 soldados achou 35% de resultados errados no método antigo
   [confirmado no site do Exército]. A equação nova não foi conferida. ([Exército, 2023](https://www.army.mil/article/267486/army_publishes_new_body_fat_assessment_guidance))
 
 ### Fato: hipertrofia
@@ -259,8 +307,10 @@ Decisões do Jean (Q-134, Q-135).
   suprailíaca e coxa) ou 3 (peitoral, abdominal e coxa). Correlação acima de 0,90 com a densidade medida; erro
   padrão de cerca de 0,0073 a 0,0078 g/mL [confirmado no resumo; as fontes divergem um pouco no número].
   ([PubMed 14748950](https://pubmed.ncbi.nlm.nih.gov/14748950/))
-- **Jackson, Pollock e Ward (1980, mulheres):** 7 dobras, ou 3 (tríceps, suprailíaca e coxa) [secundário]. O erro
-  padrão das mulheres não foi achado [não confirmado].
+- **Jackson, Pollock e Ward (1980, mulheres):** 7 dobras, ou 3 (tríceps, suprailíaca e coxa) [secundário]. 249
+  mulheres de 18 a 55 anos, pesagem embaixo da água; correlação de 0,842 a 0,867 e erro padrão de 3,6 a 3,8 pontos
+  de gordura; na validação (82 mulheres), 3,7 a 4,0 pontos; cuidado acima de 40 anos [confirmado no resumo].
+  ([PubMed 7402053](https://pubmed.ncbi.nlm.nih.gov/7402053/))
 - **Durnin e Womersley (1974):** 4 dobras (bíceps, tríceps, subescapular, suprailíaca), 481 pessoas de 16 a 72 anos,
   pesagem embaixo da água; 12 equações por sexo e faixa de idade [confirmado]. Num estudo com modelo de 4 compartimentos,
   as equações subestimaram a gordura [secundário]. ([Br J Nutr 1974](https://www.cambridge.org/core/product/DAC8BA25856FCEB30E22F60E0AF80D07))
@@ -457,7 +507,9 @@ Cada medida guarda data e hora, ponto, lado, as leituras e a média (opção: um
 - Automedição: Barrios 2016 https://www.pubmed.gov/27145829/ ; Reidpath 2013 https://link.springer.com/content/pdf/10.1186/1475-2891-12-135.pdf ; Chan 2018 https://pmc.ncbi.nlm.nih.gov/articles/PMC5863965
 - ABESO (sínteses): https://portal.afya.com.br/endocrinologia/diagnostico-estadiamento-e-manejo-da-obesidade-sintese-de-recomendacoes-atuais ; 2026: https://portal.afya.com.br/endocrinologia-e-metabologia/diretriz-abeso-2026-estamos-finalmente-tratando-a-obesidade-como-doenca-cronica
 - Exército dos EUA (2023): https://www.army.mil/article/267486/army_publishes_new_body_fat_assessment_guidance ; https://www.army.mil/article/273959/evolving_body_composition_standards_in_the_u_s_army_a_science_informed_approach
-- Marinha, Hodgdon e Beckett 1984 (DTIC): https://apps.dtic.mil/sti/pdfs/ADA143890.pdf
+- Marinha, Hodgdon e Beckett 1984 (DTIC): https://apps.dtic.mil/sti/pdfs/ADA143890.pdf ; equações e pontos (AR 600-9), Foulis 2023: https://pmc.ncbi.nlm.nih.gov/articles/PMC10282178 ; DoDI 1308.3 e equação do Exército de 2023, Potter e Friedl 2025: https://pmc.ncbi.nlm.nih.gov/articles/PMC12208061 ; Taylor 2024: https://pubmed.ncbi.nlm.nih.gov/38646612/
+- OMS 2008, PDF: https://iris.who.int/bitstreams/ca408ade-05c9-4b7c-8967-6ee5b5e0ccd8/download ; ABESO, Diretrizes 2016: https://abeso.org.br/wp-content/uploads/2019/12/Diretrizes-Download-Diretrizes-Brasileiras-de-Obesidade-2016.pdf
+- Metas de erro da ISAK: https://eprints.soton.ac.uk/497486/1/applsci-12-03056.pdf ; protocolo ISAK descrito: https://pmc.ncbi.nlm.nih.gov/articles/PMC9144069 ; Jackson, Pollock e Ward 1980: https://pubmed.ncbi.nlm.nih.gov/7402053/
 - Hipertrofia: Gentil 2020 https://pubmed.ncbi.nlm.nih.gov/33426361/ ; Keskin e Tokat 2023 https://dergipark.org.tr/en/download/article-file/3217708
 - Bioimpedância: NIH 1994 https://webarchive.library.unt.edu/eot2008/20080916004850/http:/consensus.nih.gov/1994/1994BioelectricImpedanceBodyta015PDF.pdf ; aparelhos de consumo https://pubmed.ncbi.nlm.nih.gov/20054195/ ; BIA e DEXA https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9657485/
 - Fabricantes e preparo: InBody https://inbodyusa.com/general/result-sheet/ ; Garnet Health https://www.garnethealth.org/sites/default/files/2024-06/InBody_Testing_Guidelines.pdf ; Jyväskylä https://infrabooking.jyu.fi/kokvar/tilakuvat/jyuinfra/250214093431_resultsheetinterpretation.pdf ; Tanita https://www.manualslib.com/manual/1517287/Tanita-Sc-240.html?page=2 ; Omron https://www.omronhealthcare-ap.com/ap/faqs/weight-management
@@ -466,9 +518,7 @@ Cada medida guarda data e hora, ponto, lado, as leituras e a média (opção: um
 - Foto: fotografia clínica https://pmc.ncbi.nlm.nih.gov/articles/PMC9138934 ; protocolo de estudo https://cdn.clinicaltrials.gov/large-docs/28/NCT02748928/Prot_SAP_000.pdf ; apps e transtorno alimentar, Body Image 2025 https://pubmed.ncbi.nlm.nih.gov/39671845/
 - Adolescentes: SISVAN, RESS 2024 https://scielosp.org/article/ress/2024.v33/e20231479 ; cintura pela altura (Coventry) https://pureportal.coventry.ac.uk/en/publications/nices-waist-to-height-ratio-guidelines-to-have-a-waistlt05-of-you/
 
-**Não confirmados:** detalhes dos pontos ISAK (pescoço, braço, antebraço); metas de erro técnico da ISAK; cortes da
-OMS de 2008 para cintura e cintura pelo quadril; ponto da cintura na ABESO; equação do Exército de 2023; erro
-padrão das dobras em mulheres; artigo original de Petroski; dose do DEXA; resoluções do CFN e do CONFEF sobre quem
+**Não confirmados:** detalhes dos pontos ISAK (pescoço, braço, antebraço); artigo original de Petroski; dose do DEXA; resoluções do CFN e do CONFEF sobre quem
 faz a avaliação.
 
 ---
