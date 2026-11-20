@@ -1,6 +1,6 @@
 # Arquitetura (rascunho)
 
-Escrito em 19/11/2026. **Só o rascunho, nada implementado.** Serve para ver se o esqueleto cabe na infraestrutura
+Escrito em 19/11/2026. Atualizado em 20/11/2026 (frente profissional). **Só o rascunho, nada implementado.** Serve para ver se o esqueleto cabe na infraestrutura
 decidida (DEC-003: Dokploy na VPS da Hostinger, com n8n, Postgres e Adminer) e na ligação com o GitHub (DEC-005) e para a Fase 3 começar com um mapa. As escolhas técnicas vêm de
 [tecnico.md](../pesquisa/tecnico.md); os nomes dos dados, de [dados.md](dados.md).
 
@@ -21,6 +21,8 @@ flowchart LR
     subgraph GH["GitHub: boora-sistema"]
         CP["Action: Cópia diária do n8n"]
         PB["Action: Publicar no banco e no n8n"]
+        KB["conhecimento/<br/>(protocolos, DEC-051)"]
+        RC["Action: Rodar os cenários<br/>(PR que muda conhecimento/)"]
     end
 
     IA["OpenAI<br/>(texto e visão, DEC-016)"]
@@ -47,6 +49,10 @@ flowchart LR
     ADM -- "sessão do Jean" --> API
     CP -- "lê os workflows pela API<br/>e grava em n8n/" --> N
     PB -- "no Merge: publica workflows<br/>e manda os sql/ ao 00" --> N
+    KB -.-> PB
+    PB -- "no Merge: manda conhecimento/<br/>ao 04" --> N
+    KB -.-> RC
+    RC -- "antes do Merge: cenários<br/>pelo 78 (DEC-067)" --> N
 ```
 
 - **Infraestrutura (DEC-003):** um projeto do Boora no Dokploy da VPS do Jean na Hostinger, com o n8n, o Postgres e o
@@ -60,9 +66,59 @@ flowchart LR
 - Entrada por código de 6 dígitos no e-mail; sessão por token guardado no app, só com o hash no banco.
 - **Todo webhook começa pelo mesmo subworkflow porteiro (workflow 03)**, que valida a sessão. Nenhum workflow confia em dado do
   pedido para saber quem é a pessoa.
-- **A foto do prato não é guardada** (proposta; questão aberta em [dados.md](dados.md)): o app reduz a foto, o n8n
-  manda para a IA, grava os itens e descarta a imagem.
+- **A foto do prato não é guardada** (DEC-029): o app reduz a foto, o n8n manda para a IA, grava os itens e descarta a
+  imagem. O mesmo vale para o laudo de exame e a foto do relatório de bioimpedância: apagados depois que a pessoa
+  confirma os números (DEC-065, DEC-066).
+- **A base técnica** fica em `conhecimento/` e chega ao banco pelo workflow 04; a Dani busca nela pelo workflow 24
+  (seção "A base técnica", abaixo).
 - Chaves (IA, e-mail, push) só nas credenciais do n8n. Nada no repositório `boora`.
+
+## A base técnica (DEC-051, DEC-053)
+
+Os protocolos de nutrição e de treino e o catálogo de exercícios ficam em arquivos na pasta `conhecimento/` deste
+repositório, cada um com o cabeçalho de `id`, versão, para quem vale, regras, fontes, `estado` (rascunho, em revisão,
+aprovado), `aprovado_por` e `aprovado_em` (DEC-051).
+
+```mermaid
+flowchart LR
+    PR["PR que muda conhecimento/<br/>(o CRN ou o CREF assina o cabeçalho)"]
+    RC["Action: Rodar os cenários<br/>workflow 78"]
+    M["Merge do Jean"]
+    PB["Action: Publicar no banco e no n8n"]
+    W04["04 - Publicar conhecimento"]
+    T[("protocolos<br/>trechos_protocolo<br/>exercicios")]
+    MO["Motor<br/>(34, 40, 44, 61)"]
+    W24["24 - Base<br/>(busca da Dani)"]
+    AD["Área do administrador<br/>(Protocolos, 78)"]
+
+    PR --> RC --> M --> PB --> W04 --> T
+    T -- "só estado: aprovado" --> MO
+    T -- "só estado: aprovado" --> W24
+    T -- "tudo, com o estado" --> AD
+```
+
+- **Onde fica:** os arquivos de `conhecimento/` são a fonte; o banco guarda a cópia publicada. Nada se edita no banco
+  nem na área do administrador. Aprovar é um PR que muda o `estado` e assina o cabeçalho.
+- **Antes do Merge (DEC-067):** toda mudança de protocolo roda os cenários de `cenarios.md`. A Action "Rodar os
+  cenários" chama o workflow 78, que gera as amostras com a versão nova e diz se cada cenário passou. Cenário que não
+  passa segura o Merge.
+- **No Merge:** a Action "Publicar no banco e no n8n" manda os arquivos de `conhecimento/` que mudaram ao workflow 04,
+  com o mesmo token e a mesma prova do GitHub (OIDC) do workflow 00. O 04 grava `protocolos`, `trechos_protocolo` (os
+  pedaços para a busca) e `exercicios` (o catálogo, com `padrao_movimento` e `regiao_carga`, DEC-059).
+- **Só `estado: aprovado` vale.** O motor e a busca da Dani leem só a versão aprovada mais nova. O rascunho e o "em
+  revisão" ficam guardados para o administrador ver. Sem protocolo aprovado para um assunto, o motor usa as fórmulas
+  de [motor.md](motor.md) (o protocolo "rascunho", como hoje) e a Dani usa as regras fixas e indica o profissional
+  (DEC-053).
+- **O registro do número:** cada meta, plano, proposta e `historico_metas` grava `protocolo_usado` (id e versão), para
+  "Por que este número" e para auditar.
+- **A busca da Dani (workflow 24):** a busca de texto do Postgres (em português) nos `trechos_protocolo` aprovados,
+  filtrada pela faixa da pessoa (adulto ou 14 a 17) e pelo estado do Modo profissional. Vetores (pgvector) são
+  opcionais: entram só se a busca de texto não achar bem os trechos, sem mudar o resto. A busca não manda nada à IA;
+  quem chama (20, 22, 23, 50) põe os trechos no contexto.
+- **O Modo profissional (DEC-052):** a chave fica em `admin_chaves` (`modo_profissional`). O motor e o 24 leem a chave
+  e o estado do protocolo de cada item: o item só existe com a chave ligada **e** o protocolo aprovado.
+- **Os limites fixos ficam por cima** (DEC-051): a conferência de segurança (workflow 21) roda depois do protocolo e
+  corta o que passar dos limites e das regras de 14 a 17.
 
 ## Faixas de número dos workflows (DEC-030)
 
@@ -70,13 +126,13 @@ Nome `NN - Área - Nome`, arquivo com o mesmo nome (ver o `CLAUDE.md`).
 
 | Faixa | Área |
 | --- | --- |
-| 00–09 | Sistema (aplicar SQL, erros, limpeza, porteiro) |
+| 00–09 | Sistema (aplicar SQL, erros, limpeza, porteiro, publicar o conhecimento) |
 | 10–19 | Conta (entrada, sessão, consentimento, exclusão) |
-| 20–29 | Personal (conversa, contexto, memória, propostas, segurança) |
-| 30–39 | Comida (refeição, foto, código, água, metas) |
-| 40–49 | Treino (planos, sessões, atividades, integrações) |
+| 20–29 | Personal (conversa, contexto, memória, propostas, segurança, base) |
+| 30–39 | Comida (refeição, foto, código, água, metas, ideias, nutrientes) |
+| 40–49 | Treino (planos, sessões, atividades, integrações, ciclo) |
 | 50–59 | Avisos (agenda, envio, resumo da semana) |
-| 60–69 | Evolução (peso, tendência, ajuste da semana) |
+| 60–69 | Evolução (peso, tendência, ajuste da semana, medidas, exames, retorno do mês) |
 | 70–79 | Assinatura e administrador |
 
 ## Workflows (rascunho)
@@ -87,37 +143,46 @@ Nome `NN - Área - Nome`, arquivo com o mesmo nome (ver o `CLAUDE.md`).
 | 01 | `01 - Sistema - Falhas` | Erro em qualquer workflow | Registra o tipo do erro (sem dados de saúde) na tabela `falhas`; o aviso aparece **só** na área do administrador (DEC-018) |
 | 02 | `02 - Sistema - Limpeza` | Todo dia, de madrugada | Apaga sessões vencidas, códigos usados e os dados das contas excluídas depois dos 7 dias para desfazer (DEC-030) |
 | 03 | `03 - Sistema - Porteiro` | Chamado por todos os webhooks do app | Valida o token, devolve a pessoa ou recusa |
+| 04 | `04 - Sistema - Publicar conhecimento` | Webhook, chamado só pela Action "Publicar no banco e no n8n" quando `conhecimento/` muda | Confere o token e a prova do GitHub, como o 00; grava `protocolos`, `trechos_protocolo` e `exercicios`; só `estado: aprovado` passa a valer para o motor e para o 24; o rascunho fica guardado para o administrador ver (DEC-051) |
 | 10 | `10 - Conta - Entrar` | Webhook | Manda o código por e-mail; confere o código; cria a sessão |
-| 11 | `11 - Conta - Começo` | Webhook | Recebe as respostas do começo ([entrada.md](entrada.md)), grava perfil, corpo, objetivo, triagem e consentimento |
+| 11 | `11 - Conta - Começo` | Webhook | Recebe as respostas do começo ([entrada.md](entrada.md)), grava perfil, corpo, objetivo, triagem e consentimento. **Muda (DEC-061):** a experiência por modalidade com o `maior_treino_recente`, o `local_treino`, a triagem própria com os dois itens a mais e o passo "Antes do déficit" (`condicoes_saude`, `medicamentos_relevantes`, `historico_ta`) |
 | 12 | `12 - Conta - Consentimentos` | Webhook | Dá ou retira um consentimento, com a versão do texto |
 | 13 | `13 - Conta - Meus dados` | Webhook | Monta o arquivo com todos os dados da pessoa (direito de acesso e portabilidade) |
 | 14 | `14 - Conta - Excluir` | Webhook | Bloqueia a conta, agenda a exclusão, manda o e-mail |
 | 15 | `15 - Conta - Responsável` | Webhook | De 14 a 17 anos (DEC-012, DEC-035): manda o convite ao responsável, confirma o vínculo e a conferência da idade, guarda os consentimentos e as configurações que ele controla, e abre a conta do adolescente; avisa os dois aos 18 anos |
-| 20 | `20 - Personal - Conversa` | Webhook | Monta o contexto ([ia.md](ia.md)), chama a IA, passa a resposta pela segurança, grava a mensagem, a memória e a proposta |
-| 21 | `21 - Personal - Segurança` | Chamado pelo 20, 22, 30 e 41 | A conferência de segurança de [motor.md](motor.md): limites, alertas, palavras de risco |
-| 22 | `22 - Personal - Aplicar proposta` | Webhook | Aplica ou recusa uma proposta; grava `historico_metas` |
-| 23 | `23 - Personal - Hoje` | Webhook | Devolve o Início: plano do dia, metas, consumo, a mensagem do dia, o que espera a pessoa |
+| 20 | `20 - Personal - Conversa` | Webhook | Monta o contexto ([ia.md](ia.md)), com a "Base" do 24 (os trechos do assunto e o estado do Modo profissional, DEC-053), chama a IA, passa a resposta pela segurança, grava a mensagem, a memória e a proposta |
+| 21 | `21 - Personal - Segurança` | Chamado pelo 20, 22, 30, 34, 41, 61 e 65 | A conferência de segurança de [motor.md](motor.md): limites, alertas, palavras de risco. Roda **depois** do protocolo. **Muda:** energia disponível baixa (DEC-055), suplemento acima do teto (DEC-056), valor crítico de exame (DEC-065), IMC por idade de 14 a 17 (DEC-066) e exame fora da faixa não crítico (DEC-065) |
+| 22 | `22 - Personal - Aplicar proposta` | Webhook | Aplica ou recusa uma proposta; grava `historico_metas` com o `protocolo_usado` |
+| 23 | `23 - Personal - Hoje` | Webhook | Devolve o Início: plano do dia, metas, consumo, a mensagem do dia, o que espera a pessoa. De 14 a 17, sem calorias (DEC-063); na gestação fora do Modo profissional, sem meta de calorias (DEC-054) |
+| 24 | `24 - Personal - Base` | Chamado pelo 20, 22, 23 e 50 | Busca nos `trechos_protocolo` dos protocolos aprovados (busca de texto do Postgres; pgvector opcional), pela faixa da pessoa e pelo Modo profissional, e devolve os trechos com o id e a versão do protocolo (DEC-053) |
 | 30 | `30 - Comida - Registrar` | Webhook | Grava uma refeição (busca, repetir, texto) e recalcula o dia |
 | 31 | `31 - Comida - Foto` | Webhook | Manda a foto à IA de visão, converte os itens pela base, devolve o que foi entendido |
 | 32 | `32 - Comida - Código de barras` | Webhook | Procura o produto na base própria e no Open Food Facts |
 | 33 | `33 - Comida - Água` | Webhook | Grava um registro de água |
-| 34 | `34 - Comida - Metas` | Chamado e webhook | Calcula gasto e metas do dia (fórmulas de [motor.md](motor.md)); recebe mudança de meta |
-| 40 | `40 - Treino - Plano` | Chamado e webhook | Monta ou ajusta os planos (IA dentro de regras) |
+| 34 | `34 - Comida - Metas` | Chamado e webhook | Calcula gasto e metas do dia; recebe mudança de meta. **Muda:** pelos protocolos aprovados (as fórmulas de [motor.md](motor.md) sem protocolo), grava o `protocolo_usado`; gestação e lactação sem meta de calorias fora do Modo profissional (DEC-054); doença renal sem meta de proteína (DEC-056); devolve "Por que este número" (a conta, os dados, o protocolo e a última mudança, DEC-063) |
+| 35 | `35 - Comida - Ideias` | Chamado e webhook | Monta as ideias de refeição do dia por grupos e por horário, com trocas da mesma família, respeitando `restricoes`, `escolhas_alimentares` e `nao_gosta`; no Modo profissional, o plano de refeições com substituições e a proteína por refeição (DEC-052, DEC-063) |
+| 36 | `36 - Comida - Nutrientes` | Chamado e webhook | Os grupos da semana (`grupos_semana`) e o sódio pela lupa; no Modo profissional, os miligramas com faixa (`nutrientes_semana`); com exame, o lado a lado (DEC-064, DEC-065) |
+| 40 | `40 - Treino - Plano` | Chamado e webhook | Monta ou ajusta os planos (IA dentro de regras). **Muda:** pelos protocolos aprovados e o catálogo; usa `local_treino` e `maior_treino_recente`; corrida até 21 km, maratona e ultra só no Modo profissional; de 14 a 17, o longão sobe no máximo 5% (DEC-059, DEC-061) |
 | 41 | `41 - Treino - Sessão` | Webhook | Grava séries e sessões; devolve a carga sugerida |
 | 42 | `42 - Treino - Atividade` | Webhook | Grava corrida, caminhada e bike; calcula o gasto |
 | 43 | `43 - Treino - Integrações` | Webhook (Strava, Atalhos) | Recebe atividades, passos e peso de fora (Strava, Atalhos do iPhone) |
-| 50 | `50 - Avisos - Agenda` | A cada 15 minutos | Vê quem tem gatilho agora ([ia.md](ia.md), seção 3), respeita limites e silêncio, gera o texto e manda para o 51 |
+| 44 | `44 - Treino - Ciclo` | Chamado (pelo 40, 41, 42 e 61) e webhook | A fase do ciclo (`fase_treino`), a próxima semana leve (deload por calendário e por sinais), a carga da sessão (esforço × minutos) e a da semana, as séries por músculo contra a faixa (DEC-059, DEC-063) |
+| 50 | `50 - Avisos - Agenda` | A cada 15 minutos | Vê quem tem gatilho agora ([ia.md](ia.md), seção 3), respeita limites e silêncio (21h às 8h até os horários serem confirmados, DEC-062), gera o texto com os trechos do 24 e manda para o 51 |
 | 51 | `51 - Avisos - Enviar` | Chamado | Manda pelo canal da pessoa (Web Push ou e-mail) e grava o `aviso_enviado`. Web Push exige assinar com chaves VAPID e cifrar o conteúdo; a RXSync já faz isso no n8n (`central_push`, `painel_push` e `scripts/vapid_teste.mjs` no `rxsync-sistema`) |
 | 52 | `52 - Avisos - Inscrição` | Webhook | Grava ou apaga a inscrição de Web Push do aparelho |
-| 60 | `60 - Evolução - Peso` | Webhook | Grava pesagens e medidas; recalcula a tendência e a gordura estimada |
-| 61 | `61 - Evolução - Semana` | Domingo à tarde | Ajuste da semana ([motor.md](motor.md), seção 7): gasto real, aderência, resumo e propostas |
+| 60 | `60 - Evolução - Peso` | Webhook | Grava pesagens e a cintura; recalcula a tendência, a cintura pela altura e a gordura estimada (as outras medidas ficam no 64) |
+| 61 | `61 - Evolução - Semana` | Domingo à tarde | Ajuste da semana ([motor.md](motor.md), seção 7): gasto real, aderência, resumo e propostas. **Muda:** os dias incompletos ficam fora do gasto real (DEC-062); calcula a energia disponível e chama o 21 (DEC-055) |
 | 62 | `62 - Evolução - Dados` | Webhook | Devolve os números da seção Evolução |
 | 63 | `63 - Evolução - Clima` | Todo dia, de manhã | Busca o clima das cidades das pessoas |
+| 64 | `64 - Evolução - Medidas` | Webhook | Grava as medidas do corpo e os testes (`teste_fisico`); lê a foto do relatório de bioimpedância pela IA, devolve os números para a pessoa conferir, grava o confirmado e apaga a foto; de 14 a 17, só a altura e o IMC por idade interno (DEC-063, DEC-066) |
+| 65 | `65 - Evolução - Exames` | Webhook | Lê o laudo (do PDF, o texto sem IA de visão, e só as linhas de resultado vão à IA; da foto, só a tabela), devolve para a pessoa conferir, grava o confirmado, apaga o arquivo e chama o 21 para os valores críticos; de 14 a 17, só o responsável envia (DEC-065) |
+| 66 | `66 - Evolução - Retorno do mês` | Todo mês e webhook | O retorno do mês (começo e fim do mês, o que foi difícil, o que muda), a proposta do mês e o relatório para o profissional, que a pessoa escolhe e baixa (DEC-063) |
 | 70 | `70 - Assinatura - Cobrança` | Webhook (app e Asaas) | Cria o cliente e a assinatura no Asaas (o CPF passa direto, sem ficar no banco), devolve o link de pagamento, troca de plano e de forma, cancela; recebe os avisos do Asaas (`/asaas`, com o token do webhook conferido e cada evento tratado uma vez só) e muda o estado da assinatura ([assinatura.md](assinatura.md)) |
 | 71 | `71 - Assinatura - Rotina diária` | Todo dia, de manhã | Fim do teste (avisos dos dias 5 e 7, pausa no dia 8), atraso (aviso e pausa no dia 8), aviso ao responsável de 14 a 17, e-mails 30 e 7 dias antes de apagar uma conta pausada, e a exclusão depois de 90 dias pausada |
 | 75 | `75 - Admin - Entrada` | Webhook | Senha, código no e-mail, lembrança do aparelho, sessão e bloqueio do administrador ([administrador.md](administrador.md)) |
-| 76 | `76 - Admin - Telas e ações` | Webhook | Lê as telas do administrador e faz as ações, com o nível de confirmação e o registro; nunca devolve conteúdo de saúde |
-| 77 | `77 - Admin - Custo de IA` | Todo dia, de madrugada | Soma os tokens de cada chamada à IA (`uso_ia`, gravada pelo 20, 31, 50 e 61) vezes o preço do modelo (`precos_ia`) |
+| 76 | `76 - Admin - Telas e ações` | Webhook | Lê as telas do administrador e faz as ações, com o nível de confirmação e o registro; nunca devolve conteúdo de saúde. **Muda:** a chave Modo profissional, de nível 3, com a conta dos itens com e sem protocolo aprovado (DEC-052) |
+| 77 | `77 - Admin - Custo de IA` | Todo dia, de madrugada | Soma os tokens de cada chamada à IA (`uso_ia`, gravada pelo 20, 31, 50, 61, 64, 65 e 66) vezes o preço do modelo (`precos_ia`) |
+| 78 | `78 - Admin - Protocolos` | Webhook (chamado pela Action "Rodar os cenários" e pelo 76) | O estado, as versões, quem aprovou e o histórico dos protocolos; roda os cenários de `cenarios.md` com uma versão e grava as amostras (`amostras_plano`), nunca de pessoas (DEC-067) |
 
 ## Tabelas (rascunho)
 
@@ -128,16 +193,18 @@ restrito.
 | Grupo | Tabelas |
 | --- | --- |
 | Conta | `pessoas` (perfil comum, com a `faixa_etaria`), `responsaveis` (a conta do responsável), `vinculos` (adolescente, responsável, estado, consentimentos e configurações), `afericoes_idade`, `sessoes`, `codigos_entrada`, `consentimentos`, `exclusoes` |
-| Corpo e saúde | `corpo` (altura, `sexo_calculo`), `pesagens`, `medidas`, `saude` (triagem, gestação, condições, remédios), `lesoes`, `alertas_seguranca` |
-| Objetivos e metas | `objetivos`, `metas_dia`, `historico_metas` |
+| Corpo e saúde | `corpo` (altura, `sexo_calculo`), `pesagens`, `medidas` (as medidas da fita, com o lado, DEC-066), `bioimpedancias` (só os números confirmados; a foto não fica), `testes_fisicos` (DEC-063), `saude` (triagem, gestação, condições, remédios, `historico_ta`, `historico_peso`, suplementos com dose), `lesoes`, `alertas_seguranca` |
+| Exames | `exames` (data da coleta, laboratório, quem enviou; o arquivo não fica), `resultados_exame` (marcador, valor, unidade, faixa do laudo, confirmado, crítico) (DEC-065) |
+| Objetivos e metas | `objetivos`, `metas_dia`, `historico_metas` (as duas com o `protocolo_usado`) |
 | Comida | `refeicoes`, `itens_refeicao`, `alimentos` (TACO, Open Food Facts, próprios), `preferencias_comida` |
 | Água e sal | `registros_agua`, `clima_dia` |
-| Treino | `exercicios` (catálogo), `planos`, `planos_itens`, `sessoes_treino`, `series`, `atividades` |
+| Treino | `exercicios` (catálogo, gravado pelo 04, com `padrao_movimento` e `regiao_carga`), `planos` (com a `fase_treino` e o `protocolo_usado`), `planos_itens`, `sessoes_treino` (com a carga da sessão), `series`, `atividades` |
 | Sono | `registros_dia` (sono, disposição, dor) |
 | Personal | `mensagens`, `memoria`, `propostas` |
 | Avisos | `inscricoes_push`, `avisos_enviados`, `preferencias_avisos` |
 | Assinatura | `assinaturas` (plano, estado, datas, forma, quem paga, códigos do Asaas), `pagamentos`, `asaas_eventos_vistos` (cada aviso do Asaas tratado uma vez só) |
-| Administrador | `admin_acesso`, `admin_sessoes`, `admin_lembrancas`, `admin_registro`, `admin_chaves`, `falhas`, `uso_ia`, `precos_ia` |
+| Administrador | `admin_acesso`, `admin_sessoes`, `admin_lembrancas`, `admin_registro`, `admin_chaves` (com `modo_profissional`: ligada ou não, quem ligou, quando), `falhas`, `uso_ia`, `precos_ia` |
+| Base técnica | `protocolos` (id, versão, área, para quem vale, regras, fontes, estado, `aprovado_por`, `aprovado_em`), `trechos_protocolo` (os pedaços para a busca, com o índice de texto), `amostras_plano` (os planos dos cenários, nunca de pessoas) (DEC-051, DEC-067) |
 | Sistema | `estado_workflows`, `textos_fixos` (as mensagens de segurança, com versão), `sql_aplicados` (o que o workflow 00 já aplicou, com o resumo de cada arquivo) |
 
 O SQL vai em arquivos numerados (`sql/001_...`), um por grupo, na Fase 3.
@@ -157,16 +224,25 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
 | `POST /refeicao`, `POST /refeicao/foto`, `GET /produto/:codigo` | 30, 31, 32 | Registrar comida |
 | `POST /agua` | 33 | "+ água" |
 | `POST /meta` | 34 | Mudar uma meta |
+| `GET /por-que/:numero` | 34 | "Por que este número" (PQ), de qualquer número |
+| `GET /comida/ideias` | 35 | Ideias de refeição do dia (C9); "Registrar esta" vai pelo `POST /refeicao` |
+| `GET /comida/nutrientes` | 36 | Nutrientes da semana (C10) |
 | `GET /treino/hoje`, `POST /treino/serie`, `POST /treino/fim` | 40, 41 | Treino |
+| `GET /treino/ciclo` | 44 | O ciclo do treino (T10) |
 | `POST /atividade` | 42 | Corrida, caminhada, bike |
 | `POST /peso`, `GET /evolucao` | 60, 62 | Evolução |
+| `POST /medidas`, `POST /medidas/bioimpedancia`, `POST /medidas/bioimpedancia/confirmar`, `POST /teste` | 64 | Medidas do corpo (E6, E6a) e testes (E9) |
+| `POST /exame`, `POST /exame/confirmar`, `GET /exames` | 65 | Exames (E7, E7a, E7b); o responsável usa os mesmos, de 14 a 17 |
+| `GET /retorno-mes`, `GET /relatorio-profissional` | 66 | Retorno do mês (E8); "Aplicar" vai pelo `POST /proposta` |
 | `POST /avisos/inscricao` | 52 | Ligar os avisos |
 | `POST /perfil` | 11 | Você (as páginas de ajuste) |
 | `POST /consentimento`, `GET /meus-dados`, `POST /excluir` | 12, 13, 14 | Privacidade |
 | `POST /responsavel/convite`, `POST /responsavel/confirmar`, `POST /responsavel/config` | 15 | Vínculo com o responsável (14 a 17 anos) |
 | `POST /assinatura/assinar`, `POST /assinatura/trocar`, `POST /assinatura/cancelar`, `GET /assinatura` | 70 | Assinatura (a pessoa ou o responsável) |
 | `POST /asaas` | 70 | Avisos do Asaas (não é chamado pelo app) |
-| `POST /admin/entrar`, `POST /admin/codigo`, `POST /admin/acao`, `GET /admin/tela` | 75, 76 | Área do administrador |
+| `POST /admin/entrar`, `POST /admin/codigo`, `POST /admin/acao`, `GET /admin/tela` | 75, 76, 78 | Área do administrador (Protocolos pelo 78) |
+| `POST /conhecimento` | 04 | Publicação de `conhecimento/` (só a Action, não é chamado pelo app) |
+| `POST /cenarios` | 78 | Os cenários antes do Merge (só a Action, não é chamado pelo app) |
 
 ## Avisos
 
@@ -175,6 +251,8 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
 - **Avisos de falha:** só na área do administrador, sem e-mail nem Telegram (DEC-018).
 - **De 14 a 17 anos:** o workflow 50 aplica os limites mais protetivos de [ia.md](ia.md) (1 por dia, silêncio maior,
   nada sobre peso ou corpo) e os que o responsável escolher; de 14 a 17, nenhum aviso antes do vínculo confirmado (DEC-035).
+- **Silêncio até conhecer a pessoa (DEC-062):** das 21h às 8h, até os horários de acordar e dormir serem inferidos e
+  confirmados.
 - **Quem decide:** o workflow 50, pelas regras de [ia.md](ia.md) (gatilhos, limite por dia, silêncio à noite,
   prioridade). O texto é gerado pela IA, menos os de segurança, que são fixos.
 - **Conteúdo do aviso:** sem número de peso, de caloria nem de saúde no texto que aparece na tela bloqueada. Exemplo:
@@ -195,6 +273,11 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
   dado de usuário vai para o GitHub.
 - Criptografia no caminho (HTTPS) e no disco. As execuções do n8n não guardam o conteúdo das chamadas com sucesso.
 - Registro de acesso aos dados sensíveis.
+- **Exames e bioimpedância (DEC-065, DEC-066):** o arquivo do laudo e a foto do relatório são apagados logo depois da
+  confirmação; do PDF, só as linhas de resultado vão à IA; da foto, só a tabela; pedir à OpenAI a retenção zero. O
+  instrumento da transferência internacional é tarefa jurídica do Jean (Q-156).
+- **Foto do corpo** nunca vai à IA (DEC-066).
+- **Base técnica:** os arquivos de `conhecimento/` não têm dado de pessoa; as amostras saem só dos cenários (DEC-067).
 - Exclusão: o 14 bloqueia na hora e cancela a assinatura no Asaas; o 02 apaga depois dos 7 dias para desfazer (DEC-030); fica só o registro do pedido, sem dado de saúde.
 
 ## Ordem de implementação (DEC-010)
@@ -203,10 +286,10 @@ Tudo acima está desenhado. Os workflows entram na mesma ordem das entregas de [
 
 | Entrega | Workflows |
 | --- | --- |
-| 1. Base | 00, 01, 02, 03 (sistema e ligação com o GitHub); 10 a 15 (conta e responsável); 20 a 23 (personal); 30 a 34 (comida e água); 50 a 52 (avisos); 70 e 71 (assinatura); 75 a 77 (administrador) |
-| 2. Musculação | 40 e 41 |
-| 3. Corrida, caminhada e bike | 42 e 63 (clima) |
-| 4. Evolução | 60, 61 e 62 |
+| 1. Base | 00 a 04 (sistema, ligação com o GitHub e a publicação do conhecimento); 10 a 15 (conta e responsável, com o começo novo); 20 a 24 (personal, com a busca da Dani); 30 a 36 (comida e água, com as ideias por grupos e os grupos da semana); 50 a 52 (avisos); 70 e 71 (assinatura); 75 a 78 (administrador, com a chave Modo profissional e os Protocolos) |
+| 2. Musculação | 40, 41 e 44 (ciclo e deload) |
+| 3. Corrida, caminhada e bike | 42 e 63 (clima); no 40, as zonas e os planos até 21 km |
+| 4. Evolução | 60, 61 e 62; 64 (medidas e testes), 65 (exames) e 66 (retorno do mês); os itens do Modo profissional no 35, 36 e 40 |
 | 5. Voz e integrações | 43, a voz no 30 e entrar com Apple ou Google no 10 |
 
 ## Questões abertas para o Jean
@@ -219,3 +302,4 @@ Todas respondidas:
 4. ~~Onde servir o app~~ → GitHub Pages (DEC-015).
 5. ~~Faixas dos workflows~~ → valem, com a 70–79 (DEC-030).
 6. ~~Avisos de falha~~ → só na área do administrador (DEC-018).
+7. ~~Onde fica a base técnica~~ → em `conhecimento/`, publicada pelo 04; só o aprovado vale (DEC-051, DEC-053).
