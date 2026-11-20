@@ -75,7 +75,7 @@ confirmar); aí a IA ajusta a primeira semana ao que a pessoa disse, e o que mud
 fechar o app antes do passo 16, nada foi enviado.
 
 **Os outros consentimentos são pedidos antes do uso**, cada um com a sua caixa desmarcada (ver a tabela "Antes do uso"):
-mandar fotos à IA, receber avisos, conectar uma integração. Recusar um deles não impede o resto do app.
+mandar fotos à IA, receber avisos, conectar um relógio. Recusar um deles não impede o resto do app.
 
 ### Toques antes e depois (DEC-061)
 
@@ -223,7 +223,7 @@ Regras:
 | Quando a pessoa muda o objetivo para "perder gordura" (V3) | As três perguntas do passo "Antes do déficit" (DEC-061) | `condicoes_saude`, `medicamentos_relevantes`, `historico_ta` |
 | Antes da primeira foto de refeição | Se autoriza mandar a foto à IA para estimar a refeição (quem recebe e em que país; a foto é apagada depois) | `consentimentos` (fotos) |
 | Antes de ligar os avisos | Se autoriza o Boora a mandar mensagens fora do app, por qual canal e em que horários | `consentimentos` (avisos), `canal_aviso` |
-| Antes de conectar uma integração | O que a integração traz e para quê | `consentimentos` (integração) |
+| Antes de conectar um relógio (Polar ou Zepp, um de cada vez) | O consentimento do relógio (DEC-086): todos os dados que entram, para quê, a fonte, a OpenAI como destino e o que acontece ao desconectar. Um botão só, "Autorizo e conectar a Polar". De 14 a 17, o adolescente autoriza sozinho (DEC-083) | `consentimentos` (cada relógio), `conexao_relogio` |
 | Antes do primeiro exame enviado (por iniciativa da pessoa, 18 ou mais) | O consentimento próprio dos exames: o que é lido, o que vai à IA (só as linhas dos resultados), que o arquivo é apagado depois da confirmação e o que fica guardado (DEC-065). De 14 a 17, só o responsável envia | `consentimentos` (exames) |
 | Antes da primeira bioimpedância importada (18 ou mais) | Se autoriza mandar a foto do relatório à IA para ler os números (a foto é apagada depois) (DEC-066) | `consentimentos` (fotos à IA) |
 | Antes da primeira sugestão de comida | O que não pode comer; escolhas (vegetariano, vegano, outras) | `restricoes`, `escolhas_alimentares` |

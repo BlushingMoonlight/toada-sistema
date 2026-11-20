@@ -174,7 +174,10 @@ O título é o que aparece no topo da tela. O **botão principal** é o único `
 | V6 Saúde e segurança | Saúde e segurança | "Salvar" | — |
 | V7 O que a Dani sabe | O que a Dani sabe | "Apagar" (em cada item) | No fim: "Apagar tudo" |
 | V8 Avisos | Avisos | "Salvar" | "Até 2 por dia", "Silêncio das 22h às 7h", "Como receber" |
-| V9 Integrações | Apps conectados | "Conectar" | "Desconectar" |
+| V9 Integrações | Apps conectados | "Conectar a Polar" (ou "Conectar a Zepp", o que não estiver conectado) | "Polar: conectada" e "Zepp: conectada" abrem V9b; os textos em 6.10 |
+| V9a Conectar um relógio | Conectar a Polar (ou a Zepp) | "Autorizo e conectar a Polar" | "Agora não"; os textos em 6.10 |
+| V9b Um relógio conectado | Polar (ou Zepp) | "Ver o que chega" fica como lista; a ação principal é nenhuma | No fim e separado: "Desconectar" |
+| T11 Análise da sessão | O nome da sessão ("Corrida leve, 8 km") | "Dar o esforço" (se faltar) ou "Falar com a Dani" | "Comparada com", "O que explica", "Polar" ao lado de cada número |
 | V10 Privacidade e dados | Privacidade e dados | "Baixar meus dados" | "Retirar permissão"; no fim e separado: "Excluir conta" |
 | V11 Excluir conta | Excluir conta | "Excluir conta e dados" | "Escreva EXCLUIR para confirmar" |
 | V12 Responsável | Responsável | "Reenviar convite" | "Trocar e-mail", "Mostrar ao responsável" |
@@ -230,7 +233,7 @@ não tem e já apresenta a Dani.
 | --- | --- | --- | --- |
 | A primeira foto (DEC-072) | "A foto vai para a OpenAI (fora do Brasil) só para estimar a refeição, e é apagada depois." O texto fica logo acima do botão, e o botão é a autorização: 1 toque | "Autorizo e tirar a foto" | "Agora não" (registrar de outro jeito) |
 | Ligar os avisos | "Posso te lembrar do treino amanhã às 18h?" | "Sim, pode" | "Agora não" |
-| Conectar um relógio | Rascunho até o encaixe (DEC-075): "A Polar manda seus treinos, o sono e a recuperação para o Boora. Nada vai do Boora para a Polar." O consentimento de cada relógio, com o que entra e para quê, vem no encaixe | "Conectar" | "Agora não" |
+| Conectar um relógio (DEC-086) | O consentimento de 6.10, que lista todos os dados, a fonte e a OpenAI como destino | "Autorizo e conectar a Polar" | "Agora não" |
 | Instalar | "Para o Boora abrir como app e poder te avisar: toque em Compartilhar e depois em Adicionar à Tela de Início." | "Entendi" | "Agora não" |
 | Perguntas aos poucos | O motivo e a pergunta: "Para acertar a água dos dias de calor, em que cidade você mora?" | "Responder" | "Agora não", "Prefiro não dizer" |
 
@@ -355,6 +358,76 @@ nenhum aviso sobre peso, corpo ou calorias (ia.md, seção 3).
 | Resumo da semana | Seu resumo está pronto | "Uma semana de 3 treinos. Vem ver." |
 | Dados, 30 e 7 dias antes de apagar (e-mail) | Seus dados do Boora | "Sua conta está pausada desde 19 de novembro. Os dados serão apagados em 17 de fevereiro. Para guardar, baixe ou assine de novo." |
 | Ao responsável (fim do teste do adolescente) | O teste do Lucas acaba em 2 dias | "Para ele continuar, assine pela Área do responsável." |
+| Treino chegou do relógio (DEC-088) | Sua corrida chegou da Polar | "8 km a 6:05/km. No mesmo ritmo, a sua FC ficou mais baixa que nas últimas corridas." |
+
+### 6.10 Relógios: Polar e Zepp (DEC-082 a DEC-088)
+
+**A fonte (DEC-085).** Todo número que veio do relógio leva o nome do fabricante, sempre do mesmo jeito:
+- **na tela:** ao lado do número, "8,0 km · Polar";
+- **no "Por que este número":** "Fonte: Polar";
+- **na fala da Dani:** entre parênteses, "a sua VFC está abaixo do seu normal (Polar)";
+- **número calculado pelo Boora** a partir de um dado da Polar: "Boora, com dados da Polar".
+- **A Zepp** segue o mesmo molde ("Zepp").
+
+**O consentimento de conexão (V9a, DEC-086).** Um por relógio. O texto vem acima do botão, e o botão é a autorização,
+como na primeira foto (DEC-072). Rascunho; o texto final é tarefa jurídica do Jean (Q-170).
+
+> **Título:** Conectar a Polar
+>
+> "Ao conectar, a Polar manda para o Boora tudo o que o seu relógio registra:
+> - os treinos (com o percurso, a frequência cardíaca, o ritmo, a cadência, a potência, as voltas e as calorias);
+> - a atividade do dia (passos e tempo ativo);
+> - o sono (as fases e a nota);
+> - a recuperação da noite (Nightly Recharge, variabilidade da frequência cardíaca, respiração);
+> - a frequência cardíaca do dia;
+> - os testes de oxigênio no sangue e de ECG;
+> - a temperatura;
+> - o peso medido;
+> - os seus dados físicos (frequência cardíaca máxima, limiares e VO2 máx).
+>
+> **Para quê:** registrar seus treinos sem digitar, comparar cada treino com os parecidos e entender o seu sono e a sua
+> recuperação.
+>
+> **Para onde vão:** ficam guardados no Boora, sempre com a fonte "Polar". Para analisar e responder, a Dani manda
+> esses dados à **OpenAI** (fora do Brasil). O percurso e o traçado do ECG não vão. A OpenAI não usa os dados para
+> treinar os modelos dela.
+>
+> **Nada vai do Boora para a Polar.**
+>
+> Você pode desconectar quando quiser em Você › Apps conectados. Ao desconectar, a autorização é apagada na hora, e você
+> escolhe se os dados que já chegaram ficam ou são apagados."
+>
+> **Botão:** "Autorizo e conectar a Polar" · **Saída:** "Agora não"
+
+- **A frase "A OpenAI não usa os dados para treinar os modelos dela"** vem do `tecnico.md` (seção 10), "não
+  reconferido". Conferir antes de publicar, junto com a Q-170.
+- **Zepp:** o mesmo texto, com "Zepp" no lugar de "Polar". Na lista entram a "bateria do corpo" e o estresse, e o peso
+  sai.
+- **De 14 a 17 (DEC-083):** o mesmo texto, sem pedir o responsável. A lista não fala de calorias nem de peso, porque o
+  adolescente não vê esses números.
+- **Volta da Polar:** a pessoa entra na conta da Polar e aceita. De volta ao Boora: "Polar conectada. Os próximos
+  treinos chegam sozinhos." A Polar não manda os treinos de antes da conexão.
+
+**Desconectar (V9b, DEC-086).**
+- **Confirmação:**
+  - título: "Desconectar a Polar?";
+  - texto: "A autorização é apagada agora, e nada mais chega da Polar. E os dados que já chegaram?".
+- **Botões:**
+  - "Desconectar e manter os dados" (contorno);
+  - "Desconectar e apagar os dados da Polar" (perigo, nível 2: "Os treinos, o sono e a recuperação que vieram da Polar
+    serão apagados. O que você registrou no Boora fica.");
+  - "Voltar" (texto).
+
+**O dia a dia:**
+
+| Situação | Texto |
+| --- | --- |
+| O mesmo treino chegou duas vezes, e a dúvida (DEC-087) | "O pedal das 7h que chegou da Polar é o mesmo que você registrou?" · "É o mesmo" · "São dois" |
+| Gasto do treino, com os dois números (DEC-081) | "Gasto do treino: 610 kcal (Boora) · 680 kcal (Polar)". Quando ficam longe: "O relógio contou mais que o Boora. Para a sua meta, eu uso o menor, para não comer além do que gastou." De 14 a 17, nada disso aparece |
+| Sem sessões parecidas | "Ainda não tenho corridas parecidas para comparar. Depois de mais algumas, eu mostro o que mudou." |
+| Dado fraco | "Medido pelo relógio, com margem de erro." |
+| A conexão venceu | "A conexão com a Polar venceu. Conecte de novo para os treinos voltarem a chegar." · "Conectar de novo" |
+| Os padrões de risco | Os textos fixos 9.9 a 9.11 de [ia.md](../fluxo/ia.md), sem alarme e sem aviso no aparelho (DEC-082) |
 
 ## 7. As mensagens fixas de segurança
 
