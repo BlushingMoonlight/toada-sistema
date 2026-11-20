@@ -2,7 +2,7 @@
 
 A lista única de tudo o que o Boora faz (DEC-026), com a entrega de cada item. Escrita em 19/11/2026, a partir do
 esqueleto completo (DEC-010). Atualizado em 20/11/2026 (frente profissional): itens novos e mudados com as DEC-051 a
-DEC-067, e as seções 15 e 16. Sem visual (ver [LEIA-ME.md](LEIA-ME.md)).
+DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação dos itens 3, 4 e 15 que ganharam tela. Sem visual (ver [LEIA-ME.md](LEIA-ME.md)).
 
 - **Quando muda:** todo PR que acrescenta, tira ou muda uma funcionalidade atualiza esta lista no mesmo PR (DEC-026).
   Um número que sai fica riscado e não é reaproveitado.
@@ -60,29 +60,29 @@ DEC-067, e as seções 15 e 16. Sem visual (ver [LEIA-ME.md](LEIA-ME.md)).
 
 | # | Funcionalidade | O que faz | Onde | Quem | Entrega | Situação | DEC |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 3.01 | Comida do dia | As refeições, o total e as metas | C | pessoa, adolescente | 1 | desenhado | — |
-| 3.02 | Refeição por foto | A IA reconhece os itens e as porções; a base calcula; "conferir e Salvar" | C2, C3; workflow 31 | pessoa, adolescente | 1 | desenhado | DEC-016, DEC-027, DEC-029 |
-| 3.03 | "~650 kcal" e a faixa ao tocar | Calorias da foto como número aproximado | C3 | pessoa, adolescente | 1 | desenhado | DEC-019 |
-| 3.04 | Pergunta do óleo | Só quando a IA suspeita de fritura ou molho | C3 | pessoa, adolescente | 1 | desenhado | DEC-027 |
+| 3.01 | Comida do dia | As refeições, o total e as metas | C | pessoa, adolescente | 1 | desenhado na Fase 2 | — |
+| 3.02 | Refeição por foto | A IA reconhece os itens e as porções; a base calcula; "conferir e Salvar" | C2, C3; workflow 31 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-016, DEC-027, DEC-029 |
+| 3.03 | "~650 kcal" e a faixa ao tocar | Calorias da foto como número aproximado | C3 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-019 |
+| 3.04 | Pergunta do óleo | Só quando a IA suspeita de fritura ou molho | C3 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-027 |
 | 3.05 | Foto apagada | A foto do prato é apagada depois da estimativa | workflow 31 | rotina | 1 | desenhado | DEC-029 |
-| 3.06 | Código de barras | Lê o código no Safari e busca o produto | C2, C4; workflow 32 | pessoa, adolescente | 1 | desenhado | — |
-| 3.07 | Foto da tabela nutricional | Quando o código não está na base; entra na base própria | C4; workflow 32 | pessoa, adolescente | 1 | desenhado | DEC-030 |
-| 3.08 | Busca e repetir | Buscar na TACO e no Open Food Facts; repetir uma refeição recente | C2; workflow 30 | pessoa, adolescente | 1 | desenhado | DEC-030 |
+| 3.06 | Código de barras | Lê o código no Safari e busca o produto | C2, C4; workflow 32 | pessoa, adolescente | 1 | desenhado na Fase 2 | — |
+| 3.07 | Foto da tabela nutricional | Quando o código não está na base; entra na base própria | C4; workflow 32 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-030 |
+| 3.08 | Busca e repetir | Buscar na TACO e no Open Food Facts; repetir uma refeição recente | C2; workflow 30 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-030 |
 | 3.09 | Registrar falando | A voz vira texto e segue o caminho da conversa | C2; workflow 30 | pessoa, adolescente | 5 | desenhado | DEC-010 |
-| 3.10 | Metas do dia | Calorias, proteína, carboidrato e gordura, com de onde vieram e o piso; pelos protocolos aprovados, com o protocolo de cada número | C8; workflow 34 | pessoa, adolescente | 1 | desenhado | DEC-029, DEC-053 |
-| 3.11 | Gasto estimado visível | O gasto estimado, com a linha das semanas e o porquê de cada mudança | C8, PQ; workflow 34 | pessoa | 1 | desenhado | DEC-063 |
-| 3.12 | Ideias de refeição do dia | Por horário e por grupos, com trocas da mesma família, respeitando restrições, escolhas e o que não gosta; "Registrar esta" com "Desfazer"; a proteína por refeição como comentário da Dani | C9; workflow 35 | pessoa, adolescente | 1 | desenhado | DEC-063 |
-| 3.13 | Grupos da semana | Dias com fonte de ferro, porções de frutas e verduras e os grupos do Guia Alimentar; de 14 a 17, só os grupos, e o responsável não vê | C10; workflow 36 | pessoa, adolescente | 1 | desenhado | DEC-064 |
+| 3.10 | Metas do dia | Calorias, proteína, carboidrato e gordura, com de onde vieram e o piso; pelos protocolos aprovados, com o protocolo de cada número | C8; workflow 34 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-029, DEC-053 |
+| 3.11 | Gasto estimado visível | O gasto estimado, com a linha das semanas e o porquê de cada mudança | C8, PQ; workflow 34 | pessoa | 1 | desenhado na Fase 2 | DEC-063 |
+| 3.12 | Ideias de refeição do dia | Por horário e por grupos, com trocas da mesma família, respeitando restrições, escolhas e o que não gosta; "Registrar esta" com "Desfazer"; a proteína por refeição como comentário da Dani | C9; workflow 35 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-063 |
+| 3.13 | Grupos da semana | Dias com fonte de ferro, porções de frutas e verduras e os grupos do Guia Alimentar; de 14 a 17, só os grupos, e o responsável não vê | C10; workflow 36 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-064 |
 
 ## 4. Água e sal
 
 | # | Funcionalidade | O que faz | Onde | Quem | Entrega | Situação | DEC |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 4.01 | "+ água" | Um toque registra o copo ou a garrafa de sempre | H, C7; workflow 33 | pessoa, adolescente | 1 | desenhado | — |
-| 4.02 | Meta de água do dia | Base, treino e calor, com o motivo e um teto | C7; workflow 34 | pessoa, adolescente | 1 | desenhado | — |
+| 4.01 | "+ água" | Um toque registra o copo ou a garrafa de sempre | H, C7; workflow 33 | pessoa, adolescente | 1 | desenhado na Fase 2 | — |
+| 4.02 | Meta de água do dia | Base, treino e calor, com o motivo e um teto | C7; workflow 34 | pessoa, adolescente | 1 | desenhado na Fase 2 | — |
 | 4.03 | Clima do dia | O calor da cidade entra na meta de água | workflow 63 | rotina | 3 | desenhado | — |
 | 4.04 | Sugestão de sal | Só com treino longo ou calor, saúde respondida e sem impedimento; nunca de 14 a 17 | T5, C7; motor.md | pessoa | 3 | desenhado | DEC-029 |
-| 4.05 | Sódio pela lupa | O sódio só pelos industrializados com a lupa, com o aviso de que o sal de casa não entra; de 14 a 17, só a lupa explicada; o número fica no Modo profissional (15.10) | C10; workflow 36 | pessoa, adolescente | 1 | desenhado | DEC-064 |
+| 4.05 | Sódio pela lupa | O sódio só pelos industrializados com a lupa, com o aviso de que o sal de casa não entra; de 14 a 17, só a lupa explicada; o número fica no Modo profissional (15.10) | C10; workflow 36 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-064 |
 
 ## 5. Musculação
 
@@ -220,10 +220,10 @@ DEC-067, e as seções 15 e 16. Sem visual (ver [LEIA-ME.md](LEIA-ME.md)).
 | 15.04 | Modo profissional | Chave geral, desligada no começo, que só o Jean liga (nível 3); mostra quantos itens têm protocolo aprovado e quais ficam escondidos | administrador.md, Sistema › Chaves; workflow 76 | Jean | 1 | desenhado | DEC-052 |
 | 15.05 | Protocolos e Amostras | A lista por área com o estado, a versão, quem aprovou e quando; dentro, o texto, as versões e as Amostras dos cenários; aprovar é no GitHub | administrador.md, Protocolos; workflow 78 | Jean | 1 | desenhado | DEC-051, DEC-058, DEC-067 |
 | 15.06 | Cenários de personas | De 10 a 15 personas com o resultado esperado; toda mudança de protocolo roda os cenários antes do Merge | `cenarios.md`; workflow 78 | rotina | 1 | desenhado | DEC-067 |
-| 15.07 | Plano de refeições com substituições | No Modo profissional, as ideias de refeição viram o plano de refeições com os equivalentes e as substituições | C9; workflow 35 | pessoa | 4 | desenhado | DEC-052, DEC-063 |
-| 15.08 | Proteína por refeição | No Modo profissional, a proteína por refeição vira meta | C8, C9; workflows 34 e 35 | pessoa | 4 | desenhado | DEC-052, DEC-063 |
-| 15.09 | Micronutrientes em miligramas | Ferro, cálcio, vitamina D, B12, folato, sódio, potássio, magnésio, zinco e fibra, com a faixa de erro e "base completa" ou "base incompleta"; pelas DRIs | C10; workflow 36 | pessoa | 4 | desenhado | DEC-052, DEC-064 |
-| 15.10 | Sódio em número | O sódio em miligramas, além da lupa | C10; workflow 36 | pessoa | 4 | desenhado | DEC-064 |
+| 15.07 | Plano de refeições com substituições | No Modo profissional, as ideias de refeição viram o plano de refeições com os equivalentes e as substituições | C9; workflow 35 | pessoa | 4 | desenhado na Fase 2 | DEC-052, DEC-063 |
+| 15.08 | Proteína por refeição | No Modo profissional, a proteína por refeição vira meta | C8, C9; workflows 34 e 35 | pessoa | 4 | desenhado na Fase 2 | DEC-052, DEC-063 |
+| 15.09 | Micronutrientes em miligramas | Ferro, cálcio, vitamina D, B12, folato, sódio, potássio, magnésio, zinco e fibra, com a faixa de erro e "base completa" ou "base incompleta"; pelas DRIs | C10; workflow 36 | pessoa | 4 | desenhado na Fase 2 | DEC-052, DEC-064 |
+| 15.10 | Sódio em número | O sódio em miligramas, além da lupa | C10; workflow 36 | pessoa | 4 | desenhado na Fase 2 | DEC-064 |
 | 15.11 | Dose de suplemento | A dose sai do protocolo do CRN; o teto continua por cima | P; ia.md | pessoa | 4 | desenhado | DEC-052, DEC-056 |
 | 15.12 | Maratona e ultra | Planos acima de 21 km, só com plano assinado pelo CREF | T5; workflow 40 | pessoa | 4 | desenhado | DEC-052, DEC-059 |
 | 15.13 | Dobras uma a uma | As dobras, a equação e o avaliador (CRN ou CREF) | E6; workflow 64 | pessoa | 4 | desenhado | DEC-052, DEC-066 |
