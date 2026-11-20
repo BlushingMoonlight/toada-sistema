@@ -74,6 +74,7 @@ flowchart TD
     T --> T8["Exercício"]
     T --> T9["Plano da semana"]
     T --> T10["O ciclo do treino"]
+    T7 --> T11["Análise da sessão<br/>(treino do relógio)"]
 
     E --> E2["Peso e cintura"]
     E --> E3["Força"]
@@ -94,7 +95,9 @@ flowchart TD
     V --> V6["Saúde e segurança"]
     V --> V7["O que a Dani sabe"]
     V --> V8["Avisos"]
-    V --> V9["Integrações"]
+    V --> V9["Apps conectados<br/>(Polar e Zepp)"]
+    V9 --> V9a["Conectar um relógio<br/>(consentimento, passo)"]
+    V9 --> V9b["Um relógio conectado"]
     V --> V10["Privacidade e dados"]
     V10 --> V11["Excluir conta"]
     V --> V12["Responsável<br/>(14 a 17 anos)"]
@@ -129,14 +132,17 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
      profissional, a energia disponível baixa, DEC-055, e o valor crítico de exame, DEC-065, com "Já fui atendido");
      um pagamento atrasado ou a conta pausada ([assinatura.md](assinatura.md)); o fim do teste (a partir do dia 5);
      uma `proposta` da Dani para confirmar; a pergunta do dia ([entrada.md](entrada.md)), que agora inclui as
-     confirmações do que a Dani inferiu dos registros (horários, como come, melhores dias; DEC-062);
+     confirmações do que a Dani inferiu dos registros (horários, como come, melhores dias; DEC-062). **Com relógio
+     (DEC-082, DEC-088):** um padrão de risco do relógio entra logo depois do `alerta_seguranca`, com o texto fixo e
+     sem alarme; "Sua corrida chegou da Polar" entra no fim da fila, e abre T11 com 1 toque;
   2. a mensagem da Dani para hoje (uma ou duas frases: o que importa hoje e por quê);
   3. o treino de hoje (o que é, quanto tempo) ou "descanso"; na semana leve do ciclo, o aviso de que é leve (DEC-059);
   4. comida de hoje: calorias e proteína consumidas e a meta. **Muda (DEC-063 e DEC-054):** de 14 a 17, sem calorias:
      proteína, refeições feitas e água; na gestação e na lactação, com o Modo profissional desligado, sem meta de
      calorias: o que comeu e a proteína, com a indicação ao nutricionista;
   5. água de hoje e a meta (com o motivo, quando a meta subiu: "dia de corrida", "calor");
-  6. de manhã, a pergunta opcional de sono e disposição.
+  6. de manhã, a pergunta opcional de sono e disposição. Com relógio, o sono já vem dele (com a fonte, DEC-085) e a
+     pergunta fica só a da disposição.
 - **Dados:** `plano_*`, `consumo_dia`, `meta_*`, `registro_agua`, `mensagem`, `proposta`, `alerta_seguranca`,
   `fase_treino`.
 - **Vai para:** Treino de hoje (T2 ou T5), Registrar refeição (C2), conversa (P), Comida (C), Água (C7), "Por que este
@@ -341,10 +347,14 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 - **Ação principal:** "Salvar".
 - **O que pede:** tipo (corrida, caminhada, bike, outra), distância, tempo, esforço (1 a 10). O resto (subida,
   frequência cardíaca) é opcional. Uma atividade importada já vem preenchida e só pede confirmação.
+- **Com relógio (DEC-087):** a pessoa não precisa registrar; o treino chega sozinho. Se ela registrar e o relógio
+  mandar o mesmo treino, a regra de [motor.md](motor.md) (peça 15) junta os dois; na dúvida, a Dani pergunta "É o
+  mesmo?". Os números do relógio aparecem com a fonte ("Polar"); um número que a pessoa corrigir passa a valer.
 
 #### Histórico (T7), Exercício (T8) e Plano da semana (T9) — 2 toques
 
-- **Histórico:** todas as sessões e atividades, da mais nova para a mais antiga. Ação principal: abrir uma.
+- **Histórico:** todas as sessões e atividades, da mais nova para a mais antiga, cada uma com a fonte (Boora, Polar,
+  Zepp). Ação principal: abrir uma; um treino que veio do relógio abre a análise (T11).
 - **Exercício:** como fazer, os músculos, o padrão de movimento e a região que carrega (DEC-059), o histórico de
   cargas e o recorde. Ação principal: "Ver como fazer".
 - **Plano da semana:** a divisão, os dias, os horários. Ação principal: "Pedir mudança à Dani" (a mudança vira
@@ -363,6 +373,32 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 - **Dados:** `fase_treino` (workflow 44), `plano_musculacao`, `serie`, `carga_semana`.
 - **Vai para:** T9 (a próxima semana), conversa (pedir mudança).
 - **De 14 a 17:** igual, com a progressão mais lenta do modelo para adolescentes.
+
+#### Análise da sessão (T11) — 1 toque pelo Hoje, 3 pelo Histórico (DEC-088)
+
+- **Para que serve:** responder "como foi esse treino, comparado com os outros?", como um profissional de educação
+  física faria.
+- **Ação principal:** "Dar o esforço" quando ele ainda falta (1 toque escolhe o número e salva; já vem marcado se a
+  pessoa deu no relógio); com o esforço dado, "Falar com a Dani".
+- **O que mostra, nesta ordem:**
+  1. a sessão em uma frase, com a fonte ("Corrida leve de 8 km, a 6:05/km · Polar");
+  2. **o que mudou** contra as sessões parecidas, no máximo 3 coisas (a FC no mesmo ritmo, a cadência, a passada, a
+     potência, a oscilação vertical e o tempo de contato, quando existirem), com "Comparada com: 4 corridas leves das
+     últimas 6 semanas". Sem parecidas: "Ainda não tenho corridas parecidas para comparar";
+  3. **o que explica**, quando houver: o sono das noites antes, a VFC e a FC de repouso contra o normal, a carga da
+     semana, o calor;
+  4. os números da sessão: distância, tempo, ritmo ou velocidade, subida, FC média e máxima, tempo em cada zona (as da
+     fala ao lado das do relógio, DEC-059), cadência e passada; as voltas, num intervalado; a carga da sessão do Boora
+     e a do relógio;
+  5. o gasto com os dois números, cada um com a fonte ("610 kcal · Boora", "680 kcal · Polar", DEC-081).
+- Cada número abre PQ, com "Fonte: Polar" (DEC-085). O dado fraco leva "medido pelo relógio, com margem de erro".
+- **Dados:** `treino_importado`, `amostras_treino`, `analise_sessao`, `gasto_atividade_*`, `carga_sessao`,
+  `carga_relogio`, `noite_relogio`, `vfc_noite`, `fc_repouso`, `clima_dia`.
+- **Vai para:** conversa ("Falar com a Dani", que já sabe de qual treino se trata), T7.
+- **De 14 a 17 (DEC-083):** a mesma análise, sem calorias e sem comparar o VO2 máx com tabelas de idade.
+- **Sem relógio:** um treino registrado à mão abre T6, e a Dani comenta na conversa só ritmo e esforço.
+- **Entrega:** 3 (Polar); a Zepp, na 6 (DEC-084).
+
 - **Entrega:** 2.
 
 ### Evolução (E) — 1 toque
@@ -385,7 +421,11 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 - **Força:** por exercício, a carga ao longo do tempo e a carga máxima estimada. Ação principal: abrir um exercício (T8).
 - **Corrida, bike e carga (muda, DEC-063):** volume por semana, ritmo ou velocidade, a maior distância; a **carga da
   semana** (esforço × minutos, somando musculação, corrida e bike) contra as 4 semanas anteriores; e o maior treino dos
-  últimos 30 dias. Sem "risco de lesão" como número. A carga abre PQ. Ação principal: abrir uma atividade.
+  últimos 30 dias. Sem "risco de lesão" como número. A carga abre PQ. Ação principal: abrir uma atividade. **Com
+  relógio (DEC-088):** a evolução da corrida e da bike pelas sessões parecidas: a FC no mesmo ritmo, a cadência e a
+  passada, a potência na bike, o Running Index e o VO2 máx do relógio (só a tendência de 4 semanas); a oscilação
+  vertical e o tempo de contato, quando existirem, como tendência com margem de erro. A carga do relógio aparece ao
+  lado da do Boora, que é a que vale. Cada número com a fonte. **Sem relógio:** o que já existia (ritmo e esforço).
 - **Resumos da semana:** todos os resumos, da semana mais nova para a mais antiga. Ação principal: abrir um resumo.
 
 #### Medidas do corpo (E6) — 2 toques (DEC-066)
@@ -511,7 +551,8 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 - **Ação principal:** nenhuma ação única; é um índice. Cada linha mostra o estado ("3 restrições", "Avisos: até 2 por
   dia").
 - **O que mostra, nesta ordem:** Corpo; Objetivos; Comida; Treino; Saúde e segurança; O que a Dani sabe; Avisos;
-  Integrações; Aparência; Assinatura; Privacidade e dados; de 14 a 17 anos, Responsável; e, por último, sair da conta.
+  Apps conectados; Aparência; Assinatura; Privacidade e dados; de 14 a 17 anos, Responsável; e, por último, sair da
+  conta.
 
 | Tela | Ação principal | O que tem | Toques |
 | --- | --- | --- | --- |
@@ -522,7 +563,9 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 | Saúde e segurança (V6) | "Salvar" | `triagem_seguranca`, `gestacao`, `condicoes_saude`, `medicamentos_relevantes`, `lesoes_dores`, `historico_ta` (DEC-061), `historico_peso` (opcional, 18 ou mais, DEC-062), `suplementos` com a dose que a pessoa usa (para o teto, DEC-056), e o estado do `alerta_seguranca` (com "Já fui atendido" no caso de exame crítico) | 2 |
 | O que a Dani sabe (V7) | "Apagar" (em cada item) | a `memoria`, item por item, com a data; apagar um item ou tudo | 2 |
 | Avisos (V8) | "Salvar" | `canal_aviso`, `limite_avisos`, horários de silêncio (de `horario_dormir` a `horario_acordar`; das 21h às 8h até a pessoa confirmar os horários, DEC-062), quais tipos de aviso receber | 2 |
-| Integrações (V9) | "Conectar" | Polar e Zepp (DEC-075); o que cada uma traz; desconectar | 2 |
+| Apps conectados (V9) | "Conectar a Polar" (ou a Zepp, a que não estiver conectada) | Polar e Zepp, cada uma com o estado (conectada, a conexão venceu, desconectada) e a última vez que mandou dados; abrir uma conectada vai a V9b (DEC-075, DEC-084) | 2 |
+| Conectar um relógio (V9a), tela de passo | "Autorizo e conectar a Polar" | o consentimento (DEC-086): todos os dados que entram, para quê, a fonte e a OpenAI como destino; "Agora não". O botão leva à conta da Polar (fora do Boora: entrar e aceitar) e volta a V9 com "Polar conectada". De 14 a 17, o adolescente conecta sozinho (DEC-083) | 3 (+ os toques no site da Polar) |
+| Um relógio conectado (V9b) | nenhuma (é leitura) | o que chega e desde quando, a versão do consentimento, a última sincronização; no fim e separado, "Desconectar", com a escolha entre manter ou apagar os dados que vieram dele (DEC-086) | 3 (desconectar: 5; 6 para apagar os dados, com a confirmação de nível 2) |
 | Aparência (V14) | "Salvar" (salva ao escolher) | o tema: "Como o aparelho" (padrão), "Claro" ou "Escuro" (DEC-044) | 2 |
 | Privacidade e dados (V10) | "Baixar meus dados" | os `consentimentos` (e retirar cada um, inclusive o dos exames), o que é guardado e onde; no fim e separado, "Excluir conta" | 2 |
 | Excluir conta (V11) | "Excluir conta e dados" | o que será apagado, quando, e o que não dá para desfazer; confirmação escrevendo uma palavra | 3 |
@@ -617,7 +660,10 @@ O responsável entra pelo convite (código no e-mail) e vê só o que é dele.
 | Começar o treino de hoje | Dia de treino | 1 a 2 |
 | Uma série como sugerida | No treino | 1 |
 | Registrar refeição por código | Toda semana | 3 (4 se mudar a porção) |
-| Registrar corrida ou pedal | Dia de treino | 3 a 5 (com digitação) |
+| Registrar corrida ou pedal | Dia de treino | 3 a 5 (com digitação); com relógio, 0 (chega sozinho) |
+| Ver a análise de um treino do relógio (T11) | Dia de treino | 1 pelo Hoje (2 com o esforço) |
+| Conectar um relógio (V9a) | Uma vez | 4 no Boora (Você, Apps conectados, Conectar, Autorizo) + os do site da Polar |
+| Desconectar um relógio (V9b) | Raro | 5 (6 para apagar os dados) |
 | Registrar peso | Toda semana | 2 a 3 |
 | Ver a evolução da semana | Toda semana | 1 |
 | Ver os nutrientes da semana (C10) | Toda semana | 2 |
@@ -644,9 +690,10 @@ estão aqui, sem redesenhar. A frente profissional (20/11/2026) acrescenta itens
 | --- | --- | --- |
 | 1. Base | Começo (com o modo adolescente e o responsável), Hoje, conversa, comida (foto, código de barras, busca, repetir, texto), água, metas, segurança, avisos básicos (treino, sumiu), Você e privacidade, **assinatura** e **área do administrador** (DEC-027), a ligação do n8n com o GitHub. **Frente profissional:** a base e a busca da Dani (workflows 24 e 04), a chave do Modo profissional, "Por que este número", o gasto visível, as ideias de refeição por grupos, os grupos da semana, o sal pela lupa, o começo novo, a inferência com confirmação, a energia disponível, o teto de suplemento, a gestação sem meta, o rim sem meta de proteína, o Hoje de 14 a 17 sem calorias e a cintura no ponto médio | H, P, PQ, C, C2, C3, C4, C6, C7, C8, C9 (grupos), C10 (grupos), V a V13, R a R6, administrador |
 | 2. Musculação | Planos, treino de hoje, treino em andamento, fim do treino, histórico, exercício, plano da semana. **Frente profissional:** o ciclo do treino e o deload, o catálogo com padrão de movimento e região que carrega, o teste de campo | T, T2, T3, T4, T7, T8, T9, T10 |
-| 3. Corrida, caminhada e bike | Planos, preparo do dia (água, sal e comida), registro, clima. **Frente profissional:** as zonas pela fala e pelo esforço, os planos até 21 km, o longão de 14 a 17 com no máximo 5% | T5, T6 |
-| 4. Evolução | Peso pela tendência, medidas, gordura estimada, força, corrida e bike, resumo da semana, ajuste da semana, marcos. **Frente profissional:** a cintura pela altura, a carga da semana, as medidas do corpo e a bioimpedância, os exames (e os do adolescente, pelo responsável), o retorno do mês e o relatório para o profissional, os testes, e os itens do Modo profissional (plano de refeições com substituições, proteína por refeição, miligramas, dobras uma a uma, maratona e ultra, sugestão por exame, acréscimo da gestação) | E, E2, E3, E4, E5, E6, E6a, E7, E7a, E7b, E8, E9, R7; C9 e C10 no Modo profissional |
-| 5. Voz e integrações | Registrar falando; Polar e Zepp (DEC-075); entrar com Apple ou Google (DEC-027) | C2 (voz), T6 (importação), V9, passo 15 da entrada |
+| 3. Corrida, caminhada e bike | Planos, preparo do dia (água, sal e comida), registro, clima. **Frente profissional:** as zonas pela fala e pelo esforço, os planos até 21 km, o longão de 14 a 17 com no máximo 5%. **Relógios (DEC-084):** a Polar inteira: conectar com o consentimento, desconectar, o treino importado com a regra que junta, a análise da sessão, o gasto com os dois números, o sono e a recuperação, os padrões de risco e a fonte em todo dado | T5, T6, T7, T11, V9, V9a, V9b |
+| 4. Evolução | Peso pela tendência, medidas, gordura estimada, força, corrida e bike, resumo da semana, ajuste da semana, marcos. **Frente profissional:** a cintura pela altura, a carga da semana, as medidas do corpo e a bioimpedância, os exames (e os do adolescente, pelo responsável), o retorno do mês e o relatório para o profissional, os testes, e os itens do Modo profissional (plano de refeições com substituições, proteína por refeição, miligramas, dobras uma a uma, maratona e ultra, sugestão por exame, acréscimo da gestação) | E, E2, E3, E4, E5, E6, E6a, E7, E7a, E7b, E8, E9, R7; C9 e C10 no Modo profissional. Com a Polar: a evolução da corrida e da bike em E4 (DEC-088) |
+| 5. Voz | Registrar falando; entrar com Apple ou Google (DEC-027). A Polar foi para a entrega 3 (DEC-084) | C2 (voz), passo 15 da entrada |
+| 6. Zepp (por último, DEC-084) | A Zepp, já desenhada igual à Polar, implementada **depois de todo o resto**. O pedido de parceria com o CNPJ sai nessa hora (tarefa do Jean) | V9, V9a, V9b, T11 e E4 com a Zepp |
 
 ## Questões abertas para o Jean
 
@@ -663,3 +710,4 @@ Todas respondidas:
    telas PQ, C8, E8, E9, E4, E2 e H (DEC-063).
 9. ~~Ideias de refeição e nutrientes~~ → C9 e C10, por grupos; o resto no Modo profissional (DEC-063, DEC-064).
 10. ~~Medidas e exames~~ → E6 e E7, na entrega 4 (DEC-065, DEC-066).
+11. ~~Relógios~~ → Polar na entrega 3 e Zepp na 6, a última; T11 e V9a/V9b novas (DEC-084 a DEC-088).
