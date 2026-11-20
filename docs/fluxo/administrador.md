@@ -1,19 +1,23 @@
 # Área do administrador
 
-Escrito em 19/11/2026. Sem visual (ver [LEIA-ME.md](LEIA-ME.md)). É a área **só do Jean**, no jeito da Central da
-RXSync (DEC-025). Entra na **entrega 1** (DEC-027). Os nomes dos dados entram em [dados.md](dados.md) e os workflows
-em [arquitetura.md](arquitetura.md).
+Escrito em 19/11/2026. Atualizado em 20/11/2026 (frente profissional). Sem visual (ver [LEIA-ME.md](LEIA-ME.md)). É
+a área **só do Jean**, no jeito da Central da RXSync (DEC-025). Entra na **entrega 1** (DEC-027). Os nomes dos dados
+entram em [dados.md](dados.md) e os workflows em [arquitetura.md](arquitetura.md).
 
 ## Para que serve
 
 Cuidar do Boora sem ver a vida de ninguém: as pessoas e as assinaturas, quanto a IA custa, o que falhou nos
-workflows, quantos alertas de segurança aconteceram e os textos fixos de segurança. É o **único lugar dos avisos de
+workflows, quantos alertas de segurança aconteceram, os textos fixos de segurança, os protocolos da base técnica
+(DEC-051) e a chave do Modo profissional (DEC-052). É o **único lugar dos avisos de
 falha** (DEC-018): nada vai por e-mail, Telegram ou aviso no aparelho.
 
 ## O que nunca entra aqui
 
-- **Nenhum conteúdo de saúde:** conversa com a IA, refeições, fotos, peso, medidas, gordura, triagem, condições de
-  saúde, gravidez, ciclo menstrual, lesões, sono, memória da IA. Nem de uma pessoa, nem somado por pessoa.
+- **Nenhum conteúdo de saúde:** conversa com a IA, refeições, fotos, peso, medidas, gordura, bioimpedância, exames,
+  triagem, condições de saúde, gravidez, ciclo menstrual, lesões, sono, memória da IA. Nem de uma pessoa, nem somado
+  por pessoa.
+- **Nenhum plano de pessoa real nas Amostras dos protocolos:** as amostras saem só dos cenários de personas
+  inventadas de `cenarios.md` (DEC-067).
 - **Alertas de segurança só em número, somados** (por tipo e por semana), nunca ligados a uma pessoa.
 - **Nenhum dado de pagamento** além do que o Asaas mostra no painel dele: nada de cartão nem CPF (o Boora não guarda,
   [assinatura.md](assinatura.md)).
@@ -47,6 +51,7 @@ flowchart TD
     AF["Falhas"]
     AS["Segurança das pessoas<br/>(só números)"]
     AT["Textos fixos"]
+    AR["Protocolos<br/>(DEC-051)"]
     AY["Sistema"]
 
     AH --- AP
@@ -55,6 +60,7 @@ flowchart TD
     AH --- AF
     AH --- AS
     AH --- AT
+    AH --- AR
     AH --- AY
 
     AP --> AP2["Ficha da pessoa"]
@@ -62,8 +68,9 @@ flowchart TD
     AI --> AI2["Por pessoa"]
     AF --> AF2["Falha"]
     AT --> AT2["Texto e versões"]
+    AR --> AR2["Protocolo<br/>(texto, versões e Amostras)"]
     AY --> AY2["Entrada e aparelhos"]
-    AY --> AY3["Chaves"]
+    AY --> AY3["Chaves<br/>(com o Modo profissional, DEC-052)"]
 ```
 
 ### Hoje do administrador — 0 toques
@@ -76,11 +83,12 @@ flowchart TD
   2. **as rotinas:** a última cópia diária do n8n e a última rodada de cada rotina (assinatura, avisos, ajuste da semana,
      custo de IA, limpeza), com destaque quando uma atrasa **mais de 26 horas**;
   3. o que espera o Jean: falhas abertas (DEC-018), atrasos de pagamento de hoje, versão de texto fixo esperando
-     publicação;
+     publicação, protocolo com a revisão anual vencendo nos próximos 30 dias (DEC-058);
   4. os números do dia: pessoas ativas na semana, em teste, assinantes (mensal e anual), pausadas;
   5. o mês: receita, testes que viraram assinatura, cancelamentos, **custo de IA e a porcentagem dele sobre a
      receita**;
-  6. alertas de segurança da semana, em número (sem pessoa).
+  6. alertas de segurança da semana, em número (sem pessoa);
+  7. o Modo profissional: ligado ou desligado (DEC-052).
 
 ### Pessoas — 1 toque
 
@@ -115,7 +123,8 @@ flowchart TD
 - **Para que serve:** ver se a IA cabe na mensalidade ([tecnico.md](../pesquisa/tecnico.md), seção 8).
 - **Ação principal:** abrir as pessoas que mais gastam.
 - **O que mostra:** o total do mês em dólar e em real; a porcentagem sobre a receita; por função (conversa, fotos,
-  resumo da semana, avisos); por modelo; a média por pessoa ativa; a evolução por semana.
+  resumo da semana, avisos e, na entrega 4, a leitura de laudos de exame e de relatórios de bioimpedância e o retorno
+  do mês, DEC-065 e DEC-066); por modelo; a média por pessoa ativa; a evolução por semana.
 - **Por pessoa (2 toques):** as que mais gastaram no mês, com o número de fotos e de mensagens (só a contagem).
 - **Preço por milhão de tokens** de cada modelo: um ajuste que o Jean muda quando a OpenAI muda o preço (nível 2). A
   conta usa os tokens que a OpenAI devolve em cada resposta.
@@ -141,8 +150,9 @@ flowchart TD
 - **Para que serve:** ver se as regras de segurança estão funcionando, sem ver ninguém.
 - **Ação principal:** nenhuma; é só leitura.
 - **O que mostra:** por semana, quantos alertas de cada tipo ([ia.md](ia.md), seção 7): dor no peito, triagem com
-  cuidado, lesão, sinais de transtorno alimentar, gravidez, adolescente pedindo perda de peso, palavras de risco.
-  Quantos estão ativos. **Sem nome, sem e-mail, sem conteúdo.** Números abaixo de 5 aparecem como "menos de 5", para
+  cuidado, lesão, sinais de transtorno alimentar, gravidez, adolescente pedindo perda de peso, palavras de risco e os
+  sinais novos da frente profissional: energia disponível baixa (DEC-055), valor crítico de exame (DEC-065, entrega 4),
+  suplemento acima do teto (DEC-056) e IMC por idade abaixo do corte, de 14 a 17 (DEC-066). Quantos estão ativos. **Sem nome, sem e-mail, sem conteúdo.** Números abaixo de 5 aparecem como "menos de 5", para
   ninguém ser identificado.
 
 ### Textos fixos — 1 toque
@@ -150,9 +160,40 @@ flowchart TD
 - **Para que serve:** cuidar das mensagens de segurança e da lista de palavras de risco, que são texto fixo e não são
   geradas pela IA (DEC-011).
 - **Ação principal:** abrir um texto.
+- **Os textos novos da frente profissional** (rascunho para o Jean, como a seção 7 de `voz.md`):
+  - os textos por marcador de exame: o que mede, o que mexe nele, a faixa do laudo e o profissional, um por marcador,
+    sem "você tem" (DEC-065, entrega 4);
+  - o valor crítico de exame: procurar o médico na hora; revisado por um médico (DEC-058, DEC-065, entrega 4);
+  - a B12 para vegetarianos e veganos, revisado pelo CRN (DEC-064);
+  - a gestação e os micronutrientes: o pré-natal cuida de ferro, ácido fólico e cálcio, sem número (DEC-054, DEC-064);
+  - o suplemento acima do teto (DEC-056);
+  - a energia disponível baixa (DEC-055);
+  - a mensagem do passo "Antes do déficit" do começo (DEC-061) e a resposta fixa de suplementos de 14 a 17 (DEC-056).
 - **Texto e versões (2 toques):** a versão em uso, as anteriores (com data) e "Nova versão". A versão nova fica como
-  **rascunho** até "Publicar" (nível 3); quem revisa o texto antes de publicar é a tarefa Q-016. Publicar grava no
-  registro quem e quando.
+  **rascunho** até "Publicar" (nível 3); quem revisa o texto antes de publicar é a tarefa Q-016 (e, nos textos acima, o
+  CRN ou o médico, DEC-058). Publicar grava no registro quem e quando.
+
+### Protocolos — 1 toque
+
+- **Para que serve:** ver o que a base técnica de `conhecimento/` diz e o que vale hoje, sem abrir o GitHub (DEC-051).
+  A área **só mostra**: aprovar é feito no GitHub, num PR que muda o `estado` do protocolo e assina o cabeçalho
+  (`aprovado_por`, `aprovado_em`). Quem assina o quê está na DEC-058 (o CREF no treino e no catálogo; o CRN na
+  nutrição).
+- **Ação principal:** abrir um protocolo.
+- **O que mostra, nesta ordem:**
+  1. a lista por área (nutrição, treino, catálogo);
+  2. em cada protocolo: o estado (rascunho, em revisão, aprovado), a versão em uso, quem aprovou (nome, CRN ou CREF)
+     e quando, e a data da próxima revisão anual (DEC-058);
+  3. quantos itens do Modo profissional o protocolo libera, quando aprovado (DEC-052).
+- **Protocolo (2 toques):**
+  - o texto da versão em uso, com as regras, os números e as fontes;
+  - o histórico de versões, com o estado, quem aprovou e quando; um rascunho fica guardado e aparece aqui, mas não vale
+    para o motor nem para a Dani (DEC-053);
+  - **"Amostras":** os planos gerados para os cenários de `cenarios.md` com esta versão (metas, ideias do dia, treino
+    da semana, alertas), e se cada cenário passou no teste, para o profissional auditar antes de assinar (DEC-067).
+    Nunca de pessoas reais.
+- **Dados:** `protocolo`, `trecho_protocolo` e `amostra_plano`, gravados pelos workflows 04 e 78
+  ([arquitetura.md](arquitetura.md)).
 
 ### Sistema — 1 toque
 
@@ -160,6 +201,15 @@ flowchart TD
 - **Chaves (2 toques):** liga e desliga, com nível 2 e registro. Por exemplo: a cobrança em teste ou em produção no
   Asaas; desligar a foto do prato numa emergência de custo (o app explica que a foto está indisponível e oferece a
   busca e o código de barras).
+- **A chave Modo profissional (DEC-052):** começa desligada e só o Jean liga. Ligar e desligar são de **nível 3**
+  (digitar "Modo profissional"), com registro (quem e quando, `modo_profissional`).
+  - Antes de confirmar, a área mostra **quantos itens têm protocolo aprovado** (e vão aparecer) e **quais ficam
+    escondidos** por falta de aprovação, cada um com o protocolo que falta. Ex.: "plano de refeições com
+    substituições: falta o protocolo de equivalentes".
+  - Com a chave ligada, cada item só aparece quando o protocolo dele está `aprovado` (DEC-052). Os limites fixos e as
+    regras de 14 a 17 continuam por cima (DEC-051).
+  - Desligar devolve todos às regras de fora do Modo profissional (ideias por grupos, sem dose, sem miligramas), na
+    próxima vez que o app abrir, com uma mensagem da Dani explicando a troca (DEC-068).
 - O estado dos workflows (o resumo também está no Hoje): a última execução de cada rotina (cópia do n8n, rotina da assinatura, avisos, ajuste da
   semana).
 
@@ -174,18 +224,27 @@ flowchart TD
 | Achar uma pessoa e reenviar o link de pagamento | 3 (Pessoas, buscar, a ação) |
 | Ver o custo de IA do mês | 1 |
 | Publicar uma versão nova de um texto fixo | 4 (Textos fixos, o texto, "Nova versão" e "Publicar") |
+| Ver em que estado está um protocolo | 1 (Protocolos) |
+| Ver as Amostras de um protocolo | 2 (Protocolos, o protocolo) |
+| Ligar ou desligar o Modo profissional | 5 (Sistema, Chaves, a chave, digitar o nome, confirmar) |
 
 ## O que roda por trás
 
 Detalhe em [arquitetura.md](arquitetura.md) (faixa 70–79, DEC-030):
 
 - **75 - Admin - Entrada:** senha, código, lembrança do aparelho, sessão e bloqueio.
-- **76 - Admin - Telas e ações:** lê as telas e faz as ações, com o nível de confirmação e o registro.
+- **76 - Admin - Telas e ações:** lê as telas e faz as ações, com o nível de confirmação e o registro; inclui a chave
+  Modo profissional (DEC-052).
 - **77 - Admin - Custo de IA:** todo dia, soma os tokens de cada chamada à IA (gravados por quem chamou) vezes o preço
   do modelo.
+- **78 - Admin - Protocolos:** o estado, as versões, quem aprovou e o histórico; roda os cenários e grava as Amostras
+  (DEC-067).
+- **04 - Sistema - Publicar conhecimento:** grava os protocolos de `conhecimento/` no banco, no Merge (DEC-051).
 - **01 - Sistema - Falhas:** grava cada falha só com o tipo do erro; a área do administrador lê dali.
 
 ## Questões abertas para o Jean
 
-Nenhuma decisão de produto em aberto. Quem revisa os textos fixos de segurança antes de "Publicar" é a tarefa Q-016,
-para o advogado (DEC-031).
+Quem revisa os textos fixos de segurança antes de "Publicar" é a tarefa Q-016, tarefa jurídica do Jean (DEC-031,
+DEC-036); os textos novos de exame e de micronutrientes passam também pelo CRN ou pelo médico (DEC-058).
+
+- ~~Q-162 Ao desligar o Modo profissional~~ → volta na próxima abertura, com uma mensagem da Dani (DEC-068).

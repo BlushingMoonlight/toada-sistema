@@ -1,6 +1,7 @@
 # Pesquisa
 
-A pesquisa da Fase 1, em paralelo com o esqueleto (`docs/fluxo/`). Ela informa as decisões; não decide sozinha.
+A pesquisa da Fase 1, em paralelo com o esqueleto (`docs/fluxo/`), e a da frente profissional (19/11/2026), que
+prepara os protocolos de `conhecimento/`. Ela informa as decisões; não decide sozinha.
 
 ## As regras de cada documento
 
@@ -21,6 +22,13 @@ A pesquisa da Fase 1, em paralelo com o esqueleto (`docs/fluxo/`). Ela informa a
 | [marca.md](marca.md) | Domínios, INPI, redes sociais e nomes parecidos com Boora |
 | [design-visual.md](design-visual.md) | Fase 2: a linguagem visual dos melhores apps (tipografia, cor, números, escuro, ícones, movimento) e 3 direções |
 | [nome-ia.md](nome-ia.md) | Fase 2: 15 nomes próprios avaliados para a IA, com os 3 favoritos |
+| [nutricao-profissional.md](nutricao-profissional.md) | Frente profissional: como um nutricionista esportivo trabalha (anamnese, necessidades, equivalentes, periodização, suplementos, hidratação, encaminhamento) |
+| [treino-profissional.md](treino-profissional.md) | Frente profissional: como um profissional de educação física prescreve (avaliação, periodização, volume, progressão, corrida e bike, lesões, adolescentes) |
+| [avaliacao-e-perguntas.md](avaliacao-e-perguntas.md) | Frente profissional: o que se pergunta, o que mais muda o resultado e o que dá para inferir dos registros |
+| [informacoes-uteis.md](informacoes-uteis.md) | Frente profissional: o que os profissionais e os melhores apps mostram, e a pergunta que cada informação responde |
+| [exames-laboratoriais.md](exames-laboratoriais.md) | Frente profissional (1B): a área do exame de sangue (marcadores, leitura pela IA com confirmação, valores críticos, guarda dos dados, 14 a 17) |
+| [medidas-corporais.md](medidas-corporais.md) | Frente profissional (1B): as medidas completas do corpo (perimetria e como medir sozinho, bioimpedância, dobras, foto do corpo) |
+| [micronutrientes.md](micronutrientes.md) | Frente profissional (1B): o que as bases e a foto cobrem, as referências, os que importam para quem treina e a ligação com os exames |
 
 ## Atualização
 

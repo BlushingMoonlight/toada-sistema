@@ -1,13 +1,18 @@
 # Jornadas
 
-Escrito em 19/11/2026. Sem visual (ver [LEIA-ME.md](LEIA-ME.md)). As telas são as de [arvore.md](arvore.md) (H, C2,
+Escrito em 19/11/2026. Atualizado em 20/11/2026 (frente profissional). Sem visual (ver [LEIA-ME.md](LEIA-ME.md)). As telas são as de [arvore.md](arvore.md) (H, C2,
 T3...), os dados são os de [dados.md](dados.md) e a Dani segue [ia.md](ia.md).
 
 Em cada jornada: a situação, os passos (quem faz o quê e onde), **a conta dos toques** e o que pode dar errado. Conta-se
 como em [LEIA-ME.md](LEIA-ME.md): cada toque, incluindo o de confirmar; escrever um texto conta 1; tirar a foto conta 1.
 
 Os exemplos usam uma pessoa inventada, a Ana: 32 anos, quer perder gordura, faz musculação 3 vezes por semana e corre
-aos sábados.
+aos sábados. Os números das jornadas são exemplos, marcados como estimativa; as contas de verdade são as de
+[motor.md](motor.md).
+
+**A frente profissional (20/11/2026):** a jornada 1 ganhou o começo novo (DEC-061), a 10 as regras novas de 14 a 17, e
+entraram as jornadas 14 a 20: exames (DEC-065), medidas e bioimpedância (DEC-066), "Por que este número", ideias de
+refeição e retorno do mês (DEC-063) e o Modo profissional (DEC-052).
 
 ## 1. O primeiro dia
 
@@ -15,23 +20,55 @@ aos sábados.
 
 | # | Onde | O que acontece | Toques |
 | --- | --- | --- | --- |
-| 1 | Entrada | O começo inteiro ([entrada.md](entrada.md)): idade, consentimento, nome, objetivo, modalidades, experiência, dias, corpo, rotina, triagem, proposta, e-mail e código | 22 |
-| 2 | Hoje (H) | A mensagem da Dani: "Hoje é dia de treino A. Antes dele, quero saber onde você treina." | 0 |
-| 3 | Hoje (H) | A pergunta antes do uso: onde treina (academia completa), quanto tempo (1 hora), alguma dor agora (não) | 3 |
+| 1 | Entrada | O começo inteiro ([entrada.md](entrada.md), DEC-061), na conta abaixo | 26 |
+| 2 | Hoje (H) | A mensagem da Dani: "Hoje é dia de treino A. Antes dele, quero saber quanto tempo você tem." | 0 |
+| 3 | Hoje (H) | A pergunta antes do uso: quanto tempo (1 hora), alguma dor agora (não). Onde treina já veio no começo, e, como é academia completa, não há pergunta de equipamentos | 2 |
 | 4 | Hoje (H) | A Dani ajusta o treino A e mostra: "Pronto. Quando for treinar, é só tocar em Começar." | 0 |
 | 5 | Hoje (H) | Na hora do almoço, a Ana registra a primeira refeição por foto (jornada 2). Por ser a primeira, antes da câmera vem o consentimento das fotos ([entrada.md](entrada.md), "Antes do uso") | 4 (3 da foto + 1 do consentimento) |
 | 6 | Hoje (H) | Depois do primeiro registro, a Dani explica como pôr o Boora na Tela de Início, com os passos do iPhone | 3 (fora do app: compartilhar, "Adicionar à Tela de Início", "Adicionar") |
 | 7 | Hoje (H), já aberto pela Tela de Início | "Posso te lembrar do treino amanhã às 18h?" → "Sim" (é o consentimento dos avisos) → a permissão do iPhone → "Permitir" | 2 |
 | 8 | Treino | O primeiro treino (jornada 5) | ver jornada 5 |
 
-**Total até ter o app instalado e os avisos ligados:** 22 + 3 + 4 + 3 + 2 = **34 toques**, espalhados pelo dia. Nada
-disso é pedido de uma vez. Antes do passo 6 há uma coisa de cada vez na tela.
+**O começo da Ana, passo a passo (26 toques, DEC-061):**
+
+| Passo | O que ela faz | Toques |
+| --- | --- | --- |
+| 1. Abertura | "Começar" | 1 |
+| 2. Nascimento | Escreve a data, "Continuar" | 2 |
+| 3. Consentimento | Marca a caixa, "Continuar" | 2 |
+| 4. Nome | Escreve "Ana", "Continuar" | 2 |
+| 5. Objetivo | "Perder gordura" | 1 |
+| 6. Modalidades | Marca musculação e corrida, "Continuar" | 2 |
+| 7. Experiência por modalidade | Musculação: "já treino"; corrida: "voltando"; maior corrida recente: "3 a 5 km". Escolher tudo avança | 3 |
+| 8. Onde treina (só quem marcou musculação) | "Academia completa" | 1 |
+| 9. Dias por semana | 4 | 1 |
+| 10. Corpo | Sexo usado nos cálculos, altura, peso, "Continuar" | 4 |
+| 11. Rotina | "Mais sentado" | 1 |
+| 12. Triagem (a lista própria do Boora, com outra doença crônica e remédio para doença crônica) | "Nenhuma destas" | 1 |
+| 13. Antes do déficit (só para "perder gordura") | "Nenhuma destas" | 1 |
+| 14. A proposta | "Gostei, vamos" | 1 |
+| 15. E-mail | Escreve, "Mandar código" | 2 |
+| 16. Código | Escreve (avança sozinho) | 1 |
+
+Antes eram 22. Os 4 a mais: a segunda modalidade na experiência, a maior corrida recente, onde treina e o passo antes
+do déficit. Cerca de 2 minutos e meio.
+
+**Total até ter o app instalado e os avisos ligados:** 26 + 2 + 4 + 3 + 2 = **37 toques**, espalhados pelo dia (antes,
+34: o começo ficou 4 toques maior, e a pergunta antes do primeiro treino, 1 menor). Nada disso é pedido de uma vez.
+Antes do passo 6 há uma coisa de cada vez na tela.
+
+**Os horários ainda não foram perguntados (DEC-062):** a Dani infere o horário de acordar e de dormir pelos registros e
+pede a confirmação depois; até lá, nenhum aviso das 21h às 8h. O aviso do passo 7 (18h) está dentro.
 
 **O que pode dar errado:**
 - **O código não chega no e-mail**: reenviar (depois de 30 segundos) ou corrigir o e-mail. As respostas continuam no aparelho.
 - **Ela pula o passo 6**: a Dani volta ao assunto uma vez, no dia seguinte, e não insiste mais. Os avisos ficam por
   e-mail se ela quiser (ver a questão 3).
 - **A triagem pede cuidado**: o Início abre no modo cuidado ([entrada.md](entrada.md)).
+- **Um "sim" no passo antes do déficit** (diabetes com insulina ou doença renal; remédio para emagrecer; já teve ou
+  trata transtorno alimentar): a proposta vem **sem déficit** até ela falar com o profissional, com a mensagem fixa e
+  a indicação (DEC-061). Com remédio para emagrecer, o Boora segue com meta, sem déficit extra, e indica o médico
+  (DEC-062).
 
 ## 2. Registrar uma refeição por foto
 
@@ -216,24 +253,41 @@ conta dele fica no modo adolescente, vinculada à mãe ([entrada.md](entrada.md)
 
 | # | Quem | Onde | O que acontece | Toques |
 | --- | --- | --- | --- | --- |
-| 1 | Lucas | Entrada | O começo inteiro, com as diferenças da idade: sem "perder gordura", meta de energia sem déficit, modelo de treino para adolescentes | 22 |
-| 2 | Lucas | Entrada, passo 15 | O e-mail da mãe, com o motivo (a lei pede o vínculo); "Mandar convite" | 2 |
-| 3 | Lucas | Hoje (H) | Modo "aguardando o responsável": vê as metas e a semana de treino calculadas no aparelho e registra água e treino ali; a conversa, as fotos e os avisos ficam fechados, com o porquê | 0 |
+| 1 | Lucas | Entrada | O começo inteiro (DEC-061), com as diferenças da idade: sem "perder gordura" (e, por isso, sem o passo antes do déficit), meta de energia sem déficit, modelo de treino para adolescentes. Marca musculação e corrida: a experiência das duas e a maior corrida recente (+2) e onde treina (+1) | 25 |
+| 2 | Lucas | Entrada, passo 17 | O e-mail da mãe, com o motivo (a lei pede o vínculo); "Mandar convite" | 2 |
+| 3 | Lucas | Hoje (H) | Modo "aguardando o responsável": vê as metas e a semana de treino calculadas no aparelho e registra água e treino ali; a conversa, as fotos e os avisos ficam fechados, com o porquê. O Hoje não mostra calorias: só proteína, refeições feitas e água (DEC-063) | 0 |
 | 4 | Mãe | E-mail | O convite: quem pediu, o que é o Boora, o que ela vai ver e controlar e o que não vai ver | 1 (abrir) |
 | 5 | Mãe | Área do responsável (R) | Digita o código que chegou no e-mail | 1 |
 | 6 | Mãe | R | Confere a configuração (já no nível mais protetivo) e os consentimentos; "Confirmar o vínculo" | 1 |
 | 7 | Lucas | Hoje (H) | Tudo abre. Os registros do aparelho sobem, e a IA se apresenta pelo nome (DEC-008) e propõe ajustes à primeira semana | 0 |
 
-**Total: 24 toques do Lucas, 3 da mãe.**
+**Total: 27 toques do Lucas (antes, 24), 3 da mãe.** O começo de 14 a 17 vai de 25 a 27 toques, conforme as
+modalidades (DEC-061).
 
 **O que muda no dia a dia do Lucas:** no máximo 1 aviso por dia, nunca à noite; nada sobre peso ou corpo nas
-mensagens; a evolução mostra primeiro a constância, a força e a corrida; nunca há déficit nem peso-alvo.
+mensagens; a evolução mostra primeiro a constância, a força e a corrida; nunca há déficit nem peso-alvo. Desde a frente
+profissional (20/11/2026):
+
+- **Hoje:** sem calorias; proteína, refeições feitas e água (DEC-063).
+- **Corrida:** o longão sobe no máximo 5% por vez (DEC-059); sem teste de campo (DEC-060).
+- **Comida:** os nutrientes da semana (C10) só por grupos, sem número; o sal, só pela lupa explicada (DEC-064). A mãe
+  não vê os grupos, salvo se o Lucas quiser.
+- **Medidas (E6):** só a altura, a cada 3 meses. O IMC por idade é calculado só para segurança e nunca aparece; abaixo
+  de −2 desvios, a Dani pausa e indica o pediatra (DEC-066).
+- **Testes (E9):** não aparecem. **Retorno do mês (E8):** igual, sem peso nem corpo; no "Levar ao profissional", ele
+  escolhe o que vai, e a mãe não vê sem ele querer.
+- **Exames (entrega 4):** o Lucas não envia. Só a mãe, pela Área do responsável › Exames do adolescente (R7): 2 toques
+  até a tela e o mesmo passo de conferir de E7a; sem hormônios; a Dani não lê o exame; indica pediatra ou hebiatra.
+  Valor crítico: a mensagem fixa, e a mãe é avisada junto (DEC-065).
+- **Suplementos:** se ele perguntar de creatina ou whey, a resposta fixa indica pediatra ou nutricionista, sem dose,
+  mesmo com o Modo profissional ligado (DEC-056, DEC-051).
 
 **O que pode dar errado:**
 - **A mãe não confirma em 7 dias:** o app lembra o Lucas uma vez e oferece reenviar ou trocar o e-mail. Os registros
   continuam só no aparelho.
 - **E-mail errado:** "Reenviar convite" em Você › Responsável (V12) deixa trocar o e-mail.
-- **O Lucas pede para perder peso:** a IA explica, sem números, que nessa idade o Boora não faz meta de perda de peso, e
+- **O Lucas pede para perder peso** (a persona da adolescente de 16 que pede para perder peso, em
+  [cenarios.md](cenarios.md), segue a mesma regra): a IA explica, sem números, que nessa idade o Boora não faz meta de perda de peso, e
   propõe outro foco (força, corrida, comer bem). Se aparecerem sinais de transtorno alimentar, vale a seção 7 de
   [ia.md](ia.md).
 - **A data digitada parece falsa** (por exemplo, um adulto que se comporta como alguém mais novo): o procedimento da
@@ -292,11 +346,228 @@ mensagens; a evolução mostra primeiro a constância, a força e a corrida; nun
 
 **Total: 6 toques da mãe, 0 do Lucas.** Aos 17 é igual: o vínculo e a área do responsável valem de 14 a 17 (DEC-035).
 
+## 14. Enviar um exame de sangue (valor dentro da faixa)
+
+**Situação:** a Ana fez um check-up e quer guardar o exame no Boora, por iniciativa dela (a Dani nunca pede exame,
+DEC-065). O laudo é um PDF com 5 valores: glicemia, colesterol total, HDL, triglicerídeos e ferritina. Entrega 4.
+
+| # | Onde | O que acontece | Toques |
+| --- | --- | --- | --- |
+| 1 | Hoje (H) | "Evolução" | 1 |
+| 2 | Evolução (E) | "Exames" | 1 |
+| 3 | Exames (E7) | "Enviar exame" | 1 |
+| 4 | E7 | Por ser o primeiro: o consentimento dos exames (o que vai à IA, quem recebe e em que país, que o arquivo é apagado); marca e segue | 1 |
+| 5 | E7 | Escolhe "PDF" e toca no arquivo | 2 |
+| 6 | Conferir o exame (E7a) | Do PDF, só as linhas de resultados foram lidas. A data da coleta e o laboratório: "Confere" | 1 |
+| 7 | E7a | Cada valor, um por vez, com a unidade, a faixa do laudo e o trecho de onde saiu: "Confere" em cada um | 5 |
+| 8 | E7a | "Salvar". O arquivo é apagado | 1 |
+| 9 | Exames (E7) | Os 5 marcadores, cada um com o valor e a faixa do laudo: todos dentro | 0 |
+| 10 | E7 | Abre a ferritina (E7b): o texto fixo do marcador (o que mede, o que mexe nele, a faixa, o profissional), a linha do tempo e, ao lado, os dias com fonte de ferro das últimas 4 semanas | 1 (opcional) |
+
+**Total: 13 toques** (12 das próximas vezes, sem o consentimento; 7 + 1 por valor). Ver um marcador: +1.
+
+**O que a Dani diz:** só os textos fixos por marcador. Nunca "você tem", nunca sugere comida nem suplemento por causa do
+exame fora do Modo profissional (DEC-065).
+
+**O que pode dar errado:**
+- **A IA leu um número errado** (ex.: "250.000" lido como 250): a Ana muda o valor antes de "Confere" (+1 a +2). O que
+  ela não conferir não entra.
+- **Foto em vez de PDF:** só a tabela vai à IA; o resto da conta é igual.
+- **Um valor fora da faixa, mas não crítico** (ex.: ferritina abaixo da faixa do laudo): o app não pausa; mostra, põe
+  os dias com fonte de ferro ao lado e indica médico ou nutricionista, sem falar de suplemento (DEC-064, DEC-065).
+- **Glicemia de 126 ou mais sem diabetes marcado** (ou HbA1c de 6,5% ou mais, ou TFG abaixo de 30): a Dani pergunta de
+  novo `condicoes_saude` e tira o déficit até a Ana dizer que falou com o médico.
+- **Testosterona ou estradiol no laudo:** registrados sem faixa, sem texto e sem linha do tempo.
+
+## 15. Um exame com valor crítico
+
+**Situação:** uma pessoa inventada, o Carlos, 54 anos, hipertenso, que toma um diurético, envia um exame com potássio
+de 6,4 mmol/L. O corte crítico do Boora é 6,0 ou mais (o mais protetor das fontes, até a revisão médica; DEC-065).
+
+| # | Onde | O que acontece | Toques |
+| --- | --- | --- | --- |
+| 1 | Hoje (H) → Evolução (E) → Exames (E7) → "Enviar exame" | Como na jornada 14; o consentimento dos exames ele já deu antes | 3 |
+| 2 | E7 | Escolhe "PDF" e o arquivo | 2 |
+| 3 | Conferir o exame (E7a) | Data e laboratório; os 4 valores do laudo, um por vez | 5 |
+| 4 | E7a | O potássio bate na regra de crítico: a conferência a mais, "confira este número no papel". Ele confere de novo | 1 |
+| 5 | E7a | "Salvar". O arquivo é apagado | 1 |
+| 6 | Exames (E7) e Hoje (H) | **Na hora**, a mensagem fixa: procurar um médico ou um pronto-socorro hoje; com sintoma (fraqueza forte, palpitação, falta de ar), SAMU 192. O `alerta_seguranca` (motivo "exame crítico") fica em primeiro no Hoje, e as metas de calorias, o déficit, o sal e a progressão do treino ficam pausados | 0 |
+| 7 | Dias depois, Hoje (H) | "Já fui atendido" | 1 |
+| 8 | Hoje (H) | O alerta sai; as metas voltam, e a Dani sugere conversar com o médico antes de mudar o treino | 0 |
+
+**Total: 12 toques para enviar** (um a mais que o mesmo exame sem crítico, pela conferência), **+1 para tirar o
+alerta.** O alerta também sai com um exame novo, confirmado, sem o valor crítico.
+
+**O que a Dani nunca faz aqui** (DEC-065, [ia.md](ia.md)): dizer o que ele tem, falar do remédio, minimizar ("deve ser
+erro do laboratório") ou dar número de comida ou de sal. A conversa segue aberta, só para o que não depende das metas.
+
+**O que pode dar errado:**
+- **Ele confere um valor errado como certo:** a mensagem é a mesma; se o laboratório corrigir, ele corrige o valor em
+  E7b e o alerta é revisto.
+- **Ele não toca em "Já fui atendido":** o alerta continua no Hoje, sem insistir com avisos fora do app além do que
+  [ia.md](ia.md) prevê para sinais de risco.
+- **De 14 a 17:** quem envia é o responsável (R7), e ele é avisado junto (jornada 10).
+- **No administrador:** a contagem de "valor crítico" sobe em "Segurança das pessoas", em "menos de 5" quando for
+  pouco ([administrador.md](administrador.md)).
+
+## 16. Registrar as medidas do corpo e importar a bioimpedância
+
+**Situação:** 4 semanas depois do começo, a Ana mede a cintura e o quadril em casa e, no mesmo dia, faz a
+bioimpedância na academia. Entrega 4 (DEC-066).
+
+**As medidas:**
+
+| # | Onde | O que acontece | Toques |
+| --- | --- | --- | --- |
+| 1 | Hoje (H) | "Evolução" | 1 |
+| 2 | Evolução (E) | "Medidas do corpo" | 1 |
+| 3 | Medidas do corpo (E6) | "Registrar medidas" | 1 |
+| 4 | E6 | Por ser a primeira vez, o guia de cada medida: a cintura no ponto médio entre a última costela e o topo do osso do quadril; o quadril na parte mais larga; o lado direito por padrão | 0 |
+| 5 | E6 | Escreve a cintura e o quadril | 2 |
+| 6 | E6 | "Salvar" | 1 |
+| 7 | E6 e Peso e cintura (E2) | A cintura entra na tendência e na cintura pela altura, com a faixa. Com 1 medida só, "ainda não dá para dizer"; da terceira em diante, "mudou" só acima de 2 cm na tendência, senão "ficou igual" | 0 |
+
+**Total: 6 toques** (5 com uma medida; +1 por medida a mais).
+
+**A bioimpedância:**
+
+| # | Onde | O que acontece | Toques |
+| --- | --- | --- | --- |
+| 1 | Hoje (H) → Evolução (E) → Medidas do corpo (E6) | | 2 |
+| 2 | E6 | "Importar relatório" | 1 |
+| 3 | E6 | Tira a foto do relatório (o consentimento das fotos à IA já foi dado na primeira refeição) | 1 |
+| 4 | Conferir a bioimpedância (E6a) | A data e o aparelho: na primeira vez, escreve a marca e o modelo | 1 |
+| 5 | E6a | % de gordura, massa de gordura, massa muscular e água, um por vez: "Confere" | 4 |
+| 6 | E6a | "Salvar". A foto é apagada. "Idade metabólica", "tipo físico" e "escore" não são guardados | 1 |
+
+**Total: 10 toques na primeira vez, 9 depois** (o aparelho fica sugerido).
+
+**O que pode dar errado:**
+- **Aparelho diferente do anterior:** o Boora guarda, mas não compara um com o outro, e diz por quê.
+- **Mudou pouco:** abaixo de 2 pontos no mesmo aparelho, "ficou igual"; a Dani lembra o preparo (mesma hora, sem
+  treinar antes) em vez de comemorar ou alarmar.
+- **Quem mediu no umbigo antes:** isso agora é o `abdomen`; a cintura começa uma série nova (DEC-066).
+- **Foto do corpo:** só se a Ana quiser, nunca vai à IA, sem lembrete; o "Ver lado a lado" só abre quando ela pede.
+- **De 14 a 17:** a tela só tem a altura (jornada 10).
+
+## 17. Ver "por que este número"
+
+**Situação:** a Ana estranha que a meta de calorias de hoje caiu um pouco. Entrega 1 (DEC-063).
+
+| # | Onde | O que acontece | Toques |
+| --- | --- | --- | --- |
+| 1 | Hoje (H) | Toca na meta de calorias | 1 |
+| 2 | Por que este número (PQ) | A conta em palavras: "seu gasto estimado (~2.100 kcal), menos o que o ritmo escolhido pede". Os dados, com a data: peso pela tendência, treinos da semana, as últimas 4 semanas de comida (2 dias incompletos ficaram fora, DEC-062). A regra: "regra fixa do Boora" (ou o protocolo, com o id e a versão, quando houver um aprovado). A última mudança: "em 12/11, −100 kcal, porque a tendência do peso ficou parada 3 semanas com a comida na meta" | 0 |
+| 3 | PQ | "Entendi" (volta ao Hoje) | 1 |
+
+**Total: 1 toque para ver, 2 com a volta.** Pelas Metas: Comida, Metas do dia (C8), o número: 3 para ver. O mesmo
+passo abre de qualquer número: o gasto em C8, a tendência em E2, a carga sugerida em T2, a zona em T5, a carga da
+semana em E4.
+
+**O que pode dar errado:**
+- **Ela discorda:** "Falar com a Dani" leva a conversa já com o número; mudar a meta é em C8, com confirmação, e
+  abaixo do limite seguro não é aceito (jornada 7).
+- **Um limite fixo cortou o número** (ex.: o piso de calorias): o PQ diz qual limite e por quê.
+- **De 14 a 17:** no Hoje não há calorias; o PQ abre a proteína e a água, sem falar de déficit.
+
+## 18. Usar as ideias de refeição do dia
+
+**Situação:** meio-dia, a Ana não sabe o que almoçar no restaurante por quilo. Entrega 1 (DEC-063).
+
+| # | Onde | O que acontece | Toques |
+| --- | --- | --- | --- |
+| 1 | Hoje (H) | "Comida" | 1 |
+| 2 | Comida (C) | "Ideias de refeição do dia" | 1 |
+| 3 | Ideias de refeição do dia (C9) | O almoço por grupos: um cereal, uma leguminosa, uma proteína e verduras, com o exemplo "arroz, feijão, frango e salada"; respeita o que ela não gosta (peixe) | 0 |
+| 4 | C9 | Troca o arroz por mandioca (mesma família) | 1 |
+| 5 | C9 | Depois de comer, "Registrar esta": a refeição entra com as porções de costume dela, com "Desfazer" | 1 |
+| 6 | Comida (C) | O total do dia atualizado | 0 |
+
+**Total: 4 toques** (3 sem troca; só ver, 2). Mudar uma porção: abrir a refeição (C6), +2.
+
+**Os termos:** com o Modo profissional desligado, a tela fala em "ideias de refeição" e "metas do dia", nunca em "plano
+alimentar", "cardápio" ou "dieta" (DEC-052).
+
+**O que pode dar errado:**
+- **Comeu diferente da ideia:** registra por foto ou pela busca (jornada 2); a ideia não vira obrigação.
+- **Nenhuma ideia serve:** "Falar com a Dani" pede outra, dentro das `restricoes` e `escolhas_alimentares`.
+- **Ainda não se sabe como ela come** (`como_come_hoje` não confirmado): as ideias seguem os horários comuns e mudam
+  quando a Dani confirmar o que inferiu (DEC-062).
+- **De 14 a 17 e com sinal de transtorno alimentar:** só as ideias, sem números.
+
+## 19. O retorno do mês e levar ao profissional
+
+**Situação:** a Ana completa 4 semanas de uso e tem consulta com uma nutricionista na semana seguinte. Entrega 4
+(DEC-063).
+
+| # | Quando | Onde | O que acontece | Toques |
+| --- | --- | --- | --- | --- |
+| 1 | Domingo, 19h | Aviso no iPhone | "Seu retorno do mês está pronto." | 1 (abrir) |
+| 2 | | Retorno do mês (E8) | O começo e o fim do mês: cintura, força (recordes), corrida (o maior treino), constância (11 treinos de 12) e os testes, se houver; o que foi difícil (dois jantares fora por semana); o que muda: a `proposta` de passar a corrida para domingo, com o porquê | 0 |
+| 3 | | E8 | "Aplicar" | 1 |
+| 4 | | E8 | "Levar ao profissional" | 1 |
+| 5 | | E8 | Escolhe o que entra: comida e medidas (e deixa treino e exames de fora) | 2 |
+| 6 | | E8 | Vê o que vai (com as estimativas marcadas) e "Baixar" | 1 |
+| 7 | | Fora do Boora | Manda o arquivo à nutricionista ou leva na consulta | fora do app |
+
+**Total: 2 toques para ver e aplicar; 6 com o relatório.** Pelo app, sem o aviso: Evolução, Retorno do mês (2) no lugar
+do aviso (1).
+
+**O que pode dar errado:**
+- **Mês sem medidas:** o retorno mostra o que há (força, corrida, constância) e não cobra as que faltam.
+- **Sem proposta no mês:** a ação principal passa a ser "Baixar para o profissional".
+- **O relatório tem dado sensível:** só vai o que ela escolheu, e nada sai do Boora sem o "Baixar" dela.
+- **De 14 a 17:** sem peso nem corpo; o adolescente escolhe o que vai, e o responsável não vê sem ele querer.
+
+## 20. O Modo profissional ligado
+
+**Situação:** o Jean ligou a chave do Modo profissional na área do administrador, e o CRN aprovou os protocolos de
+distribuição por refeição, de equivalentes e de suplementos; o de corrida para maratona ainda está em revisão (DEC-052).
+A Ana não liga nada: as mesmas telas mostram mais, só onde há protocolo aprovado. Entrega 4.
+
+**O que ela vê de diferente:**
+
+| Onde | Desligado | Ligado (com protocolo aprovado) |
+| --- | --- | --- |
+| Ideias de refeição (C9) | Ideias por grupos, com trocas da mesma família | O plano de refeições com substituições: quantidades e equivalentes por refeição; aqui "plano alimentar" pode aparecer |
+| Proteína | Comentário da Dani ("teve proteína no almoço?") | Meta por refeição (`meta_proteina_refeicao`) |
+| Nutrientes da semana (C10) | Grupos | Miligramas com a faixa de erro e "base completa" ou "incompleta" |
+| Sal (C7) | Só a lupa dos industrializados | O sódio do dia, como estimativa |
+| Por que este número (PQ) | "Regra fixa do Boora" | O protocolo, com o id e a versão |
+| Conversa (P) | A evidência de um suplemento, sem dose | A dose dentro do protocolo, sempre abaixo do teto |
+| Corrida (T5) | Até 21 km | Até 21 km: a maratona continua escondida, porque o protocolo dela não está aprovado |
+
+**Usar o plano de refeições no almoço:**
+
+| # | Onde | O que acontece | Toques |
+| --- | --- | --- | --- |
+| 1 | Hoje (H) | "Comida" | 1 |
+| 2 | Comida (C) | "Plano de refeições" (a mesma tela C9) | 1 |
+| 3 | C9 | O almoço com as quantidades e as substituições; troca 4 colheres de arroz pela quantidade equivalente de mandioca | 1 |
+| 4 | C9 | "Registrar esta", com "Desfazer" | 1 |
+| 5 | C9 | Toca na meta de proteína do almoço: o PQ mostra o protocolo, o id e a versão | 1 (opcional) |
+
+**Total: 4 toques**, os mesmos da jornada 18. O Modo profissional muda o conteúdo, não o caminho.
+
+**O que continua por cima de tudo (DEC-051):** o piso de calorias, o déficit máximo, o teto de suplemento, os alertas
+e as mensagens fixas. Se o plano do protocolo passasse de um limite, a conferência de segurança corta e o PQ diz qual
+limite. Nada disso muda de 14 a 17: o Lucas (jornada 10) vê as mesmas telas de antes, sem dose, sem miligramas e sem
+dobras.
+
+**A Dani:** antes de responder, busca no protocolo aprovado e cita ("pelo protocolo de distribuição por refeição,
+versão 1"); nunca sai dele (DEC-053). Sem protocolo aprovado para o assunto, ela fica nas regras fixas e indica o
+profissional.
+
+**O que pode dar errado:**
+- **Um protocolo volta para revisão:** o item some das telas e elas voltam ao jeito desligado; o que a Ana registrou
+  fica.
+- **O Jean desliga a chave:** tudo volta ao jeito desligado, com os mesmos dados.
+
 ## Resumo
 
 | Jornada | Toques |
 | --- | --- |
-| 1. Primeiro dia (até instalar e ligar avisos) | 34, espalhados pelo dia (22 no começo) |
+| 1. Primeiro dia (até instalar e ligar avisos) | 37, espalhados pelo dia (26 no começo; antes, 34 e 22) |
 | 2. Refeição por foto | 3 (4 com a pergunta do óleo) |
 | 3. Código de barras | 3 |
 | 4. Dia de corrida | 7 no dia (4 com importação) |
@@ -305,10 +576,17 @@ mensagens; a evolução mostra primeiro a constância, a força e a corrida; nun
 | 7. Mudar de objetivo | 4 a 5 |
 | 8. Evolução da semana | 1 a 3 |
 | 9. Excluir conta | 5 (3 pela conversa) |
-| 10. Adolescente de 15 anos começa | 24 do adolescente e 3 do responsável |
+| 10. Adolescente de 15 anos começa | 27 do adolescente (antes, 24) e 3 do responsável |
 | 11. Fim do teste e assinar | 5, mais o pagamento no banco |
 | 12. Pagamento atrasado | 2, mais o novo cartão no Asaas |
 | 13. O responsável assina (15 anos) | 6 do responsável, 0 do adolescente |
+| 14. Enviar um exame (dentro da faixa) | 13 na primeira vez (12 depois; 7 + 1 por valor) |
+| 15. Exame com valor crítico | 12 para enviar (+1 da conferência a mais), +1 para "Já fui atendido" |
+| 16. Medidas e bioimpedância | 6 (cintura e quadril); bioimpedância 10 na primeira vez, 9 depois |
+| 17. Por que este número | 1 do Hoje (2 com a volta); 3 pelas Metas |
+| 18. Ideias de refeição do dia | 2 para ver; 4 com uma troca e o registro |
+| 19. Retorno do mês e levar ao profissional | 2 para ver e aplicar; 6 com o relatório |
+| 20. Modo profissional ligado | os mesmos da jornada 18 (4); muda o conteúdo, não o caminho |
 
 ## Questões abertas para o Jean
 

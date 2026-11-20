@@ -29,6 +29,7 @@ O jeito de mostrar é a Fase 2.
 | [assinatura.md](assinatura.md) | O teste de 7 dias, os planos, o Asaas, o atraso, o cancelamento e o responsável que paga de 14 a 17 |
 | [administrador.md](administrador.md) | A área só do Jean: pessoas, assinaturas, custo de IA, falhas, segurança em número e textos fixos |
 | [funcionalidades.md](funcionalidades.md) | A lista única de tudo o que o Boora faz, com a entrega de cada item (DEC-026) |
+| [cenarios.md](cenarios.md) | 15 personas com o resultado esperado; rodam antes do Merge de toda mudança de protocolo (DEC-067) |
 
 ## Como contar os toques
 

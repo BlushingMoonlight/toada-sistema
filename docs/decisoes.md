@@ -3,7 +3,260 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-051**.
+Próximo número livre: **DEC-069**.
+
+## DEC-068 — As respostas do encaixe (Q-157 a Q-164)
+
+20/11/2026. Propostas aceitas pelo Jean (comentário do revisor no PR #37), como estavam em `docs/questoes-abertas.md`.
+
+- **Q-157:** quem diz no passo 13 que já teve ou trata transtorno alimentar **não vê as calorias por padrão** (meta e
+  total do dia): vê proteína, refeições feitas e água, como o Hoje de 14 a 17, e pode pedir para ver
+  (`docs/fluxo/entrada.md`).
+- **Q-158:** "Prefiro não dizer" no passo 13 segue com o ritmo "devagar" e um lembrete.
+- **Q-159:** energia disponível sem gordura medida: usa a gordura estimada e, sem ela, a regra substituta de
+  `docs/pesquisa/nutricao-profissional.md` (`docs/fluxo/motor.md`, peça 9).
+- **Q-160:** de 14 a 17, o teto do zinco é **34 mg** (UL do NASEM de 14 a 18 anos), no limite 13 de
+  `docs/pesquisa/ciencia.md`. A conferência de 20/11/2026 acrescentou os outros tetos dessa faixa: folato 800 µg e
+  cálcio 3.000 mg.
+- **Q-161:** a bioimpedância e as dobras **não** ligam a Katch-McArdle, até o protocolo de necessidades dizer.
+- **Q-162:** ao desligar o Modo profissional, quem usava um item dele volta às regras de fora na próxima abertura do
+  app, com uma mensagem da Dani explicando a troca.
+- **Q-163:** na primeira semana, o limite 9 (corrida) usa **o começo da faixa** do maior treino recente, até o
+  primeiro registro; depois, os registros dos últimos 30 dias.
+- **Q-164:** a doença renal sai da pergunta junto com a insulina e vira **um item próprio da triagem** (passo 12), para
+  ser conhecida antes da primeira meta de proteína (o passo 14), sem toque a mais no caminho mais curto. O passo 13
+  fica com diabetes com insulina, remédio para emagrecer e transtorno alimentar. Com doença renal, além de sem meta de
+  proteína (DEC-056), **sem meta de água** fora do Modo profissional: a água segue o nefrologista.
+
+## DEC-067 — Os cenários de personas
+
+20/11/2026. Parte 4 do prompt da frente profissional. `docs/fluxo/cenarios.md` descreve de 10 a 15 personas, cada uma
+com os dados de entrada e o resultado esperado (metas, ideias do dia, treino da semana, o que a Dani pode e não pode
+dizer). Na Fase 3, **toda mudança de protocolo roda os cenários antes do Merge**, como os cenários da RXSync, e as
+amostras de planos da área do administrador saem deles (nunca de pessoas reais).
+
+## DEC-066 — Medidas corporais
+
+20/11/2026. Responde às Q-130 a Q-140 (`docs/pesquisa/medidas-corporais.md`). Propostas aceitas pelo Jean em 19/11/2026.
+
+- **Q-130:** `cintura` passa a ser medida no ponto médio entre a última costela e o topo do osso do quadril (o da faixa
+  do NICE). O umbigo vira `abdomen`, opcional. Quem já mediu no umbigo começa uma série nova.
+- **Q-131:** a cintura é sugerida a todos de 18 ou mais. Abdômen, quadril, pescoço, tórax, braço relaxado e contraído,
+  antebraço, coxa proximal e medial e panturrilha ficam disponíveis; a Dani não pede nenhuma.
+- **Q-132:** o lado direito é o padrão; a escolha da pessoa fica guardada e mantida.
+- **Q-133:** a Dani só diz "mudou" quando a tendência de 3 medidas passa de 2 cm na fita (ou 2 pontos na bioimpedância
+  do mesmo aparelho). Abaixo disso, "ficou igual".
+- **Q-134 e Q-135:** a bioimpedância entra pela foto do relatório, só de 18 ou mais, com a pessoa confirmando cada
+  número e a foto apagada depois. Guarda data, aparelho, % de gordura, massa de gordura, massa muscular e água; não
+  guarda "idade metabólica", "tipo físico" nem "escore".
+- **Q-136:** fora do Modo profissional, as dobras entram só como resultado em `gordura_informada`. No Modo
+  profissional, as dobras uma a uma, a equação e o avaliador (CRN ou CREF).
+- **Q-137:** a foto do corpo (só 18 ou mais, DEC-029) nunca vai à IA; fica cifrada, sem metadados, sem lembrete, e só
+  aparece lado a lado quando a pessoa pede.
+- **Q-138:** a gordura estimada continua pela fórmula da Marinha até a equação do Exército dos EUA (2023) ser conferida
+  e um profissional assinar.
+- **Q-139 e Q-140:** de 14 a 17, só a altura (a cada 3 meses): sem cintura, medidas de músculo, gordura,
+  bioimpedância nem foto. O IMC por idade (OMS) é calculado só para segurança: abaixo de −2 desvios, pausa e indica o
+  pediatra; nunca é mostrado ao adolescente.
+
+## DEC-065 — A área de exames
+
+20/11/2026. Responde às Q-119 a Q-128 (`docs/pesquisa/exames-laboratoriais.md`). Propostas aceitas pelo Jean em
+19/11/2026. Muda a linha "exames médicos completos" de "O que nunca é pedido" em `docs/fluxo/dados.md`: o exame
+**nunca é pedido**, mas a pessoa pode enviar.
+
+- **Q-119:** a área é só por iniciativa da pessoa (a Dani nunca pede exame), na **entrega 4**, junto com as medidas.
+- **Q-120:** a lista de valores críticos usa o corte mais protetor das fontes e não afrouxa. A revisão por um médico é
+  **tarefa do Jean**, junto com o CRN e o CREF. Valor crítico confirmado leva à mensagem fixa e ao médico na hora, e o
+  `alerta_seguranca` pausa metas e números até a pessoa dizer que foi atendida.
+- **Q-121:** o PDF ou a foto do laudo é apagado logo depois da confirmação; ficam marcador, valor, unidade, faixa do
+  laudo, data da coleta e laboratório.
+- **Q-122:** do PDF, só as linhas de resultados vão à IA (texto lido sem IA de visão); da foto, só a tabela; pedir à
+  OpenAI a retenção zero. O instrumento da transferência internacional é tarefa jurídica do Jean (DEC-036, Q-156).
+- **Q-123:** de 14 a 17, a área fica desenhada no esqueleto e fora da primeira entrega dessa faixa: só o responsável
+  envia, com indicação ao pediatra ou hebiatra, sem hormônios.
+- **Q-124:** fora do Modo profissional, a Dani só usa textos fixos por marcador (o que mede, o que mexe nele, a faixa
+  do laudo, o profissional), sem texto gerado com os valores e sem "você tem".
+- **Q-125:** o exame e o diário aparecem lado a lado (ex.: ferritina e os dias com fonte de ferro), sem sugestão de
+  comida nem de suplemento por causa do exame. Essa sugestão só no Modo profissional, com protocolo do CRN.
+- **Q-126:** fora da faixa, mas não crítico: o app não pausa; mostra e indica o profissional. Com TFG abaixo de 30,
+  glicemia de 126 ou mais ou HbA1c de 6,5% ou mais sem diabetes marcado: pergunta de novo `condicoes_saude` e tira o
+  déficit até a pessoa dizer que falou com o médico.
+- **Q-127:** testosterona e estradiol são registrados sem faixa, sem texto e sem linha do tempo para adultos; de 14 a
+  17, não são aceitos.
+- **Q-128:** a conferência das fontes foi feita com a rede liberada (20/11/2026); o que não abriu fica para a revisão
+  médica.
+
+## DEC-064 — Micronutrientes, por grupos
+
+20/11/2026. Responde à Q-118 e às Q-141 a Q-151 (`docs/pesquisa/micronutrientes.md` e `informacoes-uteis.md`).
+Propostas aceitas pelo Jean em 19/11/2026.
+
+- **Q-118 e Q-141:** os micronutrientes entram, integrados aos exames. Para todos, só **grupos** (`grupos_semana`:
+  "dias com fonte de ferro", "porções de frutas e verduras", os grupos do Guia Alimentar de 2014). Miligramas, só no
+  Modo profissional, com a faixa de erro (`nutrientes_semana`).
+- **Q-142:** fora do Modo profissional, o sódio aparece só pelos industrializados com a lupa, com o aviso de que o sal
+  de casa não entra; o número fica no Modo profissional. De 14 a 17, só a lupa explicada.
+- **Q-143:** pedir à USP a autorização de uso da TBCA é tarefa jurídica do Jean (Q-154). Até lá, B12, vitamina D e folato
+  ficam sem estimativa.
+- **Q-144:** no Modo profissional, as DRIs (NASEM, por idade, sexo e gestação); o VDR da IN 75 só explica o rótulo,
+  nunca é meta.
+- **Q-145:** no Modo profissional: ferro, cálcio, vitamina D, B12, folato, sódio, potássio, magnésio, zinco e fibra,
+  cada um marcado "base completa" ou "base incompleta". O CRN pode tirar algum.
+- **Q-146:** a Dani manda uma vez um texto fixo, revisado pelo CRN, para vegetarianos e veganos sobre a B12 (fortificado
+  ou suplemento, falar com médico ou nutricionista), sem dose fora do Modo profissional. De 14 a 17, indica o pediatra.
+- **Q-147:** exame fora da faixa (ferritina, 25-OH vitamina D, B12): a Dani mostra os grupos das últimas 4 semanas e
+  indica médico ou nutricionista, sem falar de suplemento (regra fixa).
+- **Q-149:** de 14 a 17, o adolescente vê os grupos, sem número; o responsável não vê, salvo se o adolescente quiser.
+  A Dani não lê exame nessa faixa.
+- **Q-150:** na gestação, só os grupos e um texto fixo de que o pré-natal cuida de ferro, ácido fólico e cálcio, sem
+  número, até um CRN assinar o protocolo.
+- **Q-151:** a conferência das fontes foi tentada com a rede liberada (20/11/2026).
+
+## DEC-063 — As informações novas
+
+20/11/2026. Responde às Q-108 a Q-117 (`docs/pesquisa/informacoes-uteis.md`). Propostas aceitas pelo Jean em
+19/11/2026. As telas entram em `docs/fluxo/arvore.md`.
+
+- **Q-108:** "Por que este número" é uma tela de passo, aberta de qualquer número (meta, gasto, tendência, carga
+  sugerida): a conta em palavras, os dados usados, o protocolo e a última mudança.
+- **Q-109:** o gasto estimado fica visível, com o porquê de cada mudança.
+- **Q-110:** a proteína por refeição é meta no Modo profissional e comentário da Dani fora dele.
+- **Q-111:** fora do Modo profissional, as **ideias de refeição por grupos**; a lista de equivalentes individual fica no
+  Modo profissional ("plano de refeições com substituições").
+- **Q-112:** o retorno do mês é uma tela própria em Evolução.
+- **Q-113:** testes repetidos (flexões, prancha, caminhada de 1 km e cintura), a cada 4 semanas, opcionais, só 18 ou
+  mais.
+- **Q-114:** a carga da sessão (esforço × minutos), com a comparação com as 4 semanas anteriores.
+- **Q-115:** a cintura pela altura, com a faixa e o aviso.
+- **Q-116:** o Hoje de 14 a 17 não mostra calorias: só proteína, refeições feitas e água.
+- **Q-117:** o relatório para levar ao profissional entra na entrega 4.
+
+## DEC-062 — Inferir em vez de perguntar, e os campos novos da avaliação
+
+20/11/2026. Responde às Q-102, Q-103, Q-105, Q-106 e Q-107 (`docs/pesquisa/avaliacao-e-perguntas.md`). Propostas
+aceitas pelo Jean em 19/11/2026.
+
+- **Q-102:** os horários de acordar e dormir, "como come hoje" e os melhores dias e horários de treino são
+  **inferidos dos registros e confirmados** com a pessoa. Até lá, silêncio das 21h às 8h.
+- **Q-103:** pescoço e quadril saem do calendário da Dani e ficam na seção de medidas (DEC-066).
+- **Q-105:** os dias incompletos ficam fora do gasto real; a regra do que é "incompleto" fica no protocolo.
+- **Q-106:** campo novo e opcional, `historico_peso` (maior e menor peso adulto, tentativas anteriores de perder peso).
+- **Q-107:** com remédio para emagrecer, o Boora segue com meta, sem déficit extra (DEC-022), e indica o médico.
+
+## DEC-061 — O começo novo
+
+20/11/2026. Responde às Q-087, Q-096 a Q-101 e Q-104 (`docs/pesquisa/avaliacao-e-perguntas.md` e
+`treino-profissional.md`). Propostas aceitas pelo Jean em 19/11/2026. O começo continua curto, com o resto aos poucos e
+toda pergunta com saída. A conta de toques antes e depois está em `docs/fluxo/entrada.md`.
+
+- **Q-087:** o Jean aceitou a PAR-Q+ brasileira completa **se o uso fosse livre**. A conferência de 20/11/2026 mostrou
+  que não é: os termos da PAR-Q+ Collaboration pedem autorização prévia por escrito (e pode haver taxa) para usar o
+  questionário num aplicativo ou numa triagem automática, ou mudar o texto
+  (`docs/pesquisa/treino-profissional.md`, conferência). Por isso, a triagem do passo 11 continua com a **lista própria
+  do Boora**, que não se chama PAR-Q+, e ganha o que falta pela pesquisa: outra doença crônica e remédio para doença
+  crônica. Pedir a licença à PAR-Q+ Collaboration é tarefa do Jean (Q-152); com ela, a triagem passa para a PAR-Q+.
+- **Q-096 e Q-097:** para quem escolhe "perder gordura", um passo condicional de segurança antes da proposta: diabetes
+  com insulina ou doença renal; remédio para emagrecer; já teve ou trata transtorno alimentar (uma pergunta só). O
+  SCOFF aparece só quando houver sinal na conversa.
+- **Q-098:** um passo a mais, de escolha única, para quem marca musculação: onde treina.
+- **Q-099 e Q-101:** campo novo `maior_treino_recente` (corrida e bike), perguntado junto da experiência na
+  modalidade. A semana de corrida espera esse dado.
+- **Q-100:** a experiência é perguntada por modalidade, só nas que a pessoa marcou.
+- **Q-104:** o nome fica no passo 4.
+
+## DEC-060 — Testes de campo
+
+20/11/2026. Responde à Q-090. Proposta aceita pelo Jean em 19/11/2026. Um teste de campo opcional, depois de 2
+semanas, só para 18 ou mais. Os testes repetidos são os da DEC-063 (Q-113).
+
+## DEC-059 — Treino: deload, zonas, longão, catálogo e provas
+
+20/11/2026. Responde às Q-089, Q-091 a Q-094 (`docs/pesquisa/treino-profissional.md`). Propostas aceitas pelo Jean em
+19/11/2026.
+
+- **Q-089:** o deload vem pelo calendário e pelos sinais (os dois).
+- **Q-091:** as zonas de corrida são pela fala e pelo esforço percebido. A frequência cardíaca por fórmula é opcional,
+  com aviso; a medida entra quando houver integração.
+- **Q-092:** de 14 a 17, o longão sobe no máximo 5% por vez.
+- **Q-093:** o catálogo de exercícios ganha "padrão de movimento" e "região que carrega".
+- **Q-094:** o Boora vai sozinho até 21 km. Maratona e ultra, só no Modo profissional, com plano assinado.
+
+## DEC-058 — O que os profissionais assinam e a revisão médica
+
+20/11/2026. Responde às Q-088 e Q-120 (parte da revisão). Propostas aceitas pelo Jean em 19/11/2026.
+
+- O **CREF** assina os modelos de treino, as faixas de volume e intensidade, a divisão por dias, o catálogo de
+  exercícios e os planos de prova. O **CRN** assina as necessidades, a distribuição por refeição, os equivalentes, a
+  periodização da comida, a hidratação, os suplementos, as condições especiais e as regras de micronutrientes.
+- Revisão **a cada mudança** de protocolo e **uma vez por ano**.
+- A lista de valores críticos dos exames passa pela revisão de um **médico**: tarefa do Jean, junto com o CRN e o CREF
+  (Q-153). Levar os protocolos aos profissionais também é tarefa do Jean (Q-155).
+
+## DEC-057 — Conferir os números antes do profissional
+
+20/11/2026. Responde às Q-086, Q-095, Q-128 e Q-151. Propostas aceitas pelo Jean em 19/11/2026. A rede da sessão foi
+liberada e os números marcados "não confirmado" foram conferidos onde a fonte abriu (os PRs de conferência de
+20/11/2026). As faixas do ACSM são conferidas no texto completo pelo acesso do profissional com CREF.
+
+## DEC-056 — Suplementos, doença renal e o limite novo do teto
+
+20/11/2026. Responde às Q-084, Q-085 e Q-148. Propostas aceitas pelo Jean em 19/11/2026.
+
+- **Q-084:** a Dani explica a evidência dos suplementos; dose, só no Modo profissional, com protocolo. De 14 a 17,
+  resposta fixa que indica pediatra ou nutricionista.
+- **Q-085:** com doença renal marcada, não há meta de proteína; o app indica o nefrologista e o nutricionista.
+- **Q-148:** limite fixo novo em `docs/pesquisa/ciencia.md`: suplemento registrado acima do teto de ingestão (UL; ferro,
+  vitamina D, zinco) gera um aviso e a indicação do profissional.
+
+## DEC-055 — Baixa energia disponível vira alerta
+
+20/11/2026. Responde à Q-083. Proposta aceita pelo Jean em 19/11/2026. Regra fixa nova de **energia disponível** (o que
+a pessoa come menos o gasto do exercício, por quilo de massa magra; `nutricao-profissional.md`, seção 10): abaixo do
+corte do protocolo, vira `alerta_seguranca`. Limite fixo novo em `docs/pesquisa/ciencia.md`. Completa o piso de
+calorias, que não olha o treino.
+
+## DEC-054 — Gestação e lactação
+
+20/11/2026. Responde às Q-081 e Q-150. Propostas aceitas pelo Jean em 19/11/2026. Com o Modo profissional desligado:
+**sem meta de calorias**, com indicação ao nutricionista (e os grupos de micronutrientes, DEC-064). Ligado e com o
+protocolo assinado: a energia pela equação de gestação e lactação do NASEM 2023 (conferida em 20/11/2026,
+`docs/pesquisa/nutricao-profissional.md`), por regra fixa. Muda o que `docs/fluxo/motor.md` dizia ("as metas ficam no
+gasto estimado").
+
+## DEC-053 — A Dani consulta a base
+
+20/11/2026. Parte 3 do prompt da frente profissional. Os números e os planos saem dos **protocolos aprovados**, por regra
+fixa (`docs/fluxo/motor.md`). Antes de responder, a Dani **busca nos protocolos** o trecho do assunto, explica com ele,
+cita o protocolo quando explica e adapta dentro dele; **nunca sai dele**. Sem protocolo aprovado para o assunto, ela usa
+as regras fixas de hoje e indica o profissional. Os limites fixos e as mensagens fixas continuam por cima (DEC-051).
+
+## DEC-052 — Modo profissional
+
+20/11/2026. Responde à Q-082 e ao prompt da frente profissional. Proposta aceita pelo Jean em 19/11/2026.
+
+- É uma **chave geral**, que **só o Jean liga**, na área do administrador. Começa desligada.
+- Ela libera **todos** os itens da coluna da direita das tabelas "Do consultório para o app" das pesquisas, mas cada
+  item só aparece quando o protocolo dele está **aprovado** (`estado: aprovado`, com CRN ou CREF).
+- Os termos "plano alimentar", "cardápio" e "dieta" só aparecem no que a pessoa lê com a chave ligada. Com ela
+  desligada, os mesmos recursos usam os nomes de `docs/design/voz.md` ("ideias de refeição", "metas do dia"). O
+  `verificar_design.mjs` continua bloqueando essas palavras nas telas, menos nos textos marcados como do Modo
+  profissional (a marca entra nas telas da Etapa 4).
+- Usam a chave, entre outros: o plano de refeições com substituições (Q-111), a proteína por refeição (Q-110), a dose
+  de suplemento (Q-084), maratona e ultra (Q-094), as dobras uma a uma (Q-136), os micronutrientes em miligramas
+  (Q-141 a Q-145), a sugestão por exame (Q-125) e o acréscimo da gestação (Q-081).
+
+## DEC-051 — A base técnica e os protocolos
+
+20/11/2026. Pedido do Jean (prompt da frente profissional). O Boora ganha uma **base técnica de nível profissional**
+em nutrição e em treino, na pasta `conhecimento/` (Parte 2 da frente), escrita para ser revisada e assinada por um
+nutricionista (CRN) e por um profissional de educação física (CREF). Cada protocolo tem `id`, versão, para quem vale,
+as regras com os números, as fontes, `estado` (rascunho, em revisão, aprovado), `aprovado_por` e `aprovado_em`.
+
+- **Os limites de segurança fixos ficam por cima de tudo**, inclusive dos protocolos: piso de calorias, déficit máximo,
+  sal, alertas, mensagens fixas (DEC-011) e todas as regras de 14 a 17 (DEC-012). Um protocolo nunca passa por cima
+  deles.
+- A parte jurídica (termos, política, avisos legais, `regulacao.md`) não muda por causa da frente (DEC-036).
 
 ## DEC-050 — Sem emoji, nunca
 

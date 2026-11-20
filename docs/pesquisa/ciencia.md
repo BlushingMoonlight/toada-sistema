@@ -2,6 +2,46 @@
 
 Consultado em 19/11/2026.
 
+## Conferência de 20/11/2026
+
+Só a fórmula da Marinha (seção 9). PMC abriu pela API do NCBI; apps.dtic.mil (403), o site do DoD (DoDI 1308.3) e
+nap.nationalacademies.org não abriram.
+
+- **Passaram a [confirmado]: 3 itens.** Coeficientes da Marinha na forma oficial do DoD (em polegadas, homens e
+  mulheres); pontos de medida (umbigo nos homens; cintura mais fina e quadril nas mulheres); equação nova do Exército
+  (2023, uma medida no umbigo). Fontes: Foulis 2023 (PMC10282178) e Potter e Friedl 2025 (PMC12208061), que
+  reproduzem a DoDI 1308.3 e o ALARACT 053/2024.
+- **Correções:** nenhum número do texto estava errado. A forma em cm (densidade) passa a [secundário], e a **forma
+  oficial em polegadas** entra no texto. Algumas cópias trazem 1,29679 (mulheres); 1,29579, como está no texto, é o que bate com a forma oficial.
+- **Muda a proposta para o motor:** usar a forma oficial do DoD em polegadas (cm ÷ 2,54), que é a que tem fonte
+  oficial. A diferença para a forma em cm é pequena (até 0,4 ponto), menor que o erro da fórmula (3 a 4 pontos).
+- **Continua sem confirmar:** o texto da DoDI 1308.3 e os relatórios de Hodgdon e Beckett (DTIC bloqueado). Um
+  resumo de busca do relatório de Hodgdon e Friedl (1999, DTIC ADA370158) dá erro padrão de 3,52 pontos (594
+  homens) e 3,61 (202 mulheres) contra o modelo de 4 compartimentos; não abri o PDF.
+
+## Conferência de 19/11/2026
+
+Rodada curta (cerca de 20 consultas). A leitura direta de páginas falhou de novo nesta sessão: nationalacademies.org,
+apps.dtic.mil e pubmed.ncbi.nlm.nih.gov não abriram. Por isso, "confirmado no resumo" quer dizer o resumo oficial (abstract)
+visto pela busca, não o texto completo.
+
+- **Passaram a [confirmado]: 6 itens.** Sono AASM 7 h ou mais (resumo e seção 10); NSF 7–9 h e 7–8 h; EFSA água
+  2,0 L/2,5 L; MET de 3,5 mL superestima o repouso (Byrne 2005); escala RPE/RIR (Zourdos 2016). Novo dado de deload
+  (Rogerson 2024: ~1 semana a cada ~5–6 semanas), que apoia a opinião de "a cada 4–8 semanas".
+- **Correções: nenhuma.** Nenhum número conferido divergiu do texto.
+- **Para o modo adolescente (sem mudar proposta, mas atenção):** a NSF recomenda **8–10 h** de sono de 14 a 17 anos, não
+  7 h ou mais. A EFSA trata quem tem 14 anos ou mais como adulto para água (2,0/2,5 L/dia).
+- **Continua sem confirmar:**
+  - **Equações do NASEM 2023 (adultos e 3 a 18 anos):** o site não abriu. A busca mostrou trechos da tabela S-1
+    (ex.: homens 19+ inativo: 753,07 − 10,83 × idade + 6,50 × altura + 14,10 × peso; mulheres 19+ inativo:
+    584,90 − 7,01 × idade + 5,72 × altura + 11,71 × peso), mas os trechos das outras faixas vieram embaralhados. **Não
+    pôr no motor** até ler a tabela S-1 e as tabelas 5-15 a 5-18 (Q-032 segue aberta).
+  - **Fórmula da Marinha:** DTIC não abriu. A busca confirma só o método (circunferências e altura → densidade →
+    Siri) e o erro de ~3,5 pontos em homens. Os coeficientes em cm do texto são a forma mais publicada; não deu para ver se
+    o relatório original usa cm ou polegadas. A equação das mulheres está em outro relatório (84-29, https://apps.dtic.mil/sti/pdfs/ADA146456.pdf).
+  - Valores do Compendium 2024 por código (site sem tabela na busca); Katch-McArdle; multiplicadores 1,2–1,9;
+    ACSM 2007 (400–800 mL/h e sódio): o resumo oficial não traz os números.
+
 Aviso: o Boora não é nutricionista nem profissional de educação física. Todo número abaixo marcado como **Estimativa** é aproximação para pessoas saudáveis. Não serve para diagnóstico.
 
 Como esta pesquisa foi feita: usei buscas na web com resumos das fontes. A leitura direta das páginas foi bloqueada pela rede desta sessão (pacompendium.com e pmc.ncbi.nlm.nih.gov não abriram). Por isso cada número tem uma marca:
@@ -25,7 +65,7 @@ A cota de buscas acabou antes dos itens de sono, RPE/RIR, deload, MET líquido e
 7. Sal no treino só faz sentido em sessões longas (> 2 h), calor ou suor muito salgado. Nunca sugerir para hipertensos, renais ou gestantes. Regra geral da OMS: < 2 g de sódio/dia.
 8. Carga: dupla progressão + RIR. ~10+ séries por músculo por semana. Corrida: evite um treino > 10% mais longo que o maior dos últimos 30 dias.
 9. Gordura corporal sem aparelho: Marinha dos EUA (erro ~3–4 pontos), relação cintura/altura < 0,5 como alerta, foto com IA (~2 pontos em estudos de empresa).
-10. Sono: 7 h ou mais para adultos (AASM) [não confirmado nesta sessão].
+10. Sono: 7 h ou mais para adultos (AASM) **[confirmado]**.
 
 ---
 
@@ -172,7 +212,7 @@ kcal_líquidas = (MET − 1) × peso(kg) × tempo(h)
 ```
 
 - MET líquido: o MET inclui o gasto de repouso. Se o app já soma a TMR no dia, somar o MET bruto conta o repouso duas vezes. Usar MET − 1 evita isso **[raciocínio padrão; fonte primária não reconferida nesta sessão]**.
-- O MET padrão supõe 3,5 mL O2/kg/min. Muita gente tem repouso real menor. Isso tende a superestimar o gasto **[não confirmado nesta sessão]**.
+- O MET padrão supõe 3,5 mL O2/kg/min. Muita gente tem repouso real menor. Isso tende a superestimar o gasto **[confirmado no resumo]**: Byrne 2005 (769 adultos, 18–74 anos) mediu em média 2,6 mL O2/kg/min e 0,84 kcal/kg/h no repouso. — https://pubmed.ncbi.nlm.nih.gov/15831804/
 
 ### Opinião
 
@@ -243,7 +283,7 @@ kcal_líquidas = (MET − 1) × peso(kg) × tempo(h)
 ### Fato
 
 - National Academies (2004/2005): ingestão adequada de **água total** (bebidas + comida) de 3,7 L/dia (homens) e 2,7 L/dia (mulheres), 19–30 anos. A comida dá ~19% disso. Vale para sedentários em clima temperado. Não há limite superior definido **[confirmado]**. — https://www.nationalacademies.org/news/report-sets-dietary-intake-levels-for-water-salt-and-potassium-to-maintain-health-and-reduce-chronic-disease-risk
-- EFSA 2010: valores de água total incluem comida e bebidas, em clima moderado **[confirmado]**. Os números 2,5 L (homens) e 2,0 L (mulheres) **[não confirmados nesta sessão]**. — https://www.efsa.europa.eu/en/efsajournal/pub/1459
+- EFSA 2010: valores de água total incluem comida e bebidas, em clima moderado **[confirmado]**. Os números 2,5 L/dia (homens) e 2,0 L/dia (mulheres) **[confirmado no resumo]**. A partir de 14 anos, a EFSA usa os valores de adulto. — https://www.efsa.europa.eu/en/efsajournal/pub/1459
 - ACSM 2007: beber durante o exercício para evitar desidratação **> 2% do peso** e mudanças grandes de eletrólitos. Taxa de suor varia muito; recomenda plano individual. Estimar suor pesando antes e depois **[confirmado]**. — https://pubmed.ncbi.nlm.nih.gov/17277604/
 - Faixa 400–800 mL/h: **[não confirmada nesta sessão]** no texto do ACSM 2007.
 - Reposição depois: ~1,5 L por kg perdido (Sociedade Alemã de Nutrição, DGE 2020) **[confirmado]**. — https://www.germanjournalsportsmedicine.com/archive/archive-2020/issue-7-8-9/fluid-replacement-in-sports-position-of-the-working-group-sports-nutrition-of-the-german-nutrition-society-dge/ A faixa 1,25–1,5 L/kg é muito citada, mas não confirmei a fonte ACSM aqui.
@@ -305,7 +345,8 @@ Reposição pós-treino ≈ 1,25 a 1,5 L × kg perdidos   (Estimativa)
 - A regra "aumentar 2–10% quando fizer 1–2 reps a mais que o alvo" é atribuída a esse documento, mas **não confirmei** o texto.
 - Volume: Schoenfeld, Ogborn e Krieger 2017 (15 estudos): mais volume semanal → mais hipertrofia, de forma graduada. Grupos com ≥ 9–10 séries por músculo/semana tiveram tendência de mais ganho (p = 0,076, não significativo) **[secundário]**. — https://pubmed.ncbi.nlm.nih.gov/27433992/
 - Revisão de 2022 (J Hum Kinet): sem diferença entre 12–20 e > 20 séries/semana para quadríceps e bíceps **[confirmado no resumo]**. — https://jhk.termedia.pl/A-Systematic-Review-of-the-Effects-of-Different-Resistance-Training-Volumes-on-Muscle,158681,0,2.html
-- RPE/RIR (Zourdos 2016, escala RPE baseada em repetições na reserva) e deload: **não pesquisados nesta sessão [cota acabou]**.
+- RPE/RIR: Zourdos 2016 (J Strength Cond Res 30(1):267-75) usa RPE 10 = 0 RIR, RPE 9 = 1 RIR, e assim por diante. Os autores chamam a escala de modo prático de regular a carga do dia **[confirmado no resumo]**. — https://openrepository.aut.ac.nz/items/efef3b25-6701-4fb5-bb82-55fcd2a26027/full
+- Deload: pesquisa com 246 atletas de força e físico (Rogerson 2024, Sports Med Open 10:26): deload típico de 6,4 ± 1,7 dias, a cada 5,6 ± 2,3 semanas; reduz reps e séries, mantém a frequência **[confirmado no resumo]**. É relato de prática, não ensaio. O consenso Delphi de 2023 (Bell) só define o deload, sem números no resumo. — https://shura.shu.ac.uk/33446/1/s40798-024-00691-y.pdf (Rogerson) e https://pmc.ncbi.nlm.nih.gov/articles/PMC10511399/ (Bell)
 
 1RM **Estimativa** (fórmulas amplamente publicadas; origem confirmada como não acadêmica):
 
@@ -339,12 +380,33 @@ Corrida:
 
 ### Fato
 
-Fórmula da Marinha dos EUA (Hodgdon e Beckett, 1984). Coeficientes **[não confirmados nesta sessão; conferir no relatório DTIC]**:
+Fórmula da Marinha dos EUA (Hodgdon e Beckett, 1984), na forma oficial do DoD (DoDI 1308.3, 2002), medidas em
+**polegadas** **[confirmado: reproduzida com a fonte por Foulis 2023 e por Potter e Friedl 2025, ambos do Exército]**:
+
+```
+Homens:   %G = 86,010 × log10(abdômen − pescoço) − 70,041 × log10(altura) + 36,76
+Mulheres: %G = 163,205 × log10(cintura + quadril − pescoço) − 97,684 × log10(altura) − 78,387
+```
+
+Com medidas em cm, divida cada medida por 2,54 antes do log (é como Foulis 2023 escreve:
+`86,010 × log10((abdômen − pescoço)/2,54) − 70,041 × log10(altura/2,54) + 36,76`). Pontos: homem, abdômen **no umbigo**;
+mulher, cintura na parte **mais fina** e quadril na parte mais larga dos glúteos (AR 600-9) **[confirmado]**.
+— https://pmc.ncbi.nlm.nih.gov/articles/PMC10282178 ; https://pmc.ncbi.nlm.nih.gov/articles/PMC12208061
+
+Forma em cm com densidade (Siri), a mais publicada em calculadoras **[secundário]**:
 
 ```
 Homens (cm):   %G = 495 / (1,0324 − 0,19077 × log10(cintura − pescoço) + 0,15456 × log10(altura)) − 450
 Mulheres (cm): %G = 495 / (1,29579 − 0,35004 × log10(cintura + quadril − pescoço) + 0,22100 × log10(altura)) − 450
 ```
+
+- As duas formas dão quase o mesmo número (diferença de até 0,4 ponto em seis casos testados). Algumas cópias trazem
+  1,29679 na equação das mulheres; isso dá cerca de 0,5 ponto a menos e parece erro de cópia. Use **1,29579** ou,
+  melhor, a forma oficial em polegadas.
+- Exército dos EUA desde 2023 (Diretiva 2023-11, ALARACT 053/2024): uma medida só, no umbigo, com peso em libras e
+  abdômen em polegadas, sem altura nem idade **[confirmado: reproduzida por Potter e Friedl 2025]**:
+  homens `%G = −26,97 − 0,12 × peso + 1,99 × abdômen`; mulheres `%G = −9,15 − 0,015 × peso + 1,27 × abdômen`.
+  Estudo de origem (1.904 soldados, DEXA): https://pubmed.ncbi.nlm.nih.gov/38646612/
 
 - Erro padrão: homens ~3,5 pontos (validação cruzada 2,7); mulheres ~4,0 pontos, contra pesagem hidrostática **[confirmado]**. — https://apps.dtic.mil/sti/pdfs/ADA143890.pdf
 - Contra DEXA (militares, 2023): erro 3,4 pontos (homens) e 4,1 (mulheres); subestima; ruim para acompanhar mudanças em poucas semanas **[confirmado]**. — https://pmc.ncbi.nlm.nih.gov/articles/PMC10282178
@@ -387,8 +449,8 @@ Dobras cutâneas (Jackson-Pollock 1978):
 
 ### Fato
 
-- AASM/SRS 2015: adultos devem dormir **7 horas ou mais** por noite, regularmente **[não confirmado nesta sessão — cota de busca acabou; conhecimento geral]**. — https://aasm.org/resources/pdf/pressroom/adult-sleep-duration-consensus.pdf
-- National Sleep Foundation 2015: 7–9 h para adultos 18–64 anos; 7–8 h para ≥ 65 **[não confirmado nesta sessão]**.
+- AASM/SRS 2015: adultos (18–60 anos) devem dormir **7 horas ou mais** por noite, regularmente **[confirmado no resumo]**. — https://pubmed.ncbi.nlm.nih.gov/25979105/ (Watson et al., J Clin Sleep Med 2015;11(6):591-2)
+- National Sleep Foundation 2015: 7–9 h para adultos 18–64 anos; 7–8 h para ≥ 65; **8–10 h para adolescentes (14–17)** **[confirmado no resumo]**. — https://pubmed.ncbi.nlm.nih.gov/29073412/ (Hirshkowitz et al., Sleep Health 2015)
 
 ### O que o app pode inferir sem relógio (opinião)
 
@@ -444,6 +506,14 @@ Seção acrescentada em 19/11/2026, depois que o Jean decidiu pela idade mínima
 9. Corrida: nenhum treino > 10% mais longo que o maior dos últimos 30 dias.
 10. Musculação: subir no máximo 1 degrau de carga (~2,5–5%) por vez; volume até ~20 séries/músculo/semana.
 11. Bloqueio geral: de 14 a 17 anos (modo adolescente, DEC-012), gestantes, lactantes, IMC < 18,5, histórico de transtorno alimentar, diabetes com insulina, doença cardíaca ou renal → o app não gera meta de déficit; orienta procurar profissional.
+12. Energia disponível (DEC-055): o que a pessoa come menos o gasto do exercício, por kg de massa magra. Abaixo de
+    ~30 kcal/kg de massa magra por dia é o corte comum da literatura de baixa energia (REDs, COI 2023) [secundário]:
+    vira `alerta_seguranca`. O número final vem do protocolo assinado pelo CRN; até lá, vale este.
+13. Suplementos (DEC-056): registro acima do teto de ingestão (UL das DRIs, adultos) gera aviso e indicação do
+    profissional, nunca uma dose: ferro 45 mg/dia, vitamina D 100 µg/dia (4.000 UI), zinco 40 mg/dia [secundário;
+    conferir nas tabelas do NASEM]. De 14 a 17, os tetos da faixa etária (UL do NASEM de 14 a 18 anos, DEC-068): zinco 34 mg/dia, folato
+    800 µg/dia, cálcio 3.000 mg/dia [confirmado na conferência de 20/11/2026, `micronutrientes.md`].
+14. Corrida de 14 a 17 anos (DEC-059): o longão sobe no máximo 5% por vez (o limite 9 continua valendo para todos).
 
 ---
 
@@ -489,7 +559,12 @@ Seção acrescentada em 19/11/2026, depois que o Jean decidiu pela idade mínima
 - Amazon VBC, npj Digit Med 2022. https://pubmed.ncbi.nlm.nih.gov/35768575/
 - Google PhotoScan (blog). https://research.google/blog/seeing-beyond-bmi-estimating-cardiometabolic-risk-with-smartphone-imagery/
 - Jackson AS, Pollock ML 1978. https://pubmed.ncbi.nlm.nih.gov/14748950/
-- AASM/SRS 2015 (não reconferido). https://aasm.org/resources/pdf/pressroom/adult-sleep-duration-consensus.pdf
+- Watson NF et al. AASM/SRS 2015. https://pubmed.ncbi.nlm.nih.gov/25979105/
+- Hirshkowitz M et al. NSF 2015. https://pubmed.ncbi.nlm.nih.gov/29073412/
+- Byrne NM et al. J Appl Physiol 2005 (MET). https://pubmed.ncbi.nlm.nih.gov/15831804/
+- Zourdos MC et al. J Strength Cond Res 2016 (RIR). https://openrepository.aut.ac.nz/items/efef3b25-6701-4fb5-bb82-55fcd2a26027/full
+- Rogerson D et al. Sports Med Open 2024 (deload). https://shura.shu.ac.uk/33446/1/s40798-024-00691-y.pdf
+- Bell L et al. Sports Med Open 2023 (deload, Delphi). https://pmc.ncbi.nlm.nih.gov/articles/PMC10511399/
 
 Não consultados nesta sessão (cota de buscas acabou): SBME, Ministério da Saúde (Guia Alimentar), Zourdos 2016 (RIR), estudos de deload, fontes sobre sal em hipertensão/rim/gravidez, NSF.
 
