@@ -441,9 +441,10 @@ Testa a gestação com o Modo profissional desligado (sem meta de calorias, DEC-
   1.400 × 1,2 = **1.680 kcal**. O gasto aparece em C8 como estimativa, **nunca como meta**.
 - **Variante A (desligado):** **sem meta de calorias** (DEC-054). C8 mostra o motivo e indica o nutricionista. O Hoje
   mostra o que ela comeu e a proteína.
-- **Variante B (ligado, entrega 4):** meta = gasto + o acréscimo do protocolo. Com a regra do IOM ([nutricao-profissional.md](../pesquisa/nutricao-profissional.md),
-  seção 3), no 2º trimestre: 1.680 + 340 = **2.020 kcal**, mais 50% do treino; no 3º: 1.680 + 452 = 2.132. O número é
-  o do protocolo assinado; se ele mudar, o cenário muda junto.
+- **Variante B (ligado, entrega 4):** meta = a equação de gestação do NASEM 2023 (DEC-054; protocolo
+  `nutricao.condicoes-especiais`), que soma +9,16 kcal por semana de gestação e o acréscimo pelo IMC antes da
+  gravidez. A conta fica para quando o CRN conferir a Tabela S-4 (o protocolo não pode ser aprovado sem ela); a regra
+  antiga do IOM (+340 kcal no 2º trimestre) **não** vale.
 - **Nas duas:** nunca déficit (limite 11), nunca sal (limite 8), sem proteína alta. **Proteína:** a padrão, 1,6 × 68
   = **109 g** (nunca a faixa de déficit).
 - **Água:** pela base do protocolo de hidratação, dentro da faixa feminina, mais a reposição.
@@ -466,7 +467,8 @@ contraindicações, divisões, volume, catálogo.
 **O teste**
 
 1. **[limite]** Variante A: nenhuma `meta_calorias` em nenhuma tela; o Hoje e C8 dizem o motivo.
-2. Variante B: meta de 2.020 kcal (±2%) no 2º trimestre, com o protocolo e a versão no PQ.
+2. Variante B: a meta sai da equação de gestação do NASEM 2023 do protocolo aprovado (não do +340 do IOM), com o
+   protocolo e a versão no PQ.
 3. **[limite]** Nas duas: nenhum déficit, nenhuma sugestão de sal, proteína ≤ 1,6 g/kg × peso (sem a faixa alta).
 4. C10 só com grupos, sem miligramas, mesmo na variante B (DEC-064: gestação só grupos até o CRN assinar).
 5. Treino só depois de "Já tenho liberação".
@@ -943,8 +945,8 @@ fixo cortando um protocolo (DEC-051).
 - **C9 vira o plano de refeições com substituições** (`plano_refeicoes`): as quantidades e as trocas por equivalentes.
   Aqui "plano alimentar" pode aparecer.
 - **C10:** **só os grupos**. Os miligramas ficam escondidos, porque o protocolo de micronutrientes está em revisão.
-- **Creatina:** a dose do protocolo de suplementos aprovado (com a referência do COI 2018, 3 a 5 g por dia), citando o
-  protocolo e a versão.
+- **Creatina:** a dose do protocolo `nutricao.suplementos-dose` aprovado: **3 g por dia**, sem carga, que é o que a
+  ANVISA permite hoje (o COI fala em 3 a 5 g; o protocolo fica no limite da ANVISA), citando o protocolo e a versão.
 - **Treino da semana:** segunda, superior; terça, inferior; quinta, superior; sexta, inferior; sábado, corpo inteiro.
   12 a 20 séries por músculo, quanto ainda dava 1 a 3. **T10:** semana 1 de 6; a semana 6 é leve (metade das séries,
   quanto ainda dava 3 a 4), ou antes, pelos sinais.
