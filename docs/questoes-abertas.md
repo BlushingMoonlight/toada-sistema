@@ -10,17 +10,24 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-167**. (A Q-129 ficou sem uso.)
+Próximo número livre: **Q-174**. (A Q-129 ficou sem uso.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
 ## Em aberto
 
-- **Q-165** O consentimento antes da primeira foto: o `voz.md` pede a caixa "Concordo em mandar as fotos das refeições"
-  e "Continuar" (2 toques); a jornada 1 conta +1. Manter a caixa (consentimento expresso, LGPD art. 11) e corrigir a
-  jornada para +2, ou trocar por um botão só, "Concordo e continuar" (+1)? O protótipo usa a caixa (`design/telas.md`).
-- **Q-166** Ideias de refeição (C9): a árvore chama a ação principal de "Registrar esta". O protótipo põe no botão fixo
-  o nome da próxima refeição ("Registrar o almoço") e "Registrar esta" nas outras. Pode ficar assim (`design/telas.md`)?
+Da frente das integrações com relógios (`pesquisa/integracoes-relogios.md`):
+
+- **Q-167** As calorias do relógio erram 20% ou mais: o motor segue pelo MET e mostra o número do relógio só como
+  referência (muda `motor.md`, `necessidades.md` e `energia-disponivel.md`)?
+- **Q-168** Os dados sem uso no Boora não entram (ECG, SpO2, temperatura, SleepWise, FC de 24 h, respiração, zonas de
+  atividade, fases e nota do sono como dado)?
+- **Q-169** A parceria da Zepp: com o CNPJ (DEC-075), mesmo com um projeto aberto aceito como parceiro? E quando pedir?
+- **Q-170** Tarefa jurídica: o acordo da Polar exige permissão explícita para mandar dados a "fontes externas" (a
+  OpenAI). Basta o consentimento de conexão dizer isso? (Lei da Finlândia; a Polar pode cortar o acesso.)
+- **Q-171** De 14 a 17: o responsável autoriza a conexão do relógio?
+- **Q-172** Em que entrega entram a Polar e a Zepp (hoje, entrega 5)?
+- **Q-173** Tarefa do Jean: a licença Embed do n8n para guardar os tokens das pessoas (`license@n8n.io`).
 
 ## Tarefas fora do esqueleto (DEC-031)
 
@@ -119,3 +126,5 @@ Não mudam o fluxo; são coisas a fazer.
 | Q-119 a Q-127 Exames | DEC-065 |
 | Q-130 a Q-140 Medidas corporais | DEC-066 |
 | Q-157 a Q-164 As respostas do encaixe | DEC-068 |
+| Q-165 O consentimento da primeira foto | DEC-072 |
+| Q-166 O botão das Ideias de refeição | DEC-073 |

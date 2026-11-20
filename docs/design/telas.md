@@ -307,7 +307,7 @@ o total do dia contra as metas (calorias, proteína, carboidrato e gordura; cada
 
 | O que | Toques | Onde está escrito |
 | --- | --- | --- |
-| Refeição por foto, do Hoje | 3 ("Registrar refeição", "Tirar foto", "Salvar refeição"); com o óleo, 4; na primeira foto, + o consentimento (Q-165) | jornada 2 |
+| Refeição por foto, do Hoje | 3 ("Registrar refeição", "Tirar foto", "Salvar refeição"); com o óleo, 4; na primeira foto, +1 do consentimento ("Autorizo e tirar a foto", DEC-072) | jornada 2 |
 | Código de barras, do Hoje | 3 ("Registrar refeição", "Ler código de barras", "Salvar"); a leitura é sozinha | jornada 3 |
 | Repetir uma recente | 2 ("Registrar refeição" e a refeição): salva direto, com "Desfazer" | arvore.md, C2 |
 | Ideias de refeição | 2 para ver; 3 para registrar; +1 por troca | jornada 18 |
@@ -326,7 +326,7 @@ Confira.
 
 ### C2. Registrar refeição
 
-- **Antes da primeira foto (voz.md, "Antes do uso"; Q-165)** (`consentimento-fotos.html`; ação principal "Continuar"): [390 claro](capturas/comida/consentimento-fotos-390-claro.png) · [escuro](capturas/comida/consentimento-fotos-390-escuro.png) · [820 claro](capturas/comida/consentimento-fotos-820-claro.png) · [escuro](capturas/comida/consentimento-fotos-820-escuro.png)
+- **Antes da primeira foto (DEC-072: um botão só, com o texto do uso das fotos logo acima)** (`consentimento-fotos.html`; ação principal "Autorizo e tirar a foto"): [390 claro](capturas/comida/consentimento-fotos-390-claro.png) · [escuro](capturas/comida/consentimento-fotos-390-escuro.png) · [820 claro](capturas/comida/consentimento-fotos-820-claro.png) · [escuro](capturas/comida/consentimento-fotos-820-escuro.png)
 - **A câmera aberta, "Qual refeição", código, busca, escrever e repetir** (`registrar.html`; ação principal "Tirar foto"): [390 claro](capturas/comida/registrar-390-claro.png) · [escuro](capturas/comida/registrar-390-escuro.png) · [820 claro](capturas/comida/registrar-820-claro.png) · [escuro](capturas/comida/registrar-820-escuro.png)
 - **Buscar alimento** (`registrar-busca.html`; sem ação principal (leitura)): [390 claro](capturas/comida/registrar-busca-390-claro.png) · [escuro](capturas/comida/registrar-busca-390-escuro.png) · [820 claro](capturas/comida/registrar-busca-820-claro.png) · [escuro](capturas/comida/registrar-busca-820-escuro.png)
 - **Busca sem resultado** (`registrar-busca-vazia.html`; ação principal "Escrever o que comeu"): [390 claro](capturas/comida/registrar-busca-vazia-390-claro.png) · [escuro](capturas/comida/registrar-busca-vazia-390-escuro.png) · [820 claro](capturas/comida/registrar-busca-vazia-820-claro.png) · [escuro](capturas/comida/registrar-busca-vazia-820-escuro.png)
@@ -365,7 +365,7 @@ Confira.
 
 ### C9. Ideias de refeição do dia (DEC-063)
 
-- **Por grupos, nos horários dela, com as trocas (jornada 18; Q-166)** (`ideias.html`; ação principal "Registrar o almoço"): [390 claro](capturas/comida/ideias-390-claro.png) · [escuro](capturas/comida/ideias-390-escuro.png) · [820 claro](capturas/comida/ideias-820-claro.png) · [escuro](capturas/comida/ideias-820-escuro.png)
+- **Por grupos, nos horários dela, com as trocas (jornada 18; o botão com o nome da refeição, DEC-073)** (`ideias.html`; ação principal "Registrar o almoço"): [390 claro](capturas/comida/ideias-390-claro.png) · [escuro](capturas/comida/ideias-390-escuro.png) · [820 claro](capturas/comida/ideias-820-claro.png) · [escuro](capturas/comida/ideias-820-escuro.png)
 
 ### C10. Nutrientes da semana (DEC-064)
 
@@ -397,10 +397,8 @@ Confira.
 
 ## Questões abertas para o Jean
 
-- **Q-165** O consentimento antes da primeira foto: a caixa e "Continuar" (2 toques, como no `voz.md`) ou um botão só,
-  "Concordo e continuar" (+1, como na jornada 1)?
-- **Q-166** Ideias de refeição: o botão fixo com o nome da próxima refeição ("Registrar o almoço") e "Registrar esta"
-  nas outras, no lugar de "Registrar esta" em todas?
+Nenhuma nesta seção: a Q-165 virou a DEC-072 e a Q-166 virou a DEC-073. O plano por equivalentes de exemplo foi
+corrigido para as trocas fecharem a proteína da refeição (DEC-074).
 
-Das seções anteriores: O texto completo do consentimento (passo 3) e o das autorizações do responsável (R3) são tarefa
+Das seções anteriores: o texto completo do consentimento (passo 3) e o das autorizações do responsável (R3) são tarefa
 jurídica do Jean (Q-006, Q-065); o protótipo usa o resumo da `entrada.md`.

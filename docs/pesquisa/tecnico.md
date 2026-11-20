@@ -14,7 +14,7 @@ Consultado em 19/11/2026.
 - Código de barras: o Safari não tem `BarcodeDetector` ativado. Recomendo o polyfill **`barcode-detector`** (ZXing em WebAssembly, MIT, atualizado em 15/11/2026).
 - Foto do prato: erro típico de **30–50%** nas calorias, só com a foto. Melhora muito quando o peso ou a porção é confirmado.
 - IA pela OpenAI (DEC-016): texto com o **`gpt-5.6-luna`** (o que a RXSync usa) e foto com o modelo que vencer o teste de 50 fotos (`gpt-5.4-mini` contra o `gpt-5.6-luna`). Custo por foto: de **US$ 0,001 a US$ 0,005**. Por usuário/mês: de **US$ 0,35 a US$ 1,74**, conforme o preço do Luna, que diverge entre as fontes. Isso dá de 10% a 48% da mensalidade de R$ 19,90, mais a tarifa do Asaas por cobrança (seção 8).
-- Apple Saúde e Health Connect não têm API web. A Strava tem API, mas proíbe treinar IA com os dados e só deixa mostrar os dados ao próprio atleta.
+- Relógios: só a Polar e a Zepp (DEC-075); a Strava, o Atalho do iPhone e o Apple Saúde saíram (DEC-076, DEC-077). Ver [integracoes-relogios.md](integracoes-relogios.md).
 
 > **Limite desta pesquisa.** Nesta sessão, o acesso direto a vários sites oficiais ficou bloqueado pela rede (webkit.org, docs.github.com, docs.n8n.io, strava.com, ai.google.dev, developers.openai.com, openfoodfacts.org). Usei buscas na web, que leem trechos dessas páginas. A cota de buscas acabou antes do fim. Onde não confirmei, escrevi **"não confirmado"**. Onde uso conhecimento anterior sem conferir hoje, escrevi **"conhecimento prévio, não reconferido"**.
 
@@ -72,7 +72,7 @@ mas convém fazer a troca antes de crescer, se o GitHub avisar.
 - **Webhook do n8n — autenticação:** o nó Webhook oferece Basic auth, Header auth, JWT auth ou nenhuma. ([n8n — nó Webhook](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook))
 - **Webhook do n8n — CORS:** a opção "Allowed Origins" recebe uma lista de URLs separadas por vírgula. O padrão é `*` (todas as origens). ([n8n — nó Webhook](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook))
 - **Licença do n8n ("Sustainable Use"):** o FAQ oficial permite usar o n8n como motor de backend do seu produto. A condição: só o seu backend fala com o n8n, e o usuário final não acessa a interface nem monta fluxos. Revender o n8n ou colocá-lo com outra marca exige licença paga (Embed/Enterprise). ([n8n — FAQ da licença](https://docs.n8n.io/n8n-community-license/community-license/license-faq))
-- **Zona cinzenta da licença:** guardar credenciais OAuth de terceiros *do usuário* (por exemplo, a conta Strava dele) pode exigir licença Embed. As respostas no fórum se contradizem. ([fórum n8n](https://community.n8n.io/t/n8n-as-a-saas-backend-how-much-does-the-license-allow/238586)) — **não confirmado**. O contato oficial é license@n8n.io.
+- **Zona cinzenta da licença:** guardar credenciais OAuth de terceiros *do usuário* (por exemplo, a conta Polar ou Zepp dele, DEC-075) pode exigir licença Embed. As respostas no fórum se contradizem. ([fórum n8n](https://community.n8n.io/t/n8n-as-a-saas-backend-how-much-does-the-license-allow/238586)) — **não confirmado**. O contato oficial é license@n8n.io.
 - **Preço do n8n Cloud:** fontes de terceiros citam o Starter com 2.500 execuções/mês por cerca de US$ 24 no plano mensal, e o Pro com 10.000 execuções por cerca de US$ 60. ([jetadmin, set/2026](https://www.jetadmin.io/blog/n8n-pricing/)) — **não confirmado na página oficial**.
 - **LGPD:** dado de saúde é "dado pessoal sensível" (Lei 13.709/2018, art. 5º, II). Fotos de refeições e peso entram nisso (conhecimento prévio, não reconferido).
 
@@ -303,35 +303,17 @@ Antes de escolher o modelo das fotos, um teste com **50 fotos de comida brasilei
 
 ---
 
-## 7. Strava, Apple Saúde, Health Connect e Google Fit
+## 7. Relógios: Polar e Zepp (DEC-075 a DEC-078)
 
-### Fatos
+As integrações do Boora são **só duas**: a Polar (AccessLink) e a Zepp (a parceria de dados da Zepp, das Amazfit). O
+levantamento completo, campo por campo, com os termos e o uso de cada dado, está em
+[integracoes-relogios.md](integracoes-relogios.md).
 
-- **Strava — limites:** por aplicativo, 200 requisições a cada 15 min e 2.000 por dia. Para endpoints que não são de upload: 100 a cada 15 min e 1.000 por dia. Zera aos 0/15/30/45 min e à meia-noite UTC. ([Strava — Rate Limits](https://developers.strava.com/docs/rate-limits/))
-- **Strava — modo inicial:** todo app novo começa em "single-player mode". Para crescer, é preciso pedir revisão. A página fala em 10 atletas conectados. É obrigatório implementar webhooks para saber quando o atleta desconecta o app. ([Strava — Getting Started](https://developers.strava.com/docs/getting-started/))
-- **Strava — OAuth:** a conexão é por OAuth 2.0 (conhecimento prévio, não reconferido).
-- **Strava — IA e exibição (acordo de nov/2024):**
-  - Proíbe usar os dados "direta ou indiretamente" para treinar modelos de IA ou de aprendizado de máquina.
-  - Só deixa mostrar os dados de um atleta a ele mesmo.
-  - ([DC Rainmaker](https://dcrainmaker.com/2024/11/stravas-changes-to-kill-off-apps.html), [road.cc](https://road.cc/content/news/strava-users-cant-publicly-share-data-third-party-apps-311329))
-- **Strava — atualização de jun/2026:** uma reportagem cita exigência de assinatura para desenvolvedores Standard. Usar os dados só para uma resposta de IA, sem treinar e sem guardar, segue "menos definido". ([TechRepublic](https://techrepublic.com/article/news-strava-api-scraping-crackdown)) — **não confirmado no texto oficial**; o site da Strava não abriu hoje.
-- **Google Fit:** não aceita novos cadastros desde 01/05/2024. Será descontinuado em 2026. A data exata é **não confirmada**. A API REST do Fit não tem substituto direto; o Google indica as APIs de saúde do Android. ([Android — FAQ de migração do Fit](https://developer.android.com/health-and-fitness/health-connect/migration/fit/faq))
-- **Health Connect:** fica no próprio aparelho Android e só é acessado por app nativo ([Android — guia de comparação](https://developer.android.com/health-and-fitness/health-connect/comparison-guide)). Não há API web.
-- **Apple Saúde (HealthKit):** só app nativo para iOS/iPadOS acessa. Não existe API web (conhecimento prévio, não reconferido). ([Apple — HealthKit](https://developer.apple.com/documentation/healthkit))
-- **Alternativas sem app nativo** (conhecimento prévio, não reconferido):
-  - **Atalhos (Shortcuts):** as ações "Buscar Amostras de Saúde" e "Obter Conteúdo de URL" mandam dados para um webhook. Dá para agendar uma automação diária.
-  - **Exportação:** o app Saúde exporta um `.zip` com XML. Serve para importar o histórico uma vez.
-
-### O que dá e o que não dá pela web (opinião)
-
-| Fonte | Pela web? | Caminho no Boora |
-|---|---|---|
-| Strava | Sim (OAuth + webhooks) | Importar corridas e pedais. Usar só para o próprio atleta. Nunca treinar IA. |
-| Apple Saúde | Não | Atalho do iPhone que envia passos, peso e treinos ao n8n (Fase 3). |
-| Health Connect | Não | Só com app Android nativo. Fora do escopo. |
-| Google Fit | Encerrando | Não usar. |
-
-- A IA conversar com o usuário sobre a *própria* corrida dele parece permitido. Mas o acordo é amplo. **Leia o texto atual e, se puder, peça confirmação por escrito à Strava antes de lançar.**
+- **Saíram (DEC-076 e DEC-077):** a Strava, o Atalho do iPhone e o Apple Saúde. Se a Zepp recusar a parceria, quem usa
+  Amazfit registra à mão, como quem não tem relógio; não há plano B.
+- **Continuam fora, pelo mesmo motivo de antes:** o Apple Saúde (HealthKit) e o Health Connect só abrem para app nativo,
+  sem API web; o Google Fit não aceita novos cadastros desde 01/05/2024
+  ([Android — FAQ de migração do Fit](https://developer.android.com/health-and-fitness/health-connect/migration/fit/faq)).
 
 ---
 
@@ -422,7 +404,7 @@ Os preços da Anthropic que estavam aqui (Claude Haiku 5.5 e Sonnet 5.5) saíram
 
 1. Se o GitHub avisar sobre a regra de uso comercial: mudar o app para o Dokploy (opção C da seção 1).
 2. n8n em queue mode. Avaliar mover a rota mais usada (registro rápido) para um serviço pequeno fora do n8n, se a latência incomodar.
-3. Strava (OAuth + webhooks) depois de ler o acordo atual. Atalho do iPhone para o Apple Saúde.
+3. Polar e Zepp (OAuth 2.0; webhook da Polar e da Zepp), pelo encaixe de `integracoes-relogios.md` (DEC-075).
 4. Passkey como opção extra.
 5. Sem WhatsApp (DEC-028): avisos pelo aparelho e e-mail para quem some.
 6. Termos de uso e política de privacidade com base na LGPD (dado de saúde).
@@ -461,7 +443,7 @@ Os preços da Anthropic que estavam aqui (Claude Haiku 5.5 e Sonnet 5.5) saíram
 5. ~~Faixa ou número~~ → número com "~" e a faixa ao tocar (DEC-019).
 6. ~~Confirmar os itens da foto~~ → "conferir e Salvar" (DEC-027).
 7. ~~WhatsApp~~ → não (DEC-028).
-8. ~~Strava~~ → entrega 5, só para o próprio atleta, sem treinar IA (DEC-030).
+8. ~~Strava~~ → entrega 5 (DEC-030), depois retirada do Boora (DEC-076).
 9. ~~TBCA ou TACO~~ → TACO e Open Food Facts, com a base própria (DEC-030).
 10. **Testar em iPhone e iPad** → tarefa do Jean (DEC-031, Q-060).
 
@@ -516,7 +498,7 @@ Nenhuma decisão de produto em aberto. O custo real da IA é medido na prática 
 - ODU / ACM BCB 2025: https://digitalcommons.odu.edu/computerscience_fac_pubs/417
 - Nutrients 2026: https://mdpi-res.com/d_attachment/nutrients/nutrients-18-02017/article_deploy/nutrients-18-02017.pdf
 - arXiv 2507.07048: https://arxiv.org/html/2507.07048v1
-- Strava — Rate Limits: https://developers.strava.com/docs/rate-limits/
+- (Histórico: a Strava saiu do Boora, DEC-076.) Strava — Rate Limits: https://developers.strava.com/docs/rate-limits/
 - Strava — Getting Started: https://developers.strava.com/docs/getting-started/
 - DC Rainmaker — mudanças na API da Strava (2024): https://dcrainmaker.com/2024/11/stravas-changes-to-kill-off-apps.html
 - road.cc — Strava: https://road.cc/content/news/strava-users-cant-publicly-share-data-third-party-apps-311329

@@ -32,7 +32,7 @@ flowchart LR
     EM["E-mail"]
     WP["Web Push<br/>(Apple, Google)"]
     CL["Clima"]
-    ST["Strava e Atalhos<br/>(entrega 5)"]
+    ST["Polar e Zepp<br/>(DEC-075)"]
 
     A -- "baixa o app" --> GP
     A -- "chamadas com o token" --> API --> N
@@ -165,7 +165,7 @@ Nome `NN - Área - Nome`, arquivo com o mesmo nome (ver o `CLAUDE.md`).
 | 40 | `40 - Treino - Plano` | Chamado e webhook | Monta ou ajusta os planos (IA dentro de regras). **Muda:** pelos protocolos aprovados e o catálogo; usa `local_treino` e `maior_treino_recente`; corrida até 21 km, maratona e ultra só no Modo profissional; de 14 a 17, o longão sobe no máximo 5% (DEC-059, DEC-061) |
 | 41 | `41 - Treino - Sessão` | Webhook | Grava séries e sessões; devolve a carga sugerida |
 | 42 | `42 - Treino - Atividade` | Webhook | Grava corrida, caminhada e bike; calcula o gasto |
-| 43 | `43 - Treino - Integrações` | Webhook (Strava, Atalhos) | Recebe atividades, passos e peso de fora (Strava, Atalhos do iPhone) |
+| 43 | `43 - Treino - Integrações` | Webhook da Polar e busca da Zepp (DEC-075) | Recebe treinos, atividade do dia, sono e recuperação dos relógios; o desenho completo vem no encaixe (`integracoes-relogios.md`) |
 | 44 | `44 - Treino - Ciclo` | Chamado (pelo 40, 41, 42 e 61) e webhook | A fase do ciclo (`fase_treino`), a próxima semana leve (deload por calendário e por sinais), a carga da sessão (esforço × minutos) e a da semana, as séries por músculo contra a faixa (DEC-059, DEC-063) |
 | 50 | `50 - Avisos - Agenda` | A cada 15 minutos | Vê quem tem gatilho agora ([ia.md](ia.md), seção 3), respeita limites e silêncio (21h às 8h até os horários serem confirmados, DEC-062), gera o texto com os trechos do 24 e manda para o 51 |
 | 51 | `51 - Avisos - Enviar` | Chamado | Manda pelo canal da pessoa (Web Push ou e-mail) e grava o `aviso_enviado`. Web Push exige assinar com chaves VAPID e cifrar o conteúdo; a RXSync já faz isso no n8n (`central_push`, `painel_push` e `scripts/vapid_teste.mjs` no `rxsync-sistema`) |
@@ -225,7 +225,7 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
 | `POST /agua` | 33 | "+ água" |
 | `POST /meta` | 34 | Mudar uma meta |
 | `GET /por-que/:numero` | 34 | "Por que este número" (PQ), de qualquer número |
-| `GET /comida/ideias` | 35 | Ideias de refeição do dia (C9); "Registrar esta" vai pelo `POST /refeicao` |
+| `GET /comida/ideias` | 35 | Ideias de refeição do dia (C9); "Registrar o almoço" e "Registrar esta" vão pelo `POST /refeicao` |
 | `GET /comida/nutrientes` | 36 | Nutrientes da semana (C10) |
 | `GET /treino/hoje`, `POST /treino/serie`, `POST /treino/fim` | 40, 41 | Treino |
 | `GET /treino/ciclo` | 44 | O ciclo do treino (T10) |
