@@ -19,29 +19,6 @@ Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas qu
 - **Q-080 Emoji** (`docs/design/voz.md`, seção 2). A Dani e os textos fixos usam emoji? Sugestão: **não**, porque o
   leitor de tela lê o nome do emoji e o visual calmo não pede; no máximo um, quando a pessoa usar primeiro.
 
-## Em aberto: o encaixe da frente profissional
-
-Questões novas que apareceram ao encaixar a frente no fluxo (20/11/2026). O contexto de cada uma está no fim do
-documento citado.
-
-- **Q-157** ([entrada.md](fluxo/entrada.md)) Quem diz no passo 13 que já teve ou trata transtorno alimentar continua
-  vendo as calorias? Sugestão: elas somem por padrão.
-- **Q-158** ([entrada.md](fluxo/entrada.md)) "Prefiro não dizer" no passo 13 segue com o ritmo "devagar" e um lembrete,
-  ou vale como "sim"? Sugestão: segue com o ritmo "devagar" e um lembrete.
-- **Q-159** ([motor.md](fluxo/motor.md)) Energia disponível sem gordura medida: usar a gordura estimada e, sem ela, a
-  regra substituta de `nutricao-profissional.md`?
-- **Q-160** ([motor.md](fluxo/motor.md)) Os tetos de suplemento de 14 a 17 (o zinco de 14 a 18 anos parece ser 34 mg,
-  não 40): conferir e pôr no limite 13 de `ciencia.md`.
-- **Q-161** ([motor.md](fluxo/motor.md)) A bioimpedância e as dobras passam a usar a Katch-McArdle no gasto em repouso?
-  Sugestão: não, até o protocolo de necessidades dizer.
-- **Q-162** ([administrador.md](fluxo/administrador.md)) Ao desligar o Modo profissional, quem usava um item dele volta
-  na hora às regras de fora? Sugestão: volta na próxima abertura do app, com uma mensagem da Dani explicando a troca.
-- **Q-163** ([cenarios.md](fluxo/cenarios.md)) Na primeira semana, qual valor da faixa do maior treino recente vale para
-  o limite 9 (a corrida)? Sugestão: o começo da faixa, até o primeiro registro.
-- **Q-164** ([cenarios.md](fluxo/cenarios.md)) Doença renal fora de "perder gordura": hoje ela só é perguntada antes da
-  primeira sugestão de sal, e a pergunta 1 do passo 13 junta insulina e doença renal. Sugestão: separar as duas e
-  perguntar a doença renal antes da primeira meta de proteína; a meta de água com doença renal segue o nefrologista.
-
 ## Tarefas fora do esqueleto (DEC-031)
 
 Não mudam o fluxo; são coisas a fazer.
@@ -137,3 +114,4 @@ Não mudam o fluxo; são coisas a fazer.
 | Q-118, Q-141 a Q-147 e Q-149 Micronutrientes | DEC-064 |
 | Q-119 a Q-127 Exames | DEC-065 |
 | Q-130 a Q-140 Medidas corporais | DEC-066 |
+| Q-157 a Q-164 As respostas do encaixe | DEC-068 |
