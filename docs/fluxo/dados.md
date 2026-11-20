@@ -1,7 +1,7 @@
 # Dicionário de dados
 
 Todas as informações que o Boora guarda ou calcula. Escrito em 19/11/2026. Atualizado em 20/11/2026 (frente
-profissional). É a fonte dos nomes: as telas, a Dani, os cálculos e o banco usam os nomes daqui. Nome novo entra aqui
+profissional; e os relógios, seção 15, DEC-080 a DEC-088). É a fonte dos nomes: as telas, a Dani, os cálculos e o banco usam os nomes daqui. Nome novo entra aqui
 no mesmo PR que o usa.
 
 Este documento não tem visual. Ele diz **o que** existe, **quando** é pedido, **de onde** vem e **quem** usa.
@@ -46,7 +46,7 @@ protocolo do item aprovado. Eles estão marcados "Modo profissional" na coluna "
 | `canal_aviso` | Por onde a Dani fala quando a pessoa não está no app: aviso no aparelho, e-mail, outro (ver [tecnico.md](../pesquisa/tecnico.md)) | opção | N | Aos poucos | Pessoa | Avisos | S | N |
 | `tom_preferido` | Parceiro (padrão), mais leve ou mais direto; a IA também se adapta com o tempo, sem forçar (DEC-020) | opção | N | Aos poucos | Pessoa e IA | Personal | S | N |
 | `limite_avisos` | Quantas mensagens por dia a Dani pode mandar sem ser chamado (de 14 a 17, o padrão é menor e o responsável pode baixar) | número | N | Nunca (padrão) | Pessoa (pode mudar) | Avisos | S | N |
-| `consentimentos` | O que a pessoa autorizou: tratar dados de saúde, avisos, guardar fotos, integração, mandar a foto do relatório de bioimpedância à IA (DEC-066) e enviar exames (consentimento próprio, DEC-065). Com data e versão do texto | lista | S | Começo (saúde) e Antes do uso (o resto) | Pessoa | Todos | S | N |
+| `consentimentos` | O que a pessoa autorizou: tratar dados de saúde, avisos, guardar fotos, integração, mandar a foto do relatório de bioimpedância à IA (DEC-066), enviar exames (consentimento próprio, DEC-065) e **cada relógio** (Polar e Zepp, um consentimento para cada, com a lista dos dados que entram, a fonte e a OpenAI como destino, DEC-086). Com data e versão do texto | lista | S | Começo (saúde) e Antes do uso (o resto) | Pessoa | Todos | S | N |
 | `faixa_etaria` | A faixa que muda as regras do app: **14 a 17** (modo adolescente, com vínculo ao responsável, DEC-035) ou **18 ou mais**. Abaixo de 14, o app não segue (DEC-012) | opção | S | Começo | Cálculo (da data) | Motor, Personal, Avisos, Telas | S | S |
 | `afericao_idade` | Como a idade foi conferida além da data digitada (método e resultado; o método é a Q-064) | registro | C (14 a 17 e casos suspeitos) | Começo | Cálculo ou integração | Sistema | N | N |
 | `responsavel` | O vínculo com o responsável legal: e-mail, estado (convidado, confirmado, recusado), data, os consentimentos dados por ele e as configurações que ele controla | registro | C (14 a 17, DEC-035) | Começo | Pessoa e responsável | Sistema, Avisos | S | N |
@@ -59,7 +59,7 @@ O Modo profissional (`modo_profissional`) não é um dado da pessoa: é uma chav
 | Nome | O que é | Unidade | Obr. | Quando | Origem | Usa | Muda | Sens. |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `altura` | Altura. De 14 a 17, é a única medida do corpo, pedida de novo a cada 3 meses (crescimento, DEC-066) | cm | S | Começo (de 14 a 17, também Aos poucos, a cada 3 meses) | Pessoa | Motor | N | S |
-| `peso` | Cada pesagem, com data e hora. No começo, aceita "não sei agora": as metas esperam e a IA pergunta no dia seguinte (DEC-027) | kg | S | Começo, depois A cada vez | Pessoa ou Integração | Motor, Telas | S | S |
+| `peso` | Cada pesagem, com data e hora. No começo, aceita "não sei agora": as metas esperam e a IA pergunta no dia seguinte (DEC-027). Da Polar, só o peso **medido** (`weight-source`), com a fonte; a Zepp não manda peso desde 07/2025 | kg | S | Começo, depois A cada vez | Pessoa ou Integração | Motor, Telas | S | S |
 | `peso_tendencia` | Média que suaviza o sobe e desce do dia a dia | kg | — | Nunca | Cálculo | Motor, Telas, Personal | S | S |
 | `cintura` | Circunferência no **ponto médio entre a última costela e o topo do osso do quadril**, no fim da expiração (DEC-066, Q-130). Quem já mediu no umbigo começa uma série nova (o umbigo vira `abdomen`). Sugerida a todos de 18 ou mais; de 14 a 17, não existe | cm | C (só 18 ou mais) | Aos poucos (dia 5) | Pessoa | Motor, Telas | S | S |
 | `cintura_altura` | Cintura dividida pela altura, com a faixa do NICE e o aviso (DEC-063, Q-115). Só 18 ou mais | razão | — | Nunca | Cálculo | Telas, Personal | S | S |
@@ -75,7 +75,7 @@ O Modo profissional (`modo_profissional`) não é um dado da pessoa: é uma chav
 | `biotipo` | Como a pessoa descreve o próprio corpo (pedido do Jean). Não entra nos cálculos: as fórmulas usam peso, altura, idade e gordura | opção | N | Aos poucos | Pessoa | Personal | S | S |
 | `foto_corpo` | Foto de progresso, só se a pessoa quiser. **Nunca de 14 a 17 anos**. Nunca vai à IA; fica cifrada, sem metadados, sem lembrete, e só aparece lado a lado quando a pessoa pede (DEC-066, Q-137) | imagem | C (só 18 ou mais) | Nunca (a pessoa toma a iniciativa) | Pessoa | Telas | S | S |
 | `imc_idade` | IMC por idade (curvas da OMS), em desvios. **Só de 14 a 17, só interno, nunca mostrado** ao adolescente. Abaixo de −2 desvios: `alerta_seguranca`, pausa e indica o pediatra (DEC-066, Q-139 e Q-140) | desvios | — | Nunca | Cálculo | Motor | S | S |
-| `fc_repouso` | Frequência cardíaca em repouso | bpm | N | Nunca (integração) ou Aos poucos | Integração ou Pessoa | Motor | S | S |
+| `fc_repouso` | Frequência cardíaca em repouso. Com relógio, a da noite (Polar: a média do Nightly Recharge e `resting-heart-rate`; Zepp: FC de repouso), com a **linha de base** das 4 semanas anteriores, que a regra de risco usa (DEC-082) | bpm | N | Nunca (integração) ou Aos poucos | Integração ou Pessoa | Motor, Personal | S | S |
 | `triagem_seguranca` | Respostas da triagem antes de treinar, na **lista própria do Boora** (passo 12 de [entrada.md](entrada.md)): dor no peito, tontura ou desmaio, problema no coração, pressão alta sem controle, orientação médica para evitar exercício, osso ou articulação que piora com exercício, **outra doença crônica diagnosticada** e **remédio para doença crônica** (DEC-061). Não se chama PAR-Q+: a PAR-Q+ só entra com a licença da PAR-Q+ Collaboration (tarefa do Jean, Q-152) | sim/não por pergunta | S | Começo | Pessoa | Motor, Personal | S | S |
 | `gestacao` | Grávida, amamentando ou no pós-parto, com a data prevista ou do parto | opção e data | C (`sexo_calculo` feminino ou "prefiro não dizer") | Começo | Pessoa | Motor, Personal | S | S |
 | `condicoes_saude` | Diabetes (com ou sem insulina), pressão alta, doença renal, problema cardíaco, outra. Com doença renal, sem meta de proteína (DEC-056). Um exame com TFG abaixo de 30, glicemia de 126 ou mais ou HbA1c de 6,5% ou mais sem diabetes marcado faz a pergunta de novo (DEC-065, Q-126) | lista | N | Começo (doença renal na triagem, passo 12, DEC-068; diabetes com insulina no passo 13, só "perder gordura", DEC-061) e Antes do uso (antes da primeira sugestão de sal) | Pessoa | Motor, Personal | S | S |
@@ -160,19 +160,21 @@ O Modo profissional (`modo_profissional`) não é um dado da pessoa: é uma chav
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `atividade_corrida` | Uma corrida ou caminhada: data, tipo (leve, intervalado, longo, prova, caminhada), distância, duração, `ritmo_corrida`, subida, frequência cardíaca média (se houver), esforço (1 a 10) | registro | — | A cada vez | Pessoa ou Integração | Motor, Telas, Personal | S | S |
 | `ritmo_corrida` | Minutos por quilômetro, calculado | min/km | — | Nunca | Cálculo | Telas | S | N |
-| `gasto_atividade` | Calorias estimadas da atividade (estimativa) | kcal | — | Nunca | Cálculo (ou Integração) | Motor | S | S |
+| `gasto_atividade` | Calorias da atividade: o número **combinado** de `gasto_atividade_boora` e `gasto_atividade_relogio`, pela regra fixa do protocolo de análise (DEC-081); sem relógio, só o do Boora. É este que entra nas metas e na energia disponível | kcal | — | Nunca | Cálculo | Motor | S | S |
+| `gasto_atividade_boora` | O gasto calculado pelo Boora: pelo MET e pelos minutos, e, com relógio, pelos dados reais (FC, ritmo, potência), pelo protocolo de análise (DEC-081) | kcal | — | Nunca | Cálculo | Motor, Telas | S | S |
+| `gasto_atividade_relogio` | As calorias que o relógio mandou para o treino, com a fonte ("Polar" ou "Zepp", DEC-085). Aparece ao lado do número do Boora | kcal | — | Nunca | Integração | Motor, Telas | S | S |
 | `plano_corrida` | Sessões da semana: tipo, distância ou tempo, ritmo-alvo ou zona, com o `protocolo_usado`. O Boora vai sozinho até 21 km; maratona e ultra só no Modo profissional, com plano assinado (DEC-059, Q-094). De 14 a 17, o longão sobe no máximo 5% por vez (Q-092) | plano | — | Nunca | IA (com regras fixas) | Telas, Personal | S | N |
-| `zonas_corrida` | As zonas de esforço, pela fala e pelo esforço percebido. A frequência cardíaca por fórmula é opcional, com aviso; a medida entra com integração (DEC-059, Q-091). Entrega 3 | faixas | — | Nunca | Cálculo (Protocolo) | Motor, Telas | S | S |
+| `zonas_corrida` | As zonas de esforço, pela fala e pelo esforço percebido. A frequência cardíaca por fórmula é opcional, com aviso; com relógio, a FC **medida** e as zonas do relógio aparecem ao lado das da fala (DEC-059, DEC-088). Entrega 3 | faixas | — | Nunca | Cálculo (Protocolo) | Motor, Telas | S | S |
 | `maior_treino_recente` | O maior treino do último mês, por faixa. Corrida: nenhum; até 3 km ou 15 min; 3 a 5 km; 5 a 10 km; 10 a 21 km; mais de 21 km. Bike, em tempo: nenhum; até 30 min; 30 min a 1 h; 1 a 2 h; 2 a 3 h; mais de 3 h. A regra dos 30 dias e a primeira semana dependem dele (DEC-061, Q-099 e Q-101). Depois, atualizado pelos registros (os últimos 30 dias) | opção por modalidade | C (corrida ou bike marcadas; aqui, a da corrida) | Começo (passo 7) e Antes do uso (quando a pessoa acrescenta corrida ou bike) | Pessoa, depois Cálculo ou Integração | Motor, Telas, Personal | S | N |
 | `volume_semana_corrida` | Quilômetros e tempo na semana | km e min | — | Nunca | Cálculo | Motor, Personal | S | N |
-| `passos` | Passos do dia | passos | N | Nunca | Integração | Motor | S | S |
+| `passos` | Passos do dia (Polar `steps`; Zepp). Servem para confirmar o nível fora do treino (DEC-062) | passos | N | Nunca | Integração | Motor, Personal, Telas | S | S |
 
 ## 8. Bike
 
 | Nome | O que é | Unidade | Obr. | Quando | Origem | Usa | Muda | Sens. |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `atividade_bike` | Um pedal: data, tipo (rua, estrada, trilha, ergométrica, aula de bike), distância, duração, velocidade média, subida, potência e frequência cardíaca (se houver), esforço (1 a 10) | registro | — | A cada vez | Pessoa ou Integração | Motor, Telas, Personal | S | S |
-| `gasto_atividade` | O mesmo da corrida | kcal | — | Nunca | Cálculo (ou Integração) | Motor | S | S |
+| `gasto_atividade`, `gasto_atividade_boora`, `gasto_atividade_relogio` | Os mesmos da corrida; na bike com potenciômetro, o do Boora sai do trabalho (kJ) | kcal | — | Nunca | Cálculo e Integração | Motor, Telas | S | S |
 | `plano_bike` | Sessões da semana: tipo, tempo, intensidade, com o `protocolo_usado` | plano | — | Nunca | IA (com regras fixas) | Telas, Personal | S | N |
 | `maior_treino_recente` | O mesmo da corrida, em tempo | opção | C (bike marcada) | Começo (passo 7) | Pessoa, depois Cálculo ou Integração | Motor, Telas, Personal | S | N |
 | `volume_semana_bike` | Quilômetros e tempo na semana | km e min | — | Nunca | Cálculo | Motor, Personal | S | N |
@@ -181,8 +183,8 @@ O Modo profissional (`modo_profissional`) não é um dado da pessoa: é uma chav
 
 | Nome | O que é | Unidade | Obr. | Quando | Origem | Usa | Muda | Sens. |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `sono` | Horas dormidas na noite | h | N | A cada vez (pergunta da manhã, opcional) | Pessoa ou Integração | Motor, Personal | S | S |
-| `qualidade_sono` | Como dormiu (1 a 5) | escala | N | A cada vez | Pessoa | Personal | S | S |
+| `sono` | Horas dormidas na noite. Com relógio, vem do relógio e a pergunta da manhã não aparece (a pessoa corrige se quiser) | h | N | A cada vez (pergunta da manhã, opcional) ou Nunca (relógio) | Pessoa ou Integração | Motor, Personal | S | S |
+| `qualidade_sono` | Como dormiu (1 a 5). Com a Polar, vem da nota que a pessoa deu no relógio (`sleep_rating`) | escala | N | A cada vez | Pessoa (no Boora ou no relógio) | Personal | S | S |
 | `disposicao` | Como a pessoa está hoje (1 a 5) | escala | N | A cada vez (na pergunta da manhã ou antes do treino) | Pessoa | Motor, Personal | S | S |
 | `dor_muscular` | Dor muscular de treino (1 a 5) e onde | escala e local | N | A cada vez (antes do treino) | Pessoa | Motor, Personal | S | S |
 | `ciclo_menstrual` | Início de cada ciclo e, se a pessoa quiser, os dias de sintomas. Opcional, para todas, inclusive de 14 a 17 (DEC-021). Serve para explicar disposição e o sobe e desce do peso; de 14 a 17, nunca ligado a meta de peso | registro | N | Aos poucos (oferta única no mês 1) e A cada vez | Pessoa | Personal, Motor (só a explicação do peso do dia) | S | S |
@@ -258,6 +260,44 @@ são a base técnica de `conhecimento/` (DEC-051), publicada pelo workflow 04.
 | `trecho_protocolo` | Pedaços do texto dos protocolos aprovados, para a busca da Dani (workflow 24, DEC-053) | registro | — | Nunca | Cálculo (do `protocolo`) | Personal | S | — |
 | `protocolo_usado` | O id e a versão do protocolo que gerou um número ou um plano, ou "regra fixa". Fica em `meta_*`, `plano_*`, `proposta` e `historico_metas` (DEC-053, DEC-063) | id e versão | — | Nunca | Motor | Telas, Personal | N | — |
 | `amostra_plano` | Os planos gerados para os cenários de [cenarios.md](cenarios.md), para o profissional auditar em Protocolos. **Nunca de pessoas reais** (DEC-067) | registro | — | Nunca | Cálculo (cenários) | Administrador | S | — |
+
+## 15. Relógios (Polar e Zepp)
+
+O levantamento campo por campo está em [integracoes-relogios.md](../pesquisa/integracoes-relogios.md). **Entra tudo o
+que o relógio dá** (DEC-082). Cada dado guarda a `fonte`, e todo dado da Polar aparece com "Polar" (DEC-085). A Polar é
+da entrega 3; a Zepp, da entrega 6, a última (DEC-084). De 14 a 17, o adolescente conecta sozinho e vê os dados pelas
+regras do modo adolescente (DEC-083). Desconectar apaga os tokens e deixa a pessoa escolher entre manter ou apagar os
+dados importados (DEC-086). "Origem: Integração" quer dizer Polar ou Zepp.
+
+| Nome | O que é | Unidade | Obr. | Quando | Origem | Usa | Muda | Sens. |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `fonte` | De onde veio cada registro e cada número: pessoa, Boora (cálculo), Polar ou Zepp. Vai junto com o número em toda tela, no PQ e na fala da Dani (DEC-085) | opção | — | Nunca | Sistema | Telas, Personal | N | N |
+| `conexao_relogio` | Uma por relógio: o fabricante (Polar ou Zepp), o estado (conectado, desconectado, com falha, autorização a vencer), a data da conexão, a versão do consentimento, a última sincronização e o id da pessoa no fabricante | registro | — | Antes do uso (ao conectar) | Pessoa e Sistema | Sistema, Telas, Administrador (só o estado, sem a pessoa) | S | S |
+| `token_relogio` | O token da autorização (OAuth 2.0), **cifrado**, só no servidor; nunca vai à tela, à IA, ao log nem ao repositório. A Polar dá cerca de 1 ano. Apagado na hora ao desconectar (DEC-086) | segredo | — | Nunca | Integração | Sistema | S | S |
+| `treino_importado` | O treino como o relógio mandou: o relógio, o esporte, início, duração, distância, calorias, FC média e máxima, tempo em cada zona (com os limites), carga do relógio, Running Index, `esforco_relogio`, se tem rota, as voltas, os arquivos (FIT, TCX ou GPX) lidos. Depois da regra que junta (DEC-087), vira ou completa uma `atividade_corrida`, `atividade_bike` ou `sessao` | registro | — | Nunca | Integração | Motor, Personal, Telas | N | S |
+| `amostras_treino` | As séries do treino, ponto a ponto: FC, velocidade, cadência (bike e corrida), altitude, potência, índice de pedalada, equilíbrio esquerda e direita, pressão do ar, temperatura, distância e os intervalos RR (só com cinta Polar) | séries | — | Nunca | Integração | Motor (análise) | N | S |
+| `rota_treino` | O percurso (GPS). Serve para saber se duas sessões foram no mesmo lugar; não vai à IA (a IA recebe só "mesmo percurso: sim ou não") | pontos | — | Nunca | Integração | Motor | N | S |
+| `cadencia_corrida` | Passos por minuto, a média e por trecho | passos/min | — | Nunca | Integração | Motor, Telas, Personal | S | S |
+| `passada` | O comprimento médio do passo, **calculado**: velocidade ÷ cadência (a Polar não manda; a Zepp pode mandar) | m | — | Nunca | Cálculo ou Integração | Telas, Personal | S | S |
+| `oscilacao_vertical`, `tempo_contato_solo` | O sobe e desce do corpo e o tempo do pé no chão, por passo. Só alguns modelos Amazfit, se a API da Zepp mandar (não confirmado); a Polar não tem. Confiança baixa (medida do pulso, sem validação) | cm, ms | — | Nunca | Integração | Telas, Personal | S | S |
+| `potencia_corrida`, `potencia_bike` | A potência média e por trecho. Na corrida pelo pulso, só para mostrar (baixa repetibilidade); na bike, pelo potenciômetro | W | — | Nunca | Integração | Telas, Personal, Motor (bike) | S | S |
+| `esforco_relogio` | O esforço que a pessoa deu no relógio (Polar `user-rpe`). Preenche o esforço da sessão; a pessoa só confirma | escala | — | Nunca | Integração (a pessoa no relógio) | Motor | S | S |
+| `carga_relogio` | A carga do relógio: Polar `cardio-load`, `muscle-load`, `perceived-load`, `strain`, `tolerance` e a razão entre eles; Zepp, a carga de treino. Aparece ao lado da carga do Boora (esforço × minutos, DEC-063), que continua a que vale. **A razão nunca vira risco de lesão** | registro | — | Nunca | Integração | Telas, Personal | S | S |
+| `vo2max_relogio` | O VO2 máx do relógio (Polar `vo2-max`; Amazfit) e o Running Index da Polar por corrida. Só tendência; nunca a base do plano | ml/kg/min, índice | — | Nunca | Integração | Telas, Personal | S | S |
+| `fc_maxima_relogio`, `limiares_relogio` | A FC máxima e os limiares aeróbio e anaeróbio que a pessoa pôs no relógio. A FC máxima pode sugerir as zonas por FC, com aviso; os limiares só no Modo profissional | bpm | — | Nunca | Integração | Motor, Telas | S | S |
+| `atividade_dia` | O dia pelo relógio: passos, tempo ativo e parado, calorias do dia (com e sem o gasto em repouso), distância pelos passos, os alertas de inatividade e o tempo em cada zona de atividade | registro | — | Nunca | Integração | Personal, Telas | S | S |
+| `noite_relogio` | A noite pelo relógio: início e fim, o tempo em sono leve, profundo e REM, o tempo não reconhecido, as interrupções (curtas e longas), a continuidade, os ciclos, a nota do sono e as três notas dela, a nota contra o normal da pessoa, a meta de sono, o hipnograma e a FC a cada 5 minutos | registro | — | Nunca | Integração | Personal, Telas | S | S |
+| `vfc_noite` | A variabilidade da FC na noite (Polar: nas 4 h depois de adormecer; Zepp: a média do sono), com a média de 7 dias e a linha de base das 4 semanas anteriores | ms | — | Nunca | Integração | Motor (sinais do deload), Personal | S | S |
+| `recuperacao_relogio` | A recuperação calculada pelo relógio: Polar Nightly Recharge (a recarga do sistema nervoso e o estado, contra o normal da pessoa); Zepp, a "bateria do corpo" e a recuperação (nome dos campos não confirmado). O Boora cita, não refaz a conta | registro | — | Nunca | Integração | Personal, Telas | S | S |
+| `respiracao_noite` | Respirações por minuto na noite, a média e a cada 5 minutos | rpm | — | Nunca | Integração | Personal | S | S |
+| `fc_24h` | A FC ao longo do dia, a cada 5 minutos | bpm | — | Nunca | Integração | Personal | S | S |
+| `sono_previsto` | O SleepWise da Polar: o estado de alerta previsto por hora e a janela de sono sugerida | registro | — | Nunca | Integração | Personal | S | S |
+| `estresse_relogio` | O estresse do dia pela Zepp (não confirmado na API) | escala | — | Nunca | Integração | Personal | S | S |
+| `temperatura_relogio` | A temperatura da pele no sono e o desvio da linha de base; a temperatura do corpo, quando o relógio mede. **Nunca** usada para falar de ciclo menstrual ou gestação, salvo se a pessoa registrou isso no Boora | °C | — | Nunca | Integração | Personal | S | S |
+| `spo2_relogio` | Cada teste de oxigênio no sangue do relógio: o valor, a classe que o **próprio relógio** deu (normal, baixa, muito baixa), se o teste valeu, o desvio do normal e a altitude | % | — | Nunca | Integração | Motor (padrão de risco), Personal | S | S |
+| `ecg_relogio` | Cada teste de ECG de pulso: a FC média, a VFC do teste e o nível contra o normal, os tempos medidos pelo relógio e o traçado. **O Boora não lê o traçado nem classifica o ritmo** (DEC-082); guarda para a pessoa mostrar ao médico | registro | — | Nunca | Integração | Personal (só a FC e a VFC), Telas | S | S |
+| `padrao_risco_relogio` | Quando a regra fixa acha um padrão de risco (SpO2 baixa repetida, FC de repouso muito acima da linha de base por vários dias, ritmo irregular indicado pelo relógio): qual, quando, a mensagem fixa mostrada e a resposta da pessoa. Nunca é diagnóstico (DEC-082) | registro | — | Nunca | Motor | Personal, Telas | S | S |
+| `analise_sessao` | A análise da sessão pela Dani: com quais sessões comparou, o que mudou acima da menor mudança que importa, o que o sono e a recuperação explicam, e o `protocolo_usado` (DEC-088) | registro | — | Nunca | IA (com regras fixas) | Telas, Personal | S | S |
 
 ## O que nunca é pedido
 
