@@ -40,17 +40,17 @@ DEC-067, e as seções 15 e 16. Sem visual (ver [LEIA-ME.md](LEIA-ME.md)).
 
 | # | Funcionalidade | O que faz | Onde | Quem | Entrega | Situação | DEC |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2.01 | Hoje | O que espera a pessoa, a mensagem do dia, o treino, comida e água; a ação principal muda com o momento. De 14 a 17, sem calorias: proteína, refeições feitas e água; na gestação e na lactação fora do Modo profissional, sem meta de calorias | H; workflow 23 | pessoa, adolescente | 1 | desenhado | DEC-006, DEC-007, DEC-027, DEC-054, DEC-063 |
-| 2.02 | Conversa com a IA | A 1 toque de qualquer tela, sem ser seção; sabe de onde a pessoa veio | P; workflow 20 | pessoa, adolescente | 1 | desenhado | DEC-007 |
+| 2.01 | Hoje | O que espera a pessoa, a mensagem do dia, o treino, comida e água; a ação principal muda com o momento. De 14 a 17, sem calorias: proteína, refeições feitas e água; na gestação e na lactação fora do Modo profissional, sem meta de calorias | H; workflow 23 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-006, DEC-007, DEC-027, DEC-054, DEC-063 |
+| 2.02 | Conversa com a IA | A 1 toque de qualquer tela, sem ser seção; sabe de onde a pessoa veio | P; workflow 20 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-007 |
 | 2.03 | Nome próprio da IA | Nunca "personal trainer" nem "treinador" no que a pessoa lê | [ia.md](ia.md) | pessoa, adolescente | 1 | desenhado | DEC-008 |
 | 2.04 | Tom parceiro, ajustável | Ajusta pela experiência e pelo pedido da pessoa; se adapta com o tempo, sem forçar | ia.md, seção 4 | pessoa, adolescente | 1 | desenhado | DEC-009, DEC-020 |
-| 2.05 | Registrar pela conversa | "Comi um pão com ovo" vira registro, com "Desfazer" | P; workflow 20 | pessoa, adolescente | 1 | desenhado | DEC-028 |
-| 2.06 | Propostas para aplicar | Mudanças de meta e de plano viram proposta com o porquê; uma por vez | P, H; workflow 22 | pessoa, adolescente | 1 | desenhado | DEC-028 |
+| 2.05 | Registrar pela conversa | "Comi um pão com ovo" vira registro, com "Desfazer" | P; workflow 20 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-028 |
+| 2.06 | Propostas para aplicar | Mudanças de meta e de plano viram proposta com o porquê; uma por vez | P, H; workflow 22 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-028 |
 | 2.07 | Memória que a pessoa vê | Fatos curtos com data e origem; a pessoa apaga | V7 | pessoa, adolescente | 1 | desenhado | — |
 | 2.08 | Conferência de segurança | Limites e palavras de risco por regra fixa, antes de qualquer número | [motor.md](motor.md), peça 4; workflow 21 | rotina | 1 | desenhado | DEC-011 |
-| 2.09 | Mensagens de segurança fixas | Texto escrito e revisado por gente; a IA só decide quando usar | ia.md, seção 7 | pessoa, adolescente | 1 | desenhado | DEC-011 |
+| 2.09 | Mensagens de segurança fixas | Texto escrito e revisado por gente; a IA só decide quando usar | ia.md, seção 7 | pessoa, adolescente | 1 | desenhado na Fase 2 (as telas; os textos são rascunho, Q-016) | DEC-011 |
 | 2.10 | Funções limitadas | Gravidez, doença renal e insulina: sem déficit, sal nem proteína alta; sempre o médico. Gestação e lactação sem meta de calorias fora do Modo profissional; doença renal sem meta de proteína; remédio para emagrecer: com meta, sem déficit extra | ia.md, seção 7; motor.md | pessoa | 1 | desenhado | DEC-022, DEC-054, DEC-056, DEC-062 |
-| 2.11 | Por que este número | De qualquer número (meta, gasto, tendência, carga sugerida, zona): a conta em palavras, os dados usados, o protocolo (ou "regra fixa") e a última mudança; +1 toque | PQ; workflow 34 | pessoa, adolescente | 1 | desenhado | DEC-063 |
+| 2.11 | Por que este número | De qualquer número (meta, gasto, tendência, carga sugerida, zona): a conta em palavras, os dados usados, o protocolo (ou "regra fixa") e a última mudança; +1 toque | PQ; workflow 34 | pessoa, adolescente | 1 | desenhado na Fase 2 (calorias, proteína e água do Hoje; os outros números nas seções 3 a 5) | DEC-063 |
 | 2.12 | Energia disponível baixa | O que a pessoa come menos o gasto do exercício, por quilo de massa magra; abaixo do corte vira alerta de segurança (limite fixo) | motor.md; workflows 21 e 61 | rotina | 1 | desenhado | DEC-055 |
 | 2.13 | Suplementos | A Dani explica a evidência; sem dose fora do Modo profissional; de 14 a 17, resposta fixa que indica pediatra ou nutricionista | ia.md; V6 | pessoa, adolescente | 1 | desenhado | DEC-056 |
 | 2.14 | Teto de suplemento | Suplemento registrado acima do teto de ingestão (ferro, vitamina D, zinco) gera um aviso e a indicação do profissional (limite fixo) | motor.md; workflow 21 | pessoa | 1 | desenhado | DEC-056 |
@@ -180,11 +180,11 @@ DEC-067, e as seções 15 e 16. Sem visual (ver [LEIA-ME.md](LEIA-ME.md)).
 | 12.01 | Teste de 7 dias | Sem cartão, tudo liberado; avisos nos dias 5 e 7 | assinatura.md; workflow 71 | pessoa, adolescente | 1 | desenhado | DEC-013, DEC-032 |
 | 12.02 | Assinar | Mensal (R$ 19,90) ou anual (R$ 149,90); Pix ou cartão, pagos no Asaas | V13; workflow 70 | pessoa | 1 | desenhado | DEC-013, DEC-014 |
 | 12.03 | O responsável paga | De 14 a 17; o adolescente nunca vê o pagamento | R6; workflow 70 | responsável | 1 | desenhado | DEC-024 |
-| 12.04 | Atraso | 7 dias funcionando, avisos, depois pausa; volta ao pagar | assinatura.md; workflows 70 e 71 | pessoa, responsável | 1 | desenhado | DEC-014 |
+| 12.04 | Atraso | 7 dias funcionando, avisos, depois pausa; volta ao pagar | assinatura.md; workflows 70 e 71 | pessoa, responsável | 1 | desenhado na Fase 2 (o aviso no Hoje; a tela de assinatura na seção 6) | DEC-014 |
 | 12.05 | Cancelar | Vale até o fim do período pago; sem pressão para ficar; devolução inteira só nos 7 dias de arrependimento | V13; workflow 70 | pessoa, responsável | 1 | desenhado | DEC-013, DEC-034 |
 | 12.06 | Trocar de plano ou de forma | Plano no próximo ciclo; forma pela página do Asaas | V13; workflow 70 | pessoa, responsável | 1 | desenhado | DEC-014 |
 | 12.07 | Pagamentos e recibos | A lista com o recibo do Asaas | V13 | pessoa, responsável | 1 | desenhado | DEC-014 |
-| 12.08 | Conta pausada | Só para ver, baixar e excluir; os dados ficam 90 dias, com e-mails 30 e 7 dias antes | assinatura.md; workflow 71 | pessoa, adolescente | 1 | desenhado | DEC-033 |
+| 12.08 | Conta pausada | Só para ver, baixar e excluir; os dados ficam 90 dias, com e-mails 30 e 7 dias antes | assinatura.md; workflow 71 | pessoa, adolescente | 1 | desenhado na Fase 2 (o Hoje pausado; a tela de assinatura na seção 6) | DEC-033 |
 
 ## 13. Administrador
 
