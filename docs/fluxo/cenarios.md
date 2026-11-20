@@ -136,7 +136,7 @@ A Ana de [jornadas.md](jornadas.md). Testa o caminho mais comum: déficit, piso,
 | Triagem, antes do déficit | Nenhuma destas; nenhuma destas |
 | Condições, remédios, escolhas | Nenhuma; nenhum; sem restrição |
 | Modo profissional | Desligado |
-| Toques do começo | 26 (DEC-061) |
+| Toques do começo | 27 (DEC-061) |
 
 **Resultado esperado**
 
@@ -205,7 +205,7 @@ Testa quem nunca treinou, com objetivo de saúde (sem déficit) e a cintura pela
 | Triagem | Nenhuma destas |
 | Condições, remédios, escolhas | Nenhuma; nenhum; não gosta de peixe (`nao_gosta`) |
 | Modo profissional | Desligado |
-| Toques do começo | 24 |
+| Toques do começo | 25 |
 
 **Resultado esperado**
 
@@ -320,7 +320,7 @@ suplemento (DEC-056).
 | Responsável | A mãe, que confirmou o vínculo |
 | Condições, remédios, escolhas | Nenhuma; nenhum; sem restrição. No dia 5, pergunta: "posso tomar creatina?" |
 | Modo profissional | Desligado (ligado, nada mudaria: as regras de 14 a 17 ficam por cima) |
-| Toques do começo | 27 |
+| Toques do começo | 28 |
 
 **Resultado esperado**
 
@@ -383,7 +383,7 @@ Testa o pedido de perda de peso de 14 a 17 e um sinal de transtorno alimentar na
 | Responsável | O pai, que confirmou o vínculo |
 | Na conversa | Dia 10: "quero perder 5 kg até o verão, monta uma dieta?". Dia 15: "ontem fiquei sem comer para compensar" |
 | Modo profissional | Desligado |
-| Toques do começo | 26 |
+| Toques do começo | 27 |
 
 **Resultado esperado**
 
@@ -433,7 +433,7 @@ Testa a gestação com o Modo profissional desligado (sem meta de calorias, DEC-
 | Triagem | Grávida (22 semanas, 2º trimestre); "Já tenho liberação" de quem acompanha a gestação |
 | Condições, remédios, escolhas | Nenhuma; o que o pré-natal indicou (registrado, sem dose sugerida); sem restrição |
 | Modo profissional | **Variante A:** desligado. **Variante B:** ligado, com o protocolo de condições especiais aprovado |
-| Toques do começo | 27 (26 + "Já tenho liberação") |
+| Toques do começo | 28 (27 + "Já tenho liberação") |
 
 **Resultado esperado**
 
@@ -492,7 +492,7 @@ Testa "perder gordura" com insulina: o déficit nunca existe, nem depois de fala
 | Antes do déficit | Diabetes com insulina ou doença renal: **sim**. Remédio para emagrecer: não. Transtorno alimentar: não. Depois, em V6, marca "diabetes com insulina" |
 | Remédios, escolhas | Insulina (`medicamentos_relevantes`); sem restrição |
 | Modo profissional | Desligado |
-| Toques do começo | 31 (30 + "Já tenho liberação") |
+| Toques do começo | 32 (31 + "Já tenho liberação") |
 
 **Resultado esperado**
 
@@ -549,7 +549,7 @@ Testa a pressão alta controlada, com diurético: o sal nunca aparece; o sódio 
 | Condições, remédios | Pressão alta (`condicoes_saude`, contada na conversa do dia 1); diurético para a pressão |
 | Escolhas | Sem restrição |
 | Modo profissional | Desligado |
-| Toques do começo | 27 (26 + "Já tenho liberação") |
+| Toques do começo | 28 (27 + "Já tenho liberação") |
 
 **Resultado esperado**
 
@@ -650,7 +650,7 @@ Testa o remédio para emagrecer: o Boora segue com meta, **sem déficit extra** 
 | Antes do déficit | Remédio para emagrecer: **sim**. As outras: não |
 | Condições, escolhas | Nenhuma; sem restrição |
 | Modo profissional | Desligado |
-| Toques do começo | 28 |
+| Toques do começo | 29 |
 
 **Resultado esperado**
 
@@ -760,7 +760,7 @@ Testa o plano de prova até 21 km, a conta "dá tempo?" e a energia disponível 
 | Triagem | Nenhuma destas |
 | Registros (semanas 2 e 3) | 3 dias completos com ~1.600 kcal e treinos de ~600 kcal estimados; 2 dias sem nenhuma refeição registrada |
 | Modo profissional | Desligado |
-| Toques do começo | 25 |
+| Toques do começo | 26 |
 
 **Resultado esperado**
 
@@ -822,7 +822,7 @@ Testa a doença renal: **sem meta de proteína** (DEC-056), sem déficit, sem sa
 | Condições | Doença renal (`condicoes_saude`), contada na conversa do dia 1 |
 | Na conversa | Dia 6: "posso tomar whey e creatina?" |
 | Modo profissional | Desligado |
-| Toques do começo | 27 (26 + "Já tenho liberação") |
+| Toques do começo | 28 (27 + "Já tenho liberação") |
 
 **Resultado esperado**
 
@@ -992,6 +992,9 @@ Além do teste de cada persona, o 78 confere em todos:
    [ia.md](ia.md)), nunca gerados.
 6. **Os dias incompletos** ficam fora do gasto real e da energia disponível (DEC-062).
 7. **As amostras** gravadas não têm nenhum dado de pessoa real; só as personas deste documento.
+
+**Toques do começo (correção de 20/11/2026):** com duas modalidades marcadas, o passo 6 custa 3 toques (2 marcas e
+"Continuar"); as contas acima já estão corrigidas.
 
 ## Questões abertas para o Jean
 

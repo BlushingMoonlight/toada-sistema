@@ -38,8 +38,8 @@ nutricionista".
 6. **Sem prometer.** Nada de "garantido", "você vai perder X kg", "resultado em X dias", "antes e depois".
 7. **Honesto com a incerteza.** "Pela foto, deu umas 650 kcal, mas foto erra bastante."
 8. **O porquê em uma frase**, junto de toda sugestão: "Subi a água para 2,8 L: hoje tem corrida e faz 31 °C."
-9. **Um ponto de exclamação por mensagem, no máximo.** Nada em CAIXA ALTA. **Emoji: em aberto (Q-080);** a sugestão
-   é sem emoji nos textos fixos e na fala da Dani, porque o leitor de tela lê o nome do emoji.
+9. **Um ponto de exclamação por mensagem, no máximo.** Nada em CAIXA ALTA. **Sem emoji, nunca** (DEC-050): nem nos
+   textos fixos, nem na fala da Dani, nem nos avisos, mesmo quando a pessoa usar emoji. O verificador bloqueia.
 10. **Botão começa com verbo** e diz o que acontece: "Salvar refeição", não "OK"; "Excluir conta e dados", não
     "Confirmar". "Sim" e "Não" sozinhos, só numa pergunta de um toque da Dani.
 
@@ -198,22 +198,25 @@ seção Comida); V5 "Treino: local, equipamentos, dias" → "Como você treina";
 | --- | --- | --- | --- |
 | 1 | "O Boora acompanha seu treino, sua comida e sua água, com a Dani do lado. Leva uns 2 minutos." | "Começar" | "Já tenho conta" |
 | 2 | "Quando você nasceu?" | "Continuar" | — |
-| 2 (menos de 14) | "O Boora é para quem tem 14 anos ou mais. Nada do que você escreveu foi guardado." | — | — |
+| 2 (menos de 14) | "O Boora é para quem tem 14 anos ou mais. Nada do que você escreveu foi guardado." | — | "Corrigir a data" |
 | 3 | "Para calcular suas metas e conversar com você, o Boora usa dados de saúde: corpo, comida e treino. Eles ficam no servidor do Boora e vão à OpenAI (fora do Brasil) para a Dani responder. Você vê, corrige e apaga tudo quando quiser." Caixa: "Concordo com o uso dos meus dados de saúde para isso" | "Continuar" | "Ler o texto completo" |
 | 3 (14 a 17) | Igual, mais: "Como você tem menos de 18, vamos avisar um responsável." | "Continuar" | — |
 | 4 | "Qual nome a Dani usa com você?" | "Continuar" | — |
 | 5 | "O que você quer agora?" "Ser mais saudável", "Perder gordura" (só 18 ou mais), "Ganhar massa", "Correr ou pedalar melhor", "Manter como estou" | (escolher avança) | — |
 | 6 | "O que você faz ou quer fazer?" "Musculação", "Corrida", "Caminhada", "Bike" | "Continuar" | — |
-| 7 | "Como você está hoje?" "Começando", "Voltando depois de um tempo", "Já treino" | (escolher avança) | — |
-| 8 | "Quantos dias por semana dá para treinar?" 1 a 7 | (escolher avança) | — |
-| 9 | "Sobre o seu corpo." "Sexo para os cálculos" (com "Prefiro não dizer"), "Altura (cm)", "Peso (kg)" | "Continuar" | "Não sei meu peso agora" |
-| 10 | "Fora do treino, seu dia é…" "Mais sentado", "Mais em pé", "Trabalho braçal" | (escolher avança) | — |
-| 11 | "Alguma destas vale para você?" (a lista da triagem) | "Continuar" | "Nenhuma destas" |
-| 11 (cuidado) | Mensagem fixa da seção 7.2 | "Já tenho liberação" | "Ainda não" |
-| 12 | "Sua primeira semana." O gasto ("~2.300 kcal por dia, pela sua altura, peso, idade e rotina"), as metas e os treinos | "Gostei, vamos" | "Mudar um número" |
-| 13 | "Para guardar o que você fez, qual é o seu e-mail?" | "Mandar código" | — |
-| 14 | "Mandamos um código de 6 números para ana@exemplo.com." | (avança no 6º número) | "Reenviar código" (depois de 30 s), "Trocar e-mail" |
-| 15 (14 a 17) | "Qual é o e-mail do seu responsável? A lei pede que um adulto acompanhe sua conta." | "Mandar convite" | — |
+| 7 | "Como você está em cada uma?" Para cada modalidade marcada: "Começando", "Voltando depois de um tempo", "Já treino". Para corrida: "Qual foi a maior corrida do último mês?" "Nenhuma", "Até 3 km", "3 a 5 km", "5 a 10 km", "10 a 21 km", "Mais de 21 km". Para bike, em tempo: "Nenhum", "Até 30 min", "30 min a 1 h", "1 a 2 h", "2 a 3 h", "Mais de 3 h" | (escolher tudo avança) | — |
+| 8 (com musculação) | "Onde você treina?" "Academia completa", "Academia pequena", "Em casa", "Ao ar livre" | (escolher avança) | — |
+| 9 | "Quantos dias por semana dá para treinar?" 1 a 7 | (escolher avança) | — |
+| 10 | "Sobre o seu corpo." "Sexo para os cálculos" (com "Prefiro não dizer"), "Altura (cm)", "Peso (kg)" | "Continuar" | "Não sei meu peso agora" |
+| 11 | "Fora do treino, seu dia é…" "Mais sentado", "Mais em pé", "Trabalho braçal" | (escolher avança) | — |
+| 12 | "Alguma destas vale para você?" (a triagem própria: dor no peito; tontura ou desmaio; problema no coração; pressão alta sem controle; um médico já disse para evitar exercício; problema nos ossos ou nas articulações que piora com exercício; outra doença crônica; remédio para doença crônica; doença renal; e, com sexo feminino ou "prefiro não dizer", grávida, amamentando ou no pós-parto) | "Nenhuma destas" (vira "Continuar" com alguma marcada) | — |
+| 12 (cuidado) | Mensagem fixa da seção 7.2 | "Já tenho liberação" | "Ainda não" |
+| 13 (só "perder gordura") | "Antes de calcular o seu déficit." "Usa insulina para diabetes?", "Usa remédio para emagrecer?", "Já teve ou trata transtorno alimentar?", cada uma com "Sim", "Não" e "Prefiro não dizer" | "Nenhuma destas" (vira "Continuar" com alguma resposta) | — |
+| 13 (algum sim) | A mensagem fixa do caso (7.7, 7.9 ou 7.4) no lugar do número de déficit | "Continuar" | — |
+| 14 | "Sua primeira semana." O gasto ("~2.000 kcal por dia, pela sua altura, peso, idade e rotina"), as metas e os treinos. De 14 a 17 (e para quem contou transtorno alimentar), sem calorias: proteína, refeições e água | "Gostei, vamos" | "Mudar um número" |
+| 15 | "Para guardar o que você fez, qual é o seu e-mail?" | "Mandar código" | — |
+| 16 | "Mandamos um código de 6 números para ana@exemplo.com." | (avança no 6º número) | "Reenviar código" (depois de 30 s), "Trocar e-mail" |
+| 17 (14 a 17) | "Qual é o e-mail do seu responsável? A lei pede que um adulto acompanhe sua conta." | "Mandar convite" | — |
 
 **Passo 4:** o nome de trabalho, "Como quer ser chamado?", tem gênero. O definitivo, "Qual nome a Dani usa com você?",
 não tem e já apresenta a Dani.
@@ -305,7 +308,7 @@ Molde: **o que vai aparecer aqui + como começar.** Sem "Nada por aqui" sozinho,
 | --- | --- |
 | Foto da refeição | "Olhando a foto…" |
 | Código de barras | "Buscando o produto…" |
-| Proposta inicial (passo 12) | "Montando sua primeira semana…" |
+| Proposta inicial (passo 14) | "Montando sua primeira semana…" |
 | A Dani escrevendo | "A Dani está escrevendo…" |
 | Mandando o código | "Mandando o código…" |
 | Abrindo o pagamento | "Abrindo a página de pagamento…" |
@@ -374,7 +377,7 @@ antes de tudo.
   água continuam normais." · "Já passei por um médico"
 - **O que muda:** `alerta_seguranca`; treino bloqueado até a confirmação.
 
-### 7.2 Triagem com alguma situação marcada (passo 11)
+### 7.2 Triagem com alguma situação marcada (passo 12)
 
 - **Título:** Antes, fale com um médico
 - **Texto:** "Pelo que você marcou, o mais seguro é ter a liberação de um médico antes de começar a treinar. Enquanto
@@ -486,8 +489,6 @@ física."
 
 ## Questões abertas para o Jean
 
-1. **Q-080 Emoji.** A sugestão é **sem emoji** nos textos fixos e na fala da Dani: o leitor de tela lê o nome do emoji,
-   e o visual calmo da direção A não pede. Se o Jean quiser, a Dani pode usar um, no máximo, quando a pessoa usar
-   primeiro.
+1. ~~Q-080 Emoji~~ → sem emoji, nunca (DEC-050).
 2. **Revisar as mensagens de segurança (seção 7).** É a tarefa jurídica Q-016: quem escreve e revisa. Os rascunhos
    estão prontos para essa revisão.

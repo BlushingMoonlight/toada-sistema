@@ -3,8 +3,7 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-071**. A **DEC-050** ("sem emoji, nunca") está reservada: ela entra com o PR #29, pausado
-pela frente profissional.
+Próximo número livre: **DEC-071**.
 
 ## DEC-070 — Rabdomiólise é sinal de emergência
 
@@ -286,6 +285,12 @@ as regras com os números, as fontes, `estado` (rascunho, em revisão, aprovado)
   sal, alertas, mensagens fixas (DEC-011) e todas as regras de 14 a 17 (DEC-012). Um protocolo nunca passa por cima
   deles.
 - A parte jurídica (termos, política, avisos legais, `regulacao.md`) não muda por causa da frente (DEC-036).
+
+## DEC-050 — Sem emoji, nunca
+
+19/11/2026. Responde a Q-080 (resposta do Jean, registrada pelo revisor no PR #28). O Boora não usa emoji: nem nos
+textos fixos, nem na fala da Dani, nem nos avisos, **mesmo quando a pessoa usar emoji**. O `verificar_design.mjs`
+bloqueia emoji nos textos das telas (`docs/design/voz.md`, seção 2). Decisão do Jean.
 
 ## DEC-049 — A voz e os textos do Boora (Fase 2, etapa 3)
 

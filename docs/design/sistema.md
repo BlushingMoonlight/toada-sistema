@@ -136,6 +136,7 @@ A página `prototipo/componentes/` mostra cada um em todos os estados:
 | Vazio, carregando, erro | `.vazio`, `.esqueleto`, `.falhou` | Toda lista e tela de dados |
 | Confirmação de nível 2 | `.veu` e `.folha` | Cancelar, mudar meta, excluir |
 | Seções | `.secoes` (barra ou trilho) | Toda tela de primeiro nível |
+| Telas de passo | `.tela--passo`, `.acao-fixa--sozinha`, `.passo` (a barra de passos), `.opcao--texto`, `.opcoes--grade`, `.campo__entrada--codigo`, `.detalhe`, `.rascunho` | O começo e outras sequências, sem a barra das seções |
 
 ## 11. O verificador
 
@@ -149,7 +150,8 @@ A página `prototipo/componentes/` mostra cada um em todos os estados:
 7. dia da semana escrito à mão ou errado;
 8. palavra proibida (`regulacao.md`, seção 8): "personal trainer", "treinador", "dieta", "prescrição", "plano alimentar", "cardápio", "nutricionista virtual", "garantido", "antes e depois", promessa de resultado e fala do corpo como defeito; e, da
    voz ([voz.md](voz.md)), "personal", culpa ("você falhou", "perdeu a sequência") e gênero para a pessoa ("bem-vindo",
-   "cansado(a)").
+   "cansado(a)");
+9. emoji no texto das telas (DEC-050).
 
 Fica de fora `prototipo/direcoes/`, o registro da etapa 1 com as direções não escolhidas.
 
