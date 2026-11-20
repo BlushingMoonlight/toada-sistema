@@ -52,6 +52,7 @@ flowchart TD
     AS["Segurança das pessoas<br/>(só números)"]
     AT["Textos fixos"]
     AR["Protocolos<br/>(DEC-051)"]
+    AG["Relógios<br/>(Polar e Zepp)"]
     AY["Sistema"]
 
     AH --- AP
@@ -61,6 +62,7 @@ flowchart TD
     AH --- AS
     AH --- AT
     AH --- AR
+    AH --- AG
     AH --- AY
 
     AP --> AP2["Ficha da pessoa"]
@@ -69,6 +71,7 @@ flowchart TD
     AF --> AF2["Falha"]
     AT --> AT2["Texto e versões"]
     AR --> AR2["Protocolo<br/>(texto, versões e Amostras)"]
+    AG --> AG2["Um fabricante<br/>(Polar ou Zepp)"]
     AY --> AY2["Entrada e aparelhos"]
     AY --> AY3["Chaves<br/>(com o Modo profissional, DEC-052)"]
 ```
@@ -83,7 +86,8 @@ flowchart TD
   2. **as rotinas:** a última cópia diária do n8n e a última rodada de cada rotina (assinatura, avisos, ajuste da semana,
      custo de IA, limpeza), com destaque quando uma atrasa **mais de 26 horas**;
   3. o que espera o Jean: falhas abertas (DEC-018), atrasos de pagamento de hoje, versão de texto fixo esperando
-     publicação, protocolo com a revisão anual vencendo nos próximos 30 dias (DEC-058);
+     publicação, protocolo com a revisão anual vencendo nos próximos 30 dias (DEC-058), um relógio com problema (o
+     webhook da Polar desligado, entregas falhando, o limite de uso perto do fim; seção "Relógios");
   4. os números do dia: pessoas ativas na semana, em teste, assinantes (mensal e anual), pausadas;
   5. o mês: receita, testes que viraram assinatura, cancelamentos, **custo de IA e a porcentagem dele sobre a
      receita**;
@@ -152,7 +156,8 @@ flowchart TD
 - **O que mostra:** por semana, quantos alertas de cada tipo ([ia.md](ia.md), seção 7): dor no peito, triagem com
   cuidado, lesão, sinais de transtorno alimentar, gravidez, adolescente pedindo perda de peso, palavras de risco e os
   sinais novos da frente profissional: energia disponível baixa (DEC-055), valor crítico de exame (DEC-065, entrega 4),
-  suplemento acima do teto (DEC-056) e IMC por idade abaixo do corte, de 14 a 17 (DEC-066). Quantos estão ativos. **Sem nome, sem e-mail, sem conteúdo.** Números abaixo de 5 aparecem como "menos de 5", para
+  suplemento acima do teto (DEC-056) e IMC por idade abaixo do corte, de 14 a 17 (DEC-066); e, com os relógios, os
+  padrões de risco (SpO2 baixa repetida, FC de repouso alta, ritmo irregular indicado pelo relógio, DEC-082). Quantos estão ativos. **Sem nome, sem e-mail, sem conteúdo.** Números abaixo de 5 aparecem como "menos de 5", para
   ninguém ser identificado.
 
 ### Textos fixos — 1 toque
@@ -195,6 +200,28 @@ flowchart TD
 - **Dados:** `protocolo`, `trecho_protocolo` e `amostra_plano`, gravados pelos workflows 04 e 78
   ([arquitetura.md](arquitetura.md)).
 
+### Relógios — 1 toque (DEC-084, DEC-086)
+
+- **Para que serve:** saber se a Polar e a Zepp estão entregando, sem ver o dado de ninguém.
+- **Ação principal:** abrir o fabricante com problema (ou a Polar, se tudo estiver bem).
+- **O que mostra, por fabricante** (a Polar desde a entrega 3; a Zepp só na entrega 6):
+  1. **o estado da ligação:** o cliente da API ativo; na Polar, o webhook ativo ou desligado (ela desliga sozinha
+     depois de 7 dias de falha) e a última entrega recebida;
+  2. **as entregas:** quantas chegaram nas últimas 24 horas e na semana, quantas falharam e por quê (assinatura
+     errada, token vencido, erro do fabricante), quantas a conferência diária (49) achou que o webhook perdeu;
+  3. **o limite de uso:** o uso e o limite da Polar nos últimos 15 minutos e 24 horas, que crescem com o número de
+     pessoas conectadas (500 + 20 por pessoa a cada 15 minutos; 5.000 + 100 por pessoa a cada 24 horas);
+  4. **as conexões, em número:** pessoas conectadas, novas na semana, desconectadas na semana (e quantas escolheram
+     apagar os dados), autorizações que vencem nos próximos 30 dias;
+  5. **os pedidos de desconexão** que ainda não foram até o fim (a revogação no fabricante falhou): é o que o acordo
+     da Polar mais cobra (seção 3.3).
+- **Um fabricante (2 toques):**
+  - o histórico das entregas e das falhas;
+  - "Religar o webhook" (nível 1, com registro), quando a Polar o desligou;
+  - "Tentar de novo as desconexões pendentes" (nível 1).
+- **Nunca:** nome, e-mail, token, treino, sono, ECG ou qualquer dado de saúde. Números abaixo de 5 aparecem como "menos
+  de 5". As falhas dos workflows 43 e 45 a 49 também aparecem em Falhas (DEC-018).
+
 ### Sistema — 1 toque
 
 - **Entrada e aparelhos (2 toques):** os aparelhos lembrados, as sessões, "Sair de todos" e o registro.
@@ -227,6 +254,8 @@ flowchart TD
 | Ver em que estado está um protocolo | 1 (Protocolos) |
 | Ver as Amostras de um protocolo | 2 (Protocolos, o protocolo) |
 | Ligar ou desligar o Modo profissional | 5 (Sistema, Chaves, a chave, digitar o nome, confirmar) |
+| Ver se a Polar está entregando | 0 (um problema aparece no Hoje); 1 para os números (Relógios) |
+| Religar o webhook da Polar | 3 (Relógios, Polar, "Religar o webhook") |
 
 ## O que roda por trás
 
@@ -241,6 +270,8 @@ Detalhe em [arquitetura.md](arquitetura.md) (faixa 70–79, DEC-030):
   (DEC-067).
 - **04 - Sistema - Publicar conhecimento:** grava os protocolos de `conhecimento/` no banco, no Merge (DEC-051).
 - **01 - Sistema - Falhas:** grava cada falha só com o tipo do erro; a área do administrador lê dali.
+- **43, 45 a 49 - Treino - Relógios:** a conexão, o webhook da Polar, a Zepp, a regra que junta, a análise e a
+  conferência diária; a área lê só os números deles (entregas, falhas, limite de uso, conexões).
 
 ## Questões abertas para o Jean
 
