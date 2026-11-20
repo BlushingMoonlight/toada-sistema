@@ -34,7 +34,7 @@ novos e só aparecem em certos casos.
 | 3 (3) | O consentimento essencial, em poucas linhas: o Boora usa dados de saúde (corpo, comida, treino) para calcular metas e para a IA conversar; quem recebe os dados (o servidor do Boora e o provedor de IA, a OpenAI, fora do Brasil; DEC-016); a pessoa vê, corrige e apaga tudo; o texto completo a um toque. Uma caixa, **desmarcada**, para essa finalidade só | Marca a caixa, "Continuar" | `consentimentos` (saúde) | 2 |
 | 4 (4) | Como quer ser chamado. O nome fica aqui (DEC-061, Q-104): custa pouco e faz a Dani soar pessoal desde a proposta | Escreve, "Continuar" | `nome` | 2 |
 | 5 (5) | O que quer agora: ser mais saudável, perder gordura (só para 18 ou mais), ganhar massa, melhorar na corrida ou na bike, manter | Escolhe um | `objetivo` | 1 |
-| 6 (6) | O que faz ou quer fazer: musculação, corrida, caminhada, bike (mais de um) | Marca, "Continuar" | `modalidades` | 2 |
+| 6 (6) | O que faz ou quer fazer: musculação, corrida, caminhada, bike (mais de um) | Marca, "Continuar" | `modalidades` | 1 por modalidade marcada, +1 ("Continuar") |
 | 7 (7, muda) | **Experiência por modalidade** (DEC-061, Q-100), na mesma tela: para cada modalidade marcada no passo 6, uma escolha (começando, voltando depois de um tempo, já treino). Para corrida e para bike, junto, o **maior treino recente** (Q-099 e Q-101), por faixa: corrida: nenhum; até 3 km ou 15 min; 3 a 5 km; 5 a 10 km; 10 a 21 km; mais de 21 km. Bike, em tempo: nenhum; até 30 min; 30 min a 1 h; 1 a 2 h; 2 a 3 h; mais de 3 h. **Escolher tudo avança** | Uma escolha por modalidade e uma faixa por corrida ou bike | `experiencia` (por modalidade), `maior_treino_recente` | 1 por modalidade marcada, +1 com corrida, +1 com bike |
 | 8 (novo) | **Onde treina** (DEC-061, Q-098), **só para quem marcou musculação**: academia completa, academia pequena, em casa, ao ar livre | Escolhe um | `local_treino` | 1 (0 sem musculação) |
 | 9 (8) | Quantos dias por semana dá para treinar (de 1 a 7) | Escolhe um | `dias_treino` | 1 |
@@ -83,12 +83,16 @@ mandar fotos à IA, receber avisos, conectar uma integração. Recusar um deles 
 | --- | --- | --- | --- |
 | **Caminho mais curto** (18 ou mais, só musculação, sem "perder gordura", triagem "nenhuma") | 22 | **23** | +1 onde treina |
 | Só caminhada (18 ou mais, sem "perder gordura") | 22 | 22 | Nada: caminhada não tem maior treino recente nem onde treina |
-| **A Ana** (32 anos, perder gordura, musculação e corrida; [jornadas.md](jornadas.md)) | 22 | **26** | +1 a segunda modalidade na experiência, +1 a maior corrida recente, +1 onde treina, +1 antes do déficit ("Nenhuma destas") |
+| **A Ana** (32 anos, perder gordura, musculação e corrida; [jornadas.md](jornadas.md)) | 23 | **27** | +1 a segunda modalidade na experiência, +1 a maior corrida recente, +1 onde treina, +1 antes do déficit ("Nenhuma destas") |
 | **14 a 17**, só musculação | 24 | **25** | +1 onde treina (o passo 13 não existe nessa faixa) |
-| **14 a 17**, o Lucas (15, ganhar massa, musculação e corrida) | 24 | **27** | +1 a segunda modalidade, +1 a maior corrida recente, +1 onde treina |
+| **14 a 17**, o Lucas (15, ganhar massa, musculação e corrida) | 25 | **28** | +1 a segunda modalidade, +1 a maior corrida recente, +1 onde treina |
+
+**Correção de conta (20/11/2026, etapa 3):** marcar duas modalidades no passo 6 custa 2 toques, mais o "Continuar".
+A conta antiga da Ana e do Lucas contava o passo 6 como 2 toques; tocando no protótipo, são 3. Por isso a Ana fica com
+27 (antes, 23) e o Lucas com 28 (antes, 25). O fluxo não mudou.
 
 Tempo: cerca de 2 minutos no caminho mais curto e **cerca de 2 minutos e meio** no caminho da Ana. De 14 a 17, de 25 a
-27 toques, com o e-mail do responsável (24 com só caminhada).
+28 toques, com o e-mail do responsável (24 com só caminhada).
 
 ### A triagem própria (passo 12, DEC-061)
 
@@ -108,7 +112,7 @@ As situações, nesta ordem:
 7. **(novo, DEC-061)** Outra doença crônica diagnosticada.
 8. **(novo, DEC-061)** Remédio para doença crônica.
 9. **(novo, DEC-068)** Doença renal (para a meta de proteína e de água do passo 14).
-9. Só se `sexo_calculo` for feminino ou "prefiro não dizer": grávida, amamentando ou no pós-parto (`gestacao`).
+10. Só se `sexo_calculo` for feminino ou "prefiro não dizer": grávida, amamentando ou no pós-parto (`gestacao`).
 
 "Nenhuma destas" segue para o passo 13 (se o objetivo for "perder gordura") ou para o 14.
 
@@ -130,7 +134,7 @@ As situações, nesta ordem:
 Só aparece para quem escolheu "perder gordura" no passo 5, e por isso nunca de 14 a 17. As três perguntas, sim ou não,
 cada uma com "Prefiro não dizer":
 
-1. Tem diabetes e usa insulina, ou tem doença renal?
+1. Tem diabetes e usa insulina? (a doença renal é perguntada na triagem, passo 12, DEC-068)
 2. Usa remédio para emagrecer?
 3. Já teve ou trata transtorno alimentar? (uma pergunta só; o SCOFF não entra aqui, só quando houver sinal na
    conversa, DEC-061, Q-097)

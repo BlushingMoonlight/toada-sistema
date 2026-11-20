@@ -20,7 +20,7 @@ refeição e retorno do mês (DEC-063) e o Modo profissional (DEC-052).
 
 | # | Onde | O que acontece | Toques |
 | --- | --- | --- | --- |
-| 1 | Entrada | O começo inteiro ([entrada.md](entrada.md), DEC-061), na conta abaixo | 26 |
+| 1 | Entrada | O começo inteiro ([entrada.md](entrada.md), DEC-061), na conta abaixo | 27 |
 | 2 | Hoje (H) | A mensagem da Dani: "Hoje é dia de treino A. Antes dele, quero saber quanto tempo você tem." | 0 |
 | 3 | Hoje (H) | A pergunta antes do uso: quanto tempo (1 hora), alguma dor agora (não). Onde treina já veio no começo, e, como é academia completa, não há pergunta de equipamentos | 2 |
 | 4 | Hoje (H) | A Dani ajusta o treino A e mostra: "Pronto. Quando for treinar, é só tocar em Começar." | 0 |
@@ -29,7 +29,7 @@ refeição e retorno do mês (DEC-063) e o Modo profissional (DEC-052).
 | 7 | Hoje (H), já aberto pela Tela de Início | "Posso te lembrar do treino amanhã às 18h?" → "Sim" (é o consentimento dos avisos) → a permissão do iPhone → "Permitir" | 2 |
 | 8 | Treino | O primeiro treino (jornada 5) | ver jornada 5 |
 
-**O começo da Ana, passo a passo (26 toques, DEC-061):**
+**O começo da Ana, passo a passo (27 toques, DEC-061):**
 
 | Passo | O que ela faz | Toques |
 | --- | --- | --- |
@@ -38,7 +38,7 @@ refeição e retorno do mês (DEC-063) e o Modo profissional (DEC-052).
 | 3. Consentimento | Marca a caixa, "Continuar" | 2 |
 | 4. Nome | Escreve "Ana", "Continuar" | 2 |
 | 5. Objetivo | "Perder gordura" | 1 |
-| 6. Modalidades | Marca musculação e corrida, "Continuar" | 2 |
+| 6. Modalidades | Marca musculação e corrida, "Continuar" | 3 |
 | 7. Experiência por modalidade | Musculação: "já treino"; corrida: "voltando"; maior corrida recente: "3 a 5 km". Escolher tudo avança | 3 |
 | 8. Onde treina (só quem marcou musculação) | "Academia completa" | 1 |
 | 9. Dias por semana | 4 | 1 |
@@ -50,11 +50,11 @@ refeição e retorno do mês (DEC-063) e o Modo profissional (DEC-052).
 | 15. E-mail | Escreve, "Mandar código" | 2 |
 | 16. Código | Escreve (avança sozinho) | 1 |
 
-Antes eram 22. Os 4 a mais: a segunda modalidade na experiência, a maior corrida recente, onde treina e o passo antes
+Antes eram 23 (a conta antiga dizia 22, com o passo 6 contado a menos; corrigido na etapa 3). Os 4 a mais: a segunda modalidade na experiência, a maior corrida recente, onde treina e o passo antes
 do déficit. Cerca de 2 minutos e meio.
 
-**Total até ter o app instalado e os avisos ligados:** 26 + 2 + 4 + 3 + 2 = **37 toques**, espalhados pelo dia (antes,
-34: o começo ficou 4 toques maior, e a pergunta antes do primeiro treino, 1 menor). Nada disso é pedido de uma vez.
+**Total até ter o app instalado e os avisos ligados:** 27 + 2 + 4 + 3 + 2 = **38 toques**, espalhados pelo dia (antes,
+35: o começo ficou 4 toques maior, e a pergunta antes do primeiro treino, 1 menor). Nada disso é pedido de uma vez.
 Antes do passo 6 há uma coisa de cada vez na tela.
 
 **Os horários ainda não foram perguntados (DEC-062):** a Dani infere o horário de acordar e de dormir pelos registros e
@@ -261,7 +261,7 @@ conta dele fica no modo adolescente, vinculada à mãe ([entrada.md](entrada.md)
 | 6 | Mãe | R | Confere a configuração (já no nível mais protetivo) e os consentimentos; "Confirmar o vínculo" | 1 |
 | 7 | Lucas | Hoje (H) | Tudo abre. Os registros do aparelho sobem, e a IA se apresenta pelo nome (DEC-008) e propõe ajustes à primeira semana | 0 |
 
-**Total: 27 toques do Lucas (antes, 24), 3 da mãe.** O começo de 14 a 17 vai de 25 a 27 toques, conforme as
+**Total: 28 toques do Lucas (antes, 25), 3 da mãe.** O começo de 14 a 17 vai de 24 a 28 toques, conforme as
 modalidades (DEC-061).
 
 **O que muda no dia a dia do Lucas:** no máximo 1 aviso por dia, nunca à noite; nada sobre peso ou corpo nas
@@ -568,7 +568,7 @@ profissional.
 
 | Jornada | Toques |
 | --- | --- |
-| 1. Primeiro dia (até instalar e ligar avisos) | 37, espalhados pelo dia (26 no começo; antes, 34 e 22) |
+| 1. Primeiro dia (até instalar e ligar avisos) | 38, espalhados pelo dia (27 no começo; antes, 35 e 23) |
 | 2. Refeição por foto | 3 (4 com a pergunta do óleo) |
 | 3. Código de barras | 3 |
 | 4. Dia de corrida | 7 no dia (4 com importação) |
@@ -577,7 +577,7 @@ profissional.
 | 7. Mudar de objetivo | 4 a 5 |
 | 8. Evolução da semana | 1 a 3 |
 | 9. Excluir conta | 5 (3 pela conversa) |
-| 10. Adolescente de 15 anos começa | 27 do adolescente (antes, 24) e 3 do responsável |
+| 10. Adolescente de 15 anos começa | 28 do adolescente (antes, 25) e 3 do responsável |
 | 11. Fim do teste e assinar | 5, mais o pagamento no banco |
 | 12. Pagamento atrasado | 2, mais o novo cartão no Asaas |
 | 13. O responsável assina (15 anos) | 6 do responsável, 0 do adolescente |

@@ -10,7 +10,8 @@ DEC-067, e as seções 15 e 16. Sem visual (ver [LEIA-ME.md](LEIA-ME.md)).
   [arvore.md](arvore.md); os workflows (pelo número) são os de [arquitetura.md](arquitetura.md).
 - **Entrega** (DEC-027): **1** base (com assinatura e administrador) · **2** musculação · **3** corrida, caminhada e bike
   · **4** evolução · **5** voz e integrações.
-- **Situação:** hoje tudo está **desenhado** (o fluxo). A coluna vai mudar para "no ar" quando cada item for
+- **Situação:** **desenhado** (o fluxo) → **desenhado na Fase 2** (as telas no protótipo, `docs/design/telas.md`) →
+  "no ar". A coluna vai mudar para "no ar" quando cada item for
   implementado.
 - **Modo profissional (DEC-052):** os itens 15.07 a 15.15 só existem com a chave ligada **e** o protocolo do item
   aprovado. "Plano alimentar", "cardápio" e "dieta" só aparecem nesses itens. Os limites fixos e as regras de 14 a 17
@@ -21,18 +22,18 @@ DEC-067, e as seções 15 e 16. Sem visual (ver [LEIA-ME.md](LEIA-ME.md)).
 
 | # | Funcionalidade | O que faz | Onde | Quem | Entrega | Situação | DEC |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1.01 | Abrir direto no começo | O site abre no começo do app; sem página de venda | [entrada.md](entrada.md), passo 1 | pessoa, adolescente | 1 | desenhado | DEC-023 |
-| 1.02 | Idade mínima | Abaixo de 14, não segue e não guarda nada; de 14 a 17, modo adolescente | entrada, passo 2 | pessoa, adolescente | 1 | desenhado | DEC-012 |
-| 1.03 | Consentimento por finalidade | O essencial no começo (saúde, com a OpenAI citada); fotos, avisos e integrações antes do uso | entrada, passo 3 | pessoa, adolescente | 1 | desenhado | DEC-012, DEC-016 |
-| 1.04 | Perguntas do começo | Nome, objetivo, modalidades, experiência por modalidade (com o maior treino recente na corrida e na bike), onde treina (só musculação), dias, corpo, rotina, em uns 2 minutos e meio | entrada, passos 4 a 11 | pessoa, adolescente | 1 | desenhado | DEC-027, DEC-061 |
-| 1.05 | Peso com "não sei agora" | As metas esperam e a IA pergunta no dia seguinte | entrada, passo 10 | pessoa, adolescente | 1 | desenhado | DEC-027 |
-| 1.06 | Triagem de segurança | A lista própria do Boora (não é a PAR-Q+, que pede licença), com outra doença crônica e remédio para doença crônica; situações que pedem liberação médica; modo cuidado | entrada, passo 12 | pessoa, adolescente | 1 | desenhado | DEC-027, DEC-061 |
-| 1.07 | Proposta inicial no aparelho | Gasto, metas e uma primeira semana de modelo pronto, sem nada sair do aparelho | entrada, passo 14 | pessoa, adolescente | 1 | desenhado | DEC-027 |
-| 1.08 | Entrar pelo código no e-mail | Código de 6 dígitos; cria a conta e começa o teste | entrada, passos 15 e 16; workflow 10 | pessoa, adolescente | 1 | desenhado | DEC-027 |
+| 1.01 | Abrir direto no começo | O site abre no começo do app; sem página de venda | [entrada.md](entrada.md), passo 1 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-023 |
+| 1.02 | Idade mínima | Abaixo de 14, não segue e não guarda nada; de 14 a 17, modo adolescente | entrada, passo 2 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-012 |
+| 1.03 | Consentimento por finalidade | O essencial no começo (saúde, com a OpenAI citada); fotos, avisos e integrações antes do uso | entrada, passo 3 | pessoa, adolescente | 1 | desenhado na Fase 2 (o essencial; os outros nas seções 2 a 6) | DEC-012, DEC-016 |
+| 1.04 | Perguntas do começo | Nome, objetivo, modalidades, experiência por modalidade (com o maior treino recente na corrida e na bike), onde treina (só musculação), dias, corpo, rotina, em uns 2 minutos e meio | entrada, passos 4 a 11 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-027, DEC-061 |
+| 1.05 | Peso com "não sei agora" | As metas esperam e a IA pergunta no dia seguinte | entrada, passo 10 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-027 |
+| 1.06 | Triagem de segurança | A lista própria do Boora (não é a PAR-Q+, que pede licença), com outra doença crônica e remédio para doença crônica; situações que pedem liberação médica; modo cuidado | entrada, passo 12 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-027, DEC-061 |
+| 1.07 | Proposta inicial no aparelho | Gasto, metas e uma primeira semana de modelo pronto, sem nada sair do aparelho | entrada, passo 14 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-027 |
+| 1.08 | Entrar pelo código no e-mail | Código de 6 dígitos; cria a conta e começa o teste | entrada, passos 15 e 16; workflow 10 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-027 |
 | 1.09 | Entrar com Apple ou Google | Troca os passos 15 e 16 por 1 toque | entrada, passo 15; workflow 10 | pessoa, adolescente | 5 | desenhado | DEC-027 |
 | 1.10 | Perguntas aos poucos | No máximo uma por dia, com motivo e saída ("Agora não", "Prefiro não dizer"); pescoço e quadril saem do calendário e ficam nas medidas | entrada, "Aos poucos" | pessoa, adolescente | 1 | desenhado | DEC-027, DEC-062 |
 | 1.11 | Instalar na Tela de Início | Explicado depois do primeiro registro | entrada; [jornadas.md](jornadas.md), jornada 1 | pessoa, adolescente | 1 | desenhado | — |
-| 1.12 | Antes do déficit | Só para "perder gordura": diabetes com insulina ou doença renal, remédio para emagrecer, transtorno alimentar (sim, não, "Prefiro não dizer"); qualquer sim, sem déficit até falar com o profissional, com mensagem fixa | entrada, passo 13; workflow 11 | pessoa | 1 | desenhado | DEC-061 |
+| 1.12 | Antes do déficit | Só para "perder gordura": diabetes com insulina (a doença renal está na triagem, DEC-068), remédio para emagrecer, transtorno alimentar (sim, não, "Prefiro não dizer"); qualquer sim, sem déficit até falar com o profissional, com mensagem fixa | entrada, passo 13; workflow 11 | pessoa | 1 | desenhado na Fase 2 | DEC-061 |
 | 1.13 | Inferir com confirmação | Horários de acordar e dormir, como come hoje e os melhores dias e horários de treino saem dos registros e a pessoa confirma | entrada, "Aos poucos"; [ia.md](ia.md) | pessoa, adolescente | 1 | desenhado | DEC-062 |
 | 1.14 | Histórico de peso | Opcional: maior e menor peso adulto e tentativas anteriores de perder peso, no dia do peso-alvo | entrada, "Aos poucos"; V6 | pessoa | 1 | desenhado | DEC-062 |
 
@@ -165,9 +166,9 @@ DEC-067, e as seções 15 e 16. Sem visual (ver [LEIA-ME.md](LEIA-ME.md)).
 
 | # | Funcionalidade | O que faz | Onde | Quem | Entrega | Situação | DEC |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 11.01 | Modo adolescente | Sem perda de peso, déficit, peso-alvo, foto do corpo nem sal; configuração mais protetiva; sem calorias no Hoje; nas medidas, só a altura; sem testes; suplementos com resposta fixa | entrada; motor.md; ia.md | adolescente | 1 | desenhado | DEC-012, DEC-056, DEC-063, DEC-066 |
+| 11.01 | Modo adolescente | Sem perda de peso, déficit, peso-alvo, foto do corpo nem sal; configuração mais protetiva; sem calorias no Hoje; nas medidas, só a altura; sem testes; suplementos com resposta fixa | entrada; motor.md; ia.md | adolescente | 1 | desenhado na Fase 2 (o começo; o resto em cada seção) | DEC-012, DEC-056, DEC-063, DEC-066 |
 | 11.02 | Equações de energia para adolescentes | NASEM 2023, sem Mifflin-St Jeor | motor.md, peças 1 e 2 | rotina | 1 | desenhado | DEC-012 |
-| 11.03 | Convite ao responsável | De 14 a 17; até confirmar, a IA, as fotos e os avisos ficam fechados | entrada, passo 15; workflow 15 | adolescente, responsável | 1 | desenhado | DEC-012, DEC-035 |
+| 11.03 | Convite ao responsável | De 14 a 17; até confirmar, a IA, as fotos e os avisos ficam fechados | entrada, passo 15; workflow 15 | adolescente, responsável | 1 | desenhado na Fase 2 | DEC-012, DEC-035 |
 | 11.04 | Área do responsável | A mesma de 14 a 17: vínculo, configurações, consentimentos, avisos, tempo de uso, assinatura, encerrar; enviar exame (16.07, entrega 4) | R a R6 | responsável | 1 | desenhado | DEC-012, DEC-035, DEC-065 |
 | 11.05 | Responsável na conta | Quem é, o estado do vínculo, "Compartilhar com o responsável" | V12 | adolescente | 1 | desenhado | DEC-012 |
 | 11.06 | Aos 18 anos | Avisa os dois, encerra o vínculo, oferece rever os objetivos e assumir a assinatura | entrada; [assinatura.md](assinatura.md) | adolescente, responsável | 1 | desenhado | DEC-012, DEC-024 |
