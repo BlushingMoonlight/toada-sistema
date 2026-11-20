@@ -1,0 +1,23 @@
+name: Verificar conhecimento
+
+# Confere a base técnica (conhecimento/) em todo PR que mexe nela: cabeçalhos, limites fixos, 14 a 17,
+# Modo profissional, assinaturas e exercícios (scripts/verificar_conhecimento.mjs, DEC-051).
+on:
+  pull_request:
+    paths:
+      - 'conhecimento/**'
+      - 'scripts/verificar_conhecimento.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/verificar_conhecimento.mjs
