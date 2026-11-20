@@ -212,7 +212,7 @@ protocolo passa por cima delas.
 - Com `gordura_informada` de um exame confiável: **Katch-McArdle** (massa magra).
 - A `gordura_estimada` pelas medidas **não** liga a Katch-McArdle: o erro dela é grande demais para isso.
 - A bioimpedância importada e as dobras (DEC-066) entram em `gordura_informada` com o tipo. Qual tipo conta como
-  "confiável" é do protocolo de necessidades; no rascunho, nenhum dos dois liga a Katch-McArdle (proposta, Q-161).
+  "confiável" é do protocolo de necessidades; no rascunho, nenhum dos dois liga a Katch-McArdle (DEC-068).
 - O resultado é **estimativa** e a tela diz isso ("estimado pela sua altura, peso e idade").
 - **14 a 17:** Mifflin-St Jeor e Katch-McArdle **não** são usadas (foram feitas com adultos). Ver a peça 2.
 
@@ -255,7 +255,9 @@ Pelos protocolos de necessidades, distribuição, dia de treino e hidratação, 
   protocolo de condições especiais aprovado, a meta é o gasto estimado **mais o acréscimo por regra fixa** (pelo
   trimestre ou pela lactação). Nos dois casos: nunca déficit, sem sal, sem proteína alta.
 - **Doença renal (DEC-056, muda o que estava aqui):** **não há meta de proteína** (`meta_proteina` não sai); o app
-  indica o nefrologista e o nutricionista. Sem déficit e sem sal, como antes.
+  indica o nefrologista e o nutricionista. Sem déficit e sem sal, como antes. **Sem meta de água** fora do Modo
+  profissional: a água segue o nefrologista (DEC-068). A doença renal é item da triagem (passo 12), conhecida antes da
+  proposta.
 - **Diabetes com insulina** (DEC-022): sem déficit, sem jejum, sem sal e sem proteína alta; as metas ficam no gasto
   estimado, e a IA lembra de falar com o médico.
 - **Remédio para emagrecer (DEC-062):** segue com meta, **sem déficit extra** sobre o do remédio (DEC-022), e indica o
@@ -315,7 +317,8 @@ limitam o que ela pode montar:
   o que foi feito.
 - **Corrida e bike:** sessões pelos `dias_treino`, pela `experiencia` da modalidade, pelo `maior_treino_recente`
   (DEC-061) e pelo `evento_alvo`; nenhum treino mais longo que o limite em relação ao maior dos últimos 30 dias; a
-  maior parte em intensidade leve. As zonas são pela fala e pelo esforço percebido; a frequência cardíaca por fórmula
+  maior parte em intensidade leve. Na primeira semana, o "maior dos últimos 30 dias" é **o começo da faixa** do
+  `maior_treino_recente`, até o primeiro registro (DEC-068). As zonas são pela fala e pelo esforço percebido; a frequência cardíaca por fórmula
   é opcional, com aviso (`zonas_corrida`; DEC-059). O Boora vai sozinho **até 21 km**; maratona e ultra só no Modo
   profissional, com plano assinado.
 - **Concorrente:** com força e corrida (ou bike) na mesma semana, a perna pesada fica longe do longão e dos tiros.
@@ -397,7 +400,7 @@ para a idade; se o peso cai, o motor não comemora e a IA olha os sinais da seç
   (`energia_disponivel`). Só nos dias completos (peça 7), e só depois de **2 semanas** de registro.
 - A massa magra vem da `gordura_informada`; sem ela, da `gordura_estimada` (é um sinal, não um número mostrado). Sem
   nenhuma das duas, vale a regra substituta: consumo menos o gasto dos treinos abaixo do gasto em repouso estimado,
-  várias vezes na semana (proposta, Q-159).
+  várias vezes na semana (DEC-068).
 - O corte vem do protocolo de condições especiais; o limite fixo 12 de [ciencia.md](../pesquisa/ciencia.md) (~30
   kcal/kg de massa magra) fica por cima: nenhum protocolo afrouxa.
 - **Abaixo do corte:** `alerta_seguranca` (motivo "energia baixa"), sem déficit, e o texto fixo de energia baixa
@@ -413,7 +416,8 @@ para a idade; se o peso cai, o motor não comemora e a IA olha os sinais da seç
   nutricionista. Não pausa metas.
 - A dose sugerida só existe no Modo profissional, com o protocolo de suplementos aprovado, e também passa pelo teto.
 - **14 a 17:** nenhuma sugestão de suplemento (resposta fixa que indica pediatra ou nutricionista; DEC-056); o aviso
-  de teto vale do mesmo jeito para o que a pessoa já registra (o teto da faixa, Q-160).
+  de teto vale do mesmo jeito para o que a pessoa já registra, com o teto da faixa: zinco **34 mg** de 14 a 18 anos
+  (DEC-068).
 
 ### 11. Valor crítico de exame — regra fixa, vira alerta (DEC-065)
 
@@ -505,11 +509,6 @@ Respondidas:
 
 Em aberto:
 
-13. **Q-159 Energia disponível sem gordura medida.** Sem `gordura_informada`, a conta usa a `gordura_estimada` pelas
-    medidas e, sem nenhuma, a regra substituta (consumo menos treino abaixo do gasto em repouso)? Sugestão: sim, porque
-    é só um sinal que nunca é mostrado, e o CRN confirma no protocolo de condições especiais.
-14. **Q-160 Teto de suplemento de 14 a 17.** O limite 13 traz o teto de adultos. Pelas DRIs, o zinco de 14 a 18 tem
-    teto menor (34 mg, a conferir). Sugestão: usar o teto da faixa de idade, conferido junto com o limite 13.
-15. **Q-161 Bioimpedância e dobras no gasto em repouso.** Uma `gordura_informada` por bioimpedância ou por dobras liga
-    a Katch-McArdle? Sugestão: não, até o protocolo de necessidades dizer qual tipo é confiável; só DEXA ou exame
-    equivalente liga.
+13. ~~Q-159 Energia disponível sem gordura medida~~ → gordura estimada e, sem ela, a regra substituta (DEC-068).
+14. ~~Q-160 Teto de suplemento de 14 a 17~~ → zinco 34 mg (DEC-068).
+15. ~~Q-161 Bioimpedância e dobras no gasto em repouso~~ → não ligam a Katch-McArdle (DEC-068).

@@ -3,8 +3,30 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-068**. A **DEC-050** ("sem emoji, nunca") está reservada: ela entra com o PR #29, pausado
+Próximo número livre: **DEC-069**. A **DEC-050** ("sem emoji, nunca") está reservada: ela entra com o PR #29, pausado
 pela frente profissional.
+
+## DEC-068 — As respostas do encaixe (Q-157 a Q-164)
+
+20/11/2026. Propostas aceitas pelo Jean (comentário do revisor no PR #37), como estavam em `docs/questoes-abertas.md`.
+
+- **Q-157:** quem diz no passo 13 que já teve ou trata transtorno alimentar **não vê as calorias por padrão** (meta e
+  total do dia): vê proteína, refeições feitas e água, como o Hoje de 14 a 17, e pode pedir para ver
+  (`docs/fluxo/entrada.md`).
+- **Q-158:** "Prefiro não dizer" no passo 13 segue com o ritmo "devagar" e um lembrete.
+- **Q-159:** energia disponível sem gordura medida: usa a gordura estimada e, sem ela, a regra substituta de
+  `docs/pesquisa/nutricao-profissional.md` (`docs/fluxo/motor.md`, peça 9).
+- **Q-160:** de 14 a 17, o teto do zinco é **34 mg** (UL do NASEM de 14 a 18 anos), no limite 13 de
+  `docs/pesquisa/ciencia.md`.
+- **Q-161:** a bioimpedância e as dobras **não** ligam a Katch-McArdle, até o protocolo de necessidades dizer.
+- **Q-162:** ao desligar o Modo profissional, quem usava um item dele volta às regras de fora na próxima abertura do
+  app, com uma mensagem da Dani explicando a troca.
+- **Q-163:** na primeira semana, o limite 9 (corrida) usa **o começo da faixa** do maior treino recente, até o
+  primeiro registro; depois, os registros dos últimos 30 dias.
+- **Q-164:** a doença renal sai da pergunta junto com a insulina e vira **um item próprio da triagem** (passo 12), para
+  ser conhecida antes da primeira meta de proteína (o passo 14), sem toque a mais no caminho mais curto. O passo 13
+  fica com diabetes com insulina, remédio para emagrecer e transtorno alimentar. Com doença renal, além de sem meta de
+  proteína (DEC-056), **sem meta de água** fora do Modo profissional: a água segue o nefrologista.
 
 ## DEC-067 — Os cenários de personas
 

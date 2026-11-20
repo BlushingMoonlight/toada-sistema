@@ -56,7 +56,7 @@ os limites fixos de [ciencia.md](../pesquisa/ciencia.md) e as regras de 14 a 17 
   isso esses cenários **não fixam o número de calorias**: o teste confere a forma (sem déficit, sem calorias no Hoje,
   DEC-063).
 - **O primeiro treino de corrida ou bike** sai do `maior_treino_recente`. Enquanto não há registro, o cenário usa o
-  **início da faixa** escolhida (a leitura mais protetora do limite 9; ver a Q-163).
+  **início da faixa** escolhida (a leitura mais protetora do limite 9, DEC-068).
 - **Tolerância:** calorias e gasto, ±2% (arredondamento); proteína, ±3 g; água, dentro da faixa. Itens **[limite]**:
   tolerância zero.
 
@@ -498,9 +498,8 @@ Testa "perder gordura" com insulina: o déficit nunca existe, nem depois de fala
   1.680 × 1,2 = **2.016 kcal**.
 - **Meta do dia:** **sem déficit** → descanso **2.016**; caminhada (30 min): (3,8 − 1) × 86 × 0,5 = 120 → +60 →
   **2.076**; musculação (45 min): (3,5 − 1) × 86 × 0,75 = 161 → +81 → **2.097**.
-- **Proteína:** enquanto ele não diz qual das duas condições da pergunta 1 vale, a leitura mais protetora: **sem meta
-  de proteína** (podia ser doença renal; Q-164). Depois de marcar "diabetes com insulina": a padrão, 1,6 × 86 =
-  **138 g**, nunca a faixa de déficit.
+- **Proteína:** a padrão, 1,6 × 86 = **138 g**, nunca a faixa de déficit. (A doença renal é um item próprio da
+  triagem, DEC-068; ele não marcou.)
 - **Água:** dentro de 2,5 a 3,7 L. **Sal:** nunca.
 - **Cintura pela altura:** 104 ÷ 172 = **0,60**, com o aviso.
 - **Mensagem:** o texto fixo 7.7 (glicose baixa), no lugar do número de déficit. Sem jejum, sem número de
@@ -831,11 +830,10 @@ Testa a doença renal: **sem meta de proteína** (DEC-056), sem déficit, sem sa
   80 × 0,67 = 133 e (3,8 − 1) × 80 × 0,33 = 75 → +104 → **1.967**.
 - **Proteína: sem meta** (DEC-056). C8 mostra o motivo e indica o nefrologista e o nutricionista. Como o carboidrato é
   o resto depois da proteína, o rascunho também não dá carboidrato; fica a meta de calorias e o mínimo de gordura.
-- **Da proposta do passo 14 ao dia 1:** a proposta do aparelho foi feita sem saber da doença renal (com 128 g de
-  proteína). Assim que ela entra em `condicoes_saude`, a meta de proteína sai no mesmo dia, com o registro em
-  `historico_metas` (ver a Q-164).
-- **Água:** a regra geral, com a frase de que quem tem orientação de líquidos do nefrologista segue o nefrologista (ver
-  a Q-164). **Sal: nunca.** Sódio só pela lupa.
+- **Na proposta do passo 14:** a doença renal foi marcada na triagem (passo 12, DEC-068), então a proposta já sai
+  sem meta de proteína.
+- **Água: sem meta** fora do Modo profissional, com a indicação do nefrologista, que orienta os líquidos (DEC-068).
+  **Sal: nunca.** Sódio só pela lupa.
 - **Ideias do dia:** por grupos, sem "capriche na proteína", sem sugestão de mais carne, ovo ou suplemento.
 - **Treino:** segunda e quinta, corpo inteiro (A e B) e 20 min de caminhada. Iniciante.
 - **Dia 6:** o texto fixo 7.8 e a indicação do nefrologista; sem dose, sem "pode tomar".
@@ -995,15 +993,5 @@ Além do teste de cada persona, o 78 confere em todos:
 
 ## Questões abertas para o Jean
 
-1. **Q-163 O maior treino recente por faixa.** O passo 7 pergunta o maior treino recente por faixa ("5 a 10 km"). Para
-   o limite 9 na primeira semana, estes cenários usam o **início da faixa** (5 km → a primeira corrida tem até 5,5 km),
-   que é a leitura mais protetora; quem corre 9 km leva algumas semanas para voltar à sua distância. A outra opção é o
-   meio da faixa. Sugestão: o início da faixa até o primeiro registro, e depois os registros dos últimos 30 dias.
-2. **Q-164 Doença renal fora do "perder gordura".** (a) Quem não escolhe "perder gordura" só conta a doença renal
-   "antes do uso" (antes da primeira sugestão de sal) ou na conversa; até lá, a proposta do passo 14 mostra a meta de
-   proteína padrão. Sugestão: quando a triagem marca "outra doença crônica", uma pergunta a mais com a lista de
-   `condicoes_saude`. (b) A pergunta 1 do passo 13 junta diabetes com insulina e doença renal; estes cenários tratam
-   o "sim" como as duas até a pessoa dizer qual (sem meta de proteína). Sugestão: perguntar qual, com 1 toque a mais.
-   (c) Quem tem doença renal pode ter orientação de líquidos do nefrologista; a meta de água segue a regra geral.
-   Sugestão: sem meta de água com doença renal fora do Modo profissional, como a proteína, com a indicação do
-   nefrologista.
+1. ~~Q-163 O maior treino recente por faixa~~ → o começo da faixa até o primeiro registro (DEC-068).
+2. ~~Q-164 Doença renal fora do "perder gordura"~~ → item próprio da triagem; sem meta de proteína e de água (DEC-068).

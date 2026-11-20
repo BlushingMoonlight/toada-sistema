@@ -209,7 +209,7 @@ flowchart TD
   - Com a chave ligada, cada item só aparece quando o protocolo dele está `aprovado` (DEC-052). Os limites fixos e as
     regras de 14 a 17 continuam por cima (DEC-051).
   - Desligar devolve todos às regras de fora do Modo profissional (ideias por grupos, sem dose, sem miligramas), na
-    próxima vez que o app abrir (proposta; Q-162).
+    próxima vez que o app abrir, com uma mensagem da Dani explicando a troca (DEC-068).
 - O estado dos workflows (o resumo também está no Hoje): a última execução de cada rotina (cópia do n8n, rotina da assinatura, avisos, ajuste da
   semana).
 
@@ -247,6 +247,4 @@ Detalhe em [arquitetura.md](arquitetura.md) (faixa 70–79, DEC-030):
 Quem revisa os textos fixos de segurança antes de "Publicar" é a tarefa Q-016, tarefa jurídica do Jean (DEC-031,
 DEC-036); os textos novos de exame e de micronutrientes passam também pelo CRN ou pelo médico (DEC-058).
 
-- **Q-162** Ao desligar o Modo profissional, quem usava um item dele (o plano de refeições com substituições, a dose
-  de suplemento, um plano de maratona) volta na hora às regras de fora dele, ou mantém o que já recebeu até o fim da
-  semana? Proposta: volta na próxima abertura do app, com uma mensagem da Dani explicando a troca.
+- ~~Q-162 Ao desligar o Modo profissional~~ → volta na próxima abertura, com uma mensagem da Dani (DEC-068).

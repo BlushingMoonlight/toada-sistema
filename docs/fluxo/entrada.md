@@ -107,6 +107,7 @@ As situações, nesta ordem:
 6. Problema nos ossos ou nas articulações que piora com exercício.
 7. **(novo, DEC-061)** Outra doença crônica diagnosticada.
 8. **(novo, DEC-061)** Remédio para doença crônica.
+9. **(novo, DEC-068)** Doença renal (para a meta de proteína e de água do passo 14).
 9. Só se `sexo_calculo` for feminino ou "prefiro não dizer": grávida, amamentando ou no pós-parto (`gestacao`).
 
 "Nenhuma destas" segue para o passo 13 (se o objetivo for "perder gordura") ou para o 14.
@@ -138,9 +139,9 @@ cada uma com "Prefiro não dizer":
 
 | Resposta "sim" | Grava | O que muda na proposta (passo 14) | Mensagem e indicação |
 | --- | --- | --- | --- |
-| Diabetes com insulina ou doença renal | `condicoes_saude` | **Sem déficit** (limite fixo 11 de [ciencia.md](../pesquisa/ciencia.md), DEC-022): as metas ficam no gasto estimado. Com doença renal, também **sem meta de proteína** (DEC-056) | Texto fixo (rascunho em [voz.md](../design/voz.md), seções 7.7 e 7.8). Indica o médico; com doença renal, o nefrologista e o nutricionista |
+| Diabetes com insulina | `condicoes_saude` | **Sem déficit** (limite fixo 11 de [ciencia.md](../pesquisa/ciencia.md), DEC-022): as metas ficam no gasto estimado. (A doença renal saiu desta pergunta e virou item da triagem, DEC-068: sem déficit, sem meta de proteína e sem meta de água) | Texto fixo (rascunho em [voz.md](../design/voz.md), seção 7.7). Indica o médico |
 | Remédio para emagrecer | `medicamentos_relevantes` | Segue com meta, **sem déficit extra** além do que o remédio já faz (DEC-022, DEC-062, Q-107); a Dani fala de força e proteína | Texto fixo (voz.md, seção 7.9). Indica o médico que receitou |
-| Já teve ou trata transtorno alimentar | `historico_ta` | **Sem déficit** (limite fixo 11 de ciencia.md) | Texto fixo (voz.md, seção 7.4, em versão para quem conta o histórico; rascunho para o Jean). Indica psicólogo, médico ou nutricionista |
+| Já teve ou trata transtorno alimentar | `historico_ta` | **Sem déficit** (limite fixo 11 de ciencia.md) e **sem calorias à vista por padrão**: a pessoa vê proteína, refeições feitas e água, e pode pedir para ver (DEC-068) | Texto fixo (voz.md, seção 7.4, em versão para quem conta o histórico; rascunho para o Jean). Indica psicólogo, médico ou nutricionista |
 
 Em todos os casos de "sim", a mensagem fixa aparece no lugar do número de déficit, com a indicação, e a Dani registra
 quando a pessoa disser que falou com o profissional. Os limites fixos continuam por cima (DEC-051): diabetes com
@@ -150,7 +151,7 @@ remédio. A pessoa vê, corrige e apaga as respostas em Você › Saúde e segur
 
 **"Prefiro não dizer"** numa das perguntas: a proposta segue com o ritmo padrão ("devagar"), a Dani não pergunta de
 novo, e a mensagem lembra que, se uma das situações valer, o déficit não serve e o profissional deve ser procurado
-(proposta; ver a Q-158).
+(DEC-068).
 
 **Quem muda o objetivo para "perder gordura" depois** (Você › Objetivo, V3) passa pelas mesmas três perguntas antes do
 primeiro déficit.
@@ -289,10 +290,5 @@ Respondidas:
 
 Novas:
 
-12. **Q-157 Calorias para quem conta o histórico de transtorno alimentar.** No passo 13, quem responde "já tive ou trato
-    transtorno alimentar" fica sem déficit. As metas de calorias e o total do dia continuam aparecendo, ou somem, como
-    nos sinais de transtorno alimentar na conversa ([ia.md](ia.md), seção 7)? Sugestão: somem por padrão (a pessoa
-    vê proteína, refeições feitas e água, como o Hoje de 14 a 17), e a pessoa pode pedir para ver.
-13. **Q-158 "Prefiro não dizer" no passo 13.** A proposta acima segue com o ritmo "devagar" e um lembrete. A outra opção
-    é tratar "Prefiro não dizer" como "sim" (sem déficit até a pessoa responder), que é mais protetora e custa a meta
-    de quem só não quis contar. Qual das duas?
+12. ~~Q-157 Calorias para quem conta o histórico de transtorno alimentar~~ → somem por padrão (DEC-068).
+13. ~~Q-158 "Prefiro não dizer" no passo 13~~ → ritmo "devagar" e um lembrete (DEC-068).
