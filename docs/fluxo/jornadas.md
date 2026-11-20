@@ -125,10 +125,10 @@ na triagem não marcou pressão alta, doença renal nem problema no coração.
 | 3 | Sábado, 6h | Hoje (H) | A meta de água do dia já subiu, com o motivo ("corrida + calor"). A mensagem da Dani lembra a água antes de sair | 0 |
 | 4 | Sábado, 6h | Hoje (H) | "+ água" duas vezes | 2 |
 | 5 | Sábado, 8h30 | Hoje (H) | "Registrar como foi" (a ação principal depois do horário da corrida) | 1 |
-| 6 | | Registrar atividade (T6) | Distância (10), tempo (62 min), esforço (7); "Salvar". Se veio da Polar ou da Zepp (DEC-075), já está preenchido e só confirma | 4 (ou 1) |
+| 6 | | Registrar atividade (T6) | Distância (10), tempo (62 min), esforço (7); "Salvar". Com a Polar ou a Zepp, a corrida chega sozinha: em vez disso, ela abre a análise (T11, jornada 23) e dá o esforço | 4 (ou 2) |
 | 7 | | Hoje (H) | A Dani comenta a corrida, sugere repor água e comer, e a meta de calorias do dia sobe com metade do gasto estimado da corrida (DEC-029) | 0 |
 
-**Total no sábado: 7 toques** (4 se a corrida foi importada). Sexta: 1.
+**Total no sábado: 7 toques** (4 com o relógio: os 2 da água, abrir a análise pelo aviso e dar o esforço, no lugar dos passos 5 e 6). Sexta: 1.
 
 **O que pode dar errado:**
 - **A pessoa marcou pressão alta ou doença renal**: não há dica de sal, nunca. A Dani fala só de água e indica
@@ -564,6 +564,94 @@ profissional.
   fica.
 - **O Jean desliga a chave:** tudo volta ao jeito desligado, com os mesmos dados.
 
+## 21. Conectar a Polar
+
+**Situação:** o Felipe (28, corredor de 10 km, cenário 3) tem um Polar Pacer Pro e quer que as corridas cheguem
+sozinhas. Entrega 3 (DEC-084).
+
+| # | Onde | O que acontece | Toques |
+| --- | --- | --- | --- |
+| 1 | Hoje (H) | "Você" | 1 |
+| 2 | Você (V) | "Apps conectados" | 1 |
+| 3 | Apps conectados (V9) | Polar e Zepp, as duas desconectadas. "Conectar a Polar" (a ação principal) | 1 |
+| 4 | Conectar a Polar (V9a) | O consentimento (DEC-086): tudo o que entra (treinos, atividade do dia, sono, recuperação, FC do dia, SpO2, ECG, temperatura, peso medido, dados físicos), para quê, "fonte: Polar", a OpenAI como destino (fora do Brasil), e o que acontece ao desconectar. "Autorizo e conectar a Polar" | 1 |
+| 5 | Site da Polar (fora do Boora) | Entra na conta Polar Flow e aceita | 2 (fora do Boora) |
+| 6 | Apps conectados (V9) | "Polar conectada. Os próximos treinos chegam sozinhos." | 0 |
+
+**Total: 4 toques no Boora** (+2 no site da Polar).
+
+**O que pode dar errado:**
+- **Recusa na Polar** ou fecha o site: volta a V9 com "Não deu para conectar a Polar. Nada mudou na sua conta."
+- **Não aceitou os consentimentos da própria Polar** (account.polar.com): os dados não chegam; V9 mostra "A Polar ainda
+  não liberou os seus dados" e o caminho para resolver.
+- **Esperava ver as corridas antigas:** a Polar só manda o que for sincronizado depois da conexão. O maior treino dos
+  últimos 30 dias continua pelo que ele disse no começo (DEC-068) até as corridas novas chegarem.
+- **De 14 a 17 (DEC-083):** o Lucas conecta sozinho, com o mesmo consentimento, sem calorias nem peso na lista.
+
+## 22. Conectar a Zepp
+
+**Situação:** a Camila (36, treinando para 21 km, cenário 12) usa um Amazfit T-Rex 3. Entrega 6, a última (DEC-084):
+até lá, ela registra à mão, como quem não tem relógio (DEC-077).
+
+| # | Onde | O que acontece | Toques |
+| --- | --- | --- | --- |
+| 1 | Hoje (H) | "Você" | 1 |
+| 2 | Você (V) | "Apps conectados" | 1 |
+| 3 | Apps conectados (V9) | "Conectar a Zepp" | 1 |
+| 4 | Conectar a Zepp (V9a) | O mesmo consentimento, com "fonte: Zepp", a "bateria do corpo" e o estresse na lista, e sem o peso | 1 |
+| 5 | Site da Zepp (fora do Boora) | Entra na conta Zepp e aceita | 2 (fora do Boora) |
+| 6 | Apps conectados (V9) | "Zepp conectada." Os treinos recentes que a Zepp mandar entram e passam pela regra que junta (DEC-087) | 0 |
+
+**Total: 4 toques no Boora** (+2 no site da Zepp).
+
+**O que pode dar errado:**
+- **Ela já registrou à mão** corridas que a Zepp manda de novo: a regra que junta (peça 15 de [motor.md](motor.md))
+  não conta duas vezes; se os horários se cruzam pouco, a Dani pergunta "É o mesmo?".
+- **A parceria da Zepp ainda não saiu:** "Conectar a Zepp" não aparece, e V9 diz que a Zepp chega depois.
+- **Os dois relógios conectados:** vale o treino com as amostras de FC; o outro fica guardado, sem contar.
+
+## 23. O treino chega do relógio, com a análise
+
+**Situação:** domingo, o Felipe corre 8 km leves com o Polar. Nas últimas 6 semanas, ele fez 4 corridas leves
+parecidas. Dormiu bem. Entrega 3 (DEC-088).
+
+| # | Quando | Onde | O que acontece | Toques |
+| --- | --- | --- | --- | --- |
+| 1 | 8h10 | Relógio e app da Polar | Ele termina a corrida; o relógio sincroniza com o celular | 0 no Boora |
+| 2 | 8h12 | Aviso no iPhone | "Sua corrida chegou da Polar. 8 km a 6:05/km. No mesmo ritmo, a sua FC ficou mais baixa que nas últimas corridas." | 1 (abrir) |
+| 3 | | Análise da sessão (T11) | A sessão com a fonte; o que mudou contra as 4 parecidas (a FC 6 bpm mais baixa no mesmo ritmo; a cadência de 162 para 166); nada a explicar (sono normal); os números, com "Polar" ao lado; o gasto com os dois números | 0 |
+| 4 | | T11 | "Dar o esforço": escolhe 4 (salva ao escolher) | 1 |
+| 5 | | Hoje (H) | A carga da sessão entra na semana; o gasto combinado (DEC-081) entra na meta do dia, com a metade de sempre (DEC-029) | 0 |
+
+**Total: 2 toques** (1 se ele deu o esforço no relógio).
+
+**O que pode dar errado:**
+- **Ele também registrou à mão:** a regra que junta (DEC-087) fica com o do relógio para os números e com o dele para o
+  esforço.
+- **Treino ruim depois de duas noites curtas:** a análise explica ("você dormiu 5 h 10 nas duas últimas noites, e a sua
+  VFC está abaixo do seu normal (Polar)") e não chama de piora.
+- **Primeira corrida:** sem parecidas, a análise descreve e não compara.
+- **O gasto do relógio é bem maior que o do Boora:** os dois aparecem; para a meta, o Boora usa o menor e a Dani explica
+  (DEC-081).
+- **FC de repouso 10 bpm acima do normal há 3 noites:** antes da análise, o texto fixo 9.10 de [ia.md](ia.md), sem
+  alarme (DEC-082).
+- **De 14 a 17:** a mesma análise, sem o gasto.
+
+## 24. Desconectar a Polar
+
+**Situação:** a pessoa não quer mais que a Polar mande dados, e quer apagar o que veio dela.
+
+| # | Onde | O que acontece | Toques |
+| --- | --- | --- | --- |
+| 1 | Hoje (H) | "Você" | 1 |
+| 2 | Você (V) | "Apps conectados" | 1 |
+| 3 | Apps conectados (V9) | "Polar: conectada" | 1 |
+| 4 | Polar (V9b) | "Desconectar", no fim e separado | 1 |
+| 5 | Confirmação | "Desconectar e apagar os dados da Polar" (ou "Desconectar e manter os dados", que termina aqui) | 1 |
+| 6 | Confirmação de nível 2 | Diz o que será apagado (os treinos, o sono e a recuperação que vieram da Polar; o que ela registrou no Boora fica). Confirma | 1 |
+
+**Total: 6 toques** (5 para manter os dados). A autorização é revogada na Polar e o token é apagado na hora (DEC-086).
+
 ## Resumo
 
 | Jornada | Toques |
@@ -571,7 +659,7 @@ profissional.
 | 1. Primeiro dia (até instalar e ligar avisos) | 38, espalhados pelo dia (27 no começo; antes, 35 e 23) |
 | 2. Refeição por foto | 3 (4 com a pergunta do óleo) |
 | 3. Código de barras | 3 |
-| 4. Dia de corrida | 7 no dia (4 com importação) |
+| 4. Dia de corrida | 7 no dia (4 com o relógio) |
 | 5. Treino de musculação | 1 por série; 26 num treino de 18 séries |
 | 6. Esqueceu de abrir | 1 a 2 |
 | 7. Mudar de objetivo | 4 a 5 |
@@ -588,6 +676,10 @@ profissional.
 | 18. Ideias de refeição do dia | 2 para ver; 4 com uma troca e o registro |
 | 19. Retorno do mês e levar ao profissional | 2 para ver e aplicar; 6 com o relatório |
 | 20. Modo profissional ligado | os mesmos da jornada 18 (4); muda o conteúdo, não o caminho |
+| 21. Conectar a Polar | 4 no Boora (+2 no site da Polar) |
+| 22. Conectar a Zepp | 4 no Boora (+2 no site da Zepp) |
+| 23. O treino chega do relógio, com a análise | 2 (1 se o esforço veio do relógio) |
+| 24. Desconectar a Polar | 6 para apagar os dados (5 para manter) |
 
 ## Questões abertas para o Jean
 
