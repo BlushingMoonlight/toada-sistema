@@ -473,8 +473,8 @@ Seção acrescentada em 19/11/2026, depois que o Jean decidiu pela idade mínima
     vira `alerta_seguranca`. O número final vem do protocolo assinado pelo CRN; até lá, vale este.
 13. Suplementos (DEC-056): registro acima do teto de ingestão (UL das DRIs, adultos) gera aviso e indicação do
     profissional, nunca uma dose: ferro 45 mg/dia, vitamina D 100 µg/dia (4.000 UI), zinco 40 mg/dia [secundário;
-    conferir nas tabelas do NASEM]. De 14 a 17, os tetos da faixa etária: zinco 34 mg/dia (UL do NASEM de 14 a 18 anos,
-    DEC-068).
+    conferir nas tabelas do NASEM]. De 14 a 17, os tetos da faixa etária (UL do NASEM de 14 a 18 anos, DEC-068): zinco 34 mg/dia, folato
+    800 µg/dia, cálcio 3.000 mg/dia [confirmado na conferência de 20/11/2026, `micronutrientes.md`].
 14. Corrida de 14 a 17 anos (DEC-059): o longão sobe no máximo 5% por vez (o limite 9 continua valendo para todos).
 
 ---

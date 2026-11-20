@@ -17,7 +17,8 @@ pela frente profissional.
 - **Q-159:** energia disponível sem gordura medida: usa a gordura estimada e, sem ela, a regra substituta de
   `docs/pesquisa/nutricao-profissional.md` (`docs/fluxo/motor.md`, peça 9).
 - **Q-160:** de 14 a 17, o teto do zinco é **34 mg** (UL do NASEM de 14 a 18 anos), no limite 13 de
-  `docs/pesquisa/ciencia.md`.
+  `docs/pesquisa/ciencia.md`. A conferência de 20/11/2026 acrescentou os outros tetos dessa faixa: folato 800 µg e
+  cálcio 3.000 mg.
 - **Q-161:** a bioimpedância e as dobras **não** ligam a Katch-McArdle, até o protocolo de necessidades dizer.
 - **Q-162:** ao desligar o Modo profissional, quem usava um item dele volta às regras de fora na próxima abertura do
   app, com uma mensagem da Dani explicando a troca.
