@@ -2,6 +2,37 @@
 
 Consultado em 19/11/2026.
 
+## Conferência de 19/11/2026
+
+Conferido nas fontes primárias (PDF oficial da PAR-Q+, termos da PAR-Q+ Collaboration, texto completo do ACSM 2026,
+resumos oficiais do PubMed e texto completo de Bell 2023). **14 itens** passaram a [confirmado].
+
+**Muda uma proposta (questão Q-087):** os termos da PAR-Q+ dizem que pôr a PAR-Q+ num **aplicativo** ou numa triagem
+automática, ou mudar o texto, a ordem ou o caminho das perguntas, **exige autorização prévia por escrito** da PAR-Q+
+Collaboration, e pode haver taxa. O uso gratuito vale só para a versão oficial, sem mudança, em uso individual, clínico,
+educacional ou de pesquisa sem fins comerciais. Usar a PAR-Q+ no Boora depende de pedir licença; sem ela, a triagem
+não pode se chamar PAR-Q+.
+
+Correções:
+
+- PAR-Q+, pergunta 6: "problema de osso, articulação ou tecido mole" → "**atual ou nos últimos 12 meses**", e "não" se
+  não limita hoje; pergunta 3 ganhou a exceção da respiração acelerada. Novos fatos: liberação vale até 12 meses; acima
+  de 45 anos, falar com profissional antes de esforço forte (PDF oficial de 2025).
+- ACSM 2026, força: "~80% de 1RM, 2 a 3 séries por exercício" → "**≥ 80% de 1RM**, 2 a 3 séries **por sessão**,
+  ≥ 2 sessões por semana" (Tabela 6 do texto completo).
+- ACSM 2026, faixas de repetições: o texto completo **não tem** faixa própria; cita as antigas (8–20 repetições,
+  40–70% de 1RM) e um retorno decrescente acima de ~18–20 séries por semana (hipertrofia).
+- Pelland: "pré-print de 2024, sem revisão por pares" → **publicado** em Sports Med 2026;56(2):481-505 (PubMed 41343037).
+- ACSM 2009: a regra "subir 2–10% com 1–2 repetições a mais" estava "não confirmada" → **está no resumo oficial**.
+  Também confirmados: 8–12 RM no iniciante e as definições de nível (intermediário ~6 meses).
+
+Continua sem confirmar:
+
+- "60–70% de 1RM" do iniciante (ACSM 2009) e o "~3 séries" de Pelland: só no texto completo, pago.
+- Guia de Atividade Física brasileiro (bvsms.saude.gov.br recusou, 403): os "3 dias" de fortalecimento de 6 a 17 anos.
+- Números do consenso de 2014 (Lloyd) e da NSCA 2009: o resumo oficial não traz números.
+- Planos de 10 e 21 km, intervalo entre força e corrida (o "6 h") e os demais [secundário]: fora do limite de consultas.
+
 Aviso: este documento descreve o trabalho de uma **profissão** (o profissional de educação física, com registro no
 CREF). O Boora não é esse profissional, e a Dani também não. O objetivo aqui é dar a base técnica para os protocolos
 que um profissional com CREF vai revisar e assinar (DEC-011). Os limites fixos do Boora ficam **por cima de tudo**:
@@ -32,11 +63,11 @@ Termos usados (explicados uma vez):
 
 1. **Avaliação:** o profissional começa pela triagem (PAR-Q+, que tem versão brasileira validada), pelo histórico e por testes simples. A triagem do Boora (passo 11 de `entrada.md`) cobre só parte da PAR-Q+.
 2. **Começar é o que mais importa.** A nova posição do ACSM (2026, revisão de 137 revisões sistemáticas) diz que o maior ganho vem de começar a treinar, de qualquer forma [confirmado no resumo].
-3. **Hipertrofia:** cerca de **10 ou mais séries por músculo por semana**. **Força:** cargas pesadas (~80% de 1RM), 2 a 3 séries por exercício. **Frequência:** cada grande grupo muscular **pelo menos 2 vezes por semana** [confirmado no resumo / secundário].
+3. **Hipertrofia:** cerca de **10 ou mais séries por músculo por semana**. **Força:** cargas pesadas (**≥ 80% de 1RM**), 2 a 3 séries por sessão. **Frequência:** cada grande grupo muscular **pelo menos 2 vezes por semana** [confirmado: texto completo do ACSM 2026, Tabela 6].
 4. **Ir até a falha, máquina ou peso livre, e periodização complexa** não mudaram o resultado de forma consistente para o adulto saudável comum (ACSM 2026) [confirmado no resumo].
 5. **Periodização:** ajuda um pouco a força (sobretudo a ondulatória), mas não a hipertrofia (Moesgaard 2022) [confirmado no resumo]. Para iniciante, a progressão simples basta.
 6. **Progressão:** dupla progressão com RIR. O RIR erra mais longe da falha e em séries longas (cerca de 2 repetições de erro a RPE 9 e 5 a RPE 5) [secundário].
-7. **Deload:** treinadores de força usam ~1 semana a cada 4 a 6 semanas (consenso Delphi, Bell 2023) [secundário].
+7. **Deload:** treinadores de força usam ~1 semana a cada 4 a 6 semanas (consenso Delphi, Bell 2023) [confirmado: texto do artigo, introdução].
 8. **Divisão da semana:** dividido ou corpo inteiro dão o mesmo resultado com o mesmo volume (Ramos-Campo 2024) [confirmado no resumo]. A escolha é pelos dias disponíveis e pelo gosto.
 9. **Equipamento:** elástico e peso do corpo dão ganho de força parecido com o de pesos (Lopes 2019; ACSM 2026) [confirmado no resumo].
 10. **Corrida e bike:** a maior parte do tempo em intensidade leve (a pessoa consegue falar). Polarizado e piramidal são opções; o polarizado só se destacou no VO2 em menos de 12 semanas (Oliveira 2024) [confirmado no resumo].
@@ -51,7 +82,8 @@ Termos usados (explicados uma vez):
 
 - **PAR-Q+** (Questionário de Prontidão para Atividade Física para Todos) é o padrão internacional de triagem antes do exercício ([regulacao.md](regulacao.md), seção 6.4).
 - **Versão brasileira** (Schwartz e col., Frontiers in Cardiovascular Medicine, 26/07/2021): tradução por dois tradutores, retrotradução, aprovação do PAR-Q+ Collaboration; 493 pessoas de 5 a 93 anos responderam duas vezes, com 1 a 2 semanas de intervalo. Consistência interna (alfa de Cronbach) 0,993; reprodutibilidade 0,901 (IC 95% 0,887–0,914) [confirmado].
-- As **7 perguntas gerais** da PAR-Q+ (de memória, **[não confirmado]**): 1) problema no coração ou pressão alta; 2) dor no peito em repouso, no dia a dia ou no exercício; 3) perda de equilíbrio por tontura ou desmaio nos últimos 12 meses; 4) outra doença crônica diagnosticada; 5) remédio para doença crônica; 6) problema de osso, articulação ou tecido mole que pode piorar com exercício; 7) médico disse para só fazer atividade com supervisão médica. Um "sim" leva a perguntas de seguimento, e não direto ao médico.
+- As **7 perguntas gerais** da PAR-Q+ (versão 2025, datada de 01/11/2024) **[confirmado:** [PDF oficial](https://eparmedx.com/wp-content/uploads/2025/01/PARQPlus2025Fillable.pdf), página 1**]**: 1) o médico já disse que tem problema no coração ou pressão alta; 2) dor no peito em repouso, no dia a dia ou no exercício; 3) perda de equilíbrio por tontura ou desmaio nos últimos 12 meses (responder "não" se a tontura veio de respiração acelerada, inclusive no exercício forte); 4) outra doença crônica diagnosticada (além de coração e pressão); 5) remédio prescrito para doença crônica; 6) problema de osso, articulação ou tecido mole, **atual ou nos últimos 12 meses**, que pode piorar com mais atividade (responder "não" se foi no passado e não limita hoje); 7) o médico disse para só fazer atividade com supervisão médica. Um "sim" leva às páginas 2 e 3 (perguntas de seguimento), e não direto ao médico. Todos "não": liberado, com assinatura; a liberação vale **até 12 meses** ou até a saúde mudar; acima de 45 anos sem costume de esforço forte, falar com um profissional antes de esforço forte a máximo; menor de idade assina com o responsável; gestante adia e usa o ePARmed-X+.
+- **Uso da PAR-Q+** ([termos da PAR-Q+ Collaboration](https://eparmedx.com/about/terms-and-conditions/)) [confirmado]: a versão oficial e **sem mudança** é gratuita só para uso individual, clínico, educacional e de pesquisa sem fins comerciais. **Pôr em aplicativo, site ou triagem automática, ou mudar texto, ordem ou caminho das perguntas, exige autorização prévia por escrito**, e pode haver taxa. Versão adaptada não pode ser apresentada como PAR-Q+ oficial.
 - **Histórico** que o profissional costuma pedir: experiência de treino, lesões, objetivo, rotina, sono, dias e tempo disponíveis [não confirmado; prática comum]. O Boora já pede quase tudo ([dados.md](../fluxo/dados.md)).
 - **Testes de campo sem aparelho:**
   - **Repetições até a falha para estimar 1RM** (Epley, Brzycki): boas até ~10 repetições ([ciencia.md](ciencia.md), seção 8) [secundário].
@@ -105,16 +137,16 @@ Termos usados (explicados uma vez):
 ### Fato
 
 - **ACSM 2026** (Phillips e col., Med Sci Sports Exerc, abril de 2026; "overview of reviews", 137 revisões, mais de 30 mil pessoas) [confirmado no resumo]:
-  - hipertrofia melhor com **≥ 10 séries por semana** (por músculo) e com ênfase na fase excêntrica (a descida);
-  - força: cargas mais pesadas (**~80% de 1RM**), **2 a 3 séries por exercício** [secundário: infográfico do ACSM];
+  - hipertrofia melhor com **≥ 10 séries por semana** (por grupo muscular) e com ênfase na fase excêntrica (a descida) [confirmado: Tabela 6];
+  - força: cargas mais pesadas (**≥ 80% de 1RM**, com dose-resposta), **2 a 3 séries por sessão**, **≥ 2 sessões por semana** [confirmado: texto completo, Tabela 6];
   - potência: cargas moderadas (**30–70% de 1RM**), volume baixo a moderado (**≤ 24 repetições × séries**), fase de subida rápida [confirmado no resumo];
-  - treinar todos os grandes grupos **pelo menos 2 dias por semana** [secundário: fala de autor no material do ACSM];
+  - treinar todos os grandes grupos **pelo menos 2 vezes por semana**, com esforço alto [confirmado: texto completo, Conclusões];
   - ir até a falha, tipo de equipamento, complexidade do exercício, estrutura da série, tempo sob tensão, oclusão vascular e periodização não mudaram o resultado de forma consistente [confirmado no resumo].
-  - Faixas de repetições do texto completo **não confirmadas** nesta sessão.
-- **ACSM 2009** (substituída pela de 2026): frequência de **2–3 dias** (iniciante), **3–4** (intermediário) e **4–5** (avançado) [confirmado no resumo]. Iniciante ganha parecido com 1 ou várias séries [secundário]. Carga de 60–70% de 1RM para 8–12 repetições no iniciante [não confirmado].
-- **Volume:** Schoenfeld 2017: mais volume, mais hipertrofia, de forma graduada ([ciencia.md](ciencia.md), seção 8). Pelland e col. (pré-print de 2024, **sem revisão por pares**): conta séries indiretas como "meia série"; para a força, ganho pouco visível acima de ~3 séries fracionadas por semana [secundário].
+  - O texto completo **não traz faixa de repetições** própria. Cita as diretrizes anteriores: 2 a 3 sessões por semana, 8 a 10 exercícios, 1 a 4 séries, 8 a 20 repetições, 2 a 3 min de descanso, 40–70% de 1RM. Uma meta-regressão citada mostra retorno decrescente acima de **~2–3 séries por exercício** (força) e **~18–20 séries por semana** (hipertrofia); por isso pede **pelo menos 2 séries por exercício** [confirmado: texto completo].
+- **ACSM 2009** (substituída pela de 2026): frequência de **2–3 dias** (iniciante), **3–4** (intermediário) e **4–5** (avançado) [confirmado no resumo]. Iniciante ganha parecido com 1 ou várias séries [secundário]. Carga de **8–12 RM** no iniciante; intermediário e avançado de 1 a 12 RM, com ênfase em 1–6 RM e 3–5 min de descanso (força) e em 6–12 RM com 1–2 min (hipertrofia); resistência muscular com 40–60% de 1RM, mais de 15 repetições e menos de 90 s de descanso [confirmado no [resumo](https://pubmed.ncbi.nlm.nih.gov/19204579/)]. O equivalente "60–70% de 1RM" do iniciante segue não confirmado (está só no texto completo).
+- **Volume:** Schoenfeld 2017: mais volume, mais hipertrofia, de forma graduada ([ciencia.md](ciencia.md), seção 8). Pelland e col. (**publicado**: Sports Med 2026;56(2):481-505; 67 estudos, 2.058 pessoas): conta séries indiretas como "meia série" (método "fracionado", o de melhor ajuste); mais volume dá mais hipertrofia e mais força, com retorno decrescente bem mais forte na força; a frequência pesa na força, mas é compatível com efeito desprezível na hipertrofia [confirmado no [resumo](https://pubmed.ncbi.nlm.nih.gov/41343037/)]. O "ganho pouco visível acima de ~3 séries" para a força segue [secundário].
 - **Frequência:** Schoenfeld 2016: 2 vezes por semana > 1 vez para hipertrofia [confirmado no resumo]. Com o mesmo volume, a frequência pesa pouco (revisões de 2019 em diante) [secundário].
-- **Proximidade da falha:** meta-regressão de 2024 (Robinson e col.): a hipertrofia melhora quanto mais perto da falha; a força é pouco sensível a isso [secundário: só por blog].
+- **Proximidade da falha:** meta-regressão de 2024 (Robinson e col.): a hipertrofia melhora quanto mais perto da falha; a força fica parecida numa faixa larga de RIR. Os autores pedem cautela: o RIR de cada estudo foi estimado e a análise é exploratória (Sports Med 2024;54(9):2209-31) [confirmado no [resumo](https://pubmed.ncbi.nlm.nih.gov/38970765/)].
 - **Descanso entre séries:** Schoenfeld 2016 (21 homens treinados): 3 min > 1 min para força e espessura muscular [confirmado no resumo]. Singer 2024 (meta-análise): pequeno benefício acima de 60 s; acima de 90 s, sem diferença visível [secundário].
 - **Saúde (OMS 2020):** adultos, 150–300 min/semana moderado ou 75–150 min vigoroso [confirmado], e fortalecimento muscular de todos os grandes grupos em **2 ou mais dias** [secundário]. O Guia brasileiro de 2021 segue a OMS [confirmado: matéria da OPAS].
 
@@ -133,12 +165,12 @@ Termos usados (explicados uma vez):
 | Intermediário | ~6 meses a ~2 anos, progride semana a semana com dificuldade | 3–4 | ~10–15 |
 | Avançado | Anos de treino; progride em meses | 4–5 | ~12–20 |
 
-Os cortes de tempo por nível são **opinião** [não confirmado]. A `experiencia` do Boora ("começando", "voltando", "já
+As definições de nível vêm do ACSM 2009: iniciante = sem experiência ou parado há vários anos; intermediário = **~6 meses** de treino regular; avançado = anos de treino [confirmado no resumo]. O corte de ~2 anos é **opinião**. A `experiencia` do Boora ("começando", "voltando", "já
 treina") já mapeia quase isso.
 
 ### O que isso muda no Boora
 
-- O teto de **20 séries por músculo por semana** de ciencia.md continua coerente com as fontes. O ACSM 2026 só fala de "≥ 10"; não achei teto oficial.
+- O teto de **20 séries por músculo por semana** de ciencia.md continua coerente com as fontes. O ACSM 2026 recomenda "≥ 10" e cita retorno decrescente acima de ~18–20 séries por semana; não é um teto oficial.
 - Como ir até a falha não muda o resultado médio, a Dani **não precisa** pedir falha. Isso combina com a regra de 14 a 17 (sem falha) e reduz risco para adultos. Proposta: alvo **RIR 1–3** para adultos e **RIR 2–4** de 14 a 17.
 - Pequeno ajuste em ciencia.md: "~10+ séries" está certo; dá para citar o ACSM 2026 como fonte principal no lugar do ACSM 2009.
 
@@ -148,13 +180,13 @@ treina") já mapeia quase isso.
 
 ### Fato
 
-- **ACSM 2009:** princípios de sobrecarga progressiva, especificidade e variação [confirmado]. A regra "subir 2–10% quando fizer 1–2 repetições a mais que o alvo" segue **não confirmada** ([ciencia.md](ciencia.md), seção 8).
+- **ACSM 2009:** princípios de sobrecarga progressiva, especificidade e variação [confirmado]. A regra "subir **2–10%** na carga quando fizer **1–2 repetições a mais** que o alvo" está no resumo do ACSM 2009 [confirmado no [resumo](https://pubmed.ncbi.nlm.nih.gov/19204579/)] ([ciencia.md](ciencia.md), seção 8).
 - **Formas comuns de progredir** (livro-texto, [não confirmado]):
   - **por carga:** mesmo número de repetições, mais carga;
   - **por repetições:** mesma carga, mais repetições;
   - **dupla progressão:** primeiro as repetições até o topo da faixa (ex.: 8 → 12), depois a carga, voltando ao início da faixa;
   - **por séries:** mais séries na semana (sobe o volume).
-- **Deload (Bell e col. 2023,** Sports Medicine – Open, consenso Delphi com 34 → 21 treinadores de força e físico): "um período de estresse menor para reduzir a fadiga física e mental, ajudar a recuperação e preparar o treino seguinte". Em geral **a cada 4 a 6 semanas, por ~7 dias**; às vezes de uma sessão a 2 semanas [secundário: trecho do artigo]. Como reduzir: menos repetições por série, menos séries, ou os dois [confirmado no resumo]. Um texto de 2025 dos mesmos autores fala em **4 a 8 semanas**, ajustado à recuperação [secundário]. Não há estudo que meça o efeito do deload em si [confirmado no resumo].
+- **Deload (Bell e col. 2023,** Sports Medicine – Open, consenso Delphi com 34 → 21 treinadores de força e físico): "um período de estresse menor para reduzir a fadiga física e mental, ajudar a recuperação e preparar o treino seguinte". Em geral **a cada 4 a 6 semanas, por ~7 dias**; às vezes de uma sessão a 2 semanas [confirmado: [texto do artigo](https://pmc.ncbi.nlm.nih.gov/articles/PMC10511399/), introdução, citando outra fonte; não é resultado do Delphi]. Painel: 34, 29 e 21 treinadores nas 3 rodadas [confirmado]. O próprio artigo de 2023 também fala em deload pré-planejado "a cada 4–8 semanas" [confirmado]. Como reduzir: menos repetições por série, menos séries, ou os dois [confirmado no resumo]. Um texto de 2025 dos mesmos autores fala em **4 a 8 semanas**, ajustado à recuperação [secundário]. Não há estudo que meça o efeito do deload em si [confirmado no resumo].
 
 ### Opinião
 
@@ -386,7 +418,7 @@ treina") já mapeia quase isso.
 
 ## Fontes
 
-- ACSM 2026, Phillips SM e col. Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults: An Overview of Reviews. Med Sci Sports Exerc, abr. 2026. https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823 ; infográfico: https://acsm.org/wp-content/uploads/2026/03/Resistance-Training-Position-Stand-infographic.pdf ; notícia: https://acsm.org/resistance-training-guidelines-update-2026/ (consultados por busca em 19/11/2026; não abertos)
+- ACSM 2026, Phillips SM e col. Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults: An Overview of Reviews. Med Sci Sports Exerc, abr. 2026. https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823 (texto completo lido em 19/11/2026 pela Europe PMC: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12965823/fullTextXML) ; infográfico: https://acsm.org/wp-content/uploads/2026/03/Resistance-Training-Position-Stand-infographic.pdf ; notícia: https://acsm.org/resistance-training-guidelines-update-2026/ (consultados por busca em 19/11/2026; não abertos)
 - ACSM 2009, Progression models in resistance training for healthy adults. https://pubmed.ncbi.nlm.nih.gov/19204579/
 - Schwartz J e col. PAR-Q+ versão brasileira. Front Cardiovasc Med 2021. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8350392/
 - Zourdos MC e col. RPE por repetições na reserva. JSCR 2016. https://openrepository.aut.ac.nz/items/efef3b25-6701-4fb5-bb82-55fcd2a26027
@@ -396,7 +428,9 @@ treina") já mapeia quase isso.
 - Validade de testes de campo em adultos (2021). https://pmc.ncbi.nlm.nih.gov/articles/PMC8397016
 - Moesgaard L e col. Sports Med 2022 (periodização). https://pubmed.ncbi.nlm.nih.gov/35044672/
 - Schoenfeld BJ e col. Frequência, Sports Med 2016. https://pubmed.ncbi.nlm.nih.gov/27102172/
-- Pelland J e col. Dose-resposta (pré-print). https://sportrxiv.org/index.php/server/preprint/view/537
+- Pelland JC e col. Dose-resposta, Sports Med 2026;56(2):481-505. https://pubmed.ncbi.nlm.nih.gov/41343037/ ; pré-print: https://sportrxiv.org/index.php/server/preprint/view/537
+- Robinson ZP e col. Proximidade da falha, Sports Med 2024;54(9):2209-31. https://pubmed.ncbi.nlm.nih.gov/38970765/
+- PAR-Q+ 2025 (PDF oficial). https://eparmedx.com/wp-content/uploads/2025/01/PARQPlus2025Fillable.pdf ; termos de uso: https://eparmedx.com/about/terms-and-conditions/
 - Schoenfeld BJ e col. Descanso 1 × 3 min, 2016. https://pubmed.ncbi.nlm.nih.gov/26605807/
 - Singer A e col. Descanso entre séries, Front Sports Act Living 2024. https://www.frontiersin.org/articles/10.3389/fspor.2024.1429789/full
 - Bell L e col. Deload, consenso Delphi, Sports Med Open 2023. https://pmc.ncbi.nlm.nih.gov/articles/PMC10511399/
@@ -426,7 +460,7 @@ treina") já mapeia quase isso.
 - Stricker PR e col. AAP 2020. https://www.pubmed.gov/32457216/
 - Diretrizes de força para jovens (ACSM, Faigenbaum e Micheli; CSEP). https://www.unm.edu/~lkravitz/Article%20folder/YouthResistanceTraining.html ; https://sfu.ca/~ryand/kin343/CSEPKids.pdf
 
-Não consultados nesta sessão: texto completo do ACSM 2026 e do 2009, texto da PAR-Q+, Guia brasileiro em PDF, entorse
+Não consultados nesta sessão: texto completo do ACSM 2009, Guia brasileiro em PDF, entorse
 de tornozelo, tendão de Aquiles, planos de 10 e 21 km com estudo, o "+5–10%" para jovens.
 
 ---
