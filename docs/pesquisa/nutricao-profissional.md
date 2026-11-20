@@ -2,6 +2,48 @@
 
 Consultado em 19/11/2026.
 
+## Conferência de 19/11/2026
+
+Nova rodada, com a rede aberta para nap.nationalacademies.org e com o texto completo de três fontes primárias. Cerca de
+20 consultas. **14 itens passaram a [confirmado]**: as equações do NASEM 2023 para 14 a 18 anos, o custo do
+crescimento, a equação e o acréscimo da gestação, o acréscimo da lactação (0 a 6 e 7 a 12 meses), o carboidrato antes
+do treino, a supercompensação, o "até 90 g/h", as doses do COI 2018 (creatina, cafeína, nitrato, bicarbonato,
+beta-alanina) e a regra da ANVISA para a creatina.
+
+**Correções:**
+
+- Custo do crescimento, 14 a 18 anos: "1 a 3% do gasto" → **+20 kcal/dia, fixo, para meninos e meninas** (NASEM 2023,
+  Tabela S-2). Em 9 a 13 anos é +25 (meninos) e +30 (meninas). Os "1 a 3%" não aparecem no resumo oficial.
+- Lactação, NASEM 2023: "15 a 20% do gasto" → **+540 kcal/dia do leite − 140 kcal/dia de perda de peso = +400
+  kcal/dia** de 0 a 6 meses (só leite materno) e **+380 kcal/dia** de 7 a 12 meses (NASEM 2023, Tabelas S-5 e S-6).
+- Gestação, NASEM 2023: não é só "+300 a −50". O 2º e o 3º trimestres têm **equação própria**, que soma 9,16 kcal por
+  semana de gestação, mais o depósito de energia: **+300 (baixo peso), +200 (peso normal), +150 (sobrepeso), −50
+  (obesidade)** kcal/dia. No 1º trimestre, usa a equação de não grávida (NASEM 2023, Tabela S-4).
+- Creatina, COI 2018: carga "por 5 dias" → **por 5 a 7 dias** (~20 g/dia em 4 doses; depois 3 a 5 g/dia). Fonte:
+  Maughan 2018, Tabela 3.
+- ANVISA: a regra em vigor em 2025 era creatina em **exatamente 3 g/dia**, só para **19 anos ou mais**, com a
+  advertência "não deve ser consumido por gestantes, lactantes e crianças" (Voto 135/2025, que propôs subir o máximo
+  para **5 g/dia**). A IN 28 foi alterada pela **IN 373, de 05/06/2025**. Em jun/2026, o extrato fluido de guaraná
+  entrou como fonte de cafeína para 19 anos ou mais (Voto 166/2026).
+
+**O que isso muda nas propostas (destaque):**
+
+- **Gestação (Q-081):** pelo NASEM 2023, o acréscimo de quem começou a gravidez com peso normal é **menor** que o da
+  regra antiga (+200 kcal/dia, mais o termo das semanas), e na obesidade o depósito é **negativo** (−50). Somar "+340 /
+  +452" por regra fixa seria errado. Isso reforça a recomendação (b): sem meta de calorias, com o nutricionista.
+- **Lactação:** o número de referência passa de +330 (regra de 2005) para **+400 kcal/dia** de 0 a 6 meses.
+- **14 a 17:** os coeficientes estão agora no documento (seção 3). O pré-requisito de "conferir na fonte" está
+  cumprido; a troca de Mifflin pelo NASEM 2023 ainda depende de o Jean e o CRN aprovarem.
+- **Creatina no Modo profissional:** a dose de manutenção do COI (3 a 5 g/dia) passa do que um produto pode trazer no
+  Brasil (3 g/dia, talvez 5 g se a mudança entrou). E a ANVISA proíbe indicar creatina para **menores de 19 anos**,
+  gestantes e lactantes. A regra fixa do app deve seguir esses grupos (já bate com 14 a 17).
+
+**Continua sem confirmar:** KDIGO 2024 (kdigo.org recusa), números de proteína com GLP-1, REDs (cortes de 30 e 45,
+prevalência, LEAF-Q), as doses da ISSN para creatina e o "50 equações" do NASEM (não chegou a vez, pelo limite de
+consultas); se o limite de creatina de 5 g entrou no texto final (a IN 373/2025 lida no LegisWeb não cita creatina); os
+limites de cafeína da IN 28 (antigo.anvisa.gov.br recusa); a "alteração de dezembro de 2025"; o capítulo 7 do NASEM
+(a página deu erro no servidor).
+
 Aviso: o Boora não é nutricionista. Este documento descreve **como o profissional trabalha**, para servir de base a
 protocolos que um nutricionista (CRN) vai revisar e assinar. Nada aqui libera o app a passar dos limites fixos de
 [ciencia.md](ciencia.md) ("Limites que o app nunca ultrapassa") nem das regras de 14 a 17 anos (DEC-012). Esses
@@ -35,9 +77,9 @@ diária, água e taxa de suor, sódio no suor). Cito a seção.
 3. **Recordatório de 24 h, frequência e diário** erram para menos (sub-relato). O registro do Boora é um diário: serve
    para tendência, não para diagnóstico.
 4. **Adolescentes:** o NASEM 2023 traz equações próprias, por sexo e nível de atividade, com um pequeno acréscimo do
-   crescimento (1 a 3% do gasto). Os coeficientes **ainda não foram conferidos**.
+   crescimento (+20 kcal/dia de 14 a 18 anos). Coeficientes conferidos em 19/11/2026 (seção 3).
 5. **Gestação e lactação** pedem energia **acima** do gasto de não grávida (cerca de +340 kcal no 2º trimestre e +452
-   no 3º, pela regra antiga). Hoje o motor usa só "o gasto estimado": é um conflito a resolver com o profissional.
+   no 3º, pela regra antiga; no NASEM 2023, de +300 a −50 kcal conforme o IMC antes da gravidez). Hoje o motor usa só "o gasto estimado": é um conflito a resolver com o profissional.
 6. **Doença renal, diabetes com insulina, hipertensão e GLP-1** têm números próprios (proteína baixa no rim, sódio de
    no máximo 2 g na pressão alta). O app não calcula nada disso: bloqueia o que faz mal e encaminha.
 7. **Em volta do treino:** proteína de 20 a 40 g por refeição; carboidrato de 30 a 60 g/h em treinos de mais de 1 h;
@@ -152,21 +194,36 @@ poucos", com "Prefiro não dizer". De 14 a 17, a história de peso e de emagreci
 - O relatório *Dietary Reference Intakes for Energy* (2023) tem **50 equações** (antes eram 15), feitas com água
   duplamente marcada [secundário]. ([Academy of Nutrition and Dietetics](https://www.eatrightpro.org/news-center/practice-trends/how-do-the-new-dris-for-energy-differ-from-the-previous-ones))
 - Para 3 a 18 anos, as equações são **por sexo** e por **categoria de atividade** (inativo, pouco ativo, ativo, muito
-  ativo). Escolher a categoria é obrigatório [secundário]. ([National Academies, cap. 7](https://www.nationalacademies.org/read/26818/chapter/7))
-- O custo do crescimento é pequeno: **1 a 3%** do gasto total [secundário].
-- Um exemplo de coeficientes apareceu em busca, mas com rótulos trocados [**não confirmado**]. Não reproduzo: conferir
-  a Tabela S-1 do relatório.
+  ativo). Escolher a categoria é obrigatório [confirmado]. ([NASEM 2023, resumo, Tabela S-2](https://nap.nationalacademies.org/read/26818/chapter/2))
+- O custo do crescimento é pequeno: **+20 kcal/dia** de 14 a 18 anos, para meninos e meninas [confirmado; corrigido
+  de "1 a 3% do gasto"]. ([NASEM 2023, Tabela S-2](https://nap.nationalacademies.org/read/26818/chapter/2))
+- **Equações de 14 a 18 anos** (kcal/dia; idade em anos, altura em cm, peso em kg), com os +20 do crescimento já
+  somados [confirmado]. ([NASEM 2023, Tabela S-2](https://nap.nationalacademies.org/read/26818/chapter/2))
+
+| Sexo | Categoria | Equação |
+| --- | --- | --- |
+| Masculino | Inativo | −447,51 + 3,68 × idade + 13,01 × altura + 13,15 × peso + 20 |
+| Masculino | Pouco ativo | 19,12 + 3,68 × idade + 8,62 × altura + 20,28 × peso + 20 |
+| Masculino | Ativo | −388,19 + 3,68 × idade + 12,66 × altura + 20,46 × peso + 20 |
+| Masculino | Muito ativo | −671,75 + 3,68 × idade + 15,38 × altura + 23,25 × peso + 20 |
+| Feminino | Inativo | 55,59 − 22,25 × idade + 8,43 × altura + 17,07 × peso + 20 |
+| Feminino | Pouco ativo | −297,54 − 22,25 × idade + 12,77 × altura + 14,73 × peso + 20 |
+| Feminino | Ativo | −189,55 − 22,25 × idade + 11,74 × altura + 18,34 × peso + 20 |
+| Feminino | Muito ativo | −709,59 − 22,25 × idade + 18,22 × altura + 14,25 × peso + 20 |
 
 ### Fato: gestação e lactação
 
 - **Gestação (regra do IOM, usada até 2023):** +340 kcal/dia no 2º trimestre e +452 kcal/dia no 3º, sobre o gasto da
   mulher adulta; nada a mais no 1º [secundário]. ([National Academies, slides 2022](https://www.nationalacademies.org/event/03-31-2022/docs/DAD56EBD2F936CEF55907EF0E0E4A60A918674C4B7ED?noSaveAs=1))
-- **Gestação (NASEM 2023):** o acréscimo de depósito de energia varia pelo IMC antes da gravidez, de cerca de +300
-  kcal/dia (baixo peso) a −50 kcal/dia (obesidade) [secundário; visto numa calculadora, não no relatório].
-  ([Perinatology](https://perinatology.com/calculators/GDM.htm))
+- **Gestação (NASEM 2023):** no 1º trimestre, vale a equação de não grávida. No 2º e no 3º, há equação própria por
+  categoria de atividade, que soma **9,16 kcal por semana de gestação**, mais o depósito de energia pelo IMC antes da
+  gravidez: **+300** (baixo peso), **+200** (peso normal), **+150** (sobrepeso), **−50** kcal/dia (obesidade)
+  [confirmado]. ([NASEM 2023, Tabela S-4](https://nap.nationalacademies.org/read/26818/chapter/2))
 - **Ganho de peso na gestação (IOM 2009):** 12,5 a 18 kg (baixo peso), 11,5 a 16 kg (peso normal), 7 a 11,5 kg
   (sobrepeso), 5 a 9 kg (obesidade) [secundário]. ([MSD Manuals](https://www.msdmanuals.com/professional/multimedia/table/guidelines-for-weight-gain-during-pregnancy))
-- **Lactação:** a produção de leite custa cerca de **15 a 20%** do gasto total (NASEM 2023) [secundário]. A regra de
+- **Lactação (NASEM 2023):** só leite materno, 0 a 6 meses: gasto + **540** (leite) − **140** (perda de peso) =
+  **+400 kcal/dia**; leite e outros alimentos, 7 a 12 meses: **+380 kcal/dia** [confirmado; corrigido de "15 a 20% do
+  gasto"]. Vale também para menores de 19 anos, com a equação delas. ([NASEM 2023, Tabelas S-5 e S-6](https://nap.nationalacademies.org/read/26818/chapter/2)) A regra de
   2005 era +500 − 170 = **+330 kcal/dia** de 0 a 6 meses e +400 de 6 a 12 meses [secundário].
 
 ### Fato: condições especiais
@@ -196,8 +253,8 @@ poucos", com "Prefiro não dizer". De 14 a 17, a história de peso e de emagreci
 
 ### O que isso muda no Boora
 
-- **14 a 17:** trocar Mifflin pelo NASEM 2023 continua certo, mas só depois de conferir os coeficientes na fonte
-  (a rede precisa abrir nap.nationalacademies.org). Até lá, o modo adolescente não deveria mostrar um número de
+- **14 a 17:** trocar Mifflin pelo NASEM 2023 continua certo. Os coeficientes foram conferidos na fonte em
+  19/11/2026 (tabela acima); falta a aprovação. Até lá, o modo adolescente não deveria mostrar um número de
   calorias como meta, só a orientação de comer com regularidade (proposta).
 - **Conflito com o motor:** hoje, gestação e lactação usam "o gasto estimado" (sem acréscimo). Isso fica **abaixo** do
   que as referências pedem no 2º e 3º trimestres e na amamentação. Ver Questões abertas.
@@ -218,12 +275,15 @@ poucos", com "Prefiro não dizer". De 14 a 17, a história de peso e de emagreci
 - **Carboidrato durante:** 30 a 60 g/h em exercício de mais de 60 min e intenso, em bebida de 6 a 8% a cada 10 a 15
   min (ISSN 2017) [confirmado, no resumo].
 - **Provas longas:** até **90 g/h** de glicose com frutose (dois transportadores no intestino) para mais de 2,5 h
-  [secundário]. Estudos testam 120 g/h, sem consenso de rendimento [secundário].
+  [secundário]. A AND/DC/ACSM 2016 confirma: 30 a 60 g/h de 1 a 2,5 h; **até 90 g/h** acima de 2,5 a 3 h
+  [confirmado]. ([AND/DC/ACSM 2016, tabela de carboidrato, p. 15](https://www.dietitians.ca/DietitiansOfCanada/media/Documents/Resources/noap-position-paper.pdf)) Estudos testam 120 g/h, sem consenso de
+  rendimento [secundário].
   ([GSSI, SSE 108](https://www.gssiweb.org/en/sports-science-exchange/article/sse-108-multiple-transportable-carbohydrates-and-their-benefits);
   [Jeukendrup 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC4008807))
 - **Recuperação rápida** (menos de 4 h até o próximo treino): ~1,2 g/kg/h de carboidrato, ou 0,8 g/kg/h com 0,2 a 0,4
   g/kg/h de proteína (ISSN 2017) [confirmado, no resumo].
-- **Antes do treino:** 1 a 4 g/kg de carboidrato de 1 a 4 h antes (AND/DC/ACSM 2016) [não confirmado nesta sessão].
+- **Antes do treino:** 1 a 4 g/kg de carboidrato de 1 a 4 h antes, para exercício de mais de 60 min (AND/DC/ACSM
+  2016) [confirmado]. ([AND/DC/ACSM 2016, tabela de carboidrato, p. 15](https://www.dietitians.ca/DietitiansOfCanada/media/Documents/Resources/noap-position-paper.pdf))
 - **Cafeína:** 3 a 6 mg/kg melhora o rendimento; a dose mínima pode ser 2 mg/kg (ISSN 2021) [confirmado].
   ([ISSN, cafeína](https://jissn.biomedcentral.com/articles/10.1186/s12970-020-00383-4))
 - **Ritmo de refeições:** jejum intermitente não supera a restrição diária (ISSN 2017) [confirmado, no resumo].
@@ -289,8 +349,8 @@ poucos", com "Prefiro não dizer". De 14 a 17, a história de peso e de emagreci
   dois treinos no dia, "dormir com pouco") são para uma parte das sessões, não para todas [secundário].
   ([Impey 2018, LJMU](https://researchonline.ljmu.ac.uk/id/eprint/8142/))
 - **Carboidrato por carga diária** (AND/DC/ACSM 2016): em [ciencia.md](ciencia.md), seção 4.
-- **Supercompensação antes de prova:** 10 a 12 g/kg/dia nas 36 a 48 h antes de provas de mais de 90 min [não
-  confirmado nesta sessão].
+- **Supercompensação antes de prova:** 10 a 12 g/kg/dia nas 36 a 48 h antes de provas de mais de 90 min
+  (AND/DC/ACSM 2016) [confirmado]. ([AND/DC/ACSM 2016, tabela de carboidrato, p. 14](https://www.dietitians.ca/DietitiansOfCanada/media/Documents/Resources/noap-position-paper.pdf))
 - **SBME 2009** (Rev Bras Med Esporte 15(3) supl.): cita 30 a 60 g/h no treino longo [secundário]; números em g/kg
   **não confirmados**. ([SciELO](https://www.scielo.br/j/rbme/a/4Y4gRJxwpZjVT4PsXRxtH9k/))
 
@@ -321,11 +381,15 @@ poucos", com "Prefiro não dizer". De 14 a 17, a história de peso e de emagreci
   varia muito entre pessoas; teste no treino antes de usar em prova; risco de doping por contaminação; orientação
   profissional "fortemente recomendada" [confirmado, no resumo].
   ([COI 2018, PDF](https://stillmed.olympics.com/media/Documents/Athletes/Medical-Scientific/Consensus-Statements/2018_dietary-supplements-high-performance-athlete.pdf))
-- **Creatina:** carga de 20 g/dia por 5 dias e depois 3 a 5 g/dia (COI 2018) [secundário]. A ISSN (2017) considera
+- **Creatina:** carga de ~20 g/dia (em 4 doses) por **5 a 7 dias** e depois 3 a 5 g/dia (COI 2018) [confirmado;
+  corrigido de "5 dias"]. ([COI 2018, Tabela 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC5867441/)) A ISSN (2017) considera
   segura em pessoas saudáveis, inclusive até 30 g/dia por 5 anos em estudos [confirmado, no resumo].
   ([ISSN, creatina](https://jissn.biomedcentral.com/articles/10.1186/s12970-017-0173-z))
-- **Cafeína:** 3 a 6 mg/kg (ISSN 2021) [confirmado]. Doses do COI para nitrato, bicarbonato e beta-alanina **não
-  confirmadas** nesta sessão (estão na Tabela 3 do consenso).
+- **Cafeína:** 3 a 6 mg/kg (ISSN 2021) [confirmado]. O COI 2018 dá o mesmo: 3 a 6 mg/kg cerca de 60 min antes; acima
+  de 9 mg/kg não melhora e aumenta efeitos ruins [confirmado].
+- **Doses do COI 2018** (Tabela 3) [confirmado]: **nitrato** 5 a 9 mmol (310 a 560 mg) de 2 a 3 h antes;
+  **bicarbonato de sódio** 0,2 a 0,4 g/kg de 60 a 150 min antes; **beta-alanina** ~65 mg/kg/dia, em doses de 0,8 a
+  1,6 g a cada 3 a 4 h, por 10 a 12 semanas. ([COI 2018, Tabela 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC5867441/))
 - **Adolescentes:** a AAP é contra suplementos de rendimento abaixo de 18 anos [secundário]; a evidência de segurança
   da creatina em adolescentes é "extremamente limitada" (revisão de 2018) [secundário]. ([Jagim 2018](https://www.frontiersin.org/articles/10.3389/fnut.2018.00115/full);
   [HealthyChildren, AAP](https://www.healthychildren.org/English/tips-tools/ask-the-pediatrician/Pages/my-15-year-old-wants-to-take-creatine-for-sports-performance-Is-creatine-safe-for-teen-athletes.aspx))
@@ -333,10 +397,16 @@ poucos", com "Prefiro não dizer". De 14 a 17, a história de peso e de emagreci
   constituintes, limites mínimos e máximos **por grupo populacional**, alegações e rotulagem [secundário]. Quando um
   limite é "não autorizado" para um grupo, o produto não pode ser indicado para ele; há constituintes só para 19 anos
   ou mais, fora gestantes e lactantes [secundário].
-- **Alegações (IN 28):** creatina, para "exercícios repetidos de curta duração e alta intensidade"; cafeína, para
-  resistência [secundário]. Os limites em g e mg **não foram confirmados**.
+- **Alegações (IN 28):** creatina: "A creatina auxilia no aumento do desempenho físico durante exercícios repetidos
+  de curta duração e alta intensidade" [confirmado]; cafeína, para resistência [secundário].
+- **Creatina (ANVISA):** só em suplementos para **19 anos ou mais**; quantidade diária de **exatamente 3 g**; rótulo
+  com "Este produto não deve ser consumido por gestantes, lactantes e crianças" [confirmado, regra descrita no Voto
+  135/2025]. ([ANVISA, Voto 135/2025](https://www.gov.br/anvisa/pt-br/composicao/diretoria-colegiada/reunioes-da-diretoria/votos/2025/rop-8.2025/2-5.pdf)) O limite de cafeína em mg **não foi confirmado**.
 - **Atualizações:** as listas da IN 28 são atualizadas periodicamente (art. 20 da RDC 243); em 2025 a ANVISA reavaliou
-  o limite máximo de creatina para adultos (Nota Técnica 27/2025); a IN 28 foi alterada em dezembro de 2025; as
+  o limite máximo de creatina para adultos (Nota Técnica 27/2025), com proposta de subir de 3 para **5 g/dia**
+  [confirmado: a proposta; o texto final não]; a IN 28 foi alterada pela IN 373, de 05/06/2025 [confirmado]
+  ([LegisWeb, IN 373/2025](https://www.legisweb.com.br/legislacao/?id=479296)); em jun/2026, o extrato fluido de guaraná entrou como fonte de cafeína para 19
+  anos ou mais [confirmado] ([ANVISA, Voto 166/2026](https://www.gov.br/anvisa/pt-br/composicao/diretoria-colegiada/reunioes-da-diretoria/votos/2026/rop-10.2026/2-4.pdf)); a IN 28 teria sido alterada em dezembro de 2025; as
   consultas públicas 1.324 e 1.325/2025 mexem na RDC 243 e na IN 28; uma apresentação diz que todos os suplementos
   devem ser notificados a partir de setembro de 2026 [secundário]. Não confirmei o texto final de nenhuma delas.
   ([ANVISA, voto 2025](https://www.gov.br/anvisa/pt-br/composicao/diretoria-colegiada/reunioes-da-diretoria/votos/2025/rop-8.2025/2-5.pdf);
@@ -526,8 +596,15 @@ poucos", com "Prefiro não dizer". De 14 a 17, a história de peso e de emagreci
 - Mountjoy M e col. Consenso do COI sobre REDs, 2023. https://pubmed.ncbi.nlm.nih.gov/37752011/
 - BMJ, notícia sobre o consenso REDs. https://bmjgroup.com/prolonged-mismatch-between-calories-eaten-and-burned-may-be-putting-many-athletes-at-risk-of-reds/
 
-**Não confirmados:** coeficientes NASEM 2023 (14 a 18); energia na gestação e lactação (NASEM 2023); proteína com
-GLP-1; doses do COI (nitrato, bicarbonato, beta-alanina); limites da IN 28 após 2025; pré-treino e supercompensação.
+- NASEM 2023, resumo com as Tabelas S-1 a S-6. https://nap.nationalacademies.org/read/26818/chapter/2
+- Maughan RJ e col. Consenso do COI sobre suplementos, 2018, texto completo (PMC). https://pmc.ncbi.nlm.nih.gov/articles/PMC5867441/
+- AND/DC/ACSM 2016, Nutrition and Athletic Performance (PDF dos Dietitians of Canada). https://www.dietitians.ca/DietitiansOfCanada/media/Documents/Resources/noap-position-paper.pdf
+- ANVISA, Voto 135/2025 (creatina e IN 28). https://www.gov.br/anvisa/pt-br/composicao/diretoria-colegiada/reunioes-da-diretoria/votos/2025/rop-8.2025/2-5.pdf
+- IN ANVISA 373/2025 (LegisWeb). https://www.legisweb.com.br/legislacao/?id=479296
+- ANVISA, Voto 166/2026 (guaraná como fonte de cafeína). https://www.gov.br/anvisa/pt-br/composicao/diretoria-colegiada/reunioes-da-diretoria/votos/2026/rop-10.2026/2-4.pdf
+
+**Não confirmados (após 19/11/2026):** proteína com GLP-1; KDIGO 2024; números do REDs; limite final de creatina
+(3 ou 5 g) e limite de cafeína na IN 28; alteração de dezembro de 2025.
 
 ---
 
