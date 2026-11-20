@@ -1,0 +1,2942 @@
+{
+  "titulo": "Catálogo de exercícios do Boora",
+  "versao": "0.1.0",
+  "assina": "CREF",
+  "estado": "rascunho",
+  "aprovado_por": null,
+  "aprovado_em": null,
+  "decisoes": [
+    "DEC-051",
+    "DEC-058",
+    "DEC-059"
+  ],
+  "fontes": [
+    "docs/pesquisa/treino-profissional.md (seções 5, 6 e 9)",
+    "docs/pesquisa/ciencia.md (seção 8)"
+  ],
+  "campos": {
+    "equipamento": "tudo o que o exercício pede, junto (barra, barra_fixa, suporte_de_barra, banco, banco_romano, degrau, halteres, kettlebell, maquina, polia, elastico, peso_do_corpo). Onde o texto diz 'halter ou kettlebell', qualquer um serve",
+    "locais": "onde o exercício costuma existir, pelo local_treino: academia_completa, academia_pequena, casa, ar_livre. É o ponto de partida; o motor confere os equipamentos que a pessoa disse ter",
+    "varias_articulacoes": "true para exercícios de várias articulações (os básicos, que vêm primeiro na sessão); false para os de uma articulação",
+    "regiao_carga": "as regiões que o exercício carrega; com dor ou lesão registrada numa delas, o exercício sai do plano (treino.contraindicacoes)",
+    "substitutos": "em ordem de preferência, do mesmo padrão sempre que possível",
+    "adolescentes": "false só para o que pede supervisão de carga alta (barra livre pesada); de 14 a 17 esses exercícios não entram (treino.adolescentes)"
+  },
+  "exercicios": [
+    {
+      "id": "agachamento-livre",
+      "nome": "Agachamento livre com barra",
+      "musculos": [
+        "quadríceps",
+        "glúteos",
+        "adutores",
+        "eretores da coluna"
+      ],
+      "equipamento": [
+        "barra",
+        "suporte_de_barra"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena"
+      ],
+      "nivel": "intermediario",
+      "padrao_movimento": "agachamento",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "joelho",
+        "quadril",
+        "lombar"
+      ],
+      "substitutos": [
+        "agachamento-smith",
+        "leg-press",
+        "agachamento-goblet"
+      ],
+      "contraindicacoes": [
+        "dor no joelho ao agachar fundo",
+        "dor lombar com carga nas costas",
+        "dor no ombro ao segurar a barra atrás do pescoço"
+      ],
+      "como_fazer": [
+        "Apoie a barra na parte de cima das costas, com o suporte na altura do peito e as travas de segurança montadas.",
+        "Pés na largura dos ombros, pontas um pouco para fora.",
+        "Desça levando o quadril para trás e para baixo, joelhos na direção dos pés, coluna firme.",
+        "Desça até onde mantém a coluna neutra e suba empurrando o chão."
+      ],
+      "adolescentes": false
+    },
+    {
+      "id": "agachamento-frontal",
+      "nome": "Agachamento frontal com barra",
+      "musculos": [
+        "quadríceps",
+        "glúteos",
+        "abdômen"
+      ],
+      "equipamento": [
+        "barra",
+        "suporte_de_barra"
+      ],
+      "locais": [
+        "academia_completa"
+      ],
+      "nivel": "avancado",
+      "padrao_movimento": "agachamento",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "joelho",
+        "punho",
+        "lombar"
+      ],
+      "substitutos": [
+        "agachamento-goblet",
+        "agachamento-livre",
+        "leg-press"
+      ],
+      "contraindicacoes": [
+        "dor no joelho ao agachar fundo",
+        "dor no punho ou no cotovelo ao segurar a barra na frente"
+      ],
+      "como_fazer": [
+        "Apoie a barra na frente dos ombros, cotovelos altos.",
+        "Desça com o tronco mais em pé que no agachamento livre.",
+        "Mantenha os cotovelos altos durante a descida.",
+        "Suba empurrando o chão, sem deixar o tronco cair para a frente."
+      ],
+      "adolescentes": false
+    },
+    {
+      "id": "agachamento-smith",
+      "nome": "Agachamento no Smith",
+      "musculos": [
+        "quadríceps",
+        "glúteos"
+      ],
+      "equipamento": [
+        "maquina"
+      ],
+      "locais": [
+        "academia_completa"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "agachamento",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "joelho",
+        "quadril",
+        "lombar"
+      ],
+      "substitutos": [
+        "leg-press",
+        "agachamento-goblet",
+        "agachamento-hack"
+      ],
+      "contraindicacoes": [
+        "dor no joelho ao agachar fundo",
+        "dor lombar com carga nas costas"
+      ],
+      "como_fazer": [
+        "Ajuste as travas de segurança um pouco abaixo do ponto mais baixo que vai usar.",
+        "Apoie a barra nas costas e solte a trava girando a barra.",
+        "Desça com controle até onde mantém a coluna neutra.",
+        "Suba e trave a barra girando de volta ao terminar."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "leg-press",
+      "nome": "Leg press",
+      "musculos": [
+        "quadríceps",
+        "glúteos",
+        "adutores"
+      ],
+      "equipamento": [
+        "maquina"
+      ],
+      "locais": [
+        "academia_completa"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "agachamento",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "joelho",
+        "quadril"
+      ],
+      "substitutos": [
+        "agachamento-hack",
+        "agachamento-goblet",
+        "agachamento-smith"
+      ],
+      "contraindicacoes": [
+        "dor no joelho ao dobrar muito",
+        "dor lombar quando o quadril sai do banco no fim da descida"
+      ],
+      "como_fazer": [
+        "Costas e quadril apoiados no banco, pés no meio da plataforma.",
+        "Solte as travas e desça dobrando os joelhos com controle.",
+        "Pare antes de o quadril sair do banco.",
+        "Empurre sem travar os joelhos no fim."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "agachamento-hack",
+      "nome": "Agachamento no hack",
+      "musculos": [
+        "quadríceps",
+        "glúteos"
+      ],
+      "equipamento": [
+        "maquina"
+      ],
+      "locais": [
+        "academia_completa"
+      ],
+      "nivel": "intermediario",
+      "padrao_movimento": "agachamento",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "joelho",
+        "quadril"
+      ],
+      "substitutos": [
+        "leg-press",
+        "agachamento-smith",
+        "agachamento-goblet"
+      ],
+      "contraindicacoes": [
+        "dor no joelho ao agachar fundo"
+      ],
+      "como_fazer": [
+        "Costas apoiadas no encosto, ombros sob as almofadas.",
+        "Pés na largura dos ombros, no meio da plataforma.",
+        "Desça com controle até onde o quadril continua apoiado.",
+        "Suba sem travar os joelhos."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "cadeira-extensora",
+      "nome": "Cadeira extensora",
+      "musculos": [
+        "quadríceps"
+      ],
+      "equipamento": [
+        "maquina"
+      ],
+      "locais": [
+        "academia_completa"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "agachamento",
+      "varias_articulacoes": false,
+      "regiao_carga": [
+        "joelho"
+      ],
+      "substitutos": [
+        "agachamento-goblet",
+        "leg-press",
+        "agachamento-elastico"
+      ],
+      "contraindicacoes": [
+        "dor na frente do joelho ao esticar a perna com carga"
+      ],
+      "como_fazer": [
+        "Ajuste o encosto para o joelho ficar alinhado ao eixo da máquina.",
+        "O rolo fica logo acima do tornozelo.",
+        "Estique as pernas sem dar tranco.",
+        "Desça devagar até o início."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "agachamento-goblet",
+      "nome": "Agachamento goblet",
+      "musculos": [
+        "quadríceps",
+        "glúteos",
+        "abdômen"
+      ],
+      "equipamento": [
+        "halteres"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "agachamento",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "joelho",
+        "quadril"
+      ],
+      "substitutos": [
+        "agachamento-peso-corpo",
+        "leg-press",
+        "sentar-levantar-banco"
+      ],
+      "contraindicacoes": [
+        "dor no joelho ao agachar fundo"
+      ],
+      "como_fazer": [
+        "Segure um halter (ou kettlebell) junto ao peito, com as duas mãos.",
+        "Pés um pouco mais abertos que os ombros.",
+        "Desça com o tronco em pé, cotovelos por dentro dos joelhos.",
+        "Suba empurrando o chão."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "agachamento-peso-corpo",
+      "nome": "Agachamento com o peso do corpo",
+      "musculos": [
+        "quadríceps",
+        "glúteos"
+      ],
+      "equipamento": [
+        "peso_do_corpo"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa",
+        "ar_livre"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "agachamento",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "joelho",
+        "quadril"
+      ],
+      "substitutos": [
+        "sentar-levantar-banco",
+        "agachamento-elastico",
+        "agachamento-goblet"
+      ],
+      "contraindicacoes": [
+        "dor no joelho ao agachar fundo"
+      ],
+      "como_fazer": [
+        "Pés na largura dos ombros, braços para a frente para equilibrar.",
+        "Desça levando o quadril para trás, como para sentar.",
+        "Joelhos na direção dos pés, calcanhares no chão.",
+        "Suba até ficar em pé."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "agachamento-elastico",
+      "nome": "Agachamento com elástico",
+      "musculos": [
+        "quadríceps",
+        "glúteos"
+      ],
+      "equipamento": [
+        "elastico"
+      ],
+      "locais": [
+        "casa",
+        "ar_livre"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "agachamento",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "joelho",
+        "quadril"
+      ],
+      "substitutos": [
+        "agachamento-peso-corpo",
+        "agachamento-goblet",
+        "sentar-levantar-banco"
+      ],
+      "contraindicacoes": [
+        "dor no joelho ao agachar fundo"
+      ],
+      "como_fazer": [
+        "Pise no meio do elástico com os pés na largura dos ombros.",
+        "Segure as pontas na altura dos ombros.",
+        "Agache como no agachamento com o peso do corpo.",
+        "Suba devagar, sem deixar o elástico puxar o tronco para a frente."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "sentar-levantar-banco",
+      "nome": "Sentar e levantar do banco",
+      "musculos": [
+        "quadríceps",
+        "glúteos"
+      ],
+      "equipamento": [
+        "banco"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa",
+        "ar_livre"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "agachamento",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "joelho",
+        "quadril"
+      ],
+      "substitutos": [
+        "agachamento-peso-corpo",
+        "leg-press",
+        "agachamento-goblet"
+      ],
+      "contraindicacoes": [
+        "dor no joelho ao levantar de cadeira baixa"
+      ],
+      "como_fazer": [
+        "Use um banco ou cadeira firme, encostado na parede.",
+        "Sente devagar, sem se jogar.",
+        "Incline o tronco um pouco para a frente e levante empurrando o chão.",
+        "Para ficar mais fácil, use um banco mais alto."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "levantamento-terra",
+      "nome": "Levantamento terra com barra",
+      "musculos": [
+        "glúteos",
+        "posteriores da coxa",
+        "eretores da coluna",
+        "trapézio"
+      ],
+      "equipamento": [
+        "barra"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena"
+      ],
+      "nivel": "avancado",
+      "padrao_movimento": "dobradica_quadril",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "lombar",
+        "quadril",
+        "joelho"
+      ],
+      "substitutos": [
+        "terra-romeno-halteres",
+        "terra-kettlebell",
+        "elevacao-quadril-barra"
+      ],
+      "contraindicacoes": [
+        "dor lombar ao pegar peso do chão",
+        "dor que desce pela perna"
+      ],
+      "como_fazer": [
+        "Barra sobre o meio dos pés, pés na largura do quadril.",
+        "Dobre o quadril e os joelhos para pegar a barra, coluna neutra.",
+        "Firme o abdômen e suba empurrando o chão, barra perto das pernas.",
+        "Desça pelo mesmo caminho, sem arredondar as costas."
+      ],
+      "adolescentes": false
+    },
+    {
+      "id": "terra-romeno-barra",
+      "nome": "Terra romeno com barra",
+      "musculos": [
+        "posteriores da coxa",
+        "glúteos",
+        "eretores da coluna"
+      ],
+      "equipamento": [
+        "barra"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena"
+      ],
+      "nivel": "intermediario",
+      "padrao_movimento": "dobradica_quadril",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "lombar",
+        "quadril"
+      ],
+      "substitutos": [
+        "terra-romeno-halteres",
+        "mesa-flexora",
+        "ponte-gluteo"
+      ],
+      "contraindicacoes": [
+        "dor lombar ao inclinar o tronco com peso",
+        "dor atrás da coxa"
+      ],
+      "como_fazer": [
+        "Comece em pé com a barra na frente das coxas, joelhos levemente dobrados.",
+        "Leve o quadril para trás, a barra desce rente às pernas.",
+        "Pare quando sentir a parte de trás da coxa esticar, coluna neutra.",
+        "Volte empurrando o quadril para a frente."
+      ],
+      "adolescentes": false
+    },
+    {
+      "id": "terra-romeno-halteres",
+      "nome": "Terra romeno com halteres",
+      "musculos": [
+        "posteriores da coxa",
+        "glúteos"
+      ],
+      "equipamento": [
+        "halteres"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "dobradica_quadril",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "lombar",
+        "quadril"
+      ],
+      "substitutos": [
+        "terra-kettlebell",
+        "ponte-gluteo",
+        "good-morning-elastico"
+      ],
+      "contraindicacoes": [
+        "dor lombar ao inclinar o tronco com peso"
+      ],
+      "como_fazer": [
+        "Um halter em cada mão, na frente das coxas.",
+        "Joelhos levemente dobrados, leve o quadril para trás.",
+        "Desça os halteres rente às pernas até sentir a coxa esticar.",
+        "Volte em pé contraindo os glúteos."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "terra-kettlebell",
+      "nome": "Terra com kettlebell",
+      "musculos": [
+        "glúteos",
+        "posteriores da coxa",
+        "quadríceps"
+      ],
+      "equipamento": [
+        "kettlebell"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "dobradica_quadril",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "lombar",
+        "quadril"
+      ],
+      "substitutos": [
+        "terra-romeno-halteres",
+        "ponte-gluteo",
+        "agachamento-goblet"
+      ],
+      "contraindicacoes": [
+        "dor lombar ao pegar peso do chão"
+      ],
+      "como_fazer": [
+        "Kettlebell no chão, entre os pés.",
+        "Dobre o quadril e os joelhos e segure a alça com as duas mãos, coluna neutra.",
+        "Suba empurrando o chão até ficar em pé.",
+        "Desça pelo mesmo caminho."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "elevacao-quadril-barra",
+      "nome": "Elevação de quadril com barra",
+      "musculos": [
+        "glúteos",
+        "posteriores da coxa"
+      ],
+      "equipamento": [
+        "barra",
+        "banco"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena"
+      ],
+      "nivel": "intermediario",
+      "padrao_movimento": "dobradica_quadril",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "quadril",
+        "lombar"
+      ],
+      "substitutos": [
+        "ponte-gluteo",
+        "ponte-gluteo-unilateral",
+        "terra-romeno-halteres"
+      ],
+      "contraindicacoes": [
+        "dor lombar ao estender o quadril",
+        "incômodo no osso do quadril com a barra (use uma almofada)"
+      ],
+      "como_fazer": [
+        "Costas apoiadas na beira do banco, barra sobre o quadril com almofada.",
+        "Pés no chão, joelhos dobrados.",
+        "Suba o quadril até alinhar com o tronco, sem arquear a lombar.",
+        "Desça com controle."
+      ],
+      "adolescentes": false
+    },
+    {
+      "id": "ponte-gluteo",
+      "nome": "Ponte de glúteo",
+      "musculos": [
+        "glúteos",
+        "posteriores da coxa"
+      ],
+      "equipamento": [
+        "peso_do_corpo"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa",
+        "ar_livre"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "dobradica_quadril",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "quadril"
+      ],
+      "substitutos": [
+        "ponte-gluteo-unilateral",
+        "elevacao-quadril-barra",
+        "good-morning-elastico"
+      ],
+      "contraindicacoes": [
+        "dor lombar ao subir o quadril"
+      ],
+      "como_fazer": [
+        "Deite de costas, joelhos dobrados, pés no chão.",
+        "Suba o quadril contraindo os glúteos.",
+        "Pare quando ombros, quadril e joelhos ficarem alinhados.",
+        "Desça devagar."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "ponte-gluteo-unilateral",
+      "nome": "Ponte de glúteo em uma perna",
+      "musculos": [
+        "glúteos",
+        "posteriores da coxa"
+      ],
+      "equipamento": [
+        "peso_do_corpo"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa",
+        "ar_livre"
+      ],
+      "nivel": "intermediario",
+      "padrao_movimento": "dobradica_quadril",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "quadril"
+      ],
+      "substitutos": [
+        "ponte-gluteo",
+        "elevacao-quadril-barra",
+        "subida-banco"
+      ],
+      "contraindicacoes": [
+        "dor lombar ao subir o quadril"
+      ],
+      "como_fazer": [
+        "Deite de costas, um pé no chão e a outra perna esticada no ar.",
+        "Suba o quadril com a perna de apoio.",
+        "Mantenha o quadril reto, sem cair para um lado.",
+        "Desça devagar e troque de lado."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "mesa-flexora",
+      "nome": "Mesa flexora",
+      "musculos": [
+        "posteriores da coxa"
+      ],
+      "equipamento": [
+        "maquina"
+      ],
+      "locais": [
+        "academia_completa"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "dobradica_quadril",
+      "varias_articulacoes": false,
+      "regiao_carga": [
+        "joelho"
+      ],
+      "substitutos": [
+        "terra-romeno-halteres",
+        "ponte-gluteo",
+        "good-morning-elastico"
+      ],
+      "contraindicacoes": [
+        "dor atrás do joelho ao dobrar com carga"
+      ],
+      "como_fazer": [
+        "Deite de bruços com o joelho alinhado ao eixo da máquina.",
+        "O rolo fica logo acima do calcanhar.",
+        "Dobre os joelhos trazendo o rolo em direção ao glúteo.",
+        "Volte devagar."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "good-morning-elastico",
+      "nome": "Good morning com elástico",
+      "musculos": [
+        "posteriores da coxa",
+        "glúteos",
+        "eretores da coluna"
+      ],
+      "equipamento": [
+        "elastico"
+      ],
+      "locais": [
+        "casa",
+        "ar_livre"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "dobradica_quadril",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "lombar",
+        "quadril"
+      ],
+      "substitutos": [
+        "ponte-gluteo",
+        "terra-romeno-halteres",
+        "terra-kettlebell"
+      ],
+      "contraindicacoes": [
+        "dor lombar ao inclinar o tronco"
+      ],
+      "como_fazer": [
+        "Pise no elástico e passe a outra ponta por trás do pescoço, sobre os ombros.",
+        "Joelhos levemente dobrados.",
+        "Incline o tronco levando o quadril para trás, coluna neutra.",
+        "Volte em pé contraindo os glúteos."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "swing-kettlebell",
+      "nome": "Swing com kettlebell",
+      "musculos": [
+        "glúteos",
+        "posteriores da coxa",
+        "abdômen"
+      ],
+      "equipamento": [
+        "kettlebell"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa"
+      ],
+      "nivel": "intermediario",
+      "padrao_movimento": "dobradica_quadril",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "lombar",
+        "quadril",
+        "ombro"
+      ],
+      "substitutos": [
+        "terra-kettlebell",
+        "terra-romeno-halteres",
+        "ponte-gluteo"
+      ],
+      "contraindicacoes": [
+        "dor lombar ao inclinar o tronco",
+        "dor no ombro ao balançar o peso"
+      ],
+      "como_fazer": [
+        "Kettlebell um pouco à frente dos pés; pegue com as duas mãos, quadril para trás.",
+        "Leve o peso entre as pernas e projete o quadril para a frente com força.",
+        "Os braços só guiam; o peso sobe até a altura do peito.",
+        "Deixe o peso descer e dobre o quadril de novo, coluna neutra."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "hiperextensao-lombar",
+      "nome": "Extensão de tronco no banco romano",
+      "musculos": [
+        "eretores da coluna",
+        "glúteos",
+        "posteriores da coxa"
+      ],
+      "equipamento": [
+        "banco_romano"
+      ],
+      "locais": [
+        "academia_completa"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "dobradica_quadril",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "lombar",
+        "quadril"
+      ],
+      "substitutos": [
+        "ponte-gluteo",
+        "bird-dog",
+        "terra-romeno-halteres"
+      ],
+      "contraindicacoes": [
+        "dor lombar ao estender o tronco"
+      ],
+      "como_fazer": [
+        "Ajuste o apoio para ficar logo abaixo do quadril.",
+        "Desça o tronco dobrando no quadril, coluna neutra.",
+        "Suba até alinhar o tronco com as pernas, sem passar disso.",
+        "Braços cruzados no peito."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "supino-reto-barra",
+      "nome": "Supino reto com barra",
+      "musculos": [
+        "peitoral",
+        "tríceps",
+        "deltoide anterior"
+      ],
+      "equipamento": [
+        "barra",
+        "banco",
+        "suporte_de_barra"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena"
+      ],
+      "nivel": "intermediario",
+      "padrao_movimento": "empurrar_horizontal",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "ombro",
+        "cotovelo",
+        "punho"
+      ],
+      "substitutos": [
+        "supino-halteres",
+        "supino-maquina",
+        "flexao"
+      ],
+      "contraindicacoes": [
+        "dor no ombro ao descer o peso no peito"
+      ],
+      "como_fazer": [
+        "Deite no banco com os olhos embaixo da barra e os pés no chão.",
+        "Mãos um pouco mais abertas que os ombros.",
+        "Desça a barra até o meio do peito, cotovelos um pouco fechados.",
+        "Empurre de volta. Com carga perto do limite, só com alguém ao lado."
+      ],
+      "adolescentes": false
+    },
+    {
+      "id": "supino-halteres",
+      "nome": "Supino com halteres",
+      "musculos": [
+        "peitoral",
+        "tríceps",
+        "deltoide anterior"
+      ],
+      "equipamento": [
+        "halteres",
+        "banco"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "empurrar_horizontal",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "ombro",
+        "cotovelo"
+      ],
+      "substitutos": [
+        "supino-maquina",
+        "supino-chao-halteres",
+        "flexao"
+      ],
+      "contraindicacoes": [
+        "dor no ombro ao descer o peso no peito"
+      ],
+      "como_fazer": [
+        "Deite no banco com um halter em cada mão, na altura do peito.",
+        "Empurre os halteres para cima até esticar os braços.",
+        "Desça com controle até o lado do peito.",
+        "Ao terminar, apoie os halteres nas coxas antes de sentar."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "supino-inclinado-halteres",
+      "nome": "Supino inclinado com halteres",
+      "musculos": [
+        "peitoral",
+        "deltoide anterior",
+        "tríceps"
+      ],
+      "equipamento": [
+        "halteres",
+        "banco"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "empurrar_horizontal",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "ombro",
+        "cotovelo"
+      ],
+      "substitutos": [
+        "supino-halteres",
+        "supino-maquina",
+        "flexao-inclinada"
+      ],
+      "contraindicacoes": [
+        "dor no ombro ao empurrar para cima e à frente"
+      ],
+      "como_fazer": [
+        "Banco inclinado entre 30 e 45 graus.",
+        "Halteres na altura do peito, cotovelos um pouco abaixo dos ombros.",
+        "Empurre para cima até esticar os braços.",
+        "Desça com controle."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "supino-maquina",
+      "nome": "Supino na máquina",
+      "musculos": [
+        "peitoral",
+        "tríceps",
+        "deltoide anterior"
+      ],
+      "equipamento": [
+        "maquina"
+      ],
+      "locais": [
+        "academia_completa"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "empurrar_horizontal",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "ombro",
+        "cotovelo"
+      ],
+      "substitutos": [
+        "supino-halteres",
+        "flexao-inclinada",
+        "crucifixo-polia"
+      ],
+      "contraindicacoes": [
+        "dor no ombro ao empurrar"
+      ],
+      "como_fazer": [
+        "Ajuste o banco para as pegadas ficarem na altura do meio do peito.",
+        "Costas apoiadas no encosto.",
+        "Empurre até esticar os braços sem travar os cotovelos.",
+        "Volte devagar."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "crucifixo-polia",
+      "nome": "Crucifixo na polia",
+      "musculos": [
+        "peitoral",
+        "deltoide anterior"
+      ],
+      "equipamento": [
+        "polia"
+      ],
+      "locais": [
+        "academia_completa"
+      ],
+      "nivel": "intermediario",
+      "padrao_movimento": "empurrar_horizontal",
+      "varias_articulacoes": false,
+      "regiao_carga": [
+        "ombro"
+      ],
+      "substitutos": [
+        "supino-maquina",
+        "supino-halteres",
+        "supino-elastico"
+      ],
+      "contraindicacoes": [
+        "dor na frente do ombro com os braços abertos"
+      ],
+      "como_fazer": [
+        "Polias na altura dos ombros, um pé à frente do outro.",
+        "Braços abertos, cotovelos levemente dobrados.",
+        "Junte as mãos na frente do peito, como num abraço.",
+        "Volte devagar até sentir o peito alongar, sem forçar o ombro."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "supino-chao-halteres",
+      "nome": "Supino no chão com halteres",
+      "musculos": [
+        "peitoral",
+        "tríceps"
+      ],
+      "equipamento": [
+        "halteres"
+      ],
+      "locais": [
+        "casa",
+        "academia_pequena"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "empurrar_horizontal",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "ombro",
+        "cotovelo"
+      ],
+      "substitutos": [
+        "supino-halteres",
+        "flexao",
+        "supino-elastico"
+      ],
+      "contraindicacoes": [
+        "dor no cotovelo ao empurrar"
+      ],
+      "como_fazer": [
+        "Deite no chão, joelhos dobrados, um halter em cada mão.",
+        "Cotovelos apoiados no chão, um pouco afastados do corpo.",
+        "Empurre os halteres para cima.",
+        "Desça até os cotovelos tocarem o chão de leve."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "flexao-inclinada",
+      "nome": "Flexão inclinada (mãos no banco ou na parede)",
+      "musculos": [
+        "peitoral",
+        "tríceps",
+        "deltoide anterior",
+        "abdômen"
+      ],
+      "equipamento": [
+        "peso_do_corpo"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa",
+        "ar_livre"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "empurrar_horizontal",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "ombro",
+        "punho"
+      ],
+      "substitutos": [
+        "flexao",
+        "supino-elastico",
+        "supino-maquina"
+      ],
+      "contraindicacoes": [
+        "dor no punho com a mão apoiada",
+        "dor no ombro ao descer"
+      ],
+      "como_fazer": [
+        "Apoie as mãos num banco firme, num degrau alto ou na parede.",
+        "Corpo reto, da cabeça aos calcanhares.",
+        "Desça o peito em direção ao apoio.",
+        "Empurre de volta. Quanto mais alto o apoio, mais fácil."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "flexao",
+      "nome": "Flexão no chão",
+      "musculos": [
+        "peitoral",
+        "tríceps",
+        "deltoide anterior",
+        "abdômen"
+      ],
+      "equipamento": [
+        "peso_do_corpo"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa",
+        "ar_livre"
+      ],
+      "nivel": "intermediario",
+      "padrao_movimento": "empurrar_horizontal",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "ombro",
+        "punho",
+        "cotovelo"
+      ],
+      "substitutos": [
+        "flexao-inclinada",
+        "supino-halteres",
+        "flexao-pes-elevados"
+      ],
+      "contraindicacoes": [
+        "dor no punho com a mão apoiada",
+        "dor no ombro ao descer"
+      ],
+      "como_fazer": [
+        "Mãos no chão um pouco mais abertas que os ombros.",
+        "Corpo reto, abdômen firme.",
+        "Desça até o peito chegar perto do chão, cotovelos um pouco fechados.",
+        "Empurre de volta."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "flexao-pes-elevados",
+      "nome": "Flexão com os pés elevados",
+      "musculos": [
+        "peitoral",
+        "deltoide anterior",
+        "tríceps"
+      ],
+      "equipamento": [
+        "peso_do_corpo",
+        "banco"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa",
+        "ar_livre"
+      ],
+      "nivel": "avancado",
+      "padrao_movimento": "empurrar_horizontal",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "ombro",
+        "punho",
+        "cotovelo"
+      ],
+      "substitutos": [
+        "flexao",
+        "supino-inclinado-halteres",
+        "flexao-pike"
+      ],
+      "contraindicacoes": [
+        "dor no punho com a mão apoiada",
+        "dor no ombro ao descer"
+      ],
+      "como_fazer": [
+        "Pés num banco ou degrau, mãos no chão.",
+        "Corpo reto, abdômen firme.",
+        "Desça o peito em direção ao chão.",
+        "Empurre de volta."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "supino-elastico",
+      "nome": "Supino em pé com elástico",
+      "musculos": [
+        "peitoral",
+        "tríceps"
+      ],
+      "equipamento": [
+        "elastico"
+      ],
+      "locais": [
+        "casa",
+        "ar_livre"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "empurrar_horizontal",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "ombro",
+        "cotovelo"
+      ],
+      "substitutos": [
+        "flexao-inclinada",
+        "flexao",
+        "supino-chao-halteres"
+      ],
+      "contraindicacoes": [
+        "dor no ombro ao empurrar"
+      ],
+      "como_fazer": [
+        "Prenda o elástico atrás de você, na altura do peito (poste, grade ou porta com o acessório próprio).",
+        "Um pé à frente do outro, pontas do elástico nas mãos.",
+        "Empurre para a frente até esticar os braços.",
+        "Volte devagar."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "desenvolvimento-barra",
+      "nome": "Desenvolvimento em pé com barra",
+      "musculos": [
+        "deltoide anterior",
+        "deltoide lateral",
+        "tríceps",
+        "abdômen"
+      ],
+      "equipamento": [
+        "barra",
+        "suporte_de_barra"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena"
+      ],
+      "nivel": "intermediario",
+      "padrao_movimento": "empurrar_vertical",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "ombro",
+        "lombar",
+        "cotovelo"
+      ],
+      "substitutos": [
+        "desenvolvimento-halteres",
+        "desenvolvimento-maquina",
+        "desenvolvimento-landmine"
+      ],
+      "contraindicacoes": [
+        "dor no ombro ao levantar o braço acima da cabeça",
+        "dor lombar ao arquear as costas"
+      ],
+      "como_fazer": [
+        "Barra na frente dos ombros, mãos um pouco mais abertas que eles.",
+        "Glúteos e abdômen firmes.",
+        "Empurre a barra para cima, passando a cabeça para a frente quando a barra passar.",
+        "Desça com controle até os ombros."
+      ],
+      "adolescentes": false
+    },
+    {
+      "id": "desenvolvimento-halteres",
+      "nome": "Desenvolvimento com halteres",
+      "musculos": [
+        "deltoide anterior",
+        "deltoide lateral",
+        "tríceps"
+      ],
+      "equipamento": [
+        "halteres"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "empurrar_vertical",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "ombro",
+        "cotovelo"
+      ],
+      "substitutos": [
+        "desenvolvimento-maquina",
+        "desenvolvimento-elastico",
+        "desenvolvimento-landmine"
+      ],
+      "contraindicacoes": [
+        "dor no ombro ao levantar o braço acima da cabeça"
+      ],
+      "como_fazer": [
+        "Sentado com encosto ou em pé, halteres na altura dos ombros.",
+        "Empurre para cima até quase esticar os braços.",
+        "Não arqueie a lombar.",
+        "Desça com controle até a altura das orelhas."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "desenvolvimento-maquina",
+      "nome": "Desenvolvimento na máquina",
+      "musculos": [
+        "deltoide anterior",
+        "deltoide lateral",
+        "tríceps"
+      ],
+      "equipamento": [
+        "maquina"
+      ],
+      "locais": [
+        "academia_completa"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "empurrar_vertical",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "ombro",
+        "cotovelo"
+      ],
+      "substitutos": [
+        "desenvolvimento-halteres",
+        "desenvolvimento-landmine",
+        "flexao-pike"
+      ],
+      "contraindicacoes": [
+        "dor no ombro ao levantar o braço acima da cabeça"
+      ],
+      "como_fazer": [
+        "Ajuste o banco para as pegadas ficarem na altura dos ombros.",
+        "Costas apoiadas.",
+        "Empurre para cima sem travar os cotovelos.",
+        "Volte devagar."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "desenvolvimento-landmine",
+      "nome": "Desenvolvimento na barra apoiada (landmine)",
+      "musculos": [
+        "deltoide anterior",
+        "peitoral",
+        "tríceps"
+      ],
+      "equipamento": [
+        "barra"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena"
+      ],
+      "nivel": "intermediario",
+      "padrao_movimento": "empurrar_vertical",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "ombro"
+      ],
+      "substitutos": [
+        "desenvolvimento-halteres",
+        "desenvolvimento-maquina",
+        "flexao-inclinada"
+      ],
+      "contraindicacoes": [
+        "dor no ombro ao empurrar para cima e à frente"
+      ],
+      "como_fazer": [
+        "Uma ponta da barra presa no canto ou no suporte próprio; a outra na mão, na altura do ombro.",
+        "Em pé ou ajoelhado, abdômen firme.",
+        "Empurre a barra para cima e para a frente.",
+        "Desça com controle."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "flexao-pike",
+      "nome": "Flexão pike (quadril alto)",
+      "musculos": [
+        "deltoide anterior",
+        "tríceps"
+      ],
+      "equipamento": [
+        "peso_do_corpo"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa",
+        "ar_livre"
+      ],
+      "nivel": "intermediario",
+      "padrao_movimento": "empurrar_vertical",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "ombro",
+        "punho"
+      ],
+      "substitutos": [
+        "desenvolvimento-elastico",
+        "desenvolvimento-halteres",
+        "flexao-inclinada"
+      ],
+      "contraindicacoes": [
+        "dor no ombro ao apoiar o peso acima da cabeça",
+        "dor no punho com a mão apoiada"
+      ],
+      "como_fazer": [
+        "Mãos no chão e quadril alto, o corpo forma um V invertido.",
+        "Dobre os cotovelos levando a cabeça em direção ao chão, à frente das mãos.",
+        "Empurre de volta.",
+        "Para facilitar, deixe as mãos num banco."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "desenvolvimento-elastico",
+      "nome": "Desenvolvimento com elástico",
+      "musculos": [
+        "deltoide anterior",
+        "deltoide lateral",
+        "tríceps"
+      ],
+      "equipamento": [
+        "elastico"
+      ],
+      "locais": [
+        "casa",
+        "ar_livre"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "empurrar_vertical",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "ombro"
+      ],
+      "substitutos": [
+        "desenvolvimento-halteres",
+        "flexao-pike",
+        "elevacao-lateral-elastico"
+      ],
+      "contraindicacoes": [
+        "dor no ombro ao levantar o braço acima da cabeça"
+      ],
+      "como_fazer": [
+        "Pise no meio do elástico, pontas nas mãos na altura dos ombros.",
+        "Empurre para cima até quase esticar os braços.",
+        "Não arqueie a lombar.",
+        "Desça devagar."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "remada-baixa-polia",
+      "nome": "Remada baixa na polia",
+      "musculos": [
+        "dorsais",
+        "romboides",
+        "bíceps",
+        "deltoide posterior"
+      ],
+      "equipamento": [
+        "polia"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "puxar_horizontal",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "ombro",
+        "cotovelo",
+        "lombar"
+      ],
+      "substitutos": [
+        "remada-maquina",
+        "remada-unilateral-halter",
+        "remada-elastico"
+      ],
+      "contraindicacoes": [
+        "dor lombar ao inclinar o tronco",
+        "dor no ombro ao puxar"
+      ],
+      "como_fazer": [
+        "Sente com os pés apoiados e os joelhos levemente dobrados.",
+        "Tronco em pé, coluna neutra.",
+        "Puxe a pegada até a barriga, levando os ombros para trás.",
+        "Volte devagar sem curvar as costas."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "remada-curvada-barra",
+      "nome": "Remada curvada com barra",
+      "musculos": [
+        "dorsais",
+        "romboides",
+        "bíceps",
+        "eretores da coluna"
+      ],
+      "equipamento": [
+        "barra"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena"
+      ],
+      "nivel": "intermediario",
+      "padrao_movimento": "puxar_horizontal",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "lombar",
+        "ombro",
+        "cotovelo"
+      ],
+      "substitutos": [
+        "remada-unilateral-halter",
+        "remada-baixa-polia",
+        "remada-maquina"
+      ],
+      "contraindicacoes": [
+        "dor lombar ao inclinar o tronco com peso"
+      ],
+      "como_fazer": [
+        "Em pé, joelhos levemente dobrados, tronco inclinado à frente com a coluna neutra.",
+        "Barra pendurada abaixo dos ombros.",
+        "Puxe a barra até a parte de baixo do peito.",
+        "Desça com controle sem mudar a posição do tronco."
+      ],
+      "adolescentes": false
+    },
+    {
+      "id": "remada-unilateral-halter",
+      "nome": "Remada unilateral com halter",
+      "musculos": [
+        "dorsais",
+        "romboides",
+        "bíceps"
+      ],
+      "equipamento": [
+        "halteres",
+        "banco"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "puxar_horizontal",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "ombro",
+        "cotovelo"
+      ],
+      "substitutos": [
+        "remada-baixa-polia",
+        "remada-elastico",
+        "remada-maquina"
+      ],
+      "contraindicacoes": [
+        "dor no ombro ao puxar"
+      ],
+      "como_fazer": [
+        "Apoie uma mão e o joelho do mesmo lado no banco.",
+        "Halter na outra mão, braço esticado.",
+        "Puxe o halter em direção ao quadril, cotovelo perto do corpo.",
+        "Desça devagar e troque de lado."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "remada-maquina",
+      "nome": "Remada na máquina com apoio no peito",
+      "musculos": [
+        "dorsais",
+        "romboides",
+        "bíceps"
+      ],
+      "equipamento": [
+        "maquina"
+      ],
+      "locais": [
+        "academia_completa"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "puxar_horizontal",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "ombro",
+        "cotovelo"
+      ],
+      "substitutos": [
+        "remada-baixa-polia",
+        "remada-unilateral-halter",
+        "remada-elastico"
+      ],
+      "contraindicacoes": [
+        "dor no ombro ao puxar"
+      ],
+      "como_fazer": [
+        "Ajuste o banco para o peito ficar apoiado e as pegadas ao alcance dos braços esticados.",
+        "Puxe as pegadas levando os cotovelos para trás.",
+        "Junte as escápulas no fim.",
+        "Volte devagar."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "remada-invertida",
+      "nome": "Remada invertida na barra baixa",
+      "musculos": [
+        "dorsais",
+        "romboides",
+        "bíceps",
+        "abdômen"
+      ],
+      "equipamento": [
+        "barra_fixa"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "ar_livre"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "puxar_horizontal",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "ombro",
+        "cotovelo"
+      ],
+      "substitutos": [
+        "remada-elastico",
+        "remada-unilateral-halter",
+        "remada-baixa-polia"
+      ],
+      "contraindicacoes": [
+        "dor no ombro ao puxar"
+      ],
+      "como_fazer": [
+        "Use uma barra firme na altura da cintura (barra baixa da praça, Smith ou argolas). Nunca uma mesa.",
+        "Deite embaixo e segure a barra, corpo reto e calcanhares no chão.",
+        "Puxe o peito em direção à barra.",
+        "Desça devagar. Quanto mais em pé o corpo, mais fácil."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "remada-elastico",
+      "nome": "Remada com elástico",
+      "musculos": [
+        "dorsais",
+        "romboides",
+        "bíceps"
+      ],
+      "equipamento": [
+        "elastico"
+      ],
+      "locais": [
+        "casa",
+        "ar_livre"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "puxar_horizontal",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "ombro",
+        "cotovelo"
+      ],
+      "substitutos": [
+        "remada-invertida",
+        "remada-unilateral-halter",
+        "remada-baixa-polia"
+      ],
+      "contraindicacoes": [
+        "dor no ombro ao puxar"
+      ],
+      "como_fazer": [
+        "Prenda o elástico na altura do peito (poste, grade, porta com o acessório próprio) ou passe pelos pés, sentado.",
+        "Braços esticados, pontas nas mãos.",
+        "Puxe levando os cotovelos para trás e juntando as escápulas.",
+        "Volte devagar."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "puxada-frente",
+      "nome": "Puxada na frente (polia alta)",
+      "musculos": [
+        "dorsais",
+        "bíceps",
+        "romboides"
+      ],
+      "equipamento": [
+        "polia"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "puxar_vertical",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "ombro",
+        "cotovelo"
+      ],
+      "substitutos": [
+        "barra-fixa-assistida",
+        "puxada-elastico",
+        "remada-baixa-polia"
+      ],
+      "contraindicacoes": [
+        "dor no ombro ao puxar com os braços acima da cabeça"
+      ],
+      "como_fazer": [
+        "Sente com as coxas presas sob o apoio.",
+        "Mãos um pouco mais abertas que os ombros.",
+        "Puxe a barra até a parte de cima do peito, tronco levemente inclinado para trás.",
+        "Volte devagar até esticar os braços."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "barra-fixa",
+      "nome": "Barra fixa",
+      "musculos": [
+        "dorsais",
+        "bíceps",
+        "romboides",
+        "abdômen"
+      ],
+      "equipamento": [
+        "barra_fixa"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa",
+        "ar_livre"
+      ],
+      "nivel": "avancado",
+      "padrao_movimento": "puxar_vertical",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "ombro",
+        "cotovelo"
+      ],
+      "substitutos": [
+        "barra-fixa-assistida",
+        "barra-fixa-negativa",
+        "puxada-frente"
+      ],
+      "contraindicacoes": [
+        "dor no ombro ao ficar pendurado",
+        "dor no cotovelo ao puxar"
+      ],
+      "como_fazer": [
+        "Segure a barra com as mãos um pouco mais abertas que os ombros.",
+        "Comece pendurado, braços esticados.",
+        "Puxe até o queixo passar a barra.",
+        "Desça devagar até esticar os braços."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "barra-fixa-assistida",
+      "nome": "Barra fixa assistida",
+      "musculos": [
+        "dorsais",
+        "bíceps",
+        "romboides"
+      ],
+      "equipamento": [
+        "maquina"
+      ],
+      "locais": [
+        "academia_completa"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "puxar_vertical",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "ombro",
+        "cotovelo"
+      ],
+      "substitutos": [
+        "puxada-frente",
+        "barra-fixa-negativa",
+        "puxada-elastico"
+      ],
+      "contraindicacoes": [
+        "dor no ombro ao ficar pendurado"
+      ],
+      "como_fazer": [
+        "Na máquina de barra assistida, ajoelhe ou pise no apoio.",
+        "Quanto mais peso de ajuda, mais fácil.",
+        "Puxe até o queixo passar a barra.",
+        "Desça devagar."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "barra-fixa-negativa",
+      "nome": "Barra fixa só na descida",
+      "musculos": [
+        "dorsais",
+        "bíceps"
+      ],
+      "equipamento": [
+        "barra_fixa",
+        "banco"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa",
+        "ar_livre"
+      ],
+      "nivel": "intermediario",
+      "padrao_movimento": "puxar_vertical",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "ombro",
+        "cotovelo"
+      ],
+      "substitutos": [
+        "barra-fixa-assistida",
+        "puxada-elastico",
+        "remada-invertida"
+      ],
+      "contraindicacoes": [
+        "dor no ombro ao ficar pendurado",
+        "dor no cotovelo ao descer"
+      ],
+      "como_fazer": [
+        "Suba num banco firme até ficar com o queixo acima da barra.",
+        "Tire os pés do banco.",
+        "Desça o mais devagar que conseguir, de 3 a 5 segundos, até esticar os braços.",
+        "Volte ao banco e repita."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "puxada-elastico",
+      "nome": "Puxada com elástico preso no alto",
+      "musculos": [
+        "dorsais",
+        "bíceps"
+      ],
+      "equipamento": [
+        "elastico"
+      ],
+      "locais": [
+        "casa",
+        "ar_livre"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "puxar_vertical",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "ombro",
+        "cotovelo"
+      ],
+      "substitutos": [
+        "puxada-frente",
+        "remada-elastico",
+        "barra-fixa-negativa"
+      ],
+      "contraindicacoes": [
+        "dor no ombro ao puxar com os braços acima da cabeça"
+      ],
+      "como_fazer": [
+        "Prenda o elástico num ponto alto e firme (barra, galho grosso, porta com o acessório próprio).",
+        "Ajoelhado ou sentado, braços esticados para cima.",
+        "Puxe os cotovelos para baixo, em direção às costelas.",
+        "Volte devagar."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "agachamento-bulgaro",
+      "nome": "Agachamento búlgaro",
+      "musculos": [
+        "quadríceps",
+        "glúteos",
+        "adutores"
+      ],
+      "equipamento": [
+        "banco"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa",
+        "ar_livre"
+      ],
+      "nivel": "intermediario",
+      "padrao_movimento": "unilateral_pernas",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "joelho",
+        "quadril",
+        "tornozelo"
+      ],
+      "substitutos": [
+        "afundo-reverso",
+        "subida-banco",
+        "agachamento-goblet"
+      ],
+      "contraindicacoes": [
+        "dor no joelho ao agachar fundo",
+        "falta de equilíbrio (comece segurando num apoio)"
+      ],
+      "como_fazer": [
+        "Fique de costas para um banco e apoie o peito de um pé atrás, nele.",
+        "O pé da frente fica a um passo largo do banco.",
+        "Desça o joelho de trás em direção ao chão, tronco firme.",
+        "Suba empurrando com a perna da frente. Pode segurar halteres."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "afundo",
+      "nome": "Afundo à frente",
+      "musculos": [
+        "quadríceps",
+        "glúteos"
+      ],
+      "equipamento": [
+        "peso_do_corpo"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa",
+        "ar_livre"
+      ],
+      "nivel": "intermediario",
+      "padrao_movimento": "unilateral_pernas",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "joelho",
+        "quadril",
+        "tornozelo"
+      ],
+      "substitutos": [
+        "afundo-reverso",
+        "subida-banco",
+        "agachamento-bulgaro"
+      ],
+      "contraindicacoes": [
+        "dor no joelho ao frear o passo",
+        "falta de equilíbrio"
+      ],
+      "como_fazer": [
+        "Em pé, dê um passo largo à frente.",
+        "Desça até os dois joelhos ficarem dobrados perto de 90 graus.",
+        "Empurre com a perna da frente para voltar.",
+        "Alterne as pernas. Pode segurar halteres."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "afundo-reverso",
+      "nome": "Afundo para trás",
+      "musculos": [
+        "quadríceps",
+        "glúteos"
+      ],
+      "equipamento": [
+        "peso_do_corpo"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa",
+        "ar_livre"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "unilateral_pernas",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "joelho",
+        "quadril"
+      ],
+      "substitutos": [
+        "subida-banco",
+        "afundo",
+        "agachamento-bulgaro"
+      ],
+      "contraindicacoes": [
+        "dor no joelho ao agachar fundo",
+        "falta de equilíbrio (segure num apoio)"
+      ],
+      "como_fazer": [
+        "Em pé, dê um passo para trás.",
+        "Desça o joelho de trás em direção ao chão.",
+        "Volte empurrando com a perna da frente.",
+        "Alterne as pernas. Costuma incomodar menos o joelho que o afundo à frente."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "subida-banco",
+      "nome": "Subida no banco",
+      "musculos": [
+        "quadríceps",
+        "glúteos"
+      ],
+      "equipamento": [
+        "banco"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa",
+        "ar_livre"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "unilateral_pernas",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "joelho",
+        "quadril",
+        "tornozelo"
+      ],
+      "substitutos": [
+        "afundo-reverso",
+        "agachamento-bulgaro",
+        "sentar-levantar-banco"
+      ],
+      "contraindicacoes": [
+        "dor no joelho ao subir degrau",
+        "falta de equilíbrio"
+      ],
+      "como_fazer": [
+        "Use um banco ou degrau firme, na altura do joelho ou mais baixo.",
+        "Apoie o pé inteiro em cima.",
+        "Suba empurrando com a perna de cima, sem pegar impulso com a de baixo.",
+        "Desça devagar e alterne."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "passada-andando",
+      "nome": "Passada andando",
+      "musculos": [
+        "quadríceps",
+        "glúteos",
+        "adutores"
+      ],
+      "equipamento": [
+        "peso_do_corpo"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa",
+        "ar_livre"
+      ],
+      "nivel": "intermediario",
+      "padrao_movimento": "unilateral_pernas",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "joelho",
+        "quadril",
+        "tornozelo"
+      ],
+      "substitutos": [
+        "afundo",
+        "afundo-reverso",
+        "subida-banco"
+      ],
+      "contraindicacoes": [
+        "dor no joelho ao frear o passo",
+        "falta de equilíbrio"
+      ],
+      "como_fazer": [
+        "Precisa de um espaço livre de alguns metros.",
+        "Dê um passo largo à frente e desça como no afundo.",
+        "Suba trazendo a perna de trás à frente, já no passo seguinte.",
+        "Siga andando. Pode segurar halteres."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "prancha",
+      "nome": "Prancha",
+      "musculos": [
+        "abdômen",
+        "oblíquos"
+      ],
+      "equipamento": [
+        "peso_do_corpo"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa",
+        "ar_livre"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "core",
+      "varias_articulacoes": false,
+      "regiao_carga": [
+        "ombro",
+        "lombar"
+      ],
+      "substitutos": [
+        "dead-bug",
+        "prancha-lateral",
+        "bird-dog"
+      ],
+      "contraindicacoes": [
+        "dor lombar na posição (baixe para os joelhos)"
+      ],
+      "como_fazer": [
+        "Antebraços no chão, cotovelos embaixo dos ombros.",
+        "Corpo reto, da cabeça aos calcanhares, abdômen firme.",
+        "Respire normalmente e segure o tempo pedido.",
+        "Para facilitar, apoie os joelhos."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "prancha-lateral",
+      "nome": "Prancha lateral",
+      "musculos": [
+        "oblíquos",
+        "abdômen",
+        "glúteos"
+      ],
+      "equipamento": [
+        "peso_do_corpo"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa",
+        "ar_livre"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "core",
+      "varias_articulacoes": false,
+      "regiao_carga": [
+        "ombro"
+      ],
+      "substitutos": [
+        "prancha",
+        "pallof-elastico",
+        "carregar-mala"
+      ],
+      "contraindicacoes": [
+        "dor no ombro de apoio"
+      ],
+      "como_fazer": [
+        "Deite de lado, antebraço no chão embaixo do ombro.",
+        "Suba o quadril até alinhar o corpo.",
+        "Segure o tempo pedido e troque de lado.",
+        "Para facilitar, apoie o joelho de baixo."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "dead-bug",
+      "nome": "Dead bug (inseto morto)",
+      "musculos": [
+        "abdômen"
+      ],
+      "equipamento": [
+        "peso_do_corpo"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa",
+        "ar_livre"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "core",
+      "varias_articulacoes": false,
+      "regiao_carga": [],
+      "substitutos": [
+        "prancha",
+        "bird-dog",
+        "pallof-elastico"
+      ],
+      "contraindicacoes": [
+        "dor lombar ao esticar a perna (diminua o movimento)"
+      ],
+      "como_fazer": [
+        "Deite de costas, braços para o teto, quadril e joelhos dobrados a 90 graus.",
+        "Encoste a lombar no chão.",
+        "Estique um braço e a perna do lado oposto, sem tirar a lombar do chão.",
+        "Volte e alterne."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "bird-dog",
+      "nome": "Quatro apoios com braço e perna (bird dog)",
+      "musculos": [
+        "abdômen",
+        "eretores da coluna",
+        "glúteos"
+      ],
+      "equipamento": [
+        "peso_do_corpo"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa",
+        "ar_livre"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "core",
+      "varias_articulacoes": false,
+      "regiao_carga": [
+        "punho"
+      ],
+      "substitutos": [
+        "dead-bug",
+        "prancha",
+        "ponte-gluteo"
+      ],
+      "contraindicacoes": [
+        "dor no punho com a mão apoiada",
+        "dor no joelho apoiado (use um tapete)"
+      ],
+      "como_fazer": [
+        "Fique de quatro apoios, mãos embaixo dos ombros e joelhos embaixo do quadril.",
+        "Estique um braço à frente e a perna do lado oposto para trás.",
+        "Mantenha o quadril parado, sem girar.",
+        "Volte e alterne."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "pallof-elastico",
+      "nome": "Pallof press (anti-rotação)",
+      "musculos": [
+        "oblíquos",
+        "abdômen"
+      ],
+      "equipamento": [
+        "elastico"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa",
+        "ar_livre"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "core",
+      "varias_articulacoes": false,
+      "regiao_carga": [],
+      "substitutos": [
+        "prancha-lateral",
+        "dead-bug",
+        "carregar-mala"
+      ],
+      "contraindicacoes": [
+        "nenhuma comum"
+      ],
+      "como_fazer": [
+        "Prenda o elástico (ou use a polia) na altura do peito, ao seu lado.",
+        "Segure a ponta com as duas mãos junto ao peito.",
+        "Empurre as mãos à frente sem deixar o tronco girar.",
+        "Volte devagar e troque de lado."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "abdominal-curto",
+      "nome": "Abdominal curto",
+      "musculos": [
+        "abdômen"
+      ],
+      "equipamento": [
+        "peso_do_corpo"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa",
+        "ar_livre"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "core",
+      "varias_articulacoes": false,
+      "regiao_carga": [],
+      "substitutos": [
+        "dead-bug",
+        "prancha",
+        "pallof-elastico"
+      ],
+      "contraindicacoes": [
+        "dor no pescoço ao puxar a cabeça (mãos no peito)"
+      ],
+      "como_fazer": [
+        "Deite de costas, joelhos dobrados, pés no chão.",
+        "Mãos cruzadas no peito.",
+        "Suba só os ombros, enrolando a parte de cima do tronco.",
+        "Desça devagar."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "elevacao-pernas-suspenso",
+      "nome": "Elevação de pernas pendurado",
+      "musculos": [
+        "abdômen",
+        "flexores do quadril"
+      ],
+      "equipamento": [
+        "barra_fixa"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa",
+        "ar_livre"
+      ],
+      "nivel": "avancado",
+      "padrao_movimento": "core",
+      "varias_articulacoes": false,
+      "regiao_carga": [
+        "ombro",
+        "lombar"
+      ],
+      "substitutos": [
+        "dead-bug",
+        "abdominal-curto",
+        "prancha"
+      ],
+      "contraindicacoes": [
+        "dor no ombro ao ficar pendurado",
+        "dor lombar ao subir as pernas"
+      ],
+      "como_fazer": [
+        "Pendure-se na barra, braços esticados.",
+        "Suba os joelhos em direção ao peito, sem balançar.",
+        "Desça devagar.",
+        "Mais difícil: pernas esticadas."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "panturrilha-em-pe",
+      "nome": "Panturrilha em pé",
+      "musculos": [
+        "panturrilha"
+      ],
+      "equipamento": [
+        "peso_do_corpo"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa",
+        "ar_livre"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "panturrilha",
+      "varias_articulacoes": false,
+      "regiao_carga": [
+        "tornozelo"
+      ],
+      "substitutos": [
+        "panturrilha-unilateral-degrau",
+        "panturrilha-sentado"
+      ],
+      "contraindicacoes": [
+        "dor no tendão de Aquiles ao subir na ponta dos pés"
+      ],
+      "como_fazer": [
+        "Em pé, segure num apoio para o equilíbrio.",
+        "Suba na ponta dos pés o mais alto que der.",
+        "Desça devagar.",
+        "Mais carga: segure halteres ou use a máquina."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "panturrilha-sentado",
+      "nome": "Panturrilha sentado",
+      "musculos": [
+        "panturrilha"
+      ],
+      "equipamento": [
+        "maquina"
+      ],
+      "locais": [
+        "academia_completa"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "panturrilha",
+      "varias_articulacoes": false,
+      "regiao_carga": [
+        "tornozelo"
+      ],
+      "substitutos": [
+        "panturrilha-em-pe",
+        "panturrilha-unilateral-degrau"
+      ],
+      "contraindicacoes": [
+        "dor no tendão de Aquiles ao subir na ponta dos pés"
+      ],
+      "como_fazer": [
+        "Sente com a almofada sobre as coxas, perto dos joelhos.",
+        "Pontas dos pés na plataforma.",
+        "Suba os calcanhares o mais alto que der.",
+        "Desça devagar. Em casa, um halter sobre os joelhos faz o mesmo."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "panturrilha-unilateral-degrau",
+      "nome": "Panturrilha em uma perna no degrau",
+      "musculos": [
+        "panturrilha"
+      ],
+      "equipamento": [
+        "degrau"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa",
+        "ar_livre"
+      ],
+      "nivel": "intermediario",
+      "padrao_movimento": "panturrilha",
+      "varias_articulacoes": false,
+      "regiao_carga": [
+        "tornozelo"
+      ],
+      "substitutos": [
+        "panturrilha-em-pe",
+        "panturrilha-sentado"
+      ],
+      "contraindicacoes": [
+        "dor no tendão de Aquiles ao subir na ponta dos pés"
+      ],
+      "como_fazer": [
+        "Ponta de um pé na beira do degrau, segurando num apoio.",
+        "Deixe o calcanhar descer um pouco abaixo do degrau.",
+        "Suba na ponta do pé o mais alto que der.",
+        "Troque de perna."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "rosca-direta-halteres",
+      "nome": "Rosca direta com halteres",
+      "musculos": [
+        "bíceps",
+        "antebraço"
+      ],
+      "equipamento": [
+        "halteres"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "isolador_braco",
+      "varias_articulacoes": false,
+      "regiao_carga": [
+        "cotovelo",
+        "punho"
+      ],
+      "substitutos": [
+        "rosca-martelo",
+        "rosca-elastico",
+        "rosca-barra"
+      ],
+      "contraindicacoes": [
+        "dor no cotovelo ao dobrar o braço com peso"
+      ],
+      "como_fazer": [
+        "Em pé, um halter em cada mão, palmas para a frente.",
+        "Cotovelos colados ao corpo.",
+        "Dobre os cotovelos subindo os halteres.",
+        "Desça devagar sem balançar o tronco."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "rosca-martelo",
+      "nome": "Rosca martelo",
+      "musculos": [
+        "bíceps",
+        "antebraço"
+      ],
+      "equipamento": [
+        "halteres"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "isolador_braco",
+      "varias_articulacoes": false,
+      "regiao_carga": [
+        "cotovelo",
+        "punho"
+      ],
+      "substitutos": [
+        "rosca-direta-halteres",
+        "rosca-elastico",
+        "rosca-barra"
+      ],
+      "contraindicacoes": [
+        "dor no cotovelo ao dobrar o braço com peso"
+      ],
+      "como_fazer": [
+        "Em pé, um halter em cada mão, palmas viradas para o corpo.",
+        "Cotovelos colados ao corpo.",
+        "Suba os halteres sem girar os punhos.",
+        "Desça devagar."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "rosca-barra",
+      "nome": "Rosca direta com barra",
+      "musculos": [
+        "bíceps",
+        "antebraço"
+      ],
+      "equipamento": [
+        "barra"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "isolador_braco",
+      "varias_articulacoes": false,
+      "regiao_carga": [
+        "cotovelo",
+        "punho"
+      ],
+      "substitutos": [
+        "rosca-direta-halteres",
+        "rosca-martelo",
+        "rosca-elastico"
+      ],
+      "contraindicacoes": [
+        "dor no punho ou no cotovelo com a barra reta (use a barra W ou halteres)"
+      ],
+      "como_fazer": [
+        "Em pé, barra nas mãos, palmas para a frente.",
+        "Cotovelos colados ao corpo.",
+        "Suba a barra dobrando os cotovelos.",
+        "Desça devagar sem balançar."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "rosca-elastico",
+      "nome": "Rosca com elástico",
+      "musculos": [
+        "bíceps"
+      ],
+      "equipamento": [
+        "elastico"
+      ],
+      "locais": [
+        "casa",
+        "ar_livre"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "isolador_braco",
+      "varias_articulacoes": false,
+      "regiao_carga": [
+        "cotovelo"
+      ],
+      "substitutos": [
+        "rosca-direta-halteres",
+        "rosca-martelo",
+        "rosca-barra"
+      ],
+      "contraindicacoes": [
+        "dor no cotovelo ao dobrar o braço"
+      ],
+      "como_fazer": [
+        "Pise no meio do elástico, pontas nas mãos.",
+        "Cotovelos colados ao corpo.",
+        "Dobre os cotovelos.",
+        "Desça devagar."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "triceps-polia",
+      "nome": "Tríceps na polia",
+      "musculos": [
+        "tríceps"
+      ],
+      "equipamento": [
+        "polia"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "isolador_braco",
+      "varias_articulacoes": false,
+      "regiao_carga": [
+        "cotovelo"
+      ],
+      "substitutos": [
+        "triceps-elastico",
+        "triceps-frances-halter",
+        "flexao-inclinada"
+      ],
+      "contraindicacoes": [
+        "dor no cotovelo ao esticar o braço com carga"
+      ],
+      "como_fazer": [
+        "Em pé, de frente para a polia alta, pegada na altura do peito.",
+        "Cotovelos colados ao corpo.",
+        "Estique os braços para baixo.",
+        "Volte devagar até a altura do peito."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "triceps-frances-halter",
+      "nome": "Tríceps francês com halter",
+      "musculos": [
+        "tríceps"
+      ],
+      "equipamento": [
+        "halteres"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa"
+      ],
+      "nivel": "intermediario",
+      "padrao_movimento": "isolador_braco",
+      "varias_articulacoes": false,
+      "regiao_carga": [
+        "cotovelo",
+        "ombro"
+      ],
+      "substitutos": [
+        "triceps-polia",
+        "triceps-elastico"
+      ],
+      "contraindicacoes": [
+        "dor no ombro com o braço acima da cabeça",
+        "dor no cotovelo ao esticar o braço com carga"
+      ],
+      "como_fazer": [
+        "Sentado com encosto, segure um halter com as duas mãos acima da cabeça.",
+        "Desça o halter atrás da cabeça dobrando os cotovelos.",
+        "Cotovelos apontando para cima.",
+        "Estique os braços de volta."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "triceps-elastico",
+      "nome": "Tríceps com elástico",
+      "musculos": [
+        "tríceps"
+      ],
+      "equipamento": [
+        "elastico"
+      ],
+      "locais": [
+        "casa",
+        "ar_livre"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "isolador_braco",
+      "varias_articulacoes": false,
+      "regiao_carga": [
+        "cotovelo"
+      ],
+      "substitutos": [
+        "triceps-polia",
+        "triceps-frances-halter",
+        "flexao-inclinada"
+      ],
+      "contraindicacoes": [
+        "dor no cotovelo ao esticar o braço"
+      ],
+      "como_fazer": [
+        "Prenda o elástico num ponto alto.",
+        "Cotovelos colados ao corpo, mãos na altura do peito.",
+        "Estique os braços para baixo.",
+        "Volte devagar."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "elevacao-lateral-halteres",
+      "nome": "Elevação lateral com halteres",
+      "musculos": [
+        "deltoide lateral"
+      ],
+      "equipamento": [
+        "halteres"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "isolador_ombro",
+      "varias_articulacoes": false,
+      "regiao_carga": [
+        "ombro"
+      ],
+      "substitutos": [
+        "elevacao-lateral-elastico",
+        "desenvolvimento-halteres"
+      ],
+      "contraindicacoes": [
+        "dor no ombro ao levantar o braço de lado"
+      ],
+      "como_fazer": [
+        "Em pé, um halter leve em cada mão, ao lado do corpo.",
+        "Cotovelos levemente dobrados.",
+        "Suba os braços pelos lados até a altura dos ombros, não acima.",
+        "Desça devagar."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "elevacao-lateral-elastico",
+      "nome": "Elevação lateral com elástico",
+      "musculos": [
+        "deltoide lateral"
+      ],
+      "equipamento": [
+        "elastico"
+      ],
+      "locais": [
+        "casa",
+        "ar_livre"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "isolador_ombro",
+      "varias_articulacoes": false,
+      "regiao_carga": [
+        "ombro"
+      ],
+      "substitutos": [
+        "elevacao-lateral-halteres",
+        "desenvolvimento-elastico"
+      ],
+      "contraindicacoes": [
+        "dor no ombro ao levantar o braço de lado"
+      ],
+      "como_fazer": [
+        "Pise no elástico, pontas nas mãos ao lado do corpo.",
+        "Suba os braços pelos lados até a altura dos ombros.",
+        "Cotovelos levemente dobrados.",
+        "Desça devagar."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "face-pull",
+      "nome": "Face pull (puxada para o rosto)",
+      "musculos": [
+        "deltoide posterior",
+        "romboides",
+        "trapézio"
+      ],
+      "equipamento": [
+        "polia"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "isolador_ombro",
+      "varias_articulacoes": false,
+      "regiao_carga": [
+        "ombro"
+      ],
+      "substitutos": [
+        "crucifixo-inverso-halteres",
+        "remada-elastico"
+      ],
+      "contraindicacoes": [
+        "dor no ombro ao puxar com os braços altos"
+      ],
+      "como_fazer": [
+        "Polia na altura do rosto, com a corda.",
+        "Puxe a corda em direção ao rosto, abrindo as mãos.",
+        "Cotovelos altos, escápulas juntas no fim.",
+        "Volte devagar. Em casa, o elástico preso no alto faz o mesmo."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "crucifixo-inverso-halteres",
+      "nome": "Crucifixo inverso com halteres",
+      "musculos": [
+        "deltoide posterior",
+        "romboides"
+      ],
+      "equipamento": [
+        "halteres"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "isolador_ombro",
+      "varias_articulacoes": false,
+      "regiao_carga": [
+        "ombro",
+        "lombar"
+      ],
+      "substitutos": [
+        "face-pull",
+        "remada-elastico"
+      ],
+      "contraindicacoes": [
+        "dor lombar com o tronco inclinado (apoie o peito num banco inclinado)"
+      ],
+      "como_fazer": [
+        "Incline o tronco à frente ou apoie o peito num banco inclinado.",
+        "Halteres leves pendurados, cotovelos levemente dobrados.",
+        "Abra os braços pelos lados até a altura dos ombros.",
+        "Desça devagar."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "caminhada-fazendeiro",
+      "nome": "Caminhada do fazendeiro",
+      "musculos": [
+        "antebraço",
+        "trapézio",
+        "abdômen",
+        "glúteos"
+      ],
+      "equipamento": [
+        "halteres"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "carregar",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "punho",
+        "ombro",
+        "lombar"
+      ],
+      "substitutos": [
+        "carregar-mala",
+        "prancha"
+      ],
+      "contraindicacoes": [
+        "dor lombar ao carregar peso",
+        "dor no punho ao segurar"
+      ],
+      "como_fazer": [
+        "Um halter (ou kettlebell) pesado em cada mão, ao lado do corpo.",
+        "Fique em pé, ombros para trás, abdômen firme.",
+        "Ande com passos curtos pela distância ou tempo pedido.",
+        "Apoie os pesos dobrando os joelhos, não as costas."
+      ],
+      "adolescentes": true
+    },
+    {
+      "id": "carregar-mala",
+      "nome": "Carregar de um lado só (mala)",
+      "musculos": [
+        "oblíquos",
+        "abdômen",
+        "antebraço"
+      ],
+      "equipamento": [
+        "halteres"
+      ],
+      "locais": [
+        "academia_completa",
+        "academia_pequena",
+        "casa"
+      ],
+      "nivel": "iniciante",
+      "padrao_movimento": "carregar",
+      "varias_articulacoes": true,
+      "regiao_carga": [
+        "punho",
+        "lombar"
+      ],
+      "substitutos": [
+        "caminhada-fazendeiro",
+        "prancha-lateral",
+        "pallof-elastico"
+      ],
+      "contraindicacoes": [
+        "dor lombar ao carregar peso"
+      ],
+      "como_fazer": [
+        "Um halter (ou kettlebell) numa mão só, ao lado do corpo.",
+        "Ande sem deixar o tronco cair para o lado do peso.",
+        "Passos curtos, abdômen firme.",
+        "Troque de mão na volta."
+      ],
+      "adolescentes": true
+    }
+  ]
+}
