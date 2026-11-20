@@ -1,12 +1,17 @@
 # Árvore: seções, telas e ações
 
-Escrito em 19/11/2026. Sem visual (ver [LEIA-ME.md](LEIA-ME.md)): aqui está **o que** existe e **onde**, não **como**
-aparece. Os nomes dos dados vêm de [dados.md](dados.md). A direção de design escolhida é o **Painel do
-dia, com o tom do Treinador silencioso** (DEC-006): o Início é o Hoje e a conversa fica a 1 toque (DEC-007). O jeito de
-mostrar é da Fase 2.
+Escrito em 19/11/2026. Atualizado em 20/11/2026 (frente profissional). Sem visual (ver [LEIA-ME.md](LEIA-ME.md)): aqui
+está **o que** existe e **onde**, não **como** aparece. Os nomes dos dados vêm de [dados.md](dados.md). A direção de
+design escolhida é o **Painel do dia, com o tom do Treinador silencioso** (DEC-006): o Início é o Hoje e a conversa fica
+a 1 toque (DEC-007). O jeito de mostrar é da Fase 2.
 
 **A árvore é completa (DEC-010):** tudo o que o Boora faz está aqui. O que não entra na primeira entrega está desenhado
 do mesmo jeito e marcado na seção "Ordem de implementação", no fim.
+
+**A frente profissional (20/11/2026):** entram as telas novas "Por que este número" (PQ), Ideias de refeição do dia
+(C9), Nutrientes da semana (C10), O ciclo do treino (T10), Medidas do corpo (E6), Exames (E7), Retorno do mês (E8) e
+Testes (E9), e mudam H, C7, C8, T5, E2, E4, V5, V6 e a Área do responsável (DEC-051 a DEC-066). O que muda com o
+**Modo profissional** ligado está numa seção própria (DEC-052).
 
 ## As regras da árvore
 
@@ -16,23 +21,29 @@ do mesmo jeito e marcado na seção "Ordem de implementação", no fim.
    a pessoa. Quando a conversa é aberta de uma tela, a Dani sabe de onde ela veio ("você estava vendo o almoço").
 3. **Uma ação principal por tela.** O resto é secundário.
 4. **No máximo 2 níveis abaixo da seção** até qualquer tela (seção › lista ou índice › item). As telas de passo de
-   uma mesma ação (o treino em andamento e o fim do treino; o resultado da foto) não contam como nível.
+   uma mesma ação (o treino em andamento e o fim do treino; o resultado da foto; "Por que este número"; conferir o
+   exame ou a bioimpedância) não contam como nível. Exemplo: Evolução › Exames (E7) › um marcador (E7b) é seção ›
+   lista › item.
 5. **O que é de todo dia fica a 1 ou 2 toques do Início.** O raro fica em Você, perto do que ele afeta. **Exceção:**
    a refeição por foto custa 3 toques (abrir, tirar a foto, conferir e salvar), porque o toque da foto e o de conferir
    o que a IA entendeu são inevitáveis enquanto a refeição só for salva depois de a pessoa ver. Se a Q-039 decidir salvar direto com "Desfazer",
    ela cai para 2 e a exceção sai.
 6. **O perigoso fica no fim e separado** (excluir conta, apagar dados), nunca ao lado da ação principal.
 7. **Sempre dá para voltar** à tela de cima sem depender do navegador.
+8. **Todo número tem o porquê a 1 toque** (DEC-063): tocar numa meta, no gasto, numa tendência, numa carga sugerida
+   ou numa zona abre "Por que este número" (PQ).
 
 ## A árvore
 
 Os nomes que a pessoa lê (definitivos, DEC-049) estão em [voz.md](../design/voz.md), seção 6. Aqui ficam os nomes de
-trabalho e o código de cada tela (H, C2, V13), que os outros documentos usam.
+trabalho e o código de cada tela (H, C2, V13), que os outros documentos usam. As telas novas da frente profissional
+ainda não têm nome definitivo em `voz.md`; até lá, valem os nomes de trabalho daqui.
 
 ```mermaid
 flowchart TD
     H["Hoje (início)"]
     P(["Conversa com a Dani<br/>1 toque de qualquer tela"])
+    PQ(["Por que este número<br/>passo, de qualquer número"])
     C["Comida"]
     T["Treino"]
     E["Evolução"]
@@ -43,13 +54,16 @@ flowchart TD
     H --- E
     H --- V
     H -.-> P
+    H -.-> PQ
 
     C --> C2["Registrar refeição<br/>(foto, código, buscar, repetir, escrever)"]
     C2 --> C3["O que foi entendido<br/>(resultado da foto)"]
     C2 --> C4["Produto do código"]
     C --> C6["Refeição"]
     C --> C7["Água e sal do dia"]
-    C --> C8["Metas do dia"]
+    C --> C8["Metas do dia<br/>(com o gasto estimado)"]
+    C --> C9["Ideias de refeição do dia"]
+    C --> C10["Nutrientes da semana"]
 
     T --> T2["Treino de hoje"]
     T2 --> T3["Treino em andamento"]
@@ -59,16 +73,24 @@ flowchart TD
     T --> T7["Histórico"]
     T --> T8["Exercício"]
     T --> T9["Plano da semana"]
+    T --> T10["O ciclo do treino"]
 
-    E --> E2["Peso e medidas"]
+    E --> E2["Peso e cintura"]
     E --> E3["Força"]
-    E --> E4["Corrida e bike"]
+    E --> E4["Corrida, bike e carga"]
     E --> E5["Resumos da semana"]
+    E --> E6["Medidas do corpo"]
+    E6 --> E6a["Conferir a bioimpedância<br/>(passo)"]
+    E --> E7["Exames"]
+    E7 --> E7a["Conferir o exame<br/>(passo)"]
+    E7 --> E7b["Um marcador"]
+    E --> E8["Retorno do mês"]
+    E --> E9["Testes<br/>(18 ou mais)"]
 
     V --> V2["Corpo"]
     V --> V3["Objetivos"]
     V --> V4["Comida: restrições e escolhas"]
-    V --> V5["Treino: local, equipamentos, dias"]
+    V --> V5["Treino: local, equipamentos, dias,<br/>experiência por modalidade"]
     V --> V6["Saúde e segurança"]
     V --> V7["O que a Dani sabe"]
     V --> V8["Avisos"]
@@ -85,6 +107,7 @@ flowchart TD
     R2 --> R4["Avisos e tempo de uso"]
     R2 --> R5["Encerrar o vínculo ou excluir a conta"]
     R2 --> R6["Assinatura (o responsável paga)"]
+    R2 --> R7["Exames do adolescente<br/>(o responsável envia)"]
 
     ADM["Área do administrador<br/>(só o Jean, administrador.md)"]
 ```
@@ -102,16 +125,22 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 - **Ações rápidas (até 3):** "Registrar refeição" (quando não for a principal), "+ água" (um toque registra o
   `recipiente_padrao`), "Falar com a Dani".
 - **O que mostra, nesta ordem:**
-  1. o que espera a pessoa, uma coisa por vez, nesta prioridade: um `alerta_seguranca`; um pagamento atrasado ou a
-     conta pausada ([assinatura.md](assinatura.md)); o fim do teste (a partir do dia 5); uma `proposta` da Dani
-     para confirmar; a pergunta do dia ([entrada.md](entrada.md));
+  1. o que espera a pessoa, uma coisa por vez, nesta prioridade: um `alerta_seguranca` (inclui, desde a frente
+     profissional, a energia disponível baixa, DEC-055, e o valor crítico de exame, DEC-065, com "Já fui atendido");
+     um pagamento atrasado ou a conta pausada ([assinatura.md](assinatura.md)); o fim do teste (a partir do dia 5);
+     uma `proposta` da Dani para confirmar; a pergunta do dia ([entrada.md](entrada.md)), que agora inclui as
+     confirmações do que a Dani inferiu dos registros (horários, como come, melhores dias; DEC-062);
   2. a mensagem da Dani para hoje (uma ou duas frases: o que importa hoje e por quê);
-  3. o treino de hoje (o que é, quanto tempo) ou "descanso";
-  4. comida de hoje: calorias e proteína consumidas e a meta;
+  3. o treino de hoje (o que é, quanto tempo) ou "descanso"; na semana leve do ciclo, o aviso de que é leve (DEC-059);
+  4. comida de hoje: calorias e proteína consumidas e a meta. **Muda (DEC-063 e DEC-054):** de 14 a 17, sem calorias:
+     proteína, refeições feitas e água; na gestação e na lactação, com o Modo profissional desligado, sem meta de
+     calorias: o que comeu e a proteína, com a indicação ao nutricionista;
   5. água de hoje e a meta (com o motivo, quando a meta subiu: "dia de corrida", "calor");
   6. de manhã, a pergunta opcional de sono e disposição.
-- **Dados:** `plano_*`, `consumo_dia`, `meta_*`, `registro_agua`, `mensagem`, `proposta`, `alerta_seguranca`.
-- **Vai para:** Treino de hoje (T2 ou T5), Registrar refeição (C2), conversa (P), Comida (C), Água (C7).
+- **Dados:** `plano_*`, `consumo_dia`, `meta_*`, `registro_agua`, `mensagem`, `proposta`, `alerta_seguranca`,
+  `fase_treino`.
+- **Vai para:** Treino de hoje (T2 ou T5), Registrar refeição (C2), conversa (P), Comida (C), Água (C7), "Por que este
+  número" (PQ, ao tocar numa meta).
 
 ### Conversa com a Dani (P) — 1 toque de qualquer tela
 
@@ -119,19 +148,41 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 - **Ação principal:** escrever (ou falar) uma mensagem.
 - **O que mostra:** a conversa, da mais antiga para a mais nova; as `proposta` pendentes ficam na conversa com
   "Aplicar" e "Agora não", e o "por quê" junto; a Dani pode mostrar um resumo (o dia, a semana) dentro da conversa.
-- **Dados:** `mensagem`, `proposta`, `memoria` e o contexto de [ia.md](ia.md).
+  Quando a Dani explica com um protocolo aprovado, ela cita qual ("pelo protocolo de hidratação, versão 1"; DEC-053).
+- **Dados:** `mensagem`, `proposta`, `memoria` e o contexto de [ia.md](ia.md) (com a "Base": os trechos dos protocolos
+  aprovados que tocam o assunto).
 - **Vai para:** qualquer tela que a Dani citar ("abre o treino de hoje"), voltando para a conversa.
 - **Registrar pela conversa:** a pessoa pode escrever "comi um pão com ovo" ou "corri 5 km em 30 min" e a Dani
   registra (com "Desfazer").
+
+### Por que este número (PQ) — tela de passo, +1 toque a partir do número (DEC-063)
+
+- **Para que serve:** responder "de onde veio isso?" para qualquer número do Boora: uma meta, o gasto estimado, a
+  tendência do peso, uma carga sugerida, uma zona de corrida, a carga da semana.
+- **Ação principal:** "Entendi" (volta para a tela de onde veio).
+- **O que mostra, nesta ordem:**
+  1. o número e a conta em palavras ("seu gasto estimado, menos o que o ritmo escolhido pede");
+  2. os dados usados, cada um com a data ("peso pela tendência de 12/11", "3 treinos por semana");
+  3. de onde vem a regra: o protocolo, com o id e a versão, quando há um aprovado (DEC-051, DEC-053), ou "regra fixa
+     do Boora" quando não há; se um limite fixo cortou o número, diz qual ("o piso de calorias");
+  4. a última mudança (`historico_metas`): quando, de quanto e por quê.
+- **Dados:** `meta_*`, `gasto_estimado`, `historico_metas`, `protocolo_usado`, `peso_tendencia`, `plano_*`.
+- **Vai para:** de volta à tela de origem; "Falar com a Dani" leva a conversa já com o número.
+- **Toques:** 1 a partir do Hoje (tocar na meta); 3 a partir de C8 (Comida, Metas, o número).
+- **De 14 a 17 e com sinal de transtorno alimentar:** a conta nunca fala de déficit. De 14 a 17, o Hoje não mostra
+  calorias (DEC-063), então ali o PQ abre só a proteína e a água.
+- **Entrega:** 1.
 
 ### Comida (C) — 1 toque
 
 - **Para que serve:** ver e mudar o que foi comido no dia.
 - **Ação principal:** "Registrar refeição".
 - **O que mostra:** o dia escolhido (hoje por padrão; ir para outro dia); as refeições do dia com as calorias de cada
-  uma; o total do dia contra as metas (calorias, proteína, carboidrato, gordura); água e sal do dia.
-- **Dados:** `refeicao`, `item_refeicao`, `consumo_dia`, `meta_*`, `registro_agua`, `sodio_dia`.
-- **Vai para:** C2, C6, C7, C8.
+  uma; o total do dia contra as metas (calorias, proteína, carboidrato, gordura); água e sal do dia; as ideias de
+  refeição do dia (C9) e os grupos da semana (C10), uma linha cada.
+- **Dados:** `refeicao`, `item_refeicao`, `consumo_dia`, `meta_*`, `registro_agua`, `sodio_dia`, `ideias_refeicao`,
+  `grupos_semana`.
+- **Vai para:** C2, C6, C7, C8, C9, C10.
 
 #### Registrar refeição (C2) — 1 toque do Início (ação rápida) ou 2 pela seção
 
@@ -171,33 +222,85 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 
 - **Para que serve:** ver a água do dia, mudar um registro, entender a meta.
 - **Ação principal:** "+ água" (`recipiente_padrao`); outra quantidade a um toque a mais.
-- **O que mostra:** quanto bebeu e a meta; por que a meta é essa hoje (base + treino + calor); o sódio estimado do
-  dia (sempre como estimativa); a `sugestao_sal`, quando houver; os registros do dia, para corrigir.
+- **O que mostra:** quanto bebeu e a meta; por que a meta é essa hoje (base + treino + calor); o sal do dia; a
+  `sugestao_sal`, quando houver; os registros do dia, para corrigir.
+- **Muda (DEC-064):** com o Modo profissional desligado, o sal aparece só pelos industrializados que têm a lupa de
+  "alto em sódio" no rótulo, com o aviso de que o sal de casa não entra na conta; o número do sódio do dia (sempre
+  como estimativa) fica no Modo profissional. De 14 a 17, só a lupa, explicada.
 
 #### Metas do dia (C8) — 2 toques
 
 - **Para que serve:** ver e mudar as metas de comida e de água.
 - **Ação principal:** "Mudar meta".
-- **O que mostra:** cada meta, de onde veio ("estimado pela sua altura, peso, idade e treinos") e a última mudança
-  (`historico_metas`). Mudar uma meta pede confirmação, e a Dani explica o efeito; abaixo do limite seguro de
+- **O que mostra, nesta ordem (muda, DEC-063):**
+  1. o **gasto estimado** do dia, com a linha das últimas semanas, quanto mudou e por quê ("você comeu ~2.100 kcal e a
+     tendência caiu 0,3 kg"); os dias incompletos ficam fora da conta, e a tela diz quantos ficaram fora (DEC-062);
+  2. cada meta, de onde veio ("estimado pela sua altura, peso, idade e treinos") e a última mudança
+     (`historico_metas`); cada número abre PQ.
+- **Mudar uma meta** pede confirmação, e a Dani explica o efeito; abaixo do limite seguro de
   [ciencia.md](../pesquisa/ciencia.md), não aceita e diz por quê.
+- **Sem meta (DEC-054 e DEC-056):** na gestação e na lactação com o Modo profissional desligado, não há meta de
+  calorias; com doença renal marcada, não há meta de proteína. No lugar do número, o motivo e o profissional indicado
+  (nutricionista; nefrologista no caso do rim).
+- **De 14 a 17 e com sinal de transtorno alimentar:** o gasto não aparece (pela tabela de
+  [informacoes-uteis.md](../pesquisa/informacoes-uteis.md), aceita na DEC-063).
+- **Dados:** `meta_*`, `gasto_estimado`, `historico_metas`, `protocolo_usado`.
+
+#### Ideias de refeição do dia (C9) — 2 toques (DEC-063, DEC-052)
+
+- **Para que serve:** responder "o que eu como hoje?".
+- **Ação principal:** "Registrar esta": repete a ideia como refeição, com as porções de costume da pessoa (as últimas
+  que ela usou) e "Desfazer"; as porções se mudam depois em C6.
+- **O que mostra, nesta ordem:**
+  1. as refeições do dia por horário (pelo `como_come_hoje`), cada uma por **grupos** ("um cereal, uma leguminosa, uma
+     proteína e verduras"), com um exemplo pronto;
+  2. as trocas da mesma família em cada grupo (arroz, macarrão ou mandioca), a um toque;
+  3. o que foi respeitado: `restricoes`, `escolhas_alimentares`, `nao_gosta`.
+- **Dados:** `ideias_refeicao` (workflow 35), `alimentos_frequentes`, `restricoes`, `escolhas_alimentares`,
+  `nao_gosta`.
+- **Vai para:** Comida (depois de "Registrar esta"), C6 (para mudar a porção), conversa (pedir outra ideia).
+- **Nunca:** "plano alimentar", "cardápio" ou "dieta" com o Modo profissional desligado (DEC-052).
+- **De 14 a 17 e com sinal de transtorno alimentar:** só as ideias, sem números.
+- **No Modo profissional** (protocolo aprovado pelo CRN): a mesma tela vira o **plano de refeições com substituições**
+  (`plano_refeicoes`), com as quantidades e a proteína de cada refeição como meta (`meta_proteina_refeicao`, DEC-063).
+- **Toques:** 2 para ver; 3 para registrar uma ideia; +1 por troca.
+- **Entrega:** 1 (por grupos); Modo profissional, 4.
+
+#### Nutrientes da semana (C10) — 2 toques (DEC-064)
+
+- **Para que serve:** responder "falta algum grupo de alimento na minha semana?".
+- **Ação principal:** nenhuma (é leitura); cada linha abre PQ.
+- **O que mostra, nesta ordem:**
+  1. os grupos da semana (`grupos_semana`, pelos grupos do Guia Alimentar de 2014): "dias com fonte de ferro",
+     "porções de frutas e verduras", e os outros grupos, cada um contra o que se espera na semana;
+  2. com um exame confirmado (E7), o lado a lado: o marcador e os dias com o grupo ligado a ele (ex.: ferritina e os
+     dias com fonte de ferro), sem sugestão de comida nem de suplemento por causa do exame (DEC-065);
+  3. para vegetarianos e veganos, a mensagem fixa da B12, uma vez (DEC-064); na gestação, a mensagem fixa do pré-natal
+     (DEC-064).
+- **Dados:** `grupos_semana` (workflow 36), `resultado_exame`, `escolhas_alimentares`, `gestacao`.
+- **No Modo profissional:** os miligramas com a faixa de erro e "base completa" ou "base incompleta" por nutriente
+  (`nutrientes_semana`).
+- **De 14 a 17:** só os grupos, sem número; o responsável não vê, salvo se o adolescente quiser (DEC-064).
+- **Entrega:** 1 (grupos); Modo profissional, 4.
 
 ### Treino (T) — 1 toque
 
 - **Para que serve:** ver a semana de treino e começar o de hoje.
 - **Ação principal:** "Começar o treino de hoje" (ou "Registrar atividade" em dia sem plano).
-- **O que mostra:** os dias da semana, cada um com o que está planejado e o que foi feito; a constância da semana.
-- **Dados:** `plano_musculacao`, `plano_corrida`, `plano_bike`, `sessao_treino`, `atividade_*`.
-- **Vai para:** T2, T5, T6, T7, T9.
+- **O que mostra:** os dias da semana, cada um com o que está planejado e o que foi feito; a constância da semana; a
+  semana do ciclo ("semana 3 de 4; a próxima é leve", DEC-059).
+- **Dados:** `plano_musculacao`, `plano_corrida`, `plano_bike`, `sessao_treino`, `atividade_*`, `fase_treino`.
+- **Vai para:** T2, T5, T6, T7, T9, T10.
 
 #### Treino de hoje, musculação (T2) — 1 toque do Início (ação principal) ou 2 pela seção
 
 - **Para que serve:** saber o que vai fazer e começar.
 - **Ação principal:** "Começar".
-- **O que mostra:** os exercícios na ordem, com séries, repetições e carga sugerida; o tempo estimado; antes de
-  começar, a pergunta opcional "como você está?" (`disposicao`, `dor_muscular`, `dor_alerta`). Com disposição baixa ou
-  dor, a Dani propõe uma versão mais leve.
-- **Ações:** trocar um exercício (por um substituto do catálogo), mudar a ordem, encurtar o treino.
+- **O que mostra:** os exercícios na ordem, com séries, repetições e carga sugerida (a carga abre PQ); o tempo estimado;
+  antes de começar, a pergunta opcional "como você está?" (`disposicao`, `dor_muscular`, `dor_alerta`). Com disposição
+  baixa ou dor, a Dani propõe uma versão mais leve.
+- **Ações:** trocar um exercício (por um substituto do catálogo, do mesmo padrão de movimento e sem carregar a região
+  com dor, DEC-059), mudar a ordem, encurtar o treino.
 
 #### Treino em andamento (T3) — tela de uso
 
@@ -214,6 +317,7 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 
 - **Ação principal:** "Salvar".
 - **O que mostra:** duração, séries feitas, recordes do dia, a pergunta "como foi?" (1 a 5) e um espaço para observação.
+  O esforço e os minutos viram a carga da sessão (`carga_sessao`, DEC-063).
 
 #### Corrida, caminhada ou bike de hoje (T5) — 1 ou 2 toques
 
@@ -222,6 +326,13 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
   relógio, o Strava ou o celular, e registra aqui ou importa (ver [tecnico.md](../pesquisa/tecnico.md)).
 - **O que mostra:** o que fazer (tipo, distância ou tempo, ritmo ou intensidade); o preparo do dia: água antes,
   `sugestao_sal` quando faz sentido, o que comer antes; o clima, quando for relevante.
+- **Muda (DEC-059):** a intensidade vem pelas **zonas da fala e do esforço** ("dá para conversar", "frases curtas",
+  "só palavras soltas"; esforço de 1 a 10); a frequência cardíaca por fórmula é opcional, com o aviso do erro
+  (`zonas_corrida`); a zona abre PQ. O plano vai sozinho até 21 km; maratona e ultra só no Modo profissional, com
+  plano assinado. De 14 a 17, o longão sobe no máximo 5% por vez. O longão nunca passa muito do maior treino dos
+  últimos 30 dias (`maior_treino_recente`).
+- **O teste de campo (DEC-060):** depois de 2 semanas, só 18 ou mais e sem triagem positiva, a Dani oferece uma vez
+  (pergunta do dia no Hoje) um teste confortável de 12 minutos; aceito, ele vira a atividade do dia aqui.
 
 #### Registrar atividade (T6) — 2 toques
 
@@ -232,26 +343,163 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 #### Histórico (T7), Exercício (T8) e Plano da semana (T9) — 2 toques
 
 - **Histórico:** todas as sessões e atividades, da mais nova para a mais antiga. Ação principal: abrir uma.
-- **Exercício:** como fazer, os músculos, o histórico de cargas e o recorde. Ação principal: "Ver como fazer".
+- **Exercício:** como fazer, os músculos, o padrão de movimento e a região que carrega (DEC-059), o histórico de
+  cargas e o recorde. Ação principal: "Ver como fazer".
 - **Plano da semana:** a divisão, os dias, os horários. Ação principal: "Pedir mudança à Dani" (a mudança vira
   uma `proposta`). Mudar o dia de um treino é direto (sem proposta).
+
+#### O ciclo do treino (T10) — 2 toques (DEC-059)
+
+- **Para que serve:** responder "até quando faço este treino?" e "quando descanso?".
+- **Ação principal:** "Ver a próxima semana".
+- **O que mostra, nesta ordem:**
+  1. a fase e a semana do ciclo ("semana 3 de 4");
+  2. a próxima semana leve (deload) e por quê: pelo calendário ou por sinais (disposição baixa, dor, carga da semana
+     alta);
+  3. a data da troca do treino;
+  4. as séries por músculo na semana contra a faixa do protocolo; cada número abre PQ.
+- **Dados:** `fase_treino` (workflow 44), `plano_musculacao`, `serie`, `carga_semana`.
+- **Vai para:** T9 (a próxima semana), conversa (pedir mudança).
+- **De 14 a 17:** igual, com a progressão mais lenta do modelo para adolescentes.
+- **Entrega:** 2.
 
 ### Evolução (E) — 1 toque
 
 - **Para que serve:** ver que está andando.
 - **Ação principal:** "Registrar peso".
-- **O que mostra, nesta ordem:** o resumo da semana da Dani (`resumo_semana`); constância (dias com treino na
-  semana e no mês, sem contar dias seguidos, DEC-027); peso pela tendência (o peso do dia em segundo plano); força (recordes recentes); corrida e bike
-  (volume da semana); `marcos`.
-- **Vai para:** E2, E3, E4, E5.
+- **O que mostra, nesta ordem:** o retorno do mês, quando está pronto (E8); o resumo da semana da Dani
+  (`resumo_semana`); constância (dias com treino na semana e no mês, sem contar dias seguidos, DEC-027); peso pela
+  tendência (o peso do dia em segundo plano); força (recordes recentes); corrida e bike (volume da semana) e a carga da
+  semana; `marcos`; por último, os atalhos para Medidas, Exames e Testes.
+- **Vai para:** E2, E3, E4, E5, E6, E7, E8, E9.
 
-#### Peso e medidas (E2), Força (E3), Corrida e bike (E4), Resumos da semana (E5) — 2 toques
+#### Peso e cintura (E2), Força (E3), Corrida, bike e carga (E4), Resumos da semana (E5) — 2 toques
 
-- **Peso e medidas:** a tendência ao longo do tempo, as pesagens e as medidas (cintura e as outras), a gordura estimada
-  (sempre marcada como estimativa). Ação principal: "Registrar peso" ou "Registrar medida".
+- **Peso e cintura (muda, DEC-063 e DEC-066):** a tendência do peso ao longo do tempo e as pesagens; a cintura (medida
+  no ponto médio entre a última costela e o topo do osso do quadril) e a **cintura pela altura** (`cintura_altura`),
+  com a faixa e o aviso de que ela é menos certa para pessoas baixas; a gordura estimada (sempre marcada como
+  estimativa, pela fórmula da Marinha). A tendência abre PQ. Ação principal: "Registrar peso". As outras medidas ficam
+  em E6.
 - **Força:** por exercício, a carga ao longo do tempo e a carga máxima estimada. Ação principal: abrir um exercício (T8).
-- **Corrida e bike:** volume por semana, ritmo ou velocidade, a maior distância. Ação principal: abrir uma atividade.
+- **Corrida, bike e carga (muda, DEC-063):** volume por semana, ritmo ou velocidade, a maior distância; a **carga da
+  semana** (esforço × minutos, somando musculação, corrida e bike) contra as 4 semanas anteriores; e o maior treino dos
+  últimos 30 dias. Sem "risco de lesão" como número. A carga abre PQ. Ação principal: abrir uma atividade.
 - **Resumos da semana:** todos os resumos, da semana mais nova para a mais antiga. Ação principal: abrir um resumo.
+
+#### Medidas do corpo (E6) — 2 toques (DEC-066)
+
+- **Para que serve:** acompanhar o corpo além da balança, com medidas que a pessoa escolhe.
+- **Ação principal:** "Registrar medidas".
+- **O que mostra, nesta ordem:**
+  1. as medidas que a pessoa escolheu acompanhar, cada uma com a última, a tendência e "mudou" ou "ficou igual" (só
+     "mudou" quando a tendência de 3 medidas passa de 2 cm; DEC-066). A cintura é sugerida a todos de 18 ou mais; as
+     outras (abdômen, quadril, pescoço, tórax, braço relaxado e contraído, antebraço, coxa proximal e medial,
+     panturrilha) ficam disponíveis, e a Dani não pede nenhuma;
+  2. o guia de como medir cada uma (onde passar a fita, o lado: o direito por padrão, ou o que a pessoa escolheu);
+  3. a bioimpedância: os registros importados e "Importar relatório" (leva a E6a); só compara o mesmo aparelho, e só
+     diz "mudou" acima de 2 pontos;
+  4. as dobras cutâneas: fora do Modo profissional, só o resultado (`gordura_informada`); no Modo profissional, uma a
+     uma, com a equação e o avaliador (CRN ou CREF);
+  5. a foto do corpo, só 18 ou mais e por iniciativa da pessoa: nunca vai à IA, sem lembrete, e só aparece com "Ver
+     lado a lado" quando a pessoa pede.
+- **Registrar medidas:** a pessoa escreve só as que quer, e "Salvar". A primeira vez de cada uma mostra o guia antes.
+- **Dados:** `cintura`, `abdomen`, `quadril`, `pescoco`, `torax`, `braco_relaxado`, `braco_contraido`, `antebraco`,
+  `coxa_proximal`, `coxa_medial`, `panturrilha`, `lado_medida`, `bioimpedancia`, `dobras_cutaneas`,
+  `gordura_informada`, fotos do corpo (workflow 64).
+- **Vai para:** E6a, E2 (a cintura), conversa.
+- **De 14 a 17:** só a altura, a cada 3 meses; sem cintura, medidas de músculo, gordura, bioimpedância nem foto. O IMC
+  por idade é calculado só para segurança e nunca aparece (DEC-066).
+- **Entrega:** 4.
+
+##### Conferir a bioimpedância (E6a) — tela de passo
+
+- **Para que serve:** conferir o que a IA leu na foto do relatório da bioimpedância.
+- **Ação principal:** "Salvar" (só depois de cada número conferido).
+- **O que mostra, nesta ordem:** a data e o aparelho (marca e modelo; o último usado já vem sugerido); cada número
+  lido (% de gordura, massa de gordura, massa muscular, água), um por vez, com "Confere" ou mudar; o lembrete do
+  preparo (mesma hora, sem treinar antes, bexiga vazia). Não guarda "idade metabólica", "tipo físico" nem "escore".
+- **Depois de salvar:** a foto do relatório é apagada (DEC-066).
+- **Antes da primeira foto:** o consentimento das fotos à IA, se ainda não foi dado ([entrada.md](entrada.md)).
+- **Toques:** a partir de E6: "Importar relatório" 1, foto 1, um por número (4), "Salvar" 1.
+
+#### Exames (E7) — 2 toques (DEC-065)
+
+- **Para que serve:** guardar os exames de sangue que a pessoa quer, ver cada marcador ao longo do tempo e saber qual
+  profissional procurar. É só por iniciativa da pessoa: a Dani nunca pede exame.
+- **Ação principal:** "Enviar exame".
+- **O que mostra, nesta ordem:**
+  1. um valor crítico confirmado, quando houver: a mensagem fixa (médico ou pronto-socorro hoje; SAMU 192 se houver
+     sintoma) e "Já fui atendido";
+  2. a lista dos exames, do mais novo para o mais antigo (data da coleta, laboratório, quantos marcadores);
+  3. os marcadores, cada um com o último valor e a faixa do próprio laudo ("dentro" ou "fora" só pela faixa do laudo);
+  4. no fim e separado, "Apagar exame".
+- **Dados:** `exame_laboratorial`, `resultado_exame` (workflow 65).
+- **Vai para:** E7a ("Enviar exame"), E7b (um marcador).
+- **Antes do primeiro envio:** o consentimento próprio dos exames (o que vai à IA, quem recebe e em que país, que o
+  arquivo é apagado), com o texto do Jean ([exames-laboratoriais.md](../pesquisa/exames-laboratoriais.md)).
+- **De 14 a 17:** o adolescente não envia; só o responsável, pela Área do responsável (R7). Sem hormônios.
+- **Entrega:** 4.
+
+##### Conferir o exame (E7a) — tela de passo
+
+- **Para que serve:** conferir o que a IA leu no laudo, antes de qualquer número entrar.
+- **Ação principal:** "Salvar" (só com cada valor conferido; o que não for conferido não entra).
+- **Antes:** "Enviar exame" pergunta PDF ou foto. Do PDF, só as linhas de resultados são lidas; da foto, só a tabela
+  (DEC-065).
+- **O que mostra, nesta ordem:** a data da coleta e o laboratório; cada valor lido, um por vez, com o marcador, a
+  unidade, a faixa do laudo e o trecho do laudo de onde saiu, com "Confere" ou mudar; o que a IA não leu com certeza
+  vem marcado.
+- **Valor na regra de crítico:** pede uma conferência a mais ("confira este número no papel"). Confirmado: a mensagem
+  fixa na hora, o `alerta_seguranca` (motivo "exame crítico") e a pausa de metas, déficit, sal e progressão até a
+  pessoa dizer que foi atendida (DEC-065).
+- **Fora da faixa, mas não crítico:** não pausa; mostra e indica o profissional. Com TFG abaixo de 30, glicemia de 126
+  ou mais ou HbA1c de 6,5% ou mais sem diabetes marcado, pergunta de novo `condicoes_saude` e tira o déficit até a
+  pessoa dizer que falou com o médico.
+- **Testosterona e estradiol:** registrados sem faixa, sem texto e sem linha do tempo.
+- **Depois de salvar:** o arquivo é apagado.
+- **Toques:** a partir de E7: "Enviar exame" 1, PDF ou foto 1, o arquivo 1, data e laboratório 1, um por valor,
+  "Salvar" 1 (+1 por valor crítico).
+
+##### Um marcador (E7b) — 3 toques
+
+- **Para que serve:** ver um marcador ao longo do tempo e entender o que ele mede.
+- **Ação principal:** nenhuma (é leitura); no fim e separado, "Corrigir" e "Apagar este valor".
+- **O que mostra, nesta ordem:** o texto fixo do marcador (o que mede, o que mexe nele, a faixa do laudo, qual
+  profissional procurar); a linha do tempo dos valores, cada um com a faixa do laudo daquela coleta; o lado a lado com
+  o diário, quando há grupo ligado (C10). Nunca "você tem"; sem sugestão de comida nem de suplemento fora do Modo
+  profissional.
+- **Dados:** `resultado_exame`, `grupos_semana`.
+
+#### Retorno do mês (E8) — 2 toques (DEC-063)
+
+- **Para que serve:** responder "valeu o mês?" e "o que o próximo muda?", como o retorno do profissional.
+- **Ação principal:** "Aplicar" a proposta do mês, quando houver; senão, "Baixar para o profissional".
+- **Quando fica pronto:** a cada 4 semanas de uso, no domingo do resumo da semana (19h, DEC-028), com um aviso.
+- **O que mostra, nesta ordem:**
+  1. o começo e o fim do mês: medidas (as que a pessoa registrou), força, corrida, constância e os testes (E9), quando
+     houver;
+  2. o que foi difícil (pelos registros e pela conversa);
+  3. o que muda: a `proposta` do mês, com o porquê;
+  4. "Levar ao profissional": a pessoa escolhe o que entra (comida, treino, medidas, exames), vê o que vai e baixa;
+     as estimativas vão marcadas como estimativa (`relatorio_profissional`).
+- **Dados:** `retorno_mes` (workflow 66), `resumo_semana`, `marcos`, `peso_tendencia`, `recordes`, `constancia`,
+  `teste_fisico`, `relatorio_profissional`.
+- **Vai para:** conversa (falar da proposta), E6, E9.
+- **De 14 a 17:** igual, sem peso nem corpo; no "Levar ao profissional", o adolescente escolhe, e o responsável não
+  vê sem ele querer.
+- **Entrega:** 4.
+
+#### Testes (E9) — 2 toques, só 18 ou mais (DEC-063)
+
+- **Para que serve:** responder "melhorei desde o começo?".
+- **Ação principal:** "Fazer um teste".
+- **O que mostra, nesta ordem:** quando é o próximo (a cada 4 semanas, opcional); cada teste (flexões, prancha,
+  caminhada de 1 km e cintura) com o último resultado e a comparação com o anterior; como fazer cada um. O resultado
+  do teste de campo (DEC-060) também fica aqui.
+- **Fazer um teste:** escolher o teste, ver como fazer, escrever o resultado, "Salvar".
+- **Dados:** `teste_fisico` (workflow 64).
+- **De 14 a 17:** a tela não aparece.
+- **Entrega:** 4.
 
 ### Você (V) — 1 toque
 
@@ -263,31 +511,56 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 
 | Tela | Ação principal | O que tem | Toques |
 | --- | --- | --- | --- |
-| Corpo (V2) | "Salvar" | altura, peso, medidas, `sexo_calculo`, `gordura_informada`, `biotipo` (fotos do corpo só para 18 ou mais) | 2 |
+| Corpo (V2) | "Salvar" | altura, peso, `sexo_calculo`, `gordura_informada`, `biotipo` (fotos do corpo só para 18 ou mais). As medidas do corpo ficam em E6 (DEC-066) | 2 |
 | Objetivos (V3) | "Mudar objetivo" | `objetivo`, `modalidades`, `peso_alvo` e `ritmo_objetivo` (só 18 ou mais), `evento_alvo`, `motivo`. Mudar o objetivo refaz metas e planos e mostra o antes e o depois para confirmar | 2 |
-| Comida (V4) | "Salvar" | `restricoes`, `escolhas_alimentares`, `nao_gosta`, `suplementos`, `recipiente_padrao` | 2 |
-| Treino (V5) | "Salvar" | `local_treino`, `equipamentos`, `dias_treino`, `dias_horarios_treino`, `tempo_por_treino`, `experiencia` | 2 |
-| Saúde e segurança (V6) | "Salvar" | `triagem_seguranca`, `gestacao`, `condicoes_saude`, `medicamentos_relevantes`, `lesoes_dores`, e o estado do `alerta_seguranca` | 2 |
+| Comida (V4) | "Salvar" | `restricoes`, `escolhas_alimentares`, `nao_gosta`, `recipiente_padrao` (os `suplementos` passam para V6, DEC-056) | 2 |
+| Treino (V5) | "Salvar" | `local_treino`, `equipamentos`, `dias_treino`, `dias_horarios_treino` (inferidos e confirmados, DEC-062), `tempo_por_treino`, `experiencia` **por modalidade** e o `maior_treino_recente` de corrida e bike (DEC-061) | 2 |
+| Saúde e segurança (V6) | "Salvar" | `triagem_seguranca`, `gestacao`, `condicoes_saude`, `medicamentos_relevantes`, `lesoes_dores`, `historico_ta` (DEC-061), `historico_peso` (opcional, 18 ou mais, DEC-062), `suplementos` com a dose que a pessoa usa (para o teto, DEC-056), e o estado do `alerta_seguranca` (com "Já fui atendido" no caso de exame crítico) | 2 |
 | O que a Dani sabe (V7) | "Apagar" (em cada item) | a `memoria`, item por item, com a data; apagar um item ou tudo | 2 |
-| Avisos (V8) | "Salvar" | `canal_aviso`, `limite_avisos`, horários de silêncio (de `horario_dormir` a `horario_acordar`), quais tipos de aviso receber | 2 |
+| Avisos (V8) | "Salvar" | `canal_aviso`, `limite_avisos`, horários de silêncio (de `horario_dormir` a `horario_acordar`; das 21h às 8h até a pessoa confirmar os horários, DEC-062), quais tipos de aviso receber | 2 |
 | Integrações (V9) | "Conectar" | Strava, Atalhos do iPhone; o que cada uma traz; desconectar | 2 |
 | Aparência (V14) | "Salvar" (salva ao escolher) | o tema: "Como o aparelho" (padrão), "Claro" ou "Escuro" (DEC-044) | 2 |
-| Privacidade e dados (V10) | "Baixar meus dados" | os `consentimentos` (e retirar cada um), o que é guardado e onde; no fim e separado, "Excluir conta" | 2 |
+| Privacidade e dados (V10) | "Baixar meus dados" | os `consentimentos` (e retirar cada um, inclusive o dos exames), o que é guardado e onde; no fim e separado, "Excluir conta" | 2 |
 | Excluir conta (V11) | "Excluir conta e dados" | o que será apagado, quando, e o que não dá para desfazer; confirmação escrevendo uma palavra | 3 |
 | Assinatura (V13) | "Assinar" (no teste ou pausada); "Trocar de plano" (ativa) | o estado, o plano, quem paga, o próximo pagamento, a forma, os pagamentos com recibo, "Trocar a forma de pagamento" e, no fim e separado, "Cancelar assinatura". De 14 a 17, só o estado e quem paga, com "Avisar o responsável" quando o teste estiver acabando ou um pagamento atrasar ([assinatura.md](assinatura.md)) | 2 |
-| Responsável (V12), só de 14 a 17 | "Reenviar convite" (enquanto não confirmado) | quem é o responsável, o estado do vínculo, o que ele vê e controla, e "Compartilhar com o responsável" para o que o adolescente quiser mostrar (a proposta de [dados.md](dados.md), `responsavel`; Q-065) | 2 |
+| Responsável (V12), só de 14 a 17 | "Reenviar convite" (enquanto não confirmado) | quem é o responsável, o estado do vínculo, o que ele vê e controla (inclusive, na entrega 4, que ele pode enviar exames, R7), e "Compartilhar com o responsável" para o que o adolescente quiser mostrar (a proposta de [dados.md](dados.md), `responsavel`; Q-065) | 2 |
 
 ### O que muda de 14 a 17 anos (modo adolescente, DEC-012)
 
 As telas são as mesmas, com estas diferenças:
 
-- **Hoje e Comida:** a meta de energia nunca tem déficit; sem "perder gordura".
-- **Evolução:** a constância, a força e a corrida vêm antes; o peso fica só em "Peso e medidas" e nunca no resumo da
-  semana; sem peso-alvo; sem gordura estimada em destaque.
-- **Você:** sem fotos do corpo, peso-alvo nem ritmo de perda; aparece "Responsável" (V12).
+- **Hoje e Comida:** a meta de energia nunca tem déficit; sem "perder gordura". O Hoje não mostra calorias: só
+  proteína, refeições feitas e água (DEC-063). Os nutrientes da semana (C10), só por grupos. Sal, só a lupa.
+- **Treino:** o longão sobe no máximo 5% por vez (DEC-059); sem teste de campo (DEC-060).
+- **Evolução:** a constância, a força e a corrida vêm antes; o peso fica só em "Peso e cintura" e nunca no resumo da
+  semana; sem peso-alvo; sem gordura estimada em destaque. Medidas do corpo (E6): só a altura. Exames (E7): só o
+  responsável envia. Testes (E9): não aparecem. Retorno do mês (E8): sem peso nem corpo.
+- **Você:** sem fotos do corpo, peso-alvo nem ritmo de perda; sem `historico_peso`; aparece "Responsável" (V12).
 - **Avisos:** os limites mais protetivos de [ia.md](ia.md).
 - **Até o responsável confirmar (14 a 17, DEC-035):** a conversa, as fotos e os avisos ficam fechados, e o Hoje explica por
   quê, com "Reenviar convite" ([entrada.md](entrada.md)).
+- **Por cima de tudo:** as regras de 14 a 17 valem também com o Modo profissional ligado (DEC-051): sem dose de
+  suplemento (resposta fixa que indica pediatra ou nutricionista, DEC-056), sem miligramas, sem dobras.
+
+### O que muda com o Modo profissional ligado (DEC-052)
+
+O Modo profissional é uma chave geral que só o Jean liga, na área do administrador. Ligado, cada item aparece **só
+quando o protocolo dele está aprovado** (com CRN ou CREF); sem protocolo aprovado, a tela fica como está acima. As
+telas e os toques são os mesmos; muda o conteúdo:
+
+| Tela | O que muda | Protocolo de quem |
+| --- | --- | --- |
+| Ideias de refeição (C9) | Vira o plano de refeições com substituições, com as quantidades; a proteína de cada refeição vira meta. Aqui os termos "plano alimentar", "cardápio" e "dieta" podem aparecer | CRN |
+| Nutrientes da semana (C10) | Os miligramas (ferro, cálcio, vitamina D, B12, folato, sódio, potássio, magnésio, zinco, fibra), com a faixa de erro e "base completa" ou "incompleta" | CRN |
+| Água e sal (C7) | O número do sódio do dia, como estimativa | CRN |
+| Metas (C8) e Hoje (H) | Na gestação e na lactação, a meta de calorias volta, com o acréscimo por regra (DEC-054) | CRN |
+| Exames (E7b) | A sugestão de comida por causa do exame, pelo protocolo | CRN |
+| Medidas (E6) | As dobras uma a uma, a equação e o avaliador | CRN ou CREF |
+| Corrida (T5) | Maratona e ultra, com plano assinado | CREF |
+| Conversa (P) | A dose de suplemento, dentro do protocolo e abaixo do teto | CRN |
+| Por que este número (PQ) | O protocolo que gerou o número, com o id e a versão | — |
+
+Os limites fixos ([ciencia.md](../pesquisa/ciencia.md)) e as regras de 14 a 17 continuam por cima de tudo (DEC-051).
 
 ### Pausada (assinatura)
 
@@ -298,7 +571,7 @@ os dados e excluir a conta continuam.
 ### Área do administrador
 
 Fora da árvore da pessoa, num endereço próprio e só para o Jean. O desenho completo está em
-[administrador.md](administrador.md).
+[administrador.md](administrador.md), com a seção Protocolos e a chave do Modo profissional (DEC-052).
 
 ### Área do responsável (R) — outra conta
 
@@ -307,11 +580,23 @@ O responsável entra pelo convite (código no e-mail) e vê só o que é dele.
 - **Para que serve:** acompanhar e ajustar o que a lei e a família pedem, sem ler a vida do adolescente.
 - **Ação principal:** no primeiro acesso, "Confirmar o vínculo"; depois, abrir o adolescente vinculado.
 - **O que mostra:** o adolescente vinculado (R2), com o estado da conta; as configurações e os consentimentos (R3), que
-  ele pode deixar mais restritos; os avisos e o tempo de uso (R4); a assinatura, que ele paga (R6, DEC-024); e, no fim e
-  separado, encerrar o vínculo ou excluir a conta do adolescente (R5). A área é a mesma de 14 a 17 anos (DEC-035).
+  ele pode deixar mais restritos; os avisos e o tempo de uso (R4); a assinatura, que ele paga (R6, DEC-024); os exames
+  do adolescente (R7); e, no fim e separado, encerrar o vínculo ou excluir a conta do adolescente (R5). A área é a
+  mesma de 14 a 17 anos (DEC-035).
 - **O que não mostra** (proposta; o alcance é tarefa do advogado, DEC-031): a conversa, os registros de comida e de peso e a memória, a não ser o que o
   adolescente compartilhar.
 - **Toques:** confirmar o vínculo, 3 (abrir o convite, digitar o código, confirmar); qualquer tela, até 2.
+
+#### Exames do adolescente (R7) — 2 toques da área do responsável (DEC-065)
+
+- **Para que serve:** o responsável guardar um exame de sangue do adolescente, quando quiser.
+- **Ação principal:** "Enviar exame" (o mesmo passo de conferir de E7a).
+- **O que mostra:** os exames enviados por ele, com a faixa do laudo só quando ela é da idade (sem faixa da idade, sem
+  "dentro" nem "fora"); a indicação ao pediatra ou hebiatra; nutricionista para comida.
+- **Regras:** sem hormônios; o exame nunca é ligado a peso ou corpo; sem sugestão de comida por causa do exame; a Dani
+  não lê o exame. Valor crítico: a mesma mensagem fixa e o mesmo alerta, e o responsável é avisado junto com o
+  adolescente.
+- **Entrega:** 4.
 
 ## Resumo dos toques (do Início)
 
@@ -319,14 +604,26 @@ O responsável entra pelo convite (código no e-mail) e vê só o que é dele.
 | --- | --- | --- |
 | Registrar água | Várias vezes por dia | 1 |
 | Falar com a Dani | Todo dia | 1 |
+| Ver por que um número é esse (PQ) | Quando quiser | 1 a partir do número (1 pelo Hoje; 3 pelas Metas) |
 | Registrar refeição por foto | Todo dia | 3: abrir, foto, salvar (+1 se houver a pergunta do óleo). Exceção à regra 5 |
 | Repetir uma refeição recente | Todo dia | 2: abrir, escolher (salva direto, com "Desfazer") |
+| Ver as ideias de refeição do dia (C9) | Todo dia | 2 |
+| Registrar uma ideia como refeição | Todo dia | 3 (+1 por troca) |
 | Começar o treino de hoje | Dia de treino | 1 a 2 |
 | Uma série como sugerida | No treino | 1 |
 | Registrar refeição por código | Toda semana | 3 (4 se mudar a porção) |
 | Registrar corrida ou pedal | Dia de treino | 3 a 5 (com digitação) |
 | Registrar peso | Toda semana | 2 a 3 |
 | Ver a evolução da semana | Toda semana | 1 |
+| Ver os nutrientes da semana (C10) | Toda semana | 2 |
+| Ver o ciclo do treino (T10) | Toda semana | 2 |
+| Registrar medidas (E6) | A cada 4 semanas | 5 com uma medida (Evolução, Medidas, "Registrar medidas", escrever, "Salvar"); +1 por medida a mais |
+| Importar a bioimpedância (E6a) | A cada 4 semanas no máximo | 9 com 4 números (10 na primeira vez, com o aparelho) |
+| Fazer um teste (E9) | A cada 4 semanas | 6 |
+| Ver o retorno do mês (E8) | Uma vez por mês | 1 pelo aviso, 2 pelo app; +1 para aplicar |
+| Levar ao profissional | Raro | 6 (pelo app ou pelo aviso do retorno do mês, escolhendo duas partes) |
+| Enviar um exame (E7a) | Raro | 7 + 1 por valor (12 num exame de 5 valores; +1 por valor crítico; +1 do consentimento na primeira vez) |
+| Ver um marcador do exame (E7b) | Raro | 3 |
 | Mudar uma meta | Raro | 3 a 4 |
 | Mudar de objetivo | Raro | 3 a 4 |
 | Assinar (no fim do teste) | Uma vez | 5, mais o pagamento no Asaas |
@@ -336,15 +633,15 @@ O responsável entra pelo convite (código no e-mail) e vê só o que é dele.
 ## Ordem de implementação (DEC-010)
 
 Tudo acima está desenhado. A implementação vem por PRs, nesta ordem (proposta; Q-067). Cada entrega usa as telas como
-estão aqui, sem redesenhar.
+estão aqui, sem redesenhar. A frente profissional (20/11/2026) acrescenta itens a cada entrega, sem mudar a ordem.
 
 | Entrega | O que entra | Telas |
 | --- | --- | --- |
-| 1. Base | Começo (com o modo adolescente e o responsável), Hoje, conversa, comida (foto, código de barras, busca, repetir, texto), água, metas, segurança, avisos básicos (treino, sumiu), Você e privacidade, **assinatura** e **área do administrador** (DEC-027), a ligação do n8n com o GitHub | H, P, C, C2, C3, C4, C6, C7, C8, V a V13, R a R6, administrador |
-| 2. Musculação | Planos, treino de hoje, treino em andamento, fim do treino, histórico, exercício, plano da semana | T, T2, T3, T4, T7, T8, T9 |
-| 3. Corrida, caminhada e bike | Planos, preparo do dia (água, sal e comida), registro, clima | T5, T6 |
-| 4. Evolução | Peso pela tendência, medidas, gordura estimada, força, corrida e bike, resumo da semana, ajuste da semana, marcos | E, E2, E3, E4, E5 |
-| 5. Voz e integrações | Registrar falando; Strava e Atalhos do iPhone (atividades, passos, peso); entrar com Apple ou Google (DEC-027) | C2 (voz), T6 (importação), V9, passo 13 da entrada |
+| 1. Base | Começo (com o modo adolescente e o responsável), Hoje, conversa, comida (foto, código de barras, busca, repetir, texto), água, metas, segurança, avisos básicos (treino, sumiu), Você e privacidade, **assinatura** e **área do administrador** (DEC-027), a ligação do n8n com o GitHub. **Frente profissional:** a base e a busca da Dani (workflows 24 e 04), a chave do Modo profissional, "Por que este número", o gasto visível, as ideias de refeição por grupos, os grupos da semana, o sal pela lupa, o começo novo, a inferência com confirmação, a energia disponível, o teto de suplemento, a gestação sem meta, o rim sem meta de proteína, o Hoje de 14 a 17 sem calorias e a cintura no ponto médio | H, P, PQ, C, C2, C3, C4, C6, C7, C8, C9 (grupos), C10 (grupos), V a V13, R a R6, administrador |
+| 2. Musculação | Planos, treino de hoje, treino em andamento, fim do treino, histórico, exercício, plano da semana. **Frente profissional:** o ciclo do treino e o deload, o catálogo com padrão de movimento e região que carrega, o teste de campo | T, T2, T3, T4, T7, T8, T9, T10 |
+| 3. Corrida, caminhada e bike | Planos, preparo do dia (água, sal e comida), registro, clima. **Frente profissional:** as zonas pela fala e pelo esforço, os planos até 21 km, o longão de 14 a 17 com no máximo 5% | T5, T6 |
+| 4. Evolução | Peso pela tendência, medidas, gordura estimada, força, corrida e bike, resumo da semana, ajuste da semana, marcos. **Frente profissional:** a cintura pela altura, a carga da semana, as medidas do corpo e a bioimpedância, os exames (e os do adolescente, pelo responsável), o retorno do mês e o relatório para o profissional, os testes, e os itens do Modo profissional (plano de refeições com substituições, proteína por refeição, miligramas, dobras uma a uma, maratona e ultra, sugestão por exame, acréscimo da gestação) | E, E2, E3, E4, E5, E6, E6a, E7, E7a, E7b, E8, E9, R7; C9 e C10 no Modo profissional |
+| 5. Voz e integrações | Registrar falando; Strava e Atalhos do iPhone (atividades, passos, peso); entrar com Apple ou Google (DEC-027) | C2 (voz), T6 (importação), V9, passo 15 da entrada |
 
 ## Questões abertas para o Jean
 
@@ -357,3 +654,7 @@ Todas respondidas:
 5. ~~Nomes das seções~~ → Hoje, Comida, Treino, Evolução, Você (nomes de trabalho, DEC-027).
 6. ~~Ordem de implementação~~ → fica, com a assinatura e o administrador na entrega 1 (DEC-027).
 7. ~~O que o responsável vê~~ → a proposta fica; o alcance é tarefa do advogado (DEC-031).
+8. ~~"Por que este número", gasto visível, retorno do mês, testes, carga, cintura pela altura, Hoje de 14 a 17~~ →
+   telas PQ, C8, E8, E9, E4, E2 e H (DEC-063).
+9. ~~Ideias de refeição e nutrientes~~ → C9 e C10, por grupos; o resto no Modo profissional (DEC-063, DEC-064).
+10. ~~Medidas e exames~~ → E6 e E7, na entrega 4 (DEC-065, DEC-066).
