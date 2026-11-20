@@ -3,7 +3,35 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-069**.
+Próximo número livre: **DEC-071**.
+
+## DEC-070 — Rabdomiólise é sinal de emergência
+
+20/11/2026. Decisão do Jean (comentário do revisor no PR #52). A rabdomiólise entra na seção 7 de `docs/fluxo/ia.md`
+como sinal de emergência, como a dor no peito. Os gatilhos são dois:
+
+- **pela conversa ou pelo "Senti dor":** dor muscular muito forte com urina escura (cor de chá ou de coca), ou fraqueza
+  grande depois do treino;
+- **pelo exame:** CK muito alta (o corte vai para a revisão do médico, Q-153; `conhecimento/exames/valores-criticos.md`).
+
+A mensagem fixa, em rascunho para o Jean revisar (Q-016; `docs/design/voz.md`, 7.15), diz: parar o treino, beber água e
+procurar atendimento hoje (SAMU 192 se piorar). O treino fica pausado (`alerta_seguranca`) até a pessoa confirmar que
+passou por um médico. As palavras da conversa entram na lista fixa de palavras de risco (`docs/fluxo/motor.md`).
+
+## DEC-069 — Exame de 14 a 17, igual aos adultos
+
+20/11/2026. Decisão do Jean (comentário do revisor no PR #52). Muda a DEC-065 (Q-123 e Q-124) e a DEC-064 (Q-149) nesta
+parte. **Só o responsável envia**, como antes. Depois de confirmado, o exame aparece com **os mesmos textos fixos por
+marcador** que os adultos veem fora do Modo profissional, **também para o adolescente**. Valem de 14 a 17:
+
+- sem texto gerado pela IA com os valores, e sem "você tem";
+- sem sugestão de comida ou de suplemento por causa do exame;
+- a indicação é o **pediatra ou hebiatra**;
+- hormônios continuam não aceitos (Q-127);
+- valor crítico gera a mensagem fixa para o adolescente e para o responsável.
+
+Aplicado em `conhecimento/exames/adolescentes.md`, `docs/fluxo/ia.md`, `docs/fluxo/arvore.md` (R7 e Evolução) e
+`docs/fluxo/jornadas.md`.
 
 ## DEC-068 — As respostas do encaixe (Q-157 a Q-164)
 

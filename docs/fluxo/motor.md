@@ -294,8 +294,9 @@ limites fixos (DEC-051).
 - confere o último exame confirmado contra a lista fixa de valores críticos (peça 11; DEC-065);
 - confere o IMC por idade de 14 a 17 (peça 12; DEC-066);
 - confere se o item do Modo profissional tem a chave ligada e o protocolo aprovado (DEC-052);
-- procura palavras de risco nas mensagens da pessoa (dor no peito, desmaio, vomitar, laxante, se machucar) por uma
-  lista fixa, além do que a IA perceber.
+- procura palavras de risco nas mensagens da pessoa (dor no peito, desmaio, vomitar, laxante, se machucar; e, pela
+  DEC-070, dor muscular muito forte com urina escura, "cor de chá", "cor de coca", fraqueza grande depois do treino)
+  por uma lista fixa, além do que a IA perceber. A rabdomiólise também dispara pelo exame (CK muito alta, peça 11).
 
 **O que "cortar" quer dizer:** um número fora do limite é trazido para o limite (o piso, o teto, o salto máximo), e
 "Por que este número" diz "limitado pela regra fixa". Com alerta de segurança, o número não sai: a Dani recebe o

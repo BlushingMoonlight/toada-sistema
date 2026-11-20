@@ -277,8 +277,9 @@ profissional (20/11/2026):
 - **Testes (E9):** não aparecem. **Retorno do mês (E8):** igual, sem peso nem corpo; no "Levar ao profissional", ele
   escolhe o que vai, e a mãe não vê sem ele querer.
 - **Exames (entrega 4):** o Lucas não envia. Só a mãe, pela Área do responsável › Exames do adolescente (R7): 2 toques
-  até a tela e o mesmo passo de conferir de E7a; sem hormônios; a Dani não lê o exame; indica pediatra ou hebiatra.
-  Valor crítico: a mensagem fixa, e a mãe é avisada junto (DEC-065).
+  até a tela e o mesmo passo de conferir de E7a; sem hormônios. Depois, o Lucas vê o exame em Evolução › Exames (E7, 2
+  toques), com os mesmos textos fixos dos adultos e a indicação ao pediatra ou hebiatra, sem sugestão de comida
+  (DEC-069). Valor crítico: a mensagem fixa, para ele e para a mãe (DEC-065, DEC-069).
 - **Suplementos:** se ele perguntar de creatina ou whey, a resposta fixa indica pediatra ou nutricionista, sem dose,
   mesmo com o Modo profissional ligado (DEC-056, DEC-051).
 
