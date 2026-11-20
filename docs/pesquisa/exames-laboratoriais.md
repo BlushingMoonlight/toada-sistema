@@ -2,6 +2,42 @@
 
 Consultado em 19/11/2026.
 
+## Conferência de 19/11/2026
+
+Feita em 19 e 20/11/2026, com cerca de 20 consultas. A leitura direta das páginas falhou em todos os sites (gov.br,
+lacen.saude.sc.gov.br, labcorp.com, mayocliniclabs.com, developers.openai.com, pmc e pubmed não abriram). Só a busca
+funcionou. Só passou a [confirmado] o número que veio **literal** da tabela ou do texto da fonte oficial no resultado da
+busca.
+
+**Confirmados (5 itens):**
+
+- OMS 2024: anemia em mulheres não grávidas de 15 a 65 anos, < 12,0 g/dL (homens < 13,0 já estava confirmado).
+- KDIGO 2024: as seis categorias da TFG (G1 a G5).
+- Fatores de unidade da tabela da seção 4 (Labcorp e Manual MSD). Os da tabela batem com a conta (÷ 18 ≈ × 0,0555;
+  ÷ 38,67 ≈ × 0,0259; ÷ 88,57 ≈ × 0,0113). Acrescentei a linha da **vitamina B12** (pg/mL × 0,738 = pmol/L).
+- Labcorp 2024: glicose crítica 40 / 500 mg/dL.
+- OpenAI: residência de dados custa 10% a mais nos modelos de 05/03/2026 em diante (página de preços).
+
+**Correções:** nenhum número mudou. Nenhuma recomendação nem proposta mudou.
+
+**Divergência a olhar:** a página de residência de dados da OpenAI, no trecho da busca, cita EUA, Japão e Índia
+(guarda e processamento) e Canadá, Singapura, Coreia do Sul e Reino Unido (só guarda); outro guia da OpenAI fala só de
+EUA e Europa no processamento. A Austrália, citada aqui, não apareceu no trecho. O Brasil continua sem aparecer.
+
+**Continua sem confirmar:**
+
+- Listas de críticos da Mayo, dos hospitais universitários (HC-UFTM, HU-UFRN, HU-UNIVASF) e o resto da Labcorp
+  (potássio, sódio, cálcio, hemoglobina 6,1 / 21,4, que veio com a tabela embaralhada): os PDFs não abriram e a busca
+  não trouxe as linhas. Por isso a **regra do corte mais protetor** (seção 5) segue como está, sem mudança.
+- Norma PALC da SBPC/ML sobre valores críticos e o que a **RDC 978/2025** exige no laudo: páginas não abriram.
+- Res. CFN 856/2026: o artigo da vigência (90 dias após o DOU) aparece **revogado pela Res. CFN 858/2026** no
+  [Sisnormas do CFN](https://sisnormas.cfn.org.br/viewPage.html?id=856); a data nova não apareceu. A data de 23/01/2027
+  segue sem confirmar.
+- Retenção zero da OpenAI: o texto (30 dias de registro; retenção zero só com aprovação prévia da OpenAI) bate com o
+  que estava, mas a página não abriu; fica como estava.
+- Para a próxima rodada: liberar a leitura de gov.br, labcorp.com, mayocliniclabs.com, pmc e developers.openai.com
+  (Q-128).
+
 Aviso: o Boora não é médico, nutricionista nem profissional de educação física. Este documento descreve **o que os
 exames mostram e o que as normas dizem**, como base para regras fixas e para protocolos que um profissional vai
 revisar e assinar. Nada aqui passa por cima dos limites fixos de [ciencia.md](ciencia.md), dos sinais de risco de
@@ -75,8 +111,10 @@ sugere exames.
 ### Fato
 
 - **Hemograma** (hemoglobina, hematócrito, VCM, glóbulos brancos, plaquetas). Anemia pela OMS: homens de 15 a 65 anos
-  **< 13,0 g/dL** [confirmado]; mulheres **< 12,0 g/dL** [não confirmado]
-  ([OMS 2024](https://www.who.int/publications-detail-redirect/9789240088542)).
+  **< 13,0 g/dL** [confirmado]; mulheres não grávidas de 15 a 65 anos **< 12,0 g/dL** [confirmado]
+  ([OMS 2024](https://www.who.int/publications-detail-redirect/9789240088542);
+  [tabela da diretriz](https://iris.who.int/server/api/core/bitstreams/f9f74397-1440-478d-a63c-26f29a01552f/content):
+  "nonpregnant women <120", "men <130", em g/L).
 - **Ferritina** (estoque de ferro). Em atletas: **< 35 µg/L** primeira fase da falta de ferro, **< 20** segunda,
   **< 12** com anemia (Sim 2019) [secundário]. Revisão de 2024: "estoque baixo" de 35 a 50 µg/L, e **ferritina sozinha
   não basta** [secundário]. A ferritina **sobe com inflamação**, por isso se olha junto com a **PCR** [não confirmado].
@@ -104,8 +142,9 @@ sugere exames.
 - **Creatinina e TFG (KDIGO 2024):** TFG pela creatinina; com cistatina C, a fórmula que junta as duas. Em **esporte
   extremo e fisiculturismo**, a cistatina C sozinha pode ser melhor quando o único "problema" é a massa muscular
   [confirmado] ([KDIGO 2024](https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf)). Creatina
-  (suplemento) eleva a creatinina sem piorar o rim [não confirmado]. Categorias: G1 ≥ 90; G2 60 a 89; G3a 45 a 59;
-  G3b 30 a 44; G4 15 a 29; G5 < 15 [não confirmado].
+  (suplemento) eleva a creatinina sem piorar o rim [não confirmado]. Categorias (mL/min/1,73 m²): G1 ≥ 90; G2 60 a 89; G3a 45 a 59;
+  G3b 30 a 44; G4 15 a 29; G5 < 15 [confirmado]
+  ([KDIGO 2024, Kidney International](https://www.kidney-international.org/article/S0085-2538(23)00766-4/fulltext)).
 - **Ureia** sobe com proteína alta e desidratação; **ácido úrico** com álcool, frutose e perda de peso rápida [não
   confirmado].
 - **TGO, TGP e CK** sobem depois de musculação intensa e ficam altas **por pelo menos 7 dias**; GGT, bilirrubina e
@@ -169,7 +208,10 @@ evolução só junta resultados da **mesma unidade**; se o laboratório mudou, o
   ([arXiv 2610.00795](https://arxiv.org/pdf/2610.00795); [CCLM 2025](https://www.degruyterbrill.com/document/doi/10.1515/cclm-2025-0089/html)).
 - Não achei estudo de modelo multimodal com **laudo brasileiro** [não confirmado]. A RXSync usa o `gpt-4o-mini` para
   fotos e PDFs ([tecnico.md](tecnico.md), seção 6).
-- **Unidades** (fatores [não confirmado], conferir um por um):
+- **Unidades** (fatores [confirmado] nas tabelas de conversão da
+  [Labcorp](https://www.labcorp.com/resource/si-unit-conversion-table) e do
+  [Manual MSD](https://www.merckmanuals.com/medical-calculators/SI_chem-es.htm): glicose × 0,0555; colesterol
+  × 0,0259; triglicerídeos × 0,0113; creatinina × 88,4; vitamina D × 2,496; B12 × 0,738):
 
 | Marcador | Comum no Brasil | Outra | Fator |
 | --- | --- | --- | --- |
@@ -177,6 +219,7 @@ evolução só junta resultados da **mesma unidade**; se o laboratório mudou, o
 | Creatinina | mg/dL | µmol/L | × 88,4 |
 | Vitamina D | ng/mL | nmol/L | × 2,5 |
 | Colesterol / triglicerídeos | mg/dL | mmol/L | ÷ 38,67 / ÷ 88,57 |
+| Vitamina B12 | pg/mL | pmol/L | × 0,738 |
 | Hemoglobina | g/dL | g/L | × 10 |
 | Ferritina; potássio e sódio | ng/mL; mEq/L | µg/L; mmol/L | igual |
 | Plaquetas | /mm³ | × 10⁹/L | ÷ 1.000 |
@@ -223,6 +266,10 @@ primeiro: erra menos e não manda imagem à OpenAI.
 | Hemoglobina (g/dL) | 6,0 / 20,0 | 6,1 / 21,4 (2020) | não achei |
 | Plaquetas (× 10⁹/L) | 40 / 1.000 | não achei | não achei |
 | Creatinina | só crianças | não achei | não achei |
+
+Na Labcorp de 2024, a glicose **40 / 500 mg/dL** apareceu na linha da tabela [confirmado]
+([Labcorp 2024](https://www.labcorp.com/content/dam/labcorp/drupal/811850_DX_TL_Critical(Panic)Values011924_FINAL.pdf)).
+O resto da tabela segue [secundário].
 
 Links no grupo "Valores críticos" das Fontes.
 
@@ -308,7 +355,8 @@ e comida; o profissional de educação física recebe o "pode treinar" do médic
 - **OpenAI:** a API guarda registros de monitoramento de abuso **por até 30 dias**, que podem conter o que foi enviado;
   clientes aprovados podem ter **retenção zero** [confirmado, documentação via busca]. A residência de dados tem
   regiões (EUA, Europa, Japão, Índia, Austrália e outras); **não achei o Brasil**; custa 10% a mais nos modelos de
-  05/03/2026 em diante [secundário] ([OpenAI, seus dados](https://developers.openai.com/api/docs/guides/your-data)).
+  05/03/2026 em diante [10% e data: confirmado na [página de preços](https://developers.openai.com/api/docs/pricing);
+  lista de regiões: secundário] ([OpenAI, seus dados](https://developers.openai.com/api/docs/guides/your-data)).
 - O laudo traz nome, nascimento, CPF ou RG, médico e registro, convênio e número do pedido [não confirmado; varia].
 
 ### Opinião (técnica, não jurídica)
@@ -450,7 +498,8 @@ Consultadas em 19/11/2026, pelo resumo da busca (as páginas não abriram nesta 
 
 **Não confirmados:** lista oficial de críticos da SBPC/ML (talvez não exista); corte crítico de creatinina em adulto;
 as listas da Mayo, da Labcorp e dos hospitais (só em trecho); o que a RDC 978/2025 exige no laudo; corte de hemoglobina
-da OMS para mulheres; fatores de unidade; categorias da TFG; norma do CONFEF sobre exames; vigência da Res. CFN
+da OMS para mulheres (confirmado em 20/11/2026); fatores de unidade e categorias da TFG (confirmados em 20/11/2026);
+norma do CONFEF sobre exames; vigência da Res. CFN
 856/2026; se a OpenAI dá retenção zero ao Boora.
 
 ---
