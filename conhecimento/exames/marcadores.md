@@ -1,6 +1,6 @@
 ---
 id: exames.marcadores
-versao: 0.1.0
+versao: 0.2.0
 titulo: Cada marcador do exame de sangue e o texto fixo que a Dani usa
 area: exames
 assina: CRN, CRM
@@ -13,7 +13,7 @@ modo_profissional: nao
 estado: rascunho
 aprovado_por:
 aprovado_em:
-decisoes: DEC-065, DEC-064, DEC-053, DEC-051, DEC-011
+decisoes: DEC-070, DEC-069, DEC-065, DEC-064, DEC-053, DEC-051, DEC-011
 fontes:
   - docs/pesquisa/exames-laboratoriais.md (seções 2, 3, 6 e 7, a tabela "Cada marcador" e a Conferência)
   - docs/pesquisa/micronutrientes.md (seções 5 e 7)
@@ -296,9 +296,13 @@ texto e sem explicação (pesquisa, seção 2).
 - **Texto, o que mexe:** "Ela muda com álcool e com alguns remédios. O treino não costuma mexer nela."
 - **Quem procurar:** "Quem interpreta este valor com você é o médico."
 
+**De 14 a 17 (DEC-069):** os mesmos textos de cada marcador, com "Quem procurar" trocado pelo pediatra ou hebiatra;
+sem hormônios.
+
 **CK (creatinoquinase)**
 - Mede: uma enzima do músculo. Mexe: **sobe muito com treino**; não há faixa firme depois de exercício [secundário].
-  CK muito alta com dor forte e urina escura (rabdomiólise) é emergência [não confirmado]: ver "Para o revisor".
+  CK muito alta é **sinal de emergência** (rabdomiólise, DEC-070): o corte está em [valores-criticos.md](valores-criticos.md)
+  e passa pela revisão do médico (Q-153); com o corte, vale a mensagem fixa 7.15 de `voz.md`.
 - **Texto, o que mede:** "A CK é uma enzima do músculo. Ela vai para o sangue quando o músculo trabalha muito."
 - **Texto, o que mexe:** "Ela sobe muito depois de treino forte e pode ficar alta por dias."
 - **Quem procurar:** "Quem interpreta este valor com você é o médico."
@@ -398,7 +402,5 @@ exame, em [exame-e-ingestao-profissional.md](exame-e-ingestao-profissional.md).
    fica ou vira "outro".
 5. **HOMA-IR e insulina:** a pesquisa diz "só registra, sem explicar o índice". Aqui o HOMA-IR tem só a frase do que é,
    sem "o que mexe". Confirmar.
-6. **CK com urina escura e dor forte** (rabdomiólise): a pesquisa trata como sinal de emergência, mas o sinal **não está**
-   na tabela da seção 7 de `ia.md`. Proposta: entrar lá como sinal (não número), com a mensagem de médico na hora. Precisa
-   de DEC.
+6. ~~CK com urina escura e dor forte~~ → sinal de emergência (DEC-070); o corte de CK vai para o médico (Q-153).
 7. **Hormônios:** a frase fixa para quando a pessoa pergunta do valor dela é proposta deste rascunho.

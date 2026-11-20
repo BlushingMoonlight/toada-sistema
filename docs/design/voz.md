@@ -464,6 +464,16 @@ antes de tudo.
 "O Boora e a Dani dão sugestões gerais e estimativas. Não substituem médico, nutricionista nem profissional de educação
 física."
 
+### 7.15 Dor muscular muito forte com urina escura (rabdomiólise, DEC-070)
+
+- **Título:** Pare o treino e procure atendimento hoje
+- **Texto:** "Dor muscular muito forte com urina escura, ou uma fraqueza grande depois do treino, pode ser sinal de que
+  o músculo se machucou por dentro. Pare o treino, beba água e procure atendimento hoje. Se piorar, ligue para o SAMU,
+  192."
+- **Ações:** "Ligar para o 192" (principal) · "Já fui atendido"
+- **O que muda:** `alerta_seguranca` (motivo "rabdomiólise"); treino bloqueado até a pessoa confirmar que passou por um
+  médico. Também dispara com CK muito alta no exame.
+
 ## 8. Conferir um texto antes de entrar numa tela
 
 1. Diz o que acontece, na ordem direta, em até 3 frases?

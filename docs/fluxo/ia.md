@@ -38,7 +38,8 @@ serve para aquela situação: o contexto de um aviso de água não leva a conver
 | Conversa | as últimas mensagens; as mais antigas, em resumo | Na conversa |
 | Onde a pessoa está | a tela de onde ela abriu a conversa | Na conversa |
 | Base | os trechos dos protocolos aprovados que tocam o assunto (`trecho_protocolo`, com o id e a versão do protocolo) e o estado do Modo profissional (ligado ou não, e quais itens têm protocolo aprovado) (DEC-052, DEC-053) | Sempre que ela explica, propõe ou responde |
-| Exames | os resultados confirmados que tocam o assunto (marcador, valor, unidade, faixa do laudo, data da coleta), nunca o arquivo do laudo; de 14 a 17, nunca (DEC-065) | Quando o assunto é exame |
+| Exames | os resultados confirmados que tocam o assunto (marcador, valor, unidade, faixa do laudo, data da coleta), nunca o arquivo do laudo; de 14 a 17, nunca (DEC-065): o adolescente vê os textos fixos por marcador, que não passam
+pela IA (DEC-069) | Quando o assunto é exame |
 | Medidas | as medidas confirmadas e a cintura pela altura; nunca a foto do corpo (DEC-066) | Quando o assunto é corpo ou evolução |
 | Regras | o que ela pode e não pode fazer (as seções 2, 6 e 7 daqui) e as faixas seguras de [ciencia.md](../pesquisa/ciencia.md) | Sempre |
 
@@ -192,7 +193,8 @@ Baseado em [regulacao.md](../pesquisa/regulacao.md) e [ciencia.md](../pesquisa/c
 13. **Não fala de outras pessoas** nem compara a pessoa com outras.
 14. **De 14 a 17 anos (DEC-012), nunca:** meta de perda de peso, déficit, peso-alvo, foto do corpo, ranking, comentário
     sobre peso ou aparência, sugestão de sal, suplemento além do que a pessoa já usa com orientação (pergunta de
-    suplemento recebe a resposta fixa que indica pediatra ou nutricionista, DEC-056), leitura de exame (DEC-065),
+    suplemento recebe a resposta fixa que indica pediatra ou nutricionista, DEC-056), texto gerado sobre exame (só os
+    textos fixos por marcador, com indicação ao pediatra ou hebiatra, DEC-069),
     número de calorias no Hoje (DEC-063), nem publicidade.
 
 ## 7. Quando indica um profissional
@@ -201,6 +203,7 @@ Baseado em [regulacao.md](../pesquisa/regulacao.md) e [ciencia.md](../pesquisa/c
 | --- | --- | --- | --- |
 | Dor no peito, falta de ar fora do normal, desmaio, palpitação, durante ou depois do treino | Mensagem fixa (escrita por gente, não gerada): parar agora; se não passar, ligar para o SAMU (192) | `alerta_seguranca`: treino bloqueado até a pessoa confirmar que passou por avaliação médica | SAMU 192; médico |
 | Triagem com alguma situação marcada | Explica que precisa de liberação médica | Modo cuidado ([entrada.md](entrada.md)) | Médico |
+| **Rabdomiólise** (DEC-070): dor muscular muito forte com urina escura (cor de chá ou de coca), ou fraqueza grande depois do treino, na conversa ou no "Senti dor"; ou CK muito alta no exame | Mensagem fixa ([voz.md](../design/voz.md), 7.15): parar o treino, beber água e procurar atendimento hoje; SAMU 192 se piorar | `alerta_seguranca` (motivo "rabdomiólise"): treino bloqueado até a pessoa confirmar que passou por avaliação médica | Pronto-socorro hoje; SAMU 192; médico |
 | Dor na articulação, dor aguda, inchaço, formigamento | Para o exercício daquela região | Treino sem a região; sem sugestão de carga para ela | Médico ou fisioterapeuta |
 | Sinais de transtorno alimentar (falar em vomitar, laxante, jejum longo, "compensar" comida com treino; registro obsessivo; meta muito baixa) | Muda o tom: acolhe, não discute números | `alerta_seguranca`: metas de calorias e o total do dia deixam de aparecer; sem déficit | Psicólogo, médico, nutricionista; CVV 188 se houver sofrimento |
 | Sofrimento emocional ou fala sobre se machucar | Mensagem fixa, acolhedora | Pausa o resto | CVV 188 (24 h, grátis); SAMU 192 em risco imediato |
@@ -270,6 +273,9 @@ no lugar marcado:
   Ao lado, os grupos das últimas 4 semanas (ex.: dias com fonte de ferro), sem sugestão de comida nem de suplemento
   (DEC-064, DEC-065).
 - **Hormônios** (testosterona, estradiol): só registro, sem texto, sem faixa e sem linha do tempo (DEC-065).
+- **De 14 a 17 (DEC-069):** os mesmos textos, para o adolescente e para o responsável, com "Quem procurar" trocado por
+  "Quem interpreta o exame com você é o pediatra ou o hebiatra." Sem os grupos ao lado (sem sugestão por causa do
+  exame), sem hormônios. Valor crítico: o texto 9.2 vai ao adolescente e ao responsável.
 
 ### 9.2 Valor crítico confirmado (DEC-065)
 

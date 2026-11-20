@@ -1,6 +1,6 @@
 ---
 id: exames.adolescentes
-versao: 0.1.0
+versao: 0.2.0
 titulo: Exames de 14 a 17 anos
 area: exames
 assina: CRN, CRM
@@ -13,7 +13,7 @@ modo_profissional: nao
 estado: rascunho
 aprovado_por:
 aprovado_em:
-decisoes: DEC-065, DEC-012, DEC-035, DEC-064, DEC-056, DEC-052, DEC-051, DEC-010
+decisoes: DEC-069, DEC-065, DEC-012, DEC-035, DEC-064, DEC-056, DEC-052, DEC-051, DEC-010
 fontes:
   - docs/pesquisa/exames-laboratoriais.md (seção 9 e a tabela "Cada marcador", coluna 14 a 17)
   - docs/pesquisa/micronutrientes.md (seção 9)
@@ -61,14 +61,16 @@ Adolescentes de 14 a 17 anos com o vínculo do responsável (DEC-035), e o próp
   resultado; da foto, só a tabela; o **responsável** confirma cada valor; o arquivo é apagado depois de "Salvar".
 - Antes do primeiro envio, o consentimento próprio dos exames, dado pelo responsável (texto do Jean, DEC-036).
 
-### 2. A Dani não lê o exame
+### 2. O que o adolescente vê (DEC-069)
 
-- A Dani **não lê, não explica e não comenta** o exame com o adolescente: sem texto fixo por marcador, sem lado a lado
-  com os grupos, sem conversa sobre os valores (DEC-064, Q-149; DEC-065; `ia.md`, seção 6, item 14).
-- Se o adolescente perguntar sobre o exame dele, a resposta é fixa (rascunho): "Sobre o seu exame, quem pode conversar
-  com você é o seu pediatra. Se quiser, mostre o resultado para o seu responsável também."
-- Pergunta geral ("o que é ferritina?") segue a regra de qualquer pergunta geral, sem os valores dele no meio
-  (proposta; ver "Para o revisor").
+- Depois de confirmado pelo responsável, o exame aparece **para o adolescente e para o responsável** com **os mesmos
+  textos fixos por marcador** que os adultos veem fora do Modo profissional ([marcadores.md](marcadores.md); `ia.md`,
+  9.1), em Evolução › Exames (E7) e na Área do responsável (R7).
+- **Sem texto gerado pela IA com os valores** e sem "você tem" (`leitura_exame_dani: nao` quer dizer isto: a Dani não
+  escreve nada novo sobre o exame; os textos são fixos e não passam pela IA).
+- **"Quem procurar"** de cada marcador vira: "Quem interpreta o exame com você é o pediatra ou o hebiatra."
+- Se o adolescente perguntar sobre o exame na conversa, a resposta é fixa (rascunho): "Os textos do seu exame estão em
+  Evolução › Exames. Quem interpreta com você é o seu pediatra ou hebiatra."
 
 ### 3. A faixa: só a da idade
 
@@ -90,7 +92,7 @@ Adolescentes de 14 a 17 anos com o vínculo do responsável (DEC-035), e o próp
 | Sugestão de comida ou de suplemento por exame | DEC-012, DEC-056; nem com o Modo profissional ligado (DEC-052) |
 | Miligramas de nutrientes | DEC-064, Q-149 |
 | Tirar ou pôr déficit por causa do exame | De 14 a 17 nunca há déficit (DEC-012) |
-| O lado a lado do exame com os grupos | A Dani não lê exame; os grupos aparecem sem ligação com o exame (DEC-064, Q-149) |
+| O lado a lado do exame com os grupos | Sem sugestão por causa do exame (DEC-069): os grupos aparecem sem ligação com o exame |
 
 ### 5. Valor crítico
 
@@ -147,15 +149,11 @@ Nada. Nenhum item do Modo profissional vale de 14 a 17 (DEC-052).
 
 ## Para o revisor
 
-1. **"A Dani não lê o exame" e a leitura do laudo pela IA:** o R7 usa o mesmo passo de E7a, em que a IA transcreve o
-   laudo para o **responsável** conferir. Este rascunho entende que a transcrição para o responsável é permitida e que
-   "não ler" quer dizer não explicar nem comentar com o adolescente. Se a regra for não mandar o laudo de adolescente à
-   IA de jeito nenhum, o responsável digita os valores. Decidir (e talvez DEC).
+1. ~~"A Dani não lê o exame" e a leitura do laudo pela IA~~ → a IA transcreve para o responsável conferir; depois,
+   textos fixos para os dois, sem texto gerado (DEC-069).
 2. **Valores críticos de 14 a 17:** os cortes de adulto valem? As listas têm faixas por idade [secundário] (Q-153).
-3. **O adolescente vê os exames** que o responsável enviou? `arvore.md` (R7) não diz. Proposta: vê a lista e os valores,
-   sem texto da Dani; o crítico ele recebe sempre. Ligado à Q-065 (o que o responsável vê).
+3. ~~O adolescente vê os exames?~~ → sim, com os textos fixos e a indicação ao pediatra ou hebiatra (DEC-069).
 4. **Como saber que a faixa é da idade:** proposta, o laudo dizer a faixa etária ou separar por idade. Confirmar.
 5. **Glicemia e HbA1c altas de 14 a 17:** proposta de frase mais firme ao pediatra (seção 6). E se o app deve perguntar
    de novo `condicoes_saude` ao responsável.
-6. **Pergunta geral sobre um marcador** feita pelo adolescente ("o que é ferritina?"): proposta, resposta geral sem os
-   valores dele. Ou a resposta fixa do pediatra para tudo que for exame? Decidir.
+6. ~~Pergunta geral sobre um marcador~~ → a resposta fixa aponta os textos do exame e o pediatra (DEC-069).
