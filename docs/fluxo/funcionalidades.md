@@ -11,8 +11,7 @@ DEC-067, e as seções 15 e 16. Sem visual (ver [LEIA-ME.md](LEIA-ME.md)).
 - **Entrega** (DEC-027): **1** base (com assinatura e administrador) · **2** musculação · **3** corrida, caminhada e bike
   · **4** evolução · **5** voz e integrações.
 - **Situação:** **desenhado** (o fluxo) → **desenhado na Fase 2** (as telas no protótipo, `docs/design/telas.md`) →
-  "no ar". A coluna vai mudar para "no ar" quando cada item for
-  implementado.
+  "no ar", quando cada item for implementado.
 - **Modo profissional (DEC-052):** os itens 15.07 a 15.15 só existem com a chave ligada **e** o protocolo do item
   aprovado. "Plano alimentar", "cardápio" e "dieta" só aparecem nesses itens. Os limites fixos e as regras de 14 a 17
   ficam por cima de tudo (DEC-051).
