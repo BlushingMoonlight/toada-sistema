@@ -10,7 +10,7 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-163**. (A Q-129 ficou sem uso.)
+Próximo número livre: **Q-165**. (A Q-129 ficou sem uso.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
@@ -36,6 +36,11 @@ documento citado.
   Sugestão: não, até o protocolo de necessidades dizer.
 - **Q-162** ([administrador.md](fluxo/administrador.md)) Ao desligar o Modo profissional, quem usava um item dele volta
   na hora às regras de fora? Sugestão: volta na próxima abertura do app, com uma mensagem da Dani explicando a troca.
+- **Q-163** ([cenarios.md](fluxo/cenarios.md)) Na primeira semana, qual valor da faixa do maior treino recente vale para
+  o limite 9 (a corrida)? Sugestão: o começo da faixa, até o primeiro registro.
+- **Q-164** ([cenarios.md](fluxo/cenarios.md)) Doença renal fora de "perder gordura": hoje ela só é perguntada antes da
+  primeira sugestão de sal, e a pergunta 1 do passo 13 junta insulina e doença renal. Sugestão: separar as duas e
+  perguntar a doença renal antes da primeira meta de proteína; a meta de água com doença renal segue o nefrologista.
 
 ## Tarefas fora do esqueleto (DEC-031)
 
