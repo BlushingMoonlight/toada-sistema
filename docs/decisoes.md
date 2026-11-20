@@ -3,7 +3,90 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-079**.
+Próximo número livre: **DEC-089**.
+
+## DEC-088 — A análise da sessão e a evolução da corrida e da bike
+
+20/11/2026. Encaixe da frente dos relógios (DEC-078). Com o treino importado, a Dani analisa a sessão como um
+profissional de educação física: compara com as **sessões parecidas** (a mesma modalidade, o mesmo tipo de treino, a
+mesma faixa de ritmo ou de potência, de preferência o mesmo percurso) e só fala em melhora quando a mudança passa da
+menor mudança que importa e aparece em várias sessões. Tudo pelo protocolo `treino.analise-corrida-bike` (rascunho para
+o CREF assinar). Telas novas: a análise da sessão (T11) e a evolução da corrida e da bike em E4, com e sem relógio.
+Aplicada em `ia.md` (seção 10), `arvore.md`, `jornadas.md`, `motor.md` e no protocolo.
+
+## DEC-087 — A regra que junta os treinos repetidos
+
+20/11/2026. Encaixe da frente dos relógios. Quando o mesmo treino chega duas vezes (digitado e importado, ou de dois
+relógios), o motor junta em um registro só, por regra fixa: a mesma modalidade e horários que se cruzam em pelo menos
+metade do treino mais curto. O relógio vale para o que ele mede (distância, duração, FC, amostras); a pessoa vale para o
+que ela diz (esforço, tipo do treino, observação) e para todo número que ela corrigiu. Na dúvida (horários que se cruzam
+pouco), a Dani pergunta; nunca soma duas vezes na carga nem no gasto. Aplicada em `motor.md` (peça 15) e `dados.md`.
+
+## DEC-086 — O consentimento de cada relógio e a desconexão
+
+20/11/2026. Encaixe da frente dos relógios, pelo acordo da Polar (seção 3) e pela LGPD (art. 11). Cada relógio tem o
+próprio consentimento, pedido **na hora de conectar**, que lista **todos os dados que entram**, diz para que servem, cita
+o fabricante como fonte e a **OpenAI como destino** (a Dani lê os dados para responder). Recusar não muda o resto do app.
+Desconectar revoga e apaga os tokens na hora e deixa a pessoa escolher entre **manter ou apagar** os dados importados.
+Aplicada em `dados.md` (`consentimentos`, `conexao_relogio`), `voz.md`, `entrada.md`, `arvore.md` (V9, V9a, V9b) e
+`arquitetura.md`.
+
+## DEC-085 — Todo dado da Polar cita a Polar
+
+20/11/2026. Encaixe da frente dos relógios, pelo acordo da API da Polar (seção 3.1.5): todo dado que veio da Polar, ou
+que foi calculado a partir dele, aparece com a fonte "Polar" (na tela, no "Por que este número" e na fala da Dani). A
+Zepp segue a mesma regra ("Zepp"), por coerência. Quando o design chegar a essas telas, o verificador de texto confere a
+fonte. Aplicada em `dados.md` (`fonte`), `motor.md`, `ia.md`, `voz.md` e `arvore.md`.
+
+## DEC-084 — A Polar agora; a Zepp desenhada e implementada por último
+
+20/11/2026. Respostas do Jean às Q-172 e Q-169 (comentário do revisor no PR #63). A **Polar** é trabalhada agora e
+implementada na entrega 3 (corrida, caminhada e bike). A **Zepp** fica desenhada por completo no esqueleto (DEC-010), mas
+é implementada **por último**, depois de todo o resto, numa entrega 6 só dela; o pedido de parceria com o CNPJ sai
+nessa hora. Aplicada na ordem de implementação de `arvore.md`, `arquitetura.md` e `funcionalidades.md`.
+
+## DEC-083 — De 14 a 17, o adolescente conecta o relógio sozinho
+
+20/11/2026. Resposta do Jean à Q-171. De 14 a 17, o adolescente conecta o relógio **sem autorização do responsável**,
+com o mesmo consentimento do adulto (DEC-086). O que ele vê segue as regras do modo adolescente (DEC-012, DEC-063): sem
+calorias, sem peso, nada de gordura. O responsável não vê os dados do relógio (DEC-064, DEC-069).
+
+## DEC-082 — Entra tudo o que o relógio dá, e a Dani cruza sem diagnosticar
+
+20/11/2026. Resposta do Jean à Q-168. Todos os dados que a Polar e a Zepp entregam entram (ECG, SpO2, temperatura, FC de
+24 h, respiração da noite, fases e nota do sono, Nightly Recharge, SleepWise e a "bateria do corpo" da Zepp), para a
+Dani conhecer a pessoa a fundo e cruzar os dados. Substitui a proposta de não importar da Q-168.
+
+- Para cada dado, `ia.md` (seção 11) diz que associação ele permite e com que confiança.
+- A Dani usa esses dados para **associar e explicar, nunca para diagnosticar** (ECG e SpO2 sobretudo).
+- Os **padrões de risco** viram regra fixa com **mensagem fixa indicando o médico, sem alarme**: SpO2 baixa repetida,
+  FC de repouso muito acima da linha de base por vários dias e ritmo irregular quando o próprio relógio o indicar (a
+  Polar não classifica o ritmo do ECG; o Boora não lê o traçado). Os números ficam no protocolo, para a revisão
+  médica (DEC-058).
+
+Aplicada em `dados.md`, `motor.md` (peça 17), `ia.md`, `voz.md` e no protocolo.
+
+## DEC-081 — As calorias do treino: os dois números juntos
+
+20/11/2026. Resposta do Jean à Q-167. O motor calcula o gasto do treino com os dados reais que o relógio manda (FC,
+ritmo e potência), e o número do relógio também entra. O resultado combina os dois por uma regra fixa do protocolo
+`treino.analise-corrida-bike` (para o CREF assinar); quando os dois divergem muito, a Dani explica. Na tela aparecem os
+dois, com a fonte de cada um ("Polar" e "Boora"). De 14 a 17, nenhuma caloria aparece (DEC-063). Muda a peça 7 de
+`motor.md` e a regra "usa o número da integração" de `necessidades.md` e `energia-disponivel.md`, que passam a usar o
+número combinado. Aplicada em `motor.md` (peça 16), `dados.md` e no protocolo.
+
+## DEC-080 — As tarefas dos relógios para o Jean
+
+20/11/2026. Respostas do Jean às Q-170 e Q-173: ficam como **tarefas jurídicas** (`questoes-abertas.md`), sem mudar o
+desenho. Q-170: confirmar se o consentimento de conexão (DEC-086), que cita a OpenAI como destino, cumpre o acordo da
+Polar (lei da Finlândia). Q-173: a licença Embed do n8n para guardar os tokens. Entram também as tarefas de criar o
+cliente na Polar AccessLink (antes da entrega 3) e de pedir a parceria da Zepp com o CNPJ (na entrega 6, DEC-084).
+
+## DEC-079 — O encaixe dos relógios, um PR por documento
+
+20/11/2026. A parte 2 da frente dos relógios entra em PRs separados, um por documento (`dados.md`, `motor.md`, `ia.md`,
+`voz.md` com `entrada.md`, `arvore.md`, `jornadas.md`, `arquitetura.md`, `administrador.md`, `funcionalidades.md`,
+`cenarios.md` e o protocolo de análise), todos ligados às DEC-080 a DEC-088. Este PR (as decisões) entra primeiro.
 
 ## DEC-078 — Cada dado do relógio tem um uso, e a Dani analisa o treino como um profissional
 
