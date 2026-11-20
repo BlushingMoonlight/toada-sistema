@@ -12,6 +12,35 @@ Marcas: **[confirmado]** li na fonte primária ou no resumo oficial; **[secundá
 primária, ou do resumo de busca; **[não confirmado]** não consegui conferir. Cada seção separa **Fato** de
 **Opinião**. Este documento **não decide**: as decisões são do Jean, numa etapa seguinte.
 
+## Conferência de 20/11/2026
+
+Conferi na fonte primária (texto completo, tabela ou resumo oficial) os números que viram regra no app: triagem,
+questionários, esforço e gasto adaptativo. **13 itens passaram a [confirmado]**: PAR-Q+ (validação de 2011 e versão
+brasileira de 2021), SCOFF (meta-análise) e SCOFF-BR, IPAQ curto brasileiro (Matsudo), triagem do ACSM e análise do
+NHANES, intensidade da meta-análise de Rhea, RIR (meta-análise), MacroFactor (duas páginas oficiais) e Runna (duas
+linhas, página de ajuda oficial).
+
+Correções:
+
+- **RIR:** "funciona melhor em quem já treina" → a precisão **não depende do nível de treino**; em média, a pessoa diz
+  0,95 repetição a menos do que ainda faria, e acerta mais perto da falha (Halperin et al., 2022,
+  https://pubmed.ncbi.nlm.nih.gov/34542869/). **Muda a leitura da proposta:** o RIR não precisa esperar a pessoa
+  "virar treinada" para ser usado, mas o motor deve contar com cerca de 1 repetição de erro em qualquer nível.
+- **MacroFactor:** gasto inicial pela fórmula de Cunningham → por **equações próprias** de repouso e fatores próprios de
+  atividade (https://macrofactor.com/macrofactors-algorithms-and-core-philosophy/). Não muda proposta do Boora.
+- **NHANES (2017):** "54,2% dos adultos" → "54,2% dos adultos **com 40 anos ou mais**"
+  (https://pubmed.ncbi.nlm.nih.gov/28557860/). Não muda proposta.
+- **Rhea (2003):** a intensidade de 60% e 80% de 1RM não vem de comentário; está no resumo do próprio artigo. O número
+  não mudou.
+
+O corte do SCOFF-BR (2 ou mais "sim") foi confirmado: é o melhor ponto pela curva ROC no estudo brasileiro. O valor
+preditivo positivo foi 23,1%, o que reforça que o SCOFF é porta, não diagnóstico.
+
+Continua sem confirmar: o que o Fitbod pergunta no começo (help.fitbod.me e fitbod.me recusaram, proteção contra
+robôs); o texto completo do SCOFF original (BMJ, só em PDF que não abriu; fica o resumo); a definição de "já se
+exercita" do ACSM e a importação de 30 dias do MacroFactor (não estão nas páginas que abriram); NSCA, materiais de
+nutrição, autodeclaração de peso e altura, retenção e formulários (fora da prioridade desta rodada).
+
 ## Resumo
 
 1. Nutricionista e profissional de educação física (EF) começam do mesmo jeito: saúde e segurança primeiro, depois o
@@ -98,16 +127,22 @@ Opinião, montada a partir dos materiais acima e da prática comum; **não achei
   e postura [secundário].
 - A triagem do ACSM (2015) passou a olhar três coisas: se a pessoa já se exercita, se há sinais, sintomas ou doença
   cardiovascular, metabólica ou renal conhecida, e a intensidade desejada. Tirou a contagem de fatores de risco como
-  porta. "Já se exercita" = atividade planejada, moderada, 30 minutos, 3 dias por semana, nos últimos 3 meses
-  [secundário]. Uma análise do NHANES (2017) estimou que, pelo algoritmo, 54,2% dos adultos seriam encaminhados antes
-  de começar qualquer exercício [secundário].
+  porta [confirmado no resumo: https://pubmed.ncbi.nlm.nih.gov/26473759/]. "Já se exercita" = atividade planejada,
+  moderada, 30 minutos, 3 dias por semana, nos últimos 3 meses [secundário]. Uma análise do NHANES (2017) estimou que,
+  pelo algoritmo, 54,2% dos adultos **com 40 anos ou mais** seriam encaminhados antes de começar qualquer exercício, e
+  2,6% só antes de exercício vigoroso [confirmado no resumo: https://pubmed.ncbi.nlm.nih.gov/28557860/].
 - O PAR-Q+ é a triagem padrão. Na validação de 2011, a confiabilidade em 3 meses foi r = 0,99, e para hipertensão a
-  sensibilidade foi 0,90 e a especificidade 1,00 [secundário]. O PAR-Q antigo era conservador e gerava muitos
-  encaminhamentos sem necessidade [secundário]. Há versão brasileira (citada em `regulacao.md`).
+  sensibilidade foi 0,90 (IC 95% 0,77 a 0,96) e a especificidade 1,00 (IC 95% 0,99 a 1) [confirmado: Warburton et al.,
+  "Validation of the PAR-Q+ and ePARmed-X+", HFJC 4(2), 2011, resumo e p. 1,
+  https://hfjc.library.ubc.ca/index.php/HFJC/article/download/151/110]. O PAR-Q antigo era conservador e gerava muitos
+  encaminhamentos sem necessidade [secundário]. Há versão brasileira (citada em `regulacao.md`): 493 pessoas de 5 a
+  93 anos responderam duas vezes, com 1 a 2 semanas de intervalo; consistência interna 0,993 e reprodutibilidade total
+  (CCI) 0,901 (IC 95% 0,887 a 0,914). O estudo mede tradução e reprodutibilidade, não sensibilidade
+  [confirmado: Schwartz et al., Front Cardiovasc Med 2021, https://pmc.ncbi.nlm.nih.gov/articles/PMC8350392/].
 - Dose de treino e histórico: na meta-análise de Rhea (2003; 140 estudos), os não treinados ganharam mais força
   treinando cada músculo 3 vezes por semana, e os treinados, 2 vezes. Quatro séries por músculo deram o maior ganho nos
-  dois grupos [confirmado no resumo]. A intensidade ideal citada (cerca de 60% de 1RM para não treinados e 80% para
-  treinados) vem de comentário [secundário].
+  dois grupos [confirmado no resumo]. A intensidade ideal (média de 60% de 1RM para não treinados e 80% para
+  treinados) também está no resumo [confirmado no resumo: https://pubmed.ncbi.nlm.nih.gov/12618576/].
 
 ### A ordem típica
 
@@ -151,7 +186,9 @@ Daí, direto da fórmula [confirmado, é aritmética]:
   pelo lazer (Levine) [secundário].
 - O IPAQ curto, o questionário de atividade mais usado, teve correlação de 0,09 a 0,39 com medida objetiva e
   superestimou a atividade em 84%, em média (revisão de Lee, 2011) [confirmado no resumo]. Na validação brasileira
-  (Matsudo), a forma curta teve correlação de 0,75 com sensor, numa amostra de 28 pessoas [secundário].
+  (Matsudo), a forma curta teve correlação de 0,75 com sensor (CSA), numa amostra de 28 pessoas (de 257 no estudo); a
+  forma longa, 0,46 [confirmado: resumo e tabela de validade,
+  https://rbafs.org.br/RBAFS/article/download/931/1222/0].
 
 ### Fato: % de gordura
 
@@ -184,20 +221,28 @@ Daí, direto da fórmula [confirmado, é aritmética]:
 
 ### Fato
 
-- MacroFactor: o gasto inicial vem de uma fórmula (Cunningham) com fatores próprios de atividade; depois de cerca de
-  uma semana a estimativa começa a mexer; boas estimativas saem com 14 a 30 dias de registro constante; recomenda
-  pesar pelo menos 3 vezes por semana, espalhado; pode importar 30 dias de peso e comida de outro app para acelerar
-  [secundário; o site não abriu nesta sessão].
+- MacroFactor: o gasto inicial vem de **equações próprias** de repouso e fatores próprios de atividade (não de uma
+  fórmula pronta); a estimativa inicial "fica" alguns dias, começa a mexer depois de uma semana, e a mudança dia a dia
+  desacelera com cerca de 14 a 30 dias, conforme a constância dos registros
+  [confirmado: https://macrofactor.com/macrofactors-algorithms-and-core-philosophy/, atualizado em 10/10/2024]. O gasto
+  é calculado só da comida registrada e da tendência de peso; recomenda pesar pelo menos 3 vezes por semana, em dias
+  espalhados [confirmado: https://help.macrofactorapp.com/FAQ/interpet_energy_expenditure]. Pode importar 30 dias de
+  peso e comida de outro app para acelerar [secundário].
 - Fitbod: monta a força estimada de cada exercício a partir das séries registradas (Epley e parecidas), refina com o
   uso e reduz a estimativa de um exercício que a pessoa não faz há tempo [secundário].
 - Juggernaut AI: ajusta no fim de cada semana pelo desempenho e pelo check-in; pergunta antes do treino sobre peso,
   sono, comida e dor [secundário].
-- Runna: para quem volta de pausa ou lesão, estima a forma atual pelo tempo desde a última corrida, pela frequência e
-  pelo tipo de exercício que faz [secundário].
+- Runna: nos planos para começar ou voltar a correr, estima a forma atual pelo tempo desde a última corrida, pela
+  frequência e pelo tipo de exercício que faz [confirmado:
+  https://support.runna.com/en/articles/15231838-how-does-runna-build-your-training-plan-around-your-current-fitness].
 - Oura avisa que precisa de até 2 semanas para aprender a linha de base [secundário, já em `design.md`].
 - Escala de esforço: a escala de Borg teve validade média de 0,62 contra frequência cardíaca (meta-análise, 2002)
-  [confirmado no resumo]. A escala de "repetições na reserva" (RIR) funciona melhor em quem já treina; mesmo treinados
-  erram a 1 repetição da falha [secundário].
+  [confirmado no resumo]. Escala de "repetições na reserva" (RIR): numa meta-análise (12 estudos, 414 pessoas), as
+  pessoas disseram, em média, 0,95 repetição a menos do que ainda conseguiam fazer, com muita variação entre estudos.
+  A precisão **não dependeu do nível de treino**; melhorou perto da falha, com séries de até 12 repetições e nas
+  séries finais [confirmado no resumo: Halperin et al., 2022, https://pubmed.ncbi.nlm.nih.gov/34542869/]. Mesmo
+  treinados erraram perto da falha: quem achava estar a 1 repetição estava, em média, a cerca de 2 (Zourdos 2019,
+  citado em https://pmc.ncbi.nlm.nih.gov/articles/PMC7785525/) [secundário].
 
 ### O que se infere, de quê e em quanto tempo
 
@@ -238,7 +283,7 @@ Daí, direto da fórmula [confirmado, é aritmética]:
 | Fitbod | Experiência, objetivo, equipamento; pode pular e definir depois | Força estimada pelas séries; recuperação por músculo | [secundário] |
 | Noom | Funil web de até 113 telas, 10 a 15 minutos; 50 a 70+ perguntas, conforme a fonte | Lições diárias | [secundário] |
 | Strava | Nome, esporte principal; corpo e privacidade opcionais; conectar relógio | Tudo vem das atividades gravadas | [secundário] |
-| Runna | Objetivo, tempo recente (ex.: 5 km), volume semanal, maior corrida | Ritmos ajustados pelas corridas feitas | [secundário] |
+| Runna | Objetivo, nível (iniciante, intermediário), tempo recente (ex.: 5 km), volume semanal, maior corrida | Ritmos ajustados pelas corridas feitas | [confirmado, página de ajuda do Runna] |
 | Carbon | Dados do corpo, objetivo, % de gordura (com imagens se não souber) | Check-in semanal: bateu as metas? peso e gordura (opcional); ciclo menstrual afetou? | [secundário] |
 | MyFitnessPal | Objetivo, nível de atividade (sentado, em pé, ativo, muito ativo), ritmo semanal | Exercício registrado à parte; metas mudadas à mão | [secundário] |
 | Future | Questionário para escolher o treinador (experiência, objetivo); depois chamada de início com o treinador | Treinador ajusta toda semana | [secundário] |
@@ -273,12 +318,14 @@ Daí, direto da fórmula [confirmado, é aritmética]:
 - **PAR-Q+:** ver a seção 2. Porta de entrada com boa confiabilidade; o antigo tinha muito falso positivo.
 - **SCOFF:** 5 perguntas; 2 ou mais "sim" = rastreio positivo. No estudo original (Morgan, 1999), sensibilidade de
   100% e especificidade de 87,5% para anorexia e bulimia [confirmado no resumo]. Em outros estudos, a sensibilidade
-  caiu para 78% a 85%, e o valor preditivo positivo ficou baixo (10% a 24%); numa meta-análise, sensibilidade 0,86 e
-  especificidade 0,83 [secundário]. Versão brasileira (SCOFF-BR) em universitários: sensibilidade 80%, especificidade
-  71,5% [secundário, em `regulacao.md`].
+  caiu para 78% a 85%, e o valor preditivo positivo ficou baixo (10% a 24%) [secundário]. Numa meta-análise de 25
+  estudos, sensibilidade 0,86 e especificidade 0,83 [confirmado no resumo: https://pmc.ncbi.nlm.nih.gov/articles/PMC7080881/].
+  Versão brasileira (SCOFF-BR), 361 universitários, corte de 2 ou mais "sim" (o melhor pela curva ROC): sensibilidade
+  80%, especificidade 71,5%, valor preditivo positivo 23,1% e negativo 97,1%
+  [confirmado: Teixeira et al., Braz J Psychiatry 2021, https://www.scielo.br/j/rbp/a/jMYd5Gq5v8qLRJD8fd8QLDn/?lang=en].
 - **IPAQ curto:** validade fraca, superestima a atividade (seção 3).
-- **Esforço percebido:** Borg com validade moderada (0,62 contra frequência cardíaca); RIR melhor em treinados
-  (seção 4).
+- **Esforço percebido:** Borg com validade moderada (0,62 contra frequência cardíaca); RIR erra cerca de 1 repetição
+  em média, em treinados e iniciantes, e melhora perto da falha (seção 4).
 - **Peso e altura autodeclarados (adultos):** revisão de 62 publicações: a altura tende a ser dita a mais e o peso a
   menos, com viés maior em quem tem sobrepeso ou obesidade [secundário]. Outra revisão (2024): boa concordância geral;
   mulheres dizem peso a menos, homens dizem altura a mais [secundário].
@@ -415,7 +462,10 @@ support.runna.com, help.fitbod.me; o que vem deles está marcado [secundário].
 Diretrizes e triagem:
 
 - ACSM, triagem antes do exercício (Riebe et al., 2015): https://digitalcommons.uri.edu/kinesiology_facpubs/180
-- PAR-Q+ e ePARmed-X+, validação (Warburton et al., 2011): https://hfjc.library.ubc.ca/index.php/HFJC/article/view/103
+- PAR-Q+ e ePARmed-X+, base de evidência (Warburton et al., 2011): https://hfjc.library.ubc.ca/index.php/HFJC/article/view/103
+- PAR-Q+, validação (Warburton et al., 2011): https://hfjc.library.ubc.ca/index.php/HFJC/article/download/151/110
+- PAR-Q+, versão brasileira (Schwartz et al., 2021): https://pmc.ncbi.nlm.nih.gov/articles/PMC8350392/
+- ACSM, NHANES (Whitfield et al., 2017): https://pubmed.ncbi.nlm.nih.gov/28557860/
 - NSCA, consulta inicial em 3 passos: https://nsca.com/education/articles/ptq/back-to-basics-3-steps-of-the-initial-consultation
 - NSCA, avaliação de necessidades: https://www.nsca.com/education/articles/ptq/the-sales-presentationan-in-depth-look-and-building-a-customized-system-for-success/
 - NSCA-CPT, manual de certificação 2025: https://dxpprod.nsca.com/globalassets/certification/certification-pdfs/certification-handbook-2025-nsca-cpt-dco.pdf
@@ -439,6 +489,7 @@ Atividade, esforço e treino:
 - Escala RIR (Zourdos et al., 2016): https://openrepository.aut.ac.nz/items/efef3b25-6701-4fb5-bb82-55fcd2a26027
 - Aplicação da escala RIR (Helms et al., 2016): https://core.ac.uk/download/85256189.pdf
 - Revisão citando a precisão do RIR: https://pmc.ncbi.nlm.nih.gov/articles/7785525
+- Precisão do RIR, meta-análise (Halperin et al., 2022): https://pubmed.ncbi.nlm.nih.gov/34542869/
 - Dose de treino de força (Rhea et al., 2003): https://pubmed.ncbi.nlm.nih.gov/12618576/
 
 Autodeclaração e transtorno alimentar:
@@ -449,18 +500,18 @@ Autodeclaração e transtorno alimentar:
 - Adolescentes e categorias de IMC: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2790101/
 - SCOFF original (Morgan et al., 1999): https://pubmed.ncbi.nlm.nih.gov/10582927/
 - SCOFF em atenção primária e meta-análise (resumos): https://pmc.ncbi.nlm.nih.gov/articles/PMC7080881/
-- SCOFF-BR: https://scielo.br/j/rbp/a/jMYd5Gq5v8qLRJD8fd8QLDn/?lang=en
+- SCOFF-BR (Teixeira et al., 2021): https://www.scielo.br/j/rbp/a/jMYd5Gq5v8qLRJD8fd8QLDn/?lang=en
 - MyFitnessPal e transtorno alimentar (Levinson et al., 2017): https://pubmed.ncbi.nlm.nih.gov/28843591/
 - Apps de contagem e sintomas (Simpson e Mazzeo, 2017): https://pubmed.ncbi.nlm.nih.gov/28214452/
 
 Apps e onboarding:
 
-- MacroFactor, algoritmos (resumo da busca; não abriu): https://macrofactor.com/macrofactors-algorithms-and-core-philosophy/
-- MacroFactor, ajuda sobre gasto (resumo da busca): https://help.macrofactorapp.com/FAQ/interpet_energy_expenditure
+- MacroFactor, algoritmos (aberto em 20/11/2026): https://macrofactor.com/macrofactors-algorithms-and-core-philosophy/
+- MacroFactor, ajuda sobre gasto (aberto em 20/11/2026): https://help.macrofactorapp.com/FAQ/interpet_energy_expenditure
 - Stronger By Science, apresentação do MacroFactor: https://www.strongerbyscience.com/welcome-to-macrofactor/
 - Fitbod, guia de início (resumo da busca; não abriu): https://help.fitbod.me/hc/en-us/articles/30721771750039-Getting-Started-with-Fitbod-A-New-User-s-Guide
 - Fitbod, força estimada: https://fitbod.me/blog/estimated-strength/
-- Runna, como monta o plano (resumo da busca; não abriu): https://support.runna.com/en/articles/15231838-how-does-runna-build-your-training-plan-around-your-current-fitness
+- Runna, como monta o plano (aberto em 20/11/2026): https://support.runna.com/en/articles/15231838-how-does-runna-build-your-training-plan-around-your-current-fitness
 - Runna, ajustar a habilidade: https://intercom.help/runna/en/articles/6205993-adjusting-your-running-ability
 - Carbon, como o coach funciona: https://help.joincarbon.com/en/articles/5296570-what-is-carbon-and-how-does-the-coaching-system-work
 - Carbon, check-in semanal: https://help.joincarbon.com/en/articles/6004812-how-to-check-in
