@@ -198,7 +198,8 @@ calorias, que não olha o treino.
 
 20/11/2026. Responde às Q-081 e Q-150. Propostas aceitas pelo Jean em 19/11/2026. Com o Modo profissional desligado:
 **sem meta de calorias**, com indicação ao nutricionista (e os grupos de micronutrientes, DEC-064). Ligado e com o
-protocolo assinado: o acréscimo de energia por regra fixa. Muda o que `docs/fluxo/motor.md` dizia ("as metas ficam no
+protocolo assinado: a energia pela equação de gestação e lactação do NASEM 2023 (conferida em 20/11/2026,
+`docs/pesquisa/nutricao-profissional.md`), por regra fixa. Muda o que `docs/fluxo/motor.md` dizia ("as metas ficam no
 gasto estimado").
 
 ## DEC-053 — A Dani consulta a base
