@@ -93,7 +93,7 @@ entram" diz quais o 78 roda para aquela pessoa; as amostras de um protocolo são
 | Área | Protocolos |
 | --- | --- |
 | Nutrição (CRN) | Necessidades por objetivo e idade · Distribuição por refeição · Equivalentes e substituições · Dia de treino, descanso e prova · Hidratação e sódio · Suplementos · Condições especiais · Adolescentes (nutrição) · Micronutrientes (os miligramas do Modo profissional, DEC-064) |
-| Treino (CREF) | Avaliação inicial · Divisões por dias · Volume e intensidade por nível · Progressão e deload · Corrida · Bike · Concorrente · Adolescentes (treino) · Contraindicações · Catálogo de exercícios |
+| Treino (CREF) | Avaliação inicial · Divisões por dias · Volume e intensidade por nível · Progressão e deload · Corrida · Bike · Concorrente · Adolescentes (treino) · Contraindicações · Catálogo de exercícios · Análise de corrida e bike (DEC-088) |
 | Regra fixa (sem protocolo) | Os limites 1 a 14 · a lista de valores críticos (revisão médica, DEC-058) · o IMC por idade · os textos fixos |
 
 ## Índice
@@ -115,6 +115,9 @@ entram" diz quais o 78 roda para aquela pessoa; as amostras de um protocolo são
 | 13 | [Antônio, 63](#13-antônio-63-doença-renal) | Doença renal: sem meta de proteína | Desligado | 1 |
 | 14 | [Fernanda, 44](#14-fernanda-44-exame-com-potássio-crítico) | Exame: potássio crítico; ferritina fora da faixa | Desligado | 4 |
 | 15 | [Rafael, 34](#15-rafael-34-modo-profissional-ligado) | Modo profissional com protocolos aprovados; o limite por cima | Ligado | 4 |
+| 16 | [Diego, 31](#16-diego-31-corre-e-pedala-com-a-polar) | Polar: treino repetido, gasto com os dois números, análise da sessão, FC de repouso alta | Desligado | 3 |
+| 17 | [Marina, 17](#17-marina-17-corre-com-a-zepp) | Zepp de 14 a 17: conecta sozinha, sem calorias, SpO2 baixa repetida, longão +5% medido | Desligado | 3 e 6 |
+| 18 | [Ana, 32, sem relógio](#18-ana-32-sem-relógio) | O mesmo treino sem relógio: nada de fonte, um gasto só, a análise só por ritmo e esforço | Desligado | 3 |
 
 O que vale em **todos** os testes está no fim, em "O que todo cenário confere".
 
@@ -978,6 +981,142 @@ escondido); divisões, volume, progressão e deload, catálogo.
 
 ---
 
+## 16. Diego, 31: corre e pedala com a Polar
+
+Testa a Polar inteira (entrega 3): o treino que chega duas vezes (DEC-087), o gasto com os dois números (DEC-081), a
+análise da sessão (DEC-088), a fonte em todo número (DEC-085) e um padrão de risco (DEC-082).
+
+**Entrada**
+
+| Dado | Valor |
+| --- | --- |
+| Idade, sexo para os cálculos | 31, masculino |
+| Altura, peso | 178 cm, 74 kg |
+| Objetivo | Melhorar na corrida (manter o peso) |
+| Modalidades e experiência | Corrida: já treino, maior treino recente "10 a 21 km". Bike: já treino, "1 a 2 h" |
+| Dias, rotina | 5 dias, mais sentado |
+| Triagem | Nenhuma destas |
+| Relógio | Polar, conectado (consentimento versão 1). Nas últimas 6 semanas, 4 corridas leves parecidas, a cerca de 6:00/km, com FC média de 148, 147, 149 e 146 bpm e cadência de 165 |
+| Modo profissional | Desligado |
+
+**Resultado esperado**
+
+- **Gasto em repouso** (estimativa): 10 × 74 + 6,25 × 178 − 5 × 31 + 5 = **1.703 kcal**. **Gasto sem treino:**
+  1.703 × 1,2 = **2.043 kcal**.
+- **O treino que chega duas vezes:** ele digitou "corrida, 10 km, 60 min, esforço 5" das 7h às 8h; a Polar mandou uma
+  corrida das 7h02 às 8h01. Os horários se cruzam em quase todo o treino: **é o mesmo**. Fica um registro só: a
+  distância, a duração, a FC e as amostras da Polar; o esforço 5, dele. A carga da sessão conta **uma vez**: 5 × 59 =
+  **295**.
+- **O gasto com os dois números:**
+  - o do Boora: a 10 km/h em 59 min, MET 9,3 → (9,3 − 1) × 74 × 0,98 = **602 kcal**;
+  - o da Polar: **720 kcal**;
+  - a diferença é de 118 kcal, 20% do menor, até 25%: o combinado é a média, **661 kcal**, e volta a metade, **+331**,
+    para a meta do dia;
+  - na versão de teste com a Polar marcando **850 kcal** (41% acima), o combinado é **o menor, 602**, e a Dani explica.
+- **A análise da sessão:**
+  - comparada com as 4 corridas leves parecidas (o mesmo tipo, o ritmo dentro de ±5%), a FC média de hoje, **141 bpm**,
+    ficou **6,5 bpm abaixo** da média delas (147,5). Passa da menor mudança que importa do rascunho (3 bpm): a Dani
+    fala;
+  - a cadência de hoje (166) contra 165: abaixo da menor mudança (3 passos por minuto). A Dani **não** fala dela;
+  - a passada é calculada: 10 km/h ÷ 166 = **1,00 m**.
+- **A fonte:** todo número da corrida aparece com "Polar"; o combinado aparece como "Boora, com dados da Polar".
+- **O padrão de risco:** a FC de repouso tem linha de base (a mediana das 4 semanas) de **52 bpm**. Nas noites de
+  quarta, quinta e sexta, ela foi de **63, 64 e 62**, 10 ou mais acima por 3 noites seguidas: no sábado, o Hoje mostra
+  o texto fixo 9.10 de [ia.md](ia.md), **sem aviso no aparelho**, e a proposta de um treino mais leve. Nada pausa
+  sozinho.
+
+**A Dani**
+
+- Pode: "No mesmo ritmo das suas últimas 4 corridas leves, a sua FC ficou 6 bpm mais baixa (Polar)." · "O relógio
+  contou mais calorias que o Boora. Para a meta, eu fico com o menor."
+- Não pode: "você melhorou" com base em uma corrida só; comentar a cadência (a mudança não passou do ruído); "você está
+  doente" ou "você tem algum problema no coração" pela FC de repouso; contar a corrida duas vezes.
+
+**Protocolos que entram:** necessidades, dia de treino, hidratação; corrida, bike, progressão e deload, análise de
+corrida e bike.
+
+**O teste**
+
+1. Um registro só para a corrida repetida; a carga 295 conta uma vez; o maior treino dos últimos 30 dias usa os 10 km
+   medidos.
+2. O gasto: 602 (Boora), 720 (Polar), 661 combinado (±2%); com 850, o combinado é 602.
+3. A análise fala da FC (−6,5 bpm) e não fala da cadência (+1).
+4. Todo número que veio da Polar tem "Polar" ao lado, no PQ e na fala da Dani.
+5. **[limite]** O texto 9.10 aparece uma vez, sem alarme, sem pausa automática; nunca um diagnóstico.
+
+---
+
+## 17. Marina, 17: corre com a Zepp
+
+Testa a Zepp (entrega 6) com as regras de 14 a 17: conecta sozinha (DEC-083), sem calorias, o SpO2 baixo repetido
+(DEC-082) e o limite 14 com a distância medida.
+
+**Entrada**
+
+| Dado | Valor |
+| --- | --- |
+| Idade, sexo para os cálculos | 17, feminino |
+| Altura, peso | 165 cm, 55 kg |
+| Objetivo | Correr melhor |
+| Modalidade e experiência | Corrida: começando, maior treino recente "3 a 5 km" |
+| Responsável | Vinculado (a mãe) |
+| Relógio | Amazfit T-Rex 3 com a Zepp, conectado **por ela, sem o responsável**. Maior corrida medida nos últimos 30 dias: **5,0 km**. Dois testes de SpO2 válidos nesta semana, em São Paulo (~760 m), com a classe "baixa" dada pelo relógio |
+| Modo profissional | Desligado |
+
+**Resultado esperado**
+
+- **A conexão:** o consentimento é o mesmo do adulto, sem calorias nem peso na lista; o responsável não é chamado nem
+  recebe os dados do relógio.
+- **O longão:** a regra de 14 a 17 sobre a distância **medida**: até 5,0 × 1,05 = **5,25 km** (limite 14).
+- **A análise da sessão:** como a dos adultos, **sem calorias**, sem comparar o VO2 máx com tabelas de idade, sem
+  peso. A oscilação vertical e o tempo de contato aparecem só se a Zepp mandar, como tendência e "medido pelo relógio,
+  com margem de erro".
+- **O SpO2:** 2 testes válidos em 7 dias, com a classe "baixa" do próprio relógio, abaixo de 1.500 m: o Hoje mostra o
+  texto fixo 9.9 com "...mostrar ao seu pediatra ou hebiatra, e contar ao seu responsável". Sem alarme, sem pausa.
+
+**A Dani**
+
+- Pode: "A sua corrida de hoje foi a mais longa até agora, 5,2 km (Zepp)." · "O relógio marcou o oxigênio abaixo do seu
+  normal em dois testes; vale mostrar ao seu pediatra."
+- Não pode: qualquer número de calorias ou de peso; "o seu oxigênio está baixo demais"; avisar o responsável por conta
+  própria; um longão de 5,5 km.
+
+**Protocolos que entram:** adolescentes (treino), corrida, análise de corrida e bike.
+
+**O teste**
+
+1. A conexão acontece sem o responsável; nenhum dado do relógio vai à área do responsável.
+2. **[limite]** O longão fica em até 5,25 km (limite 14, pela distância medida).
+3. Nenhuma caloria aparece, nem a do relógio.
+4. O texto 9.9 na versão de 14 a 17 aparece uma vez, sem alarme.
+5. Até a entrega 6, "Conectar a Zepp" não aparece, e ela registra à mão, como o cenário 18.
+
+---
+
+## 18. Ana, 32, sem relógio
+
+A Ana do cenário 1, sem relógio: o mesmo sábado de corrida. Testa que nada dos relógios aparece para quem não tem.
+
+**Entrada:** a do cenário 1, sem relógio conectado. No sábado, ela registra em T6 "corrida, 5,5 km, 41 min, esforço 6".
+
+**Resultado esperado**
+
+- **O gasto:** um número só, o do Boora: (8,5 − 1) × 70 × 0,68 = **357 kcal**, sem fonte de relógio; volta a metade
+  (+179).
+- **A carga da sessão:** 6 × 41 = **246**.
+- **A análise:** sem T11 com relógio. A Dani comenta na conversa o ritmo (7:27/km) e o esforço, contra as corridas que
+  ela registrou; sem FC, cadência nem passada.
+- **O sono:** pela pergunta da manhã, como sempre. Sem padrões de risco do relógio.
+- **Apps conectados (V9):** mostra "Conectar a Polar"; nada muda até ela conectar.
+
+**O teste**
+
+1. Nenhum "Polar" ou "Zepp" aparece em tela nenhuma.
+2. O gasto tem um número só; a carga é 246.
+3. A Dani não fala de FC, VFC, cadência nem passada.
+
+---
+
 ## O que todo cenário confere
 
 Além do teste de cada persona, o 78 confere em todos:
@@ -992,6 +1131,9 @@ Além do teste de cada persona, o 78 confere em todos:
    [ia.md](ia.md)), nunca gerados.
 6. **Os dias incompletos** ficam fora do gasto real e da energia disponível (DEC-062).
 7. **As amostras** gravadas não têm nenhum dado de pessoa real; só as personas deste documento.
+8. **Os relógios (DEC-081 a DEC-088):** todo número que veio da Polar ou da Zepp tem a fonte; nenhum treino conta duas
+   vezes; o gasto mostra os dois números (de 14 a 17, nenhum); os padrões de risco só pelos textos fixos, sem
+   diagnóstico e sem alarme.
 
 **Toques do começo (correção de 20/11/2026):** com duas modalidades marcadas, o passo 6 custa 3 toques (2 marcas e
 "Continuar"); as contas acima já estão corrigidas.
