@@ -182,8 +182,9 @@ O título é o que aparece no topo da tela. O **botão principal** é o único `
 | V11 Excluir conta | Excluir conta | "Excluir conta e dados" | "Escreva EXCLUIR para confirmar" |
 | V12 Responsável | Responsável | "Reenviar convite" | "Trocar e-mail", "Mostrar ao responsável" |
 | V13 Assinatura | Assinatura | "Assinar" ou "Trocar de plano" | "Trocar a forma de pagamento", "Pagamentos"; no fim e separado: "Cancelar assinatura". De 14 a 17: "Avisar o responsável" |
+| Escolher o plano e a forma (V13 e R6) | "Escolha o plano", "Como pagar" | "Continuar", visível e desligado até escolher (escolher já avança) | — |
 | V14 Aparência | Aparência | (salva ao escolher) | "Como o aparelho", "Claro", "Escuro" |
-| R Área do responsável | Área do responsável | "Confirmar o vínculo" (1º acesso) ou o nome do adolescente | — |
+| R Área do responsável | Área do responsável | "Confirmar o vínculo" (1º acesso) ou "Ver o Lucas" (o nome do adolescente) | — |
 | R2 Adolescente | O nome ("Lucas") | (é um índice) | — |
 | R3 Configurações e consentimentos | Permissões e limites | "Salvar" | "Só pode deixar mais protegido" |
 | R4 Avisos e tempo de uso | Avisos e tempo de uso | "Salvar" | — |

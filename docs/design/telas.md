@@ -560,8 +560,9 @@ marcos; os atalhos para Medidas, Exames e Testes. A ação principal é "Registr
 | Retorno do mês, com o relatório | 2 para ver e aplicar; 6 com o relatório | jornada 19 |
 | Testes | 2 para ver; +2 para fazer um | arvore.md (E9) |
 
-**Limites do protótipo:** escolher um arquivo e o "Mudar" de um número não abrem nada. As duas pendências desta seção
-estão em "Pendências para fechar a Fase 2", no fim.
+**Limites do protótipo:** escolher um arquivo e o "Mudar" de um número não abrem nada. A Evolução do Diego
+(`index-polar.html`) leva à corrida e à bike dele; o peso e a força dele aparecem só como leitura, sem abrir as telas da
+Ana.
 
 **O "hoje" (revisão do #78):** a Evolução se passa no mesmo dia do Hoje da Ana, quinta, 19/11 (antes, domingo, 22/11),
 para nenhum registro parecer do futuro ao ir de uma seção para a outra; o resumo mais novo é o da semana até 15/11.
@@ -583,6 +584,7 @@ para nenhum registro parecer do futuro ao ir de uma seção para a outra; o resu
 ### E3. Força, E4. Corrida e bike, E5. Resumos
 
 - **A carga de cada exercício e a máxima estimada** (`forca.html`; sem ação principal (leitura)): [390 claro](capturas/evolucao/forca-390-claro.png) · [escuro](capturas/evolucao/forca-390-escuro.png) · [820 claro](capturas/evolucao/forca-820-claro.png) · [escuro](capturas/evolucao/forca-820-escuro.png)
+- **A Evolução do Diego, com a Polar: o resumo, a constância e a FC no mesmo ritmo (pelo Hoje e pelo Treino dele)** (`index-polar.html`; ação principal "Registrar peso"): [390 claro](capturas/evolucao/index-polar-390-claro.png) · [escuro](capturas/evolucao/index-polar-390-escuro.png) · [820 claro](capturas/evolucao/index-polar-820-claro.png) · [escuro](capturas/evolucao/index-polar-820-escuro.png)
 - **Corrida e bike sem relógio: por semana, a carga e o maior treino** (`corrida.html`; sem ação principal (leitura)): [390 claro](capturas/evolucao/corrida-390-claro.png) · [escuro](capturas/evolucao/corrida-390-escuro.png) · [820 claro](capturas/evolucao/corrida-820-claro.png) · [escuro](capturas/evolucao/corrida-820-escuro.png)
 - **Por que esta carga da semana** (`pq-carga-semana.html`; ação principal "Entendi"): [390 claro](capturas/evolucao/pq-carga-semana-390-claro.png) · [escuro](capturas/evolucao/pq-carga-semana-390-escuro.png) · [820 claro](capturas/evolucao/pq-carga-semana-820-claro.png) · [escuro](capturas/evolucao/pq-carga-semana-820-escuro.png)
 - **Com a Polar (o Diego): FC no mesmo ritmo, cadência e passada, Running Index, VFC e sono, carga** (`corrida-polar.html`; ação principal "Ver a última corrida"): [390 claro](capturas/evolucao/corrida-polar-390-claro.png) · [escuro](capturas/evolucao/corrida-polar-390-escuro.png) · [820 claro](capturas/evolucao/corrida-polar-820-claro.png) · [escuro](capturas/evolucao/corrida-polar-820-escuro.png)
@@ -767,7 +769,7 @@ do Boora e não foram desenhados. "Retirar" uma permissão mostra o caso das fot
 
 ### R. Área do responsável (a mãe do Lucas)
 
-- **A área: o adolescente vinculado** (`responsavel/index.html`; ação principal "Lucas"): [390 claro](capturas/responsavel/responsavel-390-claro.png) · [escuro](capturas/responsavel/responsavel-390-escuro.png) · [820 claro](capturas/responsavel/responsavel-820-claro.png) · [escuro](capturas/responsavel/responsavel-820-escuro.png)
+- **A área: o adolescente vinculado** (`responsavel/index.html`; ação principal "Ver o Lucas"): [390 claro](capturas/responsavel/responsavel-390-claro.png) · [escuro](capturas/responsavel/responsavel-390-escuro.png) · [820 claro](capturas/responsavel/responsavel-820-claro.png) · [escuro](capturas/responsavel/responsavel-820-escuro.png)
 - **Lucas: a conta, o que ela ajusta e o que ela não vê** (`responsavel/lucas.html`; sem ação principal): [390 claro](capturas/responsavel/lucas-390-claro.png) · [escuro](capturas/responsavel/lucas-390-escuro.png) · [820 claro](capturas/responsavel/lucas-820-claro.png) · [escuro](capturas/responsavel/lucas-820-escuro.png)
 - **Permissões e limites: só pode deixar mais protegido** (`responsavel/permissoes.html`; ação principal "Salvar"): [390 claro](capturas/responsavel/permissoes-390-claro.png) · [escuro](capturas/responsavel/permissoes-390-escuro.png) · [820 claro](capturas/responsavel/permissoes-820-claro.png) · [escuro](capturas/responsavel/permissoes-820-escuro.png)
 - **Avisos e tempo de uso** (`responsavel/avisos.html`; ação principal "Salvar"): [390 claro](capturas/responsavel/avisos-390-claro.png) · [escuro](capturas/responsavel/avisos-390-escuro.png) · [820 claro](capturas/responsavel/avisos-820-claro.png) · [escuro](capturas/responsavel/avisos-820-escuro.png)
@@ -811,7 +813,7 @@ A etapa 10 só fecha com esta lista vazia.
 
 | Pendência | De onde veio | Onde entra |
 | --- | --- | --- |
-| A Evolução do Diego (corrida e bike com a Polar) só abre pelo mapa: falta a Evolução dele levar a ela, a 2 toques, como na árvore (E4) | Revisão do #78 | Etapa 8 ou fechamento |
+| ~~A Evolução do Diego (corrida e bike com a Polar) só abre pelo mapa~~ | Revisão do #78 | **Feito** na etapa 9: `evolucao/index-polar.html`, pela seção Evolução do Hoje e do Treino do Diego; Corrida e bike a 2 toques do Hoje |
 | ~~O envio do exame pelo responsável (R7)~~ | Revisão do #78 | **Feito** na seção 6 (`responsavel/exames.html`) |
 
 ## Questões abertas para o Jean
