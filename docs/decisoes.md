@@ -15,6 +15,8 @@ Próximo número livre: **DEC-093**.
   jornadas clicadas com a conta de toques, as funcionalidades, o dicionário de `voz.md`, os dados das personas de
   `cenarios.md`, os links e o verificador de design. Na Fase 3, ele se estende às telas reais.
 - **As questões:** nenhuma questão de produto em aberto; o que sobra são tarefas do Jean (`questoes-abertas.md`).
+- **A Fase 3** começa pelo plano de [docs/fase3/plano.md](fase3/plano.md): as entregas de 1 a 6, os testes de
+  cenários e o passo a passo do Jean no Dokploy e no GitHub antes da entrega 1.
 
 ## DEC-091 — A autorização do responsável é uma marca, e confirmar o vínculo leva 4 toques
 
