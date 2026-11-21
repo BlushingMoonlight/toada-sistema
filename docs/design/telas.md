@@ -1,6 +1,6 @@
 # As telas do protótipo
 
-Escrito em 19/11/2026; seção 3 em 20/11/2026; seções 4 e 5 em 21/11/2026. Fase 2, etapa 4. As telas do Boora em HTML estático, navegáveis entre si, no `boora`
+Escrito em 19/11/2026; seção 3 em 20/11/2026; seções 4, 5 e 6 em 21/11/2026. Fase 2, etapa 4. As telas do Boora em HTML estático, navegáveis entre si, no `boora`
 (`prototipo/`, com `noindex`), com dados inventados: a Ana (32 anos, quer perder gordura, musculação e corrida) e o
 Lucas (15 anos, quer ganhar massa e correr melhor) com a mãe, a responsável. O fluxo é o de `docs/fluxo/`; os textos são
 os de [voz.md](voz.md); o visual é o de [sistema.md](sistema.md).
@@ -17,7 +17,7 @@ os de [voz.md](voz.md); o visual é o de [sistema.md](sistema.md).
 | 3. Comida | C a C10 | Desenhada |
 | 4. Treino | T a T11 | Desenhada |
 | 5. Evolução | E a E9 | Desenhada |
-| 6. Você e o responsável | V a V14, R a R6 | A desenhar |
+| 6. Você e o responsável | V a V14, R a R7 | Desenhada |
 | 7. Administrador | administrador.md | A desenhar |
 
 ## 1. Começo
@@ -653,6 +653,150 @@ para nenhum registro parecer do futuro ao ir de uma seção para a outra; o resu
 - **Sem internet: o peso fica guardado** (`index-erro.html`; ação principal "Registrar peso"): [390 claro](capturas/evolucao/index-erro-390-claro.png) · [escuro](capturas/evolucao/index-erro-390-escuro.png) · [820 claro](capturas/evolucao/index-erro-820-claro.png) · [escuro](capturas/evolucao/index-erro-820-escuro.png)
 - **Não deu para ler o arquivo** (`exames-erro.html`; ação principal "Tentar de novo"): [390 claro](capturas/evolucao/exames-erro-390-claro.png) · [escuro](capturas/evolucao/exames-erro-390-escuro.png) · [820 claro](capturas/evolucao/exames-erro-820-claro.png) · [escuro](capturas/evolucao/exames-erro-820-escuro.png)
 
+## 6. Você e a Área do responsável
+
+Você (V) e as telas de V2 a V14, e a Área do responsável (R a R7) de [arvore.md](../fluxo/arvore.md), em
+`prototipo/voce/` e `prototipo/responsavel/`. Etapa 4, seção 6 (21/11/2026). A Ana mostra o caminho comum; o Lucas
+(15), a versão de 14 a 17; a mãe dele, a Área do responsável. O convite e a confirmação do vínculo ficaram no Começo
+(R1 a R3, seção 1), e "Confirmar o vínculo" agora leva à Área do responsável.
+
+**O que Você mostra, nesta ordem** (arvore.md): Corpo; Objetivos; Comida; Treino; Saúde e segurança; O que a Dani sabe;
+Avisos; Apps conectados; Aparência; Assinatura; Privacidade e dados; de 14 a 17, Responsável; e, por último, sair da
+conta. Cada linha mostra o estado ("Teste: dia 5 de 7", "12 lembranças"). É um índice, sem ação principal.
+
+**As regras de desenho que valem aqui:**
+- **O perigoso no fim e separado:** "Apagar tudo", "Desconectar", "Cancelar assinatura", "Excluir conta" e "Encerrar
+  o vínculo" ficam no fim, em vermelho de contorno; apagar os dados da Polar e excluir a conta pedem a confirmação
+  de nível 2.
+- **Cancelar sem insistir:** a tela diz o que acontece (vale até o fim do período pago, 90 dias de dados, devolução nos
+  7 dias), tem uma pergunta opcional e nenhuma oferta para ficar (assinatura.md).
+- **Pagamento:** o CPF e o cartão vão direto ao Asaas; o Boora não guarda nenhum dos dois.
+- **O consentimento do relógio:** o texto de [voz.md](voz.md), 6.10, sem a frase sobre treinar os modelos da OpenAI,
+  que espera a conferência da Q-170.
+- **Palavras:** a confirmação de um objetivo novo se chama "Confirmar a mudança"; "antes e depois" é bloqueado pelo
+  verificador (fala de foto do corpo), e as linhas dizem "Antes:" e "Depois:".
+- **De 14 a 17:** sem peso, sem fotos do corpo, sem meta de perder peso; a assinatura mostra só o estado e quem paga;
+  o adolescente conecta o relógio sozinho; a Área do responsável não mostra a conversa, a comida, o peso nem a memória.
+
+**Toques, conferidos com arvore.md, jornadas.md e assinatura.md** (contados com Playwright no protótipo):
+
+| O que | Toques | Onde está escrito |
+| --- | --- | --- |
+| Qualquer tela de Você | 2 | arvore.md (V2 a V14) |
+| Mudar o objetivo pelo perfil | 5 | jornada 7 |
+| Excluir a conta | 5 | jornada 9 |
+| Assinar (do Hoje, no teste ou pausada) | 5, mais o pagamento no Asaas | jornada 11 |
+| Cancelar a assinatura | 4 (5 com a pergunta opcional) | assinatura.md |
+| Conectar a Polar | 4, mais os toques no site da Polar | jornada 21 |
+| Desconectar e apagar os dados | 6 | jornada 24 |
+| A mãe assina pelo Lucas | 6 (1 para abrir o e-mail) | jornada 13 |
+| Os exames do Lucas (R7) | 2 da área; enviar 2 valores: +6 | arvore.md (R7) |
+
+**Limites do protótipo:** o pagamento (a página do Asaas), o site da Polar e o e-mail do pedido de exclusão ficam fora
+do Boora e não foram desenhados. "Retirar" uma permissão mostra o caso das fotos.
+
+### V. Você
+
+- **O índice, com o estado de cada linha** (`voce/index.html`; sem ação principal): [390 claro](capturas/voce/voce-390-claro.png) · [escuro](capturas/voce/voce-390-escuro.png) · [820 claro](capturas/voce/voce-820-claro.png) · [escuro](capturas/voce/voce-820-escuro.png)
+- **Corpo** (`voce/corpo.html`; ação principal "Salvar"): [390 claro](capturas/voce/corpo-390-claro.png) · [escuro](capturas/voce/corpo-390-escuro.png) · [820 claro](capturas/voce/corpo-820-claro.png) · [escuro](capturas/voce/corpo-820-escuro.png)
+- **Objetivo** (`voce/objetivos.html`; ação principal "Mudar objetivo"): [390 claro](capturas/voce/objetivos-390-claro.png) · [escuro](capturas/voce/objetivos-390-escuro.png) · [820 claro](capturas/voce/objetivos-820-claro.png) · [escuro](capturas/voce/objetivos-820-escuro.png)
+- **Mudar objetivo** (`voce/objetivos-escolher.html`; sem ação principal): [390 claro](capturas/voce/objetivos-escolher-390-claro.png) · [escuro](capturas/voce/objetivos-escolher-390-escuro.png) · [820 claro](capturas/voce/objetivos-escolher-820-claro.png) · [escuro](capturas/voce/objetivos-escolher-820-escuro.png)
+- **Confirmar a mudança: o antes e o depois das metas e do treino** (`voce/objetivos-confirmar.html`; ação principal "Aplicar"): [390 claro](capturas/voce/objetivos-confirmar-390-claro.png) · [escuro](capturas/voce/objetivos-confirmar-390-escuro.png) · [820 claro](capturas/voce/objetivos-confirmar-820-claro.png) · [escuro](capturas/voce/objetivos-confirmar-820-escuro.png)
+- **Preferências de comida** (`voce/comida.html`; ação principal "Salvar"): [390 claro](capturas/voce/comida-390-claro.png) · [escuro](capturas/voce/comida-390-escuro.png) · [820 claro](capturas/voce/comida-820-claro.png) · [escuro](capturas/voce/comida-820-escuro.png)
+- **Como você treina** (`voce/treino.html`; ação principal "Salvar"): [390 claro](capturas/voce/treino-390-claro.png) · [escuro](capturas/voce/treino-390-escuro.png) · [820 claro](capturas/voce/treino-820-claro.png) · [escuro](capturas/voce/treino-820-escuro.png)
+- **Saúde e segurança** (`voce/saude.html`; ação principal "Salvar"): [390 claro](capturas/voce/saude-390-claro.png) · [escuro](capturas/voce/saude-390-escuro.png) · [820 claro](capturas/voce/saude-820-claro.png) · [escuro](capturas/voce/saude-820-escuro.png)
+- **Saúde e segurança com um alerta ("Já tive atendimento")** (`voce/saude-alerta.html`; ação principal "Salvar"): [390 claro](capturas/voce/saude-alerta-390-claro.png) · [escuro](capturas/voce/saude-alerta-390-escuro.png) · [820 claro](capturas/voce/saude-alerta-820-claro.png) · [escuro](capturas/voce/saude-alerta-820-escuro.png)
+
+### V7. O que a Dani sabe, V8. Avisos e V14. Aparência
+
+- **As lembranças, com a data e de onde vieram; "Apagar" em cada uma; "Apagar tudo" no fim** (`voce/dani-sabe.html`; sem ação principal): [390 claro](capturas/voce/dani-sabe-390-claro.png) · [escuro](capturas/voce/dani-sabe-390-escuro.png) · [820 claro](capturas/voce/dani-sabe-820-claro.png) · [escuro](capturas/voce/dani-sabe-820-escuro.png)
+- **Lembrança apagada, com "Desfazer"** (`voce/dani-sabe-apagado.html`; sem ação principal): [390 claro](capturas/voce/dani-sabe-apagado-390-claro.png) · [escuro](capturas/voce/dani-sabe-apagado-390-escuro.png) · [820 claro](capturas/voce/dani-sabe-apagado-820-claro.png) · [escuro](capturas/voce/dani-sabe-apagado-820-escuro.png)
+- **Avisos: canal, quantos por dia, silêncio e quais** (`voce/avisos.html`; ação principal "Salvar"): [390 claro](capturas/voce/avisos-390-claro.png) · [escuro](capturas/voce/avisos-390-escuro.png) · [820 claro](capturas/voce/avisos-820-claro.png) · [escuro](capturas/voce/avisos-820-escuro.png)
+- **Avisos desligados no iPhone** (`voce/avisos-negados.html`; ação principal "Receber por e-mail"): [390 claro](capturas/voce/avisos-negados-390-claro.png) · [escuro](capturas/voce/avisos-negados-390-escuro.png) · [820 claro](capturas/voce/avisos-negados-820-claro.png) · [escuro](capturas/voce/avisos-negados-820-escuro.png)
+- **Aparência: o tema salva ao escolher** (`voce/aparencia.html`; sem ação principal): [390 claro](capturas/voce/aparencia-390-claro.png) · [escuro](capturas/voce/aparencia-390-escuro.png) · [820 claro](capturas/voce/aparencia-820-claro.png) · [escuro](capturas/voce/aparencia-820-escuro.png)
+
+### V9. Apps conectados (DEC-075, DEC-083 a DEC-086)
+
+- **Polar e Zepp** (`voce/apps.html`; ação principal "Conectar a Polar"): [390 claro](capturas/voce/apps-390-claro.png) · [escuro](capturas/voce/apps-390-escuro.png) · [820 claro](capturas/voce/apps-820-claro.png) · [escuro](capturas/voce/apps-820-escuro.png)
+- **O consentimento: todos os dados, para quê, a fonte e a OpenAI; "Autorizo e conectar a Polar"** (`voce/apps-conectar.html`; ação principal "Autorizo e conectar a Polar"): [390 claro](capturas/voce/apps-conectar-390-claro.png) · [escuro](capturas/voce/apps-conectar-390-escuro.png) · [820 claro](capturas/voce/apps-conectar-820-claro.png) · [escuro](capturas/voce/apps-conectar-820-escuro.png)
+- **Polar conectada** (`voce/apps-conectada.html`; ação principal "Conectar a Zepp"): [390 claro](capturas/voce/apps-conectada-390-claro.png) · [escuro](capturas/voce/apps-conectada-390-escuro.png) · [820 claro](capturas/voce/apps-conectada-820-claro.png) · [escuro](capturas/voce/apps-conectada-820-escuro.png)
+- **A Polar conectada: o que chega; "Desconectar" no fim** (`voce/apps-polar.html`; sem ação principal): [390 claro](capturas/voce/apps-polar-390-claro.png) · [escuro](capturas/voce/apps-polar-390-escuro.png) · [820 claro](capturas/voce/apps-polar-820-claro.png) · [escuro](capturas/voce/apps-polar-820-escuro.png)
+- **Desconectar: manter ou apagar os dados** (`voce/apps-desconectar.html`; sem ação principal): [390 claro](capturas/voce/apps-desconectar-390-claro.png) · [escuro](capturas/voce/apps-desconectar-390-escuro.png) · [820 claro](capturas/voce/apps-desconectar-820-claro.png) · [escuro](capturas/voce/apps-desconectar-820-escuro.png)
+- **Apagar os dados da Polar (nível 2)** (`voce/apps-apagar.html`; sem ação principal): [390 claro](capturas/voce/apps-apagar-390-claro.png) · [escuro](capturas/voce/apps-apagar-390-escuro.png) · [820 claro](capturas/voce/apps-apagar-820-claro.png) · [escuro](capturas/voce/apps-apagar-820-escuro.png)
+- **A conexão venceu** (`voce/apps-venceu.html`; ação principal "Conectar de novo"): [390 claro](capturas/voce/apps-venceu-390-claro.png) · [escuro](capturas/voce/apps-venceu-390-escuro.png) · [820 claro](capturas/voce/apps-venceu-820-claro.png) · [escuro](capturas/voce/apps-venceu-820-escuro.png)
+- **Não deu para conectar** (`voce/apps-erro.html`; ação principal "Tentar de novo"): [390 claro](capturas/voce/apps-erro-390-claro.png) · [escuro](capturas/voce/apps-erro-390-escuro.png) · [820 claro](capturas/voce/apps-erro-820-claro.png) · [escuro](capturas/voce/apps-erro-820-escuro.png)
+- **O consentimento da Zepp (entrega 6)** (`voce/apps-zepp.html`; ação principal "Autorizo e conectar a Zepp"): [390 claro](capturas/voce/apps-zepp-390-claro.png) · [escuro](capturas/voce/apps-zepp-390-escuro.png) · [820 claro](capturas/voce/apps-zepp-820-claro.png) · [escuro](capturas/voce/apps-zepp-820-escuro.png)
+
+### V13. Assinatura (assinatura.md, DEC-013, DEC-024, DEC-032 a DEC-035)
+
+- **No teste: os dois planos** (`voce/assinatura.html`; ação principal "Assinar"): [390 claro](capturas/voce/assinatura-390-claro.png) · [escuro](capturas/voce/assinatura-390-escuro.png) · [820 claro](capturas/voce/assinatura-820-claro.png) · [escuro](capturas/voce/assinatura-820-escuro.png)
+- **O plano: R$ 19,90 por mês ou R$ 149,90 por ano** (`voce/assinatura-plano.html`; sem ação principal): [390 claro](capturas/voce/assinatura-plano-390-claro.png) · [escuro](capturas/voce/assinatura-plano-390-escuro.png) · [820 claro](capturas/voce/assinatura-plano-820-claro.png) · [escuro](capturas/voce/assinatura-plano-820-escuro.png)
+- **Pix (Pix Automático) ou cartão, pelo Asaas** (`voce/assinatura-forma.html`; sem ação principal): [390 claro](capturas/voce/assinatura-forma-390-claro.png) · [escuro](capturas/voce/assinatura-forma-390-escuro.png) · [820 claro](capturas/voce/assinatura-forma-820-claro.png) · [escuro](capturas/voce/assinatura-forma-820-escuro.png)
+- **Nome e CPF, que vai direto ao Asaas** (`voce/assinatura-dados.html`; ação principal "Ir para o pagamento"): [390 claro](capturas/voce/assinatura-dados-390-claro.png) · [escuro](capturas/voce/assinatura-dados-390-escuro.png) · [820 claro](capturas/voce/assinatura-dados-820-claro.png) · [escuro](capturas/voce/assinatura-dados-820-escuro.png)
+- **Ativa, mensal: o próximo pagamento e os recibos** (`voce/assinatura-ativa.html`; ação principal "Trocar de plano"): [390 claro](capturas/voce/assinatura-ativa-390-claro.png) · [escuro](capturas/voce/assinatura-ativa-390-escuro.png) · [820 claro](capturas/voce/assinatura-ativa-820-claro.png) · [escuro](capturas/voce/assinatura-ativa-820-escuro.png)
+- **Ativa, anual** (`voce/assinatura-anual.html`; ação principal "Trocar de plano"): [390 claro](capturas/voce/assinatura-anual-390-claro.png) · [escuro](capturas/voce/assinatura-anual-390-escuro.png) · [820 claro](capturas/voce/assinatura-anual-820-claro.png) · [escuro](capturas/voce/assinatura-anual-820-escuro.png)
+- **Pagamento pendente: 7 dias funcionando** (`voce/assinatura-atrasada.html`; ação principal "Pagar agora"): [390 claro](capturas/voce/assinatura-atrasada-390-claro.png) · [escuro](capturas/voce/assinatura-atrasada-390-escuro.png) · [820 claro](capturas/voce/assinatura-atrasada-820-claro.png) · [escuro](capturas/voce/assinatura-atrasada-820-escuro.png)
+- **Pausada: ver, baixar e excluir; 90 dias** (`voce/assinatura-pausada.html`; ação principal "Assinar"): [390 claro](capturas/voce/assinatura-pausada-390-claro.png) · [escuro](capturas/voce/assinatura-pausada-390-escuro.png) · [820 claro](capturas/voce/assinatura-pausada-820-claro.png) · [escuro](capturas/voce/assinatura-pausada-820-escuro.png)
+- **Cancelar sem insistir: o que acontece e a pergunta opcional** (`voce/assinatura-cancelar.html`; sem ação principal): [390 claro](capturas/voce/assinatura-cancelar-390-claro.png) · [escuro](capturas/voce/assinatura-cancelar-390-escuro.png) · [820 claro](capturas/voce/assinatura-cancelar-820-claro.png) · [escuro](capturas/voce/assinatura-cancelar-820-escuro.png)
+- **Cancelada: vale até o fim do período pago** (`voce/assinatura-cancelada.html`; ação principal "Voltar a assinar"): [390 claro](capturas/voce/assinatura-cancelada-390-claro.png) · [escuro](capturas/voce/assinatura-cancelada-390-escuro.png) · [820 claro](capturas/voce/assinatura-cancelada-820-claro.png) · [escuro](capturas/voce/assinatura-cancelada-820-escuro.png)
+
+### V10. Privacidade e dados e V11. Excluir conta
+
+- **As permissões, o que fica guardado e onde; "Baixar meus dados"; "Excluir conta" no fim** (`voce/privacidade.html`; ação principal "Baixar meus dados"): [390 claro](capturas/voce/privacidade-390-claro.png) · [escuro](capturas/voce/privacidade-390-escuro.png) · [820 claro](capturas/voce/privacidade-820-claro.png) · [escuro](capturas/voce/privacidade-820-escuro.png)
+- **Retirar uma permissão** (`voce/privacidade-retirar.html`; ação principal "Retirar a permissão"): [390 claro](capturas/voce/privacidade-retirar-390-claro.png) · [escuro](capturas/voce/privacidade-retirar-390-escuro.png) · [820 claro](capturas/voce/privacidade-retirar-820-claro.png) · [escuro](capturas/voce/privacidade-retirar-820-escuro.png)
+- **Juntando os dados (carregando)** (`voce/privacidade-baixando.html`; ação principal "Baixar meus dados (desligado)"): [390 claro](capturas/voce/privacidade-baixando-390-claro.png) · [escuro](capturas/voce/privacidade-baixando-390-escuro.png) · [820 claro](capturas/voce/privacidade-baixando-820-claro.png) · [escuro](capturas/voce/privacidade-baixando-820-escuro.png)
+- **Excluir conta: o que é apagado e os 7 dias para desfazer; escrever EXCLUIR** (`voce/excluir.html`; ação principal "Excluir conta e dados (desligado)"): [390 claro](capturas/voce/excluir-390-claro.png) · [escuro](capturas/voce/excluir-390-escuro.png) · [820 claro](capturas/voce/excluir-820-claro.png) · [escuro](capturas/voce/excluir-820-escuro.png)
+- **Pedido recebido** (`voce/excluir-pedido.html`; sem ação principal): [390 claro](capturas/voce/excluir-pedido-390-claro.png) · [escuro](capturas/voce/excluir-pedido-390-escuro.png) · [820 claro](capturas/voce/excluir-pedido-820-claro.png) · [escuro](capturas/voce/excluir-pedido-820-escuro.png)
+
+### De 14 a 17 (V12. Responsável)
+
+- **Você do Lucas, com a linha Responsável** (`voce/index-adolescente.html`; sem ação principal): [390 claro](capturas/voce/index-adolescente-390-claro.png) · [escuro](capturas/voce/index-adolescente-390-escuro.png) · [820 claro](capturas/voce/index-adolescente-820-claro.png) · [escuro](capturas/voce/index-adolescente-820-escuro.png)
+- **Corpo: só a altura** (`voce/corpo-adolescente.html`; ação principal "Salvar"): [390 claro](capturas/voce/corpo-adolescente-390-claro.png) · [escuro](capturas/voce/corpo-adolescente-390-escuro.png) · [820 claro](capturas/voce/corpo-adolescente-820-claro.png) · [escuro](capturas/voce/corpo-adolescente-820-escuro.png)
+- **Objetivo: sem perder peso nem déficit** (`voce/objetivos-adolescente.html`; ação principal "Mudar objetivo"): [390 claro](capturas/voce/objetivos-adolescente-390-claro.png) · [escuro](capturas/voce/objetivos-adolescente-390-escuro.png) · [820 claro](capturas/voce/objetivos-adolescente-820-claro.png) · [escuro](capturas/voce/objetivos-adolescente-820-escuro.png)
+- **Apps conectados: conecta sozinho (DEC-083)** (`voce/apps-adolescente.html`; ação principal "Conectar a Polar"): [390 claro](capturas/voce/apps-adolescente-390-claro.png) · [escuro](capturas/voce/apps-adolescente-390-escuro.png) · [820 claro](capturas/voce/apps-adolescente-820-claro.png) · [escuro](capturas/voce/apps-adolescente-820-escuro.png)
+- **O consentimento de 14 a 17, sem calorias nem peso** (`voce/apps-conectar-adolescente.html`; ação principal "Autorizo e conectar a Polar"): [390 claro](capturas/voce/apps-conectar-adolescente-390-claro.png) · [escuro](capturas/voce/apps-conectar-adolescente-390-escuro.png) · [820 claro](capturas/voce/apps-conectar-adolescente-820-claro.png) · [escuro](capturas/voce/apps-conectar-adolescente-820-escuro.png)
+- **Assinatura: paga pela responsável; "Avisar o responsável"** (`voce/assinatura-adolescente.html`; ação principal "Avisar o responsável"): [390 claro](capturas/voce/assinatura-adolescente-390-claro.png) · [escuro](capturas/voce/assinatura-adolescente-390-escuro.png) · [820 claro](capturas/voce/assinatura-adolescente-820-claro.png) · [escuro](capturas/voce/assinatura-adolescente-820-escuro.png)
+- **Responsável: o que ela vê e o que não vê** (`voce/responsavel.html`; sem ação principal): [390 claro](capturas/voce/responsavel-390-claro.png) · [escuro](capturas/voce/responsavel-390-escuro.png) · [820 claro](capturas/voce/responsavel-820-claro.png) · [escuro](capturas/voce/responsavel-820-escuro.png)
+- **Esperando a confirmação: "Reenviar convite"** (`voce/responsavel-aguardando.html`; ação principal "Reenviar convite"): [390 claro](capturas/voce/responsavel-aguardando-390-claro.png) · [escuro](capturas/voce/responsavel-aguardando-390-escuro.png) · [820 claro](capturas/voce/responsavel-aguardando-820-claro.png) · [escuro](capturas/voce/responsavel-aguardando-820-escuro.png)
+
+### Vazio, carregando e erro
+
+- **Nada guardado** (`voce/dani-sabe-vazio.html`; sem ação principal): [390 claro](capturas/voce/dani-sabe-vazio-390-claro.png) · [escuro](capturas/voce/dani-sabe-vazio-390-escuro.png) · [820 claro](capturas/voce/dani-sabe-vazio-820-claro.png) · [escuro](capturas/voce/dani-sabe-vazio-820-escuro.png)
+- **Carregando** (`voce/index-carregando.html`; sem ação principal): [390 claro](capturas/voce/index-carregando-390-claro.png) · [escuro](capturas/voce/index-carregando-390-escuro.png) · [820 claro](capturas/voce/index-carregando-820-claro.png) · [escuro](capturas/voce/index-carregando-820-escuro.png)
+- **Sem internet: os ajustes sobem depois** (`voce/index-erro.html`; ação principal "Tentar de novo"): [390 claro](capturas/voce/index-erro-390-claro.png) · [escuro](capturas/voce/index-erro-390-escuro.png) · [820 claro](capturas/voce/index-erro-820-claro.png) · [escuro](capturas/voce/index-erro-820-escuro.png)
+
+### R. Área do responsável (a mãe do Lucas)
+
+- **A área: o adolescente vinculado** (`responsavel/index.html`; ação principal "Lucas"): [390 claro](capturas/responsavel/responsavel-390-claro.png) · [escuro](capturas/responsavel/responsavel-390-escuro.png) · [820 claro](capturas/responsavel/responsavel-820-claro.png) · [escuro](capturas/responsavel/responsavel-820-escuro.png)
+- **Lucas: a conta, o que ela ajusta e o que ela não vê** (`responsavel/lucas.html`; sem ação principal): [390 claro](capturas/responsavel/lucas-390-claro.png) · [escuro](capturas/responsavel/lucas-390-escuro.png) · [820 claro](capturas/responsavel/lucas-820-claro.png) · [escuro](capturas/responsavel/lucas-820-escuro.png)
+- **Permissões e limites: só pode deixar mais protegido** (`responsavel/permissoes.html`; ação principal "Salvar"): [390 claro](capturas/responsavel/permissoes-390-claro.png) · [escuro](capturas/responsavel/permissoes-390-escuro.png) · [820 claro](capturas/responsavel/permissoes-820-claro.png) · [escuro](capturas/responsavel/permissoes-820-escuro.png)
+- **Avisos e tempo de uso** (`responsavel/avisos.html`; ação principal "Salvar"): [390 claro](capturas/responsavel/avisos-390-claro.png) · [escuro](capturas/responsavel/avisos-390-escuro.png) · [820 claro](capturas/responsavel/avisos-820-claro.png) · [escuro](capturas/responsavel/avisos-820-escuro.png)
+- **Encerrar o vínculo ou excluir a conta** (`responsavel/encerrar.html`; ação principal "Encerrar o vínculo"): [390 claro](capturas/responsavel/encerrar-390-claro.png) · [escuro](capturas/responsavel/encerrar-390-escuro.png) · [820 claro](capturas/responsavel/encerrar-820-claro.png) · [escuro](capturas/responsavel/encerrar-820-escuro.png)
+
+### R6. Assinatura do Lucas (DEC-024)
+
+- **O teste acaba em 2 dias: "Assinar"** (`responsavel/assinatura.html`; ação principal "Assinar"): [390 claro](capturas/responsavel/assinatura-390-claro.png) · [escuro](capturas/responsavel/assinatura-390-escuro.png) · [820 claro](capturas/responsavel/assinatura-820-claro.png) · [escuro](capturas/responsavel/assinatura-820-escuro.png)
+- **O plano** (`responsavel/assinatura-plano.html`; sem ação principal): [390 claro](capturas/responsavel/assinatura-plano-390-claro.png) · [escuro](capturas/responsavel/assinatura-plano-390-escuro.png) · [820 claro](capturas/responsavel/assinatura-plano-820-claro.png) · [escuro](capturas/responsavel/assinatura-plano-820-escuro.png)
+- **A forma** (`responsavel/assinatura-forma.html`; sem ação principal): [390 claro](capturas/responsavel/assinatura-forma-390-claro.png) · [escuro](capturas/responsavel/assinatura-forma-390-escuro.png) · [820 claro](capturas/responsavel/assinatura-forma-820-claro.png) · [escuro](capturas/responsavel/assinatura-forma-820-escuro.png)
+- **O nome e o CPF dela** (`responsavel/assinatura-dados.html`; ação principal "Ir para o pagamento"): [390 claro](capturas/responsavel/assinatura-dados-390-claro.png) · [escuro](capturas/responsavel/assinatura-dados-390-escuro.png) · [820 claro](capturas/responsavel/assinatura-dados-820-claro.png) · [escuro](capturas/responsavel/assinatura-dados-820-escuro.png)
+- **Paga por ela** (`responsavel/assinatura-ativa.html`; ação principal "Trocar de plano"): [390 claro](capturas/responsavel/assinatura-ativa-390-claro.png) · [escuro](capturas/responsavel/assinatura-ativa-390-escuro.png) · [820 claro](capturas/responsavel/assinatura-ativa-820-claro.png) · [escuro](capturas/responsavel/assinatura-ativa-820-escuro.png)
+- **O pagamento não passou** (`responsavel/assinatura-atrasada.html`; ação principal "Pagar agora"): [390 claro](capturas/responsavel/assinatura-atrasada-390-claro.png) · [escuro](capturas/responsavel/assinatura-atrasada-390-escuro.png) · [820 claro](capturas/responsavel/assinatura-atrasada-820-claro.png) · [escuro](capturas/responsavel/assinatura-atrasada-820-escuro.png)
+
+### R7. Exames do Lucas (DEC-065, DEC-069)
+
+- **Os exames enviados por ela, com a faixa da idade** (`responsavel/exames.html`; ação principal "Enviar exame"): [390 claro](capturas/responsavel/exames-390-claro.png) · [escuro](capturas/responsavel/exames-390-escuro.png) · [820 claro](capturas/responsavel/exames-820-claro.png) · [escuro](capturas/responsavel/exames-820-escuro.png)
+- **Enviar exame** (`responsavel/exames-enviar.html`; sem ação principal): [390 claro](capturas/responsavel/exames-enviar-390-claro.png) · [escuro](capturas/responsavel/exames-enviar-390-escuro.png) · [820 claro](capturas/responsavel/exames-enviar-820-claro.png) · [escuro](capturas/responsavel/exames-enviar-820-escuro.png)
+- **A data e o laboratório** (`responsavel/exame-conferir.html`; ação principal "Confere"): [390 claro](capturas/responsavel/exame-conferir-390-claro.png) · [escuro](capturas/responsavel/exame-conferir-390-escuro.png) · [820 claro](capturas/responsavel/exame-conferir-820-claro.png) · [escuro](capturas/responsavel/exame-conferir-820-escuro.png)
+- **Valor 1 de 2** (`responsavel/exame-conferir-1.html`; ação principal "Confere"): [390 claro](capturas/responsavel/exame-conferir-1-390-claro.png) · [escuro](capturas/responsavel/exame-conferir-1-390-escuro.png) · [820 claro](capturas/responsavel/exame-conferir-1-820-claro.png) · [escuro](capturas/responsavel/exame-conferir-1-820-escuro.png)
+- **Valor 2 de 2** (`responsavel/exame-conferir-2.html`; ação principal "Confere"): [390 claro](capturas/responsavel/exame-conferir-2-390-claro.png) · [escuro](capturas/responsavel/exame-conferir-2-390-escuro.png) · [820 claro](capturas/responsavel/exame-conferir-2-820-claro.png) · [escuro](capturas/responsavel/exame-conferir-2-820-escuro.png)
+- **Exame conferido** (`responsavel/exame-salvar.html`; ação principal "Salvar"): [390 claro](capturas/responsavel/exame-salvar-390-claro.png) · [escuro](capturas/responsavel/exame-salvar-390-escuro.png) · [820 claro](capturas/responsavel/exame-salvar-820-claro.png) · [escuro](capturas/responsavel/exame-salvar-820-escuro.png)
+- **Nenhum exame** (`responsavel/exames-vazio.html`; ação principal "Enviar exame"): [390 claro](capturas/responsavel/exames-vazio-390-claro.png) · [escuro](capturas/responsavel/exames-vazio-390-escuro.png) · [820 claro](capturas/responsavel/exames-vazio-820-claro.png) · [escuro](capturas/responsavel/exames-vazio-820-escuro.png)
+
+### Vazio, carregando e erro
+
+- **Carregando** (`responsavel/index-carregando.html`; sem ação principal): [390 claro](capturas/responsavel/index-carregando-390-claro.png) · [escuro](capturas/responsavel/index-carregando-390-escuro.png) · [820 claro](capturas/responsavel/index-carregando-820-claro.png) · [escuro](capturas/responsavel/index-carregando-820-escuro.png)
+- **Sem internet** (`responsavel/index-erro.html`; ação principal "Tentar de novo"): [390 claro](capturas/responsavel/index-erro-390-claro.png) · [escuro](capturas/responsavel/index-erro-390-escuro.png) · [820 claro](capturas/responsavel/index-erro-820-claro.png) · [escuro](capturas/responsavel/index-erro-820-escuro.png)
+
 ## O "hoje" de cada tela (revisão do #78)
 
 Cada tela do protótipo declara o dia em que se passa (`<html data-hoje="AAAA-MM-DD">`), e o mapa mostra esse dia no
@@ -668,11 +812,11 @@ A etapa 10 só fecha com esta lista vazia.
 | Pendência | De onde veio | Onde entra |
 | --- | --- | --- |
 | A Evolução do Diego (corrida e bike com a Polar) só abre pelo mapa: falta a Evolução dele levar a ela, a 2 toques, como na árvore (E4) | Revisão do #78 | Etapa 8 ou fechamento |
-| O envio do exame pelo responsável (R7) | Revisão do #78 | Seção 6 (etapa 8) |
+| ~~O envio do exame pelo responsável (R7)~~ | Revisão do #78 | **Feito** na seção 6 (`responsavel/exames.html`) |
 
 ## Questões abertas para o Jean
 
-Nenhuma nas seções 4 e 5. Na seção 3: a Q-165 virou a DEC-072 e a Q-166 virou a DEC-073. O plano por equivalentes de exemplo foi
+Nenhuma nas seções 4, 5 e 6. Na seção 3: a Q-165 virou a DEC-072 e a Q-166 virou a DEC-073. O plano por equivalentes de exemplo foi
 corrigido para as trocas fecharem a proteína da refeição (DEC-074).
 
 Das seções anteriores: o texto completo do consentimento (passo 3) e o das autorizações do responsável (R3) são tarefa

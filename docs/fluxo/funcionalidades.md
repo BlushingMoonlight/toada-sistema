@@ -2,7 +2,7 @@
 
 A lista única de tudo o que o Boora faz (DEC-026), com a entrega de cada item. Escrita em 19/11/2026, a partir do
 esqueleto completo (DEC-010). Os relógios (seção 17) entraram em 20/11/2026 (DEC-080 a DEC-088). Atualizado em 20/11/2026 (frente profissional): itens novos e mudados com as DEC-051 a
-DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação dos itens 3, 4 e 15 que ganharam tela; e em 21/11/2026 (Fase 2, Treino), a dos itens 5, 6, 7 e 17 que ganharam tela; e em 21/11/2026 (Fase 2, Evolução), a dos itens 8, 16 e 17.11. Sem visual (ver [LEIA-ME.md](LEIA-ME.md)).
+DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação dos itens 3, 4 e 15 que ganharam tela; e em 21/11/2026 (Fase 2, Treino), a dos itens 5, 6, 7 e 17 que ganharam tela; e em 21/11/2026 (Fase 2, Evolução), a dos itens 8, 16 e 17.11; (Fase 2, Você e responsável), a dos itens 10, 11, 12, 16.07 e 17.01 a 17.05. Sem visual (ver [LEIA-ME.md](LEIA-ME.md)).
 
 - **Quando muda:** todo PR que acrescenta, tira ou muda uma funcionalidade atualiza esta lista no mesmo PR (DEC-026).
   Um número que sai fica riscado e não é reaproveitado.
@@ -151,15 +151,15 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 
 | # | Funcionalidade | O que faz | Onde | Quem | Entrega | Situação | DEC |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 10.01 | Corpo, objetivos, comida, treino | Ver e mudar tudo o que o Boora sabe; em V5, a experiência por modalidade, o maior treino recente e onde treina | V2 a V5 | pessoa, adolescente | 1 | desenhado | DEC-061 |
-| 10.02 | Mudar de objetivo | Antes e depois, para confirmar | V3, P | pessoa, adolescente | 1 | desenhado | — |
-| 10.03 | Saúde e segurança | Triagem, condições, remédios, lesões, gravidez; transtorno alimentar (já teve ou trata), histórico de peso (opcional) e suplementos com a dose | V6 | pessoa, adolescente | 1 | desenhado | DEC-022, DEC-056, DEC-061, DEC-062 |
-| 10.04 | Avisos | Canal, limite, horários de silêncio, tipos | V8 | pessoa, adolescente | 1 | desenhado | DEC-028 |
-| 10.05 | Apps conectados | Conectar e desconectar a Polar e a Zepp; ver a seção 17 | V9, V9a, V9b; workflow 43 | pessoa, adolescente | 3 (Zepp, 6) | desenhado | DEC-075, DEC-083, DEC-084, DEC-086 |
-| 10.06 | Consentimentos e meus dados | Retirar cada consentimento; baixar todos os dados | V10; workflows 12 e 13 | pessoa, adolescente | 1 | desenhado | — |
-| 10.07 | Excluir a conta | 7 dias para desfazer; cancela a assinatura | V11; workflow 14 | pessoa, adolescente | 1 | desenhado | DEC-030 |
+| 10.01 | Corpo, objetivos, comida, treino | Ver e mudar tudo o que o Boora sabe; em V5, a experiência por modalidade, o maior treino recente e onde treina | V2 a V5 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-061 |
+| 10.02 | Mudar de objetivo | Antes e depois, para confirmar | V3, P | pessoa, adolescente | 1 | desenhado na Fase 2 | — |
+| 10.03 | Saúde e segurança | Triagem, condições, remédios, lesões, gravidez; transtorno alimentar (já teve ou trata), histórico de peso (opcional) e suplementos com a dose | V6 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-022, DEC-056, DEC-061, DEC-062 |
+| 10.04 | Avisos | Canal, limite, horários de silêncio, tipos | V8 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-028 |
+| 10.05 | Apps conectados | Conectar e desconectar a Polar e a Zepp; ver a seção 17 | V9, V9a, V9b; workflow 43 | pessoa, adolescente | 3 (Zepp, 6) | desenhado na Fase 2 | DEC-075, DEC-083, DEC-084, DEC-086 |
+| 10.06 | Consentimentos e meus dados | Retirar cada consentimento; baixar todos os dados | V10; workflows 12 e 13 | pessoa, adolescente | 1 | desenhado na Fase 2 | — |
+| 10.07 | Excluir a conta | 7 dias para desfazer; cancela a assinatura | V11; workflow 14 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-030 |
 | 10.08 | Foto do corpo | Só para 18 ou mais, por iniciativa da pessoa; nunca vai à IA; cifrada, sem lembrete; lado a lado só quando a pessoa pede | V2, E6 | pessoa | 4 | desenhado | DEC-029, DEC-066 |
-| 10.09 | Aparência | O tema segue o aparelho; a pessoa pode fixar claro ou escuro | V14 | pessoa, adolescente | 1 | desenhado | DEC-044 |
+| 10.09 | Aparência | O tema segue o aparelho; a pessoa pode fixar claro ou escuro | V14 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-044 |
 
 ## 11. Modo adolescente e responsável
 
@@ -168,8 +168,8 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 | 11.01 | Modo adolescente | Sem perda de peso, déficit, peso-alvo, foto do corpo nem sal; configuração mais protetiva; sem calorias no Hoje; nas medidas, só a altura; sem testes; suplementos com resposta fixa | entrada; motor.md; ia.md | adolescente | 1 | desenhado na Fase 2 (o começo; o resto em cada seção) | DEC-012, DEC-056, DEC-063, DEC-066 |
 | 11.02 | Equações de energia para adolescentes | NASEM 2023, sem Mifflin-St Jeor | motor.md, peças 1 e 2 | rotina | 1 | desenhado | DEC-012 |
 | 11.03 | Convite ao responsável | De 14 a 17; até confirmar, a IA, as fotos e os avisos ficam fechados | entrada, passo 15; workflow 15 | adolescente, responsável | 1 | desenhado na Fase 2 | DEC-012, DEC-035 |
-| 11.04 | Área do responsável | A mesma de 14 a 17: vínculo, configurações, consentimentos, avisos, tempo de uso, assinatura, encerrar; enviar exame (16.07, entrega 4) | R a R6 | responsável | 1 | desenhado | DEC-012, DEC-035, DEC-065 |
-| 11.05 | Responsável na conta | Quem é, o estado do vínculo, "Compartilhar com o responsável" | V12 | adolescente | 1 | desenhado | DEC-012 |
+| 11.04 | Área do responsável | A mesma de 14 a 17: vínculo, configurações, consentimentos, avisos, tempo de uso, assinatura, encerrar; enviar exame (16.07, entrega 4) | R a R7 | responsável | 1 | desenhado na Fase 2 | DEC-012, DEC-035, DEC-065 |
+| 11.05 | Responsável na conta | Quem é, o estado do vínculo, "Compartilhar com o responsável" | V12 | adolescente | 1 | desenhado na Fase 2 | DEC-012 |
 | 11.06 | Aos 18 anos | Avisa os dois, encerra o vínculo, oferece rever os objetivos e assumir a assinatura | entrada; [assinatura.md](assinatura.md) | adolescente, responsável | 1 | desenhado | DEC-012, DEC-024 |
 | 11.07 | IMC por idade, só para segurança | Calculado pela OMS e nunca mostrado; abaixo de −2 desvios, pausa e indica o pediatra | motor.md; workflows 21 e 64 | rotina | 1 | desenhado | DEC-066 |
 
@@ -177,14 +177,14 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 
 | # | Funcionalidade | O que faz | Onde | Quem | Entrega | Situação | DEC |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 12.01 | Teste de 7 dias | Sem cartão, tudo liberado; avisos nos dias 5 e 7 | assinatura.md; workflow 71 | pessoa, adolescente | 1 | desenhado | DEC-013, DEC-032 |
-| 12.02 | Assinar | Mensal (R$ 19,90) ou anual (R$ 149,90); Pix ou cartão, pagos no Asaas | V13; workflow 70 | pessoa | 1 | desenhado | DEC-013, DEC-014 |
-| 12.03 | O responsável paga | De 14 a 17; o adolescente nunca vê o pagamento | R6; workflow 70 | responsável | 1 | desenhado | DEC-024 |
-| 12.04 | Atraso | 7 dias funcionando, avisos, depois pausa; volta ao pagar | assinatura.md; workflows 70 e 71 | pessoa, responsável | 1 | desenhado na Fase 2 (o aviso no Hoje; a tela de assinatura na seção 6) | DEC-014 |
-| 12.05 | Cancelar | Vale até o fim do período pago; sem pressão para ficar; devolução inteira só nos 7 dias de arrependimento | V13; workflow 70 | pessoa, responsável | 1 | desenhado | DEC-013, DEC-034 |
-| 12.06 | Trocar de plano ou de forma | Plano no próximo ciclo; forma pela página do Asaas | V13; workflow 70 | pessoa, responsável | 1 | desenhado | DEC-014 |
-| 12.07 | Pagamentos e recibos | A lista com o recibo do Asaas | V13 | pessoa, responsável | 1 | desenhado | DEC-014 |
-| 12.08 | Conta pausada | Só para ver, baixar e excluir; os dados ficam 90 dias, com e-mails 30 e 7 dias antes | assinatura.md; workflow 71 | pessoa, adolescente | 1 | desenhado na Fase 2 (o Hoje pausado; a tela de assinatura na seção 6) | DEC-033 |
+| 12.01 | Teste de 7 dias | Sem cartão, tudo liberado; avisos nos dias 5 e 7 | assinatura.md; workflow 71 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-013, DEC-032 |
+| 12.02 | Assinar | Mensal (R$ 19,90) ou anual (R$ 149,90); Pix ou cartão, pagos no Asaas | V13; workflow 70 | pessoa | 1 | desenhado na Fase 2 | DEC-013, DEC-014 |
+| 12.03 | O responsável paga | De 14 a 17; o adolescente nunca vê o pagamento | R6; workflow 70 | responsável | 1 | desenhado na Fase 2 | DEC-024 |
+| 12.04 | Atraso | 7 dias funcionando, avisos, depois pausa; volta ao pagar | assinatura.md; workflows 70 e 71 | pessoa, responsável | 1 | desenhado na Fase 2 | DEC-014 |
+| 12.05 | Cancelar | Vale até o fim do período pago; sem pressão para ficar; devolução inteira só nos 7 dias de arrependimento | V13; workflow 70 | pessoa, responsável | 1 | desenhado na Fase 2 | DEC-013, DEC-034 |
+| 12.06 | Trocar de plano ou de forma | Plano no próximo ciclo; forma pela página do Asaas | V13; workflow 70 | pessoa, responsável | 1 | desenhado na Fase 2 | DEC-014 |
+| 12.07 | Pagamentos e recibos | A lista com o recibo do Asaas | V13 | pessoa, responsável | 1 | desenhado na Fase 2 | DEC-014 |
+| 12.08 | Conta pausada | Só para ver, baixar e excluir; os dados ficam 90 dias, com e-mails 30 e 7 dias antes | assinatura.md; workflow 71 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-033 |
 
 ## 13. Administrador
 
@@ -240,7 +240,7 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 | 16.04 | Enviar exame | Só por iniciativa da pessoa (a Dani nunca pede); o laudo é lido, a pessoa confere cada valor e salva, e o arquivo é apagado | E7, E7a; workflow 65 | pessoa | 4 | desenhado na Fase 2 | DEC-065 |
 | 16.05 | Exames por marcador | A linha do tempo de cada marcador com a faixa do laudo e o texto fixo (o que mede, o que mexe nele, o profissional), sem "você tem"; o exame e o diário lado a lado, sem sugestão; testosterona e estradiol sem faixa nem texto | E7, E7b; workflows 36 e 65 | pessoa | 4 | desenhado na Fase 2 | DEC-064, DEC-065 |
 | 16.06 | Valor crítico e fora da faixa | Valor crítico confirmado: mensagem fixa, médico na hora e pausa das metas até a pessoa dizer que foi atendida; fora da faixa sem ser crítico: mostra e indica o profissional, e com TFG, glicemia ou HbA1c pergunta de novo as condições e tira o déficit | E7; workflows 21 e 65 | pessoa | 4 | desenhado na Fase 2 | DEC-065 |
-| 16.07 | Exame de 14 a 17 pelo responsável | Só o responsável envia, com indicação ao pediatra ou hebiatra, sem hormônios; a Dani não lê; fora da primeira entrega dessa faixa | R, R7, V12; workflow 65 | responsável, adolescente | 4 | desenhado | DEC-064, DEC-065 |
+| 16.07 | Exame de 14 a 17 pelo responsável | Só o responsável envia, com indicação ao pediatra ou hebiatra, sem hormônios; a Dani não lê; fora da primeira entrega dessa faixa | R, R7, V12; workflow 65 | responsável, adolescente | 4 | desenhado na Fase 2 | DEC-064, DEC-065 |
 
 ## 17. Relógios (Polar e Zepp)
 
@@ -249,11 +249,11 @@ Zepp, desenhada igual, entra na 6, a última (DEC-084).
 
 | # | Funcionalidade | O que faz | Onde | Quem | Entrega | Situação | DEC |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 17.01 | Conectar a Polar | OAuth 2.0 pela AccessLink, com o consentimento próprio; 4 toques no Boora | V9, V9a; workflow 43 | pessoa, adolescente | 3 | desenhado | DEC-075, DEC-086 |
-| 17.02 | Conectar a Zepp | O mesmo, pela parceria da Zepp (pedida com o CNPJ na entrega 6) | V9, V9a; workflows 43 e 46 | pessoa, adolescente | 6 | desenhado | DEC-075, DEC-084 |
-| 17.03 | Consentimento de cada relógio | Lista todos os dados que entram, para quê, a fonte e a OpenAI como destino; um botão só | V9a; workflows 12 e 43 | pessoa, adolescente | 3 | desenhado | DEC-086 |
-| 17.04 | Adolescente conecta sozinho | De 14 a 17, sem autorização do responsável; vê pelas regras do modo adolescente | V9a | adolescente | 3 | desenhado | DEC-083 |
-| 17.05 | Desconectar | Revoga no fabricante, apaga o token na hora e deixa escolher entre manter ou apagar os dados importados | V9b; workflow 43 | pessoa, adolescente | 3 | desenhado | DEC-086 |
+| 17.01 | Conectar a Polar | OAuth 2.0 pela AccessLink, com o consentimento próprio; 4 toques no Boora | V9, V9a; workflow 43 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-075, DEC-086 |
+| 17.02 | Conectar a Zepp | O mesmo, pela parceria da Zepp (pedida com o CNPJ na entrega 6) | V9, V9a; workflows 43 e 46 | pessoa, adolescente | 6 | desenhado na Fase 2 | DEC-075, DEC-084 |
+| 17.03 | Consentimento de cada relógio | Lista todos os dados que entram, para quê, a fonte e a OpenAI como destino; um botão só | V9a; workflows 12 e 43 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-086 |
+| 17.04 | Adolescente conecta sozinho | De 14 a 17, sem autorização do responsável; vê pelas regras do modo adolescente | V9a | adolescente | 3 | desenhado na Fase 2 | DEC-083 |
+| 17.05 | Desconectar | Revoga no fabricante, apaga o token na hora e deixa escolher entre manter ou apagar os dados importados | V9b; workflow 43 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-086 |
 | 17.06 | A fonte em todo dado | "Polar" ou "Zepp" ao lado de todo número que veio do relógio, no PQ e na fala da Dani (acordo da API da Polar) | todas as telas; dados.md (`fonte`) | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-085 |
 | 17.07 | Treino importado | Treino, amostras, zonas, voltas, rota e arquivos FIT, TCX e GPX chegam sozinhos pelo webhook | T6, T7; workflows 45 e 46 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-082 |
 | 17.08 | Juntar treinos repetidos | O digitado e o importado (ou de dois relógios) viram um registro só; na dúvida, a Dani pergunta | T6; workflow 47; motor.md, peça 15 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-087 |
