@@ -1,6 +1,6 @@
 ---
 id: nutricao.necessidades
-versao: 0.1.0
+versao: 0.1.1
 titulo: Necessidades por objetivo, de 18 anos ou mais
 area: nutricao
 assina: CRN
@@ -13,7 +13,7 @@ modo_profissional: nao
 estado: rascunho
 aprovado_por:
 aprovado_em:
-decisoes: DEC-012, DEC-022, DEC-027, DEC-029, DEC-051, DEC-053, DEC-062, DEC-063
+decisoes: DEC-012, DEC-022, DEC-027, DEC-029, DEC-051, DEC-053, DEC-062, DEC-063, DEC-081
 fontes:
   - docs/pesquisa/ciencia.md (seções 1 a 5 e "Limites que o app nunca ultrapassa")
   - docs/pesquisa/nutricao-profissional.md (seções 3 e 9)
@@ -109,7 +109,8 @@ este número" mostra a conta em palavras, os dados usados e este protocolo (DEC-
   repouso, que já está na regra 1.
 - Musculação: **MET 3,5** para a sessão comum e **6,0** só para sessão pesada e contínua, marcada como a estimativa
   mais fraca (Compendium 2024, códigos 02054 e 02050 [secundário]).
-- Atividade vinda de integração com calorias medidas: usa o número dela.
+- Atividade vinda do relógio (Polar ou Zepp): o gasto **combinado** de `treino.analise-corrida-bike` (o do Boora e o
+  do relógio, pela regra 5 de lá; DEC-081), não o número do relógio sozinho.
 - **Volta para a meta do dia 50%** das calorias estimadas do treino (DEC-029), porque o MET erra para mais (Byrne
   2005 [confirmado no resumo]).
 
