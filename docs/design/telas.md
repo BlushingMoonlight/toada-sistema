@@ -1,6 +1,6 @@
 # As telas do protótipo
 
-Escrito em 19/11/2026; seção 3 em 20/11/2026. Fase 2, etapa 4. As telas do Boora em HTML estático, navegáveis entre si, no `boora`
+Escrito em 19/11/2026; seção 3 em 20/11/2026; seção 4 em 21/11/2026. Fase 2, etapa 4. As telas do Boora em HTML estático, navegáveis entre si, no `boora`
 (`prototipo/`, com `noindex`), com dados inventados: a Ana (32 anos, quer perder gordura, musculação e corrida) e o
 Lucas (15 anos, quer ganhar massa e correr melhor) com a mãe, a responsável. O fluxo é o de `docs/fluxo/`; os textos são
 os de [voz.md](voz.md); o visual é o de [sistema.md](sistema.md).
@@ -15,7 +15,7 @@ os de [voz.md](voz.md); o visual é o de [sistema.md](sistema.md).
 | 1. Começo | Passos 1 a 17, menos de 14, triagem com cuidado, antes do déficit, o convite do responsável | Desenhada (fluxo da frente profissional) |
 | 2. Hoje e a conversa | H, P, PQ | Desenhada |
 | 3. Comida | C a C10 | Desenhada |
-| 4. Treino | T a T9 | A desenhar |
+| 4. Treino | T a T11 | Desenhada |
 | 5. Evolução | E a E5 | A desenhar |
 | 6. Você e o responsável | V a V14, R a R6 | A desenhar |
 | 7. Administrador | administrador.md | A desenhar |
@@ -395,9 +395,131 @@ Confira.
 - **Carregando** (`index-carregando.html`; ação principal "Registrar refeição (desligado)"): [390 claro](capturas/comida/index-carregando-390-claro.png) · [escuro](capturas/comida/index-carregando-390-escuro.png) · [820 claro](capturas/comida/index-carregando-820-claro.png) · [escuro](capturas/comida/index-carregando-820-escuro.png)
 - **Sem internet: o registro fica guardado** (`index-erro.html`; ação principal "Tentar de novo"): [390 claro](capturas/comida/index-erro-390-claro.png) · [escuro](capturas/comida/index-erro-390-escuro.png) · [820 claro](capturas/comida/index-erro-820-claro.png) · [escuro](capturas/comida/index-erro-820-escuro.png)
 
+## 4. Treino
+
+O Treino (T) e as telas de T2 a T11 de [arvore.md](../fluxo/arvore.md), em `prototipo/treino/`, com o treino
+importado da Polar, a regra que junta e a análise da sessão (DEC-081 a DEC-088). Etapa 4, seção 4 (21/11/2026). A
+Ana (sem relógio) mostra a musculação e a corrida; o Diego (cenário 16), a Polar; o Lucas (15), a versão de 14 a 17.
+
+**O que o Treino mostra, nesta ordem** (arvore.md): os dias da semana, cada um com o planejado e o feito; a constância e
+a semana do ciclo; Plano da semana, O ciclo do treino, Histórico e Registrar atividade. A ação principal é "Começar o
+treino de hoje", e "Registrar atividade" em dia sem plano.
+
+**As regras de desenho que valem aqui:**
+- **Uma ação por série:** "Feita" já leva a carga e as repetições sugeridas. O descanso conta sozinho **dentro da
+  série seguinte**, sem um toque a mais; ajustar a carga ou as repetições é opcional, com menos e mais grandes.
+- **A carga sugerida abre o PQ** por um botão de informação do tamanho de um dedo, no fim de cada exercício.
+- **"Senti dor"** pergunta onde e como; na articulação, o texto fixo 7.3 de [voz.md](voz.md), que tira a região dos
+  próximos treinos. Dor no peito leva à mensagem 7.1 (DEC-071).
+- **Corrida e bike:** a intensidade pela fala e pelo esforço (DEC-059), cada uma abrindo o PQ; o preparo do dia; e,
+  sempre, que o Boora não grava o percurso.
+- **A Polar:** todo número que veio dela leva "· Polar" (DEC-085); a passada diz "calculada pelo Boora"; o gasto
+  mostra os dois números, com a regra no PQ (DEC-081); escolher o esforço já salva, por isso a análise sem esforço não
+  tem botão principal fixo.
+- **De 14 a 17:** sem carga máxima, sem falha, técnica antes de carga, longão +5% e nenhuma caloria na análise.
+- **Lesão e alerta:** os exercícios da região com dor saem e aparecem os substitutos; com um alerta de segurança, os
+  treinos ficam pausados e a ação principal é "Já passei por um médico".
+
+**Toques, conferidos com arvore.md e jornadas.md** (contados com Playwright no protótipo):
+
+| O que | Toques | Onde está escrito |
+| --- | --- | --- |
+| Começar o treino de hoje, do Hoje | 1, e "Começar" em T2 | jornada 5, arvore.md (T2) |
+| Uma série como sugerida | 1 ("Feita"); o descanso não custa toque | jornada 5, arvore.md (T3) |
+| Fim do treino | 2 ("Como foi?" e "Salvar") | jornada 5 |
+| Trocar um exercício | +2 | jornada 5 |
+| Corrida de hoje (T5) | 2 pela seção | arvore.md (T5: 1 ou 2) |
+| Registrar atividade (T6) | 2 até a tela, +1 para salvar | arvore.md (T6) |
+| Histórico, exercício, plano, ciclo | 2 cada | arvore.md (T7 a T10) |
+| A análise com o esforço (T11) | 2 pela seção Treino (1 para abrir, 1 para o esforço) | jornada 23 |
+| O teste de campo | 2 (resultado e "Salvar") | arvore.md (T5, DEC-060) |
+
+**Limites do protótipo:** a análise abre pela seção Treino; o Hoje do Diego (1 toque pela fila do que espera a
+pessoa) não foi desenhado nesta seção. Os botões de menos e mais e o cronômetro não mudam os números.
+
+### T. Treino da semana
+
+- **A semana da Ana: o treino de hoje às 18h, a constância e o ciclo** (`index.html`; ação principal "Começar o treino de hoje"): [390 claro](capturas/treino/treino-390-claro.png) · [escuro](capturas/treino/treino-390-escuro.png) · [820 claro](capturas/treino/treino-820-claro.png) · [escuro](capturas/treino/treino-820-escuro.png)
+- **Treino salvo, com "Desfazer"** (`index-salvo.html`; ação principal "Ver o histórico"): [390 claro](capturas/treino/index-salvo-390-claro.png) · [escuro](capturas/treino/index-salvo-390-escuro.png) · [820 claro](capturas/treino/index-salvo-820-claro.png) · [escuro](capturas/treino/index-salvo-820-escuro.png)
+- **Dia de descanso: a ação principal vira "Registrar atividade"** (`index-descanso.html`; ação principal "Registrar atividade"): [390 claro](capturas/treino/index-descanso-390-claro.png) · [escuro](capturas/treino/index-descanso-390-escuro.png) · [820 claro](capturas/treino/index-descanso-820-claro.png) · [escuro](capturas/treino/index-descanso-820-escuro.png)
+
+### T2. Treino de hoje
+
+- **Treino A: os exercícios, a carga sugerida (abre o PQ) e "Como você está?"** (`hoje.html`; ação principal "Começar"): [390 claro](capturas/treino/hoje-390-claro.png) · [escuro](capturas/treino/hoje-390-escuro.png) · [820 claro](capturas/treino/hoje-820-claro.png) · [escuro](capturas/treino/hoje-820-escuro.png)
+- **Cansada: a Dani sugere uma versão mais leve, com "Aplicar" discreto** (`hoje-leve.html`; ação principal "Começar"): [390 claro](capturas/treino/hoje-leve-390-claro.png) · [escuro](capturas/treino/hoje-leve-390-escuro.png) · [820 claro](capturas/treino/hoje-leve-820-claro.png) · [escuro](capturas/treino/hoje-leve-820-escuro.png)
+- **Trocar um exercício por um do mesmo movimento** (`hoje-trocar.html`; sem botão principal (escolher o esforço já salva)): [390 claro](capturas/treino/hoje-trocar-390-claro.png) · [escuro](capturas/treino/hoje-trocar-390-escuro.png) · [820 claro](capturas/treino/hoje-trocar-820-claro.png) · [escuro](capturas/treino/hoje-trocar-820-escuro.png)
+- **Por que esta carga (dupla progressão)** (`pq-carga.html`; ação principal "Entendi"): [390 claro](capturas/treino/pq-carga-390-claro.png) · [escuro](capturas/treino/pq-carga-390-escuro.png) · [820 claro](capturas/treino/pq-carga-820-claro.png) · [escuro](capturas/treino/pq-carga-820-escuro.png)
+
+### T3. Treino em andamento e T4. Fim
+
+- **A série: carga e repetições já sugeridas, "Quanto ainda dava?", "Feita"** (`serie.html`; ação principal "Feita"): [390 claro](capturas/treino/serie-390-claro.png) · [escuro](capturas/treino/serie-390-escuro.png) · [820 claro](capturas/treino/serie-820-claro.png) · [escuro](capturas/treino/serie-820-escuro.png)
+- **O descanso contando sozinho, já na série seguinte** (`serie-descanso.html`; ação principal "Feita"): [390 claro](capturas/treino/serie-descanso-390-claro.png) · [escuro](capturas/treino/serie-descanso-390-escuro.png) · [820 claro](capturas/treino/serie-descanso-820-claro.png) · [escuro](capturas/treino/serie-descanso-820-escuro.png)
+- **"Senti dor": onde e como é** (`serie-dor.html`; sem botão principal (escolher o esforço já salva)): [390 claro](capturas/treino/serie-dor-390-claro.png) · [escuro](capturas/treino/serie-dor-390-escuro.png) · [820 claro](capturas/treino/serie-dor-820-claro.png) · [escuro](capturas/treino/serie-dor-820-escuro.png)
+- **Dor na articulação: o texto fixo 7.3 do voz.md** (`serie-dor-articulacao.html`; ação principal "Continuar sem essa região"): [390 claro](capturas/treino/serie-dor-articulacao-390-claro.png) · [escuro](capturas/treino/serie-dor-articulacao-390-escuro.png) · [820 claro](capturas/treino/serie-dor-articulacao-820-claro.png) · [escuro](capturas/treino/serie-dor-articulacao-820-escuro.png)
+- **Fim do treino: a duração, o recorde e "Como foi?"** (`fim.html`; ação principal "Salvar"): [390 claro](capturas/treino/fim-390-claro.png) · [escuro](capturas/treino/fim-390-escuro.png) · [820 claro](capturas/treino/fim-820-claro.png) · [escuro](capturas/treino/fim-820-escuro.png)
+
+### T5. Corrida, caminhada ou bike de hoje e T6. Registrar
+
+- **Corrida de hoje: o que fazer pela fala e pelo esforço, o preparo, sem gravar o percurso** (`corrida.html`; ação principal "Registrar como foi"): [390 claro](capturas/treino/corrida-390-claro.png) · [escuro](capturas/treino/corrida-390-escuro.png) · [820 claro](capturas/treino/corrida-820-claro.png) · [escuro](capturas/treino/corrida-820-escuro.png)
+- **Longão com calor: a sugestão de sal (18 ou mais, sem impedimento)** (`corrida-calor.html`; ação principal "Registrar como foi"): [390 claro](capturas/treino/corrida-calor-390-claro.png) · [escuro](capturas/treino/corrida-calor-390-escuro.png) · [820 claro](capturas/treino/corrida-calor-820-claro.png) · [escuro](capturas/treino/corrida-calor-820-escuro.png)
+- **Pedal de hoje** (`bike.html`; ação principal "Registrar como foi"): [390 claro](capturas/treino/bike-390-claro.png) · [escuro](capturas/treino/bike-390-escuro.png) · [820 claro](capturas/treino/bike-820-claro.png) · [escuro](capturas/treino/bike-820-escuro.png)
+- **Por que "dá para conversar"** (`pq-zona.html`; ação principal "Entendi"): [390 claro](capturas/treino/pq-zona-390-claro.png) · [escuro](capturas/treino/pq-zona-390-escuro.png) · [820 claro](capturas/treino/pq-zona-820-claro.png) · [escuro](capturas/treino/pq-zona-820-escuro.png)
+- **Registrar atividade** (`registrar.html`; ação principal "Salvar"): [390 claro](capturas/treino/registrar-390-claro.png) · [escuro](capturas/treino/registrar-390-escuro.png) · [820 claro](capturas/treino/registrar-820-claro.png) · [escuro](capturas/treino/registrar-820-escuro.png)
+- **Registrar: falta o tempo** (`registrar-erro.html`; ação principal "Salvar (desligado)"): [390 claro](capturas/treino/registrar-erro-390-claro.png) · [escuro](capturas/treino/registrar-erro-390-escuro.png) · [820 claro](capturas/treino/registrar-erro-820-claro.png) · [escuro](capturas/treino/registrar-erro-820-escuro.png)
+
+### Teste de campo (DEC-060)
+
+- **O teste de 12 minutos, uma vez e opcional** (`teste-campo.html`; ação principal "Registrar o resultado"): [390 claro](capturas/treino/teste-campo-390-claro.png) · [escuro](capturas/treino/teste-campo-390-escuro.png) · [820 claro](capturas/treino/teste-campo-820-claro.png) · [escuro](capturas/treino/teste-campo-820-escuro.png)
+- **O resultado** (`teste-campo-resultado.html`; ação principal "Salvar"): [390 claro](capturas/treino/teste-campo-resultado-390-claro.png) · [escuro](capturas/treino/teste-campo-resultado-390-escuro.png) · [820 claro](capturas/treino/teste-campo-resultado-820-claro.png) · [escuro](capturas/treino/teste-campo-resultado-820-escuro.png)
+- **Teste salvo: o nível do plano e onde ele fica** (`teste-campo-pronto.html`; ação principal "Voltar para o Treino"): [390 claro](capturas/treino/teste-campo-pronto-390-claro.png) · [escuro](capturas/treino/teste-campo-pronto-390-escuro.png) · [820 claro](capturas/treino/teste-campo-pronto-820-claro.png) · [escuro](capturas/treino/teste-campo-pronto-820-escuro.png)
+
+### Com a Polar: o treino importado e a análise (T11, DEC-081 a DEC-088)
+
+- **A semana do Diego: "Sua corrida chegou da Polar"** (`index-polar.html`; ação principal "Ver a análise"): [390 claro](capturas/treino/index-polar-390-claro.png) · [escuro](capturas/treino/index-polar-390-escuro.png) · [820 claro](capturas/treino/index-polar-820-claro.png) · [escuro](capturas/treino/index-polar-820-escuro.png)
+- **O digitado e o importado viram um registro só (DEC-087)** (`registrar-juntado.html`; ação principal "Ver a análise"): [390 claro](capturas/treino/registrar-juntado-390-claro.png) · [escuro](capturas/treino/registrar-juntado-390-escuro.png) · [820 claro](capturas/treino/registrar-juntado-820-claro.png) · [escuro](capturas/treino/registrar-juntado-820-escuro.png)
+- **"É o mesmo?" quando os horários se cruzam pouco** (`registrar-mesmo.html`; ação principal "É o mesmo"): [390 claro](capturas/treino/registrar-mesmo-390-claro.png) · [escuro](capturas/treino/registrar-mesmo-390-escuro.png) · [820 claro](capturas/treino/registrar-mesmo-820-claro.png) · [escuro](capturas/treino/registrar-mesmo-820-escuro.png)
+- **Análise da sessão: escolher o esforço já salva** (`analise.html`; sem botão principal (escolher o esforço já salva)): [390 claro](capturas/treino/analise-390-claro.png) · [escuro](capturas/treino/analise-390-escuro.png) · [820 claro](capturas/treino/analise-820-claro.png) · [escuro](capturas/treino/analise-820-escuro.png)
+- **Análise com o esforço: o que mudou, os números com "Polar", os dois números de calorias** (`analise-feita.html`; ação principal "Falar com a Dani"): [390 claro](capturas/treino/analise-feita-390-claro.png) · [escuro](capturas/treino/analise-feita-390-escuro.png) · [820 claro](capturas/treino/analise-feita-820-claro.png) · [escuro](capturas/treino/analise-feita-820-escuro.png)
+- **Um treino pior, explicado pelo sono e pela VFC** (`analise-sono.html`; ação principal "Falar com a Dani"): [390 claro](capturas/treino/analise-sono-390-claro.png) · [escuro](capturas/treino/analise-sono-390-escuro.png) · [820 claro](capturas/treino/analise-sono-820-claro.png) · [escuro](capturas/treino/analise-sono-820-escuro.png)
+- **Sem corridas parecidas para comparar** (`analise-primeira.html`; ação principal "Falar com a Dani"): [390 claro](capturas/treino/analise-primeira-390-claro.png) · [escuro](capturas/treino/analise-primeira-390-escuro.png) · [820 claro](capturas/treino/analise-primeira-820-claro.png) · [escuro](capturas/treino/analise-primeira-820-escuro.png)
+- **De onde vem um número da Polar (a fonte e a comparação)** (`pq-polar.html`; ação principal "Entendi"): [390 claro](capturas/treino/pq-polar-390-claro.png) · [escuro](capturas/treino/pq-polar-390-escuro.png) · [820 claro](capturas/treino/pq-polar-820-claro.png) · [escuro](capturas/treino/pq-polar-820-escuro.png)
+- **Por que 661 kcal: o Boora, a Polar e a regra** (`pq-gasto.html`; ação principal "Entendi"): [390 claro](capturas/treino/pq-gasto-390-claro.png) · [escuro](capturas/treino/pq-gasto-390-escuro.png) · [820 claro](capturas/treino/pq-gasto-820-claro.png) · [escuro](capturas/treino/pq-gasto-820-escuro.png)
+
+### T7. Histórico, T8. Exercício, T9. Plano e T10. Ciclo
+
+- **Histórico da Ana (fonte: Boora)** (`historico.html`; sem botão principal (escolher o esforço já salva)): [390 claro](capturas/treino/historico-390-claro.png) · [escuro](capturas/treino/historico-390-escuro.png) · [820 claro](capturas/treino/historico-820-claro.png) · [escuro](capturas/treino/historico-820-escuro.png)
+- **Histórico do Diego, com a fonte de cada treino** (`historico-polar.html`; sem botão principal (escolher o esforço já salva)): [390 claro](capturas/treino/historico-polar-390-claro.png) · [escuro](capturas/treino/historico-polar-390-escuro.png) · [820 claro](capturas/treino/historico-polar-820-claro.png) · [escuro](capturas/treino/historico-polar-820-escuro.png)
+- **Um treino do histórico** (`historico-sessao.html`; ação principal "Falar com a Dani"): [390 claro](capturas/treino/historico-sessao-390-claro.png) · [escuro](capturas/treino/historico-sessao-390-escuro.png) · [820 claro](capturas/treino/historico-sessao-820-claro.png) · [escuro](capturas/treino/historico-sessao-820-escuro.png)
+- **Exercício: o movimento, a região que carrega, as cargas e o recorde** (`exercicio.html`; ação principal "Ver como fazer"): [390 claro](capturas/treino/exercicio-390-claro.png) · [escuro](capturas/treino/exercicio-390-escuro.png) · [820 claro](capturas/treino/exercicio-820-claro.png) · [escuro](capturas/treino/exercicio-820-escuro.png)
+- **Como fazer** (`exercicio-como.html`; ação principal "Entendi"): [390 claro](capturas/treino/exercicio-como-390-claro.png) · [escuro](capturas/treino/exercicio-como-390-escuro.png) · [820 claro](capturas/treino/exercicio-como-820-claro.png) · [escuro](capturas/treino/exercicio-como-820-escuro.png)
+- **Plano da semana** (`plano.html`; ação principal "Pedir mudança à Dani"): [390 claro](capturas/treino/plano-390-claro.png) · [escuro](capturas/treino/plano-390-escuro.png) · [820 claro](capturas/treino/plano-820-claro.png) · [escuro](capturas/treino/plano-820-escuro.png)
+- **O ciclo: a semana leve pelo calendário e as séries por músculo** (`ciclo.html`; ação principal "Ver a próxima semana"): [390 claro](capturas/treino/ciclo-390-claro.png) · [escuro](capturas/treino/ciclo-390-escuro.png) · [820 claro](capturas/treino/ciclo-820-claro.png) · [escuro](capturas/treino/ciclo-820-escuro.png)
+- **A semana leve antes, pelos sinais (proposta)** (`ciclo-sinais.html`; ação principal "Ver a próxima semana"): [390 claro](capturas/treino/ciclo-sinais-390-claro.png) · [escuro](capturas/treino/ciclo-sinais-390-escuro.png) · [820 claro](capturas/treino/ciclo-sinais-820-claro.png) · [escuro](capturas/treino/ciclo-sinais-820-escuro.png)
+
+### De 14 a 17, lesão registrada e alerta
+
+- **A semana do Lucas** (`index-adolescente.html`; ação principal "Começar o treino de hoje"): [390 claro](capturas/treino/index-adolescente-390-claro.png) · [escuro](capturas/treino/index-adolescente-390-escuro.png) · [820 claro](capturas/treino/index-adolescente-820-claro.png) · [escuro](capturas/treino/index-adolescente-820-escuro.png)
+- **Treino do Lucas: técnica antes de carga, sem ir até a falha** (`hoje-adolescente.html`; ação principal "Começar"): [390 claro](capturas/treino/hoje-adolescente-390-claro.png) · [escuro](capturas/treino/hoje-adolescente-390-escuro.png) · [820 claro](capturas/treino/hoje-adolescente-820-claro.png) · [escuro](capturas/treino/hoje-adolescente-820-escuro.png)
+- **Série do Lucas** (`serie-adolescente.html`; ação principal "Feita"): [390 claro](capturas/treino/serie-adolescente-390-claro.png) · [escuro](capturas/treino/serie-adolescente-390-escuro.png) · [820 claro](capturas/treino/serie-adolescente-820-claro.png) · [escuro](capturas/treino/serie-adolescente-820-escuro.png)
+- **Longão do Lucas: no máximo 5% a mais (limite 14)** (`corrida-adolescente.html`; ação principal "Registrar como foi"): [390 claro](capturas/treino/corrida-adolescente-390-claro.png) · [escuro](capturas/treino/corrida-adolescente-390-escuro.png) · [820 claro](capturas/treino/corrida-adolescente-820-claro.png) · [escuro](capturas/treino/corrida-adolescente-820-escuro.png)
+- **Ciclo do Lucas: progressão mais lenta** (`ciclo-adolescente.html`; ação principal "Ver a próxima semana"): [390 claro](capturas/treino/ciclo-adolescente-390-claro.png) · [escuro](capturas/treino/ciclo-adolescente-390-escuro.png) · [820 claro](capturas/treino/ciclo-adolescente-820-claro.png) · [escuro](capturas/treino/ciclo-adolescente-820-escuro.png)
+- **Análise de 14 a 17: sem calorias** (`analise-adolescente.html`; ação principal "Falar com a Dani"): [390 claro](capturas/treino/analise-adolescente-390-claro.png) · [escuro](capturas/treino/analise-adolescente-390-escuro.png) · [820 claro](capturas/treino/analise-adolescente-820-claro.png) · [escuro](capturas/treino/analise-adolescente-820-escuro.png)
+- **Dor no joelho registrada: os exercícios do joelho saem** (`index-lesao.html`; ação principal "Começar o treino de hoje"): [390 claro](capturas/treino/index-lesao-390-claro.png) · [escuro](capturas/treino/index-lesao-390-escuro.png) · [820 claro](capturas/treino/index-lesao-820-claro.png) · [escuro](capturas/treino/index-lesao-820-escuro.png)
+- **Treino sem o joelho: a ponte de glúteo no lugar do agachamento** (`hoje-lesao.html`; ação principal "Começar"): [390 claro](capturas/treino/hoje-lesao-390-claro.png) · [escuro](capturas/treino/hoje-lesao-390-escuro.png) · [820 claro](capturas/treino/hoje-lesao-820-claro.png) · [escuro](capturas/treino/hoje-lesao-820-escuro.png)
+- **Treinos pausados pelo alerta de segurança** (`index-pausado.html`; ação principal "Já passei por um médico"): [390 claro](capturas/treino/index-pausado-390-claro.png) · [escuro](capturas/treino/index-pausado-390-escuro.png) · [820 claro](capturas/treino/index-pausado-820-claro.png) · [escuro](capturas/treino/index-pausado-820-escuro.png)
+
+### Vazio, carregando e erro
+
+- **A primeira semana** (`index-vazio.html`; ação principal "Começar o treino de hoje"): [390 claro](capturas/treino/index-vazio-390-claro.png) · [escuro](capturas/treino/index-vazio-390-escuro.png) · [820 claro](capturas/treino/index-vazio-820-claro.png) · [escuro](capturas/treino/index-vazio-820-escuro.png)
+- **Histórico vazio** (`historico-vazio.html`; ação principal "Começar o treino de hoje"): [390 claro](capturas/treino/historico-vazio-390-claro.png) · [escuro](capturas/treino/historico-vazio-390-escuro.png) · [820 claro](capturas/treino/historico-vazio-820-claro.png) · [escuro](capturas/treino/historico-vazio-820-escuro.png)
+- **Carregando** (`index-carregando.html`; ação principal "Começar o treino de hoje (desligado)"): [390 claro](capturas/treino/index-carregando-390-claro.png) · [escuro](capturas/treino/index-carregando-390-escuro.png) · [820 claro](capturas/treino/index-carregando-820-claro.png) · [escuro](capturas/treino/index-carregando-820-escuro.png)
+- **Montando a análise** (`analise-carregando.html`; ação principal "Falar com a Dani (desligado)"): [390 claro](capturas/treino/analise-carregando-390-claro.png) · [escuro](capturas/treino/analise-carregando-390-escuro.png) · [820 claro](capturas/treino/analise-carregando-820-claro.png) · [escuro](capturas/treino/analise-carregando-820-escuro.png)
+- **Sem internet: o treino de hoje está guardado no aparelho** (`index-erro.html`; ação principal "Começar o treino de hoje"): [390 claro](capturas/treino/index-erro-390-claro.png) · [escuro](capturas/treino/index-erro-390-escuro.png) · [820 claro](capturas/treino/index-erro-820-claro.png) · [escuro](capturas/treino/index-erro-820-escuro.png)
+- **Sem internet no meio do treino: as séries ficam guardadas** (`serie-sem-internet.html`; ação principal "Feita"): [390 claro](capturas/treino/serie-sem-internet-390-claro.png) · [escuro](capturas/treino/serie-sem-internet-390-escuro.png) · [820 claro](capturas/treino/serie-sem-internet-820-claro.png) · [escuro](capturas/treino/serie-sem-internet-820-escuro.png)
+
 ## Questões abertas para o Jean
 
-Nenhuma nesta seção: a Q-165 virou a DEC-072 e a Q-166 virou a DEC-073. O plano por equivalentes de exemplo foi
+Nenhuma na seção 4. Na seção 3: a Q-165 virou a DEC-072 e a Q-166 virou a DEC-073. O plano por equivalentes de exemplo foi
 corrigido para as trocas fecharem a proteína da refeição (DEC-074).
 
 Das seções anteriores: o texto completo do consentimento (passo 3) e o das autorizações do responsável (R3) são tarefa

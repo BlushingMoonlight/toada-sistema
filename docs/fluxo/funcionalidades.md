@@ -2,7 +2,7 @@
 
 A lista única de tudo o que o Boora faz (DEC-026), com a entrega de cada item. Escrita em 19/11/2026, a partir do
 esqueleto completo (DEC-010). Os relógios (seção 17) entraram em 20/11/2026 (DEC-080 a DEC-088). Atualizado em 20/11/2026 (frente profissional): itens novos e mudados com as DEC-051 a
-DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação dos itens 3, 4 e 15 que ganharam tela. Sem visual (ver [LEIA-ME.md](LEIA-ME.md)).
+DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação dos itens 3, 4 e 15 que ganharam tela; e em 21/11/2026 (Fase 2, Treino), a dos itens 5, 6, 7 e 17 que ganharam tela. Sem visual (ver [LEIA-ME.md](LEIA-ME.md)).
 
 - **Quando muda:** todo PR que acrescenta, tira ou muda uma funcionalidade atualiza esta lista no mesmo PR (DEC-026).
   Um número que sai fica riscado e não é reaproveitado.
@@ -88,35 +88,35 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 
 | # | Funcionalidade | O que faz | Onde | Quem | Entrega | Situação | DEC |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 5.01 | Plano de musculação | Divisão, exercícios, séries, cargas; a IA monta dentro de regras fixas, pelos protocolos aprovados e pelo lugar onde a pessoa treina | T, T9; workflow 40 | pessoa, adolescente | 2 | desenhado | DEC-053, DEC-061 |
-| 5.02 | Treino de hoje | A lista e "como você está?"; versão mais leve se preciso | T2 | pessoa, adolescente | 2 | desenhado | — |
-| 5.03 | Treino em andamento | "Feita" com a carga sugerida; descanso; trocar exercício; "Senti dor" | T3; workflow 41 | pessoa, adolescente | 2 | desenhado | — |
-| 5.04 | Fim do treino | Resumo, recordes, "como foi?" | T4 | pessoa, adolescente | 2 | desenhado | — |
-| 5.05 | Histórico e exercício | Sessões passadas; como fazer; cargas de cada exercício | T7, T8 | pessoa, adolescente | 2 | desenhado | — |
-| 5.06 | Progressão mais lenta de 14 a 17 | Sem teste de carga máxima nem série até a falha | motor.md, peça 5 | adolescente | 2 | desenhado | DEC-012 |
-| 5.07 | O ciclo do treino | A fase, a semana do ciclo, a próxima semana leve, a data da troca e as séries por músculo na semana contra a faixa | T10; workflow 44 | pessoa, adolescente | 2 | desenhado | DEC-059, DEC-063 |
-| 5.08 | Semana leve (deload) | Pelo calendário e pelos sinais (os dois) | T10, motor.md; workflow 44 | pessoa, adolescente | 2 | desenhado | DEC-059 |
-| 5.09 | Catálogo com padrão de movimento e região | Cada exercício com o padrão de movimento e a região que carrega; publicado de `conhecimento/` | T8; workflow 04 | rotina | 2 | desenhado | DEC-059 |
+| 5.01 | Plano de musculação | Divisão, exercícios, séries, cargas; a IA monta dentro de regras fixas, pelos protocolos aprovados e pelo lugar onde a pessoa treina | T, T9; workflow 40 | pessoa, adolescente | 2 | desenhado na Fase 2 | DEC-053, DEC-061 |
+| 5.02 | Treino de hoje | A lista e "como você está?"; versão mais leve se preciso | T2 | pessoa, adolescente | 2 | desenhado na Fase 2 | — |
+| 5.03 | Treino em andamento | "Feita" com a carga sugerida; descanso; trocar exercício; "Senti dor" | T3; workflow 41 | pessoa, adolescente | 2 | desenhado na Fase 2 | — |
+| 5.04 | Fim do treino | Resumo, recordes, "como foi?" | T4 | pessoa, adolescente | 2 | desenhado na Fase 2 | — |
+| 5.05 | Histórico e exercício | Sessões passadas; como fazer; cargas de cada exercício | T7, T8 | pessoa, adolescente | 2 | desenhado na Fase 2 | — |
+| 5.06 | Progressão mais lenta de 14 a 17 | Sem teste de carga máxima nem série até a falha | motor.md, peça 5 | adolescente | 2 | desenhado na Fase 2 | DEC-012 |
+| 5.07 | O ciclo do treino | A fase, a semana do ciclo, a próxima semana leve, a data da troca e as séries por músculo na semana contra a faixa | T10; workflow 44 | pessoa, adolescente | 2 | desenhado na Fase 2 | DEC-059, DEC-063 |
+| 5.08 | Semana leve (deload) | Pelo calendário e pelos sinais (os dois) | T10, motor.md; workflow 44 | pessoa, adolescente | 2 | desenhado na Fase 2 | DEC-059 |
+| 5.09 | Catálogo com padrão de movimento e região | Cada exercício com o padrão de movimento e a região que carrega; publicado de `conhecimento/` | T8; workflow 04 | rotina | 2 | desenhado na Fase 2 | DEC-059 |
 
 ## 6. Corrida e caminhada
 
 | # | Funcionalidade | O que faz | Onde | Quem | Entrega | Situação | DEC |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 6.01 | Plano de corrida | Sessões da semana; nenhum treino muito maior que o mais longo dos últimos 30 dias; começa do maior treino recente; até 21 km (maratona e ultra só no Modo profissional, 15.12) | T, T5; workflow 40 | pessoa, adolescente | 3 | desenhado | DEC-059, DEC-061 |
-| 6.02 | Preparo do dia | Comida, água e sal (se cabe) antes de um treino longo | T5 | pessoa, adolescente | 3 | desenhado | — |
-| 6.03 | Registrar como foi | Distância, tempo, esforço; sem GPS | T6; workflow 42 | pessoa, adolescente | 3 | desenhado | DEC-027 |
-| 6.04 | Importar | Da Polar (entrega 3) e da Zepp (entrega 6); os dados só para a própria pessoa; ver a seção 17 | T6, T11, V9; workflows 43, 45 a 49 | pessoa, adolescente | 3 (Zepp, 6) | desenhado | DEC-075 a DEC-088 |
-| 6.05 | Zonas pela fala e pelo esforço | As zonas pela fala e pelo esforço percebido; a frequência cardíaca por fórmula é opcional, com aviso | T5, PQ; workflow 40 | pessoa, adolescente | 3 | desenhado | DEC-059 |
-| 6.06 | Longão de 14 a 17 | O treino longo sobe no máximo 5% por vez | motor.md; workflow 40 | adolescente | 3 | desenhado | DEC-059 |
-| 6.07 | Teste de campo | Oferta única e opcional depois de 2 semanas: correr ou caminhar 12 minutos em ritmo confortável; só 18 ou mais e sem triagem positiva | entrada, "Aos poucos"; T5 | pessoa | 2 | desenhado | DEC-060 |
+| 6.01 | Plano de corrida | Sessões da semana; nenhum treino muito maior que o mais longo dos últimos 30 dias; começa do maior treino recente; até 21 km (maratona e ultra só no Modo profissional, 15.12) | T, T5; workflow 40 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-059, DEC-061 |
+| 6.02 | Preparo do dia | Comida, água e sal (se cabe) antes de um treino longo | T5 | pessoa, adolescente | 3 | desenhado na Fase 2 | — |
+| 6.03 | Registrar como foi | Distância, tempo, esforço; sem GPS | T6; workflow 42 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-027 |
+| 6.04 | Importar | Da Polar (entrega 3) e da Zepp (entrega 6); os dados só para a própria pessoa; ver a seção 17 | T6, T11, V9; workflows 43, 45 a 49 | pessoa, adolescente | 3 (Zepp, 6) | desenhado na Fase 2 | DEC-075 a DEC-088 |
+| 6.05 | Zonas pela fala e pelo esforço | As zonas pela fala e pelo esforço percebido; a frequência cardíaca por fórmula é opcional, com aviso | T5, PQ; workflow 40 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-059 |
+| 6.06 | Longão de 14 a 17 | O treino longo sobe no máximo 5% por vez | motor.md; workflow 40 | adolescente | 3 | desenhado na Fase 2 | DEC-059 |
+| 6.07 | Teste de campo | Oferta única e opcional depois de 2 semanas: correr ou caminhar 12 minutos em ritmo confortável; só 18 ou mais e sem triagem positiva | entrada, "Aos poucos"; T5 | pessoa | 2 | desenhado na Fase 2 | DEC-060 |
 
 ## 7. Bike
 
 | # | Funcionalidade | O que faz | Onde | Quem | Entrega | Situação | DEC |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 7.01 | Plano de bike | Sessões da semana: tipo, tempo, intensidade; começa do maior treino recente | T, T5; workflow 40 | pessoa, adolescente | 3 | desenhado | DEC-061 |
-| 7.02 | Registrar o pedal | Rua, estrada, trilha, ergométrica, aula; distância, tempo, esforço | T6; workflow 42 | pessoa, adolescente | 3 | desenhado | — |
-| 7.03 | Importar | Da Polar (entrega 3) e da Zepp (entrega 6), com a potência na bike; ver a seção 17 | T6, T11, V9; workflows 43, 45 a 49 | pessoa, adolescente | 3 (Zepp, 6) | desenhado | DEC-075 a DEC-088 |
+| 7.01 | Plano de bike | Sessões da semana: tipo, tempo, intensidade; começa do maior treino recente | T, T5; workflow 40 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-061 |
+| 7.02 | Registrar o pedal | Rua, estrada, trilha, ergométrica, aula; distância, tempo, esforço | T6; workflow 42 | pessoa, adolescente | 3 | desenhado na Fase 2 | — |
+| 7.03 | Importar | Da Polar (entrega 3) e da Zepp (entrega 6), com a potência na bike; ver a seção 17 | T6, T11, V9; workflows 43, 45 a 49 | pessoa, adolescente | 3 (Zepp, 6) | desenhado na Fase 2 | DEC-075 a DEC-088 |
 
 ## 8. Evolução
 
@@ -254,11 +254,11 @@ Zepp, desenhada igual, entra na 6, a última (DEC-084).
 | 17.03 | Consentimento de cada relógio | Lista todos os dados que entram, para quê, a fonte e a OpenAI como destino; um botão só | V9a; workflows 12 e 43 | pessoa, adolescente | 3 | desenhado | DEC-086 |
 | 17.04 | Adolescente conecta sozinho | De 14 a 17, sem autorização do responsável; vê pelas regras do modo adolescente | V9a | adolescente | 3 | desenhado | DEC-083 |
 | 17.05 | Desconectar | Revoga no fabricante, apaga o token na hora e deixa escolher entre manter ou apagar os dados importados | V9b; workflow 43 | pessoa, adolescente | 3 | desenhado | DEC-086 |
-| 17.06 | A fonte em todo dado | "Polar" ou "Zepp" ao lado de todo número que veio do relógio, no PQ e na fala da Dani (acordo da API da Polar) | todas as telas; dados.md (`fonte`) | pessoa, adolescente | 3 | desenhado | DEC-085 |
-| 17.07 | Treino importado | Treino, amostras, zonas, voltas, rota e arquivos FIT, TCX e GPX chegam sozinhos pelo webhook | T6, T7; workflows 45 e 46 | pessoa, adolescente | 3 | desenhado | DEC-082 |
-| 17.08 | Juntar treinos repetidos | O digitado e o importado (ou de dois relógios) viram um registro só; na dúvida, a Dani pergunta | T6; workflow 47; motor.md, peça 15 | pessoa, adolescente | 3 | desenhado | DEC-087 |
-| 17.09 | Gasto com os dois números | O do Boora (com os dados reais) e o do relógio, com a fonte; combinados pela regra do protocolo; de 14 a 17, nenhum | T11; workflow 47; motor.md, peça 16 | pessoa | 3 | desenhado | DEC-081 |
-| 17.10 | Análise da sessão | Compara com as sessões parecidas e diz o que mudou acima da menor mudança que importa, com o que explica | T11; workflow 48; ia.md, seção 10 | pessoa, adolescente | 3 | desenhado | DEC-088 |
+| 17.06 | A fonte em todo dado | "Polar" ou "Zepp" ao lado de todo número que veio do relógio, no PQ e na fala da Dani (acordo da API da Polar) | todas as telas; dados.md (`fonte`) | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-085 |
+| 17.07 | Treino importado | Treino, amostras, zonas, voltas, rota e arquivos FIT, TCX e GPX chegam sozinhos pelo webhook | T6, T7; workflows 45 e 46 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-082 |
+| 17.08 | Juntar treinos repetidos | O digitado e o importado (ou de dois relógios) viram um registro só; na dúvida, a Dani pergunta | T6; workflow 47; motor.md, peça 15 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-087 |
+| 17.09 | Gasto com os dois números | O do Boora (com os dados reais) e o do relógio, com a fonte; combinados pela regra do protocolo; de 14 a 17, nenhum | T11; workflow 47; motor.md, peça 16 | pessoa | 3 | desenhado na Fase 2 | DEC-081 |
+| 17.10 | Análise da sessão | Compara com as sessões parecidas e diz o que mudou acima da menor mudança que importa, com o que explica | T11; workflow 48; ia.md, seção 10 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-088 |
 | 17.11 | Evolução da corrida e da bike | FC no mesmo ritmo, cadência, passada, potência, Running Index e VO2 máx como tendência | E4; workflow 62 | pessoa, adolescente | 4 | desenhado | DEC-088 |
 | 17.12 | Sono, recuperação e o dia | Sono (com as fases e a nota), VFC, FC de repouso, respiração, Nightly Recharge, "bateria do corpo", passos, FC de 24 h, SleepWise, estresse | H, P; workflows 45, 46 e 49 | pessoa, adolescente | 3 | desenhado | DEC-082 |
 | 17.13 | A Dani cruza os dados | As associações de cada dado, com a confiança, sempre sem diagnosticar | P, T11; ia.md, seção 11 | pessoa, adolescente | 3 | desenhado | DEC-082 |
