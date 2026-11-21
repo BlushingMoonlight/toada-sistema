@@ -16,18 +16,7 @@ Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas qu
 
 ## Em aberto
 
-Da frente das integrações com relógios (`pesquisa/integracoes-relogios.md`):
-
-- **Q-167** As calorias do relógio erram 20% ou mais: o motor segue pelo MET e mostra o número do relógio só como
-  referência (muda `motor.md`, `necessidades.md` e `energia-disponivel.md`)?
-- **Q-168** Os dados sem uso no Boora não entram (ECG, SpO2, temperatura, SleepWise, FC de 24 h, respiração, zonas de
-  atividade, fases e nota do sono como dado)?
-- **Q-169** A parceria da Zepp: com o CNPJ (DEC-075), mesmo com um projeto aberto aceito como parceiro? E quando pedir?
-- **Q-170** Tarefa jurídica: o acordo da Polar exige permissão explícita para mandar dados a "fontes externas" (a
-  OpenAI). Basta o consentimento de conexão dizer isso? (Lei da Finlândia; a Polar pode cortar o acesso.)
-- **Q-171** De 14 a 17: o responsável autoriza a conexão do relógio?
-- **Q-172** Em que entrega entram a Polar e a Zepp (hoje, entrega 5)?
-- **Q-173** Tarefa do Jean: a licença Embed do n8n para guardar os tokens das pessoas (`license@n8n.io`).
+**Nenhuma.** As Q-167 a Q-173 foram respondidas (DEC-080 a DEC-084); a Q-170 e a Q-173 viraram tarefas jurídicas.
 
 ## Tarefas fora do esqueleto (DEC-031)
 
@@ -43,6 +32,10 @@ Não mudam o fluxo; são coisas a fazer.
   cada mudança e uma vez por ano (DEC-058).
 - **Q-153** A revisão da lista de valores críticos dos exames por um médico (patologista clínico ou clínico), junto com
   o CRN e o CREF (DEC-058, DEC-065).
+- **Criar o cliente na Polar AccessLink** (`admin.polaraccesslink.com`, com a conta Polar Flow do Boora) antes da
+  entrega 3, aceitando o acordo da API (DEC-080, DEC-084).
+- **Pedir a parceria da Zepp com o CNPJ** (`dev.huami.com`) na entrega 6, a última (DEC-080, DEC-084). Levar as
+  perguntas da seção 2.6 de `pesquisa/integracoes-relogios.md`.
 - **Q-152** Pedir à PAR-Q+ Collaboration a licença para usar a PAR-Q+ brasileira no app (os termos pedem autorização
   por escrito, e pode haver taxa). Com ela, a triagem passa para a PAR-Q+ (DEC-061).
 
@@ -59,6 +52,11 @@ Não mudam o fluxo; são coisas a fazer.
 - **Q-018** A vigência da Res. CFN 856/2026 e o PL 2338/2023.
 - **Q-011** O pedido da marca no INPI (pessoa física ou CNPJ; com ou sem agente), e a busca de "Dani" (o nome da IA,
   DEC-041) nas classes 9, 41 e 44.
+- **Q-170** Confirmar se o consentimento de conexão do relógio (DEC-086), que cita a OpenAI como destino, cumpre o
+  acordo da API da Polar (seção 3.1.1: nada a "fontes externas" sem permissão explícita; lei da Finlândia; a Polar pode
+  cortar o acesso a qualquer momento).
+- **Q-173** A licença do n8n: guardar os tokens OAuth das pessoas pode exigir a licença Embed. Perguntar a
+  `license@n8n.io` antes da entrega 3.
 - As cláusulas-padrão da ANPD com a OpenAI (DEC-016) e com o Asaas, se for o caso.
 - **Q-156** O instrumento para mandar as linhas do exame de sangue à OpenAI (fora do Brasil) e o pedido de retenção
   zero (DEC-065).
@@ -128,3 +126,8 @@ Não mudam o fluxo; são coisas a fazer.
 | Q-157 a Q-164 As respostas do encaixe | DEC-068 |
 | Q-165 O consentimento da primeira foto | DEC-072 |
 | Q-166 O botão das Ideias de refeição | DEC-073 |
+| Q-167 As calorias do treino | DEC-081 |
+| Q-168 Os dados do relógio | DEC-082 |
+| Q-169 e Q-172 As entregas da Polar e da Zepp | DEC-084 |
+| Q-171 O adolescente conecta o relógio | DEC-083 |
+| Q-170 e Q-173 | Tarefas jurídicas (DEC-080) |
