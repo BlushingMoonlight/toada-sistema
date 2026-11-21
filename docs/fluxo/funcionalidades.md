@@ -2,7 +2,7 @@
 
 A lista única de tudo o que o Boora faz (DEC-026), com a entrega de cada item. Escrita em 19/11/2026, a partir do
 esqueleto completo (DEC-010). Os relógios (seção 17) entraram em 20/11/2026 (DEC-080 a DEC-088). Atualizado em 20/11/2026 (frente profissional): itens novos e mudados com as DEC-051 a
-DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação dos itens 3, 4 e 15 que ganharam tela; e em 21/11/2026 (Fase 2, Treino), a dos itens 5, 6, 7 e 17 que ganharam tela. Sem visual (ver [LEIA-ME.md](LEIA-ME.md)).
+DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação dos itens 3, 4 e 15 que ganharam tela; e em 21/11/2026 (Fase 2, Treino), a dos itens 5, 6, 7 e 17 que ganharam tela; e em 21/11/2026 (Fase 2, Evolução), a dos itens 8, 16 e 17.11. Sem visual (ver [LEIA-ME.md](LEIA-ME.md)).
 
 - **Quando muda:** todo PR que acrescenta, tira ou muda uma funcionalidade atualiza esta lista no mesmo PR (DEC-026).
   Um número que sai fica riscado e não é reaproveitado.
@@ -122,19 +122,19 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 
 | # | Funcionalidade | O que faz | Onde | Quem | Entrega | Situação | DEC |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 8.01 | Peso pela tendência | O peso do dia em segundo plano | E, E2; workflow 60 | pessoa, adolescente | 4 | desenhado | DEC-027 |
-| 8.02 | Cintura e gordura estimada | A cintura no ponto médio entre a última costela e o topo do osso do quadril; gordura pela fórmula da Marinha, nunca por foto; as outras medidas foram para E6 (16.01) | E2; workflow 60 | pessoa | 4 | desenhado | DEC-029, DEC-066 |
-| 8.03 | Constância semanal | Dias com treino na semana e no mês, sem contar dias seguidos | E | pessoa, adolescente | 4 | desenhado | DEC-027 |
-| 8.04 | Força, corrida e bike | Recordes, cargas, volume por semana; o maior treino dos últimos 30 dias | E3, E4 | pessoa, adolescente | 4 | desenhado | DEC-063 |
-| 8.05 | Resumo da semana | Domingo às 19h: o que andou, o que travou, o que muda | E, E5; workflow 61 | pessoa, adolescente | 4 | desenhado | DEC-028 |
+| 8.01 | Peso pela tendência | O peso do dia em segundo plano | E, E2; workflow 60 | pessoa, adolescente | 4 | desenhado na Fase 2 | DEC-027 |
+| 8.02 | Cintura e gordura estimada | A cintura no ponto médio entre a última costela e o topo do osso do quadril; gordura pela fórmula da Marinha, nunca por foto; as outras medidas foram para E6 (16.01) | E2; workflow 60 | pessoa | 4 | desenhado na Fase 2 | DEC-029, DEC-066 |
+| 8.03 | Constância semanal | Dias com treino na semana e no mês, sem contar dias seguidos | E | pessoa, adolescente | 4 | desenhado na Fase 2 | DEC-027 |
+| 8.04 | Força, corrida e bike | Recordes, cargas, volume por semana; o maior treino dos últimos 30 dias | E3, E4 | pessoa, adolescente | 4 | desenhado na Fase 2 | DEC-063 |
+| 8.05 | Resumo da semana | Domingo às 19h: o que andou, o que travou, o que muda | E, E5; workflow 61 | pessoa, adolescente | 4 | desenhado na Fase 2 | DEC-028 |
 | 8.06 | Ajuste da semana | Gasto real pelo peso depois de 3 semanas, até 150 kcal por semana, sem os dias incompletos; vira proposta | motor.md, peça 7; workflow 61 | rotina | 4 | desenhado | DEC-029, DEC-062 |
 | 8.07 | Ciclo menstrual | Opcional, para todas; explica disposição e o sobe e desce do peso; de 14 a 17, nunca ligado a meta | V6, H | pessoa, adolescente | 4 | desenhado | DEC-021 |
-| 8.08 | Cintura no ponto médio | A cintura é medida desde o começo no ponto da faixa do NICE; o umbigo vira `abdomen`; quem mediu no umbigo começa uma série nova | V2, E2 | pessoa | 1 | desenhado | DEC-066 |
-| 8.09 | Cintura pela altura | A cintura dividida pela altura, com a faixa e o aviso | E2, PQ; workflow 60 | pessoa | 4 | desenhado | DEC-063 |
-| 8.10 | Carga da semana | A carga de cada sessão (esforço × minutos) de todas as modalidades, somada na semana e comparada com as 4 semanas anteriores | E4; workflow 44 | pessoa, adolescente | 4 | desenhado | DEC-063 |
-| 8.11 | Retorno do mês | O começo e o fim do mês (medidas, força, corrida, constância), o que foi difícil e o que muda, com "Aplicar" a proposta do mês | E8; workflow 66 | pessoa, adolescente | 4 | desenhado | DEC-063 |
-| 8.12 | Relatório para o profissional | A pessoa escolhe o que entra e baixa, para levar ao nutricionista, ao médico ou ao profissional de educação física | E8; workflow 66 | pessoa | 4 | desenhado | DEC-063 |
-| 8.13 | Testes repetidos | Flexões, prancha, caminhada de 1 km e cintura, a cada 4 semanas, opcionais, com a comparação; só 18 ou mais | E9; workflow 64 | pessoa | 4 | desenhado | DEC-063 |
+| 8.08 | Cintura no ponto médio | A cintura é medida desde o começo no ponto da faixa do NICE; o umbigo vira `abdomen`; quem mediu no umbigo começa uma série nova | V2, E2 | pessoa | 1 | desenhado na Fase 2 | DEC-066 |
+| 8.09 | Cintura pela altura | A cintura dividida pela altura, com a faixa e o aviso | E2, PQ; workflow 60 | pessoa | 4 | desenhado na Fase 2 | DEC-063 |
+| 8.10 | Carga da semana | A carga de cada sessão (esforço × minutos) de todas as modalidades, somada na semana e comparada com as 4 semanas anteriores | E4; workflow 44 | pessoa, adolescente | 4 | desenhado na Fase 2 | DEC-063 |
+| 8.11 | Retorno do mês | O começo e o fim do mês (medidas, força, corrida, constância), o que foi difícil e o que muda, com "Aplicar" a proposta do mês | E8; workflow 66 | pessoa, adolescente | 4 | desenhado na Fase 2 | DEC-063 |
+| 8.12 | Relatório para o profissional | A pessoa escolhe o que entra e baixa, para levar ao nutricionista, ao médico ou ao profissional de educação física | E8; workflow 66 | pessoa | 4 | desenhado na Fase 2 | DEC-063 |
+| 8.13 | Testes repetidos | Flexões, prancha, caminhada de 1 km e cintura, a cada 4 semanas, opcionais, com a comparação; só 18 ou mais | E9; workflow 64 | pessoa | 4 | desenhado na Fase 2 | DEC-063 |
 
 ## 9. Avisos
 
@@ -234,12 +234,12 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 
 | # | Funcionalidade | O que faz | Onde | Quem | Entrega | Situação | DEC |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 16.01 | Medidas do corpo | As medidas que a pessoa escolhe (cintura sugerida a todos de 18 ou mais; abdômen, quadril, pescoço, tórax, braço, antebraço, coxa e panturrilha disponíveis), com o guia de como medir e o lado guardado; "mudou" só acima de 2 cm na tendência de 3 medidas; de 14 a 17, só a altura | E6; workflow 64 | pessoa, adolescente | 4 | desenhado | DEC-066 |
-| 16.02 | Bioimpedância pela foto | "Importar relatório": a pessoa confere cada número e salva; a foto é apagada; sem idade metabólica, tipo físico nem escore; só 18 ou mais | E6, E6a; workflow 64 | pessoa | 4 | desenhado | DEC-066 |
-| 16.03 | Dobras como resultado | Fora do Modo profissional, só o resultado, como gordura informada | E6; workflow 64 | pessoa | 4 | desenhado | DEC-066 |
-| 16.04 | Enviar exame | Só por iniciativa da pessoa (a Dani nunca pede); o laudo é lido, a pessoa confere cada valor e salva, e o arquivo é apagado | E7, E7a; workflow 65 | pessoa | 4 | desenhado | DEC-065 |
-| 16.05 | Exames por marcador | A linha do tempo de cada marcador com a faixa do laudo e o texto fixo (o que mede, o que mexe nele, o profissional), sem "você tem"; o exame e o diário lado a lado, sem sugestão; testosterona e estradiol sem faixa nem texto | E7, E7b; workflows 36 e 65 | pessoa | 4 | desenhado | DEC-064, DEC-065 |
-| 16.06 | Valor crítico e fora da faixa | Valor crítico confirmado: mensagem fixa, médico na hora e pausa das metas até a pessoa dizer que foi atendida; fora da faixa sem ser crítico: mostra e indica o profissional, e com TFG, glicemia ou HbA1c pergunta de novo as condições e tira o déficit | E7; workflows 21 e 65 | pessoa | 4 | desenhado | DEC-065 |
+| 16.01 | Medidas do corpo | As medidas que a pessoa escolhe (cintura sugerida a todos de 18 ou mais; abdômen, quadril, pescoço, tórax, braço, antebraço, coxa e panturrilha disponíveis), com o guia de como medir e o lado guardado; "mudou" só acima de 2 cm na tendência de 3 medidas; de 14 a 17, só a altura | E6; workflow 64 | pessoa, adolescente | 4 | desenhado na Fase 2 | DEC-066 |
+| 16.02 | Bioimpedância pela foto | "Importar relatório": a pessoa confere cada número e salva; a foto é apagada; sem idade metabólica, tipo físico nem escore; só 18 ou mais | E6, E6a; workflow 64 | pessoa | 4 | desenhado na Fase 2 | DEC-066 |
+| 16.03 | Dobras como resultado | Fora do Modo profissional, só o resultado, como gordura informada | E6; workflow 64 | pessoa | 4 | desenhado na Fase 2 | DEC-066 |
+| 16.04 | Enviar exame | Só por iniciativa da pessoa (a Dani nunca pede); o laudo é lido, a pessoa confere cada valor e salva, e o arquivo é apagado | E7, E7a; workflow 65 | pessoa | 4 | desenhado na Fase 2 | DEC-065 |
+| 16.05 | Exames por marcador | A linha do tempo de cada marcador com a faixa do laudo e o texto fixo (o que mede, o que mexe nele, o profissional), sem "você tem"; o exame e o diário lado a lado, sem sugestão; testosterona e estradiol sem faixa nem texto | E7, E7b; workflows 36 e 65 | pessoa | 4 | desenhado na Fase 2 | DEC-064, DEC-065 |
+| 16.06 | Valor crítico e fora da faixa | Valor crítico confirmado: mensagem fixa, médico na hora e pausa das metas até a pessoa dizer que foi atendida; fora da faixa sem ser crítico: mostra e indica o profissional, e com TFG, glicemia ou HbA1c pergunta de novo as condições e tira o déficit | E7; workflows 21 e 65 | pessoa | 4 | desenhado na Fase 2 | DEC-065 |
 | 16.07 | Exame de 14 a 17 pelo responsável | Só o responsável envia, com indicação ao pediatra ou hebiatra, sem hormônios; a Dani não lê; fora da primeira entrega dessa faixa | R, R7, V12; workflow 65 | responsável, adolescente | 4 | desenhado | DEC-064, DEC-065 |
 
 ## 17. Relógios (Polar e Zepp)
@@ -259,7 +259,7 @@ Zepp, desenhada igual, entra na 6, a última (DEC-084).
 | 17.08 | Juntar treinos repetidos | O digitado e o importado (ou de dois relógios) viram um registro só; na dúvida, a Dani pergunta | T6; workflow 47; motor.md, peça 15 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-087 |
 | 17.09 | Gasto com os dois números | O do Boora (com os dados reais) e o do relógio, com a fonte; combinados pela regra do protocolo; de 14 a 17, nenhum | T11; workflow 47; motor.md, peça 16 | pessoa | 3 | desenhado na Fase 2 | DEC-081 |
 | 17.10 | Análise da sessão | Compara com as sessões parecidas e diz o que mudou acima da menor mudança que importa, com o que explica | T11; workflow 48; ia.md, seção 10 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-088 |
-| 17.11 | Evolução da corrida e da bike | FC no mesmo ritmo, cadência, passada, potência, Running Index e VO2 máx como tendência | E4; workflow 62 | pessoa, adolescente | 4 | desenhado | DEC-088 |
+| 17.11 | Evolução da corrida e da bike | FC no mesmo ritmo, cadência, passada, potência, Running Index e VO2 máx como tendência | E4; workflow 62 | pessoa, adolescente | 4 | desenhado na Fase 2 | DEC-088 |
 | 17.12 | Sono, recuperação e o dia | Sono (com as fases e a nota), VFC, FC de repouso, respiração, Nightly Recharge, "bateria do corpo", passos, FC de 24 h, SleepWise, estresse | H, P; workflows 45, 46 e 49 | pessoa, adolescente | 3 | desenhado | DEC-082 |
 | 17.13 | A Dani cruza os dados | As associações de cada dado, com a confiança, sempre sem diagnosticar | P, T11; ia.md, seção 11 | pessoa, adolescente | 3 | desenhado | DEC-082 |
 | 17.14 | SpO2, ECG e temperatura | Entram e ficam para a pessoa; o Boora não lê o traçado do ECG nem classifica o ritmo | V9b; workflow 49 | pessoa, adolescente | 3 | desenhado | DEC-082 |
