@@ -560,8 +560,11 @@ marcos; os atalhos para Medidas, Exames e Testes. A ação principal é "Registr
 | Retorno do mês, com o relatório | 2 para ver e aplicar; 6 com o relatório | jornada 19 |
 | Testes | 2 para ver; +2 para fazer um | arvore.md (E9) |
 
-**Limites do protótipo:** a Evolução do Diego (com a Polar) abre pelo mapa, e o E4 dele leva à última análise da
-sessão; o R7 (o responsável envia o exame) é da seção 6. Escolher um arquivo e o "Mudar" de um número não abrem nada.
+**Limites do protótipo:** escolher um arquivo e o "Mudar" de um número não abrem nada. As duas pendências desta seção
+estão em "Pendências para fechar a Fase 2", no fim.
+
+**O "hoje" (revisão do #78):** a Evolução se passa no mesmo dia do Hoje da Ana, quinta, 19/11 (antes, domingo, 22/11),
+para nenhum registro parecer do futuro ao ir de uma seção para a outra; o resumo mais novo é o da semana até 15/11.
 
 ### E. Evolução
 
@@ -649,6 +652,23 @@ sessão; o R7 (o responsável envia o exame) é da seção 6. Escolher um arquiv
 - **Lendo o laudo** (`exames-carregando.html`; ação principal "Confere (desligado)"): [390 claro](capturas/evolucao/exames-carregando-390-claro.png) · [escuro](capturas/evolucao/exames-carregando-390-escuro.png) · [820 claro](capturas/evolucao/exames-carregando-820-claro.png) · [escuro](capturas/evolucao/exames-carregando-820-escuro.png)
 - **Sem internet: o peso fica guardado** (`index-erro.html`; ação principal "Registrar peso"): [390 claro](capturas/evolucao/index-erro-390-claro.png) · [escuro](capturas/evolucao/index-erro-390-escuro.png) · [820 claro](capturas/evolucao/index-erro-820-claro.png) · [escuro](capturas/evolucao/index-erro-820-escuro.png)
 - **Não deu para ler o arquivo** (`exames-erro.html`; ação principal "Tentar de novo"): [390 claro](capturas/evolucao/exames-erro-390-claro.png) · [escuro](capturas/evolucao/exames-erro-390-escuro.png) · [820 claro](capturas/evolucao/exames-erro-820-claro.png) · [escuro](capturas/evolucao/exames-erro-820-escuro.png)
+
+## O "hoje" de cada tela (revisão do #78)
+
+Cada tela do protótipo declara o dia em que se passa (`<html data-hoje="AAAA-MM-DD">`), e o mapa mostra esse dia no
+começo de cada seção. O `verificar_design.mjs` bloqueia uma tela sem o seu "hoje" e uma data de registro depois dele;
+um plano futuro (a próxima semana leve, a troca do treino) leva `data-futuro` e fica liberado. Datas de outro ano
+mostram o ano ("Quarta, 12 de novembro de 2025"), pelo `boora.js` e pela regra de [voz.md](voz.md). Hoje, todas as
+seções se passam em quinta, 19/11/2026.
+
+## Pendências para fechar a Fase 2
+
+A etapa 10 só fecha com esta lista vazia.
+
+| Pendência | De onde veio | Onde entra |
+| --- | --- | --- |
+| A Evolução do Diego (corrida e bike com a Polar) só abre pelo mapa: falta a Evolução dele levar a ela, a 2 toques, como na árvore (E4) | Revisão do #78 | Etapa 8 ou fechamento |
+| O envio do exame pelo responsável (R7) | Revisão do #78 | Seção 6 (etapa 8) |
 
 ## Questões abertas para o Jean
 
