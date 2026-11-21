@@ -952,7 +952,7 @@ data-estado="normal">`). O que ele confere, e o resultado:
 | Jornadas | 29 caminhos das 24 jornadas, clicados no Playwright, com a conta de toques igual à do resumo de jornadas.md | Todas batem (depois das correções abaixo) |
 | Funcionalidades | Os 163 itens "desenhado na Fase 2", com a coluna nova "Tela" citando telas que existem | Todos |
 | Textos | Os títulos e os botões principais contra o dicionário de voz.md (6.1 a 6.3); toda tela com a sua linha | Todos |
-| Personas | 20 fatos de cenarios.md (metas, peso, medidas, treinos, datas, valores) em 340 telas | Todos |
+| Personas | 20 fatos de cenarios.md (metas, peso, medidas, treinos, datas, valores) em 339 telas | Todos |
 | Links | Cerca de 10.600 links, arquivos e ícones | Nenhum quebrado |
 | Design | O `verificar_design.mjs` completo, em 390, 820 e 1024 px | Passa |
 
