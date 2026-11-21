@@ -610,6 +610,10 @@ poucos", com "Prefiro não dizer". De 14 a 17, a história de peso e de emagreci
 
 ## Questões abertas para o Jean
 
+> **Fechamento da Fase 2 (21/11/2026):** todas as questões abaixo já foram respondidas (a decisão de cada uma está na
+> tabela "Respondidas" de [questoes-abertas.md](../questoes-abertas.md)) ou viraram tarefas do Jean. Ficam aqui como
+> registro da pesquisa.
+
 1. **Q-081 Gestação e lactação.** Hoje o motor usa "o gasto estimado" para quem está grávida ou amamentando. As referências
    pedem mais (cerca de +340 a +452 kcal no 2º e 3º trimestres; +330 kcal na amamentação, pela regra antiga). Opções:
    (a) somar o acréscimo por regra fixa; (b) não mostrar meta de calorias nesses casos e indicar o nutricionista;

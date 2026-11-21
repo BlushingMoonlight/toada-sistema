@@ -1,6 +1,6 @@
 # As telas do protótipo
 
-Escrito em 19/11/2026; seção 3 em 20/11/2026; seções 4, 5, 6 e 7 em 21/11/2026. Fase 2, etapa 4. As telas do Boora em HTML estático, navegáveis entre si, no `boora`
+Escrito em 19/11/2026; seção 3 em 20/11/2026; seções 4, 5, 6 e 7 e o fechamento (etapa 10) em 21/11/2026. Fase 2, etapa 4. As telas do Boora em HTML estático, navegáveis entre si, no `boora`
 (`prototipo/`, com `noindex`), com dados inventados: a Ana (32 anos, quer perder gordura, musculação e corrida) e o
 Lucas (15 anos, quer ganhar massa e correr melhor) com a mãe, a responsável. O fluxo é o de `docs/fluxo/`; os textos são
 os de [voz.md](voz.md); o visual é o de [sistema.md](sistema.md).
@@ -18,7 +18,8 @@ os de [voz.md](voz.md); o visual é o de [sistema.md](sistema.md).
 | 4. Treino | T a T11 | Desenhada |
 | 5. Evolução | E a E9 | Desenhada |
 | 6. Você e o responsável | V a V14, R a R7 | Desenhada |
-| 7. Administrador | AH, AP a AY (administrador.md) | Desenhada |
+| 7. Administrador | AE, AH, AP a AY (administrador.md) | Desenhada |
+| Fechamento (etapa 10) | As telas que faltavam e a conferência | Feito |
 
 ## 1. Começo
 
@@ -43,7 +44,7 @@ flowchart LR
     L --> M["15 E-mail"] --> N["16 Código"]
     N -->|18 ou mais| HJ["Hoje (seção 2)"]
     N -->|14 a 17| O["17 E-mail do responsável"] --> HJ
-    O -.convite.-> R1["R1 E-mail"] --> R2["R2 Código"] --> R3["R3 Confirmar o vínculo"]
+    O -.convite.-> R1a["R1a E-mail"] --> R1b["R1b Código"] --> R1c["R1c Confirmar o vínculo"]
 ```
 
 **Toques no caminho, conferidos tocando no protótipo** (a mesma conta de `entrada.md` e `jornadas.md`):
@@ -181,17 +182,17 @@ Ao conferir, a conta de `entrada.md` tinha o passo 6 a menos: marcar duas modali
 - **Normal:** [390 claro](capturas/comeco/17-responsavel-adolescente-390-claro.png) · [escuro](capturas/comeco/17-responsavel-adolescente-390-escuro.png) · [820 claro](capturas/comeco/17-responsavel-adolescente-820-claro.png) · [escuro](capturas/comeco/17-responsavel-adolescente-820-escuro.png)
 - **Erro: o próprio e-mail:** [390 claro](capturas/comeco/17-responsavel-erro-adolescente-390-claro.png) · [escuro](capturas/comeco/17-responsavel-erro-adolescente-390-escuro.png) · [820 claro](capturas/comeco/17-responsavel-erro-adolescente-820-claro.png) · [escuro](capturas/comeco/17-responsavel-erro-adolescente-820-escuro.png)
 
-### R1. O e-mail do convite (o responsável)
+### R1a. O e-mail do convite (o responsável)
 
 - **Arquivo:** `r1-convite.html` · **Ação principal:** "Abrir o convite" · **Toques:** 1
 - **Normal:** [390 claro](capturas/comeco/r1-convite-390-claro.png) · [escuro](capturas/comeco/r1-convite-390-escuro.png) · [820 claro](capturas/comeco/r1-convite-820-claro.png) · [escuro](capturas/comeco/r1-convite-820-escuro.png)
 
-### R2. O código do convite
+### R1b. O código do convite
 
 - **Arquivo:** `r2-codigo.html` · **Ação principal:** avança no 6º número · **Toques:** 1
 - **Normal:** [390 claro](capturas/comeco/r2-codigo-390-claro.png) · [escuro](capturas/comeco/r2-codigo-390-escuro.png) · [820 claro](capturas/comeco/r2-codigo-820-claro.png) · [escuro](capturas/comeco/r2-codigo-820-escuro.png)
 
-### R3. Confirmar o vínculo
+### R1c. Confirmar o vínculo
 
 - **Arquivo:** `r3-confirmar.html` · **Ação principal:** "Confirmar o vínculo" (liga com a autorização marcada) · **Toques:** 1
 - **Normal:** [390 claro](capturas/comeco/r3-confirmar-390-claro.png) · [escuro](capturas/comeco/r3-confirmar-390-escuro.png) · [820 claro](capturas/comeco/r3-confirmar-820-claro.png) · [escuro](capturas/comeco/r3-confirmar-820-escuro.png)
@@ -660,7 +661,7 @@ para nenhum registro parecer do futuro ao ir de uma seção para a outra; o resu
 Você (V) e as telas de V2 a V14, e a Área do responsável (R a R7) de [arvore.md](../fluxo/arvore.md), em
 `prototipo/voce/` e `prototipo/responsavel/`. Etapa 4, seção 6 (21/11/2026). A Ana mostra o caminho comum; o Lucas
 (15), a versão de 14 a 17; a mãe dele, a Área do responsável. O convite e a confirmação do vínculo ficaram no Começo
-(R1 a R3, seção 1), e "Confirmar o vínculo" agora leva à Área do responsável.
+(R1, seção 1), e "Confirmar o vínculo" agora leva à Área do responsável.
 
 **O que Você mostra, nesta ordem** (arvore.md): Corpo; Objetivos; Comida; Treino; Saúde e segurança; O que a Dani sabe;
 Avisos; Apps conectados; Aparência; Assinatura; Privacidade e dados; de 14 a 17, Responsável; e, por último, sair da
@@ -829,18 +830,21 @@ O "hoje" é 19/11/2026, como nas outras seções. Os e-mails, os números e quem
 | Abrir uma falha e marcar como resolvida | 2 | 2 |
 | Achar uma pessoa e reenviar o link de pagamento | 3 (Pessoas, Buscar, a ação) | 3 |
 | Ver o custo de IA do mês | 1 | 1 |
-| Publicar uma versão nova de um texto fixo | 4, mais digitar o nome do texto (nível 3) | 4 |
+| Publicar uma versão nova de um texto fixo | 5 (Textos fixos, o texto, "Nova versão", digitar o nome, "Publicar") | 5 (DEC-089) |
 | Ver em que estado está um protocolo | 1 | 1 |
 | Ver as Amostras de um protocolo | 2 | 2 |
 | Ligar ou desligar o Modo profissional | 5 (Sistema, Chaves, a chave, digitar o nome, confirmar) | 5 |
 | Ver se a Polar está entregando | 0 (o problema está no Hoje); 1 para os números | 0; 1 |
 | Religar o webhook da Polar | 3 | 3 |
 
-A tabela do administrador.md conta o nome digitado no Modo profissional e não conta no texto fixo; o protótipo segue
-as duas linhas como estão (ver "Questões abertas").
+Digitar o nome conta sempre como toque nas confirmações de nível 3 (DEC-089, a resposta do Jean à Q-174).
 
-**Limites do protótipo:** o painel do Asaas, o n8n e o Dokploy ficam fora e não foram desenhados; "Devolver um
-pagamento" e "Pausar o acesso" aparecem na lista de "Mais", sem tela própria (seguem o mesmo modelo de "Cancelar").
+**Devolver e pausar (DEC-090, etapa 10):** "Devolver um pagamento" mostra que não há o que devolver fora dos 7 dias
+da primeira cobrança (a Ana) e, dentro do prazo (a Paula, com a primeira cobrança em 17/11), pede o e-mail digitado
+(nível 3) e deixa a conta pausada; "Pausar o acesso" pede o motivo (nível 2), mostra o aviso na ficha e troca a ação
+principal por "Reativar o acesso".
+
+**Limites do protótipo:** o painel do Asaas, o n8n e o Dokploy ficam fora e não foram desenhados.
 
 ### Entrada (workflow 75)
 
@@ -935,6 +939,84 @@ pagamento" e "Pausar o acesso" aparecem na lista de "Mais", sem tela própria (s
 - **Ligado, com o registro** (`admin/chave-profissional-ligada.html`; sem ação principal; "Desligar o Modo profissional" no fim): [390 claro](capturas/admin/chave-profissional-ligada-390-claro.png) · [escuro](capturas/admin/chave-profissional-ligada-390-escuro.png) · [820 claro](capturas/admin/chave-profissional-ligada-820-claro.png) · [escuro](capturas/admin/chave-profissional-ligada-820-escuro.png)
 - **Desligar o Modo profissional (nível 3)** (`admin/chave-profissional-desligar.html`; ação principal "Desligar o Modo profissional" (desligada até digitar o nome)): [390 claro](capturas/admin/chave-profissional-desligar-390-claro.png) · [escuro](capturas/admin/chave-profissional-desligar-390-escuro.png) · [820 claro](capturas/admin/chave-profissional-desligar-820-claro.png) · [escuro](capturas/admin/chave-profissional-desligar-820-escuro.png)
 
+## O fechamento da Fase 2 (etapa 10)
+
+A etapa 10 conferiu o protótipo inteiro contra os documentos com um script que fica no repositório,
+[`scripts/conferir_fase2.mjs`](../../scripts/conferir_fase2.mjs), e roda no GitHub em todo PR (Action "Conferir a Fase
+2", com o `boora` do branch de mesmo nome). Cada tela declara o seu código da árvore (`<html data-tela="C7"
+data-estado="normal">`). O que ele confere, e o resultado:
+
+| Conferência | O que olha | Resultado |
+| --- | --- | --- |
+| Telas | Os 96 códigos da árvore (arvore.md, entrada.md, administrador.md) contra as telas do protótipo, nos dois sentidos, e o "hoje" de cada uma | Todas batem |
+| Jornadas | 29 caminhos das 24 jornadas, clicados no Playwright, com a conta de toques igual à do resumo de jornadas.md | Todas batem (depois das correções abaixo) |
+| Funcionalidades | Os 163 itens "desenhado na Fase 2", com a coluna nova "Tela" citando telas que existem | Todos |
+| Textos | Os títulos e os botões principais contra o dicionário de voz.md (6.1 a 6.3); toda tela com a sua linha | Todos |
+| Personas | 20 fatos de cenarios.md (metas, peso, medidas, treinos, datas, valores) em 340 telas | Todos |
+| Links | Cerca de 10.600 links, arquivos e ícones | Nenhum quebrado |
+| Design | O `verificar_design.mjs` completo, em 390, 820 e 1024 px | Passa |
+
+**O que não batia e foi corrigido no mesmo PR:**
+
+- **A Ana com outros números:** as telas usavam 1.600 kcal, 110 g de proteína e um gasto de ~2.000 kcal; o cenário 1
+  diz meta base de 1.429 kcal (o piso), 1.517 no dia do treino A, 140 g de proteína e gasto de 1.715 sem treino. Hoje,
+  Comida, Metas, os dois "Por que", a proposta do começo, a conversa e a mudança de objetivo passaram aos números do
+  cenário, com um só dia (quinta, 19/11): o Hoje depois do almoço (1.070 kcal e 58 g), a Comida às 16h (1.260 kcal e
+  74 g). O Hoje também dizia "faltam 34 g" com 52 de 110 g. A proposta da Dani passou da proteína para a água dos dias
+  de treino, porque a proteína já está em 2,0 g/kg.
+- **A linha do tempo da Ana:** Você dizia "Teste: dia 5 de 7", mas ela tem mais de um mês de dados e, no administrador,
+  conta desde 12/10 e dois pagamentos; Você passou a "Ativa · mensal". O treino passou de 50 para 60 min (o do cenário),
+  e a cintura pela altura usa a última medida (79,5 cm → 0,47, não 0,48).
+- **Os dias do treino:** o cenário 1 dizia perna leve na sexta, mas a Ana marcou segunda, quarta, quinta e sábado; o
+  cenário passou a quinta.
+- **A jornada 2** terminava na Comida, e jornadas.md diz que volta ao Hoje: "Salvar refeição" da foto volta ao Hoje,
+  com o recado "Almoço registrado".
+- **A jornada 4:** o segundo "+ água" ficava embaixo do recado preso; o fim da tela agora reserva a altura do recado
+  (`componentes.css`).
+- **A mãe confirma o vínculo com 4 toques**, não 3: a marca da autorização é um toque (DEC-091).
+- **O dicionário de voz.md** não tinha as telas das seções 3 a 7 (PQ, C10, T10, E6 a E9, R1, R7 e o administrador):
+  ganhou as linhas. A análise da sessão (T11) passou a ter "Falar com a Dani" como ação principal, e R5 o título de
+  voz.md.
+- **Os códigos do convite:** R1 a R3 do começo colidiam com R2 e R3 da árvore; o convite inteiro é R1 (R1a, R1b e R1c
+  aqui).
+- **Funcionalidades sem tela:** 50 itens estavam só "desenhado". Os que se veem numa tela que já existia ganharam o
+  código; os outros ganharam tela (abaixo). Os de rotina apontam para onde aparecem (o administrador).
+
+**As telas novas da etapa 10** (o "hoje" é quinta, 19/11/2026):
+
+- **Instalar na Tela de Início (1.11), o texto de voz.md 6.4** (`hoje/index-instalar.html`, H): [390 claro](capturas/hoje/index-instalar-390-claro.png) · [escuro](capturas/hoje/index-instalar-390-escuro.png) · [820 claro](capturas/hoje/index-instalar-820-claro.png) · [escuro](capturas/hoje/index-instalar-820-escuro.png)
+- **Almoço registrado pela foto: a jornada 2 volta ao Hoje** (`hoje/index-salva.html`, H): [390 claro](capturas/hoje/index-salva-390-claro.png) · [escuro](capturas/hoje/index-salva-390-escuro.png) · [820 claro](capturas/hoje/index-salva-820-claro.png) · [escuro](capturas/hoje/index-salva-820-escuro.png)
+- **Depois do horário da corrida: "Registrar como foi" (jornada 4)** (`hoje/index-corrida.html`, H): [390 claro](capturas/hoje/index-corrida-390-claro.png) · [escuro](capturas/hoje/index-corrida-390-escuro.png) · [820 claro](capturas/hoje/index-corrida-820-claro.png) · [escuro](capturas/hoje/index-corrida-820-escuro.png)
+- **A volta de quem sumiu, sem cobrar (9.04, jornada 6)** (`hoje/index-voltou.html`, H): [390 claro](capturas/hoje/index-voltou-390-claro.png) · [escuro](capturas/hoje/index-voltou-390-escuro.png) · [820 claro](capturas/hoje/index-voltou-820-claro.png) · [escuro](capturas/hoje/index-voltou-820-escuro.png)
+- **Energia baixa (2.12): o texto fixo 9.6 de ia.md; o déficit sai, e a meta vira o gasto do dia** (`hoje/index-alerta-energia.html`, H): [390 claro](capturas/hoje/index-alerta-energia-390-claro.png) · [escuro](capturas/hoje/index-alerta-energia-390-escuro.png) · [820 claro](capturas/hoje/index-alerta-energia-820-claro.png) · [escuro](capturas/hoje/index-alerta-energia-820-escuro.png)
+- **Suplemento acima do limite (2.14): o texto 9.5** (`hoje/index-alerta-suplemento.html`, H): [390 claro](capturas/hoje/index-alerta-suplemento-390-claro.png) · [escuro](capturas/hoje/index-alerta-suplemento-390-escuro.png) · [820 claro](capturas/hoje/index-alerta-suplemento-820-claro.png) · [escuro](capturas/hoje/index-alerta-suplemento-820-escuro.png)
+- **O oxigênio do relógio (17.15): o texto 9.9, sem alarme** (`hoje/index-alerta-relogio.html`, H): [390 claro](capturas/hoje/index-alerta-relogio-390-claro.png) · [escuro](capturas/hoje/index-alerta-relogio-390-escuro.png) · [820 claro](capturas/hoje/index-alerta-relogio-820-claro.png) · [escuro](capturas/hoje/index-alerta-relogio-820-escuro.png)
+- **De 14 a 17, IMC por idade baixo (11.07): o texto 9.8** (`hoje/index-adolescente-imc.html`, H): [390 claro](capturas/hoje/index-adolescente-imc-390-claro.png) · [escuro](capturas/hoje/index-adolescente-imc-390-escuro.png) · [820 claro](capturas/hoje/index-adolescente-imc-820-claro.png) · [escuro](capturas/hoje/index-adolescente-imc-820-escuro.png)
+- **Os 18 anos (11.06): o vínculo termina, rever os objetivos, assumir a assinatura** (`hoje/index-18-anos.html`, H): [390 claro](capturas/hoje/index-18-anos-390-claro.png) · [escuro](capturas/hoje/index-18-anos-390-escuro.png) · [820 claro](capturas/hoje/index-18-anos-820-claro.png) · [escuro](capturas/hoje/index-18-anos-820-escuro.png)
+- **A conversa com cuidado (2.15): a mensagem fixa 7.4 de voz.md** (`hoje/conversa-cuidado.html`, P): [390 claro](capturas/hoje/conversa-cuidado-390-claro.png) · [escuro](capturas/hoje/conversa-cuidado-390-escuro.png) · [820 claro](capturas/hoje/conversa-cuidado-820-claro.png) · [escuro](capturas/hoje/conversa-cuidado-820-escuro.png)
+- **Modo profissional: a creatina pelo protocolo, 3 g por dia (15.11, cenário 15)** (`hoje/conversa-profissional.html`, P): [390 claro](capturas/hoje/conversa-profissional-390-claro.png) · [escuro](capturas/hoje/conversa-profissional-390-escuro.png) · [820 claro](capturas/hoje/conversa-profissional-820-claro.png) · [escuro](capturas/hoje/conversa-profissional-820-escuro.png)
+- **Registrar falando (3.09, entrega 5)** (`comida/registrar-voz.html`, C2): [390 claro](capturas/comida/registrar-voz-390-claro.png) · [escuro](capturas/comida/registrar-voz-390-escuro.png) · [820 claro](capturas/comida/registrar-voz-820-claro.png) · [escuro](capturas/comida/registrar-voz-820-escuro.png)
+- **Modo profissional: a meta da gestação pela equação do protocolo (15.15, cenário 6, variante B)** (`comida/metas-gestacao-profissional.html`, C8): [390 claro](capturas/comida/metas-gestacao-profissional-390-claro.png) · [escuro](capturas/comida/metas-gestacao-profissional-390-escuro.png) · [820 claro](capturas/comida/metas-gestacao-profissional-820-claro.png) · [escuro](capturas/comida/metas-gestacao-profissional-820-escuro.png)
+- **Modo profissional: a sugestão por causa do exame, escondida enquanto o protocolo é rascunho (15.14)** (`comida/nutrientes-exame-profissional.html`, C10): [390 claro](capturas/comida/nutrientes-exame-profissional-390-claro.png) · [escuro](capturas/comida/nutrientes-exame-profissional-390-escuro.png) · [820 claro](capturas/comida/nutrientes-exame-profissional-820-claro.png) · [escuro](capturas/comida/nutrientes-exame-profissional-820-escuro.png)
+- **Modo profissional: maratona e ultra, só com o plano assinado pelo CREF (15.12)** (`treino/corrida-profissional.html`, T5): [390 claro](capturas/treino/corrida-profissional-390-claro.png) · [escuro](capturas/treino/corrida-profissional-390-escuro.png) · [820 claro](capturas/treino/corrida-profissional-820-claro.png) · [escuro](capturas/treino/corrida-profissional-820-escuro.png)
+- **Modo profissional: as dobras uma a uma (15.13)** (`evolucao/medidas-profissional.html`, E6): [390 claro](capturas/evolucao/medidas-profissional-390-claro.png) · [escuro](capturas/evolucao/medidas-profissional-390-escuro.png) · [820 claro](capturas/evolucao/medidas-profissional-820-claro.png) · [escuro](capturas/evolucao/medidas-profissional-820-escuro.png)
+- **Ciclo menstrual (8.07), opcional** (`voce/ciclo.html`, V6): [390 claro](capturas/voce/ciclo-390-claro.png) · [escuro](capturas/voce/ciclo-390-escuro.png) · [820 claro](capturas/voce/ciclo-820-claro.png) · [escuro](capturas/voce/ciclo-820-escuro.png)
+- **Histórico de peso (1.14), opcional** (`voce/saude-historico.html`, V6): [390 claro](capturas/voce/saude-historico-390-claro.png) · [escuro](capturas/voce/saude-historico-390-escuro.png) · [820 claro](capturas/voce/saude-historico-820-claro.png) · [escuro](capturas/voce/saude-historico-820-escuro.png)
+- **Com a Apple ou o Google (1.09, entrega 5)** (`comeco/15-email-entrega5.html`, passo-15): [390 claro](capturas/comeco/15-email-entrega5-390-claro.png) · [escuro](capturas/comeco/15-email-entrega5-390-escuro.png) · [820 claro](capturas/comeco/15-email-entrega5-820-claro.png) · [escuro](capturas/comeco/15-email-entrega5-820-escuro.png)
+- **A sessão acabou: entrar de novo (14.01, o porteiro)** (`comeco/15-email-sessao.html`, passo-15): [390 claro](capturas/comeco/15-email-sessao-390-claro.png) · [escuro](capturas/comeco/15-email-sessao-390-escuro.png) · [820 claro](capturas/comeco/15-email-sessao-820-claro.png) · [escuro](capturas/comeco/15-email-sessao-820-escuro.png)
+- **Devolver: fora do prazo de 7 dias (a Ana)** (`admin/pessoa-devolver.html`, AP2): [390 claro](capturas/admin/pessoa-devolver-390-claro.png) · [escuro](capturas/admin/pessoa-devolver-390-escuro.png) · [820 claro](capturas/admin/pessoa-devolver-820-claro.png) · [escuro](capturas/admin/pessoa-devolver-820-escuro.png)
+- **A ficha da Paula, com a primeira cobrança em 17/11** (`admin/pessoa-recente.html`, AP2): [390 claro](capturas/admin/pessoa-recente-390-claro.png) · [escuro](capturas/admin/pessoa-recente-390-escuro.png) · [820 claro](capturas/admin/pessoa-recente-820-claro.png) · [escuro](capturas/admin/pessoa-recente-820-escuro.png)
+- **Devolver um pagamento: o e-mail digitado (nível 3)** (`admin/pessoa-recente-devolver.html`, AP2): [390 claro](capturas/admin/pessoa-recente-devolver-390-claro.png) · [escuro](capturas/admin/pessoa-recente-devolver-390-escuro.png) · [820 claro](capturas/admin/pessoa-recente-devolver-820-claro.png) · [escuro](capturas/admin/pessoa-recente-devolver-820-escuro.png)
+- **Devolvido: a conta pausada** (`admin/pessoa-recente-devolvido.html`, AP2): [390 claro](capturas/admin/pessoa-recente-devolvido-390-claro.png) · [escuro](capturas/admin/pessoa-recente-devolvido-390-escuro.png) · [820 claro](capturas/admin/pessoa-recente-devolvido-820-claro.png) · [escuro](capturas/admin/pessoa-recente-devolvido-820-escuro.png)
+- **Pausar o acesso, com o motivo (nível 2)** (`admin/pessoa-pausar.html`, AP2): [390 claro](capturas/admin/pessoa-pausar-390-claro.png) · [escuro](capturas/admin/pessoa-pausar-390-escuro.png) · [820 claro](capturas/admin/pessoa-pausar-820-claro.png) · [escuro](capturas/admin/pessoa-pausar-820-escuro.png)
+- **Acesso pausado: "Reativar o acesso"** (`admin/pessoa-pausada.html`, AP2): [390 claro](capturas/admin/pessoa-pausada-390-claro.png) · [escuro](capturas/admin/pessoa-pausada-390-escuro.png) · [820 claro](capturas/admin/pessoa-pausada-820-claro.png) · [escuro](capturas/admin/pessoa-pausada-820-escuro.png)
+- **Reativar o acesso (nível 2)** (`admin/pessoa-reativar.html`, AP2): [390 claro](capturas/admin/pessoa-reativar-390-claro.png) · [escuro](capturas/admin/pessoa-reativar-390-escuro.png) · [820 claro](capturas/admin/pessoa-reativar-820-claro.png) · [escuro](capturas/admin/pessoa-reativar-820-escuro.png)
+
+O catálogo `prototipo/componentes/` ganhou a seção "Das seções 3 a 7", com os componentes copiados das próprias telas:
+[390 claro](capturas/componentes/componentes-390-claro.png) · [escuro](capturas/componentes/componentes-390-escuro.png) · [820 claro](capturas/componentes/componentes-820-claro.png) · [escuro](capturas/componentes/componentes-820-escuro.png).
+
+As telas que mudaram de conteúdo têm as capturas refeitas nas suas seções (as mesmas listas de cima).
+
 ## O "hoje" de cada tela (revisão do #78)
 
 Cada tela do protótipo declara o dia em que se passa (`<html data-hoje="AAAA-MM-DD">`), e o mapa mostra esse dia no
@@ -945,21 +1027,21 @@ seções se passam em quinta, 19/11/2026.
 
 ## Pendências para fechar a Fase 2
 
-A etapa 10 só fecha com esta lista vazia.
+**Nenhuma.** A Fase 2 fecha com a lista vazia (etapa 10). As pendências que passaram por aqui, todas feitas:
 
-| Pendência | De onde veio | Onde entra |
+| Pendência | De onde veio | Onde entrou |
 | --- | --- | --- |
-| ~~A Evolução do Diego (corrida e bike com a Polar) só abre pelo mapa~~ | Revisão do #78 | **Feito** na etapa 9: `evolucao/index-polar.html`, pela seção Evolução do Hoje e do Treino do Diego; Corrida e bike a 2 toques do Hoje |
-| ~~O envio do exame pelo responsável (R7)~~ | Revisão do #78 | **Feito** na seção 6 (`responsavel/exames.html`) |
+| ~~A Evolução do Diego (corrida e bike com a Polar) só abre pelo mapa~~ | Revisão do #78 | Etapa 9: `evolucao/index-polar.html`, pela seção Evolução do Hoje e do Treino do Diego |
+| ~~O envio do exame pelo responsável (R7)~~ | Revisão do #78 | Seção 6 (`responsavel/exames.html`) |
+| ~~"Devolver um pagamento" e "Pausar o acesso" sem tela~~ | Revisão do #82 | Etapa 10 (DEC-090), `admin/pessoa-devolver.html` e `admin/pessoa-pausar.html` |
+| ~~Os componentes das seções 3 a 7 fora do catálogo~~ | Etapa 10 | `prototipo/componentes/`, "Das seções 3 a 7" |
+| ~~O que a conferência da Fase 2 achou~~ | Etapa 10 | Corrigido no mesmo PR (ver "O fechamento da Fase 2") |
 
 ## Questões abertas para o Jean
 
-Nenhuma nas seções 4, 5 e 6. Na seção 7, a Q-174 (abaixo). Na seção 3: a Q-165 virou a DEC-072 e a Q-166 virou a DEC-073. O plano por equivalentes de exemplo foi
+Nenhuma. A Q-174 (seção 7) virou a DEC-089. Na seção 3: a Q-165 virou a DEC-072 e a Q-166 virou a DEC-073. O plano por equivalentes de exemplo foi
 corrigido para as trocas fecharem a proteína da refeição (DEC-074).
 
-- **Q-174 Digitar o nome conta como toque?** (seção 7, administrador.md) A tabela de toques conta "digitar o nome" no
-  Modo profissional (5) e não conta ao publicar um texto fixo (4), e os dois são de nível 3. Sugestão: contar sempre;
-  publicar passa a "5 (Textos fixos, o texto, "Nova versão", digitar o nome e "Publicar")", sem mudar a tela.
 
-Das seções anteriores: o texto completo do consentimento (passo 3) e o das autorizações do responsável (R3) são tarefa
+Das seções anteriores: o texto completo do consentimento (passo 3) e o das autorizações do responsável (R1c) são tarefa
 jurídica do Jean (Q-006, Q-065); o protótipo usa o resumo da `entrada.md`.

@@ -249,6 +249,10 @@ Nas frases usei "Aqui é Tuca" e "Eu sou Ari", sem "o" nem "a" antes do nome, pa
 
 ## Questões abertas para o Jean
 
+> **Fechamento da Fase 2 (21/11/2026):** todas as questões abaixo já foram respondidas (a decisão de cada uma está na
+> tabela "Respondidas" de [questoes-abertas.md](../questoes-abertas.md)) ou viraram tarefas do Jean. Ficam aqui como
+> registro da pesquisa.
+
 0. **Qual nome?** Um dos 3 favoritos (Tuca, Dani, Ari) ou outro da lista (Q-073).
 
 1. **A IA tem gênero ou é neutra?** (Q-074) Se for neutra, Tuca, Ari e Dani funcionam, e as frases evitam "o" e "a" ("Aqui é Tuca"). Se tiver gênero, a escolha muda: muitas marcas usam nomes femininos, e isso já foi criticado ([Forbes Brasil](https://forbes.com.br/forbes-mulher/2024/01/por-que-os-avatares-das-empresas-sao-sempre-mulheres/)).

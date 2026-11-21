@@ -2,12 +2,14 @@
 
 A lista única de tudo o que o Boora faz (DEC-026), com a entrega de cada item. Escrita em 19/11/2026, a partir do
 esqueleto completo (DEC-010). Os relógios (seção 17) entraram em 20/11/2026 (DEC-080 a DEC-088). Atualizado em 20/11/2026 (frente profissional): itens novos e mudados com as DEC-051 a
-DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação dos itens 3, 4 e 15 que ganharam tela; e em 21/11/2026 (Fase 2, Treino), a dos itens 5, 6, 7 e 17 que ganharam tela; e em 21/11/2026 (Fase 2, Evolução), a dos itens 8, 16 e 17.11; (Fase 2, Você e responsável), a dos itens 10, 11, 12, 16.07 e 17.01 a 17.05; (Fase 2, Administrador), a dos itens 13, 15.04, 15.05 e 17.18. Sem visual (ver [LEIA-ME.md](LEIA-ME.md)).
+DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação dos itens 3, 4 e 15 que ganharam tela; e em 21/11/2026 (Fase 2, Treino), a dos itens 5, 6, 7 e 17 que ganharam tela; e em 21/11/2026 (Fase 2, Evolução), a dos itens 8, 16 e 17.11; (Fase 2, Você e responsável), a dos itens 10, 11, 12, 16.07 e 17.01 a 17.05; (Fase 2, Administrador), a dos itens 13, 15.04, 15.05 e 17.18; e em 21/11/2026 (fechamento da Fase 2), a coluna "Tela" e todos os itens desenhados na Fase 2. Sem visual (ver [LEIA-ME.md](LEIA-ME.md)).
 
 - **Quando muda:** todo PR que acrescenta, tira ou muda uma funcionalidade atualiza esta lista no mesmo PR (DEC-026).
   Um número que sai fica riscado e não é reaproveitado.
-- **O detalhe** de cada item está no documento citado na coluna "Onde". As telas (H, C2, V13...) são as de
-  [arvore.md](arvore.md); os workflows (pelo número) são os de [arquitetura.md](arquitetura.md).
+- **O detalhe** de cada item está no documento citado na coluna "Onde". A coluna **"Tela"** diz onde o item aparece no
+  protótipo, com os códigos de [arvore.md](arvore.md) (H, C2, V13, `passo-N` do começo, AE a AY do administrador); entre
+  parênteses, o estado da tela. Os workflows (pelo número) são os de [arquitetura.md](arquitetura.md). O
+  `scripts/conferir_fase2.mjs` confere que toda tela citada existe.
 - **Entrega** (DEC-027): **1** base (com assinatura e administrador) · **2** musculação · **3** corrida, caminhada e bike
   · **4** evolução · **5** voz · **6** Zepp, por último (DEC-084). A Polar entra na entrega 3.
 - **Situação:** **desenhado** (o fluxo) → **desenhado na Fase 2** (as telas no protótipo, `docs/design/telas.md`) →
@@ -19,254 +21,254 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 
 ## 1. Começo e conta
 
-| # | Funcionalidade | O que faz | Onde | Quem | Entrega | Situação | DEC |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1.01 | Abrir direto no começo | O site abre no começo do app; sem página de venda | [entrada.md](entrada.md), passo 1 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-023 |
-| 1.02 | Idade mínima | Abaixo de 14, não segue e não guarda nada; de 14 a 17, modo adolescente | entrada, passo 2 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-012 |
-| 1.03 | Consentimento por finalidade | O essencial no começo (saúde, com a OpenAI citada); fotos, avisos e integrações antes do uso | entrada, passo 3 | pessoa, adolescente | 1 | desenhado na Fase 2 (o essencial; os outros nas seções 2 a 6) | DEC-012, DEC-016 |
-| 1.04 | Perguntas do começo | Nome, objetivo, modalidades, experiência por modalidade (com o maior treino recente na corrida e na bike), onde treina (só musculação), dias, corpo, rotina, em uns 2 minutos e meio | entrada, passos 4 a 11 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-027, DEC-061 |
-| 1.05 | Peso com "não sei agora" | As metas esperam e a IA pergunta no dia seguinte | entrada, passo 10 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-027 |
-| 1.06 | Triagem de segurança | A lista própria do Boora (não é a PAR-Q+, que pede licença), com outra doença crônica e remédio para doença crônica; situações que pedem liberação médica; modo cuidado | entrada, passo 12 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-027, DEC-061 |
-| 1.07 | Proposta inicial no aparelho | Gasto, metas e uma primeira semana de modelo pronto, sem nada sair do aparelho | entrada, passo 14 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-027 |
-| 1.08 | Entrar pelo código no e-mail | Código de 6 dígitos; cria a conta e começa o teste | entrada, passos 15 e 16; workflow 10 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-027 |
-| 1.09 | Entrar com Apple ou Google | Troca os passos 15 e 16 por 1 toque | entrada, passo 15; workflow 10 | pessoa, adolescente | 5 | desenhado | DEC-027 |
-| 1.10 | Perguntas aos poucos | No máximo uma por dia, com motivo e saída ("Agora não", "Prefiro não dizer"); pescoço e quadril saem do calendário e ficam nas medidas | entrada, "Aos poucos" | pessoa, adolescente | 1 | desenhado | DEC-027, DEC-062 |
-| 1.11 | Instalar na Tela de Início | Explicado depois do primeiro registro | entrada; [jornadas.md](jornadas.md), jornada 1 | pessoa, adolescente | 1 | desenhado | — |
-| 1.12 | Antes do déficit | Só para "perder gordura": diabetes com insulina (a doença renal está na triagem, DEC-068), remédio para emagrecer, transtorno alimentar (sim, não, "Prefiro não dizer"); qualquer sim, sem déficit até falar com o profissional, com mensagem fixa | entrada, passo 13; workflow 11 | pessoa | 1 | desenhado na Fase 2 | DEC-061 |
-| 1.13 | Inferir com confirmação | Horários de acordar e dormir, como come hoje e os melhores dias e horários de treino saem dos registros e a pessoa confirma | entrada, "Aos poucos"; [ia.md](ia.md) | pessoa, adolescente | 1 | desenhado | DEC-062 |
-| 1.14 | Histórico de peso | Opcional: maior e menor peso adulto e tentativas anteriores de perder peso, no dia do peso-alvo | entrada, "Aos poucos"; V6 | pessoa | 1 | desenhado | DEC-062 |
+| # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1.01 | Abrir direto no começo | O site abre no começo do app; sem página de venda | [entrada.md](entrada.md), passo 1 | passo-1 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-023 |
+| 1.02 | Idade mínima | Abaixo de 14, não segue e não guarda nada; de 14 a 17, modo adolescente | entrada, passo 2 | passo-2 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-012 |
+| 1.03 | Consentimento por finalidade | O essencial no começo (saúde, com a OpenAI citada); fotos, avisos e integrações antes do uso | entrada, passo 3 | passo-3 | pessoa, adolescente | 1 | desenhado na Fase 2 (o essencial; os outros nas seções 2 a 6) | DEC-012, DEC-016 |
+| 1.04 | Perguntas do começo | Nome, objetivo, modalidades, experiência por modalidade (com o maior treino recente na corrida e na bike), onde treina (só musculação), dias, corpo, rotina, em uns 2 minutos e meio | entrada, passos 4 a 11 | passo-4 a passo-11 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-027, DEC-061 |
+| 1.05 | Peso com "não sei agora" | As metas esperam e a IA pergunta no dia seguinte | entrada, passo 10 | passo-10 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-027 |
+| 1.06 | Triagem de segurança | A lista própria do Boora (não é a PAR-Q+, que pede licença), com outra doença crônica e remédio para doença crônica; situações que pedem liberação médica; modo cuidado | entrada, passo 12 | passo-12 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-027, DEC-061 |
+| 1.07 | Proposta inicial no aparelho | Gasto, metas e uma primeira semana de modelo pronto, sem nada sair do aparelho | entrada, passo 14 | passo-14 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-027 |
+| 1.08 | Entrar pelo código no e-mail | Código de 6 dígitos; cria a conta e começa o teste | entrada, passos 15 e 16; workflow 10 | passo-15, passo-16 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-027 |
+| 1.09 | Entrar com Apple ou Google | Troca os passos 15 e 16 por 1 toque | entrada, passo 15; workflow 10 | passo-15 (entrega 5) | pessoa, adolescente | 5 | desenhado na Fase 2 | DEC-027 |
+| 1.10 | Perguntas aos poucos | No máximo uma por dia, com motivo e saída ("Agora não", "Prefiro não dizer"); pescoço e quadril saem do calendário e ficam nas medidas | entrada, "Aos poucos" | H (a pergunta do dia) | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-027, DEC-062 |
+| 1.11 | Instalar na Tela de Início | Explicado depois do primeiro registro | entrada; [jornadas.md](jornadas.md), jornada 1 | H (instalar) | pessoa, adolescente | 1 | desenhado na Fase 2 | — |
+| 1.12 | Antes do déficit | Só para "perder gordura": diabetes com insulina (a doença renal está na triagem, DEC-068), remédio para emagrecer, transtorno alimentar (sim, não, "Prefiro não dizer"); qualquer sim, sem déficit até falar com o profissional, com mensagem fixa | entrada, passo 13; workflow 11 | passo-13 | pessoa | 1 | desenhado na Fase 2 | DEC-061 |
+| 1.13 | Inferir com confirmação | Horários de acordar e dormir, como come hoje e os melhores dias e horários de treino saem dos registros e a pessoa confirma | entrada, "Aos poucos"; [ia.md](ia.md) | H (a pergunta do dia) | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-062 |
+| 1.14 | Histórico de peso | Opcional: maior e menor peso adulto e tentativas anteriores de perder peso, no dia do peso-alvo | entrada, "Aos poucos"; V6 | V6 | pessoa | 1 | desenhado na Fase 2 | DEC-062 |
 
 ## 2. Hoje e a IA
 
-| # | Funcionalidade | O que faz | Onde | Quem | Entrega | Situação | DEC |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 2.01 | Hoje | O que espera a pessoa, a mensagem do dia, o treino, comida e água; a ação principal muda com o momento. De 14 a 17, sem calorias: proteína, refeições feitas e água; na gestação e na lactação fora do Modo profissional, sem meta de calorias | H; workflow 23 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-006, DEC-007, DEC-027, DEC-054, DEC-063 |
-| 2.02 | Conversa com a IA | A 1 toque de qualquer tela, sem ser seção; sabe de onde a pessoa veio | P; workflow 20 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-007 |
-| 2.03 | Nome próprio da IA | Nunca "personal trainer" nem "treinador" no que a pessoa lê | [ia.md](ia.md) | pessoa, adolescente | 1 | desenhado | DEC-008 |
-| 2.04 | Tom parceiro, ajustável | Ajusta pela experiência e pelo pedido da pessoa; se adapta com o tempo, sem forçar | ia.md, seção 4 | pessoa, adolescente | 1 | desenhado | DEC-009, DEC-020 |
-| 2.05 | Registrar pela conversa | "Comi um pão com ovo" vira registro, com "Desfazer" | P; workflow 20 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-028 |
-| 2.06 | Propostas para aplicar | Mudanças de meta e de plano viram proposta com o porquê; uma por vez | P, H; workflow 22 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-028 |
-| 2.07 | Memória que a pessoa vê | Fatos curtos com data e origem; a pessoa apaga | V7 | pessoa, adolescente | 1 | desenhado | — |
-| 2.08 | Conferência de segurança | Limites e palavras de risco por regra fixa, antes de qualquer número | [motor.md](motor.md), peça 4; workflow 21 | rotina | 1 | desenhado | DEC-011 |
-| 2.09 | Mensagens de segurança fixas | Texto escrito e revisado por gente; a IA só decide quando usar | ia.md, seção 7 | pessoa, adolescente | 1 | desenhado na Fase 2 (as telas; os textos são rascunho, Q-016) | DEC-011 |
-| 2.10 | Funções limitadas | Gravidez, doença renal e insulina: sem déficit, sal nem proteína alta; sempre o médico. Gestação e lactação sem meta de calorias fora do Modo profissional; doença renal sem meta de proteína; remédio para emagrecer: com meta, sem déficit extra | ia.md, seção 7; motor.md | pessoa | 1 | desenhado | DEC-022, DEC-054, DEC-056, DEC-062 |
-| 2.11 | Por que este número | De qualquer número (meta, gasto, tendência, carga sugerida, zona): a conta em palavras, os dados usados, o protocolo (ou "regra fixa") e a última mudança; +1 toque | PQ; workflow 34 | pessoa, adolescente | 1 | desenhado na Fase 2 (calorias, proteína e água do Hoje; os outros números nas seções 3 a 5) | DEC-063 |
-| 2.12 | Energia disponível baixa | O que a pessoa come menos o gasto do exercício, por quilo de massa magra; abaixo do corte vira alerta de segurança (limite fixo) | motor.md; workflows 21 e 61 | rotina | 1 | desenhado | DEC-055 |
-| 2.13 | Suplementos | A Dani explica a evidência; sem dose fora do Modo profissional; de 14 a 17, resposta fixa que indica pediatra ou nutricionista | ia.md; V6 | pessoa, adolescente | 1 | desenhado | DEC-056 |
-| 2.14 | Teto de suplemento | Suplemento registrado acima do teto de ingestão (ferro, vitamina D, zinco) gera um aviso e a indicação do profissional (limite fixo) | motor.md; workflow 21 | pessoa | 1 | desenhado | DEC-056 |
-| 2.15 | Perguntas de transtorno alimentar só com sinal | O SCOFF aparece só quando há sinal na conversa | ia.md, seção 7; workflow 20 | pessoa | 1 | desenhado | DEC-061 |
+| # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2.01 | Hoje | O que espera a pessoa, a mensagem do dia, o treino, comida e água; a ação principal muda com o momento. De 14 a 17, sem calorias: proteína, refeições feitas e água; na gestação e na lactação fora do Modo profissional, sem meta de calorias | H; workflow 23 | H | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-006, DEC-007, DEC-027, DEC-054, DEC-063 |
+| 2.02 | Conversa com a IA | A 1 toque de qualquer tela, sem ser seção; sabe de onde a pessoa veio | P; workflow 20 | P | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-007 |
+| 2.03 | Nome próprio da IA | Nunca "personal trainer" nem "treinador" no que a pessoa lê | [ia.md](ia.md) | P | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-008 |
+| 2.04 | Tom parceiro, ajustável | Ajusta pela experiência e pelo pedido da pessoa; se adapta com o tempo, sem forçar | ia.md, seção 4 | P | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-009, DEC-020 |
+| 2.05 | Registrar pela conversa | "Comi um pão com ovo" vira registro, com "Desfazer" | P; workflow 20 | P | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-028 |
+| 2.06 | Propostas para aplicar | Mudanças de meta e de plano viram proposta com o porquê; uma por vez | P, H; workflow 22 | P, H | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-028 |
+| 2.07 | Memória que a pessoa vê | Fatos curtos com data e origem; a pessoa apaga | V7 | V7 | pessoa, adolescente | 1 | desenhado na Fase 2 | — |
+| 2.08 | Conferência de segurança | Limites e palavras de risco por regra fixa, antes de qualquer número | [motor.md](motor.md), peça 4; workflow 21 | H (alertas) | rotina | 1 | desenhado na Fase 2 | DEC-011 |
+| 2.09 | Mensagens de segurança fixas | Texto escrito e revisado por gente; a IA só decide quando usar | ia.md, seção 7 | H, P | pessoa, adolescente | 1 | desenhado na Fase 2 (as telas; os textos são rascunho, Q-016) | DEC-011 |
+| 2.10 | Funções limitadas | Gravidez, doença renal e insulina: sem déficit, sal nem proteína alta; sempre o médico. Gestação e lactação sem meta de calorias fora do Modo profissional; doença renal sem meta de proteína; remédio para emagrecer: com meta, sem déficit extra | ia.md, seção 7; motor.md | C8, H | pessoa | 1 | desenhado na Fase 2 | DEC-022, DEC-054, DEC-056, DEC-062 |
+| 2.11 | Por que este número | De qualquer número (meta, gasto, tendência, carga sugerida, zona): a conta em palavras, os dados usados, o protocolo (ou "regra fixa") e a última mudança; +1 toque | PQ; workflow 34 | PQ | pessoa, adolescente | 1 | desenhado na Fase 2 (calorias, proteína e água do Hoje; os outros números nas seções 3 a 5) | DEC-063 |
+| 2.12 | Energia disponível baixa | O que a pessoa come menos o gasto do exercício, por quilo de massa magra; abaixo do corte vira alerta de segurança (limite fixo) | motor.md; workflows 21 e 61 | H (energia baixa) | rotina | 1 | desenhado na Fase 2 | DEC-055 |
+| 2.13 | Suplementos | A Dani explica a evidência; sem dose fora do Modo profissional; de 14 a 17, resposta fixa que indica pediatra ou nutricionista | ia.md; V6 | V6 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-056 |
+| 2.14 | Teto de suplemento | Suplemento registrado acima do teto de ingestão (ferro, vitamina D, zinco) gera um aviso e a indicação do profissional (limite fixo) | motor.md; workflow 21 | H (teto) | pessoa | 1 | desenhado na Fase 2 | DEC-056 |
+| 2.15 | Perguntas de transtorno alimentar só com sinal | O SCOFF aparece só quando há sinal na conversa | ia.md, seção 7; workflow 20 | P (com cuidado) | pessoa | 1 | desenhado na Fase 2 | DEC-061 |
 
 ## 3. Comida
 
-| # | Funcionalidade | O que faz | Onde | Quem | Entrega | Situação | DEC |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 3.01 | Comida do dia | As refeições, o total e as metas | C | pessoa, adolescente | 1 | desenhado na Fase 2 | — |
-| 3.02 | Refeição por foto | A IA reconhece os itens e as porções; a base calcula; "conferir e Salvar" | C2, C3; workflow 31 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-016, DEC-027, DEC-029 |
-| 3.03 | "~650 kcal" e a faixa ao tocar | Calorias da foto como número aproximado | C3 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-019 |
-| 3.04 | Pergunta do óleo | Só quando a IA suspeita de fritura ou molho | C3 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-027 |
-| 3.05 | Foto apagada | A foto do prato é apagada depois da estimativa | workflow 31 | rotina | 1 | desenhado | DEC-029 |
-| 3.06 | Código de barras | Lê o código no Safari e busca o produto | C2, C4; workflow 32 | pessoa, adolescente | 1 | desenhado na Fase 2 | — |
-| 3.07 | Foto da tabela nutricional | Quando o código não está na base; entra na base própria | C4; workflow 32 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-030 |
-| 3.08 | Busca e repetir | Buscar na TACO e no Open Food Facts; repetir uma refeição recente | C2; workflow 30 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-030 |
-| 3.09 | Registrar falando | A voz vira texto e segue o caminho da conversa | C2; workflow 30 | pessoa, adolescente | 5 | desenhado | DEC-010 |
-| 3.10 | Metas do dia | Calorias, proteína, carboidrato e gordura, com de onde vieram e o piso; pelos protocolos aprovados, com o protocolo de cada número | C8; workflow 34 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-029, DEC-053 |
-| 3.11 | Gasto estimado visível | O gasto estimado, com a linha das semanas e o porquê de cada mudança | C8, PQ; workflow 34 | pessoa | 1 | desenhado na Fase 2 | DEC-063 |
-| 3.12 | Ideias de refeição do dia | Por horário e por grupos, com trocas da mesma família, respeitando restrições, escolhas e o que não gosta; "Registrar o almoço" (o nome da próxima refeição, DEC-073) e "Registrar esta" com "Desfazer"; a proteína por refeição como comentário da Dani | C9; workflow 35 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-063 |
-| 3.13 | Grupos da semana | Dias com fonte de ferro, porções de frutas e verduras e os grupos do Guia Alimentar; de 14 a 17, só os grupos, e o responsável não vê | C10; workflow 36 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-064 |
+| # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 3.01 | Comida do dia | As refeições, o total e as metas | C | C | pessoa, adolescente | 1 | desenhado na Fase 2 | — |
+| 3.02 | Refeição por foto | A IA reconhece os itens e as porções; a base calcula; "conferir e Salvar" | C2, C3; workflow 31 | C2, C3 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-016, DEC-027, DEC-029 |
+| 3.03 | "~650 kcal" e a faixa ao tocar | Calorias da foto como número aproximado | C3 | C3 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-019 |
+| 3.04 | Pergunta do óleo | Só quando a IA suspeita de fritura ou molho | C3 | C3 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-027 |
+| 3.05 | Foto apagada | A foto do prato é apagada depois da estimativa | workflow 31 | C2 (consentimento das fotos) | rotina | 1 | desenhado na Fase 2 | DEC-029 |
+| 3.06 | Código de barras | Lê o código no Safari e busca o produto | C2, C4; workflow 32 | C2, C4 | pessoa, adolescente | 1 | desenhado na Fase 2 | — |
+| 3.07 | Foto da tabela nutricional | Quando o código não está na base; entra na base própria | C4; workflow 32 | C4 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-030 |
+| 3.08 | Busca e repetir | Buscar na TACO e no Open Food Facts; repetir uma refeição recente | C2; workflow 30 | C2 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-030 |
+| 3.09 | Registrar falando | A voz vira texto e segue o caminho da conversa | C2; workflow 30 | C2 | pessoa, adolescente | 5 | desenhado na Fase 2 | DEC-010 |
+| 3.10 | Metas do dia | Calorias, proteína, carboidrato e gordura, com de onde vieram e o piso; pelos protocolos aprovados, com o protocolo de cada número | C8; workflow 34 | C8 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-029, DEC-053 |
+| 3.11 | Gasto estimado visível | O gasto estimado, com a linha das semanas e o porquê de cada mudança | C8, PQ; workflow 34 | C8, PQ | pessoa | 1 | desenhado na Fase 2 | DEC-063 |
+| 3.12 | Ideias de refeição do dia | Por horário e por grupos, com trocas da mesma família, respeitando restrições, escolhas e o que não gosta; "Registrar o almoço" (o nome da próxima refeição, DEC-073) e "Registrar esta" com "Desfazer"; a proteína por refeição como comentário da Dani | C9; workflow 35 | C9 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-063 |
+| 3.13 | Grupos da semana | Dias com fonte de ferro, porções de frutas e verduras e os grupos do Guia Alimentar; de 14 a 17, só os grupos, e o responsável não vê | C10; workflow 36 | C10 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-064 |
 
 ## 4. Água e sal
 
-| # | Funcionalidade | O que faz | Onde | Quem | Entrega | Situação | DEC |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 4.01 | "+ água" | Um toque registra o copo ou a garrafa de sempre | H, C7; workflow 33 | pessoa, adolescente | 1 | desenhado na Fase 2 | — |
-| 4.02 | Meta de água do dia | Base, treino e calor, com o motivo e um teto | C7; workflow 34 | pessoa, adolescente | 1 | desenhado na Fase 2 | — |
-| 4.03 | Clima do dia | O calor da cidade entra na meta de água | workflow 63 | rotina | 3 | desenhado | — |
-| 4.04 | Sugestão de sal | Só com treino longo ou calor, saúde respondida e sem impedimento; nunca de 14 a 17 | T5, C7; motor.md | pessoa | 3 | desenhado | DEC-029 |
-| 4.05 | Sódio pela lupa | O sódio só pelos industrializados com a lupa, com o aviso de que o sal de casa não entra; de 14 a 17, só a lupa explicada; o número fica no Modo profissional (15.10) | C10; workflow 36 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-064 |
+| # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 4.01 | "+ água" | Um toque registra o copo ou a garrafa de sempre | H, C7; workflow 33 | H, C7 | pessoa, adolescente | 1 | desenhado na Fase 2 | — |
+| 4.02 | Meta de água do dia | Base, treino e calor, com o motivo e um teto | C7; workflow 34 | C7 | pessoa, adolescente | 1 | desenhado na Fase 2 | — |
+| 4.03 | Clima do dia | O calor da cidade entra na meta de água | workflow 63 | T5 (calor) | rotina | 3 | desenhado na Fase 2 | — |
+| 4.04 | Sugestão de sal | Só com treino longo ou calor, saúde respondida e sem impedimento; nunca de 14 a 17 | T5, C7; motor.md | T5, C7 | pessoa | 3 | desenhado na Fase 2 | DEC-029 |
+| 4.05 | Sódio pela lupa | O sódio só pelos industrializados com a lupa, com o aviso de que o sal de casa não entra; de 14 a 17, só a lupa explicada; o número fica no Modo profissional (15.10) | C10; workflow 36 | C10 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-064 |
 
 ## 5. Musculação
 
-| # | Funcionalidade | O que faz | Onde | Quem | Entrega | Situação | DEC |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 5.01 | Plano de musculação | Divisão, exercícios, séries, cargas; a IA monta dentro de regras fixas, pelos protocolos aprovados e pelo lugar onde a pessoa treina | T, T9; workflow 40 | pessoa, adolescente | 2 | desenhado na Fase 2 | DEC-053, DEC-061 |
-| 5.02 | Treino de hoje | A lista e "como você está?"; versão mais leve se preciso | T2 | pessoa, adolescente | 2 | desenhado na Fase 2 | — |
-| 5.03 | Treino em andamento | "Feita" com a carga sugerida; descanso; trocar exercício; "Senti dor" | T3; workflow 41 | pessoa, adolescente | 2 | desenhado na Fase 2 | — |
-| 5.04 | Fim do treino | Resumo, recordes, "como foi?" | T4 | pessoa, adolescente | 2 | desenhado na Fase 2 | — |
-| 5.05 | Histórico e exercício | Sessões passadas; como fazer; cargas de cada exercício | T7, T8 | pessoa, adolescente | 2 | desenhado na Fase 2 | — |
-| 5.06 | Progressão mais lenta de 14 a 17 | Sem teste de carga máxima nem série até a falha | motor.md, peça 5 | adolescente | 2 | desenhado na Fase 2 | DEC-012 |
-| 5.07 | O ciclo do treino | A fase, a semana do ciclo, a próxima semana leve, a data da troca e as séries por músculo na semana contra a faixa | T10; workflow 44 | pessoa, adolescente | 2 | desenhado na Fase 2 | DEC-059, DEC-063 |
-| 5.08 | Semana leve (deload) | Pelo calendário e pelos sinais (os dois) | T10, motor.md; workflow 44 | pessoa, adolescente | 2 | desenhado na Fase 2 | DEC-059 |
-| 5.09 | Catálogo com padrão de movimento e região | Cada exercício com o padrão de movimento e a região que carrega; publicado de `conhecimento/` | T8; workflow 04 | rotina | 2 | desenhado na Fase 2 | DEC-059 |
+| # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 5.01 | Plano de musculação | Divisão, exercícios, séries, cargas; a IA monta dentro de regras fixas, pelos protocolos aprovados e pelo lugar onde a pessoa treina | T, T9; workflow 40 | T, T9 | pessoa, adolescente | 2 | desenhado na Fase 2 | DEC-053, DEC-061 |
+| 5.02 | Treino de hoje | A lista e "como você está?"; versão mais leve se preciso | T2 | T2 | pessoa, adolescente | 2 | desenhado na Fase 2 | — |
+| 5.03 | Treino em andamento | "Feita" com a carga sugerida; descanso; trocar exercício; "Senti dor" | T3; workflow 41 | T3 | pessoa, adolescente | 2 | desenhado na Fase 2 | — |
+| 5.04 | Fim do treino | Resumo, recordes, "como foi?" | T4 | T4 | pessoa, adolescente | 2 | desenhado na Fase 2 | — |
+| 5.05 | Histórico e exercício | Sessões passadas; como fazer; cargas de cada exercício | T7, T8 | T7, T8 | pessoa, adolescente | 2 | desenhado na Fase 2 | — |
+| 5.06 | Progressão mais lenta de 14 a 17 | Sem teste de carga máxima nem série até a falha | motor.md, peça 5 | T10 (14 a 17) | adolescente | 2 | desenhado na Fase 2 | DEC-012 |
+| 5.07 | O ciclo do treino | A fase, a semana do ciclo, a próxima semana leve, a data da troca e as séries por músculo na semana contra a faixa | T10; workflow 44 | T10 | pessoa, adolescente | 2 | desenhado na Fase 2 | DEC-059, DEC-063 |
+| 5.08 | Semana leve (deload) | Pelo calendário e pelos sinais (os dois) | T10, motor.md; workflow 44 | T10 | pessoa, adolescente | 2 | desenhado na Fase 2 | DEC-059 |
+| 5.09 | Catálogo com padrão de movimento e região | Cada exercício com o padrão de movimento e a região que carrega; publicado de `conhecimento/` | T8; workflow 04 | T8 | rotina | 2 | desenhado na Fase 2 | DEC-059 |
 
 ## 6. Corrida e caminhada
 
-| # | Funcionalidade | O que faz | Onde | Quem | Entrega | Situação | DEC |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 6.01 | Plano de corrida | Sessões da semana; nenhum treino muito maior que o mais longo dos últimos 30 dias; começa do maior treino recente; até 21 km (maratona e ultra só no Modo profissional, 15.12) | T, T5; workflow 40 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-059, DEC-061 |
-| 6.02 | Preparo do dia | Comida, água e sal (se cabe) antes de um treino longo | T5 | pessoa, adolescente | 3 | desenhado na Fase 2 | — |
-| 6.03 | Registrar como foi | Distância, tempo, esforço; sem GPS | T6; workflow 42 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-027 |
-| 6.04 | Importar | Da Polar (entrega 3) e da Zepp (entrega 6); os dados só para a própria pessoa; ver a seção 17 | T6, T11, V9; workflows 43, 45 a 49 | pessoa, adolescente | 3 (Zepp, 6) | desenhado na Fase 2 | DEC-075 a DEC-088 |
-| 6.05 | Zonas pela fala e pelo esforço | As zonas pela fala e pelo esforço percebido; a frequência cardíaca por fórmula é opcional, com aviso | T5, PQ; workflow 40 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-059 |
-| 6.06 | Longão de 14 a 17 | O treino longo sobe no máximo 5% por vez | motor.md; workflow 40 | adolescente | 3 | desenhado na Fase 2 | DEC-059 |
-| 6.07 | Teste de campo | Oferta única e opcional depois de 2 semanas: correr ou caminhar 12 minutos em ritmo confortável; só 18 ou mais e sem triagem positiva | entrada, "Aos poucos"; T5 | pessoa | 2 | desenhado na Fase 2 | DEC-060 |
+| # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 6.01 | Plano de corrida | Sessões da semana; nenhum treino muito maior que o mais longo dos últimos 30 dias; começa do maior treino recente; até 21 km (maratona e ultra só no Modo profissional, 15.12) | T, T5; workflow 40 | T, T5 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-059, DEC-061 |
+| 6.02 | Preparo do dia | Comida, água e sal (se cabe) antes de um treino longo | T5 | T5 | pessoa, adolescente | 3 | desenhado na Fase 2 | — |
+| 6.03 | Registrar como foi | Distância, tempo, esforço; sem GPS | T6; workflow 42 | T6 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-027 |
+| 6.04 | Importar | Da Polar (entrega 3) e da Zepp (entrega 6); os dados só para a própria pessoa; ver a seção 17 | T6, T11, V9; workflows 43, 45 a 49 | T6, T11, V9 | pessoa, adolescente | 3 (Zepp, 6) | desenhado na Fase 2 | DEC-075 a DEC-088 |
+| 6.05 | Zonas pela fala e pelo esforço | As zonas pela fala e pelo esforço percebido; a frequência cardíaca por fórmula é opcional, com aviso | T5, PQ; workflow 40 | T5, PQ | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-059 |
+| 6.06 | Longão de 14 a 17 | O treino longo sobe no máximo 5% por vez | motor.md; workflow 40 | T5 (14 a 17) | adolescente | 3 | desenhado na Fase 2 | DEC-059 |
+| 6.07 | Teste de campo | Oferta única e opcional depois de 2 semanas: correr ou caminhar 12 minutos em ritmo confortável; só 18 ou mais e sem triagem positiva | entrada, "Aos poucos"; T5 | T5 | pessoa | 2 | desenhado na Fase 2 | DEC-060 |
 
 ## 7. Bike
 
-| # | Funcionalidade | O que faz | Onde | Quem | Entrega | Situação | DEC |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 7.01 | Plano de bike | Sessões da semana: tipo, tempo, intensidade; começa do maior treino recente | T, T5; workflow 40 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-061 |
-| 7.02 | Registrar o pedal | Rua, estrada, trilha, ergométrica, aula; distância, tempo, esforço | T6; workflow 42 | pessoa, adolescente | 3 | desenhado na Fase 2 | — |
-| 7.03 | Importar | Da Polar (entrega 3) e da Zepp (entrega 6), com a potência na bike; ver a seção 17 | T6, T11, V9; workflows 43, 45 a 49 | pessoa, adolescente | 3 (Zepp, 6) | desenhado na Fase 2 | DEC-075 a DEC-088 |
+| # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 7.01 | Plano de bike | Sessões da semana: tipo, tempo, intensidade; começa do maior treino recente | T, T5; workflow 40 | T, T5 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-061 |
+| 7.02 | Registrar o pedal | Rua, estrada, trilha, ergométrica, aula; distância, tempo, esforço | T6; workflow 42 | T6 | pessoa, adolescente | 3 | desenhado na Fase 2 | — |
+| 7.03 | Importar | Da Polar (entrega 3) e da Zepp (entrega 6), com a potência na bike; ver a seção 17 | T6, T11, V9; workflows 43, 45 a 49 | T6, T11, V9 | pessoa, adolescente | 3 (Zepp, 6) | desenhado na Fase 2 | DEC-075 a DEC-088 |
 
 ## 8. Evolução
 
-| # | Funcionalidade | O que faz | Onde | Quem | Entrega | Situação | DEC |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 8.01 | Peso pela tendência | O peso do dia em segundo plano | E, E2; workflow 60 | pessoa, adolescente | 4 | desenhado na Fase 2 | DEC-027 |
-| 8.02 | Cintura e gordura estimada | A cintura no ponto médio entre a última costela e o topo do osso do quadril; gordura pela fórmula da Marinha, nunca por foto; as outras medidas foram para E6 (16.01) | E2; workflow 60 | pessoa | 4 | desenhado na Fase 2 | DEC-029, DEC-066 |
-| 8.03 | Constância semanal | Dias com treino na semana e no mês, sem contar dias seguidos | E | pessoa, adolescente | 4 | desenhado na Fase 2 | DEC-027 |
-| 8.04 | Força, corrida e bike | Recordes, cargas, volume por semana; o maior treino dos últimos 30 dias | E3, E4 | pessoa, adolescente | 4 | desenhado na Fase 2 | DEC-063 |
-| 8.05 | Resumo da semana | Domingo às 19h: o que andou, o que travou, o que muda | E, E5; workflow 61 | pessoa, adolescente | 4 | desenhado na Fase 2 | DEC-028 |
-| 8.06 | Ajuste da semana | Gasto real pelo peso depois de 3 semanas, até 150 kcal por semana, sem os dias incompletos; vira proposta | motor.md, peça 7; workflow 61 | rotina | 4 | desenhado | DEC-029, DEC-062 |
-| 8.07 | Ciclo menstrual | Opcional, para todas; explica disposição e o sobe e desce do peso; de 14 a 17, nunca ligado a meta | V6, H | pessoa, adolescente | 4 | desenhado | DEC-021 |
-| 8.08 | Cintura no ponto médio | A cintura é medida desde o começo no ponto da faixa do NICE; o umbigo vira `abdomen`; quem mediu no umbigo começa uma série nova | V2, E2 | pessoa | 1 | desenhado na Fase 2 | DEC-066 |
-| 8.09 | Cintura pela altura | A cintura dividida pela altura, com a faixa e o aviso | E2, PQ; workflow 60 | pessoa | 4 | desenhado na Fase 2 | DEC-063 |
-| 8.10 | Carga da semana | A carga de cada sessão (esforço × minutos) de todas as modalidades, somada na semana e comparada com as 4 semanas anteriores | E4; workflow 44 | pessoa, adolescente | 4 | desenhado na Fase 2 | DEC-063 |
-| 8.11 | Retorno do mês | O começo e o fim do mês (medidas, força, corrida, constância), o que foi difícil e o que muda, com "Aplicar" a proposta do mês | E8; workflow 66 | pessoa, adolescente | 4 | desenhado na Fase 2 | DEC-063 |
-| 8.12 | Relatório para o profissional | A pessoa escolhe o que entra e baixa, para levar ao nutricionista, ao médico ou ao profissional de educação física | E8; workflow 66 | pessoa | 4 | desenhado na Fase 2 | DEC-063 |
-| 8.13 | Testes repetidos | Flexões, prancha, caminhada de 1 km e cintura, a cada 4 semanas, opcionais, com a comparação; só 18 ou mais | E9; workflow 64 | pessoa | 4 | desenhado na Fase 2 | DEC-063 |
+| # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 8.01 | Peso pela tendência | O peso do dia em segundo plano | E, E2; workflow 60 | E, E2 | pessoa, adolescente | 4 | desenhado na Fase 2 | DEC-027 |
+| 8.02 | Cintura e gordura estimada | A cintura no ponto médio entre a última costela e o topo do osso do quadril; gordura pela fórmula da Marinha, nunca por foto; as outras medidas foram para E6 (16.01) | E2; workflow 60 | E2 | pessoa | 4 | desenhado na Fase 2 | DEC-029, DEC-066 |
+| 8.03 | Constância semanal | Dias com treino na semana e no mês, sem contar dias seguidos | E | E | pessoa, adolescente | 4 | desenhado na Fase 2 | DEC-027 |
+| 8.04 | Força, corrida e bike | Recordes, cargas, volume por semana; o maior treino dos últimos 30 dias | E3, E4 | E3, E4 | pessoa, adolescente | 4 | desenhado na Fase 2 | DEC-063 |
+| 8.05 | Resumo da semana | Domingo às 19h: o que andou, o que travou, o que muda | E, E5; workflow 61 | E, E5 | pessoa, adolescente | 4 | desenhado na Fase 2 | DEC-028 |
+| 8.06 | Ajuste da semana | Gasto real pelo peso depois de 3 semanas, até 150 kcal por semana, sem os dias incompletos; vira proposta | motor.md, peça 7; workflow 61 | E (a proposta) | rotina | 4 | desenhado na Fase 2 | DEC-029, DEC-062 |
+| 8.07 | Ciclo menstrual | Opcional, para todas; explica disposição e o sobe e desce do peso; de 14 a 17, nunca ligado a meta | V6, H | V6, H | pessoa, adolescente | 4 | desenhado na Fase 2 | DEC-021 |
+| 8.08 | Cintura no ponto médio | A cintura é medida desde o começo no ponto da faixa do NICE; o umbigo vira `abdomen`; quem mediu no umbigo começa uma série nova | V2, E2 | V2, E2 | pessoa | 1 | desenhado na Fase 2 | DEC-066 |
+| 8.09 | Cintura pela altura | A cintura dividida pela altura, com a faixa e o aviso | E2, PQ; workflow 60 | E2, PQ | pessoa | 4 | desenhado na Fase 2 | DEC-063 |
+| 8.10 | Carga da semana | A carga de cada sessão (esforço × minutos) de todas as modalidades, somada na semana e comparada com as 4 semanas anteriores | E4; workflow 44 | E4 | pessoa, adolescente | 4 | desenhado na Fase 2 | DEC-063 |
+| 8.11 | Retorno do mês | O começo e o fim do mês (medidas, força, corrida, constância), o que foi difícil e o que muda, com "Aplicar" a proposta do mês | E8; workflow 66 | E8 | pessoa, adolescente | 4 | desenhado na Fase 2 | DEC-063 |
+| 8.12 | Relatório para o profissional | A pessoa escolhe o que entra e baixa, para levar ao nutricionista, ao médico ou ao profissional de educação física | E8; workflow 66 | E8 | pessoa | 4 | desenhado na Fase 2 | DEC-063 |
+| 8.13 | Testes repetidos | Flexões, prancha, caminhada de 1 km e cintura, a cada 4 semanas, opcionais, com a comparação; só 18 ou mais | E9; workflow 64 | E9 | pessoa | 4 | desenhado na Fase 2 | DEC-063 |
 
 ## 9. Avisos
 
-| # | Funcionalidade | O que faz | Onde | Quem | Entrega | Situação | DEC |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 9.01 | Avisos no aparelho | Web Push com o app na Tela de Início | workflows 50 a 52 | pessoa, adolescente | 1 | desenhado | — |
-| 9.02 | Limite e silêncio | Até 2 por dia (adultos), 1 de 14 a 17; nada à noite; das 21h às 8h até os horários serem confirmados | ia.md, seção 3; workflow 50 | rotina | 1 | desenhado | DEC-028, DEC-062 |
-| 9.03 | Lembrete de treino | 1 hora antes do horário de treinar | workflow 50 | pessoa, adolescente | 2 | desenhado | — |
-| 9.04 | Quem some | Mensagem em 2 e 5 dias; silêncio depois de 7; e-mail se a pessoa permitiu | jornadas, jornada 6; workflow 50 | pessoa, adolescente | 1 | desenhado | DEC-028 |
-| 9.05 | Bom dia | O plano do dia em duas frases; desligado por padrão | workflow 50 | pessoa | 1 | desenhado | DEC-028 |
-| 9.06 | Água baixa, preparo de treino longo | Lembretes ligados ao dia | workflow 50 | pessoa, adolescente | 3 | desenhado | — |
+| # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 9.01 | Avisos no aparelho | Web Push com o app na Tela de Início | workflows 50 a 52 | V8 | pessoa, adolescente | 1 | desenhado na Fase 2 | — |
+| 9.02 | Limite e silêncio | Até 2 por dia (adultos), 1 de 14 a 17; nada à noite; das 21h às 8h até os horários serem confirmados | ia.md, seção 3; workflow 50 | V8 | rotina | 1 | desenhado na Fase 2 | DEC-028, DEC-062 |
+| 9.03 | Lembrete de treino | 1 hora antes do horário de treinar | workflow 50 | V8, H | pessoa, adolescente | 2 | desenhado na Fase 2 | — |
+| 9.04 | Quem some | Mensagem em 2 e 5 dias; silêncio depois de 7; e-mail se a pessoa permitiu | jornadas, jornada 6; workflow 50 | H (a volta) | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-028 |
+| 9.05 | Bom dia | O plano do dia em duas frases; desligado por padrão | workflow 50 | V8, H | pessoa | 1 | desenhado na Fase 2 | DEC-028 |
+| 9.06 | Água baixa, preparo de treino longo | Lembretes ligados ao dia | workflow 50 | V8, C7 | pessoa, adolescente | 3 | desenhado na Fase 2 | — |
 
 ## 10. Você e privacidade
 
-| # | Funcionalidade | O que faz | Onde | Quem | Entrega | Situação | DEC |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 10.01 | Corpo, objetivos, comida, treino | Ver e mudar tudo o que o Boora sabe; em V5, a experiência por modalidade, o maior treino recente e onde treina | V2 a V5 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-061 |
-| 10.02 | Mudar de objetivo | Antes e depois, para confirmar | V3, P | pessoa, adolescente | 1 | desenhado na Fase 2 | — |
-| 10.03 | Saúde e segurança | Triagem, condições, remédios, lesões, gravidez; transtorno alimentar (já teve ou trata), histórico de peso (opcional) e suplementos com a dose | V6 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-022, DEC-056, DEC-061, DEC-062 |
-| 10.04 | Avisos | Canal, limite, horários de silêncio, tipos | V8 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-028 |
-| 10.05 | Apps conectados | Conectar e desconectar a Polar e a Zepp; ver a seção 17 | V9, V9a, V9b; workflow 43 | pessoa, adolescente | 3 (Zepp, 6) | desenhado na Fase 2 | DEC-075, DEC-083, DEC-084, DEC-086 |
-| 10.06 | Consentimentos e meus dados | Retirar cada consentimento; baixar todos os dados | V10; workflows 12 e 13 | pessoa, adolescente | 1 | desenhado na Fase 2 | — |
-| 10.07 | Excluir a conta | 7 dias para desfazer; cancela a assinatura | V11; workflow 14 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-030 |
-| 10.08 | Foto do corpo | Só para 18 ou mais, por iniciativa da pessoa; nunca vai à IA; cifrada, sem lembrete; lado a lado só quando a pessoa pede | V2, E6 | pessoa | 4 | desenhado | DEC-029, DEC-066 |
-| 10.09 | Aparência | O tema segue o aparelho; a pessoa pode fixar claro ou escuro | V14 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-044 |
+| # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 10.01 | Corpo, objetivos, comida, treino | Ver e mudar tudo o que o Boora sabe; em V5, a experiência por modalidade, o maior treino recente e onde treina | V2 a V5 | V2, V3, V4, V5 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-061 |
+| 10.02 | Mudar de objetivo | Antes e depois, para confirmar | V3, P | V3, P | pessoa, adolescente | 1 | desenhado na Fase 2 | — |
+| 10.03 | Saúde e segurança | Triagem, condições, remédios, lesões, gravidez; transtorno alimentar (já teve ou trata), histórico de peso (opcional) e suplementos com a dose | V6 | V6 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-022, DEC-056, DEC-061, DEC-062 |
+| 10.04 | Avisos | Canal, limite, horários de silêncio, tipos | V8 | V8 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-028 |
+| 10.05 | Apps conectados | Conectar e desconectar a Polar e a Zepp; ver a seção 17 | V9, V9a, V9b; workflow 43 | V9, V9a, V9b | pessoa, adolescente | 3 (Zepp, 6) | desenhado na Fase 2 | DEC-075, DEC-083, DEC-084, DEC-086 |
+| 10.06 | Consentimentos e meus dados | Retirar cada consentimento; baixar todos os dados | V10; workflows 12 e 13 | V10 | pessoa, adolescente | 1 | desenhado na Fase 2 | — |
+| 10.07 | Excluir a conta | 7 dias para desfazer; cancela a assinatura | V11; workflow 14 | V11 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-030 |
+| 10.08 | Foto do corpo | Só para 18 ou mais, por iniciativa da pessoa; nunca vai à IA; cifrada, sem lembrete; lado a lado só quando a pessoa pede | V2, E6 | V2, E6 | pessoa | 4 | desenhado na Fase 2 | DEC-029, DEC-066 |
+| 10.09 | Aparência | O tema segue o aparelho; a pessoa pode fixar claro ou escuro | V14 | V14 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-044 |
 
 ## 11. Modo adolescente e responsável
 
-| # | Funcionalidade | O que faz | Onde | Quem | Entrega | Situação | DEC |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 11.01 | Modo adolescente | Sem perda de peso, déficit, peso-alvo, foto do corpo nem sal; configuração mais protetiva; sem calorias no Hoje; nas medidas, só a altura; sem testes; suplementos com resposta fixa | entrada; motor.md; ia.md | adolescente | 1 | desenhado na Fase 2 (o começo; o resto em cada seção) | DEC-012, DEC-056, DEC-063, DEC-066 |
-| 11.02 | Equações de energia para adolescentes | NASEM 2023, sem Mifflin-St Jeor | motor.md, peças 1 e 2 | rotina | 1 | desenhado | DEC-012 |
-| 11.03 | Convite ao responsável | De 14 a 17; até confirmar, a IA, as fotos e os avisos ficam fechados | entrada, passo 15; workflow 15 | adolescente, responsável | 1 | desenhado na Fase 2 | DEC-012, DEC-035 |
-| 11.04 | Área do responsável | A mesma de 14 a 17: vínculo, configurações, consentimentos, avisos, tempo de uso, assinatura, encerrar; enviar exame (16.07, entrega 4) | R a R7 | responsável | 1 | desenhado na Fase 2 | DEC-012, DEC-035, DEC-065 |
-| 11.05 | Responsável na conta | Quem é, o estado do vínculo, "Compartilhar com o responsável" | V12 | adolescente | 1 | desenhado na Fase 2 | DEC-012 |
-| 11.06 | Aos 18 anos | Avisa os dois, encerra o vínculo, oferece rever os objetivos e assumir a assinatura | entrada; [assinatura.md](assinatura.md) | adolescente, responsável | 1 | desenhado | DEC-012, DEC-024 |
-| 11.07 | IMC por idade, só para segurança | Calculado pela OMS e nunca mostrado; abaixo de −2 desvios, pausa e indica o pediatra | motor.md; workflows 21 e 64 | rotina | 1 | desenhado | DEC-066 |
+| # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 11.01 | Modo adolescente | Sem perda de peso, déficit, peso-alvo, foto do corpo nem sal; configuração mais protetiva; sem calorias no Hoje; nas medidas, só a altura; sem testes; suplementos com resposta fixa | entrada; motor.md; ia.md | passo-2, H | adolescente | 1 | desenhado na Fase 2 (o começo; o resto em cada seção) | DEC-012, DEC-056, DEC-063, DEC-066 |
+| 11.02 | Equações de energia para adolescentes | NASEM 2023, sem Mifflin-St Jeor | motor.md, peças 1 e 2 | PQ (14 a 17) | rotina | 1 | desenhado na Fase 2 | DEC-012 |
+| 11.03 | Convite ao responsável | De 14 a 17; até confirmar, a IA, as fotos e os avisos ficam fechados | entrada, passo 15; workflow 15 | passo-17, R1 | adolescente, responsável | 1 | desenhado na Fase 2 | DEC-012, DEC-035 |
+| 11.04 | Área do responsável | A mesma de 14 a 17: vínculo, configurações, consentimentos, avisos, tempo de uso, assinatura, encerrar; enviar exame (16.07, entrega 4) | R a R7 | R, R2, R3, R4, R5, R6, R7 | responsável | 1 | desenhado na Fase 2 | DEC-012, DEC-035, DEC-065 |
+| 11.05 | Responsável na conta | Quem é, o estado do vínculo, "Compartilhar com o responsável" | V12 | V12 | adolescente | 1 | desenhado na Fase 2 | DEC-012 |
+| 11.06 | Aos 18 anos | Avisa os dois, encerra o vínculo, oferece rever os objetivos e assumir a assinatura | entrada; [assinatura.md](assinatura.md) | H (18 anos) | adolescente, responsável | 1 | desenhado na Fase 2 | DEC-012, DEC-024 |
+| 11.07 | IMC por idade, só para segurança | Calculado pela OMS e nunca mostrado; abaixo de −2 desvios, pausa e indica o pediatra | motor.md; workflows 21 e 64 | H (14 a 17) | rotina | 1 | desenhado na Fase 2 | DEC-066 |
 
 ## 12. Assinatura
 
-| # | Funcionalidade | O que faz | Onde | Quem | Entrega | Situação | DEC |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 12.01 | Teste de 7 dias | Sem cartão, tudo liberado; avisos nos dias 5 e 7 | assinatura.md; workflow 71 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-013, DEC-032 |
-| 12.02 | Assinar | Mensal (R$ 19,90) ou anual (R$ 149,90); Pix ou cartão, pagos no Asaas | V13; workflow 70 | pessoa | 1 | desenhado na Fase 2 | DEC-013, DEC-014 |
-| 12.03 | O responsável paga | De 14 a 17; o adolescente nunca vê o pagamento | R6; workflow 70 | responsável | 1 | desenhado na Fase 2 | DEC-024 |
-| 12.04 | Atraso | 7 dias funcionando, avisos, depois pausa; volta ao pagar | assinatura.md; workflows 70 e 71 | pessoa, responsável | 1 | desenhado na Fase 2 | DEC-014 |
-| 12.05 | Cancelar | Vale até o fim do período pago; sem pressão para ficar; devolução inteira só nos 7 dias de arrependimento | V13; workflow 70 | pessoa, responsável | 1 | desenhado na Fase 2 | DEC-013, DEC-034 |
-| 12.06 | Trocar de plano ou de forma | Plano no próximo ciclo; forma pela página do Asaas | V13; workflow 70 | pessoa, responsável | 1 | desenhado na Fase 2 | DEC-014 |
-| 12.07 | Pagamentos e recibos | A lista com o recibo do Asaas | V13 | pessoa, responsável | 1 | desenhado na Fase 2 | DEC-014 |
-| 12.08 | Conta pausada | Só para ver, baixar e excluir; os dados ficam 90 dias, com e-mails 30 e 7 dias antes | assinatura.md; workflow 71 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-033 |
+| # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 12.01 | Teste de 7 dias | Sem cartão, tudo liberado; avisos nos dias 5 e 7 | assinatura.md; workflow 71 | V13, H | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-013, DEC-032 |
+| 12.02 | Assinar | Mensal (R$ 19,90) ou anual (R$ 149,90); Pix ou cartão, pagos no Asaas | V13; workflow 70 | V13 | pessoa | 1 | desenhado na Fase 2 | DEC-013, DEC-014 |
+| 12.03 | O responsável paga | De 14 a 17; o adolescente nunca vê o pagamento | R6; workflow 70 | R6 | responsável | 1 | desenhado na Fase 2 | DEC-024 |
+| 12.04 | Atraso | 7 dias funcionando, avisos, depois pausa; volta ao pagar | assinatura.md; workflows 70 e 71 | V13, H | pessoa, responsável | 1 | desenhado na Fase 2 | DEC-014 |
+| 12.05 | Cancelar | Vale até o fim do período pago; sem pressão para ficar; devolução inteira só nos 7 dias de arrependimento | V13; workflow 70 | V13 | pessoa, responsável | 1 | desenhado na Fase 2 | DEC-013, DEC-034 |
+| 12.06 | Trocar de plano ou de forma | Plano no próximo ciclo; forma pela página do Asaas | V13; workflow 70 | V13 | pessoa, responsável | 1 | desenhado na Fase 2 | DEC-014 |
+| 12.07 | Pagamentos e recibos | A lista com o recibo do Asaas | V13 | V13 | pessoa, responsável | 1 | desenhado na Fase 2 | DEC-014 |
+| 12.08 | Conta pausada | Só para ver, baixar e excluir; os dados ficam 90 dias, com e-mails 30 e 7 dias antes | assinatura.md; workflow 71 | H (pausada), V13 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-033 |
 
 ## 13. Administrador
 
-| # | Funcionalidade | O que faz | Onde | Quem | Entrega | Situação | DEC |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 13.01 | Entrada do administrador | Senha, código no e-mail, aparelho lembrado, bloqueio, registro | [administrador.md](administrador.md); workflow 75 | Jean | 1 | desenhado na Fase 2 | DEC-025 |
-| 13.02 | Hoje do administrador | Falhas, atrasos, números do dia e do mês, custo de IA sobre a receita | administrador.md; workflow 76 | Jean | 1 | desenhado na Fase 2 | DEC-025 |
-| 13.03 | Pessoas | Busca, ficha sem conteúdo de saúde, ações com nível de confirmação | administrador.md; workflow 76 | Jean | 1 | desenhado na Fase 2 | DEC-025 |
-| 13.04 | Assinaturas | Receita, testes convertidos, atrasos, cancelamentos | administrador.md; workflow 76 | Jean | 1 | desenhado na Fase 2 | DEC-025 |
-| 13.05 | Custo de IA | Por função, modelo e pessoa; preço por milhão ajustável | administrador.md; workflow 77 | Jean | 1 | desenhado na Fase 2 | DEC-025 |
-| 13.06 | Falhas | O único lugar dos avisos de falha | administrador.md; workflow 01 | Jean | 1 | desenhado na Fase 2 | DEC-018 |
-| 13.07 | Segurança em número | Alertas por tipo e semana, sem pessoa; menos de 5 aparece como "menos de 5"; com energia baixa, valor crítico de exame, teto de suplemento e IMC por idade | administrador.md | Jean | 1 | desenhado na Fase 2 | DEC-025, DEC-055, DEC-056, DEC-065, DEC-066 |
-| 13.08 | Textos fixos | Versões das mensagens de segurança e das palavras de risco; rascunho e "Publicar"; com os textos novos: exames por marcador, valor crítico, B12, gestação, teto de suplemento, energia baixa | administrador.md | Jean | 1 | desenhado na Fase 2 | DEC-011, DEC-025, DEC-054, DEC-055, DEC-056, DEC-064, DEC-065 |
-| 13.09 | Chaves | Cobrança em teste ou produção; desligar a foto numa emergência de custo; a chave Modo profissional (15.04) | administrador.md; workflow 76 | Jean | 1 | desenhado na Fase 2 | DEC-025, DEC-052 |
+| # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 13.01 | Entrada do administrador | Senha, código no e-mail, aparelho lembrado, bloqueio, registro | [administrador.md](administrador.md); workflow 75 | AE | Jean | 1 | desenhado na Fase 2 | DEC-025 |
+| 13.02 | Hoje do administrador | Falhas, atrasos, números do dia e do mês, custo de IA sobre a receita | administrador.md; workflow 76 | AH | Jean | 1 | desenhado na Fase 2 | DEC-025 |
+| 13.03 | Pessoas | Busca, ficha sem conteúdo de saúde, ações com nível de confirmação | administrador.md; workflow 76 | AP, AP2 | Jean | 1 | desenhado na Fase 2 | DEC-025 |
+| 13.04 | Assinaturas | Receita, testes convertidos, atrasos, cancelamentos | administrador.md; workflow 76 | AA, AA2 | Jean | 1 | desenhado na Fase 2 | DEC-025 |
+| 13.05 | Custo de IA | Por função, modelo e pessoa; preço por milhão ajustável | administrador.md; workflow 77 | AI, AI2 | Jean | 1 | desenhado na Fase 2 | DEC-025 |
+| 13.06 | Falhas | O único lugar dos avisos de falha | administrador.md; workflow 01 | AF, AF2 | Jean | 1 | desenhado na Fase 2 | DEC-018 |
+| 13.07 | Segurança em número | Alertas por tipo e semana, sem pessoa; menos de 5 aparece como "menos de 5"; com energia baixa, valor crítico de exame, teto de suplemento e IMC por idade | administrador.md | AS | Jean | 1 | desenhado na Fase 2 | DEC-025, DEC-055, DEC-056, DEC-065, DEC-066 |
+| 13.08 | Textos fixos | Versões das mensagens de segurança e das palavras de risco; rascunho e "Publicar"; com os textos novos: exames por marcador, valor crítico, B12, gestação, teto de suplemento, energia baixa | administrador.md | AT, AT2 | Jean | 1 | desenhado na Fase 2 | DEC-011, DEC-025, DEC-054, DEC-055, DEC-056, DEC-064, DEC-065 |
+| 13.09 | Chaves | Cobrança em teste ou produção; desligar a foto numa emergência de custo; a chave Modo profissional (15.04) | administrador.md; workflow 76 | AY3 | Jean | 1 | desenhado na Fase 2 | DEC-025, DEC-052 |
 
 ## 14. Sistema
 
-| # | Funcionalidade | O que faz | Onde | Quem | Entrega | Situação | DEC |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 14.01 | Porteiro | Confere a sessão em todo pedido do app | workflow 03 | rotina | 1 | desenhado | DEC-005 |
-| 14.02 | Ligação com o GitHub | Cópia diária dos workflows e publicação no Merge; os SQL aplicados pelo workflow 00 | workflow 00; Actions | rotina | 1 | desenhado | DEC-005 |
-| 14.03 | Limpeza | Sessões, códigos e contas excluídas depois de 7 dias | workflow 02 | rotina | 1 | desenhado | DEC-030 |
-| 14.04 | Registro de falhas | Só o tipo do erro, sem dado de saúde | workflow 01 | rotina | 1 | desenhado | DEC-018 |
-| 14.05 | Custo de IA por chamada | Tokens e custo de cada chamada, sem o texto | workflows 20, 31, 50, 61, 64, 65, 66 e 77 | rotina | 1 | desenhado | DEC-025 |
+| # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 14.01 | Porteiro | Confere a sessão em todo pedido do app | workflow 03 | passo-15 (sessão acabou) | rotina | 1 | desenhado na Fase 2 | DEC-005 |
+| 14.02 | Ligação com o GitHub | Cópia diária dos workflows e publicação no Merge; os SQL aplicados pelo workflow 00 | workflow 00; Actions | AY | rotina | 1 | desenhado na Fase 2 | DEC-005 |
+| 14.03 | Limpeza | Sessões, códigos e contas excluídas depois de 7 dias | workflow 02 | AY | rotina | 1 | desenhado na Fase 2 | DEC-030 |
+| 14.04 | Registro de falhas | Só o tipo do erro, sem dado de saúde | workflow 01 | AF | rotina | 1 | desenhado na Fase 2 | DEC-018 |
+| 14.05 | Custo de IA por chamada | Tokens e custo de cada chamada, sem o texto | workflows 20, 31, 50, 61, 64, 65, 66 e 77 | AI | rotina | 1 | desenhado na Fase 2 | DEC-025 |
 
 ## 15. Base profissional e Modo profissional
 
-| # | Funcionalidade | O que faz | Onde | Quem | Entrega | Situação | DEC |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 15.01 | Base técnica | Os protocolos de nutrição e de treino e o catálogo em `conhecimento/`, com id, versão, para quem vale, regras, fontes e estado; assinados por CRN e CREF; revisão a cada mudança e uma vez por ano | [arquitetura.md](arquitetura.md), "A base técnica" | Jean | 1 | desenhado | DEC-051, DEC-058 |
-| 15.02 | Publicar o conhecimento | No Merge, os arquivos de `conhecimento/` vão ao banco; só `estado: aprovado` vale para o motor e para a Dani; o rascunho fica guardado | workflow 04; Action "Publicar no banco e no n8n" | rotina | 1 | desenhado | DEC-051 |
-| 15.03 | A Dani consulta a base | Antes de responder, busca nos protocolos aprovados, explica com eles, cita o protocolo e nunca sai dele; sem protocolo, as regras fixas e o profissional | ia.md; workflow 24 | pessoa, adolescente | 1 | desenhado | DEC-053 |
-| 15.04 | Modo profissional | Chave geral, desligada no começo, que só o Jean liga (nível 3); mostra quantos itens têm protocolo aprovado e quais ficam escondidos | administrador.md, Sistema › Chaves; workflow 76 | Jean | 1 | desenhado na Fase 2 | DEC-052 |
-| 15.05 | Protocolos e Amostras | A lista por área com o estado, a versão, quem aprovou e quando; dentro, o texto, as versões e as Amostras dos cenários; aprovar é no GitHub | administrador.md, Protocolos; workflow 78 | Jean | 1 | desenhado na Fase 2 | DEC-051, DEC-058, DEC-067 |
-| 15.06 | Cenários de personas | De 10 a 15 personas com o resultado esperado; toda mudança de protocolo roda os cenários antes do Merge | `cenarios.md`; workflow 78 | rotina | 1 | desenhado | DEC-067 |
-| 15.07 | Plano de refeições com substituições | No Modo profissional, as ideias de refeição viram o plano de refeições com os equivalentes e as substituições | C9; workflow 35 | pessoa | 4 | desenhado na Fase 2 | DEC-052, DEC-063 |
-| 15.08 | Proteína por refeição | No Modo profissional, a proteína por refeição vira meta | C8, C9; workflows 34 e 35 | pessoa | 4 | desenhado na Fase 2 | DEC-052, DEC-063 |
-| 15.09 | Micronutrientes em miligramas | Ferro, cálcio, vitamina D, B12, folato, sódio, potássio, magnésio, zinco e fibra, com a faixa de erro e "base completa" ou "base incompleta"; pelas DRIs | C10; workflow 36 | pessoa | 4 | desenhado na Fase 2 | DEC-052, DEC-064 |
-| 15.10 | Sódio em número | O sódio em miligramas, além da lupa | C10; workflow 36 | pessoa | 4 | desenhado na Fase 2 | DEC-064 |
-| 15.11 | Dose de suplemento | A dose sai do protocolo do CRN; o teto continua por cima | P; ia.md | pessoa | 4 | desenhado | DEC-052, DEC-056 |
-| 15.12 | Maratona e ultra | Planos acima de 21 km, só com plano assinado pelo CREF | T5; workflow 40 | pessoa | 4 | desenhado | DEC-052, DEC-059 |
-| 15.13 | Dobras uma a uma | As dobras, a equação e o avaliador (CRN ou CREF) | E6; workflow 64 | pessoa | 4 | desenhado | DEC-052, DEC-066 |
-| 15.14 | Sugestão por exame | Sugestão de comida ou de suplemento por causa de um exame, com protocolo do CRN | E7; workflow 65 | pessoa | 4 | desenhado | DEC-052, DEC-065 |
-| 15.15 | Acréscimo da gestação | O acréscimo de energia na gestação e na lactação, por regra fixa do protocolo assinado | C8; workflow 34 | pessoa | 4 | desenhado | DEC-052, DEC-054 |
+| # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 15.01 | Base técnica | Os protocolos de nutrição e de treino e o catálogo em `conhecimento/`, com id, versão, para quem vale, regras, fontes e estado; assinados por CRN e CREF; revisão a cada mudança e uma vez por ano | [arquitetura.md](arquitetura.md), "A base técnica" | AR | Jean | 1 | desenhado na Fase 2 | DEC-051, DEC-058 |
+| 15.02 | Publicar o conhecimento | No Merge, os arquivos de `conhecimento/` vão ao banco; só `estado: aprovado` vale para o motor e para a Dani; o rascunho fica guardado | workflow 04; Action "Publicar no banco e no n8n" | AR | rotina | 1 | desenhado na Fase 2 | DEC-051 |
+| 15.03 | A Dani consulta a base | Antes de responder, busca nos protocolos aprovados, explica com eles, cita o protocolo e nunca sai dele; sem protocolo, as regras fixas e o profissional | ia.md; workflow 24 | P, PQ | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-053 |
+| 15.04 | Modo profissional | Chave geral, desligada no começo, que só o Jean liga (nível 3); mostra quantos itens têm protocolo aprovado e quais ficam escondidos | administrador.md, Sistema › Chaves; workflow 76 | AY3 | Jean | 1 | desenhado na Fase 2 | DEC-052 |
+| 15.05 | Protocolos e Amostras | A lista por área com o estado, a versão, quem aprovou e quando; dentro, o texto, as versões e as Amostras dos cenários; aprovar é no GitHub | administrador.md, Protocolos; workflow 78 | AR, AR2 | Jean | 1 | desenhado na Fase 2 | DEC-051, DEC-058, DEC-067 |
+| 15.06 | Cenários de personas | De 10 a 15 personas com o resultado esperado; toda mudança de protocolo roda os cenários antes do Merge | `cenarios.md`; workflow 78 | AR2 | rotina | 1 | desenhado na Fase 2 | DEC-067 |
+| 15.07 | Plano de refeições com substituições | No Modo profissional, as ideias de refeição viram o plano de refeições com os equivalentes e as substituições | C9; workflow 35 | C9 | pessoa | 4 | desenhado na Fase 2 | DEC-052, DEC-063 |
+| 15.08 | Proteína por refeição | No Modo profissional, a proteína por refeição vira meta | C8, C9; workflows 34 e 35 | C8, C9 | pessoa | 4 | desenhado na Fase 2 | DEC-052, DEC-063 |
+| 15.09 | Micronutrientes em miligramas | Ferro, cálcio, vitamina D, B12, folato, sódio, potássio, magnésio, zinco e fibra, com a faixa de erro e "base completa" ou "base incompleta"; pelas DRIs | C10; workflow 36 | C10 | pessoa | 4 | desenhado na Fase 2 | DEC-052, DEC-064 |
+| 15.10 | Sódio em número | O sódio em miligramas, além da lupa | C10; workflow 36 | C10 | pessoa | 4 | desenhado na Fase 2 | DEC-064 |
+| 15.11 | Dose de suplemento | A dose sai do protocolo do CRN; o teto continua por cima | P; ia.md | P (Modo profissional) | pessoa | 4 | desenhado na Fase 2 | DEC-052, DEC-056 |
+| 15.12 | Maratona e ultra | Planos acima de 21 km, só com plano assinado pelo CREF | T5; workflow 40 | T5 (Modo profissional) | pessoa | 4 | desenhado na Fase 2 | DEC-052, DEC-059 |
+| 15.13 | Dobras uma a uma | As dobras, a equação e o avaliador (CRN ou CREF) | E6; workflow 64 | E6 (Modo profissional) | pessoa | 4 | desenhado na Fase 2 | DEC-052, DEC-066 |
+| 15.14 | Sugestão por exame | Sugestão de comida ou de suplemento por causa de um exame, com protocolo do CRN | E7; workflow 65 | C10 (Modo profissional), E7 | pessoa | 4 | desenhado na Fase 2 | DEC-052, DEC-065 |
+| 15.15 | Acréscimo da gestação | O acréscimo de energia na gestação e na lactação, por regra fixa do protocolo assinado | C8; workflow 34 | C8 (Modo profissional) | pessoa | 4 | desenhado na Fase 2 | DEC-052, DEC-054 |
 
 ## 16. Medidas e exames
 
-| # | Funcionalidade | O que faz | Onde | Quem | Entrega | Situação | DEC |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 16.01 | Medidas do corpo | As medidas que a pessoa escolhe (cintura sugerida a todos de 18 ou mais; abdômen, quadril, pescoço, tórax, braço, antebraço, coxa e panturrilha disponíveis), com o guia de como medir e o lado guardado; "mudou" só acima de 2 cm na tendência de 3 medidas; de 14 a 17, só a altura | E6; workflow 64 | pessoa, adolescente | 4 | desenhado na Fase 2 | DEC-066 |
-| 16.02 | Bioimpedância pela foto | "Importar relatório": a pessoa confere cada número e salva; a foto é apagada; sem idade metabólica, tipo físico nem escore; só 18 ou mais | E6, E6a; workflow 64 | pessoa | 4 | desenhado na Fase 2 | DEC-066 |
-| 16.03 | Dobras como resultado | Fora do Modo profissional, só o resultado, como gordura informada | E6; workflow 64 | pessoa | 4 | desenhado na Fase 2 | DEC-066 |
-| 16.04 | Enviar exame | Só por iniciativa da pessoa (a Dani nunca pede); o laudo é lido, a pessoa confere cada valor e salva, e o arquivo é apagado | E7, E7a; workflow 65 | pessoa | 4 | desenhado na Fase 2 | DEC-065 |
-| 16.05 | Exames por marcador | A linha do tempo de cada marcador com a faixa do laudo e o texto fixo (o que mede, o que mexe nele, o profissional), sem "você tem"; o exame e o diário lado a lado, sem sugestão; testosterona e estradiol sem faixa nem texto | E7, E7b; workflows 36 e 65 | pessoa | 4 | desenhado na Fase 2 | DEC-064, DEC-065 |
-| 16.06 | Valor crítico e fora da faixa | Valor crítico confirmado: mensagem fixa, médico na hora e pausa das metas até a pessoa dizer que foi atendida; fora da faixa sem ser crítico: mostra e indica o profissional, e com TFG, glicemia ou HbA1c pergunta de novo as condições e tira o déficit | E7; workflows 21 e 65 | pessoa | 4 | desenhado na Fase 2 | DEC-065 |
-| 16.07 | Exame de 14 a 17 pelo responsável | Só o responsável envia, com indicação ao pediatra ou hebiatra, sem hormônios; a Dani não lê; fora da primeira entrega dessa faixa | R, R7, V12; workflow 65 | responsável, adolescente | 4 | desenhado na Fase 2 | DEC-064, DEC-065 |
+| # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 16.01 | Medidas do corpo | As medidas que a pessoa escolhe (cintura sugerida a todos de 18 ou mais; abdômen, quadril, pescoço, tórax, braço, antebraço, coxa e panturrilha disponíveis), com o guia de como medir e o lado guardado; "mudou" só acima de 2 cm na tendência de 3 medidas; de 14 a 17, só a altura | E6; workflow 64 | E6 | pessoa, adolescente | 4 | desenhado na Fase 2 | DEC-066 |
+| 16.02 | Bioimpedância pela foto | "Importar relatório": a pessoa confere cada número e salva; a foto é apagada; sem idade metabólica, tipo físico nem escore; só 18 ou mais | E6, E6a; workflow 64 | E6, E6a | pessoa | 4 | desenhado na Fase 2 | DEC-066 |
+| 16.03 | Dobras como resultado | Fora do Modo profissional, só o resultado, como gordura informada | E6; workflow 64 | E6 | pessoa | 4 | desenhado na Fase 2 | DEC-066 |
+| 16.04 | Enviar exame | Só por iniciativa da pessoa (a Dani nunca pede); o laudo é lido, a pessoa confere cada valor e salva, e o arquivo é apagado | E7, E7a; workflow 65 | E7, E7a | pessoa | 4 | desenhado na Fase 2 | DEC-065 |
+| 16.05 | Exames por marcador | A linha do tempo de cada marcador com a faixa do laudo e o texto fixo (o que mede, o que mexe nele, o profissional), sem "você tem"; o exame e o diário lado a lado, sem sugestão; testosterona e estradiol sem faixa nem texto | E7, E7b; workflows 36 e 65 | E7, E7b | pessoa | 4 | desenhado na Fase 2 | DEC-064, DEC-065 |
+| 16.06 | Valor crítico e fora da faixa | Valor crítico confirmado: mensagem fixa, médico na hora e pausa das metas até a pessoa dizer que foi atendida; fora da faixa sem ser crítico: mostra e indica o profissional, e com TFG, glicemia ou HbA1c pergunta de novo as condições e tira o déficit | E7; workflows 21 e 65 | E7 | pessoa | 4 | desenhado na Fase 2 | DEC-065 |
+| 16.07 | Exame de 14 a 17 pelo responsável | Só o responsável envia, com indicação ao pediatra ou hebiatra, sem hormônios; a Dani não lê; fora da primeira entrega dessa faixa | R, R7, V12; workflow 65 | R, R7, V12 | responsável, adolescente | 4 | desenhado na Fase 2 | DEC-064, DEC-065 |
 
 ## 17. Relógios (Polar e Zepp)
 
 O levantamento está em [integracoes-relogios.md](../pesquisa/integracoes-relogios.md). A Polar entra na entrega 3; a
 Zepp, desenhada igual, entra na 6, a última (DEC-084).
 
-| # | Funcionalidade | O que faz | Onde | Quem | Entrega | Situação | DEC |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 17.01 | Conectar a Polar | OAuth 2.0 pela AccessLink, com o consentimento próprio; 4 toques no Boora | V9, V9a; workflow 43 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-075, DEC-086 |
-| 17.02 | Conectar a Zepp | O mesmo, pela parceria da Zepp (pedida com o CNPJ na entrega 6) | V9, V9a; workflows 43 e 46 | pessoa, adolescente | 6 | desenhado na Fase 2 | DEC-075, DEC-084 |
-| 17.03 | Consentimento de cada relógio | Lista todos os dados que entram, para quê, a fonte e a OpenAI como destino; um botão só | V9a; workflows 12 e 43 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-086 |
-| 17.04 | Adolescente conecta sozinho | De 14 a 17, sem autorização do responsável; vê pelas regras do modo adolescente | V9a | adolescente | 3 | desenhado na Fase 2 | DEC-083 |
-| 17.05 | Desconectar | Revoga no fabricante, apaga o token na hora e deixa escolher entre manter ou apagar os dados importados | V9b; workflow 43 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-086 |
-| 17.06 | A fonte em todo dado | "Polar" ou "Zepp" ao lado de todo número que veio do relógio, no PQ e na fala da Dani (acordo da API da Polar) | todas as telas; dados.md (`fonte`) | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-085 |
-| 17.07 | Treino importado | Treino, amostras, zonas, voltas, rota e arquivos FIT, TCX e GPX chegam sozinhos pelo webhook | T6, T7; workflows 45 e 46 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-082 |
-| 17.08 | Juntar treinos repetidos | O digitado e o importado (ou de dois relógios) viram um registro só; na dúvida, a Dani pergunta | T6; workflow 47; motor.md, peça 15 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-087 |
-| 17.09 | Gasto com os dois números | O do Boora (com os dados reais) e o do relógio, com a fonte; combinados pela regra do protocolo; de 14 a 17, nenhum | T11; workflow 47; motor.md, peça 16 | pessoa | 3 | desenhado na Fase 2 | DEC-081 |
-| 17.10 | Análise da sessão | Compara com as sessões parecidas e diz o que mudou acima da menor mudança que importa, com o que explica | T11; workflow 48; ia.md, seção 10 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-088 |
-| 17.11 | Evolução da corrida e da bike | FC no mesmo ritmo, cadência, passada, potência, Running Index e VO2 máx como tendência | E4; workflow 62 | pessoa, adolescente | 4 | desenhado na Fase 2 | DEC-088 |
-| 17.12 | Sono, recuperação e o dia | Sono (com as fases e a nota), VFC, FC de repouso, respiração, Nightly Recharge, "bateria do corpo", passos, FC de 24 h, SleepWise, estresse | H, P; workflows 45, 46 e 49 | pessoa, adolescente | 3 | desenhado | DEC-082 |
-| 17.13 | A Dani cruza os dados | As associações de cada dado, com a confiança, sempre sem diagnosticar | P, T11; ia.md, seção 11 | pessoa, adolescente | 3 | desenhado | DEC-082 |
-| 17.14 | SpO2, ECG e temperatura | Entram e ficam para a pessoa; o Boora não lê o traçado do ECG nem classifica o ritmo | V9b; workflow 49 | pessoa, adolescente | 3 | desenhado | DEC-082 |
-| 17.15 | Padrões de risco do relógio | SpO2 baixa repetida, FC de repouso alta por 3 noites, ritmo irregular indicado pelo relógio: mensagem fixa indicando o médico, sem alarme | H; workflows 47 e 21; motor.md, peça 17 | pessoa, adolescente | 3 | desenhado | DEC-082 |
-| 17.16 | Sinais do deload com o relógio | VFC e FC de repouso contra a linha de base, FC maior no mesmo ritmo | T10; workflow 44 | pessoa, adolescente | 3 | desenhado | DEC-082, DEC-088 |
-| 17.17 | Conferência diária | O que o webhook perdeu, os dados sem webhook, as autorizações a vencer, o webhook desligado | workflow 49 | rotina | 3 | desenhado | DEC-084 |
-| 17.18 | Relógios no administrador | O estado de cada fabricante, as entregas, as falhas, o limite de uso e as conexões, sem dado de saúde | Administrador; workflow 76 | Jean | 3 | desenhado na Fase 2 | DEC-084 |
+| # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 17.01 | Conectar a Polar | OAuth 2.0 pela AccessLink, com o consentimento próprio; 4 toques no Boora | V9, V9a; workflow 43 | V9, V9a | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-075, DEC-086 |
+| 17.02 | Conectar a Zepp | O mesmo, pela parceria da Zepp (pedida com o CNPJ na entrega 6) | V9, V9a; workflows 43 e 46 | V9, V9a | pessoa, adolescente | 6 | desenhado na Fase 2 | DEC-075, DEC-084 |
+| 17.03 | Consentimento de cada relógio | Lista todos os dados que entram, para quê, a fonte e a OpenAI como destino; um botão só | V9a; workflows 12 e 43 | V9a | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-086 |
+| 17.04 | Adolescente conecta sozinho | De 14 a 17, sem autorização do responsável; vê pelas regras do modo adolescente | V9a | V9a | adolescente | 3 | desenhado na Fase 2 | DEC-083 |
+| 17.05 | Desconectar | Revoga no fabricante, apaga o token na hora e deixa escolher entre manter ou apagar os dados importados | V9b; workflow 43 | V9b | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-086 |
+| 17.06 | A fonte em todo dado | "Polar" ou "Zepp" ao lado de todo número que veio do relógio, no PQ e na fala da Dani (acordo da API da Polar) | todas as telas; dados.md (`fonte`) | T11, E4, T7 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-085 |
+| 17.07 | Treino importado | Treino, amostras, zonas, voltas, rota e arquivos FIT, TCX e GPX chegam sozinhos pelo webhook | T6, T7; workflows 45 e 46 | T6, T7 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-082 |
+| 17.08 | Juntar treinos repetidos | O digitado e o importado (ou de dois relógios) viram um registro só; na dúvida, a Dani pergunta | T6; workflow 47; motor.md, peça 15 | T6 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-087 |
+| 17.09 | Gasto com os dois números | O do Boora (com os dados reais) e o do relógio, com a fonte; combinados pela regra do protocolo; de 14 a 17, nenhum | T11; workflow 47; motor.md, peça 16 | T11 | pessoa | 3 | desenhado na Fase 2 | DEC-081 |
+| 17.10 | Análise da sessão | Compara com as sessões parecidas e diz o que mudou acima da menor mudança que importa, com o que explica | T11; workflow 48; ia.md, seção 10 | T11 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-088 |
+| 17.11 | Evolução da corrida e da bike | FC no mesmo ritmo, cadência, passada, potência, Running Index e VO2 máx como tendência | E4; workflow 62 | E4 | pessoa, adolescente | 4 | desenhado na Fase 2 | DEC-088 |
+| 17.12 | Sono, recuperação e o dia | Sono (com as fases e a nota), VFC, FC de repouso, respiração, Nightly Recharge, "bateria do corpo", passos, FC de 24 h, SleepWise, estresse | H, P; workflows 45, 46 e 49 | T11, H | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-082 |
+| 17.13 | A Dani cruza os dados | As associações de cada dado, com a confiança, sempre sem diagnosticar | P, T11; ia.md, seção 11 | P, T11 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-082 |
+| 17.14 | SpO2, ECG e temperatura | Entram e ficam para a pessoa; o Boora não lê o traçado do ECG nem classifica o ritmo | V9b; workflow 49 | V9b | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-082 |
+| 17.15 | Padrões de risco do relógio | SpO2 baixa repetida, FC de repouso alta por 3 noites, ritmo irregular indicado pelo relógio: mensagem fixa indicando o médico, sem alarme | H; workflows 47 e 21; motor.md, peça 17 | H (relógio) | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-082 |
+| 17.16 | Sinais do deload com o relógio | VFC e FC de repouso contra a linha de base, FC maior no mesmo ritmo | T10; workflow 44 | T10 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-082, DEC-088 |
+| 17.17 | Conferência diária | O que o webhook perdeu, os dados sem webhook, as autorizações a vencer, o webhook desligado | workflow 49 | AG | rotina | 3 | desenhado na Fase 2 | DEC-084 |
+| 17.18 | Relógios no administrador | O estado de cada fabricante, as entregas, as falhas, o limite de uso e as conexões, sem dado de saúde | Administrador; workflow 76 | AG, AG2 | Jean | 3 | desenhado na Fase 2 | DEC-084 |
 
 ## O que o Boora não faz (decidido)
 

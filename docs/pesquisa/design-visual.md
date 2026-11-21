@@ -335,6 +335,10 @@ Risco (opinião): terracota fica perto do vermelho; pode soar como alerta. Densi
 
 ## Questões abertas para o Jean
 
+> **Fechamento da Fase 2 (21/11/2026):** todas as questões abaixo já foram respondidas (a decisão de cada uma está na
+> tabela "Respondidas" de [questoes-abertas.md](../questoes-abertas.md)) ou viraram tarefas do Jean. Ficam aqui como
+> registro da pesquisa.
+
 1. Qual das três direções: A, B ou C? Ou uma mistura (A com o calor de C)? As três estão aplicadas ao Hoje da Ana em
    `boora/prototipo/direcoes/` e nas capturas de `docs/design/capturas/direcoes/` (Q-072).
 2. O Boora abre no tema do aparelho (claro ou escuro), ou tem um tema padrão? (Q-076)

@@ -515,6 +515,10 @@ micronutriente. (TACO, OFF, rótulo, DRIs e POF foram conferidos em 20/11/2026; 
 
 ## Questões abertas para o Jean
 
+> **Fechamento da Fase 2 (21/11/2026):** todas as questões abaixo já foram respondidas (a decisão de cada uma está na
+> tabela "Respondidas" de [questoes-abertas.md](../questoes-abertas.md)) ou viraram tarefas do Jean. Ficam aqui como
+> registro da pesquisa.
+
 1. **Q-141 Números fora do Modo profissional.** Fora do Modo profissional, mostrar só **grupos** ("dias com fonte de
    ferro", "porções de frutas e verduras") ou também mg com "~"? Sugestão: só grupos, para todos; mg só no Modo
    profissional, com a faixa de erro.

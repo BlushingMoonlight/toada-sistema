@@ -656,6 +656,10 @@ Todas consultadas em 20/11/2026.
 
 ## Questões abertas para o Jean
 
+> **Fechamento da Fase 2 (21/11/2026):** todas as questões abaixo já foram respondidas (a decisão de cada uma está na
+> tabela "Respondidas" de [questoes-abertas.md](../questoes-abertas.md)) ou viraram tarefas do Jean. Ficam aqui como
+> registro da pesquisa.
+
 - **Q-167** As calorias do treino vindas do relógio erram 20% ou mais. O motor mantém o cálculo pelo MET e mostra o
   número do relógio só como referência? Isso muda `motor.md` (peça 7), `necessidades.md` e `energia-disponivel.md`, que
   hoje mandam usar o número medido.

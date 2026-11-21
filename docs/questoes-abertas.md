@@ -16,11 +16,8 @@ Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas qu
 
 ## Em aberto
 
-- **Q-174 Digitar o nome conta como toque?** (administrador.md, [telas.md](design/telas.md), seção 7) A tabela conta
-  "digitar o nome" no Modo profissional (5 toques) e não ao publicar um texto fixo (4), e os dois são de nível 3.
-  Sugestão: contar sempre; publicar passa a 5, sem mudar a tela.
-
-As Q-167 a Q-173 foram respondidas (DEC-080 a DEC-084); a Q-170 e a Q-173 viraram tarefas jurídicas.
+**Nenhuma questão de produto em aberto** (fechamento da Fase 2, 21/11/2026). A última, a Q-174, virou a DEC-089.
+O que sobra são as tarefas do Jean, abaixo, separadas: não mudam o fluxo nem o desenho.
 
 ## Tarefas fora do esqueleto (DEC-031)
 
@@ -71,7 +68,6 @@ Não mudam o fluxo; são coisas a fazer.
 - **Q-032** Segunda rodada para conferir os números marcados [não confirmado], incluindo o NASEM 2023. Uma rodada foi
   feita em 20/11/2026 (DEC-057); o NASEM 2023 e os coeficientes da Marinha seguem sem abrir. O preço da OpenAI
   não entra: o custo real é medido na prática pela área do administrador (DEC-037).
-- A pesquisa visual da Fase 2: `docs/pesquisa/design-visual.md`.
 
 ## Respondidas
 
@@ -135,3 +131,4 @@ Não mudam o fluxo; são coisas a fazer.
 | Q-169 e Q-172 As entregas da Polar e da Zepp | DEC-084 |
 | Q-171 O adolescente conecta o relógio | DEC-083 |
 | Q-170 e Q-173 | Tarefas jurídicas (DEC-080) |
+| Q-174 Digitar o nome conta como toque | DEC-089 |

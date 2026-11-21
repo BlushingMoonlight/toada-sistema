@@ -3,7 +3,45 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-089**.
+Próximo número livre: **DEC-093**.
+
+## DEC-092 — A Fase 2 fecha
+
+21/11/2026. Etapa 10 (o fechamento). A Fase 2 (juntar fluxo e design, DEC-039) fecha com **zero pendências**:
+
+- **As telas:** toda tela da árvore existe no protótipo e toda tela do protótipo está na árvore, com o seu código
+  (`data-tela`) e o seu "hoje"; todo item de `funcionalidades.md` está "desenhado na Fase 2", com a tela.
+- **A conferência fica:** o `scripts/conferir_fase2.mjs` roda em todo PR (Action "Conferir a Fase 2"): as telas, as 24
+  jornadas clicadas com a conta de toques, as funcionalidades, o dicionário de `voz.md`, os dados das personas de
+  `cenarios.md`, os links e o verificador de design. Na Fase 3, ele se estende às telas reais.
+- **As questões:** nenhuma questão de produto em aberto; o que sobra são tarefas do Jean (`questoes-abertas.md`).
+
+## DEC-091 — A autorização do responsável é uma marca, e confirmar o vínculo leva 4 toques
+
+21/11/2026. Achado da conferência da Fase 2 (`conferir_fase2.mjs`). No protótipo, o responsável marca a autorização
+antes de "Confirmar o vínculo" (R1): é o consentimento específico e em destaque que a LGPD pede para dados de criança e
+adolescente (art. 14), e a marca fica, para ninguém confirmar sem ler. A conta de toques passa de 3 para **4** (abrir o
+convite, digitar o código, marcar a autorização, confirmar). Aplicada em `arvore.md` e `jornadas.md` (jornada 10).
+
+## DEC-090 — Devolver um pagamento e pausar o acesso pelo administrador
+
+21/11/2026. Pendência da revisão do #82 (etapa 10). As duas ações da ficha da pessoa seguem [assinatura.md](fluxo/assinatura.md),
+sem regra nova:
+
+- **Devolver um pagamento** (nível 3, digitar o e-mail da pessoa): só dentro dos 7 dias da primeira cobrança (DEC-034).
+  O Boora pede a devolução ao Asaas, e a conta fica pausada, como no cancelamento dentro dos 7 dias. Fora do prazo, a
+  ficha mostra que não há pagamento para devolver e por quê; o anual vale até o fim, sem devolução proporcional.
+- **Pausar o acesso** (nível 2, com o motivo, que fica no registro): a conta passa ao estado **pausada** de
+  assinatura.md: ver tudo, baixar os dados e excluir a conta continuam; registrar, conversar e os avisos param; a
+  cobrança no Asaas é suspensa. A pessoa recebe um e-mail que diz o que mudou. **Reativar** (nível 2) devolve a conta
+  ao estado de antes. A pausa feita pelo administrador não conta os 90 dias da DEC-033: os dados só são apagados a
+  pedido da pessoa ou se ela cancelar.
+
+## DEC-089 — "Digitar o nome" conta como toque (Q-174)
+
+21/11/2026. Resposta do Jean à Q-174 (revisão do #82). Nas confirmações de nível 3, digitar o nome conta **sempre** como
+um toque. Publicar uma versão nova de um texto fixo passa a **5 toques** (Textos fixos, o texto, "Nova versão", digitar
+o nome e "Publicar"), sem mudar a tela. Aplicada em `administrador.md`, `telas.md` e no `conferir_fase2.mjs`.
 
 ## DEC-088 — A análise da sessão e a evolução da corrida e da bike
 

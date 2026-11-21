@@ -468,6 +468,10 @@ Todas consultadas em 19/11/2026.
 
 ## Questões abertas para o Jean
 
+> **Fechamento da Fase 2 (21/11/2026):** todas as questões abaixo já foram respondidas (a decisão de cada uma está na
+> tabela "Respondidas" de [questoes-abertas.md](../questoes-abertas.md)) ou viraram tarefas do Jean. Ficam aqui como
+> registro da pesquisa.
+
 1. **Q-108 "Por que este número":** vale ser uma tela de passo acessível de qualquer número, ou fica só na conversa com a
    Dani?
 2. **Q-109 Gasto estimado visível:** a pessoa vê o gasto calculado (como no MacroFactor) ou só a meta que sai dele?

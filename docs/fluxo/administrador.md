@@ -44,6 +44,7 @@ O mesmo esquema da Central da RXSync:
 
 ```mermaid
 flowchart TD
+    AE["Entrada<br/>(senha, código, lembrar o aparelho)"] --> AH
     AH["Hoje do administrador"]
     AP["Pessoas"]
     AA["Assinaturas"]
@@ -111,6 +112,8 @@ flowchart TD
     com o motivo); mandar os dados da pessoa ao e-mail dela (nível 1); em "Mais": cancelar a assinatura (nível 2),
     devolver um pagamento (nível 3), pausar ou reativar o acesso (nível 2) e, no fim e separado, excluir a conta a
     pedido da pessoa (nível 3).
+  - **devolver e pausar (DEC-090):** devolver só nos 7 dias da primeira cobrança, e a conta fica pausada; pausar leva a
+    conta ao estado pausada de [assinatura.md](assinatura.md), com a cobrança suspensa e sem contar os 90 dias.
 - A ficha **não** mostra nada de saúde, nem a conversa, nem os alertas de segurança da pessoa.
 
 ### Assinaturas — 1 toque
@@ -250,7 +253,7 @@ flowchart TD
 | Abrir uma falha e marcar como resolvida | 2 |
 | Achar uma pessoa e reenviar o link de pagamento | 3 (Pessoas, buscar, a ação) |
 | Ver o custo de IA do mês | 1 |
-| Publicar uma versão nova de um texto fixo | 4 (Textos fixos, o texto, "Nova versão" e "Publicar") |
+| Publicar uma versão nova de um texto fixo | 5 (Textos fixos, o texto, "Nova versão", digitar o nome e "Publicar"; DEC-089) |
 | Ver em que estado está um protocolo | 1 (Protocolos) |
 | Ver as Amostras de um protocolo | 2 (Protocolos, o protocolo) |
 | Ligar ou desligar o Modo profissional | 5 (Sistema, Chaves, a chave, digitar o nome, confirmar) |
@@ -278,6 +281,5 @@ Detalhe em [arquitetura.md](arquitetura.md) (faixa 70–79, DEC-030):
 Quem revisa os textos fixos de segurança antes de "Publicar" é a tarefa Q-016, tarefa jurídica do Jean (DEC-031,
 DEC-036); os textos novos de exame e de micronutrientes passam também pelo CRN ou pelo médico (DEC-058).
 
-- **Q-174** A tabela de toques conta "digitar o nome" no Modo profissional e não ao publicar um texto fixo (ambos de
-  nível 3). Sugestão: contar sempre; publicar passa a 5 toques.
+- ~~Q-174 Digitar o nome conta como toque?~~ → conta sempre (DEC-089).
 - ~~Q-162 Ao desligar o Modo profissional~~ → volta na próxima abertura, com uma mensagem da Dani (DEC-068).
