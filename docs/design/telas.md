@@ -273,6 +273,7 @@ A ação principal muda com o momento: "Começar o treino" perto do treino, "Reg
 
 - **Registro pela conversa com "Desfazer", resumo do dia e uma proposta** (`conversa.html`; ação principal "Enviar"): [390 claro](capturas/hoje/conversa-390-claro.png) · [escuro](capturas/hoje/conversa-390-escuro.png) · [820 claro](capturas/hoje/conversa-820-claro.png) · [escuro](capturas/hoje/conversa-820-escuro.png)
 - **Registro desfeito** (`conversa-desfeito.html`; ação principal "Enviar"): [390 claro](capturas/hoje/conversa-desfeito-390-claro.png) · [escuro](capturas/hoje/conversa-desfeito-390-escuro.png) · [820 claro](capturas/hoje/conversa-desfeito-820-claro.png) · [escuro](capturas/hoje/conversa-desfeito-820-escuro.png)
+- **O Hoje do Diego: a corrida chegou da Polar, a 1 toque da análise (DEC-088)** (`index-polar.html`; ação principal "Registrar refeição"; "Ver a análise" no aviso): [390 claro](capturas/hoje/index-polar-390-claro.png) · [escuro](capturas/hoje/index-polar-390-escuro.png) · [820 claro](capturas/hoje/index-polar-820-claro.png) · [escuro](capturas/hoje/index-polar-820-escuro.png)
 - **Aberta de um número (a Dani sabe de onde a pessoa veio)** (`conversa-numero.html`; ação principal "Enviar"): [390 claro](capturas/hoje/conversa-numero-390-claro.png) · [escuro](capturas/hoje/conversa-numero-390-escuro.png) · [820 claro](capturas/hoje/conversa-numero-820-claro.png) · [escuro](capturas/hoje/conversa-numero-820-escuro.png)
 - **O Lucas: registro sem calorias** (`conversa-adolescente.html`; ação principal "Enviar"): [390 claro](capturas/hoje/conversa-adolescente-390-claro.png) · [escuro](capturas/hoje/conversa-adolescente-390-escuro.png) · [820 claro](capturas/hoje/conversa-adolescente-820-claro.png) · [escuro](capturas/hoje/conversa-adolescente-820-escuro.png)
 - **Vazia (a primeira vez)** (`conversa-vazia.html`; ação principal "Enviar"): [390 claro](capturas/hoje/conversa-vazia-390-claro.png) · [escuro](capturas/hoje/conversa-vazia-390-escuro.png) · [820 claro](capturas/hoje/conversa-vazia-820-claro.png) · [escuro](capturas/hoje/conversa-vazia-820-escuro.png)
@@ -431,11 +432,13 @@ treino de hoje", e "Registrar atividade" em dia sem plano.
 | Corrida de hoje (T5) | 2 pela seção | arvore.md (T5: 1 ou 2) |
 | Registrar atividade (T6) | 2 até a tela, +1 para salvar | arvore.md (T6) |
 | Histórico, exercício, plano, ciclo | 2 cada | arvore.md (T7 a T10) |
-| A análise com o esforço (T11) | 2 pela seção Treino (1 para abrir, 1 para o esforço) | jornada 23 |
+| A análise com o esforço (T11) | 2 pelo Hoje do Diego (1 para abrir, 1 para o esforço) | jornada 23, arvore.md (T11) |
 | O teste de campo | 2 (resultado e "Salvar") | arvore.md (T5, DEC-060) |
 
-**Limites do protótipo:** a análise abre pela seção Treino; o Hoje do Diego (1 toque pela fila do que espera a
-pessoa) não foi desenhado nesta seção. Os botões de menos e mais e o cronômetro não mudam os números.
+**Limites do protótipo:** os botões de menos e mais e o cronômetro não mudam os números. O Hoje do Diego, que abre a
+análise com 1 toque, está na seção 2 (`hoje/index-polar.html`). Os números do Diego saem dos dados brutos do cenário 16
+(10 km em 59 min, cadência 166, 74 kg), calculados pelo gerador: ritmo 5:54/km, passada 1,02 m, 604 kcal pelo Boora
+(MET líquido 8,3), 720 pela Polar e 662 combinados.
 
 ### T. Treino da semana
 
@@ -483,7 +486,7 @@ pessoa) não foi desenhado nesta seção. Os botões de menos e mais e o cronôm
 - **Um treino pior, explicado pelo sono e pela VFC** (`analise-sono.html`; ação principal "Falar com a Dani"): [390 claro](capturas/treino/analise-sono-390-claro.png) · [escuro](capturas/treino/analise-sono-390-escuro.png) · [820 claro](capturas/treino/analise-sono-820-claro.png) · [escuro](capturas/treino/analise-sono-820-escuro.png)
 - **Sem corridas parecidas para comparar** (`analise-primeira.html`; ação principal "Falar com a Dani"): [390 claro](capturas/treino/analise-primeira-390-claro.png) · [escuro](capturas/treino/analise-primeira-390-escuro.png) · [820 claro](capturas/treino/analise-primeira-820-claro.png) · [escuro](capturas/treino/analise-primeira-820-escuro.png)
 - **De onde vem um número da Polar (a fonte e a comparação)** (`pq-polar.html`; ação principal "Entendi"): [390 claro](capturas/treino/pq-polar-390-claro.png) · [escuro](capturas/treino/pq-polar-390-escuro.png) · [820 claro](capturas/treino/pq-polar-820-claro.png) · [escuro](capturas/treino/pq-polar-820-escuro.png)
-- **Por que 661 kcal: o Boora, a Polar e a regra** (`pq-gasto.html`; ação principal "Entendi"): [390 claro](capturas/treino/pq-gasto-390-claro.png) · [escuro](capturas/treino/pq-gasto-390-escuro.png) · [820 claro](capturas/treino/pq-gasto-820-claro.png) · [escuro](capturas/treino/pq-gasto-820-escuro.png)
+- **Por que 662 kcal: o MET líquido, a Polar e a regra** (`pq-gasto.html`; ação principal "Entendi"): [390 claro](capturas/treino/pq-gasto-390-claro.png) · [escuro](capturas/treino/pq-gasto-390-escuro.png) · [820 claro](capturas/treino/pq-gasto-820-claro.png) · [escuro](capturas/treino/pq-gasto-820-escuro.png)
 
 ### T7. Histórico, T8. Exercício, T9. Plano e T10. Ciclo
 
