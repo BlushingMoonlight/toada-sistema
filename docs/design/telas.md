@@ -1,6 +1,6 @@
 # As telas do protótipo
 
-Escrito em 19/11/2026; seção 3 em 20/11/2026; seção 4 em 21/11/2026. Fase 2, etapa 4. As telas do Boora em HTML estático, navegáveis entre si, no `boora`
+Escrito em 19/11/2026; seção 3 em 20/11/2026; seções 4 e 5 em 21/11/2026. Fase 2, etapa 4. As telas do Boora em HTML estático, navegáveis entre si, no `boora`
 (`prototipo/`, com `noindex`), com dados inventados: a Ana (32 anos, quer perder gordura, musculação e corrida) e o
 Lucas (15 anos, quer ganhar massa e correr melhor) com a mãe, a responsável. O fluxo é o de `docs/fluxo/`; os textos são
 os de [voz.md](voz.md); o visual é o de [sistema.md](sistema.md).
@@ -16,7 +16,7 @@ os de [voz.md](voz.md); o visual é o de [sistema.md](sistema.md).
 | 2. Hoje e a conversa | H, P, PQ | Desenhada |
 | 3. Comida | C a C10 | Desenhada |
 | 4. Treino | T a T11 | Desenhada |
-| 5. Evolução | E a E5 | A desenhar |
+| 5. Evolução | E a E9 | Desenhada |
 | 6. Você e o responsável | V a V14, R a R6 | A desenhar |
 | 7. Administrador | administrador.md | A desenhar |
 
@@ -520,9 +520,139 @@ análise com 1 toque, está na seção 2 (`hoje/index-polar.html`). Os números 
 - **Sem internet: o treino de hoje está guardado no aparelho** (`index-erro.html`; ação principal "Começar o treino de hoje"): [390 claro](capturas/treino/index-erro-390-claro.png) · [escuro](capturas/treino/index-erro-390-escuro.png) · [820 claro](capturas/treino/index-erro-820-claro.png) · [escuro](capturas/treino/index-erro-820-escuro.png)
 - **Sem internet no meio do treino: as séries ficam guardadas** (`serie-sem-internet.html`; ação principal "Feita"): [390 claro](capturas/treino/serie-sem-internet-390-claro.png) · [escuro](capturas/treino/serie-sem-internet-390-escuro.png) · [820 claro](capturas/treino/serie-sem-internet-820-claro.png) · [escuro](capturas/treino/serie-sem-internet-820-escuro.png)
 
+## 5. Evolução
+
+A Evolução (E) e as telas de E2 a E9 de [arvore.md](../fluxo/arvore.md), em `prototipo/evolucao/`. Etapa 4, seção 5
+(21/11/2026). A Ana mostra o caminho comum; a Fernanda (cenário 14), o valor crítico; o Diego (cenário 16), a corrida
+com a Polar; o Lucas (15), a versão de 14 a 17.
+
+**O que a Evolução mostra, nesta ordem** (arvore.md): o retorno do mês, quando pronto; o resumo da semana da Dani; a
+constância (dias com treino, sem contar dias seguidos); o peso pela tendência; força; corrida e bike com a carga; os
+marcos; os atalhos para Medidas, Exames e Testes. A ação principal é "Registrar peso".
+
+**As regras de desenho que valem aqui:**
+- **Números de exemplo gerados:** a tendência do peso sai das 12 pesagens de exemplo, a gordura pela fórmula da
+  Marinha (cintura, quadril e pescoço), a cintura pela altura e a carga máxima pela fórmula de Epley, calculadas pelo
+  gerador, como pediu a revisão do #76.
+- **Conferir um número por vez:** na bioimpedância e no exame, cada número tem o próprio "Confere"; o que não for
+  conferido não entra; o arquivo é apagado ao salvar (DEC-065, DEC-066).
+- **Exame:** "dentro" ou "fora" só pela faixa do laudo; o valor crítico pede a conferência a mais e mostra o texto fixo
+  9.2 de [ia.md](../fluxo/ia.md), com "Ligar para o 192" e "Já tive atendimento"; fora da faixa sem ser crítico, só
+  indica o profissional. Nunca "você tem", nunca sugestão por causa do exame.
+- **Com a Polar:** cada número tem a fonte; a FC no mesmo ritmo, a cadência e a passada pelas sessões parecidas; a
+  VFC contra o normal da pessoa e o sono como recuperação; a carga do Boora é a que vale.
+- **De 14 a 17:** sem peso, sem gordura, sem medidas do corpo (só a altura), sem testes; o exame é enviado pelo
+  responsável e o texto indica o pediatra ou o hebiatra (DEC-069).
+- **Palavras:** o guia de medidas fala de abdômen e glúteos; "barriga" é bloqueada pelo verificador.
+
+**Toques, conferidos com arvore.md e jornadas.md** (contados com Playwright no protótipo):
+
+| O que | Toques | Onde está escrito |
+| --- | --- | --- |
+| Evolução, do Hoje | 1 | arvore.md (E), jornada 8 |
+| Aplicar a proposta do resumo | +1 | jornada 8 |
+| Peso, força, corrida e bike, resumos | 2 cada | arvore.md (E2 a E5) |
+| Registrar cintura e quadril | 6 | jornada 16 |
+| Importar a bioimpedância (4 números) | 9 (10 na primeira vez, com o aparelho) | jornada 16, arvore.md (E6a) |
+| Enviar um exame de 5 valores, na primeira vez | 13 (12 depois) | jornada 14 |
+| Um marcador | 3 | arvore.md (E7b) |
+| Valor crítico | +1 (a conferência a mais) | jornada 15 |
+| Retorno do mês, com o relatório | 2 para ver e aplicar; 6 com o relatório | jornada 19 |
+| Testes | 2 para ver; +2 para fazer um | arvore.md (E9) |
+
+**Limites do protótipo:** a Evolução do Diego (com a Polar) abre pelo mapa, e o E4 dele leva à última análise da
+sessão; o R7 (o responsável envia o exame) é da seção 6. Escolher um arquivo e o "Mudar" de um número não abrem nada.
+
+### E. Evolução
+
+- **A Evolução da Ana: resumo da semana, constância, peso pela tendência, força, corrida, marcos e os atalhos** (`index.html`; ação principal "Registrar peso"): [390 claro](capturas/evolucao/evolucao-390-claro.png) · [escuro](capturas/evolucao/evolucao-390-escuro.png) · [820 claro](capturas/evolucao/evolucao-820-claro.png) · [escuro](capturas/evolucao/evolucao-820-escuro.png)
+- **O resumo com uma proposta ("Aplicar" discreto)** (`index-proposta.html`; ação principal "Registrar peso"): [390 claro](capturas/evolucao/index-proposta-390-claro.png) · [escuro](capturas/evolucao/index-proposta-390-escuro.png) · [820 claro](capturas/evolucao/index-proposta-820-claro.png) · [escuro](capturas/evolucao/index-proposta-820-escuro.png)
+- **O retorno do mês pronto, no topo** (`index-retorno.html`; ação principal "Registrar peso"): [390 claro](capturas/evolucao/index-retorno-390-claro.png) · [escuro](capturas/evolucao/index-retorno-390-escuro.png) · [820 claro](capturas/evolucao/index-retorno-820-claro.png) · [escuro](capturas/evolucao/index-retorno-820-escuro.png)
+
+### E2. Peso e medidas
+
+- **Peso pela tendência, cintura pela altura e gordura estimada (Marinha)** (`peso.html`; ação principal "Registrar peso"): [390 claro](capturas/evolucao/peso-390-claro.png) · [escuro](capturas/evolucao/peso-390-escuro.png) · [820 claro](capturas/evolucao/peso-820-claro.png) · [escuro](capturas/evolucao/peso-820-escuro.png)
+- **Uma pesagem só: ainda não dá para dizer** (`peso-poucas.html`; ação principal "Registrar peso"): [390 claro](capturas/evolucao/peso-poucas-390-claro.png) · [escuro](capturas/evolucao/peso-poucas-390-escuro.png) · [820 claro](capturas/evolucao/peso-poucas-820-claro.png) · [escuro](capturas/evolucao/peso-poucas-820-escuro.png)
+- **Registrar peso** (`peso-registrar.html`; ação principal "Salvar"): [390 claro](capturas/evolucao/peso-registrar-390-claro.png) · [escuro](capturas/evolucao/peso-registrar-390-escuro.png) · [820 claro](capturas/evolucao/peso-registrar-820-claro.png) · [escuro](capturas/evolucao/peso-registrar-820-escuro.png)
+- **Por que este peso (a tendência)** (`pq-tendencia.html`; ação principal "Entendi"): [390 claro](capturas/evolucao/pq-tendencia-390-claro.png) · [escuro](capturas/evolucao/pq-tendencia-390-escuro.png) · [820 claro](capturas/evolucao/pq-tendencia-820-claro.png) · [escuro](capturas/evolucao/pq-tendencia-820-escuro.png)
+- **Por que 0,48 (cintura pela altura)** (`pq-cintura.html`; ação principal "Entendi"): [390 claro](capturas/evolucao/pq-cintura-390-claro.png) · [escuro](capturas/evolucao/pq-cintura-390-escuro.png) · [820 claro](capturas/evolucao/pq-cintura-820-claro.png) · [escuro](capturas/evolucao/pq-cintura-820-escuro.png)
+
+### E3. Força, E4. Corrida e bike, E5. Resumos
+
+- **A carga de cada exercício e a máxima estimada** (`forca.html`; sem ação principal (leitura)): [390 claro](capturas/evolucao/forca-390-claro.png) · [escuro](capturas/evolucao/forca-390-escuro.png) · [820 claro](capturas/evolucao/forca-820-claro.png) · [escuro](capturas/evolucao/forca-820-escuro.png)
+- **Corrida e bike sem relógio: por semana, a carga e o maior treino** (`corrida.html`; sem ação principal (leitura)): [390 claro](capturas/evolucao/corrida-390-claro.png) · [escuro](capturas/evolucao/corrida-390-escuro.png) · [820 claro](capturas/evolucao/corrida-820-claro.png) · [escuro](capturas/evolucao/corrida-820-escuro.png)
+- **Por que esta carga da semana** (`pq-carga-semana.html`; ação principal "Entendi"): [390 claro](capturas/evolucao/pq-carga-semana-390-claro.png) · [escuro](capturas/evolucao/pq-carga-semana-390-escuro.png) · [820 claro](capturas/evolucao/pq-carga-semana-820-claro.png) · [escuro](capturas/evolucao/pq-carga-semana-820-escuro.png)
+- **Com a Polar (o Diego): FC no mesmo ritmo, cadência e passada, Running Index, VFC e sono, carga** (`corrida-polar.html`; ação principal "Ver a última corrida"): [390 claro](capturas/evolucao/corrida-polar-390-claro.png) · [escuro](capturas/evolucao/corrida-polar-390-escuro.png) · [820 claro](capturas/evolucao/corrida-polar-820-claro.png) · [escuro](capturas/evolucao/corrida-polar-820-escuro.png)
+- **Resumos da semana** (`resumos.html`; sem ação principal (leitura)): [390 claro](capturas/evolucao/resumos-390-claro.png) · [escuro](capturas/evolucao/resumos-390-escuro.png) · [820 claro](capturas/evolucao/resumos-820-claro.png) · [escuro](capturas/evolucao/resumos-820-escuro.png)
+- **Um resumo: o que andou, o que travou, o que muda** (`resumo.html`; ação principal "Falar com a Dani"): [390 claro](capturas/evolucao/resumo-390-claro.png) · [escuro](capturas/evolucao/resumo-390-escuro.png) · [820 claro](capturas/evolucao/resumo-820-claro.png) · [escuro](capturas/evolucao/resumo-820-escuro.png)
+
+### E6. Medidas do corpo e E6a. A bioimpedância
+
+- **As medidas, a bioimpedância, as dobras e a foto do corpo** (`medidas.html`; ação principal "Registrar medidas"): [390 claro](capturas/evolucao/medidas-390-claro.png) · [escuro](capturas/evolucao/medidas-390-escuro.png) · [820 claro](capturas/evolucao/medidas-820-claro.png) · [escuro](capturas/evolucao/medidas-820-escuro.png)
+- **Como medir** (`medidas-guia.html`; ação principal "Entendi"): [390 claro](capturas/evolucao/medidas-guia-390-claro.png) · [escuro](capturas/evolucao/medidas-guia-390-escuro.png) · [820 claro](capturas/evolucao/medidas-guia-820-claro.png) · [escuro](capturas/evolucao/medidas-guia-820-escuro.png)
+- **Registrar medidas** (`medidas-registrar.html`; ação principal "Salvar"): [390 claro](capturas/evolucao/medidas-registrar-390-claro.png) · [escuro](capturas/evolucao/medidas-registrar-390-escuro.png) · [820 claro](capturas/evolucao/medidas-registrar-820-claro.png) · [escuro](capturas/evolucao/medidas-registrar-820-escuro.png)
+- **A foto do relatório** (`bio-foto.html`; ação principal "Tirar foto"): [390 claro](capturas/evolucao/bio-foto-390-claro.png) · [escuro](capturas/evolucao/bio-foto-390-escuro.png) · [820 claro](capturas/evolucao/bio-foto-820-claro.png) · [escuro](capturas/evolucao/bio-foto-820-escuro.png)
+- **Conferir o número 1 de 4 (com o aparelho e a data)** (`bio-conferir.html`; ação principal "Confere"): [390 claro](capturas/evolucao/bio-conferir-390-claro.png) · [escuro](capturas/evolucao/bio-conferir-390-escuro.png) · [820 claro](capturas/evolucao/bio-conferir-820-claro.png) · [escuro](capturas/evolucao/bio-conferir-820-escuro.png)
+- **Número 2 de 4** (`bio-conferir-2.html`; ação principal "Confere"): [390 claro](capturas/evolucao/bio-conferir-2-390-claro.png) · [escuro](capturas/evolucao/bio-conferir-2-390-escuro.png) · [820 claro](capturas/evolucao/bio-conferir-2-820-claro.png) · [escuro](capturas/evolucao/bio-conferir-2-820-escuro.png)
+- **Número 3 de 4** (`bio-conferir-3.html`; ação principal "Confere"): [390 claro](capturas/evolucao/bio-conferir-3-390-claro.png) · [escuro](capturas/evolucao/bio-conferir-3-390-escuro.png) · [820 claro](capturas/evolucao/bio-conferir-3-820-claro.png) · [escuro](capturas/evolucao/bio-conferir-3-820-escuro.png)
+- **Número 4 de 4** (`bio-conferir-4.html`; ação principal "Confere"): [390 claro](capturas/evolucao/bio-conferir-4-390-claro.png) · [escuro](capturas/evolucao/bio-conferir-4-390-escuro.png) · [820 claro](capturas/evolucao/bio-conferir-4-820-claro.png) · [escuro](capturas/evolucao/bio-conferir-4-820-escuro.png)
+- **Bioimpedância conferida: compara com o mesmo aparelho** (`bio-salvar.html`; ação principal "Salvar"): [390 claro](capturas/evolucao/bio-salvar-390-claro.png) · [escuro](capturas/evolucao/bio-salvar-390-escuro.png) · [820 claro](capturas/evolucao/bio-salvar-820-claro.png) · [escuro](capturas/evolucao/bio-salvar-820-escuro.png)
+
+### E7. Exames, E7a. Conferir e E7b. Um marcador
+
+- **Os marcadores e a faixa do laudo** (`exames.html`; ação principal "Enviar exame"): [390 claro](capturas/evolucao/exames-390-claro.png) · [escuro](capturas/evolucao/exames-390-escuro.png) · [820 claro](capturas/evolucao/exames-820-claro.png) · [escuro](capturas/evolucao/exames-820-escuro.png)
+- **Antes do primeiro exame (um botão só)** (`exames-consentimento.html`; ação principal "Autorizo e enviar o exame"): [390 claro](capturas/evolucao/exames-consentimento-390-claro.png) · [escuro](capturas/evolucao/exames-consentimento-390-escuro.png) · [820 claro](capturas/evolucao/exames-consentimento-820-claro.png) · [escuro](capturas/evolucao/exames-consentimento-820-escuro.png)
+- **PDF ou foto** (`exames-enviar.html`; sem ação principal (leitura)): [390 claro](capturas/evolucao/exames-enviar-390-claro.png) · [escuro](capturas/evolucao/exames-enviar-390-escuro.png) · [820 claro](capturas/evolucao/exames-enviar-820-claro.png) · [escuro](capturas/evolucao/exames-enviar-820-escuro.png)
+- **A data e o laboratório** (`exame-conferir.html`; ação principal "Confere"): [390 claro](capturas/evolucao/exame-conferir-390-claro.png) · [escuro](capturas/evolucao/exame-conferir-390-escuro.png) · [820 claro](capturas/evolucao/exame-conferir-820-claro.png) · [escuro](capturas/evolucao/exame-conferir-820-escuro.png)
+- **Valor 1 de 5, com o trecho do laudo** (`exame-conferir-1.html`; ação principal "Confere"): [390 claro](capturas/evolucao/exame-conferir-1-390-claro.png) · [escuro](capturas/evolucao/exame-conferir-1-390-escuro.png) · [820 claro](capturas/evolucao/exame-conferir-1-820-claro.png) · [escuro](capturas/evolucao/exame-conferir-1-820-escuro.png)
+- **Valor 2 de 5** (`exame-conferir-2.html`; ação principal "Confere"): [390 claro](capturas/evolucao/exame-conferir-2-390-claro.png) · [escuro](capturas/evolucao/exame-conferir-2-390-escuro.png) · [820 claro](capturas/evolucao/exame-conferir-2-820-claro.png) · [escuro](capturas/evolucao/exame-conferir-2-820-escuro.png)
+- **Valor 3 de 5** (`exame-conferir-3.html`; ação principal "Confere"): [390 claro](capturas/evolucao/exame-conferir-3-390-claro.png) · [escuro](capturas/evolucao/exame-conferir-3-390-escuro.png) · [820 claro](capturas/evolucao/exame-conferir-3-820-claro.png) · [escuro](capturas/evolucao/exame-conferir-3-820-escuro.png)
+- **Valor 4 de 5** (`exame-conferir-4.html`; ação principal "Confere"): [390 claro](capturas/evolucao/exame-conferir-4-390-claro.png) · [escuro](capturas/evolucao/exame-conferir-4-390-escuro.png) · [820 claro](capturas/evolucao/exame-conferir-4-820-claro.png) · [escuro](capturas/evolucao/exame-conferir-4-820-escuro.png)
+- **Valor 5 de 5** (`exame-conferir-5.html`; ação principal "Confere"): [390 claro](capturas/evolucao/exame-conferir-5-390-claro.png) · [escuro](capturas/evolucao/exame-conferir-5-390-escuro.png) · [820 claro](capturas/evolucao/exame-conferir-5-820-claro.png) · [escuro](capturas/evolucao/exame-conferir-5-820-escuro.png)
+- **Exame conferido: o arquivo é apagado** (`exame-salvar.html`; ação principal "Salvar"): [390 claro](capturas/evolucao/exame-salvar-390-claro.png) · [escuro](capturas/evolucao/exame-salvar-390-escuro.png) · [820 claro](capturas/evolucao/exame-salvar-820-claro.png) · [escuro](capturas/evolucao/exame-salvar-820-escuro.png)
+- **A ferritina ao longo do tempo, com o diário ao lado** (`marcador.html`; sem ação principal (leitura)): [390 claro](capturas/evolucao/marcador-390-claro.png) · [escuro](capturas/evolucao/marcador-390-escuro.png) · [820 claro](capturas/evolucao/marcador-820-claro.png) · [escuro](capturas/evolucao/marcador-820-escuro.png)
+
+### Valor crítico e alerta (DEC-065)
+
+- **A conferência a mais: "confira este número no papel"** (`exame-conferir-critico.html`; ação principal "Confere"): [390 claro](capturas/evolucao/exame-conferir-critico-390-claro.png) · [escuro](capturas/evolucao/exame-conferir-critico-390-escuro.png) · [820 claro](capturas/evolucao/exame-conferir-critico-820-claro.png) · [escuro](capturas/evolucao/exame-conferir-critico-820-escuro.png)
+- **Salvar com o valor crítico** (`exame-salvar-critico.html`; ação principal "Salvar"): [390 claro](capturas/evolucao/exame-salvar-critico-390-claro.png) · [escuro](capturas/evolucao/exame-salvar-critico-390-escuro.png) · [820 claro](capturas/evolucao/exame-salvar-critico-820-claro.png) · [escuro](capturas/evolucao/exame-salvar-critico-820-escuro.png)
+- **A mensagem fixa 9.2: procure um médico agora** (`exames-critico.html`; ação principal "Ligar para o 192"): [390 claro](capturas/evolucao/exames-critico-390-claro.png) · [escuro](capturas/evolucao/exames-critico-390-escuro.png) · [820 claro](capturas/evolucao/exames-critico-820-claro.png) · [escuro](capturas/evolucao/exames-critico-820-escuro.png)
+- **Fora da faixa, mas não crítico** (`marcador-fora.html`; sem ação principal (leitura)): [390 claro](capturas/evolucao/marcador-fora-390-claro.png) · [escuro](capturas/evolucao/marcador-fora-390-escuro.png) · [820 claro](capturas/evolucao/marcador-fora-820-claro.png) · [escuro](capturas/evolucao/marcador-fora-820-escuro.png)
+- **A Evolução com o alerta: metas e progressão pausadas** (`index-alerta.html`; ação principal "Ligar para o 192"): [390 claro](capturas/evolucao/index-alerta-390-claro.png) · [escuro](capturas/evolucao/index-alerta-390-escuro.png) · [820 claro](capturas/evolucao/index-alerta-820-claro.png) · [escuro](capturas/evolucao/index-alerta-820-escuro.png)
+
+### E8. Retorno do mês e E9. Testes
+
+- **O começo e o fim do mês, o que foi difícil e a proposta** (`retorno.html`; ação principal "Aplicar"): [390 claro](capturas/evolucao/retorno-390-claro.png) · [escuro](capturas/evolucao/retorno-390-escuro.png) · [820 claro](capturas/evolucao/retorno-820-claro.png) · [escuro](capturas/evolucao/retorno-820-escuro.png)
+- **Sem proposta: "Baixar para o profissional"** (`retorno-sem-proposta.html`; ação principal "Baixar para o profissional"): [390 claro](capturas/evolucao/retorno-sem-proposta-390-claro.png) · [escuro](capturas/evolucao/retorno-sem-proposta-390-escuro.png) · [820 claro](capturas/evolucao/retorno-sem-proposta-820-claro.png) · [escuro](capturas/evolucao/retorno-sem-proposta-820-escuro.png)
+- **Levar ao profissional: você escolhe o que entra** (`retorno-levar.html`; ação principal "Baixar"): [390 claro](capturas/evolucao/retorno-levar-390-claro.png) · [escuro](capturas/evolucao/retorno-levar-390-escuro.png) · [820 claro](capturas/evolucao/retorno-levar-820-claro.png) · [escuro](capturas/evolucao/retorno-levar-820-escuro.png)
+- **Os testes repetidos e o teste de campo** (`testes.html`; ação principal "Fazer um teste"): [390 claro](capturas/evolucao/testes-390-claro.png) · [escuro](capturas/evolucao/testes-390-escuro.png) · [820 claro](capturas/evolucao/testes-820-claro.png) · [escuro](capturas/evolucao/testes-820-escuro.png)
+- **Fazer um teste** (`teste-escolher.html`; sem ação principal (leitura)): [390 claro](capturas/evolucao/teste-escolher-390-claro.png) · [escuro](capturas/evolucao/teste-escolher-390-escuro.png) · [820 claro](capturas/evolucao/teste-escolher-820-claro.png) · [escuro](capturas/evolucao/teste-escolher-820-escuro.png)
+- **Flexões em 1 minuto** (`teste-flexoes.html`; ação principal "Salvar"): [390 claro](capturas/evolucao/teste-flexoes-390-claro.png) · [escuro](capturas/evolucao/teste-flexoes-390-escuro.png) · [820 claro](capturas/evolucao/teste-flexoes-820-claro.png) · [escuro](capturas/evolucao/teste-flexoes-820-escuro.png)
+
+### De 14 a 17 e quem não vê calorias
+
+- **A Evolução do Lucas: sem peso, sem gordura, sem medidas** (`index-adolescente.html`; ação principal "Ver os resumos"): [390 claro](capturas/evolucao/index-adolescente-390-claro.png) · [escuro](capturas/evolucao/index-adolescente-390-escuro.png) · [820 claro](capturas/evolucao/index-adolescente-820-claro.png) · [escuro](capturas/evolucao/index-adolescente-820-escuro.png)
+- **Só a altura, a cada 3 meses** (`medidas-adolescente.html`; sem ação principal (leitura)): [390 claro](capturas/evolucao/medidas-adolescente-390-claro.png) · [escuro](capturas/evolucao/medidas-adolescente-390-escuro.png) · [820 claro](capturas/evolucao/medidas-adolescente-820-claro.png) · [escuro](capturas/evolucao/medidas-adolescente-820-escuro.png)
+- **O exame enviado pelo responsável** (`exames-adolescente.html`; sem ação principal (leitura)): [390 claro](capturas/evolucao/exames-adolescente-390-claro.png) · [escuro](capturas/evolucao/exames-adolescente-390-escuro.png) · [820 claro](capturas/evolucao/exames-adolescente-820-claro.png) · [escuro](capturas/evolucao/exames-adolescente-820-escuro.png)
+- **O marcador com o pediatra ou o hebiatra, sem o diário ao lado** (`marcador-adolescente.html`; sem ação principal (leitura)): [390 claro](capturas/evolucao/marcador-adolescente-390-claro.png) · [escuro](capturas/evolucao/marcador-adolescente-390-escuro.png) · [820 claro](capturas/evolucao/marcador-adolescente-820-claro.png) · [escuro](capturas/evolucao/marcador-adolescente-820-escuro.png)
+- **A corrida do Lucas** (`corrida-adolescente.html`; sem ação principal (leitura)): [390 claro](capturas/evolucao/corrida-adolescente-390-claro.png) · [escuro](capturas/evolucao/corrida-adolescente-390-escuro.png) · [820 claro](capturas/evolucao/corrida-adolescente-820-claro.png) · [escuro](capturas/evolucao/corrida-adolescente-820-escuro.png)
+- **O retorno do mês sem peso nem corpo** (`retorno-adolescente.html`; ação principal "Baixar para o profissional"): [390 claro](capturas/evolucao/retorno-adolescente-390-claro.png) · [escuro](capturas/evolucao/retorno-adolescente-390-escuro.png) · [820 claro](capturas/evolucao/retorno-adolescente-820-claro.png) · [escuro](capturas/evolucao/retorno-adolescente-820-escuro.png)
+- **Adulto que não vê calorias: o resumo sem calorias** (`index-sem-calorias.html`; ação principal "Registrar peso"): [390 claro](capturas/evolucao/index-sem-calorias-390-claro.png) · [escuro](capturas/evolucao/index-sem-calorias-390-escuro.png) · [820 claro](capturas/evolucao/index-sem-calorias-820-claro.png) · [escuro](capturas/evolucao/index-sem-calorias-820-escuro.png)
+
+### Vazio, carregando e erro
+
+- **A primeira semana** (`index-vazio.html`; ação principal "Registrar peso"): [390 claro](capturas/evolucao/index-vazio-390-claro.png) · [escuro](capturas/evolucao/index-vazio-390-escuro.png) · [820 claro](capturas/evolucao/index-vazio-820-claro.png) · [escuro](capturas/evolucao/index-vazio-820-escuro.png)
+- **Nenhuma medida** (`medidas-vazio.html`; ação principal "Registrar medidas"): [390 claro](capturas/evolucao/medidas-vazio-390-claro.png) · [escuro](capturas/evolucao/medidas-vazio-390-escuro.png) · [820 claro](capturas/evolucao/medidas-vazio-820-claro.png) · [escuro](capturas/evolucao/medidas-vazio-820-escuro.png)
+- **Nenhum exame** (`exames-vazio.html`; ação principal "Enviar exame"): [390 claro](capturas/evolucao/exames-vazio-390-claro.png) · [escuro](capturas/evolucao/exames-vazio-390-escuro.png) · [820 claro](capturas/evolucao/exames-vazio-820-claro.png) · [escuro](capturas/evolucao/exames-vazio-820-escuro.png)
+- **O primeiro resumo chega no domingo** (`resumos-vazio.html`; sem ação principal (leitura)): [390 claro](capturas/evolucao/resumos-vazio-390-claro.png) · [escuro](capturas/evolucao/resumos-vazio-390-escuro.png) · [820 claro](capturas/evolucao/resumos-vazio-820-claro.png) · [escuro](capturas/evolucao/resumos-vazio-820-escuro.png)
+- **Carregando** (`index-carregando.html`; ação principal "Registrar peso (desligado)"): [390 claro](capturas/evolucao/index-carregando-390-claro.png) · [escuro](capturas/evolucao/index-carregando-390-escuro.png) · [820 claro](capturas/evolucao/index-carregando-820-claro.png) · [escuro](capturas/evolucao/index-carregando-820-escuro.png)
+- **Lendo o laudo** (`exames-carregando.html`; ação principal "Confere (desligado)"): [390 claro](capturas/evolucao/exames-carregando-390-claro.png) · [escuro](capturas/evolucao/exames-carregando-390-escuro.png) · [820 claro](capturas/evolucao/exames-carregando-820-claro.png) · [escuro](capturas/evolucao/exames-carregando-820-escuro.png)
+- **Sem internet: o peso fica guardado** (`index-erro.html`; ação principal "Registrar peso"): [390 claro](capturas/evolucao/index-erro-390-claro.png) · [escuro](capturas/evolucao/index-erro-390-escuro.png) · [820 claro](capturas/evolucao/index-erro-820-claro.png) · [escuro](capturas/evolucao/index-erro-820-escuro.png)
+- **Não deu para ler o arquivo** (`exames-erro.html`; ação principal "Tentar de novo"): [390 claro](capturas/evolucao/exames-erro-390-claro.png) · [escuro](capturas/evolucao/exames-erro-390-escuro.png) · [820 claro](capturas/evolucao/exames-erro-820-claro.png) · [escuro](capturas/evolucao/exames-erro-820-escuro.png)
+
 ## Questões abertas para o Jean
 
-Nenhuma na seção 4. Na seção 3: a Q-165 virou a DEC-072 e a Q-166 virou a DEC-073. O plano por equivalentes de exemplo foi
+Nenhuma nas seções 4 e 5. Na seção 3: a Q-165 virou a DEC-072 e a Q-166 virou a DEC-073. O plano por equivalentes de exemplo foi
 corrigido para as trocas fecharem a proteína da refeição (DEC-074).
 
 Das seções anteriores: o texto completo do consentimento (passo 3) e o das autorizações do responsável (R3) são tarefa
