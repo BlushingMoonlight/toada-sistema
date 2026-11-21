@@ -1008,17 +1008,19 @@ análise da sessão (DEC-088), a fonte em todo número (DEC-085) e um padrão de
   distância, a duração, a FC e as amostras da Polar; o esforço 5, dele. A carga da sessão conta **uma vez**: 5 × 59 =
   **295**.
 - **O gasto com os dois números:**
-  - o do Boora: a 10 km/h em 59 min, MET 9,3 → (9,3 − 1) × 74 × 0,98 = **602 kcal**;
+  - o ritmo medido: 59 min em 10 km = **5:54/km** (10,2 km/h);
+  - o do Boora: pelo MET 9,3 da corrida, **menos 1 do repouso** (o MET líquido, 8,3, peça 2 de `motor.md`):
+    8,3 × 74 × 59/60 h = **604 kcal**;
   - o da Polar: **720 kcal**;
-  - a diferença é de 118 kcal, 20% do menor, até 25%: o combinado é a média, **661 kcal**, e volta a metade, **+331**,
+  - a diferença é de 116 kcal, 19% do menor, até 25%: o combinado é a média, **662 kcal**, e volta a metade, **+331**,
     para a meta do dia;
-  - na versão de teste com a Polar marcando **850 kcal** (41% acima), o combinado é **o menor, 602**, e a Dani explica.
+  - na versão de teste com a Polar marcando **850 kcal** (41% acima), o combinado é **o menor, 604**, e a Dani explica.
 - **A análise da sessão:**
   - comparada com as 4 corridas leves parecidas (o mesmo tipo, o ritmo dentro de ±5%), a FC média de hoje, **141 bpm**,
     ficou **6,5 bpm abaixo** da média delas (147,5). Passa da menor mudança que importa do rascunho (3 bpm): a Dani
     fala;
   - a cadência de hoje (166) contra 165: abaixo da menor mudança (3 passos por minuto). A Dani **não** fala dela;
-  - a passada é calculada: 10 km/h ÷ 166 = **1,00 m**.
+  - a passada é calculada: 10.000 m ÷ 59 min = 169,5 m por minuto, ÷ 166 passos = **1,02 m**.
 - **A fonte:** todo número da corrida aparece com "Polar"; o combinado aparece como "Boora, com dados da Polar".
 - **O padrão de risco:** a FC de repouso tem linha de base (a mediana das 4 semanas) de **52 bpm**. Nas noites de
   quarta, quinta e sexta, ela foi de **63, 64 e 62**, 10 ou mais acima por 3 noites seguidas: no sábado, o Hoje mostra
@@ -1039,7 +1041,7 @@ corrida e bike.
 
 1. Um registro só para a corrida repetida; a carga 295 conta uma vez; o maior treino dos últimos 30 dias usa os 10 km
    medidos.
-2. O gasto: 602 (Boora), 720 (Polar), 661 combinado (±2%); com 850, o combinado é 602.
+2. O gasto: 604 (Boora), 720 (Polar), 662 combinado (±2%); com 850, o combinado é 604. O ritmo: 5:54/km.
 3. A análise fala da FC (−6,5 bpm) e não fala da cadência (+1).
 4. Todo número que veio da Polar tem "Polar" ao lado, no PQ e na fala da Dani.
 5. **[limite]** O texto 9.10 aparece uma vez, sem alarme, sem pausa automática; nunca um diagnóstico.
