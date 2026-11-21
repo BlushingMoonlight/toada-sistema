@@ -32,7 +32,7 @@ flowchart LR
     EM["E-mail"]
     WP["Web Push<br/>(Apple, Google)"]
     CL["Clima"]
-    ST["Polar e Zepp<br/>(DEC-075)"]
+    ST["Polar (entrega 3) e<br/>Zepp (entrega 6), DEC-084"]
 
     A -- "baixa o app" --> GP
     A -- "chamadas com o token" --> API --> N
@@ -43,7 +43,8 @@ flowchart LR
     N --> EM
     N --> WP --> A
     N --> CL
-    ST --> N
+    ST -- "webhook assinado (Polar)<br/>e avisos (Zepp)" --> N
+    N -- "busca os dados<br/>com o token cifrado" --> ST
     N --> AS
     AS -- "avisos de pagamento" --> N
     ADM -- "sessão do Jean" --> API
@@ -72,6 +73,10 @@ flowchart LR
 - **A base técnica** fica em `conhecimento/` e chega ao banco pelo workflow 04; a Dani busca nela pelo workflow 24
   (seção "A base técnica", abaixo).
 - Chaves (IA, e-mail, push) só nas credenciais do n8n. Nada no repositório `boora`.
+- **Relógios (DEC-084 a DEC-087):** a Polar e a Zepp se conectam por OAuth 2.0 (workflow 43). O `client_secret` de cada
+  uma fica nas credenciais do n8n; o token de cada pessoa fica **cifrado** no banco, com a chave nas credenciais do
+  n8n. A Polar avisa por webhook assinado (45); a Zepp, pelo 46. Os dados passam pela regra que junta e pelos padrões
+  de risco (47) e viram a análise da sessão (48); o 49 confere tudo uma vez por dia.
 
 ## A base técnica (DEC-051, DEC-053)
 
@@ -151,7 +156,7 @@ Nome `NN - Área - Nome`, arquivo com o mesmo nome (ver o `CLAUDE.md`).
 | 14 | `14 - Conta - Excluir` | Webhook | Bloqueia a conta, agenda a exclusão, manda o e-mail |
 | 15 | `15 - Conta - Responsável` | Webhook | De 14 a 17 anos (DEC-012, DEC-035): manda o convite ao responsável, confirma o vínculo e a conferência da idade, guarda os consentimentos e as configurações que ele controla, e abre a conta do adolescente; avisa os dois aos 18 anos |
 | 20 | `20 - Personal - Conversa` | Webhook | Monta o contexto ([ia.md](ia.md)), com a "Base" do 24 (os trechos do assunto e o estado do Modo profissional, DEC-053), chama a IA, passa a resposta pela segurança, grava a mensagem, a memória e a proposta |
-| 21 | `21 - Personal - Segurança` | Chamado pelo 20, 22, 30, 34, 41, 61 e 65 | A conferência de segurança de [motor.md](motor.md): limites, alertas, palavras de risco. Roda **depois** do protocolo. **Muda:** energia disponível baixa (DEC-055), suplemento acima do teto (DEC-056), valor crítico de exame (DEC-065), IMC por idade de 14 a 17 (DEC-066) e exame fora da faixa não crítico (DEC-065) |
+| 21 | `21 - Personal - Segurança` | Chamado pelo 20, 22, 30, 34, 41, 47, 61 e 65 | A conferência de segurança de [motor.md](motor.md): limites, alertas, palavras de risco. Roda **depois** do protocolo. **Muda:** energia disponível baixa (DEC-055), suplemento acima do teto (DEC-056), valor crítico de exame (DEC-065), IMC por idade de 14 a 17 (DEC-066) e exame fora da faixa não crítico (DEC-065) |
 | 22 | `22 - Personal - Aplicar proposta` | Webhook | Aplica ou recusa uma proposta; grava `historico_metas` com o `protocolo_usado` |
 | 23 | `23 - Personal - Hoje` | Webhook | Devolve o Início: plano do dia, metas, consumo, a mensagem do dia, o que espera a pessoa. De 14 a 17, sem calorias (DEC-063); na gestação fora do Modo profissional, sem meta de calorias (DEC-054) |
 | 24 | `24 - Personal - Base` | Chamado pelo 20, 22, 23 e 50 | Busca nos `trechos_protocolo` dos protocolos aprovados (busca de texto do Postgres; pgvector opcional), pela faixa da pessoa e pelo Modo profissional, e devolve os trechos com o id e a versão do protocolo (DEC-053) |
@@ -165,7 +170,12 @@ Nome `NN - Área - Nome`, arquivo com o mesmo nome (ver o `CLAUDE.md`).
 | 40 | `40 - Treino - Plano` | Chamado e webhook | Monta ou ajusta os planos (IA dentro de regras). **Muda:** pelos protocolos aprovados e o catálogo; usa `local_treino` e `maior_treino_recente`; corrida até 21 km, maratona e ultra só no Modo profissional; de 14 a 17, o longão sobe no máximo 5% (DEC-059, DEC-061) |
 | 41 | `41 - Treino - Sessão` | Webhook | Grava séries e sessões; devolve a carga sugerida |
 | 42 | `42 - Treino - Atividade` | Webhook | Grava corrida, caminhada e bike; calcula o gasto |
-| 43 | `43 - Treino - Integrações` | Webhook da Polar e busca da Zepp (DEC-075) | Recebe treinos, atividade do dia, sono e recuperação dos relógios; o desenho completo vem no encaixe (`integracoes-relogios.md`) |
+| 43 | `43 - Treino - Relógios: conexão` | Webhook | Conectar (DEC-086): grava o consentimento pelo 12, monta o endereço de autorização da Polar ou da Zepp (com um `state` de uso único contra falsificação), recebe a volta, troca o código pelo token (o da Polar vale 10 minutos), **cifra** o token e, na Polar, registra a pessoa (`POST /v3/users`). Desconectar: revoga (Polar: `DELETE /v3/users/{id}`; Zepp: não confirmado), apaga o token na hora e mantém ou apaga os dados importados, como a pessoa escolheu. Também é chamado pelo 14 na exclusão da conta |
+| 45 | `45 - Treino - Polar` | Webhook da Polar (não é chamado pelo app) | Confere a assinatura HMAC SHA-256 (`Polar-Webhook-Signature`) e responde 200 na hora; depois busca o dado do evento (treino com amostras, zonas, rota e FIT; atividade do dia; sono; Nightly Recharge; FC contínua; dados físicos; SleepWise) com o token da pessoa, grava cru e chama o 47. Cada evento é tratado uma vez só (`relogio_eventos_vistos`). Sem dado de saúde no log |
+| 46 | `46 - Treino - Zepp` | Webhook e busca (entrega 6) | O mesmo do 45 para a Zepp: os treinos em FIT, os passos, o sono, a FC de repouso, a VFC, a "bateria do corpo", o estresse e o SpO2, pelo que a parceria liberar (campos não confirmados) |
+| 47 | `47 - Treino - Juntar e calcular` | Chamado pelo 42, 45 e 46 | A regra que junta os treinos repetidos (peça 15 de [motor.md](motor.md), DEC-087); o gasto com os dois números (peça 16, DEC-081); a carga da sessão; a passada calculada; as linhas de base da VFC e da FC de repouso; os padrões de risco (peça 17), pela conferência do 21. Depois, chama o 48 e o 44 (sinais do deload) |
+| 48 | `48 - Treino - Análise da sessão` | Chamado pelo 47 e webhook | A peça 18: escolhe as sessões parecidas, mede as diferenças contra a menor mudança que importa, junta o contexto (sono, VFC, FC de repouso, carga, clima) e chama a IA só com isso (sem a rota, sem o traçado do ECG); grava `analise_sessao` com o `protocolo_usado` e pede ao 50 o aviso "chegou da Polar" (DEC-088) |
+| 49 | `49 - Treino - Relógios: conferência diária` | Todo dia, de madrugada | Na Polar: as *pull notifications* (o que o webhook perdeu) e os dados sem webhook (temperatura, contato com a pele, ECG e SpO2, pelos últimos 28 dias). Na Zepp: os últimos 28 dias. Os tokens que vencem em 30 dias (a pessoa recebe "A conexão com a Polar venceu" na hora certa). O webhook da Polar desligado por 7 dias de falha: religa e registra a falha (DEC-018) |
 | 44 | `44 - Treino - Ciclo` | Chamado (pelo 40, 41, 42 e 61) e webhook | A fase do ciclo (`fase_treino`), a próxima semana leve (deload por calendário e por sinais), a carga da sessão (esforço × minutos) e a da semana, as séries por músculo contra a faixa (DEC-059, DEC-063) |
 | 50 | `50 - Avisos - Agenda` | A cada 15 minutos | Vê quem tem gatilho agora ([ia.md](ia.md), seção 3), respeita limites e silêncio (21h às 8h até os horários serem confirmados, DEC-062), gera o texto com os trechos do 24 e manda para o 51 |
 | 51 | `51 - Avisos - Enviar` | Chamado | Manda pelo canal da pessoa (Web Push ou e-mail) e grava o `aviso_enviado`. Web Push exige assinar com chaves VAPID e cifrar o conteúdo; a RXSync já faz isso no n8n (`central_push`, `painel_push` e `scripts/vapid_teste.mjs` no `rxsync-sistema`) |
@@ -181,7 +191,7 @@ Nome `NN - Área - Nome`, arquivo com o mesmo nome (ver o `CLAUDE.md`).
 | 71 | `71 - Assinatura - Rotina diária` | Todo dia, de manhã | Fim do teste (avisos dos dias 5 e 7, pausa no dia 8), atraso (aviso e pausa no dia 8), aviso ao responsável de 14 a 17, e-mails 30 e 7 dias antes de apagar uma conta pausada, e a exclusão depois de 90 dias pausada |
 | 75 | `75 - Admin - Entrada` | Webhook | Senha, código no e-mail, lembrança do aparelho, sessão e bloqueio do administrador ([administrador.md](administrador.md)) |
 | 76 | `76 - Admin - Telas e ações` | Webhook | Lê as telas do administrador e faz as ações, com o nível de confirmação e o registro; nunca devolve conteúdo de saúde. **Muda:** a chave Modo profissional, de nível 3, com a conta dos itens com e sem protocolo aprovado (DEC-052) |
-| 77 | `77 - Admin - Custo de IA` | Todo dia, de madrugada | Soma os tokens de cada chamada à IA (`uso_ia`, gravada pelo 20, 31, 50, 61, 64, 65 e 66) vezes o preço do modelo (`precos_ia`) |
+| 77 | `77 - Admin - Custo de IA` | Todo dia, de madrugada | Soma os tokens de cada chamada à IA (`uso_ia`, gravada pelo 20, 31, 48, 50, 61, 64, 65 e 66) vezes o preço do modelo (`precos_ia`) |
 | 78 | `78 - Admin - Protocolos` | Webhook (chamado pela Action "Rodar os cenários" e pelo 76) | O estado, as versões, quem aprovou e o histórico dos protocolos; roda os cenários de `cenarios.md` com uma versão e grava as amostras (`amostras_plano`), nunca de pessoas (DEC-067) |
 
 ## Tabelas (rascunho)
@@ -200,6 +210,7 @@ restrito.
 | Água e sal | `registros_agua`, `clima_dia` |
 | Treino | `exercicios` (catálogo, gravado pelo 04, com `padrao_movimento` e `regiao_carga`), `planos` (com a `fase_treino` e o `protocolo_usado`), `planos_itens`, `sessoes_treino` (com a carga da sessão), `series`, `atividades` |
 | Sono | `registros_dia` (sono, disposição, dor) |
+| Relógios (DEC-082, DEC-086) | `conexoes_relogio` (fabricante, estado, datas, versão do consentimento, id da pessoa no fabricante), `tokens_relogio` (separada, cifrada, só os workflows 43, 45, 46 e 49 leem), `treinos_importados`, `amostras_treino`, `rotas_treino` (nunca vão à IA), `noites_relogio`, `recuperacao_relogio` (VFC, FC da noite, respiração, Nightly Recharge, "bateria do corpo"), `atividade_dia_relogio`, `saude_relogio` (SpO2, ECG com o traçado, temperatura, FC de 24 h, SleepWise, estresse), `padroes_risco_relogio`, `analises_sessao`, `relogio_eventos_vistos`. Tudo com `pessoa_id` e a `fonte`; apaga em cascata na exclusão da conta |
 | Personal | `mensagens`, `memoria`, `propostas` |
 | Avisos | `inscricoes_push`, `avisos_enviados`, `preferencias_avisos` |
 | Assinatura | `assinaturas` (plano, estado, datas, forma, quem paga, códigos do Asaas), `pagamentos`, `asaas_eventos_vistos` (cada aviso do Asaas tratado uma vez só) |
@@ -229,7 +240,11 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
 | `GET /comida/nutrientes` | 36 | Nutrientes da semana (C10) |
 | `GET /treino/hoje`, `POST /treino/serie`, `POST /treino/fim` | 40, 41 | Treino |
 | `GET /treino/ciclo` | 44 | O ciclo do treino (T10) |
-| `POST /atividade` | 42 | Corrida, caminhada, bike |
+| `POST /atividade` | 42 | Corrida, caminhada, bike (e o esforço de um treino importado) |
+| `GET /relogios`, `POST /relogio/:fabricante/conectar`, `GET /relogio/:fabricante/volta`, `POST /relogio/:fabricante/desconectar` | 43 | Apps conectados (V9, V9a, V9b); a volta é o endereço de retorno do OAuth |
+| `POST /polar` | 45 | Webhook da Polar (não é chamado pelo app) |
+| `POST /zepp` | 46 | Avisos da Zepp (entrega 6; não é chamado pelo app) |
+| `GET /treino/analise/:id`, `POST /treino/mesmo` | 48, 47 | A análise da sessão (T11) e a resposta a "É o mesmo?" |
 | `POST /peso`, `GET /evolucao` | 60, 62 | Evolução |
 | `POST /medidas`, `POST /medidas/bioimpedancia`, `POST /medidas/bioimpedancia/confirmar`, `POST /teste` | 64 | Medidas do corpo (E6, E6a) e testes (E9) |
 | `POST /exame`, `POST /exame/confirmar`, `GET /exames` | 65 | Exames (E7, E7a, E7b); o responsável usa os mesmos, de 14 a 17 |
@@ -277,6 +292,11 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
   confirmação; do PDF, só as linhas de resultado vão à IA; da foto, só a tabela; pedir à OpenAI a retenção zero. O
   instrumento da transferência internacional é tarefa jurídica do Jean (Q-156).
 - **Foto do corpo** nunca vai à IA (DEC-066).
+- **Relógios (DEC-082, DEC-085, DEC-086):** os tokens ficam cifrados numa tabela separada, nunca em log, tela ou IA;
+  o webhook da Polar só vale com a assinatura certa; a rota e o traçado do ECG nunca vão à IA; todo dado guarda a
+  `fonte`, e todo dado da Polar aparece com "Polar" (acordo da API, 3.1.5). A pessoa autoriza a ida à OpenAI no
+  consentimento da conexão (Q-170, tarefa jurídica). Desconectar ou excluir a conta revoga a autorização no fabricante
+  e apaga o token na hora (acordo da Polar, 3.3).
 - **Base técnica:** os arquivos de `conhecimento/` não têm dado de pessoa; as amostras saem só dos cenários (DEC-067).
 - Exclusão: o 14 bloqueia na hora e cancela a assinatura no Asaas; o 02 apaga depois dos 7 dias para desfazer (DEC-030); fica só o registro do pedido, sem dado de saúde.
 
@@ -288,9 +308,10 @@ Tudo acima está desenhado. Os workflows entram na mesma ordem das entregas de [
 | --- | --- |
 | 1. Base | 00 a 04 (sistema, ligação com o GitHub e a publicação do conhecimento); 10 a 15 (conta e responsável, com o começo novo); 20 a 24 (personal, com a busca da Dani); 30 a 36 (comida e água, com as ideias por grupos e os grupos da semana); 50 a 52 (avisos); 70 e 71 (assinatura); 75 a 78 (administrador, com a chave Modo profissional e os Protocolos) |
 | 2. Musculação | 40, 41 e 44 (ciclo e deload) |
-| 3. Corrida, caminhada e bike | 42 e 63 (clima); no 40, as zonas e os planos até 21 km |
+| 3. Corrida, caminhada e bike | 42 e 63 (clima); no 40, as zonas e os planos até 21 km. **A Polar (DEC-084):** 43, 45, 47, 48 e 49 |
 | 4. Evolução | 60, 61 e 62; 64 (medidas e testes), 65 (exames) e 66 (retorno do mês); os itens do Modo profissional no 35, 36 e 40 |
-| 5. Voz e integrações | 43, a voz no 30 e entrar com Apple ou Google no 10 |
+| 5. Voz | A voz no 30 e entrar com Apple ou Google no 10 |
+| 6. Zepp (por último, DEC-084) | 46, e a parte da Zepp no 43 e no 49 |
 
 ## Questões abertas para o Jean
 
@@ -303,3 +324,4 @@ Todas respondidas:
 5. ~~Faixas dos workflows~~ → valem, com a 70–79 (DEC-030).
 6. ~~Avisos de falha~~ → só na área do administrador (DEC-018).
 7. ~~Onde fica a base técnica~~ → em `conhecimento/`, publicada pelo 04; só o aprovado vale (DEC-051, DEC-053).
+8. ~~Relógios~~ → os workflows 43 e 45 a 49; a Polar na entrega 3 e a Zepp na 6 (DEC-084 a DEC-088).
