@@ -10,13 +10,17 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-174**. (A Q-129 ficou sem uso.)
+Próximo número livre: **Q-175**. (A Q-129 ficou sem uso.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
 ## Em aberto
 
-**Nenhuma.** As Q-167 a Q-173 foram respondidas (DEC-080 a DEC-084); a Q-170 e a Q-173 viraram tarefas jurídicas.
+- **Q-174 Digitar o nome conta como toque?** (administrador.md, [telas.md](design/telas.md), seção 7) A tabela conta
+  "digitar o nome" no Modo profissional (5 toques) e não ao publicar um texto fixo (4), e os dois são de nível 3.
+  Sugestão: contar sempre; publicar passa a 5, sem mudar a tela.
+
+As Q-167 a Q-173 foram respondidas (DEC-080 a DEC-084); a Q-170 e a Q-173 viraram tarefas jurídicas.
 
 ## Tarefas fora do esqueleto (DEC-031)
 

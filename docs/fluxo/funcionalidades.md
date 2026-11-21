@@ -2,7 +2,7 @@
 
 A lista única de tudo o que o Boora faz (DEC-026), com a entrega de cada item. Escrita em 19/11/2026, a partir do
 esqueleto completo (DEC-010). Os relógios (seção 17) entraram em 20/11/2026 (DEC-080 a DEC-088). Atualizado em 20/11/2026 (frente profissional): itens novos e mudados com as DEC-051 a
-DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação dos itens 3, 4 e 15 que ganharam tela; e em 21/11/2026 (Fase 2, Treino), a dos itens 5, 6, 7 e 17 que ganharam tela; e em 21/11/2026 (Fase 2, Evolução), a dos itens 8, 16 e 17.11; (Fase 2, Você e responsável), a dos itens 10, 11, 12, 16.07 e 17.01 a 17.05. Sem visual (ver [LEIA-ME.md](LEIA-ME.md)).
+DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação dos itens 3, 4 e 15 que ganharam tela; e em 21/11/2026 (Fase 2, Treino), a dos itens 5, 6, 7 e 17 que ganharam tela; e em 21/11/2026 (Fase 2, Evolução), a dos itens 8, 16 e 17.11; (Fase 2, Você e responsável), a dos itens 10, 11, 12, 16.07 e 17.01 a 17.05; (Fase 2, Administrador), a dos itens 13, 15.04, 15.05 e 17.18. Sem visual (ver [LEIA-ME.md](LEIA-ME.md)).
 
 - **Quando muda:** todo PR que acrescenta, tira ou muda uma funcionalidade atualiza esta lista no mesmo PR (DEC-026).
   Um número que sai fica riscado e não é reaproveitado.
@@ -190,15 +190,15 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 
 | # | Funcionalidade | O que faz | Onde | Quem | Entrega | Situação | DEC |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 13.01 | Entrada do administrador | Senha, código no e-mail, aparelho lembrado, bloqueio, registro | [administrador.md](administrador.md); workflow 75 | Jean | 1 | desenhado | DEC-025 |
-| 13.02 | Hoje do administrador | Falhas, atrasos, números do dia e do mês, custo de IA sobre a receita | administrador.md; workflow 76 | Jean | 1 | desenhado | DEC-025 |
-| 13.03 | Pessoas | Busca, ficha sem conteúdo de saúde, ações com nível de confirmação | administrador.md; workflow 76 | Jean | 1 | desenhado | DEC-025 |
-| 13.04 | Assinaturas | Receita, testes convertidos, atrasos, cancelamentos | administrador.md; workflow 76 | Jean | 1 | desenhado | DEC-025 |
-| 13.05 | Custo de IA | Por função, modelo e pessoa; preço por milhão ajustável | administrador.md; workflow 77 | Jean | 1 | desenhado | DEC-025 |
-| 13.06 | Falhas | O único lugar dos avisos de falha | administrador.md; workflow 01 | Jean | 1 | desenhado | DEC-018 |
-| 13.07 | Segurança em número | Alertas por tipo e semana, sem pessoa; menos de 5 aparece como "menos de 5"; com energia baixa, valor crítico de exame, teto de suplemento e IMC por idade | administrador.md | Jean | 1 | desenhado | DEC-025, DEC-055, DEC-056, DEC-065, DEC-066 |
-| 13.08 | Textos fixos | Versões das mensagens de segurança e das palavras de risco; rascunho e "Publicar"; com os textos novos: exames por marcador, valor crítico, B12, gestação, teto de suplemento, energia baixa | administrador.md | Jean | 1 | desenhado | DEC-011, DEC-025, DEC-054, DEC-055, DEC-056, DEC-064, DEC-065 |
-| 13.09 | Chaves | Cobrança em teste ou produção; desligar a foto numa emergência de custo; a chave Modo profissional (15.04) | administrador.md; workflow 76 | Jean | 1 | desenhado | DEC-025, DEC-052 |
+| 13.01 | Entrada do administrador | Senha, código no e-mail, aparelho lembrado, bloqueio, registro | [administrador.md](administrador.md); workflow 75 | Jean | 1 | desenhado na Fase 2 | DEC-025 |
+| 13.02 | Hoje do administrador | Falhas, atrasos, números do dia e do mês, custo de IA sobre a receita | administrador.md; workflow 76 | Jean | 1 | desenhado na Fase 2 | DEC-025 |
+| 13.03 | Pessoas | Busca, ficha sem conteúdo de saúde, ações com nível de confirmação | administrador.md; workflow 76 | Jean | 1 | desenhado na Fase 2 | DEC-025 |
+| 13.04 | Assinaturas | Receita, testes convertidos, atrasos, cancelamentos | administrador.md; workflow 76 | Jean | 1 | desenhado na Fase 2 | DEC-025 |
+| 13.05 | Custo de IA | Por função, modelo e pessoa; preço por milhão ajustável | administrador.md; workflow 77 | Jean | 1 | desenhado na Fase 2 | DEC-025 |
+| 13.06 | Falhas | O único lugar dos avisos de falha | administrador.md; workflow 01 | Jean | 1 | desenhado na Fase 2 | DEC-018 |
+| 13.07 | Segurança em número | Alertas por tipo e semana, sem pessoa; menos de 5 aparece como "menos de 5"; com energia baixa, valor crítico de exame, teto de suplemento e IMC por idade | administrador.md | Jean | 1 | desenhado na Fase 2 | DEC-025, DEC-055, DEC-056, DEC-065, DEC-066 |
+| 13.08 | Textos fixos | Versões das mensagens de segurança e das palavras de risco; rascunho e "Publicar"; com os textos novos: exames por marcador, valor crítico, B12, gestação, teto de suplemento, energia baixa | administrador.md | Jean | 1 | desenhado na Fase 2 | DEC-011, DEC-025, DEC-054, DEC-055, DEC-056, DEC-064, DEC-065 |
+| 13.09 | Chaves | Cobrança em teste ou produção; desligar a foto numa emergência de custo; a chave Modo profissional (15.04) | administrador.md; workflow 76 | Jean | 1 | desenhado na Fase 2 | DEC-025, DEC-052 |
 
 ## 14. Sistema
 
@@ -217,8 +217,8 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 | 15.01 | Base técnica | Os protocolos de nutrição e de treino e o catálogo em `conhecimento/`, com id, versão, para quem vale, regras, fontes e estado; assinados por CRN e CREF; revisão a cada mudança e uma vez por ano | [arquitetura.md](arquitetura.md), "A base técnica" | Jean | 1 | desenhado | DEC-051, DEC-058 |
 | 15.02 | Publicar o conhecimento | No Merge, os arquivos de `conhecimento/` vão ao banco; só `estado: aprovado` vale para o motor e para a Dani; o rascunho fica guardado | workflow 04; Action "Publicar no banco e no n8n" | rotina | 1 | desenhado | DEC-051 |
 | 15.03 | A Dani consulta a base | Antes de responder, busca nos protocolos aprovados, explica com eles, cita o protocolo e nunca sai dele; sem protocolo, as regras fixas e o profissional | ia.md; workflow 24 | pessoa, adolescente | 1 | desenhado | DEC-053 |
-| 15.04 | Modo profissional | Chave geral, desligada no começo, que só o Jean liga (nível 3); mostra quantos itens têm protocolo aprovado e quais ficam escondidos | administrador.md, Sistema › Chaves; workflow 76 | Jean | 1 | desenhado | DEC-052 |
-| 15.05 | Protocolos e Amostras | A lista por área com o estado, a versão, quem aprovou e quando; dentro, o texto, as versões e as Amostras dos cenários; aprovar é no GitHub | administrador.md, Protocolos; workflow 78 | Jean | 1 | desenhado | DEC-051, DEC-058, DEC-067 |
+| 15.04 | Modo profissional | Chave geral, desligada no começo, que só o Jean liga (nível 3); mostra quantos itens têm protocolo aprovado e quais ficam escondidos | administrador.md, Sistema › Chaves; workflow 76 | Jean | 1 | desenhado na Fase 2 | DEC-052 |
+| 15.05 | Protocolos e Amostras | A lista por área com o estado, a versão, quem aprovou e quando; dentro, o texto, as versões e as Amostras dos cenários; aprovar é no GitHub | administrador.md, Protocolos; workflow 78 | Jean | 1 | desenhado na Fase 2 | DEC-051, DEC-058, DEC-067 |
 | 15.06 | Cenários de personas | De 10 a 15 personas com o resultado esperado; toda mudança de protocolo roda os cenários antes do Merge | `cenarios.md`; workflow 78 | rotina | 1 | desenhado | DEC-067 |
 | 15.07 | Plano de refeições com substituições | No Modo profissional, as ideias de refeição viram o plano de refeições com os equivalentes e as substituições | C9; workflow 35 | pessoa | 4 | desenhado na Fase 2 | DEC-052, DEC-063 |
 | 15.08 | Proteína por refeição | No Modo profissional, a proteína por refeição vira meta | C8, C9; workflows 34 e 35 | pessoa | 4 | desenhado na Fase 2 | DEC-052, DEC-063 |
@@ -266,7 +266,7 @@ Zepp, desenhada igual, entra na 6, a última (DEC-084).
 | 17.15 | Padrões de risco do relógio | SpO2 baixa repetida, FC de repouso alta por 3 noites, ritmo irregular indicado pelo relógio: mensagem fixa indicando o médico, sem alarme | H; workflows 47 e 21; motor.md, peça 17 | pessoa, adolescente | 3 | desenhado | DEC-082 |
 | 17.16 | Sinais do deload com o relógio | VFC e FC de repouso contra a linha de base, FC maior no mesmo ritmo | T10; workflow 44 | pessoa, adolescente | 3 | desenhado | DEC-082, DEC-088 |
 | 17.17 | Conferência diária | O que o webhook perdeu, os dados sem webhook, as autorizações a vencer, o webhook desligado | workflow 49 | rotina | 3 | desenhado | DEC-084 |
-| 17.18 | Relógios no administrador | O estado de cada fabricante, as entregas, as falhas, o limite de uso e as conexões, sem dado de saúde | Administrador; workflow 76 | Jean | 3 | desenhado | DEC-084 |
+| 17.18 | Relógios no administrador | O estado de cada fabricante, as entregas, as falhas, o limite de uso e as conexões, sem dado de saúde | Administrador; workflow 76 | Jean | 3 | desenhado na Fase 2 | DEC-084 |
 
 ## O que o Boora não faz (decidido)
 

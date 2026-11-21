@@ -278,4 +278,6 @@ Detalhe em [arquitetura.md](arquitetura.md) (faixa 70–79, DEC-030):
 Quem revisa os textos fixos de segurança antes de "Publicar" é a tarefa Q-016, tarefa jurídica do Jean (DEC-031,
 DEC-036); os textos novos de exame e de micronutrientes passam também pelo CRN ou pelo médico (DEC-058).
 
+- **Q-174** A tabela de toques conta "digitar o nome" no Modo profissional e não ao publicar um texto fixo (ambos de
+  nível 3). Sugestão: contar sempre; publicar passa a 5 toques.
 - ~~Q-162 Ao desligar o Modo profissional~~ → volta na próxima abertura, com uma mensagem da Dani (DEC-068).

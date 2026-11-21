@@ -1,6 +1,6 @@
 # As telas do protótipo
 
-Escrito em 19/11/2026; seção 3 em 20/11/2026; seções 4, 5 e 6 em 21/11/2026. Fase 2, etapa 4. As telas do Boora em HTML estático, navegáveis entre si, no `boora`
+Escrito em 19/11/2026; seção 3 em 20/11/2026; seções 4, 5, 6 e 7 em 21/11/2026. Fase 2, etapa 4. As telas do Boora em HTML estático, navegáveis entre si, no `boora`
 (`prototipo/`, com `noindex`), com dados inventados: a Ana (32 anos, quer perder gordura, musculação e corrida) e o
 Lucas (15 anos, quer ganhar massa e correr melhor) com a mãe, a responsável. O fluxo é o de `docs/fluxo/`; os textos são
 os de [voz.md](voz.md); o visual é o de [sistema.md](sistema.md).
@@ -18,7 +18,7 @@ os de [voz.md](voz.md); o visual é o de [sistema.md](sistema.md).
 | 4. Treino | T a T11 | Desenhada |
 | 5. Evolução | E a E9 | Desenhada |
 | 6. Você e o responsável | V a V14, R a R7 | Desenhada |
-| 7. Administrador | administrador.md | A desenhar |
+| 7. Administrador | AH, AP a AY (administrador.md) | Desenhada |
 
 ## 1. Começo
 
@@ -799,6 +799,142 @@ do Boora e não foram desenhados. "Retirar" uma permissão mostra o caso das fot
 - **Carregando** (`responsavel/index-carregando.html`; sem ação principal): [390 claro](capturas/responsavel/index-carregando-390-claro.png) · [escuro](capturas/responsavel/index-carregando-390-escuro.png) · [820 claro](capturas/responsavel/index-carregando-820-claro.png) · [escuro](capturas/responsavel/index-carregando-820-escuro.png)
 - **Sem internet** (`responsavel/index-erro.html`; ação principal "Tentar de novo"): [390 claro](capturas/responsavel/index-erro-390-claro.png) · [escuro](capturas/responsavel/index-erro-390-escuro.png) · [820 claro](capturas/responsavel/index-erro-820-claro.png) · [escuro](capturas/responsavel/index-erro-820-escuro.png)
 
+## 7. A área do administrador
+
+A área só do Jean ([administrador.md](../fluxo/administrador.md)), em `prototipo/admin/`. Etapa 4, seção 7 (21/11/2026).
+O "hoje" é 19/11/2026, como nas outras seções. Os e-mails, os números e quem aprovou cada protocolo são inventados.
+
+**As regras de desenho que valem aqui:**
+- **Sem a barra das seções da pessoa:** a área fica fora da árvore do app (arvore.md). O Hoje do administrador é a
+  raiz: tudo está a 1 toque dele, na lista "As áreas", e cada tela volta ao Hoje. O Sistema também fica no cabeçalho.
+- **Nenhum dado de saúde:** a ficha mostra só contagens (refeições, água, treinos, pesagens, mensagens); de 14 a 17,
+  a faixa e não a data, e sem pesagens. Segurança e Relógios mostram só números, com "menos de 5" abaixo de 5.
+- **O servidor que caiu vem primeiro:** a página é estática e mostra "O servidor não respondeu às 13h05" com a última
+  resposta guardada no aparelho; "Sem internet" é outra tela (a internet do aparelho, não o servidor).
+- **Rotinas:** quando todas rodaram, é uma linha só; a parada há mais de 26 horas vira destaque no topo.
+- **Níveis de confirmação:** 0 com "Desfazer" (marcar falha como resolvida); 1 com o recado (reenviar o link, religar
+  o webhook); 2 com a janela que diz o que acontece (estender o teste, cancelar, preços, chaves); 3 com o nome digitado:
+  o botão fica desligado até o texto bater (`data-igual` no `prototipo.js`), para excluir a conta, publicar um texto
+  fixo e ligar ou desligar o Modo profissional.
+- **Protocolos só se leem:** aprovar é no GitHub. As Amostras saem só dos cenários de `cenarios.md`, com os números
+  deles (cenário 1: meta base 1.429 kcal e 140 g de proteína).
+
+**Toques, conferidos com administrador.md** (contados com Playwright a partir do Hoje do administrador):
+
+| O que | Toques | administrador.md |
+| --- | --- | --- |
+| Ver se há falha nova | 0 | 0 |
+| Ver se o servidor caiu | 0 | 0 |
+| Ver se uma rotina parou (mais de 26 horas) | 0 | 0 |
+| Abrir uma falha e marcar como resolvida | 2 | 2 |
+| Achar uma pessoa e reenviar o link de pagamento | 3 (Pessoas, Buscar, a ação) | 3 |
+| Ver o custo de IA do mês | 1 | 1 |
+| Publicar uma versão nova de um texto fixo | 4, mais digitar o nome do texto (nível 3) | 4 |
+| Ver em que estado está um protocolo | 1 | 1 |
+| Ver as Amostras de um protocolo | 2 | 2 |
+| Ligar ou desligar o Modo profissional | 5 (Sistema, Chaves, a chave, digitar o nome, confirmar) | 5 |
+| Ver se a Polar está entregando | 0 (o problema está no Hoje); 1 para os números | 0; 1 |
+| Religar o webhook da Polar | 3 | 3 |
+
+A tabela do administrador.md conta o nome digitado no Modo profissional e não conta no texto fixo; o protótipo segue
+as duas linhas como estão (ver "Questões abertas").
+
+**Limites do protótipo:** o painel do Asaas, o n8n e o Dokploy ficam fora e não foram desenhados; "Devolver um
+pagamento" e "Pausar o acesso" aparecem na lista de "Mais", sem tela própria (seguem o mesmo modelo de "Cancelar").
+
+### Entrada (workflow 75)
+
+- **Entrar: e-mail e senha** (`admin/entrar.html`; ação principal "Continuar"): [390 claro](capturas/admin/entrar-390-claro.png) · [escuro](capturas/admin/entrar-390-escuro.png) · [820 claro](capturas/admin/entrar-820-claro.png) · [escuro](capturas/admin/entrar-820-escuro.png)
+- **Senha errada, com as tentativas que faltam** (`admin/entrar-erro.html`; ação principal "Continuar"): [390 claro](capturas/admin/entrar-erro-390-claro.png) · [escuro](capturas/admin/entrar-erro-390-escuro.png) · [820 claro](capturas/admin/entrar-erro-820-claro.png) · [escuro](capturas/admin/entrar-erro-820-escuro.png)
+- **Bloqueada por 15 minutos** (`admin/entrar-bloqueado.html`; sem ação principal): [390 claro](capturas/admin/entrar-bloqueado-390-claro.png) · [escuro](capturas/admin/entrar-bloqueado-390-escuro.png) · [820 claro](capturas/admin/entrar-bloqueado-820-claro.png) · [escuro](capturas/admin/entrar-bloqueado-820-escuro.png)
+- **O código, com "Lembrar este aparelho"** (`admin/codigo.html`; sem ação principal; "Reenviar código" no fim): [390 claro](capturas/admin/codigo-390-claro.png) · [escuro](capturas/admin/codigo-390-escuro.png) · [820 claro](capturas/admin/codigo-820-claro.png) · [escuro](capturas/admin/codigo-820-escuro.png)
+- **Código vencido** (`admin/codigo-erro.html`; ação principal "Reenviar código"): [390 claro](capturas/admin/codigo-erro-390-claro.png) · [escuro](capturas/admin/codigo-erro-390-escuro.png) · [820 claro](capturas/admin/codigo-erro-820-claro.png) · [escuro](capturas/admin/codigo-erro-820-escuro.png)
+- **Aparelho lembrado: só a senha** (`admin/entrar-lembrado.html`; ação principal "Entrar"): [390 claro](capturas/admin/entrar-lembrado-390-claro.png) · [escuro](capturas/admin/entrar-lembrado-390-escuro.png) · [820 claro](capturas/admin/entrar-lembrado-820-claro.png) · [escuro](capturas/admin/entrar-lembrado-820-escuro.png)
+
+### AH. Hoje do administrador
+
+- **Normal: as rotinas, o que espera, os números, o mês, os alertas, o Modo profissional e as áreas** (`admin/index.html`; ação principal "Abrir a falha do workflow 31"): [390 claro](capturas/admin/index-390-claro.png) · [escuro](capturas/admin/index-390-escuro.png) · [820 claro](capturas/admin/index-820-claro.png) · [escuro](capturas/admin/index-820-escuro.png)
+- **O servidor não respondeu, antes de tudo** (`admin/index-servidor.html`; ação principal "Tentar de novo"): [390 claro](capturas/admin/index-servidor-390-claro.png) · [escuro](capturas/admin/index-servidor-390-escuro.png) · [820 claro](capturas/admin/index-servidor-820-claro.png) · [escuro](capturas/admin/index-servidor-820-escuro.png)
+- **Uma rotina parada há mais de 26 horas, em destaque** (`admin/index-rotina.html`; ação principal "Abrir as rotinas"): [390 claro](capturas/admin/index-rotina-390-claro.png) · [escuro](capturas/admin/index-rotina-390-escuro.png) · [820 claro](capturas/admin/index-rotina-820-claro.png) · [escuro](capturas/admin/index-rotina-820-escuro.png)
+- **Vazio: nada esperando** (`admin/index-vazio.html`; sem ação principal): [390 claro](capturas/admin/index-vazio-390-claro.png) · [escuro](capturas/admin/index-vazio-390-escuro.png) · [820 claro](capturas/admin/index-vazio-820-claro.png) · [escuro](capturas/admin/index-vazio-820-escuro.png)
+- **Carregando** (`admin/index-carregando.html`; sem ação principal): [390 claro](capturas/admin/index-carregando-390-claro.png) · [escuro](capturas/admin/index-carregando-390-escuro.png) · [820 claro](capturas/admin/index-carregando-820-claro.png) · [escuro](capturas/admin/index-carregando-820-escuro.png)
+- **Sem internet neste aparelho** (`admin/index-sem-internet.html`; ação principal "Tentar de novo"): [390 claro](capturas/admin/index-sem-internet-390-claro.png) · [escuro](capturas/admin/index-sem-internet-390-escuro.png) · [820 claro](capturas/admin/index-sem-internet-820-claro.png) · [escuro](capturas/admin/index-sem-internet-820-escuro.png)
+
+### AP. Pessoas e AP2. Ficha
+
+- **Buscar pelo e-mail, com os filtros** (`admin/pessoas.html`; ação principal "Buscar"): [390 claro](capturas/admin/pessoas-390-claro.png) · [escuro](capturas/admin/pessoas-390-escuro.png) · [820 claro](capturas/admin/pessoas-820-claro.png) · [escuro](capturas/admin/pessoas-820-escuro.png)
+- **Filtro: atrasadas** (`admin/pessoas-atrasadas.html`; sem ação principal): [390 claro](capturas/admin/pessoas-atrasadas-390-claro.png) · [escuro](capturas/admin/pessoas-atrasadas-390-escuro.png) · [820 claro](capturas/admin/pessoas-atrasadas-820-claro.png) · [escuro](capturas/admin/pessoas-atrasadas-820-escuro.png)
+- **Vazio: busca sem resultado** (`admin/pessoas-vazio.html`; ação principal "Buscar"): [390 claro](capturas/admin/pessoas-vazio-390-claro.png) · [escuro](capturas/admin/pessoas-vazio-390-escuro.png) · [820 claro](capturas/admin/pessoas-vazio-820-claro.png) · [escuro](capturas/admin/pessoas-vazio-820-escuro.png)
+- **Ficha: conta, assinatura, uso (só contagem) e custo de IA** (`admin/pessoa.html`; ação principal "Reenviar o link de pagamento"): [390 claro](capturas/admin/pessoa-390-claro.png) · [escuro](capturas/admin/pessoa-390-escuro.png) · [820 claro](capturas/admin/pessoa-820-claro.png) · [escuro](capturas/admin/pessoa-820-escuro.png)
+- **Ficha de 14 a 17 anos: a faixa, quem paga, sem pesagens** (`admin/pessoa-adolescente.html`; ação principal "Reenviar o link de pagamento"): [390 claro](capturas/admin/pessoa-adolescente-390-claro.png) · [escuro](capturas/admin/pessoa-adolescente-390-escuro.png) · [820 claro](capturas/admin/pessoa-adolescente-820-claro.png) · [escuro](capturas/admin/pessoa-adolescente-820-escuro.png)
+- **Ficha carregando** (`admin/pessoa-carregando.html`; sem ação principal): [390 claro](capturas/admin/pessoa-carregando-390-claro.png) · [escuro](capturas/admin/pessoa-carregando-390-escuro.png) · [820 claro](capturas/admin/pessoa-carregando-820-claro.png) · [escuro](capturas/admin/pessoa-carregando-820-escuro.png)
+- **Link de pagamento reenviado (nível 1)** (`admin/pessoa-reenviado.html`; ação principal "Reenviar o link de pagamento"): [390 claro](capturas/admin/pessoa-reenviado-390-claro.png) · [escuro](capturas/admin/pessoa-reenviado-390-escuro.png) · [820 claro](capturas/admin/pessoa-reenviado-820-claro.png) · [escuro](capturas/admin/pessoa-reenviado-820-escuro.png)
+- **Dados mandados ao e-mail da pessoa (nível 1)** (`admin/pessoa-dados.html`; ação principal "Reenviar o link de pagamento"): [390 claro](capturas/admin/pessoa-dados-390-claro.png) · [escuro](capturas/admin/pessoa-dados-390-escuro.png) · [820 claro](capturas/admin/pessoa-dados-820-claro.png) · [escuro](capturas/admin/pessoa-dados-820-escuro.png)
+- **Estender o teste, com o motivo (nível 2)** (`admin/pessoa-estender.html`; sem ação principal): [390 claro](capturas/admin/pessoa-estender-390-claro.png) · [escuro](capturas/admin/pessoa-estender-390-escuro.png) · [820 claro](capturas/admin/pessoa-estender-820-claro.png) · [escuro](capturas/admin/pessoa-estender-820-escuro.png)
+- **Mais ações, com excluir no fim e separado** (`admin/pessoa-mais.html`; sem ação principal): [390 claro](capturas/admin/pessoa-mais-390-claro.png) · [escuro](capturas/admin/pessoa-mais-390-escuro.png) · [820 claro](capturas/admin/pessoa-mais-820-claro.png) · [escuro](capturas/admin/pessoa-mais-820-escuro.png)
+- **Cancelar a assinatura (nível 2)** (`admin/pessoa-cancelar.html`; sem ação principal): [390 claro](capturas/admin/pessoa-cancelar-390-claro.png) · [escuro](capturas/admin/pessoa-cancelar-390-escuro.png) · [820 claro](capturas/admin/pessoa-cancelar-820-claro.png) · [escuro](capturas/admin/pessoa-cancelar-820-escuro.png)
+- **Excluir a conta: digitar o e-mail (nível 3)** (`admin/pessoa-excluir.html`; sem ação principal; "Excluir a conta" no fim): [390 claro](capturas/admin/pessoa-excluir-390-claro.png) · [escuro](capturas/admin/pessoa-excluir-390-escuro.png) · [820 claro](capturas/admin/pessoa-excluir-820-claro.png) · [escuro](capturas/admin/pessoa-excluir-820-escuro.png)
+
+### AA. Assinaturas e AA2. Pagamentos e atrasos
+
+- **O dinheiro do mês** (`admin/assinaturas.html`; ação principal "Abrir os atrasos"): [390 claro](capturas/admin/assinaturas-390-claro.png) · [escuro](capturas/admin/assinaturas-390-escuro.png) · [820 claro](capturas/admin/assinaturas-820-claro.png) · [escuro](capturas/admin/assinaturas-820-escuro.png)
+- **Os atrasos, cada um com "Reenviar o link"** (`admin/atrasos.html`; sem ação principal): [390 claro](capturas/admin/atrasos-390-claro.png) · [escuro](capturas/admin/atrasos-390-escuro.png) · [820 claro](capturas/admin/atrasos-820-claro.png) · [escuro](capturas/admin/atrasos-820-escuro.png)
+- **Link reenviado** (`admin/atrasos-reenviado.html`; sem ação principal): [390 claro](capturas/admin/atrasos-reenviado-390-claro.png) · [escuro](capturas/admin/atrasos-reenviado-390-escuro.png) · [820 claro](capturas/admin/atrasos-reenviado-820-claro.png) · [escuro](capturas/admin/atrasos-reenviado-820-escuro.png)
+- **Vazio: nenhum atraso** (`admin/atrasos-vazio.html`; sem ação principal): [390 claro](capturas/admin/atrasos-vazio-390-claro.png) · [escuro](capturas/admin/atrasos-vazio-390-escuro.png) · [820 claro](capturas/admin/atrasos-vazio-820-claro.png) · [escuro](capturas/admin/atrasos-vazio-820-escuro.png)
+
+### AI. Custo de IA e AI2. Por pessoa
+
+- **No total: dólar, real, % da receita, por função, por modelo e por semana** (`admin/custo.html`; ação principal "Abrir quem mais gasta"): [390 claro](capturas/admin/custo-390-claro.png) · [escuro](capturas/admin/custo-390-escuro.png) · [820 claro](capturas/admin/custo-820-claro.png) · [escuro](capturas/admin/custo-820-escuro.png)
+- **Por pessoa: as que mais gastaram, só contagens** (`admin/custo-pessoas.html`; sem ação principal): [390 claro](capturas/admin/custo-pessoas-390-claro.png) · [escuro](capturas/admin/custo-pessoas-390-escuro.png) · [820 claro](capturas/admin/custo-pessoas-820-claro.png) · [escuro](capturas/admin/custo-pessoas-820-escuro.png)
+- **Preço por milhão de tokens** (`admin/custo-preco.html`; ação principal "Salvar"): [390 claro](capturas/admin/custo-preco-390-claro.png) · [escuro](capturas/admin/custo-preco-390-escuro.png) · [820 claro](capturas/admin/custo-preco-820-claro.png) · [escuro](capturas/admin/custo-preco-820-escuro.png)
+- **Salvar os preços (nível 2)** (`admin/custo-preco-confirmar.html`; sem ação principal): [390 claro](capturas/admin/custo-preco-confirmar-390-claro.png) · [escuro](capturas/admin/custo-preco-confirmar-390-escuro.png) · [820 claro](capturas/admin/custo-preco-confirmar-820-claro.png) · [escuro](capturas/admin/custo-preco-confirmar-820-escuro.png)
+
+### AF. Falhas e AF2. Uma falha
+
+- **Sem resolver e resolvidas** (`admin/falhas.html`; ação principal "Abrir a mais recente"): [390 claro](capturas/admin/falhas-390-claro.png) · [escuro](capturas/admin/falhas-390-escuro.png) · [820 claro](capturas/admin/falhas-820-claro.png) · [escuro](capturas/admin/falhas-820-escuro.png)
+- **Workflow 31: o detalhe técnico, sem dado pessoal** (`admin/falha.html`; ação principal "Marcar como resolvida"): [390 claro](capturas/admin/falha-390-claro.png) · [escuro](capturas/admin/falha-390-escuro.png) · [820 claro](capturas/admin/falha-820-claro.png) · [escuro](capturas/admin/falha-820-escuro.png)
+- **Marcada como resolvida, com "Desfazer" (nível 0)** (`admin/falha-resolvida.html`; sem ação principal): [390 claro](capturas/admin/falha-resolvida-390-claro.png) · [escuro](capturas/admin/falha-resolvida-390-escuro.png) · [820 claro](capturas/admin/falha-resolvida-820-claro.png) · [escuro](capturas/admin/falha-resolvida-820-escuro.png)
+- **Workflow 45, que leva à Polar** (`admin/falha-45.html`; ação principal "Marcar como resolvida"): [390 claro](capturas/admin/falha-45-390-claro.png) · [escuro](capturas/admin/falha-45-390-escuro.png) · [820 claro](capturas/admin/falha-45-820-claro.png) · [escuro](capturas/admin/falha-45-820-escuro.png)
+- **Workflow 45 resolvida** (`admin/falha-45-resolvida.html`; sem ação principal): [390 claro](capturas/admin/falha-45-resolvida-390-claro.png) · [escuro](capturas/admin/falha-45-resolvida-390-escuro.png) · [820 claro](capturas/admin/falha-45-resolvida-820-claro.png) · [escuro](capturas/admin/falha-45-resolvida-820-escuro.png)
+- **Vazio: nenhuma falha** (`admin/falhas-vazio.html`; sem ação principal): [390 claro](capturas/admin/falhas-vazio-390-claro.png) · [escuro](capturas/admin/falhas-vazio-390-escuro.png) · [820 claro](capturas/admin/falhas-vazio-820-claro.png) · [escuro](capturas/admin/falhas-vazio-820-escuro.png)
+
+### AS. Segurança das pessoas
+
+- **Por tipo e por semana, com "menos de 5"** (`admin/seguranca.html`; sem ação principal): [390 claro](capturas/admin/seguranca-390-claro.png) · [escuro](capturas/admin/seguranca-390-escuro.png) · [820 claro](capturas/admin/seguranca-820-claro.png) · [escuro](capturas/admin/seguranca-820-escuro.png)
+- **Vazio: nenhum alerta** (`admin/seguranca-vazio.html`; sem ação principal): [390 claro](capturas/admin/seguranca-vazio-390-claro.png) · [escuro](capturas/admin/seguranca-vazio-390-escuro.png) · [820 claro](capturas/admin/seguranca-vazio-820-claro.png) · [escuro](capturas/admin/seguranca-vazio-820-escuro.png)
+
+### AT. Textos fixos e AT2. Texto e versões
+
+- **A lista, com os textos novos da frente profissional em rascunho** (`admin/textos.html`; sem ação principal): [390 claro](capturas/admin/textos-390-claro.png) · [escuro](capturas/admin/textos-390-escuro.png) · [820 claro](capturas/admin/textos-820-claro.png) · [escuro](capturas/admin/textos-820-escuro.png)
+- **Em uso, o rascunho e as versões anteriores** (`admin/texto.html`; ação principal "Nova versão"): [390 claro](capturas/admin/texto-390-claro.png) · [escuro](capturas/admin/texto-390-escuro.png) · [820 claro](capturas/admin/texto-820-claro.png) · [escuro](capturas/admin/texto-820-escuro.png)
+- **Nova versão: guardar rascunho ou publicar (nível 3)** (`admin/texto-nova.html`; ação principal "Publicar" (desligada até digitar o nome)): [390 claro](capturas/admin/texto-nova-390-claro.png) · [escuro](capturas/admin/texto-nova-390-escuro.png) · [820 claro](capturas/admin/texto-nova-820-claro.png) · [escuro](capturas/admin/texto-nova-820-escuro.png)
+- **Versão publicada** (`admin/texto-publicado.html`; sem ação principal): [390 claro](capturas/admin/texto-publicado-390-claro.png) · [escuro](capturas/admin/texto-publicado-390-escuro.png) · [820 claro](capturas/admin/texto-publicado-820-claro.png) · [escuro](capturas/admin/texto-publicado-820-escuro.png)
+
+### AR. Protocolos e AR2. Protocolo
+
+- **Por área: estado, versão, quem aprovou, revisão anual** (`admin/protocolos.html`; sem ação principal): [390 claro](capturas/admin/protocolos-390-claro.png) · [escuro](capturas/admin/protocolos-390-escuro.png) · [820 claro](capturas/admin/protocolos-820-claro.png) · [escuro](capturas/admin/protocolos-820-escuro.png)
+- **O texto, as versões e as Amostras** (`admin/protocolo.html`; sem ação principal): [390 claro](capturas/admin/protocolo-390-claro.png) · [escuro](capturas/admin/protocolo-390-escuro.png) · [820 claro](capturas/admin/protocolo-820-claro.png) · [escuro](capturas/admin/protocolo-820-escuro.png)
+- **Vazio: nenhum protocolo publicado** (`admin/protocolos-vazio.html`; sem ação principal): [390 claro](capturas/admin/protocolos-vazio-390-claro.png) · [escuro](capturas/admin/protocolos-vazio-390-escuro.png) · [820 claro](capturas/admin/protocolos-vazio-820-claro.png) · [escuro](capturas/admin/protocolos-vazio-820-escuro.png)
+
+### AG. Relógios e AG2. Um fabricante
+
+- **Polar e Zepp, com o webhook desligado em destaque** (`admin/relogios.html`; ação principal "Abrir a Polar"): [390 claro](capturas/admin/relogios-390-claro.png) · [escuro](capturas/admin/relogios-390-escuro.png) · [820 claro](capturas/admin/relogios-820-claro.png) · [escuro](capturas/admin/relogios-820-escuro.png)
+- **Polar: entregas, limite de uso, conexões, desconexões pendentes, histórico** (`admin/relogio-polar.html`; ação principal "Religar o webhook"): [390 claro](capturas/admin/relogio-polar-390-claro.png) · [escuro](capturas/admin/relogio-polar-390-escuro.png) · [820 claro](capturas/admin/relogio-polar-820-claro.png) · [escuro](capturas/admin/relogio-polar-820-escuro.png)
+- **Webhook religado (nível 1)** (`admin/relogio-polar-religado.html`; sem ação principal): [390 claro](capturas/admin/relogio-polar-religado-390-claro.png) · [escuro](capturas/admin/relogio-polar-religado-390-escuro.png) · [820 claro](capturas/admin/relogio-polar-religado-820-claro.png) · [escuro](capturas/admin/relogio-polar-religado-820-escuro.png)
+- **Tentar de novo as desconexões pendentes (nível 1)** (`admin/relogio-polar-desconexoes.html`; ação principal "Religar o webhook"): [390 claro](capturas/admin/relogio-polar-desconexoes-390-claro.png) · [escuro](capturas/admin/relogio-polar-desconexoes-390-escuro.png) · [820 claro](capturas/admin/relogio-polar-desconexoes-820-claro.png) · [escuro](capturas/admin/relogio-polar-desconexoes-820-escuro.png)
+- **Zepp: entra na entrega 6** (`admin/relogio-zepp.html`; sem ação principal): [390 claro](capturas/admin/relogio-zepp-390-claro.png) · [escuro](capturas/admin/relogio-zepp-390-escuro.png) · [820 claro](capturas/admin/relogio-zepp-820-claro.png) · [escuro](capturas/admin/relogio-zepp-820-escuro.png)
+
+### AY. Sistema, AY2. Entrada e aparelhos e AY3. Chaves
+
+- **As rotinas e as entradas** (`admin/sistema.html`; sem ação principal): [390 claro](capturas/admin/sistema-390-claro.png) · [escuro](capturas/admin/sistema-390-escuro.png) · [820 claro](capturas/admin/sistema-820-claro.png) · [escuro](capturas/admin/sistema-820-escuro.png)
+- **Aparelhos lembrados, a sessão, o registro e "Sair de todos"** (`admin/aparelhos.html`; sem ação principal; "Sair de todos" no fim): [390 claro](capturas/admin/aparelhos-390-claro.png) · [escuro](capturas/admin/aparelhos-390-escuro.png) · [820 claro](capturas/admin/aparelhos-820-claro.png) · [escuro](capturas/admin/aparelhos-820-escuro.png)
+- **As chaves** (`admin/chaves.html`; sem ação principal): [390 claro](capturas/admin/chaves-390-claro.png) · [escuro](capturas/admin/chaves-390-escuro.png) · [820 claro](capturas/admin/chaves-820-claro.png) · [escuro](capturas/admin/chaves-820-escuro.png)
+- **Cobrança para o teste (nível 2)** (`admin/chave-cobranca.html`; sem ação principal): [390 claro](capturas/admin/chave-cobranca-390-claro.png) · [escuro](capturas/admin/chave-cobranca-390-escuro.png) · [820 claro](capturas/admin/chave-cobranca-820-claro.png) · [escuro](capturas/admin/chave-cobranca-820-escuro.png)
+- **Desligar a foto do prato (nível 2)** (`admin/chave-foto.html`; sem ação principal): [390 claro](capturas/admin/chave-foto-390-claro.png) · [escuro](capturas/admin/chave-foto-390-escuro.png) · [820 claro](capturas/admin/chave-foto-820-claro.png) · [escuro](capturas/admin/chave-foto-820-escuro.png)
+- **Ligar o Modo profissional: o que aparece e o que fica escondido (nível 3)** (`admin/chave-profissional.html`; ação principal "Ligar o Modo profissional" (desligada até digitar o nome)): [390 claro](capturas/admin/chave-profissional-390-claro.png) · [escuro](capturas/admin/chave-profissional-390-escuro.png) · [820 claro](capturas/admin/chave-profissional-820-claro.png) · [escuro](capturas/admin/chave-profissional-820-escuro.png)
+- **Ligado, com o registro** (`admin/chave-profissional-ligada.html`; sem ação principal; "Desligar o Modo profissional" no fim): [390 claro](capturas/admin/chave-profissional-ligada-390-claro.png) · [escuro](capturas/admin/chave-profissional-ligada-390-escuro.png) · [820 claro](capturas/admin/chave-profissional-ligada-820-claro.png) · [escuro](capturas/admin/chave-profissional-ligada-820-escuro.png)
+- **Desligar o Modo profissional (nível 3)** (`admin/chave-profissional-desligar.html`; ação principal "Desligar o Modo profissional" (desligada até digitar o nome)): [390 claro](capturas/admin/chave-profissional-desligar-390-claro.png) · [escuro](capturas/admin/chave-profissional-desligar-390-escuro.png) · [820 claro](capturas/admin/chave-profissional-desligar-820-claro.png) · [escuro](capturas/admin/chave-profissional-desligar-820-escuro.png)
+
 ## O "hoje" de cada tela (revisão do #78)
 
 Cada tela do protótipo declara o dia em que se passa (`<html data-hoje="AAAA-MM-DD">`), e o mapa mostra esse dia no
@@ -818,8 +954,12 @@ A etapa 10 só fecha com esta lista vazia.
 
 ## Questões abertas para o Jean
 
-Nenhuma nas seções 4, 5 e 6. Na seção 3: a Q-165 virou a DEC-072 e a Q-166 virou a DEC-073. O plano por equivalentes de exemplo foi
+Nenhuma nas seções 4, 5 e 6. Na seção 7, a Q-174 (abaixo). Na seção 3: a Q-165 virou a DEC-072 e a Q-166 virou a DEC-073. O plano por equivalentes de exemplo foi
 corrigido para as trocas fecharem a proteína da refeição (DEC-074).
+
+- **Q-174 Digitar o nome conta como toque?** (seção 7, administrador.md) A tabela de toques conta "digitar o nome" no
+  Modo profissional (5) e não conta ao publicar um texto fixo (4), e os dois são de nível 3. Sugestão: contar sempre;
+  publicar passa a "5 (Textos fixos, o texto, "Nova versão", digitar o nome e "Publicar")", sem mudar a tela.
 
 Das seções anteriores: o texto completo do consentimento (passo 3) e o das autorizações do responsável (R3) são tarefa
 jurídica do Jean (Q-006, Q-065); o protótipo usa o resumo da `entrada.md`.
