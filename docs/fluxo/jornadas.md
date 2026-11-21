@@ -258,10 +258,10 @@ conta dele fica no modo adolescente, vinculada à mãe ([entrada.md](entrada.md)
 | 3 | Lucas | Hoje (H) | Modo "aguardando o responsável": vê as metas e a semana de treino calculadas no aparelho e registra água e treino ali; a conversa, as fotos e os avisos ficam fechados, com o porquê. O Hoje não mostra calorias: só proteína, refeições feitas e água (DEC-063) | 0 |
 | 4 | Mãe | E-mail | O convite: quem pediu, o que é o Boora, o que ela vai ver e controlar e o que não vai ver | 1 (abrir) |
 | 5 | Mãe | Área do responsável (R) | Digita o código que chegou no e-mail | 1 |
-| 6 | Mãe | R | Confere a configuração (já no nível mais protetivo) e os consentimentos; "Confirmar o vínculo" | 1 |
+| 6 | Mãe | R | Confere a configuração (já no nível mais protetivo) e os consentimentos; marca a autorização e toca "Confirmar o vínculo" (DEC-091) | 2 |
 | 7 | Lucas | Hoje (H) | Tudo abre. Os registros do aparelho sobem, e a IA se apresenta pelo nome (DEC-008) e propõe ajustes à primeira semana | 0 |
 
-**Total: 28 toques do Lucas (antes, 25), 3 da mãe.** O começo de 14 a 17 vai de 24 a 28 toques, conforme as
+**Total: 28 toques do Lucas (antes, 25), 4 da mãe** (antes, 3: a marca da autorização é um toque, DEC-091). O começo de 14 a 17 vai de 24 a 28 toques, conforme as
 modalidades (DEC-061).
 
 **O que muda no dia a dia do Lucas:** no máximo 1 aviso por dia, nunca à noite; nada sobre peso ou corpo nas
@@ -665,7 +665,7 @@ parecidas. Dormiu bem. Entrega 3 (DEC-088).
 | 7. Mudar de objetivo | 4 a 5 |
 | 8. Evolução da semana | 1 a 3 |
 | 9. Excluir conta | 5 (3 pela conversa) |
-| 10. Adolescente de 15 anos começa | 28 do adolescente (antes, 25) e 3 do responsável |
+| 10. Adolescente de 15 anos começa | 28 do adolescente (antes, 25) e 4 do responsável (DEC-091) |
 | 11. Fim do teste e assinar | 5, mais o pagamento no banco |
 | 12. Pagamento atrasado | 2, mais o novo cartão no Asaas |
 | 13. O responsável assina (15 anos) | 6 do responsável, 0 do adolescente |

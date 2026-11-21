@@ -180,7 +180,7 @@ O título é o que aparece no topo da tela. O **botão principal** é o único `
 | T11 Análise da sessão | O nome da sessão ("Corrida leve, 8 km") | "Dar o esforço" (se faltar) ou "Falar com a Dani" | "Comparada com", "O que explica", "Polar" ao lado de cada número |
 | V10 Privacidade e dados | Privacidade e dados | "Baixar meus dados" | "Retirar permissão"; no fim e separado: "Excluir conta" |
 | V11 Excluir conta | Excluir conta | "Excluir conta e dados" | "Escreva EXCLUIR para confirmar" |
-| V12 Responsável | Responsável | "Reenviar convite" | "Trocar e-mail", "Mostrar ao responsável" |
+| V12 Responsável | Responsável | "Reenviar convite" (enquanto não confirmado) | "Trocar e-mail", "Mostrar ao responsável" |
 | V13 Assinatura | Assinatura | "Assinar" ou "Trocar de plano" | "Trocar a forma de pagamento", "Pagamentos"; no fim e separado: "Cancelar assinatura". De 14 a 17: "Avisar o responsável" |
 | Escolher o plano e a forma (V13 e R6) | "Escolha o plano", "Como pagar" | "Continuar", visível e desligado até escolher (escolher já avança) | — |
 | V14 Aparência | Aparência | (salva ao escolher) | "Como o aparelho", "Claro", "Escuro" |
@@ -190,6 +190,38 @@ O título é o que aparece no topo da tela. O **botão principal** é o único `
 | R4 Avisos e tempo de uso | Avisos e tempo de uso | "Salvar" | — |
 | R5 Encerrar o vínculo | Encerrar o vínculo ou excluir a conta | "Encerrar o vínculo" | "Excluir a conta do Lucas" |
 | R6 Assinatura | Assinatura do Lucas | "Assinar" | — |
+| PQ Por que este número | O número ("Por que 1.517 kcal") | "Entendi" | "A conta", "Os dados usados", "De onde vem a regra", "A última mudança"; "Falar com a Dani sobre este número" |
+| C10 Nutrientes da semana | Nutrientes da semana | (é leitura) | Os grupos da semana; "Com o seu exame" |
+| T10 O ciclo do treino | O ciclo do treino | "Ver a próxima semana" | "Semana leve" e os sinais |
+| E6 Medidas do corpo | Medidas do corpo | "Registrar medidas" | "Importar relatório"; "Como medir" |
+| E6a Conferir a bioimpedância | Conferir a bioimpedância | "Confere" | "Corrigir"; no fim, "Salvar" |
+| E7 Exames | Exames | "Enviar exame" | Os marcadores, cada um com a data |
+| E7a Conferir o exame | Conferir o exame | "Confere" | "Corrigir"; no fim, "Salvar" |
+| E7b Um marcador | O nome do marcador ("Ferritina") | (é leitura) | "O que mede", "O que mexe nele", "A faixa do laudo", "Quem procurar" |
+| E8 Retorno do mês | Retorno do mês | "Aplicar" | "Agora não"; "Levar ao profissional" |
+| E9 Testes | Testes | "Fazer um teste" | Os testes, cada um com a data |
+| R1 O convite do responsável | O nome do adolescente no assunto do e-mail: "O Lucas pediu você como responsável no Boora" | "Abrir o convite" | "Digite o código"; "Confirmar o vínculo" |
+| R7 Exames do adolescente | Exames do Lucas | "Enviar exame" | — |
+| AE Entrada do administrador | Administrador | "Continuar" | "Entrar"; "Lembrar este aparelho"; "Reenviar código" |
+| AH Hoje do administrador | Administrador | O que espera primeiro ("Abrir a falha do workflow 31"); com o servidor fora, "Tentar de novo" | "As rotinas", "Espera por você", "As áreas" |
+| AP Pessoas | Pessoas | "Buscar" | "Buscar pelo e-mail", "Filtrar" |
+| AP2 Ficha da pessoa | Ficha | "Reenviar o link de pagamento"; com o acesso pausado, "Reativar o acesso" | "Estender o teste", "Mandar os dados ao e-mail", "Mais"; em "Mais": "Cancelar a assinatura", "Devolver um pagamento", "Pausar o acesso" e, no fim e separado, "Excluir a conta, a pedido da pessoa" |
+| AA Assinaturas | Assinaturas | "Abrir os atrasos" | — |
+| AA2 Pagamentos e atrasos | Pagamentos e atrasos | (é uma lista) | "Reenviar o link" em cada atraso |
+| AI Custo de IA | Custo de IA | "Abrir quem mais gasta" | "Preço por milhão de tokens" |
+| AI2 Por pessoa | Por pessoa | (é uma lista) | — |
+| AF Falhas | Falhas | "Abrir a mais recente" | "Sem resolver", "Resolvidas nos últimos 30 dias" |
+| AF2 Uma falha | O workflow ("Workflow 31") | "Marcar como resolvida" | "Desfazer" |
+| AS Segurança das pessoas | Segurança das pessoas | (é leitura) | "menos de 5" abaixo de 5 |
+| AT Textos fixos | Textos fixos | (é uma lista) | — |
+| AT2 Texto e versões | O nome do texto ("Dor no peito") | "Nova versão"; na versão nova, "Publicar" | "Guardar rascunho"; "Para publicar, digite o nome do texto" |
+| AR Protocolos | Protocolos | (é uma lista) | — |
+| AR2 Protocolo | Protocolo | (é leitura) | "O texto em uso", "Versões", "Amostras" |
+| AG Relógios | Relógios | "Abrir a Polar" (o fabricante com problema) | — |
+| AG2 Um fabricante | Polar (ou Zepp) | "Religar o webhook" (quando a Polar desligou) | "Tentar de novo as desconexões pendentes" |
+| AY Sistema | Sistema | (é um índice) | "Entrada e aparelhos", "Chaves" |
+| AY2 Entrada e aparelhos | Entrada e aparelhos | (no fim e separado) "Sair de todos" | "Encerrar" em cada aparelho |
+| AY3 Chaves | Chaves | (é um índice) | Na chave do Modo profissional: "Ligar o Modo profissional", com "Para confirmar, digite: Modo profissional" |
 
 **O que mudou dos nomes de trabalho** (DEC-049): C3 "O que foi entendido" → "Confira a refeição"; T3 "Treino em
 andamento" → o nome do exercício; T4 "Fim do treino" → "Treino feito"; T5 → "Corrida de hoje" (ou caminhada, pedal);

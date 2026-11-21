@@ -79,7 +79,8 @@ Peso, medidas, fotos, alimentação, restrições, lesões, gravidez, sono e tre
 ## Fases
 
 - **Fase 1** (fechada): estrutura, pesquisa e esqueleto completo (`docs/fluxo/`), DEC-001 a DEC-035.
-- **Fase 2** (agora): juntar fluxo e design (visual, UI, UX e UX writing). Regras na seção abaixo.
+- **Fase 2** (fechada, DEC-092): juntar fluxo e design (visual, UI, UX e UX writing), DEC-036 a DEC-092. Regras na seção
+  abaixo; a conferência (`scripts/conferir_fase2.mjs`, Action "Conferir a Fase 2") continua em todo PR.
 - **Fase 3**: o servidor (n8n, Postgres e o Dokploy) e a IA de verdade.
 
 ## Fase 2: design (DEC-039)

@@ -83,6 +83,10 @@ acima.
 
 ## Questões abertas para o Jean
 
+> **Fechamento da Fase 2 (21/11/2026):** todas as questões abaixo já foram respondidas (a decisão de cada uma está na
+> tabela "Respondidas" de [questoes-abertas.md](../questoes-abertas.md)) ou viraram tarefas do Jean. Ficam aqui como
+> registro da pesquisa.
+
 1. **Q-072** Qual direção: A, B, C ou uma mistura (por exemplo, A com o calor de C)?
 2. **Q-073** Qual nome para a IA ([nome-ia.md](../pesquisa/nome-ia.md))?
 3. As outras questões visuais da pesquisa (Q-074 a Q-079) estão em `docs/questoes-abertas.md`.

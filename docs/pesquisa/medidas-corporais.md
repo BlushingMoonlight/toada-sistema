@@ -525,6 +525,10 @@ faz a avaliação.
 
 ## Questões abertas para o Jean
 
+> **Fechamento da Fase 2 (21/11/2026):** todas as questões abaixo já foram respondidas (a decisão de cada uma está na
+> tabela "Respondidas" de [questoes-abertas.md](../questoes-abertas.md)) ou viraram tarefas do Jean. Ficam aqui como
+> registro da pesquisa.
+
 1. **Q-130 O ponto da cintura.** Hoje `cintura` é "na altura do umbigo", mas a faixa do NICE foi feita com o ponto
    médio entre a costela e o osso do quadril. Sugestão: `cintura` passa a ser o ponto médio, e o umbigo vira
    `abdomen`, opcional. Quem já mediu no umbigo começa uma série nova.

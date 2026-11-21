@@ -506,6 +506,10 @@ norma do CONFEF sobre exames; vigência da Res. CFN
 
 ## Questões abertas para o Jean
 
+> **Fechamento da Fase 2 (21/11/2026):** todas as questões abaixo já foram respondidas (a decisão de cada uma está na
+> tabela "Respondidas" de [questoes-abertas.md](../questoes-abertas.md)) ou viraram tarefas do Jean. Ficam aqui como
+> registro da pesquisa.
+
 1. **Q-119 Para quem e em que entrega.** O Jean já pediu a área de exames (comentário do revisor no PR #30, aceito
    em 19/11/2026). Isso muda a linha "exames médicos completos" de "O que nunca é pedido" em
    [dados.md](../fluxo/dados.md), com DEC na Parte 3. Falta decidir: a área é só por iniciativa da pessoa (nunca pedida

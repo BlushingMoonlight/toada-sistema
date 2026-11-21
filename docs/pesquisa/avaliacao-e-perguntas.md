@@ -530,6 +530,10 @@ Apps e onboarding:
 
 ## Questões abertas para o Jean
 
+> **Fechamento da Fase 2 (21/11/2026):** todas as questões abaixo já foram respondidas (a decisão de cada uma está na
+> tabela "Respondidas" de [questoes-abertas.md](../questoes-abertas.md)) ou viraram tarefas do Jean. Ficam aqui como
+> registro da pesquisa.
+
 1. **Q-096 Segurança antes do primeiro déficit.** Para quem escolhe "perder gordura", vale um passo condicional no começo
    (diabetes com insulina ou doença renal; remédio para emagrecer; transtorno alimentar), ou o primeiro déficit espera
    essa pergunta no dia 1?

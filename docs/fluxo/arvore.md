@@ -36,7 +36,10 @@ Testes (E9), e mudam H, C7, C8, T5, E2, E4, V5, V6 e a Área do responsável (DE
 ## A árvore
 
 Os nomes que a pessoa lê (definitivos, DEC-049) estão em [voz.md](../design/voz.md), seção 6. Aqui ficam os nomes de
-trabalho e o código de cada tela (H, C2, V13), que os outros documentos usam. As telas novas da frente profissional
+trabalho e o código de cada tela (H, C2, V13), que os outros documentos usam. Os passos do começo usam o código `passo-N` (o número da
+tabela de [entrada.md](entrada.md)); o convite do responsável é R1; a área do administrador usa os códigos de
+[administrador.md](administrador.md) (AE, AH, AP a AY). Cada tela do protótipo declara o seu código
+(`<html data-tela="C7">`), e o `scripts/conferir_fase2.mjs` confere que os dois lados batem. As telas novas da frente profissional
 ainda não têm nome definitivo em `voz.md`; até lá, valem os nomes de trabalho daqui.
 
 ```mermaid
@@ -104,6 +107,8 @@ flowchart TD
     V --> V13["Assinatura"]
     V --> V14["Aparência"]
 
+    COM["Começo<br/>(passo-1 a passo-17, entrada.md)"] --> H
+    R1["O convite do responsável<br/>(e-mail, código e confirmar o vínculo)"] --> R
     R["Área do responsável<br/>(outra conta)"]
     R --> R2["Adolescente vinculado"]
     R2 --> R3["Configurações e consentimentos"]
@@ -632,7 +637,8 @@ O responsável entra pelo convite (código no e-mail) e vê só o que é dele.
   mesma de 14 a 17 anos (DEC-035).
 - **O que não mostra** (proposta; o alcance é tarefa do advogado, DEC-031): a conversa, os registros de comida e de peso e a memória, a não ser o que o
   adolescente compartilhar.
-- **Toques:** confirmar o vínculo, 3 (abrir o convite, digitar o código, confirmar); qualquer tela, até 2.
+- **Toques:** confirmar o vínculo, 4 (abrir o convite, digitar o código, marcar a autorização, confirmar; DEC-091);
+  qualquer tela, até 2.
 
 #### Exames do adolescente (R7) — 2 toques da área do responsável (DEC-065, DEC-069)
 

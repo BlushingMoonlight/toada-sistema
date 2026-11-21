@@ -467,6 +467,10 @@ de tornozelo, tendão de Aquiles, planos de 10 e 21 km com estudo, o "+5–10%" 
 
 ## Questões abertas para o Jean
 
+> **Fechamento da Fase 2 (21/11/2026):** todas as questões abaixo já foram respondidas (a decisão de cada uma está na
+> tabela "Respondidas" de [questoes-abertas.md](../questoes-abertas.md)) ou viraram tarefas do Jean. Ficam aqui como
+> registro da pesquisa.
+
 1. **Q-087 Triagem:** trocar a lista do passo 11 pela **PAR-Q+ brasileira completa** (7 perguntas e o seguimento)? Isso muda `entrada.md` e pode somar toques. Conferir antes se o uso é livre.
 2. **Q-088 Quem é o profissional com CREF** e o que ele assina: os modelos de treino, as faixas da seção 3, a tabela de divisão, o catálogo, os planos de prova? Uma vez ou com revisão periódica?
 3. **Q-089 Deload:** regra fixa por calendário (a cada 4–6 semanas), só por sinais, ou os dois?

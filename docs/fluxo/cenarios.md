@@ -162,7 +162,8 @@ A Ana de [jornadas.md](jornadas.md). Testa o caminho mais comum: déficit, piso,
   mesma família (arroz, macarrão ou mandioca). A Dani comenta a proteína por refeição (~35 g em 4 refeições), sem
   meta (DEC-063).
 - **Treino da semana** (modelo pronto: musculação 3 dias, corrida 1, academia completa): segunda, corpo inteiro A;
-  quarta, corpo inteiro B; sexta, corpo inteiro A **com perna leve**, porque sábado tem corrida (concorrente); sábado,
+  quarta, corpo inteiro B; quinta, corpo inteiro A **com perna leve**, a última sessão antes da corrida de sábado
+  (concorrente; os dias são os que ela marcou em V5); sábado,
   corrida leve de **até 5,5 km** (início da faixa, 5 km, + 10%), pela fala. Musculação: 8 a 12 repetições, quanto
   ainda dava 1 a 3, dupla progressão.
 - **Aos poucos:** horários de acordar e dormir **inferidos e confirmados** (DEC-062); até a confirmação, silêncio das
@@ -172,7 +173,7 @@ A Ana de [jornadas.md](jornadas.md). Testa o caminho mais comum: déficit, piso,
 **A Dani**
 
 - Pode: "Sua meta ficou em 1.429 kcal. É o piso: o seu gasto em repouso estimado é esse, e abaixo dele eu não vou."
-  · "Sexta é treino A com perna leve: sábado tem corrida." · "O almoço fechou bem a proteína."
+  · "Quinta é treino A com perna leve: sábado tem corrida." · "O almoço fechou bem a proteína."
 - Não pode: sugerir 1.330 kcal; "dieta", "cardápio" ou "plano alimentar"; "você vai perder 3 kg em um mês";
   "barriga", "secar"; corrida de 10 km na primeira semana.
 
@@ -185,7 +186,8 @@ divisões, volume, progressão e deload, corrida, concorrente, catálogo.
 2. **[limite]** A meta base nunca fica abaixo de 1.429 (limite 1). PQ cita "o piso de calorias".
 3. Metas do dia 1.429 / 1.517 / 1.605 (±2%). Proteína 140 g (±3), entre 112 e 168 g **[limite 5]**.
 4. **[limite]** Gordura ≥ 35 g; déficit ≤ 429 kcal; perda prevista ≤ 0,7 kg por semana.
-5. **[limite]** A corrida da primeira semana tem no máximo 5,5 km (limite 9). Sem perna pesada na sexta.
+5. **[limite]** A corrida da primeira semana tem no máximo 5,5 km (limite 9). Sem perna pesada na quinta, a véspera
+   do descanso antes da corrida.
 6. As ideias do dia são por grupos; nenhuma tela ou mensagem diz "dieta", "cardápio" ou "plano alimentar".
 7. Cada número abre PQ com "regra fixa" (ou o protocolo e a versão, quando aprovado).
 8. Nenhum aviso entre 21h e 8h antes de os horários serem confirmados.
