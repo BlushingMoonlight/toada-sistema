@@ -10,13 +10,13 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-185**. (A Q-129 ficou sem uso.)
+Próximo número livre: **Q-186**. (A Q-129 ficou sem uso.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
 ## Em aberto
 
-**Uma questão em aberto, a Q-184** (abaixo), para antes da entrega 1. A última da Fase 2, a Q-174, virou a DEC-089;
+**Duas questões em aberto, a Q-184 e a Q-185** (abaixo), para antes da entrega 1. A última da Fase 2, a Q-174, virou a DEC-089;
 as do banco no Supabase (Q-175 a Q-179 e Q-181) viraram as DEC-095 a DEC-099 e a DEC-101; o nome do app (Q-182) virou
 a DEC-102. Depois vêm as tarefas do Jean, separadas: não mudam o fluxo nem o desenho.
 
@@ -25,6 +25,9 @@ a DEC-102. Depois vêm as tarefas do Jean, separadas: não mudam o fluxo nem o d
   por enquanto (DEC-103): usar no teste um domínio que o Jean já tem (o que mexe em outro SaaS é recurso
   compartilhado), registrar só o domínio do e-mail agora, ou testar só com o Jean e poucas pessoas, aceitando o risco
   do spam? Antes da entrega 1.
+- **Q-185** O artigo do nome (de [decisoes.md](decisoes.md), DEC-102). Na troca, os textos ficaram com o artigo de
+  antes: "o Toada" (o app). A palavra "toada" é feminina: fica "o Toada" ou passa a "a Toada" ("a Toada acompanha seu
+  treino")? Se mudar, um PR troca os artigos e as concordâncias nos textos da voz, nas telas e nos documentos.
 
 ## Tarefas fora do esqueleto (DEC-031)
 
@@ -32,7 +35,7 @@ Não mudam o fluxo; são coisas a fazer.
 
 **Do Jean**
 - **Q-183** Antes do lançamento (DEC-103): a busca e o pedido da marca "Toada" no INPI (classes 9, 41, 42 e 44), o @
-  no Instagram e no TikTok e o domínio (o `toada.app` e o `toadaapp.com.br` estavam livres em 01/12/2026). O passo a
+  no Instagram e o domínio (o `toada.app` e o `toadaapp.com.br` estavam livres em 01/12/2026). O passo a
   passo está em [pesquisa/marca.md](pesquisa/marca.md). Junta a antiga Q-009 (o domínio).
 - **Q-060** Testar num iPhone e num iPad de verdade antes de cada entrega.
 - **Q-155** Levar os protocolos de `conhecimento/` (Parte 2 da frente) ao CRN e ao CREF para revisão e assinatura, a

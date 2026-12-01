@@ -21,10 +21,12 @@ Supabase (DEC-095) se chamam **`toada`**. Os dois ainda não existiam: não há 
   Traefik.
 - A sessão continua como desenhada: o token vai no cabeçalho de cada chamada, e não num cookie, então o app e a API em
   endereços diferentes não mudam nada (`pesquisa/tecnico.md`, seção 1). O app só aceita chamar a API em HTTPS.
+- **Mudar de endereço muda a origem do app** (o domínio ou o Dokploy, um dia): a pessoa entra de novo e reinstala, e
+  a fila do que foi registrado sem internet precisa ser enviada antes. A troca se faz antes de ter usuário de verdade.
 - O app vive no caminho `/toada/`: o manifesto, o service worker e os links usam caminhos relativos (o escopo é o
   `/toada/`), e nenhum caminho começa na raiz do domínio.
 - **Antes do lançamento** (Q-183, tarefa do Jean): a busca e o pedido da marca "Toada" no INPI (classes 9, 41, 42 e
-  44), o @ no Instagram e no TikTok e o domínio. Junta a antiga Q-009 (o domínio).
+  44), o @ no Instagram e o domínio. Junta a antiga Q-009 (o domínio).
 
 Aplicada em `fase3/plano.md`, `fluxo/arquitetura.md`, `pesquisa/tecnico.md` e `questoes-abertas.md`.
 
@@ -41,7 +43,8 @@ Aplicada em `fase3/plano.md`, `fluxo/arquitetura.md`, `pesquisa/tecnico.md` e `q
 - **Marca nova, no mesmo sistema** (DEC-047 e DEC-048): o logo "toada" em letras minúsculas de traços redondos, com o
   "o" no azul de destaque; o símbolo é o "a" branco sobre o quadrado azul; o favicon e os ícones do app saem do
   símbolo (`docs/design/marca.md`). As capturas onde o logo aparece foram refeitas.
-- **Nos textos**, "o Toada" (o app), com o artigo de antes: as frases continuam iguais, só com o nome novo.
+- **Nos textos**, o nome trocou e as frases ficaram iguais, com o artigo de antes ("o Toada", o app). Se o artigo
+  passa a ser "a Toada" (a palavra é feminina) é a Q-185.
 - Os repositórios se chamam `toada` e `toada-sistema` (renomeados pelo Jean; o GitHub redireciona os endereços
   antigos). O nome novo está em todos os arquivos, nas Actions e nas Issues abertas.
 

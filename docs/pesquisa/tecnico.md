@@ -64,7 +64,9 @@ O Jean decidiu manter o app no **GitHub Pages**. As três opções que estavam n
 reconferido: a página não abriu nesta sessão), o Pages não serve como hospedagem grátis para um negócio on-line ou um
 SaaS comercial. O Toada é pago (DEC-013). O que pode acontecer: o GitHub pedir para tirar o site ou desligar o Pages do
 repositório. **A saída está pronta:** a opção C, o Dokploy, publica o mesmo repositório `toada` na VPS, sem mudar o
-código do app. Basta apontar o `app.` do domínio para a VPS. O risco é baixo de impacto porque a troca leva poucas horas,
+código do app. Sem domínio próprio (DEC-103), mudar de endereço muda a origem do app: a pessoa entra de novo e
+reinstala na Tela de Início, e a fila do que foi registrado sem internet precisa ser enviada antes. Por isso a troca de
+endereço (para o domínio ou para o Dokploy) se faz antes de ter usuário de verdade. O risco é baixo de impacto porque a troca leva poucas horas,
 mas convém fazer a troca antes de crescer, se o GitHub avisar.
 
 **A sessão com o app no Pages:** como a recomendação da seção 2 é o token no armazenamento do app (no cabeçalho
@@ -400,7 +402,9 @@ Os preços da Anthropic que estavam aqui (Claude Haiku 5.5 e Sonnet 5.5) saíram
 1. Sem domínio próprio no teste (DEC-103): a API no endereço automático do Dokploy (n8n, Traefik com HTTPS; DEC-003), o
    banco no Supabase (DEC-093) e o app no GitHub Pages, em `/toada/` (DEC-015). O domínio vem antes do lançamento.
 2. Entrada por código de 6 dígitos por e-mail. Token opaco no app, hash no banco.
-3. Um fluxo "porteiro" no n8n valida o token em toda chamada. CORS restrito ao endereço do app (`https://blushingmoonlight.github.io`).
+3. Um fluxo "porteiro" no n8n valida o token em toda chamada. CORS restrito à origem do app
+   (`https://blushingmoonlight.github.io`). Essa origem é a mesma de outros sites da conta sem domínio próprio, e o CORS
+   não separa o `/toada/`: quem protege é o token (DEC-103).
 4. Código de barras: `barcode-detector` + Open Food Facts + campo para digitar o número.
 5. Foto do prato: o modelo da OpenAI que vencer o teste das 50 fotos (seção 6), em dois passos (a IA sugere, o usuário confirma), com porções em medida caseira e a TACO para os gramas. Não guardar a foto (DEC-029).
 6. Notificação: Web Push no app instalado (VAPID e cifragem, como na RXSync), com e-mail de reserva.
@@ -444,7 +448,7 @@ Os preços da Anthropic que estavam aqui (Claude Haiku 5.5 e Sonnet 5.5) saíram
 ## Questões abertas para o Jean
 
 1. ~~Onde servir o app~~ → GitHub Pages, com o risco registrado na seção 1 (DEC-015).
-2. **Domínio próprio** → tarefa do Jean (DEC-031, Q-009).
+2. **Domínio próprio** → antes do lançamento, tarefa do Jean (Q-183, DEC-103).
 3. ~~Onde roda o n8n~~ → Dokploy na VPS da Hostinger (DEC-003). A VPS fica em São Paulo (Q-061, respondida em
    01/12/2026).
 4. ~~Guardar as fotos~~ → apagadas depois da estimativa (DEC-029).

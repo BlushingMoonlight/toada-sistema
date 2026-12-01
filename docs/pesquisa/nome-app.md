@@ -110,7 +110,7 @@ decisões de infraestrutura (DEC-093 a DEC-101), exceto o nome do esquema e do p
 
 1. ~~**Q-182 O nome do app**~~ → **Toada** (DEC-102), sem domínio por enquanto (DEC-103).
 2. **Q-183** Antes do lançamento: a busca e o pedido da marca "Toada" no INPI (classes 9, 41, 42 e 44, como em
-   [marca.md](marca.md), seção 2), o @ no Instagram e no TikTok e o domínio (o `toada.app` e o `toadaapp.com.br`
+   [marca.md](marca.md), seção 2), o @ no Instagram e o domínio (o `toada.app` e o `toadaapp.com.br`
    estavam livres em 01/12/2026). Tarefa do Jean.
 
 ## Anexo: o que a pesquisa de 19/11/2026 achou sobre o nome antigo

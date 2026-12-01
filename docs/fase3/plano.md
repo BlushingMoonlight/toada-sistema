@@ -105,7 +105,8 @@ em PR, Issue ou commit.
 
 O app se chama **Toada** (DEC-102). **Sem domínio por enquanto** (DEC-103): ele fica meses em teste como PWA no GitHub
 Pages, e a API no endereço automático do Dokploy. O domínio, a marca no INPI e o @ ficam para antes do lançamento
-(Q-183).
+(Q-183). Mudar de endereço um dia muda a origem do app (a pessoa entra de novo e reinstala): a troca se faz antes de ter
+usuário de verdade.
 
 1. **O app:** `https://blushingmoonlight.github.io/toada/` (o GitHub Pages do repositório `toada`, passo 4.3).
 2. **A API:** o endereço automático que o Dokploy dá ao n8n (um nome em `sslip.io`, como o n8n do RXSync), com o HTTPS
@@ -192,15 +193,16 @@ Pages, e a API no endereço automático do Dokploy. O domínio, a marca no INPI 
 ## Questões abertas para o Jean
 
 As Q-175 a Q-179, a Q-181 e a Q-182 foram respondidas (DEC-095 a DEC-099, DEC-101 e DEC-102), e a Q-061 também (a VPS
-fica em São Paulo). Ficam três, também em [questoes-abertas.md](../questoes-abertas.md):
+fica em São Paulo). Ficam quatro, também em [questoes-abertas.md](../questoes-abertas.md):
 
 1. **Q-180 (com o advogado, junto da Q-006; DEC-100) O Supabase como operador.** O acordo de tratamento de dados com o
    Supabase e o que a Política de Privacidade do Toada diz sobre onde ficam os dados. A região é São Paulo (DEC-095),
    e a VPS do n8n também (Q-061). Antes do primeiro usuário de verdade.
 2. **Q-183 Antes do lançamento: a marca, o @ e o domínio** (DEC-103). A busca e o pedido de "Toada" no INPI (classes
-   9, 41, 42 e 44), o @ no Instagram e no TikTok e o domínio (o `toada.app` e o `toadaapp.com.br` estavam livres em
+   9, 41, 42 e 44), o @ no Instagram e o domínio (o `toada.app` e o `toadaapp.com.br` estavam livres em
    01/12/2026; [pesquisa/marca.md](../pesquisa/marca.md)). Tarefa do Jean.
 3. **Q-184 O e-mail dos códigos sem domínio próprio.** A entrada é pelo código no e-mail (DEC-097), e o e-mail precisa
    sair de um domínio verificado (SPF e DKIM) para não cair no spam. Sem domínio do Toada (DEC-103), no teste: usar um
    domínio que o Jean já tem (o que mexe em outro SaaS é recurso compartilhado), registrar só o domínio do e-mail agora,
    ou testar só com o Jean e poucas pessoas aceitando o risco do spam? Antes da entrega 1.
+4. **Q-185 O artigo do nome.** "O Toada" (como ficou na troca) ou "a Toada" (a palavra é feminina)? Muda só os textos.

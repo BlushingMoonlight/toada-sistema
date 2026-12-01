@@ -8,7 +8,7 @@ Toada (DEC-102), no mesmo desenho. Os arquivos ficam no `toada`, em `assets/marc
 ![Logo do Toada](toada-logo.svg)
 
 - **"toada" em letras minúsculas, desenhadas com traços redondos** (círculos e hastes, todos com a mesma espessura e a
-  ponta arredondada). Leve e amigável, sem parecer academia "pesada". O "t" é uma haste com a curva no pé e o corte
+  ponta arredondada). Leve e amigável, sem parecer academia "pesada". O "t" é uma haste com a curva no pé e o travessão
   no alto; o "o" é um círculo; cada "a" e o "d" são um círculo com a haste à direita (a do "d" sobe mais).
 - **O "o" vem no azul de destaque.** É o único ponto de cor, como no visual: só o que importa tem cor. Nas telas, ele
   usa a classe `marca__destaque`.

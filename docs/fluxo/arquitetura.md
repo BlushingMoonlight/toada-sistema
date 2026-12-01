@@ -335,7 +335,7 @@ Todas respondidas:
    São Paulo, a mesma do RXSync (Q-061, respondida em 01/12/2026); o Supabase, nas DEC-095 a DEC-099, e o acordo
    com ele vai ao advogado (Q-180, DEC-100).
 2. ~~Qual IA~~ → a OpenAI (DEC-016); o modelo das fotos sai do teste das 50 fotos ([tecnico.md](../pesquisa/tecnico.md)).
-3. **Domínio** → tarefa do Jean (Q-009, DEC-031), depois do nome do app (Q-182, [nome-app.md](../pesquisa/nome-app.md)).
+3. **Domínio** → antes do lançamento, tarefa do Jean (Q-183, DEC-103).
 4. ~~Onde servir o app~~ → GitHub Pages (DEC-015).
 5. ~~Faixas dos workflows~~ → valem, com a 70–79 (DEC-030).
 6. ~~Avisos de falha~~ → só na área do administrador (DEC-018).

@@ -4,7 +4,7 @@ Consultado em 01/12/2026, junto com a escolha do nome ([nome-app.md](nome-app.md
 tratava do nome antigo; o resumo dela está no anexo do `nome-app.md`.
 
 > **Aviso:** isto é pesquisa, não é parecer jurídico. Antes de investir na marca, a busca no INPI é obrigatória (Q-183,
-> Q-011).
+> Q-011); consulte um advogado ou agente da propriedade industrial.
 
 ## Resumo
 
@@ -19,7 +19,7 @@ tratava do nome antigo; o resumo dela está no anexo do `nome-app.md`.
 
 ## 1. Domínios
 
-**Fato (consulta direta, 01/12/2026):** o registro.br (`/v2/ajax/avail/raw/NOME.com.br`) e o RDAP do `.app`
+**Fonte (consulta direta, 01/12/2026):** o registro.br (`/v2/ajax/avail/raw/NOME.com.br`) e o RDAP do `.app`
 (`pubapi.registry.google`).
 
 | Domínio | Situação | Fonte |
