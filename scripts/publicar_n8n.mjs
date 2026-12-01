@@ -2,12 +2,14 @@
 // Uso: node scripts/publicar_n8n.mjs --lista arquivo.txt [--infra | --resto]   (só os arquivos listados, um por linha)
 //      node scripts/publicar_n8n.mjs --todos [--infra | --resto]
 // --infra: só o 00 e o 01 (o que recebe os SQL e o workflow de erro de todos), que vão antes do SQL. --resto: os outros.
+// --diferentes: só os que faltam no n8n ou estão diferentes do arquivo (DEC-108). É o que a Action usa no Merge: assim,
+// o que ficou para trás numa publicação que falhou entra na próxima, mesmo sem mudar no push.
 // Acha o workflow pelo id do arquivo; se não achar, pelo nome; se não existir, cria. Se o arquivo diz "active": true,
 // o workflow fica ativo (e é religado para valer a versão nova).
 // Base: o scripts/publicar_n8n.mjs do rxsync-sistema. A diferença: o workflow de erro ("errorWorkflow": "nome:...")
 // também vira o código real, e quem é o workflow de erro de outro é publicado antes dele.
 import fs from 'node:fs'; import path from 'node:path';
-import { api, listarWorkflows, corpoWorkflow, SETTINGS_BASICAS, exigirConfig, resolverNomes, ordenarPorDependencias, nomesChamados } from './n8n_api.mjs';
+import { api, listarWorkflows, corpoWorkflow, SETTINGS_BASICAS, exigirConfig, resolverNomes, ordenarPorDependencias, nomesChamados, diferencaDoVivo } from './n8n_api.mjs';
 
 // O git escreve nomes com acento entre aspas e com códigos ("n8n/30 - Comida - Refei\303\247\303\243o.json").
 function desfazerAspasDoGit(s) {
@@ -35,15 +37,28 @@ else if (args[0] === '--lista') {
     process.exit(1);
   }
   arquivos = linhas.filter(f => f.startsWith('n8n/') && f.endsWith('.json'));
-} else { console.log('Uso: node scripts/publicar_n8n.mjs --lista arquivo.txt | --todos [--infra | --resto]'); process.exit(1); }
+} else { console.log('Uso: node scripts/publicar_n8n.mjs --lista arquivo.txt | --todos [--infra | --resto] [--diferentes]'); process.exit(1); }
 const filtro = args.includes('--infra') ? 'infra' : (args.includes('--resto') ? 'resto' : '');
 const ehInfra = f => /^0[01] - /.test(path.basename(f));
 if (filtro) arquivos = arquivos.filter(f => (filtro === 'infra') === ehInfra(f));
 if (!arquivos.length) { console.log('Nenhum workflow para publicar.'); process.exit(0); }
 exigirConfig();
-console.log('Vou publicar:\n' + arquivos.join('\n'));
-
 const vivos = await listarWorkflows();
+
+if (args.includes('--diferentes')) {
+  const fica = [];
+  for (const arq of arquivos) {
+    const w = JSON.parse(fs.readFileSync(arq, 'utf8'));
+    const v = (w.id && vivos.find(x => x.id === w.id)) || vivos.find(x => x.name === w.name);
+    let motivo;
+    try { motivo = diferencaDoVivo(w, v ? await api('GET', '/workflows/' + v.id) : null, vivos); }
+    catch (e) { motivo = 'não deu para comparar (' + e.message.slice(0, 120) + ')'; }
+    if (motivo) { fica.push(arq); console.log(`• ${w.name}: ${motivo}`); } else console.log(`• ${w.name}: igual no n8n`);
+  }
+  arquivos = fica;
+  if (!arquivos.length) { console.log('Nada a publicar: o n8n já está igual aos arquivos.'); process.exit(0); }
+}
+console.log('Vou publicar:\n' + arquivos.join('\n'));
 let falhas = 0;
 const problema = (titulo, msg) => { falhas++; console.log(`::error title=${titulo}::${String(msg).replace(/\n/g, ' ')}`); };
 const ativar = async (id, nome) => {

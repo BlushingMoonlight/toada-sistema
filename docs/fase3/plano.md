@@ -140,7 +140,8 @@ usuário de verdade.
 6. **Dokploy (DEC-096):** o projeto **toada**, do modelo "n8n with Postgres": o Postgres é só o banco do próprio n8n,
    separado dos dados de saúde e sem porta aberta para fora. Sem Adminer.
 7. **n8n:** a versão fixa **2.40.5**, o fuso de Brasília (`GENERIC_TIMEZONE=America/Sao_Paulo`),
-   `EXECUTIONS_DATA_SAVE_ON_SUCCESS=none` e `EXECUTIONS_DATA_PRUNE=true`, no endereço do passo 1.2, com o HTTPS do
+   `EXECUTIONS_DATA_SAVE_ON_SUCCESS=none`, `EXECUTIONS_DATA_PRUNE=true` e `NODE_FUNCTION_ALLOW_BUILTIN=crypto` (o
+   `crypto` do Node nos Code nodes, para conferir a prova do GitHub, DEC-108), no endereço do passo 1.2, com o HTTPS do
    Traefik. A `N8N_ENCRYPTION_KEY` fica guardada fora da VPS.
 
 ### 3. O n8n — feito em 01/12/2026

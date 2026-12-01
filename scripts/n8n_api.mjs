@@ -110,3 +110,34 @@ export function ordenarPorDependencias(itens) {
   itens.forEach(i => visita(i));
   return out;
 }
+
+// O que o arquivo pede e o n8n não tem (DEC-108). Devolve o primeiro motivo achado, ou '' quando o n8n já está igual.
+// Compara só o que o arquivo define: nós (pelo nome: tipo, versão, parâmetros, credenciais pelo nome, desligado, o que
+// fazer no erro), as ligações, as configurações que o arquivo traz e se está ativo. O que só o n8n acrescenta (o id, a
+// posição, valores padrão de parâmetros, configurações que o arquivo não cita) não conta como diferença.
+function contem(vivo, arq) {
+  if (arq === null || typeof arq !== 'object') return vivo === arq || (vivo !== undefined && JSON.stringify(vivo) === JSON.stringify(arq));
+  if (Array.isArray(arq)) return Array.isArray(vivo) && vivo.length === arq.length && arq.every((x, i) => contem(vivo[i], x));
+  if (!vivo || typeof vivo !== 'object' || Array.isArray(vivo)) return false;
+  return Object.keys(arq).every(k => contem(vivo[k], arq[k]));
+}
+const credenciais = n => Object.fromEntries(Object.entries(n.credentials || {}).map(([t, c]) => [t, c && c.name]));
+export function diferencaDoVivo(arquivo, vivo, vivos) {
+  if (!vivo) return 'não existe no n8n';
+  const w = resolverNomes(arquivo, vivos);
+  const ligarArquivo = !!w.active;
+  if (ligarArquivo !== !!vivo.active) return ligarArquivo ? 'está desligado no n8n' : 'está ligado no n8n';
+  const vivosPorNome = new Map((vivo.nodes || []).map(n => [n.name, n]));
+  if ((w.nodes || []).length !== vivosPorNome.size) return `o número de nós é diferente (${(w.nodes || []).length} no arquivo, ${vivosPorNome.size} no n8n)`;
+  for (const n of w.nodes || []) {
+    const v = vivosPorNome.get(n.name);
+    if (!v) return `o nó "${n.name}" não existe no n8n`;
+    if (v.type !== n.type || Number(v.typeVersion) !== Number(n.typeVersion)) return `o nó "${n.name}" tem outro tipo ou versão`;
+    if (!!v.disabled !== !!n.disabled || (v.onError || '') !== (n.onError || '')) return `o nó "${n.name}" muda se está desligado ou o que faz no erro`;
+    if (!contem(v.parameters || {}, n.parameters || {})) return `os parâmetros do nó "${n.name}" são diferentes`;
+    if (JSON.stringify(credenciais(v)) !== JSON.stringify(credenciais(n))) return `as credenciais do nó "${n.name}" são diferentes`;
+  }
+  if (!contem(vivo.connections || {}, w.connections || {}) || !contem(w.connections || {}, vivo.connections || {})) return 'as ligações entre os nós são diferentes';
+  if (!contem(vivo.settings || {}, w.settings || {})) return 'as configurações são diferentes';
+  return '';
+}
