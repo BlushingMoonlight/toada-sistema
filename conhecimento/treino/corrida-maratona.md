@@ -40,11 +40,11 @@ profissional ligado pelo Jean **e** este protocolo aprovado (DEC-052).
 ## Para quem vale
 
 Adultos (18 ou mais) que já correm e querem uma prova acima de 21,1 km (maratona, 42,2 km; ultra, acima disso). O
-Boora vai sozinho só até 21 km; maratona e ultra só existem aqui, com plano assinado (DEC-059). **Nunca de 14 a 17.**
+Toada vai sozinho só até 21 km; maratona e ultra só existem aqui, com plano assinado (DEC-059). **Nunca de 14 a 17.**
 
 ## As regras
 
-Este protocolo é o **esqueleto** que o profissional com CREF completa e assina. A pesquisa do Boora **não conferiu**
+Este protocolo é o **esqueleto** que o profissional com CREF completa e assina. A pesquisa do Toada **não conferiu**
 nenhum plano de maratona nem de ultra (`treino-profissional.md`, "Não consultados"). Por isso, todo número abaixo é
 **proposta** para o CREF decidir, e não sai para ninguém antes da assinatura.
 
@@ -52,7 +52,7 @@ nenhum plano de maratona nem de ultra (`treino-profissional.md`, "Não consultad
 
 - 18 ou mais; triagem sem situação marcada, ou com liberação registrada; sem `alerta_seguranca`; sem dor registrada
   em joelho, quadril, tornozelo ou canela; sem gestação.
-- Já completou o plano de 21 km do Boora, ou o maior treino dos últimos 30 dias é de **16 km ou mais**
+- Já completou o plano de 21 km do Toada, ou o maior treino dos últimos 30 dias é de **16 km ou mais**
   [proposta].
 - Sem prova na data pedida que caiba na conta do "dá tempo?" (abaixo): a Dani diz que não dá e propõe outra data ou
   outra distância.
@@ -70,7 +70,7 @@ nenhum plano de maratona nem de ultra (`treino-profissional.md`, "Não consultad
 ### 3. Ultra (acima de 42,2 km) [proposta, para o CREF]
 
 - Só para quem já completou uma maratona.
-- O plano é **individual**, montado e assinado pelo profissional para aquela pessoa; o Boora não gera plano de ultra
+- O plano é **individual**, montado e assinado pelo profissional para aquela pessoa; o Toada não gera plano de ultra
   por regra fixa. O app só registra, aplica os limites e mostra a semana que o profissional fez.
 
 ### 4. "Dá tempo?"

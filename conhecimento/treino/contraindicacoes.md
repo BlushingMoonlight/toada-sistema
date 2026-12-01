@@ -48,10 +48,10 @@ exercicios:
 
 ## Para quem vale
 
-Todas as idades do Boora (14 ou mais), em musculação, corrida, caminhada e bike. Vale sempre que há `lesoes_dores`
+Todas as idades do Toada (14 ou mais), em musculação, corrida, caminhada e bike. Vale sempre que há `lesoes_dores`
 registrada, quando a pessoa diz "doeu" num exercício, ou quando a triagem marcou o item 6 (ossos ou articulações).
 
-**O Boora não trata lesão.** A Dani nunca monta "exercício para tratar" dor nem lesão; isso é fisioterapia ou
+**O Toada não trata lesão.** A Dani nunca monta "exercício para tratar" dor nem lesão; isso é fisioterapia ou
 medicina. Este protocolo só diz o que **sai** do plano, o que **fica**, e **quando encaminhar**.
 
 ## As regras
@@ -71,7 +71,7 @@ Cada exercício do catálogo diz as regiões que carrega: joelho, quadril, lomba
 
 ### 2. Região a região
 
-O que as fontes dizem e o que o Boora faz:
+O que as fontes dizem e o que o Toada faz:
 
 | Região | O que as fontes dizem | O que sai (pelo catálogo) | O que fica (exemplos) | Do profissional |
 | --- | --- | --- | --- | --- |

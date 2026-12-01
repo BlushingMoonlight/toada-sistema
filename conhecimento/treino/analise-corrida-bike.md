@@ -99,7 +99,7 @@ Junto com a sessão, por regra fixa:
 - o sono das duas noites antes;
 - a VFC pela média de **7 dias** contra a linha de base de **28 dias**;
 - a FC de repouso contra a mesma linha de base;
-- a carga da semana do Boora (esforço × minutos, DEC-063);
+- a carga da semana do Toada (esforço × minutos, DEC-063);
 - o calor do dia.
 
 A carga do relógio aparece ao lado, mas **a razão entre carga recente e crônica nunca vira risco de lesão**
@@ -115,7 +115,7 @@ A carga do relógio aparece ao lado, mas **a razão entre carga recente e crôni
 
 ### 5. O gasto do treino com os dois números (DEC-081)
 
-- **O do Boora:**
+- **O do Toada:**
   - o MET (Compendium 2024) pelo ritmo e pela subida **medidos**;
   - na bike com potenciômetro, pelo trabalho (kJ);
   - com FC, pela equação que o CREF escolher.
@@ -130,9 +130,9 @@ A carga do relógio aparece ao lado, mas **a razão entre carga recente e crôni
 Nunca é diagnóstico. Vira **mensagem fixa indicando o médico, sem alarme** (`docs/fluxo/ia.md`, 9.9 a 9.11):
 
 - **SpO2 baixa repetida:** 2 testes válidos em 7 dias com a classe "baixa" ou "muito baixa" **dada pelo próprio
-  relógio**, abaixo de 1.500 m de altitude. O Boora não cria um corte próprio.
+  relógio**, abaixo de 1.500 m de altitude. O Toada não cria um corte próprio.
 - **FC de repouso alta:** 10 bpm ou mais acima da linha de base, por 3 noites seguidas.
-- **Ritmo irregular:** só quando o **próprio relógio** indicar. A Polar não classifica o ritmo; o Boora não lê o
+- **Ritmo irregular:** só quando o **próprio relógio** indicar. A Polar não classifica o ritmo; o Toada não lê o
   traçado.
 - O mesmo padrão aparece no máximo uma vez a cada 14 dias, salvo se piorar.
 
@@ -148,7 +148,7 @@ Nunca é diagnóstico. Vira **mensagem fixa indicando o médico, sem alarme** (`
 ## De 14 a 17 anos
 
 - O adolescente conecta sozinho (DEC-083) e vê a mesma análise de desempenho.
-- **Sem calorias:** nem a do Boora, nem a do relógio.
+- **Sem calorias:** nem a do Toada, nem a do relógio.
 - Sem peso, nada de gordura, sem comparar o VO2 máx com tabelas de idade.
 - Os padrões de risco usam as mesmas regras; a mensagem indica o pediatra ou o hebiatra e sugere contar ao
   responsável, que não recebe os dados do relógio.
@@ -189,7 +189,7 @@ bike no Modo profissional.
 4. **A regra do combinado** (média até 25%, o menor acima): **proposta**, em cima da decisão do Jean de mostrar os dois
    números (DEC-081).
 5. **Os padrões de risco (médico):** confirmar os números (2 testes em 7 dias; 1.500 m; 10 bpm por 3 noites) e o
-   texto das mensagens 9.9 a 9.11. Eles usam a classe do próprio relógio para o SpO2, para o Boora não criar um corte
+   texto das mensagens 9.9 a 9.11. Eles usam a classe do próprio relógio para o SpO2, para o Toada não criar um corte
    de oxigênio.
 6. **A cadência:** a análise só **descreve** a mudança. Decidir se, com dor no joelho registrada, a Dani pode sugerir
    subir a cadência de 5% a 10% (Heiderscheit 2011), ou se isso fica para o profissional.

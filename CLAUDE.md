@@ -13,9 +13,9 @@ Este repositório segue os padrões de `saas-standards` (fonte única da verdade
 
 # Instruções para o Claude neste repositório
 
-O Boora é um app para quem quer evoluir na academia, com uma IA que age como personal trainer o tempo todo. O produto
+O Toada é um app para quem quer evoluir na academia, com uma IA que age como personal trainer o tempo todo. O produto
 está em [`docs/produto/visao.md`](docs/produto/visao.md). Este repositório (privado) guarda os documentos, os
-workflows do n8n, o SQL e os scripts. O site, que no começo é o próprio app em HTML, fica no `BlushingMoonlight/boora`
+workflows do n8n, o SQL e os scripts. O site, que no começo é o próprio app em HTML, fica no `BlushingMoonlight/toada`
 (público, GitHub Pages).
 
 ## Como trabalhar
@@ -45,9 +45,9 @@ O método é o centro do projeto ([`docs/fluxo/LEIA-ME.md`](docs/fluxo/LEIA-ME.m
 Todo PR que muda tela, ação ou texto que a pessoa lê mostra a árvore e os toques (seção "Fluxo e design" do modelo).
 
 **A lista de funcionalidades (DEC-026):** [`docs/fluxo/funcionalidades.md`](docs/fluxo/funcionalidades.md) é a lista
-única de tudo o que o Boora faz. Todo PR que acrescenta, tira ou muda uma funcionalidade atualiza a lista no mesmo PR.
+única de tudo o que o Toada faz. Todo PR que acrescenta, tira ou muda uma funcionalidade atualiza a lista no mesmo PR.
 
-**O esqueleto é completo (DEC-010):** nos documentos de fluxo não existe "fica para depois". Tudo o que o Boora faz fica
+**O esqueleto é completo (DEC-010):** nos documentos de fluxo não existe "fica para depois". Tudo o que o Toada faz fica
 desenhado; o que não entra na primeira entrega é marcado com a ordem de implementação (`docs/fluxo/arvore.md`).
 
 ## Nomes e pastas
@@ -66,14 +66,14 @@ desenhado; o que não entra na primeira entrega é marcado com a ordem de implem
   Antes de editar um workflow, peça uma cópia nova do n8n e trabalhe em cima dela; nunca edite só na tela do n8n o
   que está no repositório.
 - **Infraestrutura (DEC-003, DEC-093 a DEC-101):** o banco é o **Supabase** (Postgres), conforme o ADR 0002 do
-  `saas-standards`: o Boora é o piloto. Como o Boora ainda não tem banco, não há migração: o banco nasce direto no
+  `saas-standards`: o Toada é o piloto. Como o Toada ainda não tem banco, não há migração: o banco nasce direto no
   Supabase, em São Paulo, no plano grátis até o primeiro usuário de verdade (DEC-095); o app só chega ao banco pelo n8n,
-  com a API de dados desligada e as tabelas no esquema `boora`, do qual o usuário do n8n é o dono (DEC-098, DEC-101); a
+  com a API de dados desligada e as tabelas no esquema `toada`, do qual o usuário do n8n é o dono (DEC-098, DEC-101); a
   entrada é a própria, pelo n8n (DEC-097); a cópia diária vem com o plano pago (DEC-099). O n8n fica no Dokploy da VPS
   da Hostinger (Traefik com HTTPS), com o banco dele num Postgres separado e sem Adminer (DEC-096). O passo a passo está
   em [`docs/fase3/plano.md`](docs/fase3/plano.md).
 - `scripts/`: scripts de apoio (conferências, geração de listas). Cada um explica no topo o que faz e como rodar.
-- `docs/`: `produto/` (o que é o Boora), `fluxo/` (o esqueleto: dados, telas, jornadas, IA, motor, arquitetura),
+- `docs/`: `produto/` (o que é o Toada), `fluxo/` (o esqueleto: dados, telas, jornadas, IA, motor, arquitetura),
   `pesquisa/` (design, concorrentes, ciência, técnica, regulação, marca).
 
 ## Decisões, questões e Issues
@@ -83,14 +83,14 @@ desenhado; o que não entra na primeira entrega é marcado com a ordem de implem
 - Perguntas para o Jean ficam no fim de cada documento e, juntas, em
   [`docs/questoes-abertas.md`](docs/questoes-abertas.md). Quando ele responde, a resposta vira `DEC-NNN` e a questão
   sai da lista.
-- **Issues só neste repositório.** O `boora` é público.
+- **Issues só neste repositório.** O `toada` é público.
 
 ## Dados de saúde são sensíveis
 
 Peso, medidas, fotos, alimentação, restrições, lesões, gravidez, sono e treinos são **dados pessoais sensíveis**
 (LGPD, art. 11). Por isso:
 
-- nunca coloque dado de usuário, token, senha ou chave em PR, Issue, commit, log ou no repositório `boora`;
+- nunca coloque dado de usuário, token, senha ou chave em PR, Issue, commit, log ou no repositório `toada`;
 - peça só o que é usado, e diga para que é usado; a pessoa vê, corrige e apaga tudo;
 - **a partir de 14 anos (DEC-012):** de 14 a 17, o modo adolescente (sem perda de peso nem déficit, sem fotos do
   corpo, configuração mais protetiva, ECA Digital); nunca escreva algo que valha para adultos sem conferir a faixa;
@@ -113,15 +113,15 @@ Peso, medidas, fotos, alimentação, restrições, lesões, gravidez, sono e tre
   mudança entra primeiro em `docs/fluxo/`, com DEC nova, no mesmo par de PRs. Nada muda calado.
 - **Sem servidor.** Nada de n8n, banco nem IA de verdade. As telas são HTML estático com dados de exemplo inventados
   (a Ana de `jornadas.md`, um adolescente de 15 anos com a mãe, o Jean no administrador).
-- **Onde fica cada coisa:** os protótipos, os tokens e os componentes no `boora` (público, `prototipo/` com `noindex`
+- **Onde fica cada coisa:** os protótipos, os tokens e os componentes no `toada` (público, `prototipo/` com `noindex`
   e fora do sitemap); os documentos de design (`docs/design/`) e as capturas (`docs/design/capturas/`) aqui.
 - **Os tokens são a única fonte** de cor, tamanho de fonte, espaço, raio, sombra e tempo de animação
-  (`boora/assets/design/tokens.css`). O `verificar_design.mjs` bloqueia valor fora dos tokens, alvo menor que 44 px,
+  (`toada/assets/design/tokens.css`). O `verificar_design.mjs` bloqueia valor fora dos tokens, alvo menor que 44 px,
   contraste abaixo do mínimo, texto abaixo de 12 px e palavra proibida.
 - **Capturas** de cada tela em 390 px (iPhone) e 820 px (iPad), em claro e escuro, feitas com Playwright e linkadas na
   descrição do PR, para o Jean ver no iPad.
 - **Estados:** cada tela com o caso normal, vazio, erro e, onde existir, o de 14 a 17 anos.
-- **PR em par:** quando a entrega mexe no `boora` e no `boora-sistema`, os dois PRs se citam e dizem a ordem do Merge.
+- **PR em par:** quando a entrega mexe no `toada` e no `toada-sistema`, os dois PRs se citam e dizem a ordem do Merge.
 - **Toda entrega termina com os links dos PRs em ordem de Merge**, dizendo qual repositório entra primeiro quando houver
   par; o orquestrador confere e dá o Merge nessa ordem.
 - **Jurídico:** o Jean é formado em Direito; o que antes ia "ao advogado" é **tarefa jurídica do Jean** (DEC-036),

@@ -1,7 +1,7 @@
 # Fase 3: o plano
 
 Escrito em 21/11/2026, no fechamento da Fase 2 (DEC-092). Atualizado em 30/11/2026: o banco é o Supabase (DEC-093), como
-ele fica montado (DEC-095 a DEC-099) e o Merge é do orquestrador (DEC-094). A Fase 3 põe o Boora de pé: o servidor (o
+ele fica montado (DEC-095 a DEC-099) e o Merge é do orquestrador (DEC-094). A Fase 3 põe o Toada de pé: o servidor (o
 n8n no Dokploy e o banco no Supabase), a IA de verdade e as telas reais, a partir do protótipo. **Este documento não
 começa o código:** diz o que entra em cada entrega, em que ordem, como se testa e o que o Jean precisa fazer antes da
 entrega 1.
@@ -10,7 +10,7 @@ entrega 1.
 
 - **O fluxo** (`docs/fluxo/`): a árvore, as jornadas, o dicionário de dados, o motor, a IA, a assinatura, o
   administrador, a arquitetura (os workflows de 00 a 78, as tabelas e os webhooks) e os 18 cenários de personas.
-- **O desenho** (`docs/design/` e o protótipo no `boora`): 384 telas em HTML, com os estados, as versões de 14 a
+- **O desenho** (`docs/design/` e o protótipo no `toada`): 384 telas em HTML, com os estados, as versões de 14 a
   17, os tokens e os componentes. Cada tela declara o seu código da árvore (`data-tela`).
 - **A conferência** (`scripts/conferir_fase2.mjs`): continua rodando em todo PR. Na Fase 3, ela segue conferindo o
   protótipo, que vira a referência das telas reais.
@@ -33,11 +33,11 @@ flowchart LR
 2. **Os workflows.** Antes de editar um que já existe, uma cópia nova do n8n (Action "Cópia diária do n8n"). Um arquivo
    por workflow em `n8n/`, com o nome `NN - Área - Nome`. Todo webhook começa pelo porteiro (03); toda falha vai ao 01 e
    aparece só no administrador (DEC-018).
-3. **As telas reais**, no `boora`, a partir do protótipo: a mesma tela (o mesmo `data-tela`), os mesmos textos e os
+3. **As telas reais**, no `toada`, a partir do protótipo: a mesma tela (o mesmo `data-tela`), os mesmos textos e os
    mesmos tokens, trocando os dados de exemplo pelas chamadas aos webhooks de `arquitetura.md`. O protótipo fica como
    está, como referência. O `verificar_design.mjs` vale também para as telas reais.
 4. **Os testes**, antes do Merge (ver "Os testes", abaixo).
-5. **PR em par** (`boora` e `boora-sistema`), em português, com a ordem do Merge e os links dos PRs no fim. A sessão
+5. **PR em par** (`toada` e `toada-sistema`), em português, com a ordem do Merge e os links dos PRs no fim. A sessão
    abre os PRs, roda os conferidores e o revisor e para; o orquestrador confere e dá o Merge com a CI verde (DEC-094).
    PR que apaga dado em produção espera o ok do Jean.
 
@@ -71,13 +71,17 @@ anterior e de o Jean testar num iPhone e num iPad de verdade (Q-060).
 
 ### As telas reais
 
-- **Onde:** no `boora`, numa pasta nova do app (o nome sai no primeiro PR de tela), servida pelo GitHub Pages em `app.`
-  do domínio (DEC-015). O protótipo continua em `prototipo/`, com `noindex`.
+- **Onde:** no `toada`, numa pasta nova do app (o nome sai no primeiro PR de tela), servida pelo GitHub Pages em
+  `https://blushingmoonlight.github.io/toada/`, sem domínio próprio por enquanto (DEC-015, DEC-103). O protótipo
+  continua em `prototipo/`, com `noindex`.
 - **Como:** cada tela real nasce da tela do protótipo com o mesmo `data-tela`: o mesmo HTML e os mesmos tokens; os
   números de exemplo viram chamadas aos webhooks (`arquitetura.md`, "Webhooks que o app chama"). O `prototipo.js` não
-  vai para o app; o `boora.js` (datas e tema) vai.
+  vai para o app; o `toada.js` (datas e tema) vai.
 - **O que entra junto:** o manifesto e o service worker (para instalar na Tela de Início e receber Web Push), a sessão
-  por token guardado no aparelho, a fila do que foi registrado sem internet.
+  por token guardado no aparelho e mandado no cabeçalho, a fila do que foi registrado sem internet.
+- **O caminho `/toada/` (DEC-103):** o manifesto com `start_url` e `scope` relativos (`./`), o service worker
+  registrado por caminho relativo (o escopo fica no `/toada/`), e todos os links e arquivos com caminho relativo, como
+  já é no protótipo. Nenhum caminho começa na raiz do domínio.
 
 ## Os testes
 
@@ -85,7 +89,7 @@ anterior e de o Jean testar num iPhone e num iPad de verdade (Q-060).
 | --- | --- | --- |
 | **Cenários** (Action "Rodar os cenários", workflow 78) | Os 18 cenários de `cenarios.md`: cada persona entra no motor e o resultado bate com o esperado (gasto, metas, proteína, água, limites, alertas), com a margem escrita no cenário. Os `[limite]` não têm margem | Em todo PR que muda `conhecimento/`, o motor (21, 34, 35, 36, 40, 44, 47, 48, 61) ou o SQL das metas; antes do Merge |
 | **Jornadas** | As 24 jornadas clicadas nas telas reais, com a mesma conta de toques do protótipo (o `conferir_fase2.mjs` estendido às telas reais) | Em todo PR de tela |
-| **Design** | O `verificar_design.mjs`: tokens, contraste, alvos, texto, um botão principal, datas e palavras | Em todo PR do `boora` |
+| **Design** | O `verificar_design.mjs`: tokens, contraste, alvos, texto, um botão principal, datas e palavras | Em todo PR do `toada` |
 | **Segurança** | Os limites fixos (motor.md), as mensagens fixas (voz.md, seção 7; ia.md, seção 9) e as regras de 14 a 17: um teste por limite, sempre por cima do protocolo | Em todo PR que muda o 21 ou um texto fixo |
 | **Webhooks** | Cada webhook sem sessão é recusado pelo porteiro; nenhum devolve dado de outra pessoa; o administrador nunca devolve conteúdo de saúde | Em todo PR de workflow |
 | **No aparelho** | O Jean instala no iPhone e no iPad, faz as jornadas da entrega e liga os avisos (Q-060) | Antes do Merge de cada entrega |
@@ -97,16 +101,17 @@ Os cenários usam só as personas inventadas; nenhum teste usa dado de pessoa re
 Um passo a passo, na ordem. Nenhum destes passos põe senha, token ou chave no GitHub fora dos segredos das Actions, nem
 em PR, Issue ou commit.
 
-### 1. O nome e o domínio
+### 1. O nome e os endereços (DEC-102, DEC-103)
 
-O nome do app se decide antes da infraestrutura, porque vai para o domínio, o projeto do Supabase, o esquema do banco
-e os repositórios ([pesquisa/nome-app.md](../pesquisa/nome-app.md), Q-182). Depois da resposta, num PR seguinte: a DEC
-do nome, o domínio e o plano da renomeação. O passo 2 só começa depois disso.
+O app se chama **Toada** (DEC-102). **Sem domínio por enquanto** (DEC-103): ele fica meses em teste como PWA no GitHub
+Pages, e a API no endereço automático do Dokploy. O domínio, a marca no INPI e o @ ficam para antes do lançamento
+(Q-183). Mudar de endereço um dia muda a origem do app (a pessoa entra de novo e reinstala): a troca se faz antes de ter
+usuário de verdade.
 
-1. Registrar o domínio do nome escolhido (Q-009, Q-182). O `boora.com.br` e o `boora.app` já são de outras pessoas.
-2. No DNS, criar:
-   - `app` → GitHub Pages (um registro CNAME para `blushingmoonlight.github.io`);
-   - `api` → o IP da VPS da Hostinger (um registro A).
+1. **O app:** `https://blushingmoonlight.github.io/toada/` (o GitHub Pages do repositório `toada`, passo 4.3).
+2. **A API:** o endereço automático que o Dokploy dá ao n8n (um nome em `sslip.io`, como o n8n do RXSync), com o HTTPS
+   do Traefik. É esse endereço que entra no `N8N_HOST`, no `WEBHOOK_URL` e no segredo `N8N_URL`. Ele não vai para o
+   repositório `toada` (público): o app recebe o endereço da API na configuração da publicação.
 3. **A VPS** (Q-061, respondida em 01/12/2026): é a mesma do RXSync, na Hostinger, em **São Paulo**. O n8n, que passa
    os dados de saúde, fica no Brasil, como o banco do app no Supabase (DEC-095): nenhum dos dois é transferência
    internacional. A VPS é compartilhada com o RXSync: o que mexe nela é recurso compartilhado (bloco do
@@ -114,14 +119,14 @@ do nome, o domínio e o plano da renomeação. O passo 2 só começa depois diss
 
 ### 2. O banco no Supabase e o n8n no Dokploy (DEC-093 a DEC-101)
 
-1. **Supabase (DEC-095):** criar o projeto **boora** na conta do Supabase, com a autenticação em dois fatores na
+1. **Supabase (DEC-095):** criar o projeto **toada** na conta do Supabase, com a autenticação em dois fatores na
    conta, na **região de São Paulo** e no **plano grátis**. O banco do app é o Postgres desse projeto; ele é olhado
    pelo painel do Supabase (DEC-096).
 2. **Fechar a API de dados (DEC-098):** no painel do projeto, na "Data API", desligar "Enable Data API". O app nunca
-   fala com o Supabase, só com o n8n, e não guarda chave nenhuma dele. As tabelas do app ficam no esquema `boora`, que
+   fala com o Supabase, só com o n8n, e não guarda chave nenhuma dele. As tabelas do app ficam no esquema `toada`, que
    não entra nos esquemas expostos e não dá permissão nenhuma aos papéis `anon` e `authenticated`.
 3. **O usuário do n8n (DEC-098, DEC-101):** **um usuário só**, que não é o `postgres` nem o dono do projeto, e é o
-   **dono do esquema `boora`**. O n8n usa esse usuário no dia a dia, e o workflow 00 aplica os `sql/` com ele. O n8n
+   **dono do esquema `toada`**. O n8n usa esse usuário no dia a dia, e o workflow 00 aplica os `sql/` com ele. O n8n
    conecta com SSL pelo **pooler em modo sessão** (o endereço do pooler, porta 5432; o usuário leva o código do
    projeto, `usuario.<projeto>`), que funciona em IPv4 e em IPv6 e deixa o workflow 00 aplicar cada `sql/` numa
    transação. Risco aceito: se a credencial do n8n vazar, ela também pode criar e apagar tabelas.
@@ -129,18 +134,18 @@ do nome, o domínio e o plano da renomeação. O passo 2 só começa depois diss
    por token e o porteiro 03); a entrada do Supabase não é usada.
 5. **Backup (DEC-099):** no grátis, sem cópia própria (só há dados inventados). A cópia diária vem com o plano pago,
    no passo 6.
-6. **Dokploy (DEC-096):** no Dokploy da VPS, criar o projeto **boora**, com um **Postgres só para o banco do próprio
+6. **Dokploy (DEC-096):** no Dokploy da VPS, criar o projeto **toada**, com um **Postgres só para o banco do próprio
    n8n** (as credenciais, as execuções e o estado dos workflows), separado dos dados de saúde, **sem porta aberta para
    fora** e com uma senha forte gerada pelo Dokploy. Sem Adminer.
 7. **n8n:** um serviço com a imagem oficial do n8n, numa versão fixa (não `latest`), com estas variáveis:
    - `DB_TYPE=postgresdb` e as `DB_POSTGRESDB_*` apontando para o Postgres do item 6;
    - `N8N_ENCRYPTION_KEY`: uma chave longa gerada uma vez e guardada fora da VPS (sem ela, as credenciais do n8n se
      perdem);
-   - `N8N_HOST=api.<domínio>`, `N8N_PROTOCOL=https`, `WEBHOOK_URL=https://api.<domínio>/`;
+   - `N8N_HOST=<endereço da API>`, `N8N_PROTOCOL=https`, `WEBHOOK_URL=https://<endereço da API>/` (o do passo 1.2);
    - `GENERIC_TIMEZONE=America/Sao_Paulo`;
    - `EXECUTIONS_DATA_SAVE_ON_SUCCESS=none` (as execuções que dão certo não guardam o conteúdo, que pode ter dado de
      saúde) e `EXECUTIONS_DATA_PRUNE=true`.
-8. **HTTPS:** no Dokploy, o domínio `api.<domínio>` no n8n, com o certificado do Let's Encrypt pelo Traefik.
+8. **HTTPS:** no Dokploy, o endereço automático no n8n (passo 1.2), com o certificado do Let's Encrypt pelo Traefik.
 
 ### 3. O n8n
 
@@ -148,7 +153,7 @@ do nome, o domínio e o plano da renomeação. O passo 2 só começa depois diss
 2. Em Configurações › n8n API, criar uma **chave da API** (vai para o GitHub, no passo 4).
 3. Criar as credenciais (ficam só no n8n, nunca no repositório):
    - o Postgres do Supabase (o banco do app), com o usuário do passo 2.3, SSL e o pooler em modo sessão (DEC-098);
-   - a OpenAI (a chave da API da conta do Boora);
+   - a OpenAI (a chave da API da conta do Toada);
    - o e-mail de envio (SMTP), para os códigos de entrada e os avisos;
    - as chaves VAPID do Web Push (como na RXSync);
    - o Asaas, em teste (sandbox) primeiro;
@@ -156,23 +161,24 @@ do nome, o domínio e o plano da renomeação. O passo 2 só começa depois diss
 
 ### 4. O GitHub
 
-1. No `boora-sistema`, em Settings › Secrets and variables › Actions, criar os segredos (DEC-005):
-   - `N8N_URL` = `https://api.<domínio>`;
+1. No `toada-sistema`, em Settings › Secrets and variables › Actions, criar os segredos (DEC-005):
+   - `N8N_URL` = `https://<endereço da API>` (passo 1.2);
    - `N8N_API_KEY` = a chave do passo 3.2;
    - `DEPLOY_TOKEN` = um texto aleatório longo, o mesmo da credencial do workflow 00.
-2. A proteção da `main`: o `boora-sistema` é privado, e o plano grátis do GitHub não deixa proteger; no `boora`
+2. A proteção da `main`: o `toada-sistema` é privado, e o plano grátis do GitHub não deixa proteger; no `toada`
    (público) dá para ligar (Merge só por PR, com "Verificar design" passando). Ligar ou não é decisão do Jean, marcada
    para antes da fase dos agentes autônomos (ADR 0007 e "Precisa do Jean" no `BACKLOG.md` do `saas-standards`); até lá,
    a regra "nunca push na `main`" do `CLAUDE.md` faz esse papel.
-3. No `boora`, em Settings › Pages, o domínio `app.<domínio>`, com "Enforce HTTPS".
+3. No `toada`, em Settings › Pages, publicar a partir da `main`, sem domínio próprio: o endereço fica
+   `https://blushingmoonlight.github.io/toada/`, com "Enforce HTTPS" (DEC-103).
 
 ### 5. As contas de fora
 
-- **OpenAI:** a conta do Boora, com o pedido de retenção zero para os dados de saúde (Q-156) e as cláusulas-padrão da
+- **OpenAI:** a conta do Toada, com o pedido de retenção zero para os dados de saúde (Q-156) e as cláusulas-padrão da
   ANPD (tarefa jurídica).
-- **Asaas:** a conta do Boora, primeiro em teste. A produção só depois do teste de ponta a ponta da assinatura.
+- **Asaas:** a conta do Toada, primeiro em teste. A produção só depois do teste de ponta a ponta da assinatura.
 - **E-mail de envio:** um serviço de SMTP com o domínio verificado (SPF e DKIM), para o código chegar na caixa de
-  entrada e não no spam.
+  entrada e não no spam. Sem domínio próprio por enquanto (DEC-103), de qual domínio sai o e-mail no teste é a Q-184.
 - **Polar** (antes da entrega 3) e **Zepp** (na entrega 6): as tarefas de `questoes-abertas.md`.
 
 ### 6. Antes do primeiro usuário de verdade
@@ -186,11 +192,17 @@ do nome, o domínio e o plano da renomeação. O passo 2 só começa depois diss
 
 ## Questões abertas para o Jean
 
-As Q-175 a Q-179 e a Q-181 foram respondidas (DEC-095 a DEC-099 e DEC-101), e a Q-061 também (a VPS fica em São
-Paulo). Ficam duas, também em [questoes-abertas.md](../questoes-abertas.md):
+As Q-175 a Q-179, a Q-181 e a Q-182 foram respondidas (DEC-095 a DEC-099, DEC-101 e DEC-102), e a Q-061 também (a VPS
+fica em São Paulo). Ficam quatro, também em [questoes-abertas.md](../questoes-abertas.md):
 
 1. **Q-180 (com o advogado, junto da Q-006; DEC-100) O Supabase como operador.** O acordo de tratamento de dados com o
-   Supabase e o que a Política de Privacidade do Boora diz sobre onde ficam os dados. A região é São Paulo (DEC-095),
+   Supabase e o que a Política de Privacidade do Toada diz sobre onde ficam os dados. A região é São Paulo (DEC-095),
    e a VPS do n8n também (Q-061). Antes do primeiro usuário de verdade.
-2. **Q-182 O nome do app.** Toada (recomendado), Embalo, Passada ou manter "Boora" com o `useboora.com.br`. O detalhe
-   está em [pesquisa/nome-app.md](../pesquisa/nome-app.md). Vem antes do passo 2.
+2. **Q-183 Antes do lançamento: a marca, o @ e o domínio** (DEC-103). A busca e o pedido de "Toada" no INPI (classes
+   9, 41, 42 e 44), o @ no Instagram e o domínio (o `toada.app` e o `toadaapp.com.br` estavam livres em
+   01/12/2026; [pesquisa/marca.md](../pesquisa/marca.md)). Tarefa do Jean.
+3. **Q-184 O e-mail dos códigos sem domínio próprio.** A entrada é pelo código no e-mail (DEC-097), e o e-mail precisa
+   sair de um domínio verificado (SPF e DKIM) para não cair no spam. Sem domínio do Toada (DEC-103), no teste: usar um
+   domínio que o Jean já tem (o que mexe em outro SaaS é recurso compartilhado), registrar só o domínio do e-mail agora,
+   ou testar só com o Jean e poucas pessoas aceitando o risco do spam? Antes da entrega 1.
+4. **Q-185 O artigo do nome.** "O Toada" (como ficou na troca) ou "a Toada" (a palavra é feminina)? Muda só os textos.

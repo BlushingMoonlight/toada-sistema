@@ -95,7 +95,7 @@ comparação com o anterior.
 - Num percurso plano medido (pista, esteira ou o celular), caminhar **1 km** no ritmo mais rápido em que ainda dá para
   falar frases curtas, sem correr (proposta).
 - Anotar o tempo e o esforço (1 a 10). Comparar só no mesmo tipo de percurso (rua com rua, esteira com esteira).
-- O teste de 1 milha de Rockport usa tempo, frequência cardíaca, idade e peso para estimar o VO2; aqui o Boora usa só
+- O teste de 1 milha de Rockport usa tempo, frequência cardíaca, idade e peso para estimar o VO2; aqui o Toada usa só
   o tempo, sem estimar VO2 [secundário: validade mista do Rockport].
 
 **4. Cintura**
@@ -153,7 +153,7 @@ Nada neste rascunho.
    "o mais rápido que conseguir sem correr".
 3. **O teste de campo:** confirme os 12 minutos em ritmo confortável e escreva a regra que liga o resultado ao nível do
    protocolo de volume (por exemplo, distância e esforço por faixa).
-4. A pesquisa cita reavaliação a cada 8 a 12 semanas na prática; o Boora usa 4 (DEC-063). Diga se 4 semanas é cedo
+4. A pesquisa cita reavaliação a cada 8 a 12 semanas na prática; o Toada usa 4 (DEC-063). Diga se 4 semanas é cedo
    demais para flexões e caminhada.
 5. Confira se a flexão com joelhos apoiados precisa de um id próprio no catálogo (hoje só há `flexao` e
    `flexao-inclinada`).

@@ -55,7 +55,7 @@ exercicios:
 ### 1. O princípio: comer para o treino que vai fazer
 
 O carboidrato muda de dia para dia e de refeição para refeição conforme o treino, e não por restrição contínua (Impey
-2018 [secundário]; AND/DC/ACSM 2016). Para o público principal do Boora (musculação e um pouco de corrida), a
+2018 [secundário]; AND/DC/ACSM 2016). Para o público principal do Toada (musculação e um pouco de corrida), a
 periodização é simples: **mais carboidrato no dia de treino longo, um pouco menos no descanso, proteína igual todo
 dia** (`nutricao-profissional.md`, seção 6 [opinião]).
 
@@ -97,7 +97,7 @@ de antes do treino e de prova]:
   antes; não testar nada novo no dia da prova; levar água; em prova de mais de 1 hora, um pouco de carboidrato ajuda.
 - **Sem números em g/kg nem em g/h** fora do Modo profissional.
 
-### 6. O que o Boora nunca propõe
+### 6. O que o Toada nunca propõe
 
 - **Treino em jejum** e "treinar com pouco carboidrato" (dormir com pouco, dois treinos no dia sem comer): exigem
   profissional e aumentam o risco de energia baixa (`nutricao-profissional.md`, seções 6 e 10).

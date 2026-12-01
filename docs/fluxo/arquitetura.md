@@ -9,19 +9,19 @@ decidida (DEC-003: o n8n no Dokploy da VPS da Hostinger; DEC-093: o banco no Sup
 ```mermaid
 flowchart LR
     A["App no iPhone ou iPad<br/>(site na Tela de Início)"]
-    GP["GitHub Pages<br/>repositório boora (DEC-015)"]
+    GP["GitHub Pages<br/>repositório toada (DEC-015)"]
 
     subgraph VPS["VPS Hostinger com Dokploy"]
-        API["Traefik do Dokploy<br/>api. do domínio, HTTPS"]
+        API["Traefik do Dokploy<br/>endereço automático, HTTPS (DEC-103)"]
         N["n8n"]
         N8DB[("Postgres do n8n<br/>(sem dado de saúde, DEC-096)")]
     end
 
     subgraph SB["Supabase (DEC-093)"]
-        DB[("Postgres do app, esquema boora<br/>São Paulo; API de dados desligada")]
+        DB[("Postgres do app, esquema toada<br/>São Paulo; API de dados desligada")]
     end
 
-    subgraph GH["GitHub: boora-sistema"]
+    subgraph GH["GitHub: toada-sistema"]
         CP["Action: Cópia diária do n8n"]
         PB["Action: Publicar no banco e no n8n"]
         KB["conhecimento/<br/>(protocolos, DEC-051)"]
@@ -60,17 +60,19 @@ flowchart LR
 ```
 
 - **Infraestrutura (DEC-003, DEC-093 a DEC-101):** o banco do app é o Postgres do **Supabase** (ADR 0002 do
-  `saas-standards`; o Boora é o piloto). O n8n fica num projeto do Boora no Dokploy da VPS do Jean na Hostinger, e o
+  `saas-standards`; o Toada é o piloto). O n8n fica num projeto do Toada no Dokploy da VPS do Jean na Hostinger, e o
   Traefik do Dokploy cuida do HTTPS. O projeto do Supabase fica em São Paulo, no plano grátis até o primeiro usuário de
   verdade, quando passa ao pago, com a cópia diária (DEC-095, DEC-099). O banco do próprio n8n é um Postgres no Dokploy,
   separado dos dados de saúde e sem porta aberta para fora; não há Adminer, e o banco do app é olhado pelo painel do
   Supabase (DEC-096). **O app só fala com o n8n (DEC-098):** a API de dados do Supabase fica desligada, as tabelas ficam
-  no esquema `boora`, e o n8n conecta com SSL, pelo pooler em modo sessão, com um usuário só, que não é o `postgres` nem
-  o dono do projeto e é dono do esquema `boora`; o workflow 00 aplica os `sql/` com ele (DEC-101). A entrada é a
+  no esquema `toada`, e o n8n conecta com SSL, pelo pooler em modo sessão, com um usuário só, que não é o `postgres` nem
+  o dono do projeto e é dono do esquema `toada`; o workflow 00 aplica os `sql/` com ele (DEC-101). A entrada é a
   própria, pelo n8n (DEC-097).
-- O app é estático (HTML, JS, CSS e o service worker), em `app.` de um domínio próprio, servido pelo GitHub Pages
-  (DEC-015; a pesquisa recomendava o Dokploy, Q-053). A API fica
-  em `api.` do mesmo domínio, na frente do n8n (ver [tecnico.md](../pesquisa/tecnico.md), seção 1).
+- O app é estático (HTML, JS, CSS e o service worker), servido pelo GitHub Pages (DEC-015) em
+  `https://blushingmoonlight.github.io/toada/`, sem domínio próprio por enquanto (DEC-103), com caminhos relativos
+  (o escopo do app é o `/toada/`). A API fica no endereço automático do Dokploy (um nome em `sslip.io`), na frente do
+  n8n. Como a sessão vai por token no cabeçalho, os dois endereços diferentes não mudam nada (ver
+  [tecnico.md](../pesquisa/tecnico.md), seção 1). O domínio fica para antes do lançamento (Q-183).
 - **Ligação com o GitHub (DEC-005), igual à RXSync:** a Action "Cópia diária do n8n" grava os workflows em `n8n/`; a
   Action "Publicar no banco e no n8n", no Merge, publica os workflows alterados e manda os `sql/` novos ao workflow 00,
   que os aplica. Segredos no GitHub: `N8N_URL`, `N8N_API_KEY` e `DEPLOY_TOKEN`.
@@ -82,7 +84,7 @@ flowchart LR
   confirma os números (DEC-065, DEC-066).
 - **A base técnica** fica em `conhecimento/` e chega ao banco pelo workflow 04; a Dani busca nela pelo workflow 24
   (seção "A base técnica", abaixo).
-- Chaves (IA, e-mail, push) só nas credenciais do n8n. Nada no repositório `boora`.
+- Chaves (IA, e-mail, push) só nas credenciais do n8n. Nada no repositório `toada`.
 - **Relógios (DEC-084 a DEC-087):** a Polar e a Zepp se conectam por OAuth 2.0 (workflow 43). O `client_secret` de cada
   uma fica nas credenciais do n8n; o token de cada pessoa fica **cifrado** no banco, com a chave nas credenciais do
   n8n. A Polar avisa por webhook assinado (45); a Zepp, pelo 46. Os dados passam pela regra que junta e pelos padrões
@@ -232,7 +234,7 @@ O SQL vai em arquivos numerados (`sql/001_...`), um por grupo, na Fase 3.
 
 ## Webhooks que o app chama (rascunho)
 
-No n8n, todo webhook fica em `/webhook/...` (por exemplo, `https://api.dominio/webhook/hoje`), e um parâmetro no
+No n8n, todo webhook fica em `/webhook/...` (por exemplo, `https://<endereço da API>/webhook/hoje`), e um parâmetro no
 caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
 
 | Caminho | Workflow | Quando |
@@ -290,13 +292,13 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
   Supabase vai ao advogado, junto da Q-006 (Q-180, DEC-100). As cópias de segurança: a diária do plano pago, antes do
   primeiro usuário (DEC-099). A IA é a OpenAI, fora do Brasil (DEC-016): é transferência internacional e pede as
   cláusulas-padrão (tarefa jurídica do Jean, DEC-036; ver [tecnico.md](../pesquisa/tecnico.md), seção 10).
-- **Pagamento:** o número do cartão e o CPF nunca passam pelo banco do Boora; vão direto ao Asaas
+- **Pagamento:** o número do cartão e o CPF nunca passam pelo banco do Toada; vão direto ao Asaas
   ([assinatura.md](assinatura.md)).
 - **Administrador:** a área nunca devolve conteúdo de saúde; os alertas de segurança só em número
   ([administrador.md](administrador.md)).
 - **Sem Adminer** (DEC-096). O painel do Supabase dá acesso direto ao banco com dados de saúde: a conta tem a
   autenticação em dois fatores. O Supabase não tem nenhuma porta de dados aberta ao app (DEC-098).
-- Os workflows copiados para o `boora-sistema` não levam credenciais (o n8n guarda só a referência delas), e nenhum
+- Os workflows copiados para o `toada-sistema` não levam credenciais (o n8n guarda só a referência delas), e nenhum
   dado de usuário vai para o GitHub.
 - Criptografia no caminho (HTTPS) e no disco. As execuções do n8n não guardam o conteúdo das chamadas com sucesso.
 - Registro de acesso aos dados sensíveis.
@@ -333,7 +335,7 @@ Todas respondidas:
    São Paulo, a mesma do RXSync (Q-061, respondida em 01/12/2026); o Supabase, nas DEC-095 a DEC-099, e o acordo
    com ele vai ao advogado (Q-180, DEC-100).
 2. ~~Qual IA~~ → a OpenAI (DEC-016); o modelo das fotos sai do teste das 50 fotos ([tecnico.md](../pesquisa/tecnico.md)).
-3. **Domínio** → tarefa do Jean (Q-009, DEC-031), depois do nome do app (Q-182, [nome-app.md](../pesquisa/nome-app.md)).
+3. **Domínio** → antes do lançamento, tarefa do Jean (Q-183, DEC-103).
 4. ~~Onde servir o app~~ → GitHub Pages (DEC-015).
 5. ~~Faixas dos workflows~~ → valem, com a 70–79 (DEC-030).
 6. ~~Avisos de falha~~ → só na área do administrador (DEC-018).

@@ -1,6 +1,6 @@
 # Funcionalidades
 
-A lista única de tudo o que o Boora faz (DEC-026), com a entrega de cada item. Escrita em 19/11/2026, a partir do
+A lista única de tudo o que o Toada faz (DEC-026), com a entrega de cada item. Escrita em 19/11/2026, a partir do
 esqueleto completo (DEC-010). Os relógios (seção 17) entraram em 20/11/2026 (DEC-080 a DEC-088). Atualizado em 20/11/2026 (frente profissional): itens novos e mudados com as DEC-051 a
 DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação dos itens 3, 4 e 15 que ganharam tela; e em 21/11/2026 (Fase 2, Treino), a dos itens 5, 6, 7 e 17 que ganharam tela; e em 21/11/2026 (Fase 2, Evolução), a dos itens 8, 16 e 17.11; (Fase 2, Você e responsável), a dos itens 10, 11, 12, 16.07 e 17.01 a 17.05; (Fase 2, Administrador), a dos itens 13, 15.04, 15.05 e 17.18; e em 21/11/2026 (fechamento da Fase 2), a coluna "Tela" e todos os itens desenhados na Fase 2. Sem visual (ver [LEIA-ME.md](LEIA-ME.md)).
 
@@ -28,7 +28,7 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 | 1.03 | Consentimento por finalidade | O essencial no começo (saúde, com a OpenAI citada); fotos, avisos e integrações antes do uso | entrada, passo 3 | passo-3 | pessoa, adolescente | 1 | desenhado na Fase 2 (o essencial; os outros nas seções 2 a 6) | DEC-012, DEC-016 |
 | 1.04 | Perguntas do começo | Nome, objetivo, modalidades, experiência por modalidade (com o maior treino recente na corrida e na bike), onde treina (só musculação), dias, corpo, rotina, em uns 2 minutos e meio | entrada, passos 4 a 11 | passo-4 a passo-11 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-027, DEC-061 |
 | 1.05 | Peso com "não sei agora" | As metas esperam e a IA pergunta no dia seguinte | entrada, passo 10 | passo-10 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-027 |
-| 1.06 | Triagem de segurança | A lista própria do Boora (não é a PAR-Q+, que pede licença), com outra doença crônica e remédio para doença crônica; situações que pedem liberação médica; modo cuidado | entrada, passo 12 | passo-12 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-027, DEC-061 |
+| 1.06 | Triagem de segurança | A lista própria do Toada (não é a PAR-Q+, que pede licença), com outra doença crônica e remédio para doença crônica; situações que pedem liberação médica; modo cuidado | entrada, passo 12 | passo-12 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-027, DEC-061 |
 | 1.07 | Proposta inicial no aparelho | Gasto, metas e uma primeira semana de modelo pronto, sem nada sair do aparelho | entrada, passo 14 | passo-14 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-027 |
 | 1.08 | Entrar pelo código no e-mail | Código de 6 dígitos; cria a conta e começa o teste | entrada, passos 15 e 16; workflow 10 | passo-15, passo-16 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-027 |
 | 1.09 | Entrar com Apple ou Google | Troca os passos 15 e 16 por 1 toque | entrada, passo 15; workflow 10 | passo-15 (entrega 5) | pessoa, adolescente | 5 | desenhado na Fase 2 | DEC-027 |
@@ -153,7 +153,7 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 
 | # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 10.01 | Corpo, objetivos, comida, treino | Ver e mudar tudo o que o Boora sabe; em V5, a experiência por modalidade, o maior treino recente e onde treina | V2 a V5 | V2, V3, V4, V5 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-061 |
+| 10.01 | Corpo, objetivos, comida, treino | Ver e mudar tudo o que o Toada sabe; em V5, a experiência por modalidade, o maior treino recente e onde treina | V2 a V5 | V2, V3, V4, V5 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-061 |
 | 10.02 | Mudar de objetivo | Antes e depois, para confirmar | V3, P | V3, P | pessoa, adolescente | 1 | desenhado na Fase 2 | — |
 | 10.03 | Saúde e segurança | Triagem, condições, remédios, lesões, gravidez; transtorno alimentar (já teve ou trata), histórico de peso (opcional) e suplementos com a dose | V6 | V6 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-022, DEC-056, DEC-061, DEC-062 |
 | 10.04 | Avisos | Canal, limite, horários de silêncio, tipos | V8 | V8 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-028 |
@@ -251,7 +251,7 @@ Zepp, desenhada igual, entra na 6, a última (DEC-084).
 
 | # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 17.01 | Conectar a Polar | OAuth 2.0 pela AccessLink, com o consentimento próprio; 4 toques no Boora | V9, V9a; workflow 43 | V9, V9a | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-075, DEC-086 |
+| 17.01 | Conectar a Polar | OAuth 2.0 pela AccessLink, com o consentimento próprio; 4 toques no Toada | V9, V9a; workflow 43 | V9, V9a | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-075, DEC-086 |
 | 17.02 | Conectar a Zepp | O mesmo, pela parceria da Zepp (pedida com o CNPJ na entrega 6) | V9, V9a; workflows 43 e 46 | V9, V9a | pessoa, adolescente | 6 | desenhado na Fase 2 | DEC-075, DEC-084 |
 | 17.03 | Consentimento de cada relógio | Lista todos os dados que entram, para quê, a fonte e a OpenAI como destino; um botão só | V9a; workflows 12 e 43 | V9a | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-086 |
 | 17.04 | Adolescente conecta sozinho | De 14 a 17, sem autorização do responsável; vê pelas regras do modo adolescente | V9a | V9a | adolescente | 3 | desenhado na Fase 2 | DEC-083 |
@@ -259,18 +259,18 @@ Zepp, desenhada igual, entra na 6, a última (DEC-084).
 | 17.06 | A fonte em todo dado | "Polar" ou "Zepp" ao lado de todo número que veio do relógio, no PQ e na fala da Dani (acordo da API da Polar) | todas as telas; dados.md (`fonte`) | T11, E4, T7 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-085 |
 | 17.07 | Treino importado | Treino, amostras, zonas, voltas, rota e arquivos FIT, TCX e GPX chegam sozinhos pelo webhook | T6, T7; workflows 45 e 46 | T6, T7 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-082 |
 | 17.08 | Juntar treinos repetidos | O digitado e o importado (ou de dois relógios) viram um registro só; na dúvida, a Dani pergunta | T6; workflow 47; motor.md, peça 15 | T6 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-087 |
-| 17.09 | Gasto com os dois números | O do Boora (com os dados reais) e o do relógio, com a fonte; combinados pela regra do protocolo; de 14 a 17, nenhum | T11; workflow 47; motor.md, peça 16 | T11 | pessoa | 3 | desenhado na Fase 2 | DEC-081 |
+| 17.09 | Gasto com os dois números | O do Toada (com os dados reais) e o do relógio, com a fonte; combinados pela regra do protocolo; de 14 a 17, nenhum | T11; workflow 47; motor.md, peça 16 | T11 | pessoa | 3 | desenhado na Fase 2 | DEC-081 |
 | 17.10 | Análise da sessão | Compara com as sessões parecidas e diz o que mudou acima da menor mudança que importa, com o que explica | T11; workflow 48; ia.md, seção 10 | T11 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-088 |
 | 17.11 | Evolução da corrida e da bike | FC no mesmo ritmo, cadência, passada, potência, Running Index e VO2 máx como tendência | E4; workflow 62 | E4 | pessoa, adolescente | 4 | desenhado na Fase 2 | DEC-088 |
 | 17.12 | Sono, recuperação e o dia | Sono (com as fases e a nota), VFC, FC de repouso, respiração, Nightly Recharge, "bateria do corpo", passos, FC de 24 h, SleepWise, estresse | H, P; workflows 45, 46 e 49 | T11, H | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-082 |
 | 17.13 | A Dani cruza os dados | As associações de cada dado, com a confiança, sempre sem diagnosticar | P, T11; ia.md, seção 11 | P, T11 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-082 |
-| 17.14 | SpO2, ECG e temperatura | Entram e ficam para a pessoa; o Boora não lê o traçado do ECG nem classifica o ritmo | V9b; workflow 49 | V9b | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-082 |
+| 17.14 | SpO2, ECG e temperatura | Entram e ficam para a pessoa; o Toada não lê o traçado do ECG nem classifica o ritmo | V9b; workflow 49 | V9b | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-082 |
 | 17.15 | Padrões de risco do relógio | SpO2 baixa repetida, FC de repouso alta por 3 noites, ritmo irregular indicado pelo relógio: mensagem fixa indicando o médico, sem alarme | H; workflows 47 e 21; motor.md, peça 17 | H (relógio) | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-082 |
 | 17.16 | Sinais do deload com o relógio | VFC e FC de repouso contra a linha de base, FC maior no mesmo ritmo | T10; workflow 44 | T10 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-082, DEC-088 |
 | 17.17 | Conferência diária | O que o webhook perdeu, os dados sem webhook, as autorizações a vencer, o webhook desligado | workflow 49 | AG | rotina | 3 | desenhado na Fase 2 | DEC-084 |
 | 17.18 | Relógios no administrador | O estado de cada fabricante, as entregas, as falhas, o limite de uso e as conexões, sem dado de saúde | Administrador; workflow 76 | AG, AG2 | Jean | 3 | desenhado na Fase 2 | DEC-084 |
 
-## O que o Boora não faz (decidido)
+## O que o Toada não faz (decidido)
 
 - Página de venda (DEC-023).
 - Recurso social: treinar junto, encontros, ranking (DEC-017).

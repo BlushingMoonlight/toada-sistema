@@ -1,4 +1,4 @@
-# Boora: como um profissional de educação física monta um treino
+# Toada: como um profissional de educação física monta um treino
 
 Consultado em 19/11/2026.
 
@@ -10,7 +10,7 @@ resumos oficiais do PubMed e texto completo de Bell 2023). **14 itens** passaram
 **Muda uma proposta (questão Q-087):** os termos da PAR-Q+ dizem que pôr a PAR-Q+ num **aplicativo** ou numa triagem
 automática, ou mudar o texto, a ordem ou o caminho das perguntas, **exige autorização prévia por escrito** da PAR-Q+
 Collaboration, e pode haver taxa. O uso gratuito vale só para a versão oficial, sem mudança, em uso individual, clínico,
-educacional ou de pesquisa sem fins comerciais. Usar a PAR-Q+ no Boora depende de pedir licença; sem ela, a triagem
+educacional ou de pesquisa sem fins comerciais. Usar a PAR-Q+ no Toada depende de pedir licença; sem ela, a triagem
 não pode se chamar PAR-Q+.
 
 Correções:
@@ -34,8 +34,8 @@ Continua sem confirmar:
 - Planos de 10 e 21 km, intervalo entre força e corrida (o "6 h") e os demais [secundário]: fora do limite de consultas.
 
 Aviso: este documento descreve o trabalho de uma **profissão** (o profissional de educação física, com registro no
-CREF). O Boora não é esse profissional, e a Dani também não. O objetivo aqui é dar a base técnica para os protocolos
-que um profissional com CREF vai revisar e assinar (DEC-011). Os limites fixos do Boora ficam **por cima de tudo**:
+CREF). O Toada não é esse profissional, e a Dani também não. O objetivo aqui é dar a base técnica para os protocolos
+que um profissional com CREF vai revisar e assinar (DEC-011). Os limites fixos do Toada ficam **por cima de tudo**:
 progressão máxima de carga, a regra da corrida (nenhum treino mais de 10% mais longo que o maior dos últimos 30 dias),
 os alertas de dor e de dor no peito, e as regras de 14 a 17 anos ([ciencia.md](ciencia.md), "Limites que o app nunca
 ultrapassa"; [motor.md](../fluxo/motor.md), peças 4 e 5).
@@ -61,7 +61,7 @@ Termos usados (explicados uma vez):
 
 ## Resumo
 
-1. **Avaliação:** o profissional começa pela triagem (PAR-Q+, que tem versão brasileira validada), pelo histórico e por testes simples. A triagem do Boora (passo 11 de `entrada.md`) cobre só parte da PAR-Q+.
+1. **Avaliação:** o profissional começa pela triagem (PAR-Q+, que tem versão brasileira validada), pelo histórico e por testes simples. A triagem do Toada (passo 11 de `entrada.md`) cobre só parte da PAR-Q+.
 2. **Começar é o que mais importa.** A nova posição do ACSM (2026, revisão de 137 revisões sistemáticas) diz que o maior ganho vem de começar a treinar, de qualquer forma [confirmado no resumo].
 3. **Hipertrofia:** cerca de **10 ou mais séries por músculo por semana**. **Força:** cargas pesadas (**≥ 80% de 1RM**), 2 a 3 séries por sessão. **Frequência:** cada grande grupo muscular **pelo menos 2 vezes por semana** [confirmado: texto completo do ACSM 2026, Tabela 6].
 4. **Ir até a falha, máquina ou peso livre, e periodização complexa** não mudaram o resultado de forma consistente para o adulto saudável comum (ACSM 2026) [confirmado no resumo].
@@ -84,7 +84,7 @@ Termos usados (explicados uma vez):
 - **Versão brasileira** (Schwartz e col., Frontiers in Cardiovascular Medicine, 26/07/2021): tradução por dois tradutores, retrotradução, aprovação do PAR-Q+ Collaboration; 493 pessoas de 5 a 93 anos responderam duas vezes, com 1 a 2 semanas de intervalo. Consistência interna (alfa de Cronbach) 0,993; reprodutibilidade 0,901 (IC 95% 0,887–0,914) [confirmado].
 - As **7 perguntas gerais** da PAR-Q+ (versão 2025, datada de 01/11/2024) **[confirmado:** [PDF oficial](https://eparmedx.com/wp-content/uploads/2025/01/PARQPlus2025Fillable.pdf), página 1**]**: 1) o médico já disse que tem problema no coração ou pressão alta; 2) dor no peito em repouso, no dia a dia ou no exercício; 3) perda de equilíbrio por tontura ou desmaio nos últimos 12 meses (responder "não" se a tontura veio de respiração acelerada, inclusive no exercício forte); 4) outra doença crônica diagnosticada (além de coração e pressão); 5) remédio prescrito para doença crônica; 6) problema de osso, articulação ou tecido mole, **atual ou nos últimos 12 meses**, que pode piorar com mais atividade (responder "não" se foi no passado e não limita hoje); 7) o médico disse para só fazer atividade com supervisão médica. Um "sim" leva às páginas 2 e 3 (perguntas de seguimento), e não direto ao médico. Todos "não": liberado, com assinatura; a liberação vale **até 12 meses** ou até a saúde mudar; acima de 45 anos sem costume de esforço forte, falar com um profissional antes de esforço forte a máximo; menor de idade assina com o responsável; gestante adia e usa o ePARmed-X+.
 - **Uso da PAR-Q+** ([termos da PAR-Q+ Collaboration](https://eparmedx.com/about/terms-and-conditions/)) [confirmado]: a versão oficial e **sem mudança** é gratuita só para uso individual, clínico, educacional e de pesquisa sem fins comerciais. **Pôr em aplicativo, site ou triagem automática, ou mudar texto, ordem ou caminho das perguntas, exige autorização prévia por escrito**, e pode haver taxa. Versão adaptada não pode ser apresentada como PAR-Q+ oficial.
-- **Histórico** que o profissional costuma pedir: experiência de treino, lesões, objetivo, rotina, sono, dias e tempo disponíveis [não confirmado; prática comum]. O Boora já pede quase tudo ([dados.md](../fluxo/dados.md)).
+- **Histórico** que o profissional costuma pedir: experiência de treino, lesões, objetivo, rotina, sono, dias e tempo disponíveis [não confirmado; prática comum]. O Toada já pede quase tudo ([dados.md](../fluxo/dados.md)).
 - **Testes de campo sem aparelho:**
   - **Repetições até a falha para estimar 1RM** (Epley, Brzycki): boas até ~10 repetições ([ciencia.md](ciencia.md), seção 8) [secundário].
   - **Teste de Cooper** (correr o máximo em 12 min): VO2máx ≈ 22,351 × km − 11,288. Correlação ~0,90 com o laboratório no estudo original (1968, 115 militares) [secundário].
@@ -99,7 +99,7 @@ Termos usados (explicados uma vez):
 - Testes de esforço máximo (Cooper, falha) não devem ser o **primeiro** contato. Um iniciante não sabe o próprio ritmo, e a regra da corrida não tem histórico para conferir.
 - O RIR de um leigo erra bastante. O RIR serve como **freio** (não chegar perto da falha cedo), e não como medida exata.
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 - Propor ao profissional com CREF a **PAR-Q+ brasileira** como triagem (questão 1 para o Jean).
 - Sem teste máximo na primeira semana. Primeira referência de carga = "uma carga que você faria 12 vezes, parando com folga" (RIR 3 ou mais). A `carga_maxima_estimada` só sai de séries de até 10 repetições, como já está em ciencia.md.
@@ -125,7 +125,7 @@ Termos usados (explicados uma vez):
 - Intermediário com objetivo de força: ondulatória (um dia mais pesado, outro mais leve) é fácil de pôr em regra.
 - Corredor com prova: blocos (base, específico, polimento antes da prova). É o modelo natural do `evento_alvo`.
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 - A IA não precisa "inventar" periodização. Três modelos fixos, assinados pelo profissional, bastam: **progressão simples** (padrão), **ondulatória** (força, quem já treina) e **blocos para prova** (corrida e bike).
 - Sem conflito com ciencia.md.
@@ -165,10 +165,10 @@ Termos usados (explicados uma vez):
 | Intermediário | ~6 meses a ~2 anos, progride semana a semana com dificuldade | 3–4 | ~10–15 |
 | Avançado | Anos de treino; progride em meses | 4–5 | ~12–20 |
 
-As definições de nível vêm do ACSM 2009: iniciante = sem experiência ou parado há vários anos; intermediário = **~6 meses** de treino regular; avançado = anos de treino [confirmado no resumo]. O corte de ~2 anos é **opinião**. A `experiencia` do Boora ("começando", "voltando", "já
+As definições de nível vêm do ACSM 2009: iniciante = sem experiência ou parado há vários anos; intermediário = **~6 meses** de treino regular; avançado = anos de treino [confirmado no resumo]. O corte de ~2 anos é **opinião**. A `experiencia` do Toada ("começando", "voltando", "já
 treina") já mapeia quase isso.
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 - O teto de **20 séries por músculo por semana** de ciencia.md continua coerente com as fontes. O ACSM 2026 recomenda "≥ 10" e cita retorno decrescente acima de ~18–20 séries por semana; não é um teto oficial.
 - Como ir até a falha não muda o resultado médio, a Dani **não precisa** pedir falha. Isso combina com a regra de 14 a 17 (sem falha) e reduz risco para adultos. Proposta: alvo **RIR 1–3** para adultos e **RIR 2–4** de 14 a 17.
@@ -190,11 +190,11 @@ treina") já mapeia quase isso.
 
 ### Opinião
 
-- **Dupla progressão** (já é a regra do Boora): faixa 8–12. Fez 12 em todas as séries com RIR ≥ 1 → sobe **um degrau** (~2,5–5%, ou o menor peso disponível) e volta a 8.
+- **Dupla progressão** (já é a regra do Toada): faixa 8–12. Fez 12 em todas as séries com RIR ≥ 1 → sobe **um degrau** (~2,5–5%, ou o menor peso disponível) e volta a 8.
 - **Em casa, sem degrau de carga** (halter fixo, elástico, peso do corpo): progredir por repetições, depois por série, depois por variação mais difícil (flexão inclinada → flexão no chão → pés elevados), depois por tempo de descida (3 s).
 - **Deload por regra fixa**, o que vier primeiro: a cada 6 semanas de treino seguido; ou queda de repetições com a mesma carga em 2 sessões seguidas no mesmo exercício; ou `disposicao`/`sono` ruins por 3+ dias. Forma: mesma carga, **metade das séries**, RIR 3–4, por 1 semana.
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 - Confirma a regra de ciencia.md ("deload a cada 4–8 semanas", que estava sem fonte): agora há fonte (Bell 2023 e 2025), com 4–6 semanas como o mais comum. Proposta: mudar para "a cada 4 a 6 semanas, ou por sinais".
 - A regra de **um degrau por vez** fica como está. De 14 a 17: repetições antes de carga, degraus menores (motor.md).
@@ -226,7 +226,7 @@ treina") já mapeia quase isso.
 - **Ordem dentro do treino:** aquecimento específico (1–2 séries leves do primeiro exercício) → básicos de várias articulações → acessórios → tronco.
 - **Com corrida:** os dias de perna pesada longe do longão e dos tiros (seção 8).
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 - A tabela acima pode virar a regra fixa de divisão (motor.md, peça 5), com o profissional assinando. A IA escolhe os exercícios dentro de cada padrão; a regra fixa garante os 2x por semana e a ordem.
 - O catálogo (`exercicio`) precisa do campo "padrão de movimento" e de "várias articulações ou uma". Hoje tem "músculos, equipamento, como fazer, substitutos" (dados.md). É uma mudança de dado, que entra em `docs/fluxo/` antes (questão 7 para o Jean).
@@ -253,7 +253,7 @@ treina") já mapeia quase isso.
 
 - Em casa, sem carga suficiente, o esforço vem de mais repetições (até 20–30) e de chegar perto do RIR alvo.
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 - A tabela vira os "substitutos" do catálogo por `local_treino` e `equipamentos`. Sem conflito com ciencia.md.
 - Exercício em mesa ou porta (remada invertida, elástico na porta) tem risco de queda: o profissional decide se entra.
@@ -273,7 +273,7 @@ treina") já mapeia quase isso.
   - Rosenblat 2019 (3 estudos na meta-análise): polarizado melhor que treino no limiar no contrarrelógio [confirmado no resumo].
   - Oliveira 2024 (17 estudos, 437 pessoas): polarizado melhor só no VO2 pico, e só em intervenções de menos de 12 semanas; sem vantagem nos outros desempenhos [confirmado no resumo]. Quase todos eram atletas, e não corredores amadores.
 - **Do zero aos 5 km (NHS Couch to 5K):** 9 semanas, 3 vezes por semana, caminhada e corrida alternadas, até 30 min de corrida seguida; um dia de descanso entre as corridas; repetir uma semana quando precisar [confirmado na página do NHS]. Não achei ensaio controlado do plano.
-- **Progressão de volume:** a regra do Boora vem de Frandsen 2025 (um treino > 10% mais longo que o maior dos últimos 30 dias aumentou a lesão; a variação semanal não) ([ciencia.md](ciencia.md), seção 8) [secundário].
+- **Progressão de volume:** a regra do Toada vem de Frandsen 2025 (um treino > 10% mais longo que o maior dos últimos 30 dias aumentou a lesão; a variação semanal não) ([ciencia.md](ciencia.md), seção 8) [secundário].
 - **Bike, zonas por FTP (Coggan):** Z1 < 55%; Z2 56–75%; Z3 76–90%; Z4 91–105%; Z5 106–120%; Z6 121–150%; Z7 > 150%. FTP ≈ 95% da potência média de um teste de 20 min. Outras plataformas cortam as zonas de outro jeito [secundário].
 
 ### Tabela de zonas (opinião, juntando as fontes)
@@ -294,7 +294,7 @@ treina") já mapeia quase isso.
 - **Distribuição padrão:** ~80% do tempo em Z1. Piramidal para amador (mais simples de seguir); polarizado como opção.
 - **Bike:** sem medidor de potência, usar RPE e teste da fala (a maioria das pessoas). FTP só para quem tem potência.
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 - A regra "a maior parte em intensidade leve" (motor.md, peça 5) ganha número: **~80% do tempo leve**.
 - A Dani deve falar em **teste da fala e RPE** primeiro. FC por fórmula só como apoio, com aviso de erro.
@@ -319,7 +319,7 @@ treina") já mapeia quase isso.
 - Em dias diferentes, ou com **pelo menos 3 h** entre os dois (6 h se der).
 - Perna pesada **não** na véspera do longão nem dos tiros. Perna pesada depois de uma corrida leve é aceitável.
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 - Regra fixa nova para o plano: "nenhum treino de perna pesado no dia anterior ao longão ou aos tiros" e "força primeiro na mesma sessão, salvo objetivo de corrida".
 - A jornada da Ana (musculação 3x e corrida) cabe assim: corpo inteiro segunda, quarta e sexta; longão sábado; corrida leve terça ou quinta.
@@ -349,7 +349,7 @@ treina") já mapeia quase isso.
 - **Encaminhar sempre**, sem número e sem treino na região: dor que piora, dor articular aguda, inchaço, dor à noite ou em repouso, dor num ponto do osso, formigamento ou fraqueza, dor depois de queda ou batida, dor que não melhora em ~2 semanas. Dor no peito, desmaio, falta de ar desproporcional: parar e SAMU 192 ([regulacao.md](regulacao.md), seção 6.4).
 - A "regra da dor até 3 de 10 que passa em 24 h", usada por fisioterapeutas para tendão, **não foi conferida** e é decisão clínica: não deve virar regra da Dani.
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 - Confirma a jornada 5 ("senti dor": para o exercício, não sugere carga para a região, registra `lesoes_dores`, indica profissional).
 - O catálogo precisa saber **quais exercícios carregam qual região** (coluna, joelho, ombro, canela) para a regra fixa tirar os certos. Hoje o dado não existe (questão 7).
@@ -369,24 +369,24 @@ treina") já mapeia quase isso.
 
 ### Opinião
 
-- As posições pedem **supervisão qualificada**. O Boora não supervisiona. Então o modo adolescente deve ser **mais conservador** que o que as posições permitem:
+- As posições pedem **supervisão qualificada**. O Toada não supervisiona. Então o modo adolescente deve ser **mais conservador** que o que as posições permitem:
   - técnica antes de carga: 2 a 4 semanas iniciais com peso do corpo, elástico ou carga leve;
   - 1 a 3 séries de 8 a 15 repetições, **RIR 3 ou mais** (sem falha), 2 a 3 dias não seguidos;
   - progressão por repetições primeiro; carga só no menor degrau e não mais que uma vez a cada 2 semanas;
-  - **sem teste máximo** (mais estrito que a AAP; o limite do Boora vence);
+  - **sem teste máximo** (mais estrito que a AAP; o limite do Toada vence);
   - sugerir, com o responsável, uma avaliação de técnica presencial com profissional (escola, clube, academia).
 - Lembrar a meta da idade: 60 min/dia de movimento, não só academia.
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
-- Sem conflito com as regras de 14 a 17 (motor.md): elas já são mais estritas que as posições. O teste de 1RM que a AAP aceita **continua proibido** no Boora.
+- Sem conflito com as regras de 14 a 17 (motor.md): elas já são mais estritas que as posições. O teste de 1RM que a AAP aceita **continua proibido** no Toada.
 - Os números acima (RIR ≥ 3, degrau a cada 2 semanas) são **propostas** para o profissional assinar.
 
 ---
 
 ## Da academia para o app
 
-| O que o profissional faz | O que o Boora pode fazer sozinho, por regra fixa | O que precisa do profissional (CREF) |
+| O que o profissional faz | O que o Toada pode fazer sozinho, por regra fixa | O que precisa do profissional (CREF) |
 | --- | --- | --- |
 | Triagem antes do exercício | Aplicar a PAR-Q+ (ou a lista atual) e bloquear números se houver "sim" | Liberar quem tem "sim"; decidir o seguimento |
 | Histórico e objetivo | Perguntar e guardar (`experiencia`, `objetivo`, `lesoes_dores`) | Interpretar casos fora do padrão |
@@ -412,7 +412,7 @@ treina") já mapeia quase isso.
 2. **Volume:** ciencia.md cita ACSM 2009 e Schoenfeld 2017. O ACSM 2026 substitui o de 2009 e confirma "≥ 10 séries".
 3. **RIR:** ciencia.md marcava Zourdos 2016 como "não pesquisado". Agora há a fonte e os erros típicos.
 4. **Teto de 20 séries:** sem fonte oficial, nem a favor nem contra. Continua opinião.
-5. **Nenhum conflito** com os limites fixos: tudo o que as fontes permitem a mais (teste de 1RM para adolescentes, falha) fica fora do Boora pelos limites.
+5. **Nenhum conflito** com os limites fixos: tudo o que as fontes permitem a mais (teste de 1RM para adolescentes, falha) fica fora do Toada pelos limites.
 
 ---
 
@@ -478,5 +478,5 @@ de tornozelo, tendão de Aquiles, planos de 10 e 21 km com estudo, o "+5–10%" 
 5. **Q-091 Zonas de corrida:** só teste da fala e RPE, ou também FC por fórmula (com aviso de erro)?
 6. **Q-092 Corrida de 14 a 17 anos:** o salto máximo do longão fica em **5%** (proposta) ou outro número?
 7. **Q-093 Catálogo de exercícios:** acrescentar "padrão de movimento" e "região que carrega" ao `exercicio` (mudança em `dados.md`, com DEC)?
-8. **Q-094 Provas:** até onde o Boora vai sozinho: 21 km? Maratona e ultra só com profissional?
+8. **Q-094 Provas:** até onde o Toada vai sozinho: 21 km? Maratona e ultra só com profissional?
 9. **Q-095 Conferência das fontes:** comprar ou pedir o texto completo do ACSM 2026 para conferir as faixas de repetições antes de os números irem para o app?

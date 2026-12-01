@@ -87,16 +87,16 @@ stateDiagram-v2
 | 2 | Assinatura | Os dois planos: R$ 19,90 por mês ou R$ 149,90 por ano (cerca de R$ 12,49 por mês). Escolhe um | 1 |
 | 3 | Assinatura | A forma: Pix ou cartão. Escolhe uma | 1 |
 | 4 | Assinatura | Nome e CPF de quem paga (o Asaas pede o CPF para emitir a cobrança); "Ir para o pagamento" | 2 |
-| 5 | Página de pagamento do Asaas | Pix: o código para copiar ou o QR Code (com a autorização do Pix Automático). Cartão: os dados do cartão, digitados **na página do Asaas**, nunca no Boora | fora do app |
+| 5 | Página de pagamento do Asaas | Pix: o código para copiar ou o QR Code (com a autorização do Pix Automático). Cartão: os dados do cartão, digitados **na página do Asaas**, nunca no Toada | fora do app |
 | 6 | Hoje | Quando o Asaas confirma, a assinatura fica ativa e a IA agradece em uma frase | 0 |
 
-**Total: 5 toques no Boora** (do Hoje), mais o pagamento no Asaas.
+**Total: 5 toques no Toada** (do Hoje), mais o pagamento no Asaas.
 
-**O que o Boora guarda e o que não guarda:**
+**O que o Toada guarda e o que não guarda:**
 - guarda: o plano, o estado, as datas, a forma (Pix ou cartão, sem número), os códigos do cliente e da assinatura no
   Asaas e a lista de pagamentos (data, valor, estado, link do recibo);
 - **não guarda** o número do cartão (só passa pelo Asaas) nem o CPF: o CPF vai ao Asaas para criar o cliente, e o
-  Boora fica só com o código do cliente.
+  Toada fica só com o código do cliente.
 
 ## De 14 a 17 anos: o responsável paga (DEC-024)
 
@@ -131,14 +131,14 @@ stateDiagram-v2
 | 2 | Você | "Assinatura" | 1 |
 | 3 | Assinatura | No fim e separado: "Cancelar assinatura" | 1 |
 | 4 | Cancelar | O que acontece: vale até o fim do período pago (a data); depois, a conta fica pausada; os dados ficam guardados por 90 dias (DEC-033); dá para voltar a assinar. Dentro dos 7 dias da primeira cobrança: a devolução do valor inteiro (CDC, art. 49; DEC-034). Uma pergunta opcional: por que está saindo (uma escolha) | 0 a 1 |
-| 5 | Cancelar | "Cancelar assinatura" (o Boora cancela no Asaas) | 1 |
+| 5 | Cancelar | "Cancelar assinatura" (o Toada cancela no Asaas) | 1 |
 
 **Total: 4 a 5 toques.** Cancelar pela conversa ("quero cancelar") leva direto ao passo 4.
 
 - A IA **não** tenta segurar a pessoa com desconto nem insiste. Ela pode perguntar uma vez o motivo, e só.
 - **Plano anual cancelado depois dos 7 dias:** vale até o fim do ano pago, sem devolução proporcional (DEC-034; o texto
   é tarefa jurídica do Jean, Q-006, DEC-036).
-- **Dentro dos 7 dias:** a devolução é do valor inteiro, pedida em Você › Assinatura ou pela conversa; o Boora pede a
+- **Dentro dos 7 dias:** a devolução é do valor inteiro, pedida em Você › Assinatura ou pela conversa; o Toada pede a
   devolução ao Asaas, e a conta fica pausada.
 - **Excluir a conta** ([jornadas.md](jornadas.md), jornada 9) também cancela a assinatura no Asaas.
 
@@ -146,7 +146,7 @@ stateDiagram-v2
 
 - **Mensal para anual, ou o contrário:** vale a partir do próximo ciclo. Em Você › Assinatura › "Trocar de plano";
   3 toques e a confirmação.
-- **Trocar a forma (Pix ou cartão) ou atualizar o cartão:** abre a página do Asaas para a nova forma; o Boora não vê os
+- **Trocar a forma (Pix ou cartão) ou atualizar o cartão:** abre a página do Asaas para a nova forma; o Toada não vê os
   dados.
 - **Ver os pagamentos:** em Você › Assinatura, a lista com data, valor, estado e o recibo do Asaas.
 

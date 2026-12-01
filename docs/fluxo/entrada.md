@@ -8,7 +8,7 @@ nomes dos dados vêm de [dados.md](dados.md).
 O começo pede **só o mínimo para a Dani montar a primeira semana**, em uns 2 minutos. Tudo o mais é perguntado
 **aos poucos**, nos dias seguintes, quando a pergunta faz sentido (antes de montar o primeiro treino, antes da primeira
 sugestão de comida, antes da primeira dica de sal), ou é **inferido dos registros e confirmado** com a pessoa
-(DEC-062). É assim que o Boora fica completo e simples ao mesmo tempo: o app sabe muito, mas a pessoa nunca preenche
+(DEC-062). É assim que o Toada fica completo e simples ao mesmo tempo: o app sabe muito, mas a pessoa nunca preenche
 um formulário longo.
 
 Três regras:
@@ -29,9 +29,9 @@ novos e só aparecem em certos casos.
 
 | # | O que a pessoa vê | O que ela faz | Dado | Toques |
 | --- | --- | --- | --- | --- |
-| 1 (1) | O que é o Boora, em uma frase, e que leva uns 2 minutos. **O site abre direto aqui:** não há página de venda (DEC-023) | "Começar" | — | 1 |
-| 2 (2) | Data de nascimento. **Menos de 14 anos:** o Boora é a partir de 14, e o app não segue (não guarda nada). **De 14 a 17:** segue no modo adolescente (DEC-012; ver abaixo) | Escreve a data, "Continuar" | `data_nascimento`, `faixa_etaria` | 2 |
-| 3 (3) | O consentimento essencial, em poucas linhas: o Boora usa dados de saúde (corpo, comida, treino) para calcular metas e para a IA conversar; quem recebe os dados (o servidor do Boora e o provedor de IA, a OpenAI, fora do Brasil; DEC-016); a pessoa vê, corrige e apaga tudo; o texto completo a um toque. Uma caixa, **desmarcada**, para essa finalidade só | Marca a caixa, "Continuar" | `consentimentos` (saúde) | 2 |
+| 1 (1) | O que é o Toada, em uma frase, e que leva uns 2 minutos. **O site abre direto aqui:** não há página de venda (DEC-023) | "Começar" | — | 1 |
+| 2 (2) | Data de nascimento. **Menos de 14 anos:** o Toada é a partir de 14, e o app não segue (não guarda nada). **De 14 a 17:** segue no modo adolescente (DEC-012; ver abaixo) | Escreve a data, "Continuar" | `data_nascimento`, `faixa_etaria` | 2 |
+| 3 (3) | O consentimento essencial, em poucas linhas: o Toada usa dados de saúde (corpo, comida, treino) para calcular metas e para a IA conversar; quem recebe os dados (o servidor do Toada e o provedor de IA, a OpenAI, fora do Brasil; DEC-016); a pessoa vê, corrige e apaga tudo; o texto completo a um toque. Uma caixa, **desmarcada**, para essa finalidade só | Marca a caixa, "Continuar" | `consentimentos` (saúde) | 2 |
 | 4 (4) | Como quer ser chamado. O nome fica aqui (DEC-061, Q-104): custa pouco e faz a Dani soar pessoal desde a proposta | Escreve, "Continuar" | `nome` | 2 |
 | 5 (5) | O que quer agora: ser mais saudável, perder gordura (só para 18 ou mais), ganhar massa, melhorar na corrida ou na bike, manter | Escolhe um | `objetivo` | 1 |
 | 6 (6) | O que faz ou quer fazer: musculação, corrida, caminhada, bike (mais de um) | Marca, "Continuar" | `modalidades` | 1 por modalidade marcada, +1 ("Continuar") |
@@ -40,7 +40,7 @@ novos e só aparecem em certos casos.
 | 9 (8) | Quantos dias por semana dá para treinar (de 1 a 7) | Escolhe um | `dias_treino` | 1 |
 | 10 (9) | O corpo: sexo usado nos cálculos (com "prefiro não dizer"), altura, peso (com "não sei agora": as metas esperam, e a IA pergunta o peso no dia seguinte, DEC-027) | Escolhe, escreve dois números, "Continuar" | `sexo_calculo`, `altura`, `peso` | 4 |
 | 11 (10) | Fora do treino, o dia é: mais sentado, mais em pé, trabalho braçal | Escolhe um | `rotina_trabalho` | 1 |
-| 12 (11, muda) | **Triagem:** a lista própria do Boora (DEC-061; ver "A triagem própria" abaixo). Se `sexo_calculo` for feminino ou "prefiro não dizer", também: grávida, amamentando ou no pós-parto | "Nenhuma destas" ou marca as que valem e "Continuar" | `triagem_seguranca`, `gestacao` | 1 (nenhuma) ou 3 |
+| 12 (11, muda) | **Triagem:** a lista própria do Toada (DEC-061; ver "A triagem própria" abaixo). Se `sexo_calculo` for feminino ou "prefiro não dizer", também: grávida, amamentando ou no pós-parto | "Nenhuma destas" ou marca as que valem e "Continuar" | `triagem_seguranca`, `gestacao` | 1 (nenhuma) ou 3 |
 | 13 (novo) | **Antes do déficit** (DEC-061, Q-096 e Q-097), **só para quem escolheu "perder gordura"** no passo 5: três perguntas sim ou não, cada uma com "Prefiro não dizer" (ver "Antes do déficit" abaixo) | "Nenhuma destas" ou responde as três e "Continuar" | `condicoes_saude`, `medicamentos_relevantes`, `historico_ta` | 1 (nenhuma) ou 4 (0 sem "perder gordura") |
 | 14 (12) | A proposta inicial, **calculada no próprio aparelho**: quanto a pessoa gasta por dia (estimado, e de onde veio), as metas do dia (calorias, proteína, água), a primeira semana de treino (um modelo pronto, escolhido pelas modalidades, pela experiência em cada uma, pelo maior treino recente, pelo local e pelos dias, sem IA) e o que a Dani vai perguntar nos próximos dias | "Gostei, vamos" (ou mudar qualquer número) | metas e plano inicial (ver [motor.md](motor.md)) | 1 |
 | 15 (13) | Para guardar: o e-mail (ou, na entrega 5, "Entrar com Apple" ou "Entrar com Google", que trocam os passos 15 e 16 por 1 toque, DEC-027) | Escreve, "Mandar código" | `email` | 2 |
@@ -96,7 +96,7 @@ Tempo: cerca de 2 minutos no caminho mais curto e **cerca de 2 minutos e meio** 
 
 ### A triagem própria (passo 12, DEC-061)
 
-A triagem é a **lista própria do Boora**. Ela **não se chama PAR-Q+**: os termos da PAR-Q+ Collaboration pedem
+A triagem é a **lista própria do Toada**. Ela **não se chama PAR-Q+**: os termos da PAR-Q+ Collaboration pedem
 autorização prévia por escrito para usar o questionário num aplicativo ou numa triagem automática
 ([treino-profissional.md](../pesquisa/treino-profissional.md), conferência). Pedir essa licença é tarefa do Jean
 (Q-152); com ela, a triagem passa para a PAR-Q+ brasileira completa.
@@ -222,7 +222,7 @@ Regras:
 | Quando a pessoa acrescenta musculação, corrida ou bike depois do começo (Você › Como você treina, V5) | A experiência nessa modalidade; para corrida e bike, o maior treino recente; para musculação, onde treina (DEC-061) | `experiencia`, `maior_treino_recente`, `local_treino` |
 | Quando a pessoa muda o objetivo para "perder gordura" (V3) | As três perguntas do passo "Antes do déficit" (DEC-061) | `condicoes_saude`, `medicamentos_relevantes`, `historico_ta` |
 | Antes da primeira foto de refeição | Se autoriza mandar a foto à IA para estimar a refeição (quem recebe e em que país; a foto é apagada depois) | `consentimentos` (fotos) |
-| Antes de ligar os avisos | Se autoriza o Boora a mandar mensagens fora do app, por qual canal e em que horários | `consentimentos` (avisos), `canal_aviso` |
+| Antes de ligar os avisos | Se autoriza o Toada a mandar mensagens fora do app, por qual canal e em que horários | `consentimentos` (avisos), `canal_aviso` |
 | Antes de conectar um relógio (Polar ou Zepp, um de cada vez) | O consentimento do relógio (DEC-086): todos os dados que entram, para quê, a fonte, a OpenAI como destino e o que acontece ao desconectar. Um botão só, "Autorizo e conectar a Polar". De 14 a 17, o adolescente autoriza sozinho (DEC-083) | `consentimentos` (cada relógio), `conexao_relogio` |
 | Antes do primeiro exame enviado (por iniciativa da pessoa, 18 ou mais) | O consentimento próprio dos exames: o que é lido, o que vai à IA (só as linhas dos resultados), que o arquivo é apagado depois da confirmação e o que fica guardado (DEC-065). De 14 a 17, só o responsável envia | `consentimentos` (exames) |
 | Antes da primeira bioimpedância importada (18 ou mais) | Se autoriza mandar a foto do relatório à IA para ler os números (a foto é apagada depois) (DEC-066) | `consentimentos` (fotos à IA) |

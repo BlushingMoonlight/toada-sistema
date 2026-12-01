@@ -5,7 +5,7 @@ está **o que** existe e **onde**, não **como** aparece. Os nomes dos dados vê
 design escolhida é o **Painel do dia, com o tom do Treinador silencioso** (DEC-006): o Início é o Hoje e a conversa fica
 a 1 toque (DEC-007). O jeito de mostrar é da Fase 2.
 
-**A árvore é completa (DEC-010):** tudo o que o Boora faz está aqui. O que não entra na primeira entrega está desenhado
+**A árvore é completa (DEC-010):** tudo o que o Toada faz está aqui. O que não entra na primeira entrega está desenhado
 do mesmo jeito e marcado na seção "Ordem de implementação", no fim.
 
 **A frente profissional (20/11/2026):** entram as telas novas "Por que este número" (PQ), Ideias de refeição do dia
@@ -168,14 +168,14 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 
 ### Por que este número (PQ) — tela de passo, +1 toque a partir do número (DEC-063)
 
-- **Para que serve:** responder "de onde veio isso?" para qualquer número do Boora: uma meta, o gasto estimado, a
+- **Para que serve:** responder "de onde veio isso?" para qualquer número do Toada: uma meta, o gasto estimado, a
   tendência do peso, uma carga sugerida, uma zona de corrida, a carga da semana.
 - **Ação principal:** "Entendi" (volta para a tela de onde veio).
 - **O que mostra, nesta ordem:**
   1. o número e a conta em palavras ("seu gasto estimado, menos o que o ritmo escolhido pede");
   2. os dados usados, cada um com a data ("peso pela tendência de 12/11", "3 treinos por semana");
   3. de onde vem a regra: o protocolo, com o id e a versão, quando há um aprovado (DEC-051, DEC-053), ou "regra fixa
-     do Boora" quando não há; se um limite fixo cortou o número, diz qual ("o piso de calorias");
+     do Toada" quando não há; se um limite fixo cortou o número, diz qual ("o piso de calorias");
   4. a última mudança (`historico_metas`): quando, de quanto e por quê.
 - **Dados:** `meta_*`, `gasto_estimado`, `historico_metas`, `protocolo_usado`, `peso_tendencia`, `plano_*`.
 - **Vai para:** de volta à tela de origem; "Falar com a Dani" leva a conversa já com o número.
@@ -334,7 +334,7 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 #### Corrida, caminhada ou bike de hoje (T5) — 1 ou 2 toques
 
 - **Para que serve:** saber o que fazer e se preparar.
-- **Ação principal:** "Registrar como foi" (depois da atividade). O Boora não grava o percurso: a pessoa usa o
+- **Ação principal:** "Registrar como foi" (depois da atividade). O Toada não grava o percurso: a pessoa usa o
   relógio ou o celular, e registra aqui; com a Polar ou a Zepp conectada, o treino chega importado (DEC-075; o encaixe
   está em [integracoes-relogios.md](../pesquisa/integracoes-relogios.md)).
 - **O que mostra:** o que fazer (tipo, distância ou tempo, ritmo ou intensidade); o preparo do dia: água antes,
@@ -358,7 +358,7 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 
 #### Histórico (T7), Exercício (T8) e Plano da semana (T9) — 2 toques
 
-- **Histórico:** todas as sessões e atividades, da mais nova para a mais antiga, cada uma com a fonte (Boora, Polar,
+- **Histórico:** todas as sessões e atividades, da mais nova para a mais antiga, cada uma com a fonte (Toada, Polar,
   Zepp). Ação principal: abrir uma; um treino que veio do relógio abre a análise (T11).
 - **Exercício:** como fazer, os músculos, o padrão de movimento e a região que carrega (DEC-059), o histórico de
   cargas e o recorde. Ação principal: "Ver como fazer".
@@ -393,9 +393,9 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
   3. **o que explica**, quando houver: o sono das noites antes, a VFC e a FC de repouso contra o normal, a carga da
      semana, o calor;
   4. os números da sessão: distância, tempo, ritmo ou velocidade, subida, FC média e máxima, tempo em cada zona (as da
-     fala ao lado das do relógio, DEC-059), cadência e passada; as voltas, num intervalado; a carga da sessão do Boora
+     fala ao lado das do relógio, DEC-059), cadência e passada; as voltas, num intervalado; a carga da sessão do Toada
      e a do relógio;
-  5. o gasto com os dois números, cada um com a fonte ("610 kcal · Boora", "680 kcal · Polar", DEC-081).
+  5. o gasto com os dois números, cada um com a fonte ("610 kcal · Toada", "680 kcal · Polar", DEC-081).
 - Cada número abre PQ, com "Fonte: Polar" (DEC-085). O dado fraco leva "medido pelo relógio, com margem de erro".
 - **Dados:** `treino_importado`, `amostras_treino`, `analise_sessao`, `gasto_atividade_*`, `carga_sessao`,
   `carga_relogio`, `noite_relogio`, `vfc_noite`, `fc_repouso`, `clima_dia`.
@@ -430,7 +430,7 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
   relógio (DEC-088):** a evolução da corrida e da bike pelas sessões parecidas: a FC no mesmo ritmo, a cadência e a
   passada, a potência na bike, o Running Index e o VO2 máx do relógio (só a tendência de 4 semanas); a oscilação
   vertical e o tempo de contato, quando existirem, como tendência com margem de erro. A carga do relógio aparece ao
-  lado da do Boora, que é a que vale. Cada número com a fonte. **Sem relógio:** o que já existia (ritmo e esforço).
+  lado da do Toada, que é a que vale. Cada número com a fonte. **Sem relógio:** o que já existia (ritmo e esforço).
 - **Resumos da semana:** todos os resumos, da semana mais nova para a mais antiga. Ação principal: abrir um resumo.
 
 #### Medidas do corpo (E6) — 2 toques (DEC-066)
@@ -552,7 +552,7 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 
 ### Você (V) — 1 toque
 
-- **Para que serve:** ver e mudar tudo o que o Boora sabe e como ele se comporta.
+- **Para que serve:** ver e mudar tudo o que o Toada sabe e como ele se comporta.
 - **Ação principal:** nenhuma ação única; é um índice. Cada linha mostra o estado ("3 restrições", "Avisos: até 2 por
   dia").
 - **O que mostra, nesta ordem:** Corpo; Objetivos; Comida; Treino; Saúde e segurança; O que a Dani sabe; Avisos;
@@ -569,7 +569,7 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 | O que a Dani sabe (V7) | "Apagar" (em cada item) | a `memoria`, item por item, com a data; apagar um item ou tudo | 2 |
 | Avisos (V8) | "Salvar" | `canal_aviso`, `limite_avisos`, horários de silêncio (de `horario_dormir` a `horario_acordar`; das 21h às 8h até a pessoa confirmar os horários, DEC-062), quais tipos de aviso receber | 2 |
 | Apps conectados (V9) | "Conectar a Polar" (ou a Zepp, a que não estiver conectada) | Polar e Zepp, cada uma com o estado (conectada, a conexão venceu, desconectada) e a última vez que mandou dados; abrir uma conectada vai a V9b (DEC-075, DEC-084) | 2 |
-| Conectar um relógio (V9a), tela de passo | "Autorizo e conectar a Polar" | o consentimento (DEC-086): todos os dados que entram, para quê, a fonte e a OpenAI como destino; "Agora não". O botão leva à conta da Polar (fora do Boora: entrar e aceitar) e volta a V9 com "Polar conectada". De 14 a 17, o adolescente conecta sozinho (DEC-083) | 3 (+ os toques no site da Polar) |
+| Conectar um relógio (V9a), tela de passo | "Autorizo e conectar a Polar" | o consentimento (DEC-086): todos os dados que entram, para quê, a fonte e a OpenAI como destino; "Agora não". O botão leva à conta da Polar (fora do Toada: entrar e aceitar) e volta a V9 com "Polar conectada". De 14 a 17, o adolescente conecta sozinho (DEC-083) | 3 (+ os toques no site da Polar) |
 | Um relógio conectado (V9b) | nenhuma (é leitura) | o que chega e desde quando, a versão do consentimento, a última sincronização; no fim e separado, "Desconectar", com a escolha entre manter ou apagar os dados que vieram dele (DEC-086) | 3 (desconectar: 5; 6 para apagar os dados, com a confirmação de nível 2) |
 | Aparência (V14) | "Salvar" (salva ao escolher) | o tema: "Como o aparelho" (padrão), "Claro" ou "Escuro" (DEC-044) | 2 |
 | Privacidade e dados (V10) | "Baixar meus dados" | os `consentimentos` (e retirar cada um, inclusive o dos exames), o que é guardado e onde; no fim e separado, "Excluir conta" | 2 |
@@ -668,7 +668,7 @@ O responsável entra pelo convite (código no e-mail) e vê só o que é dele.
 | Registrar refeição por código | Toda semana | 3 (4 se mudar a porção) |
 | Registrar corrida ou pedal | Dia de treino | 3 a 5 (com digitação); com relógio, 0 (chega sozinho) |
 | Ver a análise de um treino do relógio (T11) | Dia de treino | 1 pelo Hoje (2 com o esforço) |
-| Conectar um relógio (V9a) | Uma vez | 4 no Boora (Você, Apps conectados, Conectar, Autorizo) + os do site da Polar |
+| Conectar um relógio (V9a) | Uma vez | 4 no Toada (Você, Apps conectados, Conectar, Autorizo) + os do site da Polar |
 | Desconectar um relógio (V9b) | Raro | 5 (6 para apagar os dados) |
 | Registrar peso | Toda semana | 2 a 3 |
 | Ver a evolução da semana | Toda semana | 1 |

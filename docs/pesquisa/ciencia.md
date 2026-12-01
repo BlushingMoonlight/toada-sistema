@@ -1,4 +1,4 @@
-# Boora: a ciência por trás dos números
+# Toada: a ciência por trás dos números
 
 Consultado em 19/11/2026.
 
@@ -42,7 +42,7 @@ visto pela busca, não o texto completo.
   - Valores do Compendium 2024 por código (site sem tabela na busca); Katch-McArdle; multiplicadores 1,2–1,9;
     ACSM 2007 (400–800 mL/h e sódio): o resumo oficial não traz os números.
 
-Aviso: o Boora não é nutricionista nem profissional de educação física. Todo número abaixo marcado como **Estimativa** é aproximação para pessoas saudáveis. Não serve para diagnóstico.
+Aviso: o Toada não é nutricionista nem profissional de educação física. Todo número abaixo marcado como **Estimativa** é aproximação para pessoas saudáveis. Não serve para diagnóstico.
 
 Como esta pesquisa foi feita: usei buscas na web com resumos das fontes. A leitura direta das páginas foi bloqueada pela rede desta sessão (pacompendium.com e pmc.ncbi.nlm.nih.gov não abriram). Por isso cada número tem uma marca:
 

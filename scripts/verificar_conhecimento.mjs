@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Boora — verificar_conhecimento.mjs (DEC-051, DEC-052, DEC-058).
+// Toada — verificar_conhecimento.mjs (DEC-051, DEC-052, DEC-058).
 // Confere a base técnica em conhecimento/: os protocolos (Markdown com cabeçalho) e o catálogo de exercícios.
 // Sai com código 1 se achar um erro. Não precisa de nada instalado além do Node 18 ou mais.
 //
-// Como rodar (na raiz do boora-sistema):
+// Como rodar (na raiz do toada-sistema):
 //   node scripts/verificar_conhecimento.mjs
 //
 // O que confere:

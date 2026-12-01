@@ -1,4 +1,4 @@
-# Boora: as medidas do corpo
+# Toada: as medidas do corpo
 
 Consultado em 19/11/2026.
 
@@ -29,7 +29,7 @@ Diretrizes da ABESO de 2016. Não abriram: apps.dtic.mil (403), esd.whs.mil (DoD
   de Hodgdon e Beckett (DTIC e o site do DoD bloqueados); artigo original de Petroski (tese, não achada aberta); dose
   do DEXA; resoluções do CFN e do CONFEF.
 
-Aviso: o Boora não é nutricionista nem profissional de educação física. Este documento descreve **como as medidas do
+Aviso: o Toada não é nutricionista nem profissional de educação física. Este documento descreve **como as medidas do
 corpo são feitas e o que elas informam**, para servir de base à nova seção de medidas corporais e a protocolos que um
 profissional (CRN ou CREF) vai revisar e assinar no "Modo profissional". Nada aqui passa por cima dos limites fixos de
 [ciencia.md](ciencia.md) ("Limites que o app nunca ultrapassa") nem das regras de 14 a 17 anos (DEC-012). Esses
@@ -136,7 +136,7 @@ manda a regra da sessão). Por isso, como em [ciencia.md](ciencia.md), cada núm
   do NICE foi feita com o ponto médio. Usar a faixa do NICE com a cintura no umbigo mistura métodos. O umbigo
   costuma dar um número maior em quem tem barriga [não confirmado].
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 `cintura` passa a ser o ponto médio (OMS e NICE), para valer a faixa da cintura pela altura. O umbigo vira uma medida
 própria (`abdomen`), opcional. Cada medida guarda o ponto usado, para nunca comparar pontos diferentes. Decisão do
@@ -186,7 +186,7 @@ Jean (Q-130).
 repetir dentro de cerca de 1 a 2 cm; o profissional treinado erra menos, perto de 1% da medida (cerca de 1 cm numa
 cintura de 90 cm) [secundário: é a meta da ISAK para os níveis 2 e 3]. O pescoço é o mais difícil de medir sozinho.
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 A seção de medidas mostra o guia curto antes da primeira medida, uma vez, e o ponto de cada medida em uma frase
 quando ela é feita. O app pede duas leituras e guarda a média. Cada medida guarda o ponto, o lado e a hora.
@@ -245,7 +245,7 @@ quando ela é feita. O app pede duas leituras e guarda a média. Cada medida gua
 - **Baixo:** pescoço (difícil sozinho, só serve à Marinha), tórax (muda com a respiração), braço relaxado,
   antebraço, coxa e panturrilha (mudam pouco), e o % da Marinha como número de um dia. Detalhe na tabela "Cada medida".
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 A cintura é a única medida que a Dani sugere. A cintura pela altura aparece com a faixa e o aviso (já decidido). As
 outras ficam na seção de medidas, para quem quer. A Marinha continua, sempre marcada como estimativa e com a faixa;
@@ -290,7 +290,7 @@ quem treina força para ganhar massa ganha a sugestão de medir o braço contra�
 - A leitura pela foto funciona como a do prato: a IA **lê** os campos; a pessoa **confirma** cada número antes de
   guardar. A IA não interpreta o relatório. "Idade metabólica", "tipo físico" e "escore" não se guardam.
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 `gordura_informada` ganha a série por aparelho e os campos lidos (data, aparelho, % de gordura, massa de gordura,
 massa muscular, água). A foto do relatório é apagada depois da confirmação, como a do prato (DEC-029). A Dani lembra
@@ -339,7 +339,7 @@ Decisões do Jean (Q-134, Q-135).
 - **No Modo profissional**, o profissional pode registrar as dobras uma por uma e escolher a equação. A soma das
   dobras, sem converter em %, já serve para acompanhar a mesma pessoa com o mesmo avaliador.
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 Fora do Modo profissional: só o número, a data, o tipo e (se a pessoa quiser) o protocolo. No Modo profissional: as
 dobras e a equação, com o avaliador identificado. Decisão do Jean (Q-136).
@@ -371,7 +371,7 @@ dobras e a equação, com o avaliador identificado. Decisão do Jean (Q-136).
 mudanças menores que o erro (cerca de 1 a 2 cm na fita feita pela pessoa; 1 a 2 pontos na bioimpedância [não
 confirmado como corte]); o % de gordura com casas decimais; "idade metabólica", "escore", "tipo físico".
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 A Dani só diz "mudou" quando a tendência passa do erro esperado; abaixo disso, diz "ficou igual". Os números saem
 arredondados (cintura em cm inteiro ou meio; gordura em ponto inteiro com a faixa). Decisão do corte: Jean (Q-133).
@@ -388,7 +388,7 @@ arredondados (cintura em cm inteiro ou meio; gordura em ponto inteiro com a faix
   ([PMC, fotografia clínica](https://pmc.ncbi.nlm.nih.gov/articles/PMC9138934); [protocolo de estudo clínico](https://cdn.clinicaltrials.gov/large-docs/28/NCT02748928/Prot_SAP_000.pdf))
 - A foto mostra **forma, proporção e definição**, o que a fita não mostra.
 - Modelos treinados contra DEXA estimam a gordura pela foto com erro de cerca de 2 pontos; uma IA genérica olhando a
-  foto não tem validação ([ciencia.md](ciencia.md), seção 9). O Boora já decidiu: gordura por foto, não (DEC-029).
+  foto não tem validação ([ciencia.md](ciencia.md), seção 9). O Toada já decidiu: gordura por foto, não (DEC-029).
 - **Riscos:** uma revisão sistemática de 2025 achou mais sintomas de transtorno alimentar em jovens adultos que usam
   apps de dieta e de treino, e mais em quem usa com mais frequência; o estudo é de associação, sem causa
   [secundário]. ([Body Image 2025, PubMed 39671845](https://pubmed.ncbi.nlm.nih.gov/39671845/)) Olhar fotos do
@@ -408,7 +408,7 @@ arredondados (cintura em cm inteiro ou meio; gordura em ponto inteiro com a faix
 - Com `alerta_seguranca` de transtorno alimentar, a seção de fotos fica fechada, como os números de peso e de cintura
   ([informacoes-uteis.md](informacoes-uteis.md)). Nada de lembrete para fotografar (DEC-029).
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 A foto do corpo fica só no aparelho ou cifrada, sem IA, sem metadados, sem lembrete; com o guia de padronização na
 primeira vez e a comparação lado a lado só quando a pessoa pede. Os textos jurídicos do consentimento são tarefa do
@@ -441,7 +441,7 @@ Jean (DEC-036). Decisão do Jean (Q-137).
 - O IMC por idade **não é mostrado** ao adolescente. Pode servir só como sinal interno de segurança (magreza abaixo de
   −2 desvios), que pausa e indica o pediatra ou hebiatra, como o IMC abaixo de 18,5 em adultos ([regulacao.md](regulacao.md)).
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 De 14 a 17, a seção de medidas mostra só a altura, e o motivo ("para acompanhar o seu crescimento"). Aos 18, o app
 explica o que se abre. Decisões do Jean (Q-139, Q-140).
@@ -481,7 +481,7 @@ Cada medida guarda data e hora, ponto, lado, as leituras e a média (opção: um
 
 ## Do consultório para o app
 
-| O que o profissional faz | O que o Boora faz sozinho (regra fixa e segura) | O que fica para o profissional ou o Modo profissional |
+| O que o profissional faz | O que o Toada faz sozinho (regra fixa e segura) | O que fica para o profissional ou o Modo profissional |
 | --- | --- | --- |
 | Marca os pontos nos ossos e mede com fita calibrada | Guia de pontos fáceis (umbigo, costela, osso do quadril); pede duas leituras e guarda a média | Pontos ISAK completos, com marcação; perfil de 39 pontos |
 | Mede duas ou três vezes e calcula o erro técnico | Pede a segunda leitura; a terceira se diferirem mais de 1 cm | ETM do avaliador; credenciamento ISAK |

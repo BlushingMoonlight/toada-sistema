@@ -1,4 +1,4 @@
-# Concorrentes do Boora
+# Concorrentes do Toada
 
 Consultado em 19/11/2026
 
@@ -10,7 +10,7 @@ Consultado em 19/11/2026
 - **Fato:** Os coaches com IA das grandes marcas dependem de relógio ou anel e cobram em dólar (WHOOP, Oura, Google Health). O Workout Buddy da Apple não fala português ([MacMagazine](https://macmagazine.com.br/post/2025/12/11/o-que-e-e-como-usar-o-workout-buddy-iphone-e-apple-watch/)).
 - **Fato:** O Brasil é o 2º maior mercado do Strava ([Canaltech](https://canaltech.com.br/apps/apps-populares-no-brasil-que-gringo-nao-gosta/)). Corrida e bike já têm dono forte aqui.
 - **Opinião:** Os apps brasileiros são fracos em IA. Tecnonutri virou programa caro da Vitat. Dieta e Saúde fechou. Smart Fit Coach usa professor humano.
-- **Opinião:** O espaço do Boora é ser o "personal no bolso" que conecta o dia todo, não mais um contador de calorias.
+- **Opinião:** O espaço do Toada é ser o "personal no bolso" que conecta o dia todo, não mais um contador de calorias.
 
 ## Como li as fontes
 
@@ -155,12 +155,12 @@ Divididas por grupo para caber no iPad. Preços consultados em 19/11/2026.
 - **Fato:** Ainda não é artigo revisado por pares; é apresentação em congresso ([Healio](https://www.healio.com/news/primary-care/20260804/ai-photobased-calorietracking-tools-underestimate-them-by-33)).
 - **Fato:** O MacroFactor recomenda pôr o punho ou uma balança na foto para ajudar no tamanho da porção ([MacroFactor](https://help.macrofactorapp.com/en/articles/258-ai-food-logging)).
 - **Cuidado:** Um "estudo de seis apps" com erro de 1,1% ([Dietary Assessment Initiative](https://dietaryassessmentinitiative.org/publications/six-app-validation-study-2026/)) e uma "revisão" com ±1,3% para o Welling ([site](https://www.nutrition-research-journal.com/articles/ai-vision-food-recognition-2026)) não puderam ser verificados. Parecem marketing. Não use.
-- **Opinião:** Foto serve para registrar rápido e manter o hábito. Não serve como número exato. O Boora deve perguntar o que a foto não vê ("teve óleo? molho? quantas colheres?") e somar uma margem para gordura escondida.
+- **Opinião:** Foto serve para registrar rápido e manter o hábito. Não serve como número exato. O Toada deve perguntar o que a foto não vê ("teve óleo? molho? quantas colheres?") e somar uma margem para gordura escondida.
 - **Opinião:** Prato brasileiro (arroz, feijão, farofa, carne com molho) é misturado. Esse é justamente o caso mais difícil para a foto.
 
 ---
 
-## O espaço que sobra para o Boora
+## O espaço que sobra para o Toada
 
 - **Opinião:** Ninguém junta treino + comida + água/sal num só personal. MacroFactor chega perto, mas é técnico e em inglês. Strava cobre treino, não comida. MyFitnessPal e Cal AI cobrem comida, não treino.
 - **Opinião:** Ninguém ajusta o dia inteiro pelo treino. "Hoje tem corrida: mais 500 ml de água e uma pitada de sal antes" não aparece em nenhum app analisado.

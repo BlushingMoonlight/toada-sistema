@@ -174,7 +174,7 @@ Consultado em 19/11/2026
 - O Código de Design Adequado à Idade do Reino Unido (ICO) vale para menores de 18 e proíbe "nudges" que levem a dar mais dados ou desligar proteções; o rascunho de 2019 também mirava recursos de engajamento com recompensa ([ICO, PDF](https://ico.org.uk/media/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/age-appropriate-design-a-code-of-practice-for-online-services-2-1.pdf), [TechCrunch](https://techcrunch.com/2020/01/22/uk-watchdog-sets-out-age-appropriate-design-code-for-online-services-to-keep-kids-privacy-safe)).
 - Médicos citados desaconselham contagem de calorias por crianças; não há norma de design formal para apps de adolescentes ([Michigan Medicine](https://www.michiganmedicine.org/health-lab/should-tweens-use-health-apps), [Banner Health](https://bannerhealth.com/healthcareblog/teach-me/are-weight-loss-apps-for-kids-safe)).
 - Smart Fit tem aba Social com desafios entre alunos ([CNN Brasil](https://www.cnnbrasil.com.br/branded-content/lifestyle/aplicativo-aposta-em-interacao-para-estimular-rotina-de-treinos/)).
-- A regra local do Boora (DEC-012, ECA Digital) já está no `CLAUDE.md` do projeto.
+- A regra local do Toada (DEC-012, ECA Digital) já está no `CLAUDE.md` do projeto.
 
 **Opinião**
 
@@ -340,10 +340,10 @@ Risco (opinião): terracota fica perto do vermelho; pode soar como alerta. Densi
 > registro da pesquisa.
 
 1. Qual das três direções: A, B ou C? Ou uma mistura (A com o calor de C)? As três estão aplicadas ao Hoje da Ana em
-   `boora/prototipo/direcoes/` e nas capturas de `docs/design/capturas/direcoes/` (Q-072).
-2. O Boora abre no tema do aparelho (claro ou escuro), ou tem um tema padrão? (Q-076)
+   `toada/prototipo/direcoes/` e nas capturas de `docs/design/capturas/direcoes/` (Q-072).
+2. O Toada abre no tema do aparelho (claro ou escuro), ou tem um tema padrão? (Q-076)
 3. Você aceita **não usar vermelho** para comida, peso e treino, deixando-o só para erro e sinal de risco? (Q-077)
 4. ~~No modo adolescente, o gráfico de peso some do "Hoje"?~~ Já respondida pelo fluxo: o Hoje não mostra o peso
    (`docs/fluxo/arvore.md`); de 14 a 17, o peso fica só em "Peso e medidas" e nunca no resumo da semana (DEC-012).
 5. Ícones: Phosphor (mais amigável, vários pesos) ou Lucide (mais neutro)? (Q-078)
-6. Existe alguma cor ou fonte da marca Boora já escolhida (logo, nome) que essas direções precisam respeitar? (Q-079)
+6. Existe alguma cor ou fonte da marca Toada já escolhida (logo, nome) que essas direções precisam respeitar? (Q-079)

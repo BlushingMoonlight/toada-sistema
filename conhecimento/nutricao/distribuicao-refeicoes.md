@@ -56,7 +56,7 @@ exercicios:
 - De **3 a 6** ocasiões no dia; sem informação, **4** (café da manhã, almoço, lanche, jantar) [proposta]. A ISSN
   sugere refeições a cada 3 a 4 horas [confirmado no resumo]; o total do dia pesa mais que o horário para quem treina
   até 1 hora (`nutricao-profissional.md`, seção 4 [opinião]).
-- Jejum intermitente não supera a mesma restrição feita no dia todo (ISSN 2017 [confirmado no resumo]). O Boora não
+- Jejum intermitente não supera a mesma restrição feita no dia todo (ISSN 2017 [confirmado no resumo]). O Toada não
   propõe jejum nem pular refeição. Se a pessoa já come assim, ele reparte nas refeições que ela faz.
 
 ### 2. Como a meta do dia se reparte

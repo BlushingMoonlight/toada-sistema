@@ -1,4 +1,4 @@
-# Avaliação e perguntas: o que o Boora pergunta, quando, e o que dá para inferir
+# Avaliação e perguntas: o que o Toada pergunta, quando, e o que dá para inferir
 
 Consultado em 19/11/2026.
 
@@ -27,7 +27,7 @@ Correções:
   https://pubmed.ncbi.nlm.nih.gov/34542869/). **Muda a leitura da proposta:** o RIR não precisa esperar a pessoa
   "virar treinada" para ser usado, mas o motor deve contar com cerca de 1 repetição de erro em qualquer nível.
 - **MacroFactor:** gasto inicial pela fórmula de Cunningham → por **equações próprias** de repouso e fatores próprios de
-  atividade (https://macrofactor.com/macrofactors-algorithms-and-core-philosophy/). Não muda proposta do Boora.
+  atividade (https://macrofactor.com/macrofactors-algorithms-and-core-philosophy/). Não muda proposta do Toada.
 - **NHANES (2017):** "54,2% dos adultos" → "54,2% dos adultos **com 40 anos ou mais**"
   (https://pubmed.ncbi.nlm.nih.gov/28557860/). Não muda proposta.
 - **Rhea (2003):** a intensidade de 60% e 80% de 1RM não vem de comentário; está no resumo do próprio artigo. O número
@@ -64,7 +64,7 @@ nutrição, autodeclaração de peso e altura, retenção e formulários (fora d
 10. Os apps fortes perguntam pouco no começo e aprendem com o uso (MacroFactor, Fitbod, Strava, Runna). Os de funil
     longo (Noom, Juggernaut AI) usam o formulário para criar compromisso, com risco de abandono. Não achei estudo
     revisado por pares que diga quantas perguntas é o ideal.
-11. Opinião: o começo atual do Boora está perto do certo. As lacunas mais sérias são de **segurança antes do déficit**
+11. Opinião: o começo atual do Toada está perto do certo. As lacunas mais sérias são de **segurança antes do déficit**
     (condições de saúde, remédio para emagrecer e sinais de transtorno alimentar ainda não são perguntados antes da
     primeira meta de perda) e de **encaixe da primeira semana** (local de treino e tempo por treino).
 12. Opinião: vários itens do calendário "aos poucos" podem virar inferência com confirmação ("vi que você almoça por
@@ -108,9 +108,9 @@ Opinião, montada a partir dos materiais acima e da prática comum; **não achei
 
 ### Opinião
 
-- Os itens 3, 4 e 7 são os que o nutricionista **não pula**. No Boora, 3 e 4 viram triagem e "antes do uso"; 7 pode
+- Os itens 3, 4 e 7 são os que o nutricionista **não pula**. No Toada, 3 e 4 viram triagem e "antes do uso"; 7 pode
   ser, em boa parte, aprendido dos registros.
-- O recordatório de 24 horas no começo seria caro para a pessoa e pouco útil: o registro diário do Boora faz o mesmo
+- O recordatório de 24 horas no começo seria caro para a pessoa e pouco útil: o registro diário do Toada faz o mesmo
   papel com mais dias.
 
 ## 2. A anamnese do profissional de educação física
@@ -160,7 +160,7 @@ Opinião, montada a partir dos materiais acima e da prática comum; **não achei
 
 - O EF muda o plano principalmente com 4, 5, 6 e 2. O teste físico do item 9 vira, no app, as primeiras sessões
   registradas: elas mostram a carga real sem teste de carga máxima (que de 14 a 17 anos nem existe).
-- A pergunta "já se exercita" do ACSM é quase a `experiencia` do Boora. Ela muda a triagem: quem já treina e não tem
+- A pergunta "já se exercita" do ACSM é quase a `experiencia` do Toada. Ela muda a triagem: quem já treina e não tem
   sintoma pode seguir; quem não treina e tem doença conhecida deve ter liberação.
 
 ## 3. O que mais muda o resultado
@@ -248,7 +248,7 @@ Daí, direto da fórmula [confirmado, é aritmética]:
 
 | Inferência | De quê | Tempo | Força da inferência |
 | --- | --- | --- | --- |
-| Gasto real do dia | Comida registrada × peso pela tendência | 2 a 4 semanas (o Boora usa 3, DEC-029) | Alta, se houver pesagem 3+ vezes por semana e registro constante |
+| Gasto real do dia | Comida registrada × peso pela tendência | 2 a 4 semanas (o Toada usa 3, DEC-029) | Alta, se houver pesagem 3+ vezes por semana e registro constante |
 | Nível de atividade fora do treino | O gasto real menos repouso e treinos | 3 semanas | Média; é um resíduo, carrega o erro dos outros |
 | Nível real de musculação | Cargas e repetições das primeiras sessões (força estimada por kg do corpo) | 1 a 3 sessões por exercício | Média a alta |
 | Nível de corrida ou bike | Ritmo, distância e frequência das atividades (ou do relógio: Polar ou Zepp, DEC-075) | 1 a 2 semanas; na hora, com integração | Alta |
@@ -305,7 +305,7 @@ Daí, direto da fórmula [confirmado, é aritmética]:
 ### Opinião
 
 - Há dois modelos. **Aprender com o uso** (MacroFactor, Fitbod, Strava, Runna): poucas perguntas e valor rápido.
-  **Formulário que vende** (Noom, Juggernaut AI): muitas perguntas para criar compromisso antes de pagar. O Boora já
+  **Formulário que vende** (Noom, Juggernaut AI): muitas perguntas para criar compromisso antes de pagar. O Toada já
   escolheu o primeiro, e a pesquisa não dá motivo para mudar.
 - O que os bons apps **não abrem mão** no começo é o mínimo para o primeiro plano não ser errado: o Fitbod pergunta o
   equipamento; o Runna pergunta o ponto de partida da corrida. Isso pesa na comparação da seção 8.
@@ -341,16 +341,16 @@ Daí, direto da fórmula [confirmado, é aritmética]:
 - Uma saída simples: o peso registrado na primeira semana substitui o do começo. Se o IMC cair abaixo de 18,5 pela
   pesagem, o alerta liga mesmo que o começo não tenha ligado.
 - O SCOFF não serve para "aprovar" ninguém (valor preditivo positivo baixo). Serve como porta: com 2 ou mais "sim", o
-  Boora não mostra déficit e indica um profissional.
+  Toada não mostra déficit e indica um profissional.
 - O nível de atividade autodeclarado é a pergunta curta **menos confiável** e a que **mais muda** o número. Por isso o
-  fator baixo (1,2 a 1,4) e a correção em 3 semanas, que o Boora já tem, são a resposta certa.
+  fator baixo (1,2 a 1,4) e a correção em 3 semanas, que o Toada já tem, são a resposta certa.
 
 ## 7. Tabela "Cada informação"
 
 Legenda de momento: **Começo** (os 2 minutos); **Antes do uso** (na hora em que a função precisa); **Aos poucos**
 (calendário da Dani); **Inferir** (dos registros, com confirmação). A coluna "Sugestão" é opinião.
 
-| Informação | Quem pergunta | Quanto muda o resultado e por quê | Dá para inferir? De quê, em quanto tempo | Sugestão de momento no Boora | Campo em dados.md |
+| Informação | Quem pergunta | Quanto muda o resultado e por quê | Dá para inferir? De quê, em quanto tempo | Sugestão de momento no Toada | Campo em dados.md |
 | --- | --- | --- | --- | --- | --- |
 | Data de nascimento (idade) | Os dois | Alto para segurança (faixa de 14 a 17); baixo para calorias (5 anos = 33 kcal) | Não | Começo | `data_nascimento`, `faixa_etaria` |
 | Sexo usado no cálculo | Os dois | Médio a alto: 166 kcal no repouso; muda o piso de calorias | Não | Começo | `sexo_calculo` |
@@ -393,7 +393,7 @@ Legenda de momento: **Começo** (os 2 minutos); **Antes do uso** (na hora em que
 | Gasto real | Nutri | Alto: corrige o erro do fator | É inferência | Inferir em 3 semanas | `gasto_estimado` |
 | Tom preferido | — | Baixo no número; médio na adesão | Sim, pela conversa | Aos poucos | `tom_preferido` |
 
-## 8. Comparação com o começo atual do Boora (opinião)
+## 8. Comparação com o começo atual do Toada (opinião)
 
 Tudo nesta seção é **opinião**, para o Jean decidir depois.
 
@@ -550,5 +550,5 @@ Apps e onboarding:
 9. **Q-104 Nome.** Fica no passo 4 ou vai para depois da proposta?
 10. **Q-105 Dias sem registro.** No gasto real, os dias incompletos ficam fora da conta? Quem decide o que é "incompleto"?
 11. **Q-106 Histórico de peso e dietas anteriores.** Entra como campo novo e opcional, no dia do peso-alvo?
-12. **Q-107 Remédio para emagrecer.** Se a pessoa disser que usa, o Boora segue com meta (sem déficit extra) ou pausa os
+12. **Q-107 Remédio para emagrecer.** Se a pessoa disser que usa, o Toada segue com meta (sem déficit extra) ou pausa os
     números até falar com o médico, como sugere `regulacao.md`?

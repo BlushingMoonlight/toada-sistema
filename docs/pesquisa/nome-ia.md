@@ -1,10 +1,10 @@
-# Nome próprio para a IA do Boora
+# Nome próprio para a IA do Toada
 
 Consultado em 19/11/2026
 
 ## Resumo
 
-- Avaliei 15 nomes curtos que podem ser a IA do Boora (DEC-008 e DEC-020) e descartei outros 12 de saída.
+- Avaliei 15 nomes curtos que podem ser a IA do Toada (DEC-008 e DEC-020) e descartei outros 12 de saída.
 - Muitos nomes curtos e femininos **já são assistentes de marcas brasileiras**: Lu (Magalu), Bia (Bradesco), Nat (Natura), Duda (Algar Tech), Mel (Banco Mercantil e Melissa), Cris (Comgás), Nina (Nimbi e Credi Nissan), Theo (Sicredi), Alê (Câmara de João Pessoa).
 - No fitness, **Kai, Juno e Lumi já são nomes de coaches de IA** em apps estrangeiros.
 - Nas minhas buscas, não achei assistente nem app de treino com os nomes **Tuca, Dani, Nico, Ravi e Rio**.
@@ -26,9 +26,9 @@ Consultado em 19/11/2026
 
 - **Sílabas:** 2 (Tu-ca).
 - **Como soa:** neutro. Em português é apelido usado para os dois gêneros. Termina em "a", então pode puxar para feminino.
-- **Opinião:** é bem brasileiro, curto e informal, com cara de amigo de academia, e combina com "bora?". Tem o "u" como Boora, mas não rima ("Boora" termina em -ra, "Tuca" em -ca).
+- **Opinião:** é bem brasileiro, curto e informal, com cara de amigo de academia, e combina com "bora?".
 - **Riscos:**
-  - **Fato:** em espanhol de alguns países da América Latina (Porto Rico, Bolívia, Venezuela), *tuco/tuca* quer dizer "mutilado, sem um membro" ([Kaikki](https://kaikki.org/dictionary/Spanish/meaning/t/tu/tuco.html), [SpanishDict](https://www.spanishdict.com/translate/tuca)). Fica um sentido infeliz para um app de corpo e exercício, se um dia o Boora for para esses países.
+  - **Fato:** em espanhol de alguns países da América Latina (Porto Rico, Bolívia, Venezuela), *tuco/tuca* quer dizer "mutilado, sem um membro" ([Kaikki](https://kaikki.org/dictionary/Spanish/meaning/t/tu/tuco.html), [SpanishDict](https://www.spanishdict.com/translate/tuca)). Fica um sentido infeliz para um app de corpo e exercício, se um dia o Toada for para esses países.
   - **Fato:** existe a "Agência Tuca", de branding, que tem uma agente de IA chamada Alma ([Notion](https://www.notion.com/pt/custom-agent-templates/alma)).
   - **Fato:** existe uma plataforma de estudos com um assistente chamado "Tuco" ([TabNews](https://www.tabnews.com.br/impresadev/nova-plataforma-educacional-usa-inteligencia-artificial-para-democratizar-o-ensino-gratuitamente)).
 - **O que verifiquei:** busquei por app de fitness, assistente virtual e IA com o nome. Não achei nenhum no fitness nem na saúde. O Dicio não traz gíria para "tuca" em português.
@@ -38,7 +38,7 @@ Consultado em 19/11/2026
 
 - **Sílabas:** 2 (Da-ni).
 - **Como soa:** unissex (Daniel e Daniela), um pouco mais feminino no Brasil.
-- **Opinião:** é comum, caloroso e fácil de escrever, e soa como colega. Ao lado de "Boora", os sons são bem diferentes.
+- **Opinião:** é comum, caloroso e fácil de escrever, e soa como colega. Ao lado do nome do app, os sons são bem diferentes.
 - **Riscos:** é tão comum que pode se confundir com pessoas reais (a Dani da família, um influenciador). Não vi duplo sentido em português, inglês nem espanhol.
 - **O que verifiquei:** busquei por assistente virtual ou IA "Dani" no Brasil e não achei nenhum ([busca sem resultado próprio; contexto em Consumidor Moderno](https://www.consumidormoderno.com.br/2022/01/25/futuro-assistentes-virtuais/)).
 - **Não verificado:** INPI; apps de fitness estrangeiros chamados "Dani".
@@ -47,7 +47,7 @@ Consultado em 19/11/2026
 
 - **Sílabas:** 2 (A-ri).
 - **Como soa:** neutro. No Brasil já foi nome masculino, mas hoje soa curto e sem gênero (Ariane, Ariel).
-- **Opinião:** é leve, começa com vogal e se fala do mesmo jeito em português, inglês e espanhol. "Boora" e "Ari" têm o mesmo "r" fraco, o que dá um parentesco de som sem rimar.
+- **Opinião:** é leve, começa com vogal e se fala do mesmo jeito em português, inglês e espanhol.
 - **Riscos:**
   - **Fato:** existe o "Ari Chat", um chatbot de recrutamento ([creati.ai](https://creati.ai/pt/ai-tools/ari/)).
   - **Fato:** existe o "Ari Helper", um assistente geral para Apple ([App Store](https://apps.apple.com/pt/app/ari-helper/id6480045555)).
@@ -94,7 +94,7 @@ Consultado em 19/11/2026
 
 - **Sílabas:** 2 (Zu-ri).
 - **Como soa:** neutro, um pouco feminino. **Fato:** é um nome suaíli que quer dizer "bonito", registrado como unissex ([Wikipedia](https://en.wikipedia.org/wiki/Zuri_(given_name))).
-- **Opinião:** é diferente e fácil de lembrar, mas soa estrangeiro e menos "parceiro de bairro". "Boora" e "Zuri" ficam com um eco forte (o "u", depois o "r").
+- **Opinião:** é diferente e fácil de lembrar, mas soa estrangeiro e menos "parceiro de bairro".
 - **Riscos:**
   - **Fato:** a Safaricom (Quênia) teve um chatbot "Zuri" em 2018 ([TechArena](https://techarena.co.ke/2018/12/07/zuri-chatbot-by-safaricom)).
   - **Fato:** existe um assistente geral "Zuri AI" ([BetterLaunch](https://www.betterlaunch.co/product/zuri)).
@@ -122,7 +122,7 @@ Consultado em 19/11/2026
 
 - **Sílabas:** 2 (Ju-no).
 - **Como soa:** feminino (a deusa romana), mas soa neutro para muita gente.
-- **Opinião:** o som combina com Boora (o "u"), mas é nome muito usado no exterior.
+- **Opinião:** o som é leve, mas é nome muito usado no exterior.
 - **Riscos:** **Fato:** existe o "My Juno Health", um coach de saúde com IA e planos de exercício ([Google Play](https://play.google.com/store/apps/details?id=com.junoapp)). Existe também o "Juno", assistente de saúde para doenças crônicas ([Y Combinator](https://www.ycombinator.com/launches/QT7-juno-ai-health-assistant-for-chronic-illness)).
 - **Opinião:** descarto pelo conflito no setor de saúde.
 
@@ -205,7 +205,7 @@ Consultado em 19/11/2026
 
 ## Os 3 favoritos (opinião)
 
-1. **Tuca:** o mais brasileiro e o que mais soa como "parceiro". É neutro, curto e não aparece como assistente nem como app de treino nas buscas. O risco em espanhol só pesa se o Boora sair do Brasil.
+1. **Tuca:** o mais brasileiro e o que mais soa como "parceiro". É neutro, curto e não aparece como assistente nem como app de treino nas buscas. O risco em espanhol só pesa se o Toada sair do Brasil.
    - "Oi, Ana! Aqui é Tuca. Bora ver o dia?"
 2. **Dani:** o mais seguro. É unissex, todo mundo sabe escrever e não achei assistente com o nome. O contra é ser comum demais (menos marcante).
    - "Oi, Ana! Aqui é Dani. Hoje tem treino, bora?"
@@ -257,6 +257,6 @@ Nas frases usei "Aqui é Tuca" e "Eu sou Ari", sem "o" nem "a" antes do nome, pa
 
 1. **A IA tem gênero ou é neutra?** (Q-074) Se for neutra, Tuca, Ari e Dani funcionam, e as frases evitam "o" e "a" ("Aqui é Tuca"). Se tiver gênero, a escolha muda: muitas marcas usam nomes femininos, e isso já foi criticado ([Forbes Brasil](https://forbes.com.br/forbes-mulher/2024/01/por-que-os-avatares-das-empresas-sao-sempre-mulheres/)).
 2. **Fazer a busca no INPI antes de decidir?** (tarefa jurídica do Jean) A busca é tarefa jurídica do Jean (DEC-036), nas classes 9, 41, 42 e 44, para os 3 favoritos. Daqui eu não consegui acessar.
-3. **O Boora pode sair do Brasil um dia?** Se sim, o sentido de "tuca" em espanhol pesa, e Ari ou Dani ficam mais seguros.
+3. **O Toada pode sair do Brasil um dia?** Se sim, o sentido de "tuca" em espanhol pesa, e Ari ou Dani ficam mais seguros.
 4. **A pessoa pode trocar o nome da IA?** (Q-075) Não pesquisei isso. Se ela puder, o nome padrão importa menos.
 5. **Testar com o público?** Uma enquete rápida com pessoas de 14 a 50+ anos, para ver qual nome soa mais "parceiro".

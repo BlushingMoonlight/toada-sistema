@@ -71,7 +71,7 @@ Cada medida tem um ponto fixo. O app guarda o ponto com a medida e **nunca compa
 - **A cintura é o ponto médio** (DEC-066, Q-130), porque é o ponto em que a faixa do NICE foi feita
   ([cintura-altura.md](cintura-altura.md)). O umbigo é o `abdomen`. Quem mediu a cintura no umbigo antes da DEC-066
   começa uma série nova.
-- A ABESO 2016 aceita dois pontos para a cintura (o maior perímetro ou o ponto médio) [confirmado, p. 17]. O Boora usa
+- A ABESO 2016 aceita dois pontos para a cintura (o maior perímetro ou o ponto médio) [confirmado, p. 17]. O Toada usa
   só o ponto médio.
 
 ### O guia de medir sozinho

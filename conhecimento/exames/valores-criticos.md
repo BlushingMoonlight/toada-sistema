@@ -71,10 +71,10 @@ faz a sua lista (SBPC/ML, PALC) [secundário]. Não há lista oficial brasileira
 
 ### 2. A regra do corte mais protetor
 
-Para cada marcador, o Boora usa **o baixo mais alto e o alto mais baixo** entre as fontes encontradas. Assim, o alerta
+Para cada marcador, o Toada usa **o baixo mais alto e o alto mais baixo** entre as fontes encontradas. Assim, o alerta
 dispara antes, nunca depois, do que qualquer uma das fontes pede.
 
-| Marcador (unidade) | Mayo | Labcorp | Hospitais universitários (Brasil) | **Corte do Boora: baixo** | **Corte do Boora: alto** |
+| Marcador (unidade) | Mayo | Labcorp | Hospitais universitários (Brasil) | **Corte do Toada: baixo** | **Corte do Toada: alto** |
 | --- | --- | --- | --- | --- | --- |
 | Glicose (mg/dL) | 50 / 400 | 40 / 500 (2024) [confirmado] | 40 / 265 (HC-UFTM); 45 / 450 (HU-UFRN) | **≤ 50** (Mayo) | **≥ 265** (HC-UFTM) |
 | Potássio (mmol/L) | 2,5 / 6,0 | 2,5 / 6,5 | 2,8 / 6,8 (HC-UFTM); 2,8 / 6,1 (HU-UFRN, HU-UNIVASF) | **≤ 2,8** (HU) | **≥ 6,0** (Mayo) |

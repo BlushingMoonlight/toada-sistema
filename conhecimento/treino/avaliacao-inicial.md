@@ -44,14 +44,14 @@ Todas as pessoas que marcam musculação, corrida, caminhada ou bike, de 14 anos
 primeiras sessões valem para todas as idades. O teste de campo vale **só para 18 ou mais** (DEC-060). As regras
 próprias de 14 a 17 estão em `treino.adolescentes`.
 
-Este protocolo **não** é uma avaliação física presencial. O Boora não vê o movimento, não mede e não diagnostica
+Este protocolo **não** é uma avaliação física presencial. O Toada não vê o movimento, não mede e não diagnostica
 (DEC-011). Ele pergunta pouco, observa os registros e só então propõe.
 
 ## As regras
 
 ### 1. A triagem (passo 12 do começo)
 
-A triagem é a **lista própria do Boora** (DEC-061). Ela **não se chama PAR-Q+** e não copia o texto nem a ordem da
+A triagem é a **lista própria do Toada** (DEC-061). Ela **não se chama PAR-Q+** e não copia o texto nem a ordem da
 PAR-Q+: os termos da PAR-Q+ Collaboration pedem autorização prévia por escrito para uso em aplicativo ou em triagem
 automática, e pode haver taxa [confirmado, conferência de 19/11/2026]. Pedir a licença é tarefa do Jean (Q-152); com
 ela, a triagem passa para a PAR-Q+ brasileira completa e este protocolo muda.
@@ -80,11 +80,11 @@ O que acontece:
 | Dor no peito ou desmaio **agora** | Mensagem fixa: parar e procurar atendimento (SAMU 192); `alerta_seguranca` | SAMU 192; médico |
 
 A triagem vale até a pessoa mudar uma resposta (Você › Saúde e segurança, V6). **Proposta:** perguntar de novo uma vez
-por ano, como a PAR-Q+ faz com a liberação de 12 meses [confirmado na PAR-Q+ 2025; a aplicação ao Boora é proposta].
+por ano, como a PAR-Q+ faz com a liberação de 12 meses [confirmado na PAR-Q+ 2025; a aplicação ao Toada é proposta].
 
 ### 2. O histórico que já vem do começo
 
-O Boora não repete o que já perguntou. Para o treino, usa:
+O Toada não repete o que já perguntou. Para o treino, usa:
 
 - `modalidades` e `experiencia` por modalidade (começando, voltando depois de um tempo, já treino; DEC-061);
 - `maior_treino_recente` para corrida e bike, por faixa (DEC-061);
@@ -100,7 +100,7 @@ confirmado no resumo]:
 | voltando depois de um tempo | iniciante | Parado há tempo volta como iniciante (ACSM 2009); sobe mais rápido se progredir (seção 3) |
 | já treino | intermediário | ~6 meses ou mais de treino regular (ACSM 2009) |
 
-O nível **avançado** nunca sai do começo. Proposta: só depois de 12 semanas no Boora, com registros que mostrem
+O nível **avançado** nunca sai do começo. Proposta: só depois de 12 semanas no Toada, com registros que mostrem
 progresso lento (a carga sobe menos de uma vez por mês nos básicos), ou quando a pessoa disser em V5 que treina há
 mais de 2 anos sem parar. O corte de ~2 anos é opinião (`treino-profissional.md`, seção 3).
 

@@ -1,8 +1,8 @@
 name: Conferir a Fase 2
 
-# Confere o protótipo (no boora, público) contra os documentos daqui: as telas da árvore, as jornadas clicadas com a
+# Confere o protótipo (no toada, público) contra os documentos daqui: as telas da árvore, as jornadas clicadas com a
 # conta de toques, as funcionalidades, o dicionário de voz.md, os dados das personas, os links e o verificador de design.
-# Ver scripts/conferir_fase2.mjs. Usa o branch do boora com o mesmo nome deste PR (o par) ou, se não houver, a main.
+# Ver scripts/conferir_fase2.mjs. Usa o branch do toada com o mesmo nome deste PR (o par) ou, se não houver, a main.
 on:
   pull_request:
   workflow_dispatch:
@@ -15,27 +15,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Escolher o branch do boora (o do par, ou a main)
+      - name: Escolher o branch do toada (o do par, ou a main)
         id: par
         run: |
           RAMO="${GITHUB_HEAD_REF:-main}"
-          if git ls-remote --exit-code --heads https://github.com/BlushingMoonlight/boora.git "$RAMO" > /dev/null; then
+          if git ls-remote --exit-code --heads https://github.com/BlushingMoonlight/toada.git "$RAMO" > /dev/null; then
             echo "ref=$RAMO" >> "$GITHUB_OUTPUT"
           else
             echo "ref=main" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/checkout@v4
         with:
-          repository: BlushingMoonlight/boora
+          repository: BlushingMoonlight/toada
           ref: ${{ steps.par.outputs.ref }}
-          path: boora
+          path: toada
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Instalar o Playwright e o Chromium (os do boora)
-        working-directory: boora
+      - name: Instalar o Playwright e o Chromium (os do toada)
+        working-directory: toada
         run: |
           npm install --no-audit --no-fund
           npx playwright install --with-deps chromium
       - name: Conferir a Fase 2
-        run: node scripts/conferir_fase2.mjs --boora boora
+        run: node scripts/conferir_fase2.mjs --toada toada

@@ -49,7 +49,7 @@ Pessoas de 18 anos ou mais com um exame **confirmado** ([leitura-e-confirmacao.m
 ### 1. As quatro regras de todo marcador
 
 1. **A faixa é sempre a do laudo.** "Dentro" ou "fora" só pela faixa daquele laudo. Sem faixa no laudo, sem "dentro"
-   nem "fora". O Boora não tem tabela própria de faixa normal (pesquisa, seção 3). Os números de referência citados
+   nem "fora". O Toada não tem tabela própria de faixa normal (pesquisa, seção 3). Os números de referência citados
    abaixo (OMS, SBD, SBEM) são **contexto para o revisor**, nunca entram no texto nem na comparação.
 2. **Só texto fixo.** Fora do Modo profissional, a Dani fala do exame só com o texto fixo do marcador e os números da
    pessoa no lugar marcado (valor, unidade, faixa, data). Sem texto gerado com os valores (DEC-065, Q-124). Pergunta

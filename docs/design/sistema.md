@@ -1,15 +1,15 @@
 # Sistema de design
 
-Escrito em 19/11/2026. Fase 2, etapa 2. As regras do visual do Boora, na direção **A · Painel calmo** (DEC-040). O
+Escrito em 19/11/2026. Fase 2, etapa 2. As regras do visual do Toada, na direção **A · Painel calmo** (DEC-040). O
 fluxo continua mandando (DEC-039): as telas, as ações principais, a ordem e os toques são os de `docs/fluxo/`; este
 documento diz **como** mostrar.
 
-- **No `boora` (público):** `assets/design/tokens.css` (os valores), `assets/design/componentes.css` (os
-  componentes), `assets/design/boora.js` (a data, o tema e a faixa das calorias), `assets/icones/phosphor.svg`, as
+- **No `toada` (público):** `assets/design/tokens.css` (os valores), `assets/design/componentes.css` (os
+  componentes), `assets/design/toada.js` (a data, o tema e a faixa das calorias), `assets/icones/phosphor.svg`, as
   fontes em `assets/fontes/`, a marca em `assets/marca/` e a página `prototipo/componentes/`, com cada componente em
   todos os estados.
 - **Aqui:** estas regras, a voz e os textos ([voz.md](voz.md)), a marca ([marca.md](marca.md)), as capturas e a cópia do verificador
-  (`scripts/verificar_design.mjs`; a fonte da regra fica no `boora`).
+  (`scripts/verificar_design.mjs`; a fonte da regra fica no `toada`).
 
 ## 1. Os tokens são a única fonte
 
@@ -63,7 +63,7 @@ forte para `#7C8594`.
 
 ## 4. Datas (DEC-048)
 
-- O dia da semana **nunca** é escrito à mão: o HTML tem `<span data-data="2026-11-19"></span>`, e o `boora.js`
+- O dia da semana **nunca** é escrito à mão: o HTML tem `<span data-data="2026-11-19"></span>`, e o `toada.js`
   escreve "Quinta, 19 de novembro" (com o `Intl` do navegador, em português).
 - O verificador bloqueia um dia da semana escrito no HTML e confere se o texto bate com a data.
 
@@ -140,7 +140,7 @@ A página `prototipo/componentes/` mostra cada um em todos os estados:
 
 ## 11. O verificador
 
-`node scripts/verificar_design.mjs`, no `boora`. A Action "Verificar design" roda em todo PR. Ele bloqueia:
+`node scripts/verificar_design.mjs`, no `toada`. A Action "Verificar design" roda em todo PR. Ele bloqueia:
 1. valor fora dos tokens;
 2. contraste abaixo do mínimo;
 3. alvo menor que 44 px;

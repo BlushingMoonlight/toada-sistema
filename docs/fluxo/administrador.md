@@ -6,7 +6,7 @@ entram em [dados.md](dados.md) e os workflows em [arquitetura.md](arquitetura.md
 
 ## Para que serve
 
-Cuidar do Boora sem ver a vida de ninguém: as pessoas e as assinaturas, quanto a IA custa, o que falhou nos
+Cuidar do Toada sem ver a vida de ninguém: as pessoas e as assinaturas, quanto a IA custa, o que falhou nos
 workflows, quantos alertas de segurança aconteceram, os textos fixos de segurança, os protocolos da base técnica
 (DEC-051) e a chave do Modo profissional (DEC-052). É o **único lugar dos avisos de
 falha** (DEC-018): nada vai por e-mail, Telegram ou aviso no aparelho.
@@ -19,7 +19,7 @@ falha** (DEC-018): nada vai por e-mail, Telegram ou aviso no aparelho.
 - **Nenhum plano de pessoa real nas Amostras dos protocolos:** as amostras saem só dos cenários de personas
   inventadas de `cenarios.md` (DEC-067).
 - **Alertas de segurança só em número, somados** (por tipo e por semana), nunca ligados a uma pessoa.
-- **Nenhum dado de pagamento** além do que o Asaas mostra no painel dele: nada de cartão nem CPF (o Boora não guarda,
+- **Nenhum dado de pagamento** além do que o Asaas mostra no painel dele: nada de cartão nem CPF (o Toada não guarda,
   [assinatura.md](assinatura.md)).
 - Nada de SQL livre, credenciais, conteúdo das execuções do n8n, ligar ou desligar workflow.
 
@@ -37,7 +37,7 @@ O mesmo esquema da Central da RXSync:
   código ou segredo.
 - **Níveis de confirmação** (como na RXSync): 0 com "Desfazer"; 1 "Salvar"; 2 uma janela que diz o que acontece;
   3 digitar o nome da pessoa ou da coisa.
-- **Onde fica:** um endereço próprio dentro do site do Boora, que não aparece em lugar nenhum do app. O site é
+- **Onde fica:** um endereço próprio dentro do site do Toada, que não aparece em lugar nenhum do app. O site é
   público, mas tudo o que a área mostra vem do servidor, só com a sessão do Jean.
 
 ## A árvore

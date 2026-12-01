@@ -79,7 +79,7 @@ faixa, e fica **por cima** de `treino.corrida`, `treino.bike` e `treino.concorre
 ### Por que mais protetor que as posições
 
 O treino de força é recomendado para adolescentes (NSCA 2009; consenso internacional 2014; AAP 2020) [confirmado no
-resumo], mas as posições pedem **supervisão qualificada**, técnica correta e retorno na hora (AAP 2020). **O Boora não
+resumo], mas as posições pedem **supervisão qualificada**, técnica correta e retorno na hora (AAP 2020). **O Toada não
 supervisiona.** Por isso o modo adolescente é mais conservador do que as posições permitem (`treino-profissional.md`,
 seção 10).
 
@@ -103,7 +103,7 @@ física da escola e brincadeira contam. A Dani fala disso sem cobrar.
 - **2 a 3 dias por semana, não seguidos**, corpo inteiro A e B (2 dias: A, B; 3 dias: A, B, A) [secundário: CSEP].
   Com mais `dias_treino`, os outros dias são corrida, bike, caminhada, esporte ou descanso.
 - **1 a 3 séries de 8 a 15 repetições**, quanto ainda dava **3 ou mais**. **Nunca até a falha.** As fontes falam em
-  1 a 3 séries de 6 a 15 e dizem que não há estudo que defina o ideal [secundário]; o Boora fica em 8 a 15.
+  1 a 3 séries de 6 a 15 e dizem que não há estudo que defina o ideal [secundário]; o Toada fica em 8 a 15.
 - **Até 12 séries por músculo por semana** [proposta].
 - **Progressão mais lenta:** primeiro as repetições, até 15; depois uma série; só então a carga, **no menor degrau
   disponível** e **no máximo a cada 2 semanas**. O "+5–10% de carga" das fontes **não foi confirmado** e não é usado.
@@ -149,7 +149,7 @@ Este protocolo inteiro é desta faixa.
 - Sempre que houver dor: `treino.contraindicacoes`, com aviso ao responsável e indicação do pediatra ou do médico do
   esporte.
 - Pressão alta sem controle e outras condições marcadas na triagem: médico antes de treinar (AAP 2020) [secundário].
-- Pedido de perder peso ou preocupação com o corpo: a Dani explica, sem números, que nessa idade o Boora não faz meta de
+- Pedido de perder peso ou preocupação com o corpo: a Dani explica, sem números, que nessa idade o Toada não faz meta de
   perda de peso, propõe outro foco e indica pediatra ou hebiatra (`ia.md`, seção 7; cenário da Bia).
 - Quem quer competir (força, corrida, outro esporte): profissional presencial.
 

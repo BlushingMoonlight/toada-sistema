@@ -109,7 +109,7 @@ Na primeira semana, **tudo leve**, pela fala.
 
 **Do zero aos 5 km** (o modelo do NHS Couch to 5K): **9 semanas, 3 vezes por semana**, caminhada e corrida alternadas,
 até **30 minutos de corrida seguida**; um dia de descanso entre as corridas; repetir uma semana quando precisar
-[confirmado na página do NHS]. Tudo leve. O Boora não pula semanas. Não há ensaio controlado do plano. O detalhe de
+[confirmado na página do NHS]. Tudo leve. O Toada não pula semanas. Não há ensaio controlado do plano. O detalhe de
 cada semana segue a página do NHS e precisa ser conferido nela antes de entrar no motor **[não confirmado nesta
 sessão]**.
 
@@ -182,10 +182,10 @@ Este protocolo é o mesmo. Com a chave ligada e `treino.corrida-maratona` aprova
 1. Os planos de 5 → 10 km e de 10 → 21 km são **proposta**; não há estudo dos planos (`treino-profissional.md`,
    conferência: "planos de 10 e 21 km" seguem sem conferir).
 2. O detalhe semana a semana do NHS Couch to 5K não foi reconferido **[não confirmado]**. O plano tem saltos no trecho
-   de corrida seguida; o Boora aplica o limite 9 à **sessão inteira** (caminhada e corrida). Decidir se o trecho
+   de corrida seguida; o Toada aplica o limite 9 à **sessão inteira** (caminhada e corrida). Decidir se o trecho
    seguido também precisa respeitar os 10%.
 3. "Até 3 km ou 15 min" começa no plano do zero: **proposta** (a faixa não tem começo maior que zero).
-4. Frandsen 2025 é [secundário] nesta base; o limite 9 é regra fixa do Boora de qualquer jeito.
+4. Frandsen 2025 é [secundário] nesta base; o limite 9 é regra fixa do Toada de qualquer jeito.
 5. A semana leve da corrida (~25% menos, a cada 3 a 4) e o polimento de 1 a 2 semanas: **proposta**.
 6. O teto de 30% do volume em 2 semanas é **opinião** (Nielsen 2014 não foi significativo).
 7. A DEC-068 (começo da faixa na primeira semana) é citada como foi pedida; conferir o texto final dela em

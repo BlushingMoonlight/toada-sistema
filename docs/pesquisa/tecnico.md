@@ -1,4 +1,4 @@
-# Boora — Pesquisa técnica
+# Toada — Pesquisa técnica
 
 Consultado em 19/11/2026.
 
@@ -38,14 +38,17 @@ api.seudominio  ── Traefik do Dokploy (HTTPS) → n8n (webhooks)
 
 ### Decidido (DEC-003, DEC-093)
 
-- **Servidor:** a VPS do Jean na Hostinger, com o Dokploy. Um projeto do Boora com o n8n. O proxy com HTTPS é o
+- **Servidor:** a VPS do Jean na Hostinger, com o Dokploy. Um projeto do Toada com o n8n. O proxy com HTTPS é o
   **Traefik** do Dokploy (não Caddy nem Nginx).
-- **Banco (DEC-093, 30/11/2026):** o Postgres do **Supabase**, conforme o ADR 0002 do `saas-standards` (o Boora é o
+- **Banco (DEC-093, 30/11/2026):** o Postgres do **Supabase**, conforme o ADR 0002 do `saas-standards` (o Toada é o
   piloto); substitui o Postgres no Dokploy. Em São Paulo (DEC-095); o banco do próprio n8n no Dokploy, sem Adminer
   (DEC-096); a entrada própria (DEC-097); o app só pelo n8n (DEC-098); a cópia diária do plano pago (DEC-099). O
   desenho acima, com o Postgres na VPS, é o da pesquisa.
 - **Ligação com o GitHub (DEC-005):** a cópia diária dos workflows para `n8n/` e a publicação no Merge, igual à RXSync.
 - A VPS é a mesma do RXSync, na Hostinger, em São Paulo (Q-061, respondida em 01/12/2026).
+- **Endereços (DEC-103, 01/12/2026):** sem domínio próprio por enquanto. O app em
+  `https://blushingmoonlight.github.io/toada/` e a API no endereço automático do Dokploy (`sslip.io`). Os `app.` e
+  `api.` desta seção ficam para quando houver domínio (Q-183).
 
 ### Onde servir o app: decidido pelo GitHub Pages (DEC-015)
 
@@ -55,13 +58,15 @@ O Jean decidiu manter o app no **GitHub Pages**. As três opções que estavam n
 | --- | --- | --- | --- |
 | **A. GitHub Pages (escolhida)** | Como hoje | Grátis, nada para manter | A regra de uso comercial (abaixo); `app.` e `api.` em servidores diferentes |
 | B. Outro serviço estático | Cloudflare Pages, Netlify ou outro | — | Mais um serviço para cuidar |
-| C. Dokploy | O Dokploy publica o site a partir do repositório `boora`, num container estático na mesma VPS | Sem a regra de uso comercial; `app.` e `api.` no mesmo servidor | A VPS vira ponto único de falha |
+| C. Dokploy | O Dokploy publica o site a partir do repositório `toada`, num container estático na mesma VPS | Sem a regra de uso comercial; `app.` e `api.` no mesmo servidor | A VPS vira ponto único de falha |
 
 **O risco registrado (DEC-015).** Pelo texto que se conhece da documentação do GitHub (conhecimento prévio, não
 reconferido: a página não abriu nesta sessão), o Pages não serve como hospedagem grátis para um negócio on-line ou um
-SaaS comercial. O Boora é pago (DEC-013). O que pode acontecer: o GitHub pedir para tirar o site ou desligar o Pages do
-repositório. **A saída está pronta:** a opção C, o Dokploy, publica o mesmo repositório `boora` na VPS, sem mudar o
-código do app. Basta apontar o `app.` do domínio para a VPS. O risco é baixo de impacto porque a troca leva poucas horas,
+SaaS comercial. O Toada é pago (DEC-013). O que pode acontecer: o GitHub pedir para tirar o site ou desligar o Pages do
+repositório. **A saída está pronta:** a opção C, o Dokploy, publica o mesmo repositório `toada` na VPS, sem mudar o
+código do app. Sem domínio próprio (DEC-103), mudar de endereço muda a origem do app: a pessoa entra de novo e
+reinstala na Tela de Início, e a fila do que foi registrado sem internet precisa ser enviada antes. Por isso a troca de
+endereço (para o domínio ou para o Dokploy) se faz antes de ter usuário de verdade. O risco é baixo de impacto porque a troca leva poucas horas,
 mas convém fazer a troca antes de crescer, se o GitHub avisar.
 
 **A sessão com o app no Pages:** como a recomendação da seção 2 é o token no armazenamento do app (no cabeçalho
@@ -149,7 +154,7 @@ mas convém fazer a troca antes de crescer, se o GitHub avisar.
 - **WhatsApp — política para IA:** pelo que conheço (não reconferido), a Meta restringiu em 2026 assistentes de IA de uso geral na API Business. Um treinador de IA focado num tema talvez seja aceito. **Não confirmado.**
 - **Web Push a partir do n8n:** mandar um push exige assinar o pedido com chaves **VAPID** e cifrar o conteúdo
   (RFC 8291). A RXSync já faz isso a partir do n8n (tabelas `central_push` e `painel_push`, e
-  `scripts/vapid_teste.mjs` no `rxsync-sistema`); serve de referência para o workflow de envio do Boora.
+  `scripts/vapid_teste.mjs` no `rxsync-sistema`); serve de referência para o workflow de envio do Toada.
 - **Telegram:** a Bot API é grátis. O bot só pode escrever depois que o usuário inicia a conversa (conhecimento prévio, não reconferido).
 
 ### Comparação
@@ -308,7 +313,7 @@ Antes de escolher o modelo das fotos, um teste com **50 fotos de comida brasilei
 
 ## 7. Relógios: Polar e Zepp (DEC-075 a DEC-078)
 
-As integrações do Boora são **só duas**: a Polar (AccessLink) e a Zepp (a parceria de dados da Zepp, das Amazfit). O
+As integrações do Toada são **só duas**: a Polar (AccessLink) e a Zepp (a parceria de dados da Zepp, das Amazfit). O
 levantamento completo, campo por campo, com os termos e o uso de cada dado, está em
 [integracoes-relogios.md](integracoes-relogios.md).
 
@@ -394,9 +399,12 @@ Os preços da Anthropic que estavam aqui (Claude Haiku 5.5 e Sonnet 5.5) saíram
 
 **Fase 2 (primeira versão com usuários de teste):**
 
-1. Domínio próprio: `api.` no Dokploy da VPS (n8n, Traefik com HTTPS; DEC-003), o banco no Supabase (DEC-093) e `app.` no GitHub Pages (DEC-015).
+1. Sem domínio próprio no teste (DEC-103): a API no endereço automático do Dokploy (n8n, Traefik com HTTPS; DEC-003), o
+   banco no Supabase (DEC-093) e o app no GitHub Pages, em `/toada/` (DEC-015). O domínio vem antes do lançamento.
 2. Entrada por código de 6 dígitos por e-mail. Token opaco no app, hash no banco.
-3. Um fluxo "porteiro" no n8n valida o token em toda chamada. CORS restrito ao domínio do app.
+3. Um fluxo "porteiro" no n8n valida o token em toda chamada. CORS restrito à origem do app
+   (`https://blushingmoonlight.github.io`). Essa origem é a mesma de outros sites da conta sem domínio próprio, e o CORS
+   não separa o `/toada/`: quem protege é o token (DEC-103).
 4. Código de barras: `barcode-detector` + Open Food Facts + campo para digitar o número.
 5. Foto do prato: o modelo da OpenAI que vencer o teste das 50 fotos (seção 6), em dois passos (a IA sugere, o usuário confirma), com porções em medida caseira e a TACO para os gramas. Não guardar a foto (DEC-029).
 6. Notificação: Web Push no app instalado (VAPID e cifragem, como na RXSync), com e-mail de reserva.
@@ -440,14 +448,14 @@ Os preços da Anthropic que estavam aqui (Claude Haiku 5.5 e Sonnet 5.5) saíram
 ## Questões abertas para o Jean
 
 1. ~~Onde servir o app~~ → GitHub Pages, com o risco registrado na seção 1 (DEC-015).
-2. **Domínio próprio** → tarefa do Jean (DEC-031, Q-009).
+2. **Domínio próprio** → antes do lançamento, tarefa do Jean (Q-183, DEC-103).
 3. ~~Onde roda o n8n~~ → Dokploy na VPS da Hostinger (DEC-003). A VPS fica em São Paulo (Q-061, respondida em
    01/12/2026).
 4. ~~Guardar as fotos~~ → apagadas depois da estimativa (DEC-029).
 5. ~~Faixa ou número~~ → número com "~" e a faixa ao tocar (DEC-019).
 6. ~~Confirmar os itens da foto~~ → "conferir e Salvar" (DEC-027).
 7. ~~WhatsApp~~ → não (DEC-028).
-8. ~~Strava~~ → entrega 5 (DEC-030), depois retirada do Boora (DEC-076).
+8. ~~Strava~~ → entrega 5 (DEC-030), depois retirada do Toada (DEC-076).
 9. ~~TBCA ou TACO~~ → TACO e Open Food Facts, com a base própria (DEC-030).
 10. **Testar em iPhone e iPad** → tarefa do Jean (DEC-031, Q-060).
 
@@ -502,7 +510,7 @@ Nenhuma decisão de produto em aberto. O custo real da IA é medido na prática 
 - ODU / ACM BCB 2025: https://digitalcommons.odu.edu/computerscience_fac_pubs/417
 - Nutrients 2026: https://mdpi-res.com/d_attachment/nutrients/nutrients-18-02017/article_deploy/nutrients-18-02017.pdf
 - arXiv 2507.07048: https://arxiv.org/html/2507.07048v1
-- (Histórico: a Strava saiu do Boora, DEC-076.) Strava — Rate Limits: https://developers.strava.com/docs/rate-limits/
+- (Histórico: a Strava saiu do Toada, DEC-076.) Strava — Rate Limits: https://developers.strava.com/docs/rate-limits/
 - Strava — Getting Started: https://developers.strava.com/docs/getting-started/
 - DC Rainmaker — mudanças na API da Strava (2024): https://dcrainmaker.com/2024/11/stravas-changes-to-kill-off-apps.html
 - road.cc — Strava: https://road.cc/content/news/strava-users-cant-publicly-share-data-third-party-apps-311329

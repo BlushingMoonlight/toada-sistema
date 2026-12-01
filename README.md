@@ -1,16 +1,16 @@
-# boora-sistema
+# toada-sistema
 
-Sistema do **Boora**: documentos, workflows do n8n, SQL e scripts. Repositório privado.
+Sistema do **Toada**: documentos, workflows do n8n, SQL e scripts. Repositório privado.
 
-O Boora é um app para quem quer evoluir na academia, com uma IA que age como personal trainer o tempo todo:
+O Toada é um app para quem quer evoluir na academia, com uma IA que age como personal trainer o tempo todo:
 musculação, corrida, caminhada e bike, alimentação sem trabalho manual, água e sal ajustados ao dia. O site e o app
-ficam no repositório público `BlushingMoonlight/boora` (GitHub Pages).
+ficam no repositório público `BlushingMoonlight/toada` (GitHub Pages).
 
 ## Onde está cada coisa
 
 | Pasta | O que tem |
 | --- | --- |
-| `docs/produto/` | O que é o Boora ([visao.md](docs/produto/visao.md)) |
+| `docs/produto/` | O que é o Toada ([visao.md](docs/produto/visao.md)) |
 | `docs/fluxo/` | O esqueleto, sem visual: dados, entrada, árvore, jornadas, IA, motor e arquitetura |
 | `docs/pesquisa/` | Design, concorrentes, ciência, técnica, regulação e marca |
 | `docs/decisoes.md` | As decisões (`DEC-NNN`) |

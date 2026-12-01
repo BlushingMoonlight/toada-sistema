@@ -1,23 +1,26 @@
-# Nome do app: rever "Boora" antes do servidor
+# Nome do app: a escolha de Toada
 
 Consultado em 01/12/2026. Fase 3, passo 1 (decisão do Jean de 01/12/2026: o nome se decide antes da infraestrutura).
+**Resultado:** o Jean escolheu **Toada** (Q-182, DEC-102). Este documento fica como o registro da escolha: é o único
+lugar, fora de uma linha da DEC-102, que cita o nome antigo, e só onde ele é o próprio assunto.
 
 > **Aviso:** isto é pesquisa, não é parecer jurídico. A busca no INPI não deu para fazer daqui; antes de pedir a marca,
 > ela é obrigatória (Q-011).
 
 ## Resumo
 
-- **Por que rever:** o `boora.com.br` está registrado até 17/01/2028, o `boora.app` foi registrado em 10/09/2026, e o
-  Google Play tem dois apps chamados "Boora": o "Boora: amizades pra rolês" ([marca.md](marca.md), seção 4.1) e um
+- **Por que rever:** o app se chamava Boora. O `boora.com.br` está registrado até 17/01/2028, o `boora.app` foi
+  registrado em 10/09/2026, e o Google Play tem dois apps chamados "Boora": o "Boora: amizades pra rolês" (anexo) e um
   segundo, "Boora" (`com.boora.app`). O nome vai parar no domínio, no projeto do Supabase (DEC-095), no esquema do
-  banco (`boora`, DEC-098 e DEC-101), na marca do protótipo (DEC-047) e nos repositórios. Mudar depois custa mais.
+  banco (DEC-098 e DEC-101), na marca do protótipo (DEC-047) e nos repositórios. Mudar depois custaria mais.
 - **O que achei:** palavras comuns do português ligadas a treino (Ritmo, Prumo, Rumo, Brio, Fôlego, Pulso, Eixo,
   Vigor, Passo, Avante, Constância e outras) estão **todas** com o `.com.br` e o `.app` registrados. Os nomes com um
   domínio livre são palavras menos óbvias (Toada, Passada, Gingado, Ritmada) ou compostos (Treino Calmo, Ritmo Dia).
-- **Opinião:** os 3 melhores são **Toada**, **Embalo** e **Passada** (seção 3). A recomendação é **Toada**, com o
-  `toada.app` livre e o `.com.br` num composto (`toadaapp.com.br`, livre).
-- **Manter "Boora"** também é possível, com o `useboora.com.br` (livre) e o `useboora.app` (livre). Mas os dois apps
-  "Boora" no Google Play continuam.
+- **Opinião:** os 3 melhores eram **Toada**, **Embalo** e **Passada** (seção 3), com a recomendação de **Toada**.
+- **A escolha:** **Toada** (DEC-102). Sem domínio por enquanto (DEC-103): o app fica em teste no GitHub Pages; o
+  domínio, o INPI e o @ ficam para antes do lançamento (Q-183).
+- A quarta opção era manter o nome antigo com o `useboora.com.br` (livre em 01/12/2026), com os dois apps de mesmo
+  nome no Google Play.
 
 ## 1. Como conferi
 
@@ -42,7 +45,7 @@ Os 15 nomes, mais o "Boora" como comparação. "Reg." = registrado; a data entre
 
 | # | Nome | `.com.br` | `.app` | Google Play (Brasil) | App Store | Leitura (opinião) |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0 | **Boora** (hoje) | reg. (17/01/2028) | reg. em 10/09/2026 | **2 apps "Boora"** (social e `com.boora.app`) | o social (marca.md) | Conflito já conhecido; `useboora.com.br` e `useboora.app` livres |
+| 0 | **Boora** (o nome antigo) | reg. (17/01/2028) | reg. em 10/09/2026 | **2 apps "Boora"** (social e `com.boora.app`) | o social (anexo) | Conflito já conhecido; `useboora.com.br` e `useboora.app` livres |
 | 1 | **Toada** | reg. (06/05/2027); `toadaapp.com.br` **livre**; `usetoada.com.br` reg. | **livre** | nenhum app com o nome | nada achado (só um ritmo dentro do app eBatuque) | "Na mesma toada": o ritmo constante. Calmo, brasileiro, combina com o Treinador silencioso |
 | 2 | **Embalo** | reg., **vencido** em 23/10/2026 (on_hold); `useembalo.com.br` e `embaloapp.com.br` **livres** | reg. | rádios "Embalo FM" | nada achado | "Pegar embalo": o impulso que a Dani dá. Forte, mas lembra rádio e festa |
 | 3 | **Passada** | reg. (18/03/2027); `usepassada.com.br` e `passadaapp.com.br` **livres** | **livre** | nenhum app com o nome | "Ochy – Análise da passada" usa a palavra | A passada da corrida. Tem duplo sentido ("fiquei passada") |
@@ -64,7 +67,7 @@ Trilho, Vigor, Passo, Tenaz, Avante, Constância, Mova, Lumo, Nuvo, Kora, Ravo, 
 Pace, Sigo e Compasso.
 
 **INPI e Instagram:** não conferidos em nenhum nome. Para os 3 melhores, a busca no INPI (classes 9, 41, 42 e 44, como
-em [marca.md](marca.md), seção 2) vem **antes** de registrar o domínio.
+em [marca.md](marca.md), seção 2) vem **antes** de registrar o domínio (Q-183).
 
 ## 3. Os 3 melhores (opinião)
 
@@ -76,51 +79,56 @@ em [marca.md](marca.md), seção 2) vem **antes** de registrar o domínio.
 2. **Embalo.** "Pegar embalo" é o que a Dani faz: dá o impulso e deixa a pessoa seguir. É o mais forte para falar em
    voz alta. Contra: o `embalo.com.br` venceu e está parado ("on_hold"), mas pode nunca voltar ao mercado; o `.app` está
    registrado; há rádios "Embalo FM" nas lojas. Os compostos `useembalo.com.br` e `embaloapp.com.br` estão livres.
-3. **Passada.** A passada é a unidade da corrida e da caminhada, que o Boora cobre. O `passada.app` está livre, e
+3. **Passada.** A passada é a unidade da corrida e da caminhada, que o app cobre. O `passada.app` está livre, e
    nenhum app tem o nome. Contra: "passada" tem outros sentidos (roupa passada, "fiquei passada") e lembra mais a
    corrida que a musculação.
 
-**Recomendação:** **Toada**, com o `toada.app` como domínio principal e o `toadaapp.com.br` registrado junto, se o INPI
+**Recomendação (e a escolha do Jean, DEC-102):** **Toada**, com o `toada.app` como domínio principal e o `toadaapp.com.br` registrado junto, se o INPI
 estiver limpo nas classes 9, 41, 42 e 44. Se o INPI barrar, a segunda é **Embalo**.
 
-**Manter "Boora"** fica como a quarta opção da Q-182: o `useboora.com.br` e o `useboora.app` estão livres, nada muda
-nos repositórios, mas os dois apps "Boora" no Google Play e o risco de [marca.md](marca.md) continuam.
+A quarta opção da Q-182, manter o nome antigo com o `useboora.com.br` e o `useboora.app` (livres), deixaria os dois
+apps de mesmo nome no Google Play e o risco do anexo.
 
-## 4. O que muda se o nome mudar
+## 4. O que mudou com o nome (DEC-102 a DEC-104)
 
-Nada disto é feito agora. Fica para o PR depois da escolha (a DEC do nome, o domínio e o plano da renomeação).
+| Onde | O que mudou |
+| --- | --- |
+| **Repositórios** | Renomeados pelo Jean para `toada` e `toada-sistema` (o GitHub redireciona os endereços antigos); a Action "Conferir a Fase 2" usa o `toada` |
+| **Esquema do banco e projeto do Supabase** | `toada` (DEC-104). Ainda não existiam: nenhuma migração |
+| **Domínio** | Nenhum por enquanto (DEC-103): `https://blushingmoonlight.github.io/toada/` e a API no endereço automático do Dokploy |
+| **Marca** (DEC-047, `docs/design/marca.md`) | Logo "toada" no mesmo desenho de traços redondos, o símbolo "a", o favicon e os ícones do app (`toada/assets/marca/`) |
+| **Textos** (`docs/design/voz.md`) e o protótipo | O nome novo em toda frase, título e meta tag; o `toada.js` (o tema, com a chave `toada-tema`) |
+| **Verificadores, Actions, modelos e documentos** | O nome novo em tudo, inclusive nas DECs antigas |
+| **Capturas** | Refeitas as telas onde o logo aparece |
+| **Issues** | O nome novo nos títulos e nos textos das Issues abertas |
 
-| Onde | O que muda | Observação |
-| --- | --- | --- |
-| **Repositórios** `boora` e `boora-sistema` | Renomear vale a pena só se o nome novo for definitivo | O GitHub redireciona o endereço antigo, mas a Action "Conferir a Fase 2" cita `BlushingMoonlight/boora` e o `saas-standards` cita os dois nomes. Sugestão: renomear junto, num PR só, depois da DEC |
-| **Esquema do banco** (`boora`, DEC-098 e DEC-101) | Nome do esquema | Ainda não existe banco: muda só no documento, sem migração |
-| **Projeto do Supabase** (DEC-095) | Nome do projeto | Ainda não foi criado: nasce com o nome novo |
-| **Projeto no Dokploy** e o domínio `api.` | Nome do projeto e o endereço | Ainda não foram criados |
-| **Domínio** (DEC-038, Q-009) | `app.` e `api.` no domínio novo | A DEC-038 é substituída pela DEC do nome |
-| **Marca do protótipo** (DEC-047, `docs/design/marca.md`) | Logo, símbolo, favicon e ícones (`boora/assets/marca/`: 5 SVG e 4 PNG) | As cores, a fonte e a direção A ficam. Só o desenho do nome muda |
-| **Textos** (`docs/design/voz.md`) | Toda frase com "o Boora" (o começo, os erros, os e-mails, a Polar) | A regra das duas vozes fica igual: "o [nome]" é a interface, "a Dani" é a IA |
-| **Protótipo** (`boora/prototipo/`) | Títulos das páginas e os textos com o nome | Hoje o nome aparece cerca de 890 vezes em 400 arquivos do `boora` e cerca de 760 vezes em 74 arquivos daqui (contagem com `grep -i boora` em 01/12/2026, que inclui os nomes de arquivo e de repositório) |
-| **Verificador** (`verificar_design.mjs`, nos dois repositórios) | Os comentários do cabeçalho; e o nome, se ele entrar nas palavras conferidas | A lista de palavras proibidas não cita "Boora" hoje. As regras da DEC-048 (um botão principal, o dia da semana pela data) não mudam |
-| **Capturas** (`docs/design/capturas/`) | Refazer as telas onde o nome aparece | Pelo mesmo script de Playwright das capturas |
-| **Issues** (#85 e as próximas) | O título e o texto do índice | O histórico (PRs e DECs antigas) não se reescreve |
-| **Documentos** (`docs/`) | O nome no texto corrido | As DECs antigas ficam como estão, com a nota de que a DEC do nome as substitui |
-
-**O que fica igual:** a **Dani** (DEC-041 a DEC-043), a direção visual (DEC-040), os tokens, os componentes, o fluxo
+**O que ficou igual:** a **Dani** (DEC-041 a DEC-043), a direção visual (DEC-040), os tokens, os componentes, o fluxo
 (`docs/fluxo/`), os workflows (os nomes `NN - Área - Nome` não levam o nome do app), os preços e a assinatura, e as
 decisões de infraestrutura (DEC-093 a DEC-101), exceto o nome do esquema e do projeto.
 
 ## Questões abertas para o Jean
 
-1. **Q-182 O nome do app.** Escolher um:
-   - **Toada** (recomendado): `toada.app` livre e `toadaapp.com.br` livre;
-   - **Embalo**: `useembalo.com.br` ou `embaloapp.com.br` livres (o `embalo.com.br` está vencido e parado, sem garantia
-     de liberar);
-   - **Passada**: `passada.app` livre e `usepassada.com.br` livre;
-   - **Manter "Boora"**, com o `useboora.com.br` (livre em 01/12/2026) e o `useboora.app` (livre).
+1. ~~**Q-182 O nome do app**~~ → **Toada** (DEC-102), sem domínio por enquanto (DEC-103).
+2. **Q-183** Antes do lançamento: a busca e o pedido da marca "Toada" no INPI (classes 9, 41, 42 e 44, como em
+   [marca.md](marca.md), seção 2), o @ no Instagram e o domínio (o `toada.app` e o `toadaapp.com.br`
+   estavam livres em 01/12/2026). Tarefa do Jean.
 
-   Antes de decidir, a busca no INPI do nome escolhido (classes 9, 41, 42 e 44), como em [marca.md](marca.md), seção 2,
-   e o @ no Instagram e no TikTok: nada disso deu para conferir daqui. Depois da resposta, num PR seguinte: a DEC do
-   nome, o domínio e o plano da renomeação. O passo 2 do [plano da Fase 3](../fase3/plano.md) só começa depois disso.
+## Anexo: o que a pesquisa de 19/11/2026 achou sobre o nome antigo
+
+Resumo da pesquisa de marca feita para o nome antigo (antes desta escolha), com as fontes. Fica aqui porque é o assunto
+deste documento; o [marca.md](marca.md) agora trata da marca Toada.
+
+- **"Boora: amizades pra rolês"**: app brasileiro ativo na App Store e no Google Play, mapa social para encontros em
+  grupo, que cita "treino" e "caminhada" entre as atividades; site `boora.space`; lançado em 08/01/2026 (agregador, não
+  oficial). Era o conflito mais sério: mesmo nome, mesmo país, mesmas lojas.
+- O `boora.com` era indicado (só em diretórios) como site da BOORA Architects, escritório de arquitetura dos EUA.
+- Apps "Bora" com nome parecido: BoraFit (calorias com IA, ramo vizinho), BORA – Políticas Públicas, BORA (Core),
+  BoraUm, BoraCar, Bora Pro Play e Bora Studio.
+- O INPI, o whois e o Instagram não deram para conferir naquela sessão.
+- Fontes (19/11/2026): [App Store](https://apps.apple.com/br/app/boora-amizades-pra-rol%C3%AAs/id6755944656),
+  [Google Play](https://play.google.com/store/apps/details?id=com.maikelgalvao.partiu&hl=en_US),
+  [boora.space](https://www.boora.space/pt), [ZoomInfo](https://www.zoominfo.com/c/boora-architects/5226760) e
+  [BoraFit](https://chrome-stats.com/d/me.borafit.app).
 
 ## Fontes
 
@@ -133,5 +141,5 @@ Todas consultadas em 01/12/2026.
   - [Ochy – Análise da passada](https://apps.apple.com/br/app/ochy-an%C3%A1lise-da-passada/id1531481638)
   - [eBatuque](https://apps.apple.com/us/app/ebatuque/id1554007194)
   - [Ritmove](https://apps.apple.com/ca/app/ritmove/id6743711012)
-- [marca.md](marca.md), de 19/11/2026: o app "Boora: amizades pra rolês" e o passo a passo do INPI
+- [marca.md](marca.md): o passo a passo do INPI e as regras das lojas
 - Não conferidos (rede bloqueada nesta sessão): `busca.inpi.gov.br`, a busca da App Store e o Instagram
