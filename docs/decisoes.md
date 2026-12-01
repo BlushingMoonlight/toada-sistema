@@ -3,7 +3,30 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-109**.
+Próximo número livre: **DEC-110**.
+
+## DEC-109 — A trilha de design: o Figma aprovado manda nas telas reais
+
+01/12/2026. Aplica o ADR 0004 do `saas-standards`, atualizado em 01/12/2026, a pedido do Jean (pelo orquestrador). Muda a
+regra do `CLAUDE.md` "o que já foi aprovado em HTML no protótipo não se refaz", que sai.
+
+- **O protótipo em HTML é o ponto de partida, não o fim.** O caminho é fluxo, pesquisa, Figma e só então código. As
+  telas reais da Fase 3 nascem do Figma aprovado pelo Jean, não do HTML do protótipo. O protótipo fica no `toada`
+  como está, como referência e para a conferência das jornadas (`conferir_fase2.mjs`).
+- **A pesquisa:** a seção 9 de `docs/pesquisa/design.md` (01/12/2026), com as fontes e as datas, e a tabela do que muda
+  em cada seção do protótipo.
+- **O Figma:** o arquivo "Toada — App" ([`docs/design/figma.md`](design/figma.md)), uma seção da árvore por vez, cada
+  uma com o antes (o protótipo importado como camadas), o depois (o redesenho) e a lista do que mudou e por quê; cada
+  tela cita o trecho do fluxo de onde veio. Os valores vêm do `tokens.css`, como variáveis; valor novo nasce no
+  `tokens.css`. Primeira seção: a 2 (Hoje e a conversa), porque fixa os padrões das outras.
+- **A aprovação:** o Jean comenta "Aprovado" (ou o que mudar) na seção, no Figma; um PR registra a aprovação em
+  `docs/design/figma.md`. Só depois as telas reais daquela seção são escritas.
+- **O fluxo continua mandando** (DEC-039): o que o Figma pedir de mudança de tela, ação ou toque vira questão e, se o
+  Jean aceitar, DEC e `docs/fluxo/` antes do código.
+- **O que fica com o Jean:** o plano do Figma (Q-186), a mudança proposta no Hoje (Q-187) e a tela acesa no treino
+  (Q-188).
+- **Pendência fora deste repositório:** o `standards/figma-first.md` do `saas-standards` ainda diz que "o que já foi
+  aprovado em HTML (protótipos do Toada) não se refaz"; o orquestrador alinha com o ADR 0004.
 
 ## DEC-108 — A prova do GitHub pelo crypto do Node, e a publicação compara com o n8n
 
