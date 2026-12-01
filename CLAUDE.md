@@ -65,13 +65,13 @@ desenhado; o que não entra na primeira entrega é marcado com a ordem de implem
   banco e no n8n" publica, no Merge, os workflows alterados e aplica os `sql/` novos pelo workflow 00 ("Aplicar SQL").
   Antes de editar um workflow, peça uma cópia nova do n8n e trabalhe em cima dela; nunca edite só na tela do n8n o
   que está no repositório.
-- **Infraestrutura (DEC-003, DEC-093 a DEC-099):** o banco é o **Supabase** (Postgres), conforme o ADR 0002 do
+- **Infraestrutura (DEC-003, DEC-093 a DEC-101):** o banco é o **Supabase** (Postgres), conforme o ADR 0002 do
   `saas-standards`: o Boora é o piloto. Como o Boora ainda não tem banco, não há migração: o banco nasce direto no
   Supabase, em São Paulo, no plano grátis até o primeiro usuário de verdade (DEC-095); o app só chega ao banco pelo n8n,
-  com a API de dados desligada e as tabelas no esquema `boora` (DEC-098); a entrada é a própria, pelo n8n (DEC-097); a
-  cópia diária vem com o plano pago (DEC-099). O n8n fica no Dokploy da VPS da Hostinger (Traefik com HTTPS), com o
-  banco dele num Postgres separado e sem Adminer (DEC-096). O passo a passo está em
-  [`docs/fase3/plano.md`](docs/fase3/plano.md).
+  com a API de dados desligada e as tabelas no esquema `boora`, do qual o usuário do n8n é o dono (DEC-098, DEC-101); a
+  entrada é a própria, pelo n8n (DEC-097); a cópia diária vem com o plano pago (DEC-099). O n8n fica no Dokploy da VPS
+  da Hostinger (Traefik com HTTPS), com o banco dele num Postgres separado e sem Adminer (DEC-096). O passo a passo está
+  em [`docs/fase3/plano.md`](docs/fase3/plano.md).
 - `scripts/`: scripts de apoio (conferências, geração de listas). Cada um explica no topo o que faz e como rodar.
 - `docs/`: `produto/` (o que é o Boora), `fluxo/` (o esqueleto: dados, telas, jornadas, IA, motor, arquitetura),
   `pesquisa/` (design, concorrentes, ciência, técnica, regulação, marca).

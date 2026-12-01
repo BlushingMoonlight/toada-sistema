@@ -59,14 +59,15 @@ flowchart LR
     RC -- "antes do Merge: cenários<br/>pelo 78 (DEC-067)" --> N
 ```
 
-- **Infraestrutura (DEC-003, DEC-093):** o banco do app é o Postgres do **Supabase** (ADR 0002 do `saas-standards`;
-  o Boora é o piloto). O n8n fica num projeto do Boora no Dokploy da VPS do Jean na Hostinger, e o Traefik do Dokploy
-  cuida do HTTPS. O projeto do Supabase fica em São Paulo, no plano grátis até o primeiro usuário de verdade, quando
-  passa ao pago, com a cópia diária (DEC-095, DEC-099). O banco do próprio n8n é um Postgres no Dokploy, separado dos
-  dados de saúde e sem porta aberta para fora; não há Adminer, e o banco do app é olhado pelo painel do Supabase
-  (DEC-096). **O app só fala com o n8n (DEC-098):** a API de dados do Supabase fica desligada, as tabelas ficam no
-  esquema `boora`, e o n8n conecta com um usuário que não é o dono do banco, com SSL, pelo pooler em modo sessão. A
-  entrada é a própria, pelo n8n (DEC-097).
+- **Infraestrutura (DEC-003, DEC-093 a DEC-101):** o banco do app é o Postgres do **Supabase** (ADR 0002 do
+  `saas-standards`; o Boora é o piloto). O n8n fica num projeto do Boora no Dokploy da VPS do Jean na Hostinger, e o
+  Traefik do Dokploy cuida do HTTPS. O projeto do Supabase fica em São Paulo, no plano grátis até o primeiro usuário de
+  verdade, quando passa ao pago, com a cópia diária (DEC-095, DEC-099). O banco do próprio n8n é um Postgres no Dokploy,
+  separado dos dados de saúde e sem porta aberta para fora; não há Adminer, e o banco do app é olhado pelo painel do
+  Supabase (DEC-096). **O app só fala com o n8n (DEC-098):** a API de dados do Supabase fica desligada, as tabelas ficam
+  no esquema `boora`, e o n8n conecta com SSL, pelo pooler em modo sessão, com um usuário só, que não é o `postgres` nem
+  o dono do projeto e é dono do esquema `boora`; o workflow 00 aplica os `sql/` com ele (DEC-101). A entrada é a
+  própria, pelo n8n (DEC-097).
 - O app é estático (HTML, JS, CSS e o service worker), em `app.` de um domínio próprio, servido pelo GitHub Pages ou,
   como a pesquisa recomenda, pelo próprio Dokploy a partir do repositório `boora` (Q-053, decisão do Jean). A API fica
   em `api.` do mesmo domínio, na frente do n8n (ver [tecnico.md](../pesquisa/tecnico.md), seção 1).

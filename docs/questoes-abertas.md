@@ -17,13 +17,8 @@ Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas qu
 ## Em aberto
 
 **Nenhuma questão de produto em aberto** (fechamento da Fase 2, 21/11/2026). A última, a Q-174, virou a DEC-089.
-As do banco no Supabase (Q-175 a Q-179) viraram as DEC-095 a DEC-099. Fica uma técnica, abaixo, e as tarefas do
-Jean, separadas: não mudam o fluxo nem o desenho.
-
-- **Q-181** Quem fica dono das tabelas do app no Supabase (de [fase3/plano.md](fase3/plano.md), passo 2). O workflow
-  00 aplica os `sql/` com o mesmo usuário que o n8n usa no dia a dia (ele vira dono do esquema `boora` e pode criar
-  tabelas) ou com um segundo usuário, só para aplicar o SQL, e o do dia a dia só lê e grava dados? (Sugestão: dois
-  usuários, nenhum deles o `postgres`.) Antes da entrega 1.
+As do banco no Supabase (Q-175 a Q-179 e Q-181) viraram as DEC-095 a DEC-099 e a DEC-101. O que
+sobra são as tarefas do Jean, abaixo, separadas: não mudam o fluxo nem o desenho.
 
 ## Tarefas fora do esqueleto (DEC-031)
 
@@ -146,3 +141,4 @@ Não mudam o fluxo; são coisas a fazer.
 | Q-177 Entrada | DEC-097 |
 | Q-178 Por onde o app chega ao banco | DEC-098 |
 | Q-179 Backup | DEC-099 |
+| Q-181 Dono das tabelas | DEC-101 |

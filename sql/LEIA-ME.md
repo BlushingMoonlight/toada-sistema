@@ -1,7 +1,8 @@
 # SQL
 
 O banco (o Postgres do Supabase, DEC-093), em arquivos numerados `NNN_assunto.sql` (`001_perfil.sql`). As tabelas do
-app ficam no esquema `boora`, nunca no `public` (DEC-098).
+app ficam no esquema `boora`, nunca no `public` (DEC-098). O usuário do n8n é o dono do esquema e aplica os arquivos
+pelo workflow 00 (DEC-101).
 
 - Sempre o próximo número livre.
 - **Um arquivo aplicado nunca é editado.** Para corrigir, crie outro.
