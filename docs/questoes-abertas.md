@@ -10,22 +10,37 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-175**. (A Q-129 ficou sem uso.)
+Próximo número livre: **Q-181**. (A Q-129 ficou sem uso.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
 ## Em aberto
 
 **Nenhuma questão de produto em aberto** (fechamento da Fase 2, 21/11/2026). A última, a Q-174, virou a DEC-089.
-O que sobra são as tarefas do Jean, abaixo, separadas: não mudam o fluxo nem o desenho.
+O que sobra são as questões técnicas do Supabase, logo abaixo, e as tarefas do Jean, separadas: não mudam o fluxo nem
+o desenho.
+
+### O banco no Supabase (DEC-093)
+
+Vêm de [fase3/plano.md](fase3/plano.md), onde estão com mais contexto. O passo 2 de "Antes da entrega 1" espera estas
+respostas.
+
+- **Q-175** A região e o plano do projeto no Supabase (sugestão: a região de São Paulo).
+- **Q-176** Onde fica o banco do próprio n8n e se o Adminer continua (sugestão: o banco do n8n num Postgres no
+  Dokploy, sem Adminer).
+- **Q-177** A entrada: a própria, no n8n (código no e-mail, token, porteiro 03), ou a do Supabase.
+- **Q-178** Por onde o app chega ao banco: só pelo n8n ou também direto ao Supabase, com a chave pública e o RLS
+  (sugestão: só pelo n8n).
+- **Q-179** O backup: a cópia do próprio Supabase basta, ou também uma cópia fora dele, com prazo de guarda e quem a
+  roda.
 
 ## Tarefas fora do esqueleto (DEC-031)
 
 Não mudam o fluxo; são coisas a fazer.
 
 **Do Jean**
-- **Q-061** Ver no painel da Hostinger em que país fica a VPS (LGPD: fora do Brasil, o banco é transferência
-  internacional).
+- **Q-061** Ver no painel da Hostinger em que país fica a VPS (LGPD: o n8n, que passa os dados de saúde, fica lá; fora
+  do Brasil, é transferência internacional). A região do banco é a Q-175.
 - **Q-009** Ver no registro.br se o `boora.com.br` está livre; senão, o `boora.app` ou parecido (DEC-038). O desenho
   não depende disso.
 - **Q-060** Testar num iPhone e num iPad de verdade antes de cada entrega.
@@ -59,6 +74,8 @@ Não mudam o fluxo; são coisas a fazer.
 - **Q-173** A licença do n8n: guardar os tokens OAuth das pessoas pode exigir a licença Embed. Perguntar a
   `license@n8n.io` antes da entrega 3.
 - As cláusulas-padrão da ANPD com a OpenAI (DEC-016) e com o Asaas, se for o caso.
+- **Q-180** O Supabase como operador (DEC-093): o acordo de tratamento de dados, a transferência internacional se a
+  região for fora do Brasil (Q-175) e o que a Política de Privacidade do Boora diz sobre onde ficam os dados.
 - **Q-156** O instrumento para mandar as linhas do exame de sangue à OpenAI (fora do Brasil) e o pedido de retenção
   zero (DEC-065).
 - **Q-154** Pedir à USP a autorização de uso comercial da TBCA (licença NC-ND). Até lá, B12, vitamina D e folato ficam
@@ -93,7 +110,7 @@ Não mudam o fluxo; são coisas a fazer.
 | Q-046 a Q-050, Q-052 A IA e os avisos | DEC-028 |
 | Q-051 Tom | DEC-020 |
 | Q-053 Onde servir o app | DEC-015 |
-| Q-054 Hospedagem | DEC-003 |
+| Q-054 Hospedagem | DEC-003 (o banco: DEC-093) |
 | Q-055 IA | DEC-016 |
 | Q-056 a Q-058, Q-059 Técnica | DEC-030 (e DEC-018, avisos de falha) |
 | Q-068 Teste sem cartão | DEC-032 |

@@ -3,7 +3,38 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-093**.
+Próximo número livre: **DEC-095**.
+
+## DEC-094 — O Merge passa a ser do orquestrador
+
+01/12/2026. Fase 2 da padronização do `saas-standards` (ADR 0008 e `standards/workflow.md`, decisão do Jean de
+30/11/2026). **Quem dá o Merge é o orquestrador** (a sessão do `saas-standards`), na ordem escrita no PR, depois de:
+conferir o PR (escopo, regras e alinhamento), um revisor independente sem bloqueio e a **CI verde**. CI vermelha é
+corrigida no próprio PR, nunca na `main`. A única exceção é o PR que apaga dado em produção (`DROP`, exclusão de dados,
+`sql/` destrutivo): antes do Merge, o orquestrador pede o ok do Jean.
+
+A sessão de cada repositório abre o PR, roda os conferidores, abre o revisor e para; não dá o Merge. O `CLAUDE.md`
+começa com o bloco `saas-standards` v6, que vence o conteúdo local em conflito. Aplicada no `CLAUDE.md`, no
+`README.md`, no modelo de PR, em `fase3/plano.md`, `fluxo/arquitetura.md` e `fluxo/cenarios.md`.
+
+## DEC-093 — O banco é o Supabase (o Boora é o piloto)
+
+01/12/2026. Aplica o ADR 0002 do `saas-standards` (decisão do Jean): **o Supabase é o padrão de banco dos SaaS na
+nuvem**, e o Boora, que ainda não tem servidor, é o **piloto** e começa direto nele. Substitui a parte do banco da
+DEC-003 (o Postgres no Dokploy).
+
+- **Muda:** o banco do app é o Postgres do Supabase, e não mais um serviço Postgres no Dokploy.
+- **Não muda:** o app em HTML no GitHub Pages (DEC-015); o n8n como servidor (webhooks), no Dokploy da VPS da
+  Hostinger, com o Traefik; a ligação com o GitHub (DEC-005): os `sql/` numerados, aplicados no Merge pelo workflow 00,
+  agora com a conexão do Supabase; os dados de saúde como dados sensíveis.
+- **Não está decidido** (vai para o Jean, Q-175 a Q-180, em `fase3/plano.md` e `questoes-abertas.md`): a região e o
+  plano do projeto, onde fica o banco do próprio n8n (e se o Adminer fica), a entrada (a própria ou a do Supabase), se
+  o app fala só com o n8n ou também com o Supabase (as chaves e o RLS), o backup e o acordo de tratamento de dados.
+- Nenhum projeto no Supabase foi criado e nenhum SQL foi escrito: esta é só a decisão e os documentos. O projeto nasce
+  no passo a passo de `fase3/plano.md`, depois das respostas.
+
+Aplicada no `CLAUDE.md`, em `fase3/plano.md`, `fluxo/arquitetura.md`, `pesquisa/tecnico.md`, `sql/LEIA-ME.md` e
+`questoes-abertas.md`.
 
 ## DEC-092 — A Fase 2 fecha
 
@@ -837,9 +868,12 @@ quando o Jean aprovar a Fase 1. Na Fase 1 não se escreve código do app. Pedido
 19/11/2026. O app é um site (HTML, JS e CSS) usado no celular e no iPad e instalado na Tela de Início; o repositório
 dele é o `boora`. O servidor é o n8n (webhooks) e o banco é Postgres.
 
-**Infraestrutura:** a VPS do Jean na Hostinger, com o **Dokploy**. Lá fica um projeto novo do Boora com o n8n, o
-Postgres e o Adminer. O proxy com HTTPS é o Traefik do próprio Dokploy. O Adminer fica desligado quando não está em
-uso. Falta conferir em que país está a VPS, por causa da LGPD (Q-061).
+**Infraestrutura:** a VPS do Jean na Hostinger, com o **Dokploy**. Lá fica um projeto novo do Boora com o n8n, ~~o
+Postgres e o Adminer~~. O proxy com HTTPS é o Traefik do próprio Dokploy. ~~O Adminer fica desligado quando não está em
+uso.~~ Falta conferir em que país está a VPS, por causa da LGPD (Q-061).
+
+**Banco substituído por DEC-093:** o Postgres do app é o do Supabase (ADR 0002 do `saas-standards`), fora do Dokploy;
+o banco do próprio n8n e o Adminer ficam para a Q-176. O resto continua valendo.
 
 **Onde o app é servido:** no GitHub Pages (confirmado pela DEC-015). A pesquisa recomendava servir pelo Dokploy,
 na mesma VPS, a partir do próprio repositório `boora` (ver `docs/pesquisa/tecnico.md`).

@@ -1,3 +1,16 @@
+<!-- bloco-saas-standards v6 — início (copiado do saas-standards; não editar à mão). ADICIONADO no topo do CLAUDE.md do repo; o conteúdo local continua abaixo. -->
+Este repositório segue os padrões de `saas-standards` (fonte única da verdade).
+**Em conflito entre este bloco e o conteúdo local abaixo, o bloco vence** (ex.: fluxo, PR, revisão, merge).
+
+- **Fluxograma primeiro:** toda feature nova **ou mudança de comportamento** passa pelo fluxograma antes do design. Depois: pesquisa → Figma → código. O fluxograma é fluxo/dados/conexões/toques, não visual.
+- **Git é a única via de escrita em produção;** MCP é leitura/rascunho.
+- **Tudo por PR em português, com revisor independente; nunca push na `main`.** Quem dá o merge é o **orquestrador** (sessão do `saas-standards`), com a CI verde; PR que apaga dado em produção precisa do ok do Jean antes. Esta sessão abre o PR e para; não mergeia.
+- **Alinhamento perfeito:** o PR escreve a doc no estado de **depois do merge** ("saiu", "concluída", nunca "aberto" sobre si mesmo); o último PR de um trabalho fecha tudo; Issues e índice são atualizados logo depois do merge.
+- **Transversal é ADR; local é DEC; ADR vence DEC.**
+- **Banco:** o **destino** é Supabase (ADR 0002). **Até a migração deste repo acontecer por plano aprovado, o banco atual segue valendo** — não migre nem adapte por conta própria.
+- **Recurso compartilhado: pare e pergunte.** A VPS é única (n8n, Postgres, Chatwoot, Evolution juntos) e o formulário da AVX passa pelo workflow 41 do RXSync. A "Central RXSync" é o painel admin do RXSync e **fica** (a antiga Central pessoal já foi apagada).
+<!-- bloco-saas-standards v6 — fim -->
+
 # Instruções para o Claude neste repositório
 
 O Boora é um app para quem quer evoluir na academia, com uma IA que age como personal trainer o tempo todo. O produto
@@ -9,7 +22,9 @@ workflows do n8n, o SQL e os scripts. O site, que no começo é o próprio app e
 
 - O dono, Jean, trabalha **só pelo iPad**. Toda entrega é um **pull request em português**, pequeno e fácil de ler no
   iPad, no modelo [`.github/pull_request_template.md`](.github/pull_request_template.md).
-- **Nunca** faça merge nem push direto na `main`. Quem faz o Merge é o Jean, depois do revisor (outro Claude, no app).
+- **Nunca** faça merge nem push direto na `main`. Esta sessão abre o PR, roda os conferidores, abre um revisor
+  independente e para. **Quem faz o Merge é o orquestrador** (a sessão do `saas-standards`), com a CI verde e o revisor
+  sem bloqueio (ADR 0008, DEC-094). PR que apaga dado em produção precisa do ok do Jean antes do Merge.
 - Diagramas em Mermaid dentro do Markdown (o GitHub mostra no iPad). Nada de imagem que o Jean não consiga abrir.
 - Tudo o que você não souber vai para "Questões abertas para o Jean", no fim do documento, e não para dentro do texto
   como se estivesse decidido.
@@ -24,6 +39,8 @@ O método é o centro do projeto ([`docs/fluxo/LEIA-ME.md`](docs/fluxo/LEIA-ME.m
 2. **O encaixe**: em que ponto da árvore ([`docs/fluxo/arvore.md`](docs/fluxo/arvore.md)) a tela ou a ação entra, com
    os nomes do dicionário ([`docs/fluxo/dados.md`](docs/fluxo/dados.md)).
 3. **Só então o visual** (layout, UI, UX e UX writing), que começa na Fase 2, depois que o Jean aprovar a Fase 1.
+   Layout novo passa pela pesquisa e pelo Figma antes do código (ADR 0004 do `saas-standards`); o que já foi aprovado
+   em HTML no protótipo não se refaz.
 
 Todo PR que muda tela, ação ou texto que a pessoa lê mostra a árvore e os toques (seção "Fluxo e design" do modelo).
 
@@ -48,8 +65,11 @@ desenhado; o que não entra na primeira entrega é marcado com a ordem de implem
   banco e no n8n" publica, no Merge, os workflows alterados e aplica os `sql/` novos pelo workflow 00 ("Aplicar SQL").
   Antes de editar um workflow, peça uma cópia nova do n8n e trabalhe em cima dela; nunca edite só na tela do n8n o
   que está no repositório.
-- **Infraestrutura (DEC-003):** Dokploy na VPS da Hostinger (n8n, Postgres e Adminer; Traefik com HTTPS). O Adminer
-  fica desligado quando não está em uso.
+- **Infraestrutura (DEC-003, DEC-093):** o banco é o **Supabase** (Postgres), conforme o ADR 0002 do `saas-standards`:
+  o Boora é o piloto. O n8n fica no Dokploy da VPS da Hostinger (Traefik com HTTPS). Os pontos do plano da Fase 3 que
+  mudam com o Supabase (entrada, banco do n8n, backup, região) estão em "Questões abertas para o Jean" de
+  [`docs/fase3/plano.md`](docs/fase3/plano.md) e não se decidem sem ele. Nenhum projeto no Supabase é criado antes
+  disso. Se o Adminer ficar (Q-176), ele fica desligado quando não está em uso.
 - `scripts/`: scripts de apoio (conferências, geração de listas). Cada um explica no topo o que faz e como rodar.
 - `docs/`: `produto/` (o que é o Boora), `fluxo/` (o esqueleto: dados, telas, jornadas, IA, motor, arquitetura),
   `pesquisa/` (design, concorrentes, ciência, técnica, regulação, marca).
@@ -81,7 +101,7 @@ Peso, medidas, fotos, alimentação, restrições, lesões, gravidez, sono e tre
 - **Fase 1** (fechada): estrutura, pesquisa e esqueleto completo (`docs/fluxo/`), DEC-001 a DEC-035.
 - **Fase 2** (fechada, DEC-092): juntar fluxo e design (visual, UI, UX e UX writing), DEC-036 a DEC-092. Regras na seção
   abaixo; a conferência (`scripts/conferir_fase2.mjs`, Action "Conferir a Fase 2") continua em todo PR.
-- **Fase 3** (a próxima): o servidor (n8n, Postgres e o Dokploy) e a IA de verdade, pelo plano de
+- **Fase 3** (a próxima): o servidor (o n8n no Dokploy e o banco no Supabase, DEC-093) e a IA de verdade, pelo plano de
   [`docs/fase3/plano.md`](docs/fase3/plano.md).
 
 ## Fase 2: design (DEC-039)
@@ -97,8 +117,9 @@ Peso, medidas, fotos, alimentação, restrições, lesões, gravidez, sono e tre
   (`boora/assets/design/tokens.css`). O `verificar_design.mjs` bloqueia valor fora dos tokens, alvo menor que 44 px,
   contraste abaixo do mínimo, texto abaixo de 12 px e palavra proibida.
 - **Capturas** de cada tela em 390 px (iPhone) e 820 px (iPad), em claro e escuro, feitas com Playwright e linkadas na
-  descrição do PR, para o Jean ver no iPad antes do Merge.
+  descrição do PR, para o Jean ver no iPad.
 - **Estados:** cada tela com o caso normal, vazio, erro e, onde existir, o de 14 a 17 anos.
 - **PR em par:** quando a entrega mexe no `boora` e no `boora-sistema`, os dois PRs se citam e dizem a ordem do Merge.
-- **Toda entrega termina com os links de Merge em ordem**, dizendo qual repositório entra primeiro quando houver par.
+- **Toda entrega termina com os links dos PRs em ordem de Merge**, dizendo qual repositório entra primeiro quando houver
+  par; o orquestrador confere e dá o Merge nessa ordem.
 - **Jurídico:** o Jean é formado em Direito; o que antes ia "ao advogado" é **tarefa jurídica do Jean** (DEC-036).
