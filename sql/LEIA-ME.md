@@ -1,8 +1,8 @@
 # SQL
 
 O banco (o banco `toada` do Postgres do projeto no Dokploy, DEC-110), em arquivos numerados `NNN_assunto.sql` (`001_sistema.sql`). As tabelas do
-app ficam no esquema `toada`, nunca no `public` (DEC-098, DEC-104). O usuário do n8n é o dono do esquema e aplica os
-arquivos pelo workflow 00 (DEC-101).
+app ficam no esquema `toada`, nunca no `public` (DEC-104, DEC-110). O usuário do n8n é o dono do banco e do esquema e
+aplica os arquivos pelo workflow 00 (DEC-110).
 
 - Sempre o próximo número livre.
 - **Um arquivo aplicado nunca é editado.** Para corrigir, crie outro.

@@ -107,7 +107,7 @@ Os cenários usam só as personas inventadas; nenhum teste usa dado de pessoa re
 
 Um passo a passo, na ordem. Nenhum destes passos põe senha, token ou chave no GitHub fora dos segredos das Actions, nem
 em PR, Issue ou commit. Os passos 1, 3 e 4 estão feitos (01/12/2026); o 2 mudou com a DEC-110 (o banco no Postgres do Dokploy) e
-se faz junto do Merge daquele PR; falta o 5, conta a conta, com a entrega que usa cada uma, e o 6, antes do primeiro
+se faz junto do Merge do PR dela; falta o 5, conta a conta, com a entrega que usa cada uma, e o 6, antes do primeiro
 usuário de verdade.
 
 ### 1. O nome e os endereços (DEC-102, DEC-103)
@@ -140,38 +140,60 @@ orquestrador depois do item 2.5.
    1. Antes de tudo, o snapshot do dia da VPS na Hostinger (ADR 0012, item 4).
    2. A senha nova do `toada_n8n`: o Jean gera no gerenciador de senhas (Bitwarden), longa e aleatória, só com letras e
       números, e guarda lá. Ela não vai para o GitHub, nem para PR, nem para o chat.
-   3. Dokploy › projeto **toada** › o serviço Compose › aba **Logs** ou **Terminal** › escolher o contêiner do
-      **Postgres** (não o do n8n) › abrir o terminal (`sh`) e entrar no Postgres com o usuário do próprio modelo:
+   3. Dokploy › projeto **toada** › o serviço Compose (o "n8n with Postgres") › aba **Docker** › na lista dos
+      contêineres, o do **Postgres** (o nome termina com o do serviço do banco, como `postgres` ou `db`; não o do n8n) ›
+      **Terminal** › `sh` › **Connect**. Entrar no Postgres com o usuário do próprio modelo:
 
       ```sh
       psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"
       ```
 
-   4. Colar, de uma vez, o bloco abaixo. O `\password` pede a senha nova duas vezes, sem mostrar (assim ela não fica no
-      histórico):
+   4. Em **três colagens**, nesta ordem, uma de cada vez, olhando o resultado de cada uma antes da próxima: nenhuma
+      linha pode mostrar `ERROR`. Se mostrar, parar e chamar o orquestrador.
+      - **Colagem A** — o usuário:
 
-      ```sql
-      -- O usuário do n8n para os dados do app (DEC-110): sem superusuário, sem criar banco nem usuário.
-      CREATE ROLE toada_n8n LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE;
-      \password toada_n8n
-      -- O banco do app, separado do banco do n8n, com o toada_n8n como dono.
-      CREATE DATABASE toada OWNER toada_n8n;
-      REVOKE ALL ON DATABASE toada FROM PUBLIC;
-      -- Ninguém além do dono entra no banco do n8n (o dono continua entrando).
-      SELECT format('REVOKE CONNECT ON DATABASE %I FROM PUBLIC', current_database()) \gexec
-      -- O 001_sistema.sql foi escrito para o Supabase e tira permissões de "anon" e "authenticated": os dois existem
-      -- aqui só para ele rodar sem ser editado. Sem entrada e sem permissão nenhuma.
-      CREATE ROLE anon NOLOGIN;
-      CREATE ROLE authenticated NOLOGIN;
-      -- Dentro do banco novo: o esquema toada, do toada_n8n.
-      \c toada
-      CREATE SCHEMA toada AUTHORIZATION toada_n8n;
-      REVOKE ALL ON SCHEMA public FROM PUBLIC;
-      ALTER ROLE toada_n8n IN DATABASE toada SET search_path = toada, public;
-      ALTER DEFAULT PRIVILEGES FOR ROLE toada_n8n IN SCHEMA toada REVOKE ALL ON TABLES FROM PUBLIC;
-      ALTER DEFAULT PRIVILEGES FOR ROLE toada_n8n IN SCHEMA toada REVOKE ALL ON SEQUENCES FROM PUBLIC;
-      ALTER DEFAULT PRIVILEGES FOR ROLE toada_n8n REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC;
-      ```
+        ```sql
+        \set ON_ERROR_STOP on
+        -- O usuário do n8n para os dados do app (DEC-110): sem superusuário, sem criar banco nem usuário.
+        CREATE ROLE toada_n8n LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE;
+        ```
+
+      - **Digitar** (não colar junto com mais nada) a linha abaixo e, quando pedir, a senha nova duas vezes (ela não
+        aparece na tela nem fica no histórico):
+
+        ```sql
+        \password toada_n8n
+        ```
+
+      - **Colagem B** — o banco, e o fechamento dos outros bancos:
+
+        ```sql
+        \set ON_ERROR_STOP on
+        -- O banco do app, separado do banco do n8n, com o toada_n8n como dono.
+        CREATE DATABASE toada OWNER toada_n8n;
+        REVOKE ALL ON DATABASE toada FROM PUBLIC;
+        -- Ninguém além do dono entra no banco do n8n nem no banco "postgres" (os donos continuam entrando).
+        SELECT format('REVOKE CONNECT ON DATABASE %I FROM PUBLIC', current_database()) \gexec
+        REVOKE CONNECT ON DATABASE postgres FROM PUBLIC;
+        -- O 001_sistema.sql foi escrito para o Supabase e tira permissões de "anon" e "authenticated": os dois existem
+        -- aqui só para ele rodar sem ser editado. Valem para o Postgres inteiro, sem entrada e sem permissão nenhuma.
+        CREATE ROLE anon NOLOGIN;
+        CREATE ROLE authenticated NOLOGIN;
+        \c toada
+        ```
+
+        Conferir que o começo da linha mudou para `toada=#`. Se não mudou, parar aqui e chamar o orquestrador.
+      - **Colagem C** — o esquema, já dentro do banco `toada`:
+
+        ```sql
+        \set ON_ERROR_STOP on
+        CREATE SCHEMA toada AUTHORIZATION toada_n8n;
+        REVOKE ALL ON SCHEMA public FROM PUBLIC;
+        ALTER ROLE toada_n8n IN DATABASE toada SET search_path = toada, public;
+        ALTER DEFAULT PRIVILEGES FOR ROLE toada_n8n IN SCHEMA toada REVOKE ALL ON TABLES FROM PUBLIC;
+        ALTER DEFAULT PRIVILEGES FOR ROLE toada_n8n IN SCHEMA toada REVOKE ALL ON SEQUENCES FROM PUBLIC;
+        ALTER DEFAULT PRIVILEGES FOR ROLE toada_n8n REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC;
+        ```
 
    5. Conferir, ainda no `psql`, e sair:
 
@@ -181,7 +203,8 @@ orquestrador depois do item 2.5.
       \q
       ```
 
-      O `\l` mostra o banco `toada` com o dono `toada_n8n`; o `\dn`, o esquema `toada` com o mesmo dono.
+      O `\l` mostra o banco `toada` com o dono `toada_n8n`; o `\dn`, o esquema `toada` com o mesmo dono. Depois, no n8n
+      › **Executions**, conferir que o n8n segue abrindo (o banco dele continua com o dono de sempre).
 3. **A credencial do n8n (logo antes do Merge).** No n8n › **Credentials** › "Banco do Toada (Supabase)" › editar:
    - **Name:** `Banco do Toada` (sem o "(Supabase)": os workflows 00 a 03 já usam o nome novo);
    - **Host:** o mesmo valor de `DB_POSTGRESDB_HOST` que está no `environment:` do serviço `n8n` no Compose (o nome
@@ -190,7 +213,9 @@ orquestrador depois do item 2.5.
    - **SSL:** `disable` (a conexão não sai da rede interna do Docker);
    - **Save**: o n8n testa a conexão e mostra "Connection tested successfully".
 
-   Entre este passo e o Merge, os workflows 01 a 03 apontam para um banco ainda vazio: o Merge vem logo em seguida.
+   Entre este passo e o Merge, os workflows 01 a 03 apontam para um banco ainda vazio: não usar o app nessa janela, e
+   o Merge vem logo em seguida. Por isso, este passo só começa quando o orquestrador disser que está pronto para o
+   Merge (a senha antiga do Supabase fica só na credencial, então não há volta simples).
 4. **O Merge aplica o SQL.** O Jean avisa o orquestrador que os passos 2 e 3 estão feitos, e o orquestrador dá o Merge.
    A Action "Publicar no banco e no n8n" roda sozinha (o PR muda `n8n/`): publica os workflows com o nome novo da
    credencial e manda os `sql/` ao workflow 00. Como o banco novo começa sem `sql_aplicados`, o 00 aceita primeiro só o
@@ -267,7 +292,7 @@ também em [questoes-abertas.md](../questoes-abertas.md):
 1. **Q-183 Antes do lançamento: a marca, o @ e o domínio** (DEC-103). A busca e o pedido de "Toada" no INPI (classes
    9, 41, 42 e 44), o @ no Instagram e o domínio (o `toada.app` e o `toadaapp.com.br` estavam livres em
    01/12/2026; [pesquisa/marca.md](../pesquisa/marca.md)). Tarefa do Jean.
-2. **Q-184 O e-mail dos códigos sem domínio próprio.** A entrada é pelo código no e-mail (DEC-097), e o e-mail precisa
+2. **Q-184 O e-mail dos códigos sem domínio próprio.** A entrada é pelo código no e-mail (DEC-097, mantida pela DEC-110), e o e-mail precisa
    sair de um domínio verificado (SPF e DKIM) para não cair no spam. Sem domínio do Toada (DEC-103), no teste: usar um
    domínio que o Jean já tem (o que mexe em outro SaaS é recurso compartilhado), registrar só o domínio do e-mail agora,
    ou testar só com o Jean e poucas pessoas aceitando o risco do spam? Antes do item 2 da entrega 1 (a conta).
