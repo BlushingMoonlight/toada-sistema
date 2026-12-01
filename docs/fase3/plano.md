@@ -270,8 +270,8 @@ orquestrador depois do item 2.5.
 - **OpenAI:** a conta do Toada, com o pedido de retenção zero para os dados de saúde (Q-156) e as cláusulas-padrão da
   ANPD (tarefa jurídica).
 - **Asaas:** a conta do Toada, primeiro em teste. A produção só depois do teste de ponta a ponta da assinatura.
-- **E-mail de envio (DEC-111):** o Resend, com o domínio **duartecavalheiro.com**, que o Jean já tem verificado (SPF e
-  DKIM), até o Toada ter domínio próprio (DEC-103). A chave vem pelo orquestrador quando o fluxo da conta for
+- **E-mail de envio (DEC-111):** o Resend, com o domínio **duartecavalheiro.com**, que o Jean já tem verificado, até o
+  Toada ter domínio próprio (DEC-103). A chave vem pelo orquestrador quando o fluxo da conta for
   construído (entrega 1, item 2).
 - **Polar** (antes da entrega 3) e **Zepp** (na entrega 6): as tarefas de `questoes-abertas.md`.
 
@@ -279,9 +279,11 @@ orquestrador depois do item 2.5.
 
 1. **A restauração do backup da VPS testada** (DEC-110): o banco do app vai junto com a cópia da VPS inteira da
    Hostinger. Nenhum usuário de verdade entra antes de uma restauração de teste dar certo.
-2. As tarefas jurídicas de `questoes-abertas.md` que valem para o lançamento: a revisão geral de dados e saúde (Q-006)
-   com um advogado (DEC-110); a aferição de idade (Q-064), o que o
-   responsável vê (Q-065), o encarregado de dados (Q-013), os textos fixos de segurança (Q-016) e a licença do n8n para
+2. **O e-mail do código no domínio do Toada** (DEC-111), quando houver o domínio (Q-183): a troca muda o remetente que
+   a pessoa vê, então vem antes do primeiro usuário de verdade.
+3. As tarefas jurídicas de `questoes-abertas.md` que valem para o lançamento: a revisão geral de dados e saúde (Q-006)
+   com um advogado (DEC-110); o Resend na Política de Privacidade e, se for o caso, nas cláusulas-padrão (DEC-111);
+   a aferição de idade (Q-064), o que o responsável vê (Q-065), o encarregado de dados (Q-013), os textos fixos de segurança (Q-016) e a licença do n8n para
    os tokens dos relógios (Q-173, antes da entrega 3).
 
 ## Questões abertas para o Jean

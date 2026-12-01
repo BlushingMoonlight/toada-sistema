@@ -17,9 +17,9 @@ Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas qu
 ## Em aberto
 
 **Três questões em aberto:** a Q-186 a Q-188, da trilha de design (DEC-109). A Q-184 (o e-mail dos códigos) virou a
-DEC-111. A última da Fase 2, a Q-174,
-virou a DEC-089; as do banco no Supabase (Q-175 a Q-179 e Q-181) viraram as DEC-095 a DEC-099 e a DEC-101, e a Q-180 saiu com o Supabase (DEC-110); o nome do
-app (Q-182) virou a DEC-102, e o artigo (Q-185), a DEC-105. Depois vêm as tarefas do Jean, separadas: não mudam o fluxo nem o desenho.
+DEC-111. A última da Fase 2, a Q-174, virou a DEC-089; as do banco no Supabase (Q-175 a Q-179 e Q-181) viraram as
+DEC-095 a DEC-099 e a DEC-101, e a Q-180 saiu com o Supabase (DEC-110); o nome do app (Q-182) virou a DEC-102, e o
+artigo (Q-185), a DEC-105. Depois vêm as tarefas do Jean, separadas: não mudam o fluxo nem o desenho.
 
 - **Q-186** Qual plano do Figma? (de [design/figma.md](design/figma.md)) O arquivo "Toada — App" está no Starter: 3
   páginas por arquivo, 1 modo de variável (sem o escuro como modo) e um limite de uso do conector do Claude, que acabou
@@ -38,7 +38,8 @@ Não mudam o fluxo; são coisas a fazer.
 **Do Jean**
 - **Q-183** Antes do lançamento (DEC-103): a busca e o pedido da marca "Toada" no INPI (classes 9, 41, 42 e 44), o @
   no Instagram e o domínio (o `toada.app` e o `toadaapp.com.br` estavam livres em 01/12/2026). O passo a
-  passo está em [pesquisa/marca.md](pesquisa/marca.md). Junta a antiga Q-009 (o domínio).
+  passo está em [pesquisa/marca.md](pesquisa/marca.md). Junta a antiga Q-009 (o domínio). Com o domínio, o e-mail do código passa
+  para ele (DEC-111).
 - **Q-060** Testar num iPhone e num iPad de verdade antes de cada entrega.
 - **Q-155** Levar os protocolos de `conhecimento/` (Parte 2 da frente) ao CRN e ao CREF para revisão e assinatura, a
   cada mudança e uma vez por ano (DEC-058).
@@ -152,6 +153,6 @@ Não mudam o fluxo; são coisas a fazer.
 | Q-180 O Supabase como operador | Saiu com o Supabase (DEC-110) |
 | Q-061 País da VPS | Respondida pelo Jean em 01/12/2026: a VPS é a mesma do RXSync, na Hostinger, em São Paulo (fato, sem DEC) |
 | Q-182 Nome do app | DEC-102 (Toada) |
-| Q-185 O artigo do nome | DEC-105 ("o Toada") |
 | Q-184 O e-mail dos códigos sem domínio próprio | DEC-111 (duartecavalheiro.com, pelo Resend) |
+| Q-185 O artigo do nome | DEC-105 ("o Toada") |
 | Q-009 Domínio | Juntada à Q-183 (DEC-103: sem domínio por enquanto) |
