@@ -4,8 +4,8 @@
 --   As regras ficam aqui, no banco; os workflows só chamam as funções (DEC-106).
 -- Quem usa: o workflow 00 (toada.aplicar_sql), o 01 (toada.registrar_falha), o 02 (toada.limpeza_diaria), o 03
 --   (toada.porteiro) e, depois, a área do administrador (falhas, estado das rotinas, textos fixos).
--- Pode rodar de novo: sim. Tudo é IF NOT EXISTS ou CREATE OR REPLACE. É o primeiro arquivo: o workflow 00 o aplica
---   direto, porque a toada.aplicar_sql nasce aqui (sql/LEIA-ME.md, "O primeiro arquivo").
+-- Pode rodar de novo: sim. Tudo é IF NOT EXISTS ou CREATE OR REPLACE. É o primeiro arquivo: antes dele, o workflow 00
+--   cria só a toada.sql_aplicados e a toada.aplicar_sql com o mesmo texto daqui (sql/LEIA-ME.md, "O primeiro arquivo").
 -- Esquema: toada (DEC-104). Dono: toada_n8n (DEC-101). Sem dado de pessoa nestas tabelas.
 -- Sem BEGIN/COMMIT: o arquivo inteiro já roda numa transação.
 
