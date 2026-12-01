@@ -41,8 +41,9 @@ api.seudominio  ── Traefik do Dokploy (HTTPS) → n8n (webhooks)
 - **Servidor:** a VPS do Jean na Hostinger, com o Dokploy. Um projeto do Boora com o n8n. O proxy com HTTPS é o
   **Traefik** do Dokploy (não Caddy nem Nginx).
 - **Banco (DEC-093, 01/12/2026):** o Postgres do **Supabase**, conforme o ADR 0002 do `saas-standards` (o Boora é o
-  piloto); substitui o Postgres no Dokploy. O banco do próprio n8n e o Adminer, a região, a entrada, o acesso e o
-  backup são as Q-175 a Q-180 de `docs/fase3/plano.md`. O desenho acima, com o Postgres na VPS, é o da pesquisa.
+  piloto); substitui o Postgres no Dokploy. Em São Paulo (DEC-095); o banco do próprio n8n no Dokploy, sem Adminer
+  (DEC-096); a entrada própria (DEC-097); o app só pelo n8n (DEC-098); a cópia diária do plano pago (DEC-099). O
+  desenho acima, com o Postgres na VPS, é o da pesquisa.
 - **Ligação com o GitHub (DEC-005):** a cópia diária dos workflows para `n8n/` e a publicação no Merge, igual à RXSync.
 - Falta conferir em que país fica a VPS (LGPD; Q-061).
 

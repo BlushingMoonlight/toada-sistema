@@ -3,7 +3,63 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-095**.
+Próximo número livre: **DEC-100**.
+
+## DEC-099 — O backup do banco do app: a cópia diária do plano pago
+
+30/11/2026. Responde a Q-179. Decisão do Jean. Enquanto o projeto estiver no plano grátis e sem usuário de verdade,
+**não há cópia própria**: o banco só tem dados inventados. Ao passar para o plano pago, antes do primeiro usuário de
+verdade (DEC-095), vale a **cópia diária do próprio plano** do Supabase. O banco do n8n, no Dokploy (DEC-096), não tem dado de
+saúde: os workflows estão no git (DEC-005), e ele fica na cópia da VPS inteira da Hostinger. Aplicada em `fase3/plano.md` (passos 2 e 6) e `fluxo/arquitetura.md`.
+
+## DEC-098 — O app só chega ao banco pelo n8n
+
+30/11/2026. Responde a Q-178. Decisão do Jean; a forma de fechar a API e a conexão foram escolhidas pelo Claude, a
+pedido dele, como a opção mais simples e segura.
+
+- **O app nunca fala com o Supabase.** Tudo passa pelo n8n, com o porteiro (workflow 03), como já estava desenhado. O
+  app não guarda chave nenhuma do Supabase.
+- **A API de dados do Supabase fica desligada** no projeto (no painel do Supabase, a "Data API", com "Enable Data API"
+  desligado). É o que a documentação do Supabase recomenda para quem não usa a API: com ela desligada, nenhum endereço
+  da API responde, quaisquer que sejam as permissões ou o RLS. É uma chave só, para o projeto inteiro.
+- **Segunda trava, no próprio SQL:** as tabelas do app ficam num esquema próprio, `boora`, que nunca entra na lista
+  dos esquemas expostos (fica conferível no PR, sem depender do painel). O `public` fica sem tabelas do app.
+- **Por que não o "RLS ligado sem regras":** o RLS sem regras também barra o usuário do n8n, que não é o dono do banco
+  (ele teria de ganhar a permissão de passar por cima do RLS, que é mais um poder para proteger), e precisa ser lembrado
+  em toda tabela nova. As duas travas acima bastam e não dependem de lembrar.
+- **A conexão do n8n:** um usuário só do n8n, que não é o dono do banco, com SSL, pelo **pooler do Supabase em modo
+  sessão** (porta 5432 do endereço do pooler). A conexão direta é só IPv6 (sem o adicional pago de IPv4), e o modo
+  sessão funciona em IPv4 e em IPv6, aceita transação e mantém a mesma conexão do começo ao fim. Assim o workflow 00
+  aplica cada `sql/` numa transação (DEC-005) sem depender de a VPS ter IPv6. O modo transação (porta 6543) não é usado.
+
+Aplicada em `fase3/plano.md`, `fluxo/arquitetura.md` e `sql/LEIA-ME.md`.
+
+## DEC-097 — A entrada é a própria, pelo n8n
+
+30/11/2026. Responde a Q-177. Decisão do Jean. A entrada fica **como foi desenhada**: o código de 6 dígitos no e-mail,
+a sessão por token com só o hash no banco e o porteiro no workflow 03; a Apple e o Google entram na entrega 5, pelo
+workflow 10. **Não se usa a entrada do Supabase.** Nada muda nas telas, nos toques nem nos workflows 03 e 10 a 15.
+
+## DEC-096 — O banco do n8n fica no Dokploy, e o Adminer sai
+
+30/11/2026. Responde a Q-176. Decisão do Jean.
+
+- **O banco do próprio n8n** (as credenciais, as execuções e o estado dos workflows) fica num **Postgres no Dokploy**,
+  no projeto do Boora, **separado dos dados de saúde** e **sem porta aberta para fora**.
+- **Sem Adminer.** O banco do app é olhado pelo painel do Supabase, com a autenticação em dois fatores na conta. O banco
+  do n8n não precisa ser olhado à mão.
+- Substitui a parte do Adminer da DEC-003.
+
+Aplicada no `CLAUDE.md`, em `fase3/plano.md`, `fluxo/arquitetura.md`, `fluxo/administrador.md` e na tela do
+administrador "O servidor não respondeu" (`admin/index-servidor.html`, no `boora`).
+
+## DEC-095 — O Supabase em São Paulo, no plano grátis até o primeiro usuário
+
+30/11/2026. Responde a Q-175. Decisão do Jean. O projeto do Supabase fica na **região de São Paulo** (os dados de
+saúde não saem do Brasil por causa do banco) e começa no **plano grátis**. **Condição:** passar para o plano pago
+**antes do primeiro usuário de verdade**, porque o grátis pausa o projeto parado e não tem cópia diária (DEC-099).
+O acordo com o Supabase e a Política de Privacidade são a Q-180, com o advogado, junto da Q-006, também antes do
+primeiro usuário. Aplicada em `fase3/plano.md` (passos 2 e 6).
 
 ## DEC-094 — O Merge passa a ser do orquestrador
 
@@ -28,7 +84,7 @@ DEC-003 (o Postgres no Dokploy).
 - **Não muda:** o app em HTML no GitHub Pages (DEC-015); o n8n como servidor (webhooks), no Dokploy da VPS da
   Hostinger, com o Traefik; a ligação com o GitHub (DEC-005): os `sql/` numerados, aplicados no Merge pelo workflow 00,
   agora com a conexão do Supabase; os dados de saúde como dados sensíveis.
-- **Não está decidido** (vai para o Jean, Q-175 a Q-180, em `fase3/plano.md` e `questoes-abertas.md`): a região e o
+- **Não estava decidido** (respondido nas DEC-095 a DEC-099; a Q-180 segue com o advogado): a região e o
   plano do projeto, onde fica o banco do próprio n8n (e se o Adminer fica), a entrada (a própria ou a do Supabase), se
   o app fala só com o n8n ou também com o Supabase (as chaves e o RLS), o backup e o acordo de tratamento de dados.
 - Nenhum projeto no Supabase foi criado e nenhum SQL foi escrito: esta é só a decisão e os documentos. O projeto nasce
@@ -875,7 +931,7 @@ Postgres e o Adminer.~~ Lá fica um projeto novo do Boora com o n8n. O proxy com
 ~~O Adminer fica desligado quando não está em uso.~~ Falta conferir em que país está a VPS, por causa da LGPD (Q-061).
 
 **Banco substituído por DEC-093:** o Postgres do app é o do Supabase (ADR 0002 do `saas-standards`), fora do Dokploy;
-o banco do próprio n8n e o Adminer ficam para a Q-176. O resto continua valendo.
+o banco do próprio n8n fica num Postgres no Dokploy e o Adminer sai (DEC-096). O resto continua valendo.
 
 **Onde o app é servido:** no GitHub Pages (confirmado pela DEC-015). A pesquisa recomendava servir pelo Dokploy,
 na mesma VPS, a partir do próprio repositório `boora` (ver `docs/pesquisa/tecnico.md`).

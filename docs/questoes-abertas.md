@@ -17,22 +17,8 @@ Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas qu
 ## Em aberto
 
 **Nenhuma questão de produto em aberto** (fechamento da Fase 2, 21/11/2026). A última, a Q-174, virou a DEC-089.
-O que sobra são as questões técnicas do Supabase, logo abaixo, e as tarefas do Jean, separadas: não mudam o fluxo nem
-o desenho.
-
-### O banco no Supabase (DEC-093)
-
-Vêm de [fase3/plano.md](fase3/plano.md), onde estão com mais contexto. O passo 2 de "Antes da entrega 1" espera estas
-respostas.
-
-- **Q-175** A região e o plano do projeto no Supabase (sugestão: a região de São Paulo).
-- **Q-176** Onde fica o banco do próprio n8n e se o Adminer continua (sugestão: o banco do n8n num Postgres no
-  Dokploy, sem Adminer).
-- **Q-177** A entrada: a própria, no n8n (código no e-mail, token, porteiro 03), ou a do Supabase.
-- **Q-178** Por onde o app chega ao banco: só pelo n8n ou também direto ao Supabase, com a chave pública e o RLS
-  (sugestão: só pelo n8n).
-- **Q-179** O backup: a cópia do próprio Supabase basta, ou também uma cópia fora dele, com prazo de guarda e quem a
-  roda.
+As do banco no Supabase (Q-175 a Q-179) viraram as DEC-095 a DEC-099. O que sobra são as tarefas do
+Jean, abaixo, separadas: não mudam o fluxo nem o desenho.
 
 ## Tarefas fora do esqueleto (DEC-031)
 
@@ -40,7 +26,7 @@ Não mudam o fluxo; são coisas a fazer.
 
 **Do Jean**
 - **Q-061** Ver no painel da Hostinger em que país fica a VPS (LGPD: o n8n, que passa os dados de saúde, fica lá; fora
-  do Brasil, é transferência internacional). A região do banco é a Q-175.
+  do Brasil, é transferência internacional). O banco do app fica em São Paulo (DEC-095).
 - **Q-009** Ver no registro.br se o `boora.com.br` está livre; senão, o `boora.app` ou parecido (DEC-038). O desenho
   não depende disso.
 - **Q-060** Testar num iPhone e num iPad de verdade antes de cada entrega.
@@ -56,8 +42,12 @@ Não mudam o fluxo; são coisas a fazer.
   por escrito, e pode haver taxa). Com ela, a triagem passa para a PAR-Q+ (DEC-061).
 
 **Tarefas jurídicas do Jean (DEC-036)**
-- **Q-006** Revisão geral de proteção de dados e saúde antes do lançamento (fortemente recomendada pelos 14 anos),
+- **Q-006** Revisão geral de proteção de dados e saúde antes do lançamento (fortemente recomendada pelos 14 anos; vai
+  ao advogado junto com a Q-180),
   incluindo o texto da devolução (DEC-034).
+- **Q-180** (com o advogado, junto da Q-006, antes do primeiro usuário) O Supabase como operador (DEC-093): o acordo
+  de tratamento de dados e o que a Política de Privacidade do Boora diz sobre onde ficam os dados. A região é São
+  Paulo (DEC-095).
 - **Q-064** Como aferir a idade além da autodeclaração (ECA Digital e Decreto 12.880/2026).
 - **Q-065** O que o responsável pode ver. O Boora já aplica o vínculo de 14 a 17 (DEC-035), mais do que a leitura
   mínima da lei; falta confirmar o limite do que ele vê (a proposta: não vê a conversa nem os registros de comida e
@@ -74,8 +64,6 @@ Não mudam o fluxo; são coisas a fazer.
 - **Q-173** A licença do n8n: guardar os tokens OAuth das pessoas pode exigir a licença Embed. Perguntar a
   `license@n8n.io` antes da entrega 3.
 - As cláusulas-padrão da ANPD com a OpenAI (DEC-016) e com o Asaas, se for o caso.
-- **Q-180** O Supabase como operador (DEC-093): o acordo de tratamento de dados, a transferência internacional se a
-  região for fora do Brasil (Q-175) e o que a Política de Privacidade do Boora diz sobre onde ficam os dados.
 - **Q-156** O instrumento para mandar as linhas do exame de sangue à OpenAI (fora do Brasil) e o pedido de retenção
   zero (DEC-065).
 - **Q-154** Pedir à USP a autorização de uso comercial da TBCA (licença NC-ND). Até lá, B12, vitamina D e folato ficam
@@ -149,3 +137,8 @@ Não mudam o fluxo; são coisas a fazer.
 | Q-171 O adolescente conecta o relógio | DEC-083 |
 | Q-170 e Q-173 | Tarefas jurídicas (DEC-080) |
 | Q-174 Digitar o nome conta como toque | DEC-089 |
+| Q-175 Região e plano do Supabase | DEC-095 |
+| Q-176 Banco do n8n e Adminer | DEC-096 |
+| Q-177 Entrada | DEC-097 |
+| Q-178 Por onde o app chega ao banco | DEC-098 |
+| Q-179 Backup | DEC-099 |
