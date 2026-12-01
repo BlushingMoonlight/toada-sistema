@@ -49,10 +49,10 @@ anterior e de o Jean testar num iPhone e num iPad de verdade (Q-060).
 
 | Entrega | O que a pessoa ganha | Workflows | SQL (proposta de arquivos) |
 | --- | --- | --- | --- |
-| **1. Base** | O começo (com 14 a 17 e o responsável), o Hoje, a conversa com a Dani, a comida (foto, código, busca, repetir, texto), a água, as metas e o "Por que", a segurança, os avisos básicos, Você e privacidade, a assinatura e a área do administrador | 00 a 04; 10 a 15; 20 a 24; 30 a 36; 50 a 52; 70 e 71; 75 a 78 | `001_sistema` (os SQL aplicados, o estado dos workflows, as falhas, os textos fixos); `002_conta`; `003_corpo_saude`; `004_objetivos_metas`; `005_comida_agua`; `006_personal`; `007_avisos`; `008_assinatura`; `009_admin`; `010_base_tecnica` |
-| **2. Musculação** | Os planos, o treino de hoje, o treino em andamento, o fim do treino, o histórico, o exercício, o plano da semana, o ciclo e o deload, o teste de campo | 40, 41 e 44 | `011_treino` (exercícios, planos, sessões, séries) |
-| **3. Corrida, caminhada e bike** | Os planos até 21 km, o preparo do dia (água, sal e comida), registrar a atividade, o clima. A Polar inteira: conectar com o consentimento, o treino importado, a regra que junta, a análise da sessão, os padrões de risco, desconectar | 42 e 63; 43, 45, 47, 48 e 49 | `012_atividades_clima`; `013_relogios` (conexões, tokens cifrados numa tabela separada, treinos importados, amostras, dados do dia) |
-| **4. Evolução** | O peso pela tendência, as medidas e a bioimpedância, a gordura estimada, a força, a corrida e a bike, o resumo e o ajuste da semana, os exames (e os do adolescente, pelo responsável), o retorno do mês e o relatório, os testes, os itens do Modo profissional | 60 a 62; 64 a 66; o Modo profissional no 35, 36 e 40 | `014_evolucao` (pesagens e medidas, se não vieram na 1); `015_exames`; `016_testes_retorno` |
+| **1. Base** | O começo (com 14 a 17 e o responsável), o Hoje, a conversa com a Dani, a comida (foto, código, busca, repetir, texto), a água, as metas e o "Por que", a segurança, os avisos básicos, Você e privacidade, a assinatura e a área do administrador | 00 a 04; 10 a 15; 20 a 24; 30 a 36; 50 a 52; 70 e 71; 75 a 78 | `001_sistema` (os SQL aplicados, o estado dos workflows, as falhas, os textos fixos); `003_conta`; `004_corpo_saude`; `005_objetivos_metas`; `006_comida_agua`; `007_personal`; `008_avisos`; `009_assinatura`; `010_admin`; `011_base_tecnica` |
+| **2. Musculação** | Os planos, o treino de hoje, o treino em andamento, o fim do treino, o histórico, o exercício, o plano da semana, o ciclo e o deload, o teste de campo | 40, 41 e 44 | `012_treino` (exercícios, planos, sessões, séries) |
+| **3. Corrida, caminhada e bike** | Os planos até 21 km, o preparo do dia (água, sal e comida), registrar a atividade, o clima. A Polar inteira: conectar com o consentimento, o treino importado, a regra que junta, a análise da sessão, os padrões de risco, desconectar | 42 e 63; 43, 45, 47, 48 e 49 | `013_atividades_clima`; `014_relogios` (conexões, tokens cifrados numa tabela separada, treinos importados, amostras, dados do dia) |
+| **4. Evolução** | O peso pela tendência, as medidas e a bioimpedância, a gordura estimada, a força, a corrida e a bike, o resumo e o ajuste da semana, os exames (e os do adolescente, pelo responsável), o retorno do mês e o relatório, os testes, os itens do Modo profissional | 60 a 62; 64 a 66; o Modo profissional no 35, 36 e 40 | `015_evolucao` (pesagens e medidas, se não vieram na 1); `016_exames`; `017_testes_retorno` |
 | **5. Voz** | Registrar falando; entrar com a Apple ou o Google | a voz no 30; Apple e Google no 10 | — (as tabelas da 1 bastam) |
 | **6. Zepp** (por último) | A Zepp, igual à Polar | 46; a parte da Zepp no 43 e no 49 | — (as tabelas da 3 bastam) |
 
@@ -63,7 +63,7 @@ anterior e de o Jean testar num iPhone e num iPad de verdade (Q-060).
 1. **O sistema (00 a 04):** a ligação com o GitHub de pé, antes de qualquer outro workflow (DEC-005). **Feito em
    01/12/2026 (DEC-106; o primeiro deploy corrigido pela DEC-107):** o `001_sistema.sql`, os workflows 00 a 03, as Actions "Publicar no banco e no n8n" e "Cópia
    diária do n8n" e o conferidor `conferir_n8n.mjs`. A regra fica no banco; o porteiro (03) recusa tudo até o
-   `002_conta` trazer as sessões. Falta o 04, que publica `conhecimento/` (só o que está `aprovado` vale para o motor e
+   `003_conta` trazer as sessões. Falta o 04, que publica `conhecimento/` (só o que está `aprovado` vale para o motor e
    para a Dani): entra junto com as tabelas da base técnica.
 2. **A conta (10 a 15):** entrar pelo código, o começo, os consentimentos, meus dados, excluir e o responsável.
 3. **O administrador (75 a 78):** cedo, porque é o único lugar das falhas (DEC-018). A entrada com o código e o lembrar
@@ -143,6 +143,12 @@ usuário de verdade.
    `EXECUTIONS_DATA_SAVE_ON_SUCCESS=none`, `EXECUTIONS_DATA_PRUNE=true` e `NODE_FUNCTION_ALLOW_BUILTIN=crypto` (o
    `crypto` do Node nos Code nodes, para conferir a prova do GitHub, DEC-108), no endereço do passo 1.2, com o HTTPS do
    Traefik. A `N8N_ENCRYPTION_KEY` fica guardada fora da VPS.
+   - **Como uma variável entra no n8n do Toada:** o modelo "n8n with Postgres" lista as variáveis uma a uma no
+     `environment:` do serviço `n8n`, no próprio Compose (não lê a aba Environment do Dokploy). Então: Dokploy › projeto
+     **toada** › o serviço Compose › a aba do Compose (o editor do `docker-compose.yml`) › dentro de `n8n:` ›
+     `environment:`, acrescentar a linha (ex.: `- NODE_FUNCTION_ALLOW_BUILTIN=crypto`) › **Save** › **Deploy**. Conferir
+     que a imagem continua fixa em `n8nio/n8n:2.40.5` (o modelo vem com `latest`). O task runner do n8n 2.x roda dentro
+     do mesmo serviço, então a variável basta ali.
 
 ### 3. O n8n — feito em 01/12/2026
 

@@ -4,7 +4,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Porteiro\n\nTodo webhook do app começa chamando este workflow com o **token** que veio no cabeçalho. Ele devolve a pessoa (`ok: true` e o `pessoa_id`) ou a recusa (`ok: false` e o `motivo`). Nenhum workflow confia em dado do pedido para saber quem é a pessoa.\n\nA regra fica no banco (**toada.porteiro**): o 002_conta troca a função pela que confere o hash do token na tabela das sessões. Até lá, recusa tudo.",
+        "content": "## Porteiro\n\nTodo webhook do app começa chamando este workflow com o **token** que veio no cabeçalho. Ele devolve a pessoa (`ok: true` e o `pessoa_id`) ou a recusa (`ok: false` e o `motivo`). Nenhum workflow confia em dado do pedido para saber quem é a pessoa.\n\nA regra fica no banco (**toada.porteiro**): o 003_conta troca a função pela que confere o hash do token na tabela das sessões. Até lá, recusa tudo.",
         "height": 300,
         "width": 420
       },

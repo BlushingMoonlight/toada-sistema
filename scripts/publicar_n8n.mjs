@@ -2,8 +2,9 @@
 // Uso: node scripts/publicar_n8n.mjs --lista arquivo.txt [--infra | --resto]   (só os arquivos listados, um por linha)
 //      node scripts/publicar_n8n.mjs --todos [--infra | --resto]
 // --infra: só o 00 e o 01 (o que recebe os SQL e o workflow de erro de todos), que vão antes do SQL. --resto: os outros.
-// --diferentes: só os que faltam no n8n ou estão diferentes do arquivo (DEC-108). É o que a Action usa no Merge: assim,
-// o que ficou para trás numa publicação que falhou entra na próxima, mesmo sem mudar no push.
+// --diferentes: só os que faltam no n8n ou estão diferentes do arquivo (DEC-108), mais os da lista de --alterados
+// <arquivo> (os mudados no push), que entram sempre. É o que a Action usa no Merge: o que mudou no push é publicado, e o
+// que ficou para trás numa publicação que falhou entra na próxima.
 // Acha o workflow pelo id do arquivo; se não achar, pelo nome; se não existir, cria. Se o arquivo diz "active": true,
 // o workflow fica ativo (e é religado para valer a versão nova).
 // Base: o scripts/publicar_n8n.mjs do rxsync-sistema. A diferença: o workflow de erro ("errorWorkflow": "nome:...")
@@ -46,13 +47,21 @@ exigirConfig();
 const vivos = await listarWorkflows();
 
 if (args.includes('--diferentes')) {
+  const iAlt = args.indexOf('--alterados');
+  const alterados = new Set(iAlt >= 0 && fs.existsSync(args[iAlt + 1])
+    ? fs.readFileSync(args[iAlt + 1], 'utf8').split('\n').map(s => desfazerAspasDoGit(s.trim())).filter(Boolean) : []);
   const fica = [];
   for (const arq of arquivos) {
     const w = JSON.parse(fs.readFileSync(arq, 'utf8'));
-    const v = (w.id && vivos.find(x => x.id === w.id)) || vivos.find(x => x.name === w.name);
+    const mesmos = vivos.filter(x => x.name === w.name);
+    const v = (w.id && vivos.find(x => x.id === w.id)) || mesmos[0];
     let motivo;
-    try { motivo = diferencaDoVivo(w, v ? await api('GET', '/workflows/' + v.id) : null, vivos); }
-    catch (e) { motivo = 'não deu para comparar (' + e.message.slice(0, 120) + ')'; }
+    if (alterados.has(arq)) motivo = 'mudou neste push';
+    else if (mesmos.length > 1) motivo = `existe ${mesmos.length} vezes no n8n`;
+    else {
+      try { motivo = diferencaDoVivo(w, v ? await api('GET', '/workflows/' + v.id) : null, vivos); }
+      catch (e) { motivo = 'não deu para comparar (' + e.message.slice(0, 120) + ')'; }
+    }
     if (motivo) { fica.push(arq); console.log(`• ${w.name}: ${motivo}`); } else console.log(`• ${w.name}: igual no n8n`);
   }
   arquivos = fica;

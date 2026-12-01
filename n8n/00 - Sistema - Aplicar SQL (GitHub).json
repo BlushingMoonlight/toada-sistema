@@ -140,7 +140,7 @@
     {
       "parameters": {
         "operation": "executeQuery",
-        "query": "-- A prova do GitHub não foi conferida (o n8n sem Web Crypto): o SQL entra só com o token. Fica como falha aberta para o administrador.\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "query": "-- A prova do GitHub não foi conferida (o n8n sem o crypto do Node e sem Web Crypto, DEC-108): o SQL entra só com o token. Fica como falha aberta para o administrador.\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
         "options": {
           "queryReplacement": "={{ [ '00 - Sistema - Aplicar SQL (GitHub)', 'Conferir origem', 'prova_nao_conferida:sem_webcrypto' ] }}"
         }

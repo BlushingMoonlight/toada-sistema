@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       todos:
-        description: 'Publicar TODOS os workflows (não só os alterados)'
+        description: 'Publicar TODOS os workflows (não só os mudados ou diferentes do n8n)'
         type: boolean
         default: false
 
@@ -39,17 +39,28 @@ jobs:
       PUBLICAR_TODOS: ${{ github.event_name == 'workflow_dispatch' && inputs.todos }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v5
         with:
           node-version: 22
       - name: Conferir arquivos
         run: node scripts/conferir_n8n.mjs
-      # Compara cada arquivo de n8n/ com o que está de fato no n8n e publica o que falta ou está diferente (DEC-108): o
-      # que ficou para trás numa publicação que falhou entra na próxima, mesmo sem mudar no push. "Publicar TODOS"
-      # (Run workflow) publica todos, iguais ou não.
+      # Os workflows mudados neste push: entram sempre (é o que pega um parâmetro tirado do arquivo).
+      - name: Listar workflows mudados no push
+        run: |
+          ANTES="${{ github.event.before }}"
+          if [ -n "$ANTES" ] && ! echo "$ANTES" | grep -qE '^0+$' && git cat-file -e "$ANTES^{commit}" 2>/dev/null; then
+            git diff --no-renames --name-only --diff-filter=AM "$ANTES" "${{ github.sha }}" -- n8n/ > /tmp/alterados.txt
+          else
+            : > /tmp/alterados.txt
+          fi
+          echo "Mudados no push:"; cat /tmp/alterados.txt
+      # Publica os mudados no push e, além deles, o que falta, está desligado ou está diferente no n8n (DEC-108): o que
+      # ficou para trás numa publicação que falhou entra na próxima. "Publicar TODOS" (Run workflow) publica todos.
       - name: 1. Publicar o 00 e o 01 (o que falta ou está diferente)
-        run: node scripts/publicar_n8n.mjs --todos --infra $([ "$PUBLICAR_TODOS" = "true" ] || echo --diferentes)
+        run: node scripts/publicar_n8n.mjs --todos --infra $([ "$PUBLICAR_TODOS" = "true" ] || echo --diferentes --alterados /tmp/alterados.txt)
       - name: 2. Aplicar os SQL novos no banco
         run: node scripts/aplicar_sql.mjs
       - name: 3. Publicar os outros workflows (o que falta ou está diferente)
-        run: node scripts/publicar_n8n.mjs --todos --resto $([ "$PUBLICAR_TODOS" = "true" ] || echo --diferentes)
+        run: node scripts/publicar_n8n.mjs --todos --resto $([ "$PUBLICAR_TODOS" = "true" ] || echo --diferentes --alterados /tmp/alterados.txt)

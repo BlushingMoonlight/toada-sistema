@@ -80,6 +80,6 @@ seguido do código do projeto), porta 5432 e SSL.
 | [001_sistema.sql](001_sistema.sql) | `sql_aplicados`, `estado_workflows`, `falhas`, `textos_fixos` e as funções dos workflows 00 a 03 (`aplicar_sql`, `registrar_falha`, `marcar_rodada`, `limpeza_diaria`, `porteiro`) |
 | [002_falha_webcrypto_resolvida.sql](002_falha_webcrypto_resolvida.sql) | Nenhuma tabela: marca como resolvida a falha "prova_nao_conferida:sem_webcrypto" do primeiro deploy (DEC-108) |
 
-O rascunho das outras tabelas está em `docs/fluxo/arquitetura.md`. A próxima é a `002_conta.sql` (entrega 1, item 2),
+O rascunho das outras tabelas está em `docs/fluxo/arquitetura.md`. A próxima é a `003_conta.sql` (entrega 1, item 2),
 que também troca a `toada.porteiro` pela que confere a sessão e acrescenta à `toada.limpeza_diaria` as sessões vencidas
 e os códigos usados.
