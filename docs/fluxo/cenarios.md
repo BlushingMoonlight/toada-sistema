@@ -22,7 +22,7 @@ flowchart TD
     C --> D{"O teste de cada<br/>cenário passou?"}
     D -- "sim" --> E["Amostras gravadas<br/>(amostras_plano)"]
     E --> F["CRN ou CREF audita em<br/>Protocolos › Amostras"]
-    F --> G["Merge do Jean"]
+    F --> G["Merge do orquestrador<br/>(CI verde, DEC-094)"]
     D -- "não" --> H{"A mudança do número<br/>é de propósito?"}
     H -- "não" --> I["Corrige o protocolo"] --> B
     H -- "sim, e dentro<br/>dos limites fixos" --> J["Atualiza o resultado esperado<br/>no mesmo PR, com o porquê"] --> B

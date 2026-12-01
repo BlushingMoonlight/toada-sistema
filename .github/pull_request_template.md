@@ -4,7 +4,7 @@
 
 ## O que conferir
 
-<!-- O que o Jean e o revisor olham antes do Merge, e o que o Jean faz no iPad depois dele. -->
+<!-- O que o revisor e o orquestrador conferem antes do Merge (CI verde, DEC-094), e o que o Jean faz no iPad depois dele. -->
 1.
 
 ## Fluxo e design

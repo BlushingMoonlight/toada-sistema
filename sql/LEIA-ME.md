@@ -1,6 +1,6 @@
 # SQL
 
-O banco (Postgres), em arquivos numerados `NNN_assunto.sql` (`001_perfil.sql`).
+O banco (o Postgres do Supabase, DEC-093), em arquivos numerados `NNN_assunto.sql` (`001_perfil.sql`).
 
 - Sempre o próximo número livre.
 - **Um arquivo aplicado nunca é editado.** Para corrigir, crie outro.
@@ -8,4 +8,6 @@ O banco (Postgres), em arquivos numerados `NNN_assunto.sql` (`001_perfil.sql`).
   por coluna.
 - Dados de saúde são sensíveis: veja o `CLAUDE.md`.
 
-Ainda vazio: a Fase 1 não implementa nada. O rascunho das tabelas está em `docs/fluxo/arquitetura.md`.
+Ainda vazio: o primeiro arquivo (`001_sistema.sql`) vem na entrega 1 da Fase 3 (`docs/fase3/plano.md`). No Merge, a
+Action "Publicar no banco e no n8n" manda os arquivos novos ao workflow 00, que os aplica no banco (DEC-005). O
+rascunho das tabelas está em `docs/fluxo/arquitetura.md`.

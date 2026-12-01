@@ -5,7 +5,7 @@ Consultado em 19/11/2026.
 ## Resumo
 
 - O desenho funciona: site estático, n8n como API (webhooks), Postgres como banco. Ponha a API num subdomínio do mesmo domínio do app (ex.: `api.seudominio`).
-- **Decidido depois desta pesquisa:** o n8n, o Postgres e o Adminer ficam na VPS do Jean na Hostinger, com o **Dokploy** (DEC-003); o app fica no **GitHub Pages** (DEC-015), com o risco da regra de uso comercial registrado na seção 1; a IA é a **OpenAI** (DEC-016), com a escolha de modelo e o custo refeitos nas seções 6 e 8 em 19/11/2026.
+- **Decidido depois desta pesquisa:** o n8n fica na VPS do Jean na Hostinger, com o **Dokploy** (DEC-003), e o banco é o Postgres do **Supabase** (DEC-093, ADR 0002 do `saas-standards`; em 01/12/2026); o app fica no **GitHub Pages** (DEC-015), com o risco da regra de uso comercial registrado na seção 1; a IA é a **OpenAI** (DEC-016), com a escolha de modelo e o custo refeitos nas seções 6 e 8 em 19/11/2026.
 - A regra do GitHub Pages pode ser um problema para um produto pago. Os limites (1 GB, 100 GB/mês) são confirmados. A proibição de "SaaS comercial" não foi confirmada hoje.
 - O n8n pode ser o "motor" por trás do app, segundo o FAQ da licença. O usuário nunca pode ver o n8n. Use a hospedagem própria com fila (queue mode) quando crescer.
 - Entrada: **código de 6 dígitos por e-mail** digitado no app. O link mágico abre no Safari, fora do app instalado. Passkey fica para depois.
@@ -36,11 +36,13 @@ api.seudominio  ── Traefik do Dokploy (HTTPS) → n8n (webhooks)
                                          └── Open Food Facts, e-mail, push
 ```
 
-### Decidido (DEC-003)
+### Decidido (DEC-003, DEC-093)
 
-- **Servidor:** a VPS do Jean na Hostinger, com o Dokploy. Um projeto do Boora com o n8n, o Postgres e o Adminer. O
-  proxy com HTTPS é o **Traefik** do Dokploy (não Caddy nem Nginx). O **Adminer fica desligado** quando não está em uso:
-  ele dá acesso direto ao banco com dados de saúde.
+- **Servidor:** a VPS do Jean na Hostinger, com o Dokploy. Um projeto do Boora com o n8n. O proxy com HTTPS é o
+  **Traefik** do Dokploy (não Caddy nem Nginx).
+- **Banco (DEC-093, 01/12/2026):** o Postgres do **Supabase**, conforme o ADR 0002 do `saas-standards` (o Boora é o
+  piloto); substitui o Postgres no Dokploy. O banco do próprio n8n e o Adminer, a região, a entrada, o acesso e o
+  backup são as Q-175 a Q-180 de `docs/fase3/plano.md`. O desenho acima, com o Postgres na VPS, é o da pesquisa.
 - **Ligação com o GitHub (DEC-005):** a cópia diária dos workflows para `n8n/` e a publicação no Merge, igual à RXSync.
 - Falta conferir em que país fica a VPS (LGPD; Q-061).
 
@@ -391,7 +393,7 @@ Os preços da Anthropic que estavam aqui (Claude Haiku 5.5 e Sonnet 5.5) saíram
 
 **Fase 2 (primeira versão com usuários de teste):**
 
-1. Domínio próprio: `api.` no Dokploy da VPS (n8n + Postgres, Traefik com HTTPS; DEC-003) e `app.` no GitHub Pages (DEC-015).
+1. Domínio próprio: `api.` no Dokploy da VPS (n8n, Traefik com HTTPS; DEC-003), o banco no Supabase (DEC-093) e `app.` no GitHub Pages (DEC-015).
 2. Entrada por código de 6 dígitos por e-mail. Token opaco no app, hash no banco.
 3. Um fluxo "porteiro" no n8n valida o token em toda chamada. CORS restrito ao domínio do app.
 4. Código de barras: `barcode-detector` + Open Food Facts + campo para digitar o número.

@@ -1,7 +1,7 @@
 # Arquitetura (rascunho)
 
-Escrito em 19/11/2026. Atualizado em 20/11/2026 (frente profissional). **Só o rascunho, nada implementado.** Serve para ver se o esqueleto cabe na infraestrutura
-decidida (DEC-003: Dokploy na VPS da Hostinger, com n8n, Postgres e Adminer) e na ligação com o GitHub (DEC-005) e para a Fase 3 começar com um mapa. As escolhas técnicas vêm de
+Escrito em 19/11/2026. Atualizado em 20/11/2026 (frente profissional) e em 01/12/2026 (o banco no Supabase, DEC-093). **Só o rascunho, nada implementado.** Serve para ver se o esqueleto cabe na infraestrutura
+decidida (DEC-003: o n8n no Dokploy da VPS da Hostinger; DEC-093: o banco no Supabase) e na ligação com o GitHub (DEC-005) e para a Fase 3 começar com um mapa. As escolhas técnicas vêm de
 [tecnico.md](../pesquisa/tecnico.md); os nomes dos dados, de [dados.md](dados.md).
 
 ## O desenho
@@ -13,9 +13,11 @@ flowchart LR
 
     subgraph VPS["VPS Hostinger com Dokploy"]
         API["Traefik do Dokploy<br/>api. do domínio, HTTPS"]
-        N["n8n"]
-        DB[("Postgres")]
-        AD["Adminer<br/>(desligado fora de uso)"]
+        N["n8n<br/>(o banco dele: Q-176)"]
+    end
+
+    subgraph SB["Supabase (DEC-093)"]
+        DB[("Postgres do app<br/>região: Q-175")]
     end
 
     subgraph GH["GitHub: boora-sistema"]
@@ -37,7 +39,6 @@ flowchart LR
     A -- "baixa o app" --> GP
     A -- "chamadas com o token" --> API --> N
     N --> DB
-    AD -.-> DB
     N --> IA
     N --> OFF
     N --> EM
@@ -56,8 +57,11 @@ flowchart LR
     RC -- "antes do Merge: cenários<br/>pelo 78 (DEC-067)" --> N
 ```
 
-- **Infraestrutura (DEC-003):** um projeto do Boora no Dokploy da VPS do Jean na Hostinger, com o n8n, o Postgres e o
-  Adminer. O Traefik do Dokploy cuida do HTTPS. O Adminer fica desligado quando não está em uso.
+- **Infraestrutura (DEC-003, DEC-093):** o banco do app é o Postgres do **Supabase** (ADR 0002 do `saas-standards`;
+  o Boora é o piloto). O n8n fica num projeto do Boora no Dokploy da VPS do Jean na Hostinger, e o Traefik do Dokploy
+  cuida do HTTPS. Em aberto (em [fase3/plano.md](../fase3/plano.md)): a região e o plano (Q-175), o banco do próprio
+  n8n e o Adminer (Q-176), a entrada (Q-177), por onde o app chega ao banco (Q-178) e o backup (Q-179). O desenho
+  acima segue o atual: o app só fala com o n8n.
 - O app é estático (HTML, JS, CSS e o service worker), em `app.` de um domínio próprio, servido pelo GitHub Pages ou,
   como a pesquisa recomenda, pelo próprio Dokploy a partir do repositório `boora` (Q-053, decisão do Jean). A API fica
   em `api.` do mesmo domínio, na frente do n8n (ver [tecnico.md](../pesquisa/tecnico.md), seção 1).
@@ -88,7 +92,7 @@ aprovado), `aprovado_por` e `aprovado_em` (DEC-051).
 flowchart LR
     PR["PR que muda conhecimento/<br/>(o CRN ou o CREF assina o cabeçalho)"]
     RC["Action: Rodar os cenários<br/>workflow 78"]
-    M["Merge do Jean"]
+    M["Merge do orquestrador<br/>(CI verde, DEC-094)"]
     PB["Action: Publicar no banco e no n8n"]
     W04["04 - Publicar conhecimento"]
     T[("protocolos<br/>trechos_protocolo<br/>exercicios")]
@@ -275,15 +279,17 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
 
 ## Segurança e LGPD (o que o rascunho já prevê)
 
-- Banco, n8n e cópias de segurança na VPS da Hostinger (DEC-003). **Falta conferir o país da VPS** (Q-061): fora do
-  Brasil, o banco com dados de saúde é transferência internacional. A IA é a OpenAI, fora do Brasil (DEC-016): também é
+- O n8n na VPS da Hostinger (DEC-003) e o banco no Supabase (DEC-093). **Falta conferir o país da VPS** (Q-061) e
+  escolher a região do Supabase (Q-175): fora do Brasil, os dados de saúde são transferência internacional. O acordo
+  com o Supabase é tarefa jurídica do Jean (Q-180); as cópias de segurança, a Q-179. A IA é a OpenAI, fora do Brasil (DEC-016): também é
   transferência internacional e pede as cláusulas-padrão (tarefa do advogado, DEC-031; ver
   [tecnico.md](../pesquisa/tecnico.md), seção 10).
 - **Pagamento:** o número do cartão e o CPF nunca passam pelo banco do Boora; vão direto ao Asaas
   ([assinatura.md](assinatura.md)).
 - **Administrador:** a área nunca devolve conteúdo de saúde; os alertas de segurança só em número
   ([administrador.md](administrador.md)).
-- O **Adminer** fica desligado no Dokploy quando não está em uso, porque dá acesso direto ao banco com dados de saúde.
+- Se o **Adminer** ficar (Q-176), fica desligado no Dokploy quando não está em uso, porque dá acesso direto ao banco.
+  O painel do Supabase também dá: a conta tem a autenticação em dois fatores.
 - Os workflows copiados para o `boora-sistema` não levam credenciais (o n8n guarda só a referência delas), e nenhum
   dado de usuário vai para o GitHub.
 - Criptografia no caminho (HTTPS) e no disco. As execuções do n8n não guardam o conteúdo das chamadas com sucesso.
@@ -315,9 +321,10 @@ Tudo acima está desenhado. Os workflows entram na mesma ordem das entregas de [
 
 ## Questões abertas para o Jean
 
-Todas respondidas:
+Respondidas, menos as do Supabase (item 1):
 
-1. ~~Onde hospedar~~ → Dokploy na VPS da Hostinger (DEC-003). O país da VPS é tarefa do Jean (Q-061, DEC-031).
+1. ~~Onde hospedar~~ → o n8n no Dokploy da VPS da Hostinger (DEC-003) e o banco no Supabase (DEC-093). O país da VPS
+   é tarefa do Jean (Q-061, DEC-031); os pontos do Supabase são as Q-175 a Q-180, em [fase3/plano.md](../fase3/plano.md).
 2. ~~Qual IA~~ → a OpenAI (DEC-016); o modelo das fotos sai do teste das 50 fotos ([tecnico.md](../pesquisa/tecnico.md)).
 3. **Domínio** → tarefa do Jean (Q-009, DEC-031).
 4. ~~Onde servir o app~~ → GitHub Pages (DEC-015).

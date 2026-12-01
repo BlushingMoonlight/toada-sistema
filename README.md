@@ -21,11 +21,13 @@ ficam no repositório público `BlushingMoonlight/boora` (GitHub Pages).
 
 ## Como se trabalha aqui
 
-Tudo entra por pull request em português, lido pelo revisor e pelo Jean antes do Merge. As regras estão no
-[CLAUDE.md](CLAUDE.md). A regra principal: **primeiro o fluxo, depois o design**.
+Tudo entra por pull request em português, lido por um revisor independente. O Merge é do orquestrador (a sessão do
+`saas-standards`), com a CI verde (DEC-094). As regras estão no [CLAUDE.md](CLAUDE.md), que começa pelo bloco do
+`saas-standards`. A regra principal: **primeiro o fluxo, depois o design**.
 
 ## Fases
 
-1. **Fase 1**: estrutura, pesquisa e esqueleto (agora).
-2. **Fase 2**: fluxo e design juntos (layout, UI, UX e UX writing).
-3. Depois: o app, o servidor e o banco.
+1. **Fase 1** (fechada): estrutura, pesquisa e esqueleto.
+2. **Fase 2** (fechada, DEC-092): fluxo e design juntos (layout, UI, UX e UX writing).
+3. **Fase 3** (a próxima): o app, o servidor (n8n) e o banco (Supabase, DEC-093), pelo
+   [plano](docs/fase3/plano.md).

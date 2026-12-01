@@ -56,7 +56,7 @@ arroz. Quer alguém que diga o que fazer hoje e que perceba quando ela sumiu.
 ## Como é feito
 
 - O site é o próprio app, em HTML, usado no celular e no iPad e instalado na Tela de Início (repositório `boora`).
-- O app fica no GitHub Pages (DEC-015). O servidor é o n8n e o banco é Postgres, no Dokploy da VPS do Jean (DEC-003); os workflows e o SQL ficam no
+- O app fica no GitHub Pages (DEC-015). O servidor é o n8n, no Dokploy da VPS do Jean (DEC-003), e o banco é o Postgres do Supabase (DEC-093); os workflows e o SQL ficam no
   repositório `boora-sistema` (DEC-005).
 - A Fase 1 desenha o esqueleto **completo**: tudo o que o Boora faz fica desenhado agora, com a ordem de
   implementação (DEC-010). O visual vem na Fase 2, na direção "Painel do dia" com o tom do "Treinador silencioso"
