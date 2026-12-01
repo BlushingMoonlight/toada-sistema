@@ -67,4 +67,6 @@ de parar no meio de uma seção.
 ## Questões abertas para o Jean
 
 - **Q-186** Qual plano do Figma (Starter ou Professional)? Ver acima e [`questoes-abertas.md`](../questoes-abertas.md).
-- **Q-187** No Hoje, "Falar com a Dani" só no botão do topo, e duas ações rápidas? Ver a seção 9 da pesquisa.
+- **Q-187** No Hoje, "Falar com a Dani" só no botão do topo, e duas ações rápidas? Ver a seção 9.8 da pesquisa, linha
+  "2. Hoje".
+- **Q-188** A tela acesa no treino em andamento (T3)? Comportamento novo, antes do desenho da seção 4.

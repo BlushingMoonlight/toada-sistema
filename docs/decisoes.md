@@ -23,7 +23,8 @@ regra do `CLAUDE.md` "o que já foi aprovado em HTML no protótipo não se refaz
   `docs/design/figma.md`. Só depois as telas reais daquela seção são escritas.
 - **O fluxo continua mandando** (DEC-039): o que o Figma pedir de mudança de tela, ação ou toque vira questão e, se o
   Jean aceitar, DEC e `docs/fluxo/` antes do código.
-- **O que fica com o Jean:** o plano do Figma (Q-186) e a mudança proposta no Hoje (Q-187).
+- **O que fica com o Jean:** o plano do Figma (Q-186), a mudança proposta no Hoje (Q-187) e a tela acesa no treino
+  (Q-188).
 - **Pendência fora deste repositório:** o `standards/figma-first.md` do `saas-standards` ainda diz que "o que já foi
   aprovado em HTML (protótipos do Toada) não se refaz"; o orquestrador alinha com o ADR 0004.
 

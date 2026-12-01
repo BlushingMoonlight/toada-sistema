@@ -329,7 +329,7 @@ tão rápida quanto a do Strong. O lado social do Hevy (ranking, seguidores) nã
   coaching que se ajusta (o **MacroFactor**) e o clínico (o **Cronometer**, com mais de 80 nutrientes) (MacroFactor,
   caloriappdirectory, nutrient-metrics, 2026).
 - A crítica que se repete: montar um prato misturado ingrediente por ingrediente é lento (o Cronometer); e a foto erra
-  a porção. Um teste independente achou 66% de acerto do alimento e ±21% na porção na foto do MacroFactor (um teste só).
+  a porção.
 - O **MacroFactor** mudou o painel: gráficos que a pessoa ajusta (gasto, tendência do peso, progresso da meta), um
   "balanço de energia" que põe o que comeu ao lado do gasto, o **Expenditure V3** (mais rápido para mudança de verdade,
   mais estável com oscilação de peso) e o **Weight Trend V2**, ainda experimental, que pode revisar a tendência dos
@@ -347,8 +347,7 @@ tendência do peso na frente do peso do dia. O ponto novo é a **tendência que 
   saúde" mostra as tendências longas; e o Advisor (a IA) passou a ler mais dados, inclusive as refeições (Oura, 2025).
 - O **WHOOP** refez a tela inicial em 2025: três mostradores no topo (sono, recuperação e esforço), cada um com a sua
   página; o Coach ficou sempre visível, porque o botão de ação e o do Coach passavam despercebidos; o Coach lembra das
-  conversas, e a pessoa pode mudar ou desligar essa memória nos ajustes (WHOOP e the5krunner, 2025). Uma crítica antiga
-  ao WHOOP: informação demais na tela inicial assusta quem está começando.
+  conversas, e a pessoa pode mudar ou desligar essa memória nos ajustes (WHOOP e the5krunner, 2025).
 
 **Opinião.** O Hoje do Toada já segue a ordem certa (uma coisa por vez no topo, DEC-007). O que falta é **hierarquia**:
 no protótipo, o treino, a comida e a água têm o mesmo peso visual. O Oura e o WHOOP mostram um destaque claro e o
@@ -381,8 +380,7 @@ em pílula. Do Android vale a parte calma: altura menor e estado claro; a mola e
 ### 9.5 Acessibilidade
 
 **Fato.**
-- **WCAG 2.2:** alvo de toque de pelo menos 24 × 24 px (2.5.8, nível AA), uma das falhas mais comuns num
-  levantamento de 2026; o foco não pode ficar escondido atrás de barra fixa (2.4.11, AA); a aparência do foco
+- **WCAG 2.2:** alvo de toque de pelo menos 24 × 24 px (2.5.8, nível AA); o foco não pode ficar escondido atrás de barra fixa (2.4.11, AA); a aparência do foco
   (2.4.13) é AAA. As leis ainda citam versões anteriores (o EN 301 549 da Europa está na 2.1) (W3C e Deque).
 - **Apple:** alvo de 44 × 44 pt em todo controle (o ícone pode ser menor, se a área de toque tiver 44); o Dynamic
   Type (tamanho do texto do sistema) e o "Reduzir movimento" devem ser testados fazendo cada tarefa com eles ligados
@@ -426,7 +424,8 @@ brilho do esqueleto de carregamento para depois de 5 segundos, mesmo sem "Reduzi
 **Opinião.** O desenho de 14 a 17 (sem calorias no Hoje, sem fotos do corpo, sem perda de peso, DEC-012 e DEC-063) está
 do lado certo. O que a pesquisa acrescenta ao visual: **o que aparece em destaque é o que se faz** (treino, proteína,
 refeições, água, constância), nunca um número do corpo; nenhuma comparação entre pessoas; e, nos ajustes do adolescente,
-nada começa no modo menos protetivo — o que reduz a proteção mostra que é o responsável quem muda.
+nada começa no modo menos protetivo, e a tela diz que o responsável só pode deixar mais restrito, nunca mais aberto
+(DEC-012, `entrada.md`).
 
 ### 9.8 O que muda nas telas do protótipo
 
@@ -439,14 +438,14 @@ pedir mudança de fluxo vira questão para o Jean (abaixo). O Figma traz o antes
 | Todas | Barra das seções sólida e mais baixa, com ícone cheio, nome em destaque e fundo em pílula na seção atual; sem vidro nem desfoque | 9.4 |
 | Todas | A raiz com `font: -apple-system-body` (a família continua a Inter), para o texto acompanhar o tamanho do sistema no iPhone | 9.5 |
 | Todas | A ação fixa e a barra não cobrem o campo em foco; o esqueleto para de brilhar depois de 5 s | 9.5, 9.6 |
-| 1. Começo | O número do passo escrito ("3 de 14"), não só a barra; o convite para instalar mais curto (no iOS 26, o site da Tela de Início já abre como app) | 9.4, 9.5 |
-| 2. Hoje (H) | Hierarquia: a mensagem da Dani como título do dia, o treino de hoje como o bloco principal; comida e água num grupo só, uma linha por meta, com número e meta na mesma linha (no protótipo, "1.070 de 1.517 kcal" quebra em duas linhas a 390 px); as ações rápidas logo abaixo da mensagem (no protótipo, ficam atrás da ação fixa) | 9.3 |
+| 1. Começo | O número do passo escrito, não só a barra de progresso | 9.5 |
+| 2. Hoje (H) | O item 1 (o que espera a pessoa: alerta, proposta, pergunta) continua no topo. Hierarquia: a mensagem da Dani como título do dia, o treino de hoje como o bloco principal; comida e água num grupo só, uma linha por meta, com número e meta na mesma linha (no protótipo, "1.070 de 1.517 kcal" quebra em duas linhas a 390 px); as ações rápidas logo abaixo da mensagem (no protótipo, ficam atrás da ação fixa), e "Falar com a Dani" só no botão do topo (Q-187); o convite para instalar (H, estado "instalar") mais curto, porque no iOS 26 o site da Tela de Início já abre como app | 9.3, 9.4 |
 | 2. Conversa (P) | O campo e o "Enviar" inteiros, com 48 px de altura; o "por quê" da proposta coerente com o que ela propõe (no protótipo, a proposta de proteína vem com um motivo de hidratação) | 9.3, 9.5 |
 | 2. Por que este número (PQ) | O número uma vez só (no protótipo, o título e o número repetem "1.517 kcal"); as quatro partes num grupo só, separadas por linhas finas, em vez de quatro cartões | 9.3 |
 | 3. Comida | A foto como a entrada mais à mão no C2; no C3, a correção por item com a porção em passos grandes e "Desfazer" | 9.2 |
-| 4. Treino | Na tela de uso (T3): a série anterior ao lado da atual ("na última: 40 kg × 10"), os botões de mais e menos grandes, ao alcance do polegar, e a tela acesa durante o treino (Wake Lock, só no site instalado) | 9.1, 9.4 |
+| 4. Treino | Na tela de uso (T3): a série anterior ao lado da atual ("na última: 40 kg × 10"), os botões de mais e menos grandes, ao alcance do polegar. Manter a tela acesa durante o treino (Wake Lock, só no site instalado) é comportamento novo: fica na Q-188 | 9.1, 9.4 |
 | 5. Evolução | A tendência em destaque, com os pesos do dia apagados atrás; quando a tendência revisar dias passados, o PQ diz quando e por quê; cada gráfico com a tabela por trás para o leitor de tela | 9.2, 9.5 |
-| 6. Você e o responsável | De 14 a 17, nenhum ajuste começa no modo menos protetivo, e o que reduz a proteção diz que é o responsável quem muda | 9.7 |
+| 6. Você e o responsável | De 14 a 17, nenhum ajuste começa no modo menos protetivo, e a tela diz que o responsável só pode deixar mais restrito (DEC-012) | 9.7 |
 | 7. Administrador | Sem mudança de padrão: denso, para o iPad; só a barra e a raiz de texto de "Todas" | — |
 
 A seção 2 (Hoje e a conversa) é a primeira no Figma, porque fixa os padrões que as outras usam: a barra das seções, a
@@ -575,9 +574,12 @@ alegações delas, sem verificação independente.
 As de 19/11/2026, todas respondidas. Da seção 9 (01/12/2026):
 
 10. **Q-186** Qual plano do Figma? O arquivo do Toada está no plano Starter, que aceita 3 páginas por arquivo, 1 modo
-    de variável (o escuro não vira modo) e um limite de uso do conector do Claude, que acabou no meio da primeira seção.
+    de variável (o escuro não vira modo) e um limite de uso do conector do Claude, que acabou no fim da seção 2.
     Sugestão: o Professional para o Jean (com lugar de edição), enquanto durar a trilha de design. Sem ele, uma seção
     por vez, com pausas.
 11. **Q-187** No Hoje, "Falar com a Dani" fica só no botão do topo (o mesmo toque, num lugar só) e as ações rápidas
     ficam duas ("Registrar refeição" e "+ água")? A árvore lista as três; o redesenho propõe tirar a repetição.
     Sugestão: sim, com a árvore atualizada no PR que aprovar a seção.
+12. **Q-188** No treino em andamento (T3), a tela fica acesa sozinha (Wake Lock, só no site instalado, iOS 18.4 ou
+    mais novo)? É comportamento novo: entra em `docs/fluxo/` e em `funcionalidades.md` se o Jean aceitar. Sugestão:
+    sim, com um ajuste para desligar em Você.
