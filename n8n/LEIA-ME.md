@@ -18,7 +18,8 @@ Os workflows do n8n, um arquivo por workflow (`id`, `name`, `active`, `nodes`, `
 - **Publicar:** no Merge que muda `n8n/` ou `sql/`, a Action "Publicar no banco e no n8n" publica os workflows
   alterados pela API do n8n: primeiro o 00 e o 01, depois os SQL novos pelo 00, depois o resto.
 - **Copiar:** a Action "Cópia diária do n8n" grava os workflows do n8n aqui, num commit `[backup]` na `main`. Antes de
-  editar um workflow, peça uma cópia nova mudando o arquivo `.github/backup-agora` e trabalhe em cima dela.
+  editar um workflow, peça uma cópia nova criando ou mudando o arquivo `.github/backup-agora` (um commit na `main`, a
+  exceção do `saas-standards`) e trabalhe em cima dela.
 
 ## Os workflows
 
