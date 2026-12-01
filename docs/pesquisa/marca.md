@@ -171,7 +171,8 @@ Consultado em 19/11/2026.
 3. ~~Subtítulo nas lojas~~ → saiu: o Boora é um site (DEC-031).
 4. e 5. **Marca no INPI** → tarefa do advogado (DEC-031, Q-011).
 
-Nenhuma decisão de produto em aberto; o resto é tarefa.
+Nenhuma decisão de produto em aberto; o resto é tarefa. Em 01/12/2026, o nome do app voltou a ser revisto em
+[nome-app.md](nome-app.md) (Q-182): o `boora.com.br` está registrado até 2028 e o `boora.app` desde 10/09/2026.
 
 ---
 

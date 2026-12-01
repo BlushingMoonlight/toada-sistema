@@ -97,14 +97,20 @@ Os cenários usam só as personas inventadas; nenhum teste usa dado de pessoa re
 Um passo a passo, na ordem. Nenhum destes passos põe senha, token ou chave no GitHub fora dos segredos das Actions, nem
 em PR, Issue ou commit.
 
-### 1. O domínio
+### 1. O nome e o domínio
 
-1. Registrar o domínio (Q-009: `boora.com.br` se estiver livre; senão, `boora.app` ou parecido).
+O nome do app se decide antes da infraestrutura, porque vai para o domínio, o projeto do Supabase, o esquema do banco
+e os repositórios ([pesquisa/nome-app.md](../pesquisa/nome-app.md), Q-182). Depois da resposta, num PR seguinte: a DEC
+do nome, o domínio e o plano da renomeação. O passo 2 só começa depois disso.
+
+1. Registrar o domínio do nome escolhido (Q-009, Q-182). O `boora.com.br` e o `boora.app` já são de outras pessoas.
 2. No DNS, criar:
    - `app` → GitHub Pages (um registro CNAME para `blushingmoonlight.github.io`);
    - `api` → o IP da VPS da Hostinger (um registro A).
-3. Conferir no painel da Hostinger em que país fica a VPS (Q-061). O n8n passa os dados de saúde: fora do Brasil, é
-   transferência internacional. O banco do app fica no Supabase em São Paulo (DEC-095).
+3. **A VPS** (Q-061, respondida em 01/12/2026): é a mesma do RXSync, na Hostinger, em **São Paulo**. O n8n, que passa
+   os dados de saúde, fica no Brasil, como o banco do app no Supabase (DEC-095): nenhum dos dois é transferência
+   internacional. A VPS é compartilhada com o RXSync: o que mexe nela é recurso compartilhado (bloco do
+   `saas-standards`).
 
 ### 2. O banco no Supabase e o n8n no Dokploy (DEC-093 a DEC-101)
 
@@ -180,9 +186,11 @@ em PR, Issue ou commit.
 
 ## Questões abertas para o Jean
 
-Nenhuma de produto. As Q-175 a Q-179 e a Q-181 foram respondidas (DEC-095 a DEC-099 e DEC-101). Fica só uma
-tarefa jurídica, também em [questoes-abertas.md](../questoes-abertas.md):
+As Q-175 a Q-179 e a Q-181 foram respondidas (DEC-095 a DEC-099 e DEC-101), e a Q-061 também (a VPS fica em São
+Paulo). Ficam duas, também em [questoes-abertas.md](../questoes-abertas.md):
 
 1. **Q-180 (com o advogado, junto da Q-006; DEC-100) O Supabase como operador.** O acordo de tratamento de dados com o
-   Supabase e o que a Política de Privacidade do Boora diz sobre onde ficam os dados. A região é São Paulo (DEC-095);
-   o n8n, na VPS, depende ainda do país da VPS (Q-061). Antes do primeiro usuário de verdade.
+   Supabase e o que a Política de Privacidade do Boora diz sobre onde ficam os dados. A região é São Paulo (DEC-095),
+   e a VPS do n8n também (Q-061). Antes do primeiro usuário de verdade.
+2. **Q-182 O nome do app.** Toada (recomendado), Embalo, Passada ou manter "Boora" com o `useboora.com.br`. O detalhe
+   está em [pesquisa/nome-app.md](../pesquisa/nome-app.md). Vem antes do passo 2.
