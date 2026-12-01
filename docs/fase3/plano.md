@@ -165,7 +165,7 @@ orquestrador depois do item 2.5.
         \password toada_n8n
         ```
 
-      - **Colagem B** — o banco, e o fechamento dos outros bancos:
+      - **Colagem B** — o banco do app:
 
         ```sql
         \set ON_ERROR_STOP on

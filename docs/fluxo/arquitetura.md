@@ -62,7 +62,7 @@ flowchart LR
   Hostinger, em São Paulo, e o Traefik do Dokploy cuida do HTTPS. O banco do app é o banco `toada` do Postgres do modelo
   "n8n with Postgres" (ADR 0012 do `saas-standards`), separado do banco do próprio n8n, **sem porta pública e sem
   Adminer**. **O app só fala com o n8n:** as tabelas ficam no esquema `toada`, e o n8n conecta pela rede interna com o
-  usuário `toada_n8n`, dono do banco e do esquema, que não entra no banco do n8n; o workflow 00 aplica os `sql/` com ele.
+  usuário `toada_n8n`, dono do banco e do esquema, sem acesso às tabelas do n8n; o workflow 00 aplica os `sql/` com ele.
   A entrada é a própria, pelo n8n. A cópia é o backup da VPS inteira, com a restauração testada. O Supabase
   (DEC-093, 30/11/2026) saiu em 01/12/2026.
 - O app é estático (HTML, JS, CSS e o service worker), servido pelo GitHub Pages (DEC-015) em
