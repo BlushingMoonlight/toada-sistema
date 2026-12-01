@@ -3,7 +3,32 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-111**.
+Próximo número livre: **DEC-112**.
+
+## DEC-111 — Os e-mails do código saem do duartecavalheiro.com, pelo Resend
+
+01/12/2026. Responde a Q-184.
+
+**A decisão do Jean:**
+
+- Os e-mails com o código de entrada (workflow 10) saem do domínio **duartecavalheiro.com**, que o Jean já tem
+  verificado no **Resend**, até o Toada ter domínio próprio (Q-183, DEC-103).
+- A chave do Resend vem pelo orquestrador quando o fluxo da conta (entrega 1, item 2) for construído.
+
+**As consequências (acrescentadas neste registro, não ditas pelo Jean):**
+
+- A chave fica só numa credencial do n8n, nunca no repositório. O endereço exato do remetente e o texto do e-mail entram
+  no PR do fluxo da conta (o texto, em `design/voz.md`).
+- O e-mail leva só o código e um texto fixo, sem dado de saúde (como os outros avisos, `fluxo/arquitetura.md`).
+- O Resend recebe o endereço de e-mail da pessoa: entra na Política de Privacidade como operador e, se tratar o dado
+  fora do Brasil, nas cláusulas-padrão da ANPD, junto da OpenAI (tarefa jurídica do Jean, DEC-036; `fase3/plano.md`,
+  passo 6).
+- Com o domínio do Toada, o envio passa para ele antes de ter usuário de verdade, porque a troca muda o remetente que a
+  pessoa vê (`fase3/plano.md`, passo 6).
+- Mexer no DNS do duartecavalheiro.com ou na conta do Resend é recurso compartilhado (bloco do `saas-standards`): o
+  Toada só usa o envio.
+
+Aplicada em `fase3/plano.md` (passos 3.4, 5 e 6) e `questoes-abertas.md`.
 
 ## DEC-110 — O Supabase sai: o banco do Toada fica no Postgres do Dokploy
 
