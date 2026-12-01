@@ -283,8 +283,8 @@ orquestrador depois do item 2.5.
    a pessoa vê, então vem antes do primeiro usuário de verdade.
 3. As tarefas jurídicas de `questoes-abertas.md` que valem para o lançamento: a revisão geral de dados e saúde (Q-006)
    com um advogado (DEC-110); o Resend na Política de Privacidade e, se for o caso, nas cláusulas-padrão (DEC-111);
-   a aferição de idade (Q-064), o que o responsável vê (Q-065), o encarregado de dados (Q-013), os textos fixos de segurança (Q-016) e a licença do n8n para
-   os tokens dos relógios (Q-173, antes da entrega 3).
+   a aferição de idade (Q-064), o que o responsável vê (Q-065), o encarregado de dados (Q-013), os textos fixos de
+   segurança (Q-016) e a licença do n8n para os tokens dos relógios (Q-173, antes da entrega 3).
 
 ## Questões abertas para o Jean
 
