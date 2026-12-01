@@ -5,6 +5,8 @@ Escrito em 19/11/2026; seção 3 em 20/11/2026; seções 4, 5, 6 e 7 e o fechame
 Lucas (15 anos, quer ganhar massa e correr melhor) com a mãe, a responsável. O fluxo é o de `docs/fluxo/`; os textos são
 os de [voz.md](voz.md); o visual é o de [sistema.md](sistema.md).
 
+- **O ponto de partida do Figma (DEC-109):** estas telas são o "antes" de cada seção no Figma
+  ([figma.md](figma.md)); as telas reais da Fase 3 nascem do Figma aprovado, não deste HTML.
 - **Por onde começar:** `prototipo/index.html`, o mapa, com o link de cada tela e de cada estado.
 - **O nome Toada (DEC-102):** as capturas das 55 telas onde o nome ou o logo aparecem foram refeitas em 01/12/2026,
   com a marca nova.

@@ -39,8 +39,8 @@ O método é o centro do projeto ([`docs/fluxo/LEIA-ME.md`](docs/fluxo/LEIA-ME.m
 2. **O encaixe**: em que ponto da árvore ([`docs/fluxo/arvore.md`](docs/fluxo/arvore.md)) a tela ou a ação entra, com
    os nomes do dicionário ([`docs/fluxo/dados.md`](docs/fluxo/dados.md)).
 3. **Só então o visual** (layout, UI, UX e UX writing), que começa na Fase 2, depois que o Jean aprovar a Fase 1.
-   Layout novo passa pela pesquisa e pelo Figma antes do código (ADR 0004 do `saas-standards`); o que já foi aprovado
-   em HTML no protótipo não se refaz.
+   Layout passa pela pesquisa e pelo Figma antes do código (ADR 0004 do `saas-standards`, DEC-109): o protótipo em HTML
+   é o ponto de partida, e as telas reais nascem do Figma aprovado pelo Jean ([`docs/design/figma.md`](docs/design/figma.md)).
 
 Todo PR que muda tela, ação ou texto que a pessoa lê mostra a árvore e os toques (seção "Fluxo e design" do modelo).
 

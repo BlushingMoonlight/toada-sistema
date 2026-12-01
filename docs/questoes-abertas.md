@@ -10,13 +10,13 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-186**. (A Q-129 ficou sem uso.)
+Próximo número livre: **Q-188**. (A Q-129 ficou sem uso.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
 ## Em aberto
 
-**Uma questão em aberto, a Q-184** (abaixo), para antes do item 2 da entrega 1 (a conta). A última da Fase 2, a Q-174,
+**Três questões em aberto:** a Q-184, para antes do item 2 da entrega 1 (a conta), e a Q-186 e a Q-187, da trilha de design (DEC-109). A última da Fase 2, a Q-174,
 virou a DEC-089; as do banco no Supabase (Q-175 a Q-179 e Q-181) viraram as DEC-095 a DEC-099 e a DEC-101; o nome do
 app (Q-182) virou a DEC-102, e o artigo (Q-185), a DEC-105. Depois vêm as tarefas do Jean, separadas: não mudam o fluxo nem o desenho.
 
@@ -25,6 +25,12 @@ app (Q-182) virou a DEC-102, e o artigo (Q-185), a DEC-105. Depois vêm as taref
   por enquanto (DEC-103): usar no teste um domínio que o Jean já tem (o que mexe em outro SaaS é recurso
   compartilhado), registrar só o domínio do e-mail agora, ou testar só com o Jean e poucas pessoas, aceitando o risco
   do spam? Antes do item 2 da entrega 1 (a conta, que manda o primeiro código).
+- **Q-186** Qual plano do Figma? (de [design/figma.md](design/figma.md)) O arquivo "Toada — App" está no Starter: 3
+  páginas por arquivo, 1 modo de variável (sem o escuro como modo) e um limite de uso do conector do Claude, que acabou
+  no fim da primeira seção. Sugestão: o Professional, com lugar de edição para o Jean, enquanto durar a trilha de design.
+- **Q-187** No Hoje, "Falar com a Dani" fica só no botão do topo e as ações rápidas ficam duas ("Registrar refeição" e
+  "+ água")? (de [pesquisa/design.md](pesquisa/design.md), seção 9) A árvore lista as três; o redesenho tira a
+  repetição, com o mesmo toque. Sugestão: sim, com a `arvore.md` atualizada no PR que registrar a aprovação da seção 2.
 
 ## Tarefas fora do esqueleto (DEC-031)
 
