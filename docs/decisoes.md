@@ -14,8 +14,9 @@ corrigida no próprio PR, nunca na `main`. A única exceção é o PR que apaga 
 `sql/` destrutivo): antes do Merge, o orquestrador pede o ok do Jean.
 
 A sessão de cada repositório abre o PR, roda os conferidores, abre o revisor e para; não dá o Merge. O `CLAUDE.md`
-começa com o bloco `saas-standards` v6, que vence o conteúdo local em conflito. Aplicada no `CLAUDE.md`, no
-`README.md`, no modelo de PR, em `fase3/plano.md`, `fluxo/arquitetura.md` e `fluxo/cenarios.md`.
+começa com o bloco `saas-standards` v6, que vence o conteúdo local em conflito. Ajusta o texto da DEC-039 ("os links de
+Merge em ordem" passam a ser os links dos PRs em ordem de Merge). Aplicada no `CLAUDE.md`, no `README.md`, no modelo de
+PR, em `fase3/plano.md`, `fluxo/arquitetura.md` e `fluxo/cenarios.md`.
 
 ## DEC-093 — O banco é o Supabase (o Boora é o piloto)
 
@@ -586,7 +587,8 @@ só como registro. Decisão do Jean.
 - **sem servidor na Fase 2:** as telas são HTML estático com dados de exemplo inventados; o Dokploy entra na Fase 3;
 - **os tokens são a única fonte** de cor, tamanho, espaço, raio, sombra e tempo de animação;
 - **capturas** em 390 e 820 px, em claro e escuro, em `docs/design/capturas/`, linkadas no PR;
-- **toda entrega termina com os links de Merge em ordem**, dizendo qual repositório entra primeiro quando houver par.
+- **toda entrega termina com os links de Merge em ordem**, dizendo qual repositório entra primeiro quando houver par
+  (texto ajustado pela DEC-094: os links dos PRs em ordem de Merge, que o orquestrador dá);
 
 ## DEC-038 — Domínio
 
@@ -868,9 +870,9 @@ quando o Jean aprovar a Fase 1. Na Fase 1 não se escreve código do app. Pedido
 19/11/2026. O app é um site (HTML, JS e CSS) usado no celular e no iPad e instalado na Tela de Início; o repositório
 dele é o `boora`. O servidor é o n8n (webhooks) e o banco é Postgres.
 
-**Infraestrutura:** a VPS do Jean na Hostinger, com o **Dokploy**. Lá fica um projeto novo do Boora com o n8n, ~~o
-Postgres e o Adminer~~. O proxy com HTTPS é o Traefik do próprio Dokploy. ~~O Adminer fica desligado quando não está em
-uso.~~ Falta conferir em que país está a VPS, por causa da LGPD (Q-061).
+**Infraestrutura:** a VPS do Jean na Hostinger, com o **Dokploy**. ~~Lá fica um projeto novo do Boora com o n8n, o
+Postgres e o Adminer.~~ Lá fica um projeto novo do Boora com o n8n. O proxy com HTTPS é o Traefik do próprio Dokploy.
+~~O Adminer fica desligado quando não está em uso.~~ Falta conferir em que país está a VPS, por causa da LGPD (Q-061).
 
 **Banco substituído por DEC-093:** o Postgres do app é o do Supabase (ADR 0002 do `saas-standards`), fora do Dokploy;
 o banco do próprio n8n e o Adminer ficam para a Q-176. O resto continua valendo.

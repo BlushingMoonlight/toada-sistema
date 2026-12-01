@@ -107,7 +107,7 @@ em PR, Issue ou commit.
 
 ### 2. O banco no Supabase e o n8n no Dokploy (DEC-003, DEC-093)
 
-**Este passo só começa depois das respostas às Q-175 a Q-179** (no fim deste documento). Nenhum projeto no Supabase
+**Este passo só começa depois das respostas às Q-175 a Q-179** (no fim deste documento; a Q-180, jurídica, vale antes do primeiro usuário). Nenhum projeto no Supabase
 foi criado ainda.
 
 1. **Supabase:** criar o projeto **boora** na conta do Supabase, com a autenticação em dois fatores na conta, na região
@@ -133,7 +133,8 @@ foi criado ainda.
 1. Criar a conta de dono do n8n, com a autenticação em dois fatores.
 2. Em Configurações › n8n API, criar uma **chave da API** (vai para o GitHub, no passo 4).
 3. Criar as credenciais (ficam só no n8n, nunca no repositório):
-   - o Postgres do Supabase (o banco do app), com um usuário que não é o dono do banco e a conexão com SSL;
+   - o Postgres do Supabase (o banco do app), com um usuário que não é o dono do banco e a conexão com SSL (direta
+     ou pelo pooler, Q-178);
    - a OpenAI (a chave da API da conta do Boora);
    - o e-mail de envio (SMTP), para os códigos de entrada e os avisos;
    - as chaves VAPID do Web Push (como na RXSync);
@@ -163,7 +164,7 @@ foi criado ainda.
 
 As tarefas jurídicas de `questoes-abertas.md` que valem para o lançamento: a revisão geral de dados e saúde (Q-006), a
 aferição de idade (Q-064), o que o responsável vê (Q-065), o encarregado de dados (Q-013), os textos fixos de segurança
-(Q-016) e a licença do n8n para os tokens dos relógios (Q-173, antes da entrega 3).
+(Q-016), a licença do n8n para os tokens dos relógios (Q-173, antes da entrega 3) e o acordo com o Supabase (Q-180).
 
 ## Questões abertas para o Jean
 
@@ -171,7 +172,7 @@ Nenhuma de produto. Com o Supabase (DEC-093), o passo 2 de "Antes da entrega 1" 
 foram decididas sozinhas. Ficam também em [questoes-abertas.md](../questoes-abertas.md), com as outras tarefas.
 
 1. **Q-175 A região e o plano do Supabase.** Em que região fica o projeto (sugestão: São Paulo, para os dados de saúde
-   não saírem do Brasil) e em que plano (o gratuito pausa o projeto parado e tem menos cópias de segurança; o pago
+   não saírem do Brasil) e em que plano (o gratuito pausa o projeto parado e não tem a cópia diária do plano pago; o pago
    tem custo fixo por mês). Muda o passo 2 e a Q-180.
 2. **Q-176 O banco do próprio n8n e o Adminer.** Antes, o n8n guardava as suas credenciais e execuções num banco `n8n`
    no Postgres do Dokploy, e o Adminer servia para olhar o banco do app. Com o app no Supabase: o banco do n8n fica num
@@ -182,10 +183,12 @@ foram decididas sozinhas. Ficam também em [questoes-abertas.md](../questoes-abe
    entrada pronta que faz isso (código no e-mail, Apple e Google). Manter a própria, no n8n, ou usar a do Supabase?
    Muda os workflows 03 e 10 a 15, a sessão no app e a área do administrador; falta conferir se as telas e os toques
    ficam iguais.
-4. **Q-178 Por onde o app chega ao banco.** Só pelo n8n (como desenhado: o app nunca fala com o banco, e o Supabase
-   fica sem acesso público às tabelas) ou também direto ao Supabase (com a chave pública no app e o RLS em toda
-   tabela)? (Sugestão: só pelo n8n, que mantém o porteiro e a área do administrador como estão.) Muda quais chaves o
-   n8n e o app guardam.
+4. **Q-178 Por onde o app chega ao banco.** Só pelo n8n (como desenhado: o app nunca fala com o banco) ou também
+   direto ao Supabase (com a chave pública no app e o RLS em toda tabela)? (Sugestão: só pelo n8n, que mantém o
+   porteiro e a área do administrador como estão.) Mesmo só pelo n8n, o Supabase não fica fechado sozinho: a API de
+   dados vem ligada para o esquema `public`, e é preciso desligá-la, usar outro esquema ou ligar o RLS sem regras.
+   Muda também como o n8n se conecta: a conexão direta do Supabase é só IPv6 (sem o adicional de IPv4), e da VPS
+   pode ser preciso o pooler em modo sessão, para o workflow 00 aplicar o SQL numa transação.
 5. **Q-179 O backup.** Antes, a cópia diária do Dokploy, com o destino fora da VPS. No Supabase: basta a cópia do
    próprio plano (Q-175) ou também uma cópia (dump) guardada fora do Supabase, com prazo de guarda? Quem roda a cópia
    (uma Action, o n8n) e onde ela fica, já que tem dado de saúde?

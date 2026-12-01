@@ -66,7 +66,7 @@ desenhado; o que não entra na primeira entrega é marcado com a ordem de implem
   Antes de editar um workflow, peça uma cópia nova do n8n e trabalhe em cima dela; nunca edite só na tela do n8n o
   que está no repositório.
 - **Infraestrutura (DEC-003, DEC-093):** o banco é o **Supabase** (Postgres), conforme o ADR 0002 do `saas-standards`:
-  o Boora é o piloto. O n8n fica no Dokploy da VPS da Hostinger (Traefik com HTTPS). Os pontos do plano da Fase 3 que
+  o Boora é o piloto. Como o Boora ainda não tem banco, não há migração: o banco nasce direto no Supabase. O n8n fica no Dokploy da VPS da Hostinger (Traefik com HTTPS). Os pontos do plano da Fase 3 que
   mudam com o Supabase (entrada, banco do n8n, backup, região) estão em "Questões abertas para o Jean" de
   [`docs/fase3/plano.md`](docs/fase3/plano.md) e não se decidem sem ele. Nenhum projeto no Supabase é criado antes
   disso. Se o Adminer ficar (Q-176), ele fica desligado quando não está em uso.

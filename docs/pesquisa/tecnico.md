@@ -393,7 +393,7 @@ Os preços da Anthropic que estavam aqui (Claude Haiku 5.5 e Sonnet 5.5) saíram
 
 **Fase 2 (primeira versão com usuários de teste):**
 
-1. Domínio próprio: `api.` no Dokploy da VPS (n8n + Postgres, Traefik com HTTPS; DEC-003) e `app.` no GitHub Pages (DEC-015).
+1. Domínio próprio: `api.` no Dokploy da VPS (n8n, Traefik com HTTPS; DEC-003), o banco no Supabase (DEC-093) e `app.` no GitHub Pages (DEC-015).
 2. Entrada por código de 6 dígitos por e-mail. Token opaco no app, hash no banco.
 3. Um fluxo "porteiro" no n8n valida o token em toda chamada. CORS restrito ao domínio do app.
 4. Código de barras: `barcode-detector` + Open Food Facts + campo para digitar o número.
