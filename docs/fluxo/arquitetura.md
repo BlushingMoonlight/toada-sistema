@@ -1,6 +1,6 @@
 # Arquitetura (rascunho)
 
-Escrito em 19/11/2026. Atualizado em 20/11/2026 (frente profissional) e em 01/12/2026 (o banco no Supabase, DEC-093 a DEC-101). **Só o rascunho, nada implementado.** Serve para ver se o esqueleto cabe na infraestrutura
+Escrito em 19/11/2026. Atualizado em 20/11/2026 (frente profissional) e em 30/11/2026 (o banco no Supabase, DEC-093 a DEC-101). **Só o rascunho, nada implementado.** Serve para ver se o esqueleto cabe na infraestrutura
 decidida (DEC-003: o n8n no Dokploy da VPS da Hostinger; DEC-093: o banco no Supabase) e na ligação com o GitHub (DEC-005) e para a Fase 3 começar com um mapa. As escolhas técnicas vêm de
 [tecnico.md](../pesquisa/tecnico.md); os nomes dos dados, de [dados.md](dados.md).
 
@@ -68,8 +68,8 @@ flowchart LR
   no esquema `boora`, e o n8n conecta com SSL, pelo pooler em modo sessão, com um usuário só, que não é o `postgres` nem
   o dono do projeto e é dono do esquema `boora`; o workflow 00 aplica os `sql/` com ele (DEC-101). A entrada é a
   própria, pelo n8n (DEC-097).
-- O app é estático (HTML, JS, CSS e o service worker), em `app.` de um domínio próprio, servido pelo GitHub Pages ou,
-  como a pesquisa recomenda, pelo próprio Dokploy a partir do repositório `boora` (Q-053, decisão do Jean). A API fica
+- O app é estático (HTML, JS, CSS e o service worker), em `app.` de um domínio próprio, servido pelo GitHub Pages
+  (DEC-015; a pesquisa recomendava o Dokploy, Q-053). A API fica
   em `api.` do mesmo domínio, na frente do n8n (ver [tecnico.md](../pesquisa/tecnico.md), seção 1).
 - **Ligação com o GitHub (DEC-005), igual à RXSync:** a Action "Cópia diária do n8n" grava os workflows em `n8n/`; a
   Action "Publicar no banco e no n8n", no Merge, publica os workflows alterados e manda os `sql/` novos ao workflow 00,
@@ -289,7 +289,7 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
   da VPS** (Q-061): fora do Brasil, os dados de saúde que o n8n passa são transferência internacional. O acordo com o
   Supabase vai ao advogado, junto da Q-006 (Q-180, DEC-100). As cópias de segurança: a diária do plano pago, antes do primeiro
   usuário (DEC-099). A IA é a OpenAI, fora do Brasil (DEC-016): também é
-  transferência internacional e pede as cláusulas-padrão (tarefa do advogado, DEC-031; ver
+  transferência internacional e pede as cláusulas-padrão (tarefa jurídica do Jean, DEC-036; ver
   [tecnico.md](../pesquisa/tecnico.md), seção 10).
 - **Pagamento:** o número do cartão e o CPF nunca passam pelo banco do Boora; vão direto ao Asaas
   ([assinatura.md](assinatura.md)).

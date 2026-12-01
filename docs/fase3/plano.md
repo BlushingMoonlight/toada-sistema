@@ -1,6 +1,6 @@
 # Fase 3: o plano
 
-Escrito em 21/11/2026, no fechamento da Fase 2 (DEC-092). Atualizado em 01/12/2026: o banco é o Supabase (DEC-093), como
+Escrito em 21/11/2026, no fechamento da Fase 2 (DEC-092). Atualizado em 30/11/2026: o banco é o Supabase (DEC-093), como
 ele fica montado (DEC-095 a DEC-099) e o Merge é do orquestrador (DEC-094). A Fase 3 põe o Boora de pé: o servidor (o
 n8n no Dokploy e o banco no Supabase), a IA de verdade e as telas reais, a partir do protótipo. **Este documento não
 começa o código:** diz o que entra em cada entrega, em que ordem, como se testa e o que o Jean precisa fazer antes da
@@ -10,7 +10,7 @@ entrega 1.
 
 - **O fluxo** (`docs/fluxo/`): a árvore, as jornadas, o dicionário de dados, o motor, a IA, a assinatura, o
   administrador, a arquitetura (os workflows de 00 a 78, as tabelas e os webhooks) e os 18 cenários de personas.
-- **O desenho** (`docs/design/` e o protótipo no `boora`): cerca de 390 telas em HTML, com os estados, as versões de 14 a
+- **O desenho** (`docs/design/` e o protótipo no `boora`): 384 telas em HTML, com os estados, as versões de 14 a
   17, os tokens e os componentes. Cada tela declara o seu código da árvore (`data-tela`).
 - **A conferência** (`scripts/conferir_fase2.mjs`): continua rodando em todo PR. Na Fase 3, ela segue conferindo o
   protótipo, que vira a referência das telas reais.
@@ -154,8 +154,10 @@ em PR, Issue ou commit.
    - `N8N_URL` = `https://api.<domínio>`;
    - `N8N_API_KEY` = a chave do passo 3.2;
    - `DEPLOY_TOKEN` = um texto aleatório longo, o mesmo da credencial do workflow 00.
-2. Proteger a `main` do `boora-sistema` e do `boora`: Merge só por PR, com as Actions passando ("Conferir a Fase 2",
-   "Verificar conhecimento" e "Verificar design").
+2. A proteção da `main`: o `boora-sistema` é privado, e o plano grátis do GitHub não deixa proteger; no `boora`
+   (público) dá para ligar (Merge só por PR, com "Verificar design" passando). Ligar ou não é decisão do Jean, marcada
+   para antes da fase dos agentes autônomos (ADR 0007 e "Precisa do Jean" no `BACKLOG.md` do `saas-standards`); até lá,
+   a regra "nunca push na `main`" do `CLAUDE.md` faz esse papel.
 3. No `boora`, em Settings › Pages, o domínio `app.<domínio>`, com "Enforce HTTPS".
 
 ### 5. As contas de fora

@@ -7,7 +7,7 @@ Próximo número livre: **DEC-102**.
 
 ## DEC-101 — Um usuário só no banco do app, dono do esquema `boora`
 
-Resposta do Jean de 30/11/2026, registrada em 01/12/2026. Responde a Q-181. Decisão do Jean.
+Resposta do Jean de 30/11/2026, registrada em 30/11/2026. Responde a Q-181. Decisão do Jean.
 
 - O workflow 00 aplica os `sql/` com **o mesmo usuário que o n8n usa no dia a dia**. Ele não é o `postgres` nem o dono
   do projeto, e fica **dono do esquema `boora`** (cria, muda e lê as tabelas do app).
@@ -20,14 +20,14 @@ Aplicada em `fase3/plano.md` (passo 2.3), `fluxo/arquitetura.md` e `sql/LEIA-ME.
 
 ## DEC-100 — A Q-006 e a Q-180 vão a um advogado
 
-Resposta do Jean de 30/11/2026, registrada em 01/12/2026. **Exceção à DEC-036:** a revisão geral de proteção de dados e
+Resposta do Jean de 30/11/2026, registrada em 30/11/2026. **Exceção à DEC-036:** a revisão geral de proteção de dados e
 saúde (Q-006) e o Supabase como operador (Q-180) vão **a um advogado**, juntas, antes do primeiro usuário de verdade.
 As outras tarefas jurídicas continuam com o Jean (DEC-036). Aplicada em `questoes-abertas.md`, `fase3/plano.md` e
 `fluxo/arquitetura.md`.
 
 ## DEC-099 — O backup do banco do app: a cópia diária do plano pago
 
-Resposta do Jean de 30/11/2026, registrada em 01/12/2026. Responde a Q-179. Decisão do Jean. Enquanto o projeto estiver
+Resposta do Jean de 30/11/2026, registrada em 30/11/2026. Responde a Q-179. Decisão do Jean. Enquanto o projeto estiver
 no plano grátis e sem usuário de verdade, **não há cópia própria**: o banco só tem dados inventados. Ao passar para o
 plano pago, antes do primeiro usuário de verdade (DEC-095), vale a **cópia diária do próprio plano** do Supabase. O
 banco do n8n, no Dokploy (DEC-096), não tem dado de saúde; os workflows estão no git (DEC-005), e a `N8N_ENCRYPTION_KEY`
@@ -35,7 +35,7 @@ fica guardada fora da VPS. Aplicada em `fase3/plano.md` (passos 2 e 6) e `fluxo/
 
 ## DEC-098 — O app só chega ao banco pelo n8n
 
-Resposta do Jean de 30/11/2026, registrada em 01/12/2026. Responde a Q-178. Decisão do Jean; a forma de fechar a API e a
+Resposta do Jean de 30/11/2026, registrada em 30/11/2026. Responde a Q-178. Decisão do Jean; a forma de fechar a API e a
 conexão foram escolhidas pelo Claude, a pedido dele, como a opção mais simples e segura.
 
 - **O app nunca fala com o Supabase.** Tudo passa pelo n8n, com o porteiro (workflow 03), como já estava desenhado. O
@@ -63,14 +63,14 @@ Aplicada em `fase3/plano.md`, `fluxo/arquitetura.md` e `sql/LEIA-ME.md`.
 
 ## DEC-097 — A entrada é a própria, pelo n8n
 
-Resposta do Jean de 30/11/2026, registrada em 01/12/2026. Responde a Q-177. Decisão do Jean. A entrada fica **como foi
+Resposta do Jean de 30/11/2026, registrada em 30/11/2026. Responde a Q-177. Decisão do Jean. A entrada fica **como foi
 desenhada**: o código de 6 dígitos no e-mail, a sessão por token com só o hash no banco e o porteiro no workflow 03; a
 Apple e o Google entram na entrega 5, pelo workflow 10. **Não se usa a entrada do Supabase.** Nada muda nas telas, nos
 toques nem nos workflows 03 e 10 a 15.
 
 ## DEC-096 — O banco do n8n fica no Dokploy, e o Adminer sai
 
-Resposta do Jean de 30/11/2026, registrada em 01/12/2026. Responde a Q-176. Decisão do Jean.
+Resposta do Jean de 30/11/2026, registrada em 30/11/2026. Responde a Q-176. Decisão do Jean.
 
 - **O banco do próprio n8n** (as credenciais, as execuções e o estado dos workflows) fica num **Postgres no Dokploy**,
   no projeto do Boora, **separado dos dados de saúde** e **sem porta aberta para fora**.
@@ -83,7 +83,7 @@ administrador "O servidor não respondeu" (`admin/index-servidor.html`, no `boor
 
 ## DEC-095 — O Supabase em São Paulo, no plano grátis até o primeiro usuário
 
-Resposta do Jean de 30/11/2026, registrada em 01/12/2026. Responde a Q-175. Decisão do Jean. O projeto do Supabase fica
+Resposta do Jean de 30/11/2026, registrada em 30/11/2026. Responde a Q-175. Decisão do Jean. O projeto do Supabase fica
 na **região de São Paulo** (os dados de saúde não saem do Brasil por causa do banco) e começa no **plano grátis**.
 **Condição:** passar para o plano pago **antes do primeiro usuário de verdade**, porque o grátis pausa o projeto parado
 e não tem cópia diária (DEC-099). O acordo com o Supabase e a Política de Privacidade são a Q-180, com o advogado, junto
@@ -91,7 +91,7 @@ da Q-006, também antes do primeiro usuário. Aplicada em `fase3/plano.md` (pass
 
 ## DEC-094 — O Merge passa a ser do orquestrador
 
-01/12/2026. Fase 2 da padronização do `saas-standards` (ADR 0008 e `standards/workflow.md`, decisão do Jean de
+30/11/2026. Fase 2 da padronização do `saas-standards` (ADR 0008 e `standards/workflow.md`, decisão do Jean de
 30/11/2026). **Quem dá o Merge é o orquestrador** (a sessão do `saas-standards`), na ordem escrita no PR, depois de:
 conferir o PR (escopo, regras e alinhamento), um revisor independente sem bloqueio e a **CI verde**. CI vermelha é
 corrigida no próprio PR, nunca na `main`. A única exceção é o PR que apaga dado em produção (`DROP`, exclusão de dados,
@@ -104,7 +104,7 @@ PR, em `fase3/plano.md`, `fluxo/arquitetura.md` e `fluxo/cenarios.md`.
 
 ## DEC-093 — O banco é o Supabase (o Boora é o piloto)
 
-01/12/2026. Aplica o ADR 0002 do `saas-standards` (decisão do Jean): **o Supabase é o padrão de banco dos SaaS na
+30/11/2026. Aplica o ADR 0002 do `saas-standards` (decisão do Jean): **o Supabase é o padrão de banco dos SaaS na
 nuvem**, e o Boora, que ainda não tem servidor, é o **piloto** e começa direto nele. Substitui a parte do banco da
 DEC-003 (o Postgres no Dokploy).
 
