@@ -41,13 +41,15 @@ novo sem estragar nada.
 
 O workflow 00 precisa de um usuário para entrar no banco antes de existir qualquer arquivo aplicado. Por isso o usuário
 `toada_n8n` e o esquema `toada` foram criados pelo orquestrador, direto no projeto `toada` do Supabase (São Paulo,
-plano grátis, DEC-095), com o usuário `postgres`. O SQL abaixo dá o mesmo resultado que foi conferido no banco
+plano grátis, DEC-095), com o usuário `postgres`. O SQL abaixo é o que rodou (conferido pelo orquestrador; os `ALTER DEFAULT PRIVILEGES` rodaram logo depois, no mesmo dia), e dá o resultado conferido no banco
 (o dono do esquema, o `search_path` e nenhuma permissão para `anon`, `authenticated` e `PUBLIC`), com a senha trocada
 por `<senha>`: a senha fica só na credencial "Banco do Toada (Supabase)" do n8n.
 
 ```sql
 -- O usuário do n8n: não é o postgres nem o dono do projeto (DEC-101).
 CREATE ROLE toada_n8n LOGIN PASSWORD '<senha>' NOSUPERUSER NOCREATEDB NOCREATEROLE;
+-- O postgres do Supabase não é superusuário: precisa ser membro do toada_n8n para criar o esquema com ele como dono.
+GRANT toada_n8n TO postgres;
 -- O esquema do app, com o toada_n8n como dono (DEC-098, DEC-101, DEC-104).
 CREATE SCHEMA toada AUTHORIZATION toada_n8n;
 ALTER ROLE toada_n8n SET search_path = toada, public;
