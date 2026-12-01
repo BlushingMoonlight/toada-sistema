@@ -1,7 +1,8 @@
 name: Publicar no banco e no n8n
 
-# No Merge que muda n8n/ ou sql/ (DEC-005): confere os arquivos, publica o 00 e o 01 (se mudaram), manda os sql/ novos
-# ao 00, que os aplica no banco, e publica os outros workflows alterados. Base: o publicar.yml do rxsync-sistema.
+# No Merge que muda n8n/ ou sql/ (DEC-005): confere os arquivos, publica o 00 e o 01 (o que falta ou está diferente no
+# n8n, DEC-108), manda os sql/ novos ao 00, que os aplica no banco, e publica os outros workflows que faltam ou estão
+# diferentes. Base: o publicar.yml do rxsync-sistema.
 on:
   push:
     branches: [main]
@@ -9,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       todos:
-        description: 'Publicar TODOS os workflows (não só os alterados)'
+        description: 'Publicar TODOS os workflows (não só os mudados ou diferentes do n8n)'
         type: boolean
         default: false
 
@@ -34,6 +35,8 @@ jobs:
       N8N_URL: ${{ secrets.N8N_URL }}
       N8N_API_KEY: ${{ secrets.N8N_API_KEY }}
       DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+      # "Publicar TODOS" marcado no Run workflow: publica todos, iguais ou não.
+      PUBLICAR_TODOS: ${{ github.event_name == 'workflow_dispatch' && inputs.todos }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -43,20 +46,21 @@ jobs:
           node-version: 22
       - name: Conferir arquivos
         run: node scripts/conferir_n8n.mjs
-      - name: Listar workflows alterados
+      # Os workflows mudados neste push: entram sempre (é o que pega um parâmetro tirado do arquivo).
+      - name: Listar workflows mudados no push
         run: |
           ANTES="${{ github.event.before }}"
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.todos }}" = "true" ]; then
-            ls n8n/*.json > /tmp/alterados.txt
-          elif [ -z "$ANTES" ] || echo "$ANTES" | grep -qE '^0+$' || ! git cat-file -e "$ANTES^{commit}" 2>/dev/null; then
-            ls n8n/*.json > /tmp/alterados.txt
-          else
+          if [ -n "$ANTES" ] && ! echo "$ANTES" | grep -qE '^0+$' && git cat-file -e "$ANTES^{commit}" 2>/dev/null; then
             git diff --no-renames --name-only --diff-filter=AM "$ANTES" "${{ github.sha }}" -- n8n/ > /tmp/alterados.txt
+          else
+            : > /tmp/alterados.txt
           fi
-          echo "Alterados:"; cat /tmp/alterados.txt
-      - name: 1. Publicar o 00 e o 01 (se mudaram)
-        run: node scripts/publicar_n8n.mjs --lista /tmp/alterados.txt --infra
+          echo "Mudados no push:"; cat /tmp/alterados.txt
+      # Publica os mudados no push e, além deles, o que falta, está desligado ou está diferente no n8n (DEC-108): o que
+      # ficou para trás numa publicação que falhou entra na próxima. "Publicar TODOS" (Run workflow) publica todos.
+      - name: 1. Publicar o 00 e o 01 (o que falta ou está diferente)
+        run: node scripts/publicar_n8n.mjs --todos --infra $([ "$PUBLICAR_TODOS" = "true" ] || echo --diferentes --alterados /tmp/alterados.txt)
       - name: 2. Aplicar os SQL novos no banco
         run: node scripts/aplicar_sql.mjs
-      - name: 3. Publicar os outros workflows alterados
-        run: node scripts/publicar_n8n.mjs --lista /tmp/alterados.txt --resto
+      - name: 3. Publicar os outros workflows (o que falta ou está diferente)
+        run: node scripts/publicar_n8n.mjs --todos --resto $([ "$PUBLICAR_TODOS" = "true" ] || echo --diferentes --alterados /tmp/alterados.txt)

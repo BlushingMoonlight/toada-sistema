@@ -110,3 +110,44 @@ export function ordenarPorDependencias(itens) {
   itens.forEach(i => visita(i));
   return out;
 }
+
+// O que o arquivo pede e o n8n não tem (DEC-108). Devolve o primeiro motivo achado, ou '' quando o n8n já está igual.
+// Pega o que ficou para trás (não publicado, desligado, mudado na tela do n8n). Os parâmetros são comparados como
+// "o arquivo cabe no n8n", porque o n8n acrescenta valores padrão; por isso, um parâmetro TIRADO do arquivo não aparece
+// aqui: quem garante essa mudança é a Action, que publica também todo arquivo mudado no push (--alterados).
+// Compara: os nós pelo nome (tipo, versão, parâmetros, credenciais pelo nome e os campos de comportamento), as
+// ligações nos dois sentidos, as configurações que o arquivo traz e se está ativo. O id e a posição não contam.
+function contem(vivo, arq) {
+  if (arq === null || typeof arq !== 'object') return vivo === arq || (vivo !== undefined && JSON.stringify(vivo) === JSON.stringify(arq));
+  if (Array.isArray(arq)) return Array.isArray(vivo) && vivo.length === arq.length && arq.every((x, i) => contem(vivo[i], x));
+  if (!vivo || typeof vivo !== 'object' || Array.isArray(vivo)) return false;
+  return Object.keys(arq).every(k => contem(vivo[k], arq[k]));
+}
+const credenciais = n => Object.fromEntries(Object.entries(n.credentials || {}).map(([t, c]) => [t, c && c.name]));
+// Os campos do nó (fora os parâmetros) que mudam o que ele faz. Falso, vazio e ausente valem o mesmo.
+const CAMPOS_DO_NO = ['disabled', 'onError', 'retryOnFail', 'maxTries', 'waitBetweenTries', 'alwaysOutputData', 'executeOnce', 'webhookId'];
+const campo = v => (v === false || v === '' || v === undefined || v === null ? null : v);
+export function diferencaDoVivo(arquivo, vivo, vivos) {
+  if (!vivo) return 'não existe no n8n';
+  const w = resolverNomes(arquivo, vivos);
+  const ligarArquivo = !!w.active;
+  if (ligarArquivo !== !!vivo.active) return ligarArquivo ? 'está desligado no n8n' : 'está ligado no n8n';
+  const vivosPorNome = new Map((vivo.nodes || []).map(n => [n.name, n]));
+  if ((w.nodes || []).length !== vivosPorNome.size) return `o número de nós é diferente (${(w.nodes || []).length} no arquivo, ${vivosPorNome.size} no n8n)`;
+  for (const n of w.nodes || []) {
+    const v = vivosPorNome.get(n.name);
+    if (!v) return `o nó "${n.name}" não existe no n8n`;
+    if (v.type !== n.type || Number(v.typeVersion) !== Number(n.typeVersion)) return `o nó "${n.name}" tem outro tipo ou versão`;
+    for (const k of CAMPOS_DO_NO) if (JSON.stringify(campo(v[k])) !== JSON.stringify(campo(n[k]))) return `o nó "${n.name}" muda em ${k}`;
+    if (!contem(v.parameters || {}, n.parameters || {})) return `os parâmetros do nó "${n.name}" são diferentes`;
+    if (JSON.stringify(credenciais(v)) !== JSON.stringify(credenciais(n))) return `as credenciais do nó "${n.name}" são diferentes`;
+  }
+  if (!contem(vivo.connections || {}, w.connections || {}) || !contem(w.connections || {}, vivo.connections || {})) return 'as ligações entre os nós são diferentes';
+  // Uma configuração fora das básicas pode faltar no n8n: a publicação a tira quando a versão do n8n a recusa.
+  for (const [k, val] of Object.entries(w.settings || {})) {
+    const vv = (vivo.settings || {})[k];
+    if (vv === undefined && !SETTINGS_BASICAS.includes(k)) continue;
+    if (!contem(vv, val)) return `a configuração ${k} é diferente`;
+  }
+  return '';
+}

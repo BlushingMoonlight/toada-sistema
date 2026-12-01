@@ -3,7 +3,38 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-108**.
+Próximo número livre: **DEC-109**.
+
+## DEC-108 — A prova do GitHub pelo crypto do Node, e a publicação compara com o n8n
+
+01/12/2026. Correções depois do primeiro deploy (#92 e #93), mantendo a DEC-005 e a DEC-106. Proposta do Claude, testada
+num n8n 2.40.5 local.
+
+- **A prova do GitHub não era conferida.** No n8n 2.40.5, o Code node roda no task runner, que não tem o
+  `globalThis.crypto` e recusa o `require('crypto')`. O 00 caía no caminho de reserva (só o token de publicação) e
+  registrava a falha "prova_nao_conferida:sem_webcrypto".
+  - **A correção:** o n8n do Toada tem a variável **`NODE_FUNCTION_ALLOW_BUILTIN=crypto`**, que libera só o módulo
+    `crypto` do Node nos Code nodes; o "Conferir origem" confere a assinatura RS256 com `crypto.verify` e a chave
+    pública do GitHub. Nenhuma biblioteca de fora.
+  - Sem a variável, o caminho de reserva continua (aceita só com o token e abre a falha), para não travar a publicação.
+  - O `sql/002_falha_webcrypto_resolvida.sql` marca como resolvida a falha aberta no primeiro deploy. Com isso, o
+    `002` deixa de ser o da conta: as tabelas de cada grupo andam um número (`003_conta` a `017_testes_retorno` no
+    plano). O `001_sistema.sql` já aplicado não muda, e os comentários dele continuam citando o `002_conta`.
+  - **A ordem:** a variável no Compose do n8n e o Deploy do serviço **antes** do Merge. Sem ela, o 002 resolve a falha
+    antiga e o 00 abre outra igual na mesma publicação.
+- **A publicação perdia workflows.** O 02 e o 03 nunca foram publicados: o deploy do #92 parou no passo 2, e o do #93
+  só olhou o que mudou no último push.
+  - **A correção:** a Action "Publicar no banco e no n8n" publica os workflows mudados no push **e**, além deles, o que
+    falta, está desligado, está duplicado ou está diferente no n8n (`scripts/publicar_n8n.mjs --diferentes`). O que
+    ficou para trás numa publicação que falhou entra na próxima, mesmo sem mudar no push.
+  - A comparação olha os nós pelo nome (tipo, versão, parâmetros, credenciais pelo nome e os campos de comportamento,
+    como tentativas e o que fazer no erro), as ligações, as configurações do arquivo e se está ativo. Os parâmetros
+    contam como "o arquivo cabe no n8n", porque o n8n acrescenta valores padrão; um parâmetro tirado do arquivo entra
+    pelo push.
+  - "Publicar TODOS" (Run workflow) continua publicando todos, iguais ou não.
+
+Aplicada em `n8n/00 - Sistema - Aplicar SQL (GitHub).json`, `sql/002_falha_webcrypto_resolvida.sql`, `scripts/`,
+`.github/workflows/publicar.yml`, `fase3/plano.md`, `fluxo/arquitetura.md` e nos `LEIA-ME`.
 
 ## DEC-107 — O primeiro arquivo passa pelo aplicador, e o SQL nunca vai por expressão
 
