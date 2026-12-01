@@ -8,7 +8,8 @@
 //   com a consulta vinda de expressão (o n8n troca a expressão com String.replace e estraga o SQL; os valores vão nos
 //   parâmetros, DEC-107); o "Criar o aplicador" do 00 com o mesmo texto do sql/001_sistema.sql.
 //   sql/: o nome NNN_assunto.sql, sem número repetido nem pulado; o cabeçalho (o que é, quem usa, pode rodar de novo);
-//   os dois SET LOCAL do começo; nenhum BEGIN/COMMIT; nenhum $1, $2... (o primeiro arquivo vai direto ao banco).
+//   os dois SET LOCAL do começo; nenhum BEGIN/COMMIT; nenhum $1, $2... (o arquivo roda pelo EXECUTE da toada.aplicar_sql,
+//   sem parâmetros).
 import fs from 'node:fs'; import path from 'node:path';
 
 const erros = [];

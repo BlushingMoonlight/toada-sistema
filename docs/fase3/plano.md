@@ -61,7 +61,7 @@ anterior e de o Jean testar num iPhone e num iPad de verdade (Q-060).
 É a maior, porque leva junto tudo o que as outras usam. A ordem dentro dela:
 
 1. **O sistema (00 a 04):** a ligação com o GitHub de pé, antes de qualquer outro workflow (DEC-005). **Feito em
-   01/12/2026 (DEC-106):** o `001_sistema.sql`, os workflows 00 a 03, as Actions "Publicar no banco e no n8n" e "Cópia
+   01/12/2026 (DEC-106; o primeiro deploy corrigido pela DEC-107):** o `001_sistema.sql`, os workflows 00 a 03, as Actions "Publicar no banco e no n8n" e "Cópia
    diária do n8n" e o conferidor `conferir_n8n.mjs`. A regra fica no banco; o porteiro (03) recusa tudo até o
    `002_conta` trazer as sessões. Falta o 04, que publica `conhecimento/` (só o que está `aprovado` vale para o motor e
    para a Dani): entra junto com as tabelas da base técnica.

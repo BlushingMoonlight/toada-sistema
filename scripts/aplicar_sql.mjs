@@ -21,7 +21,7 @@ for (const f of arquivos) {
     const txt = (j.erro !== undefined && j.erro !== null && j.erro !== '' ? comoTexto(j.erro) : '') || comoTexto(j.message || '') || ('HTTP ' + r.status);
     console.log(`::error title=SQL ${f}::${String(txt).replace(/\n/g, ' ')}`);
     console.log(`❌ ${f}: ${txt}`);
-    console.log('Nada deste arquivo ficou no banco. Corrija com um PR e publique de novo.');
+    console.log('Nada deste arquivo ficou anotado no banco (no 001, o aplicador pode ter ficado: é esperado). Corrija com um PR e publique de novo.');
     process.exit(1);
   }
   if (j.resultado === 'aplicado') console.log(`::notice title=SQL::${f} aplicado`);
