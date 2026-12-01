@@ -131,8 +131,8 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 - **Ação principal:** o próximo passo do dia, que muda com o momento: "Começar o treino" em dia de treino ainda não
   feito, perto do horário de treinar; nos outros momentos, "Registrar refeição".
 - **Ações rápidas (duas, DEC-113):** "Registrar refeição" (quando não for a principal) e "+ água" (um toque registra o
-  `recipiente_padrao`). "Falar com a Dani" fica só no botão do topo, o mesmo de toda tela (regra 2): o mesmo 1 toque,
-  num lugar só.
+  `recipiente_padrao`). "Falar com a Dani" fica só no acesso de toda tela (regra 2): o mesmo 1 toque, num lugar
+  só.
 - **O que mostra, nesta ordem:**
   1. o que espera a pessoa, uma coisa por vez, nesta prioridade: um `alerta_seguranca` (inclui, desde a frente
      profissional, a energia disponível baixa, DEC-055, e o valor crítico de exame, DEC-065, com "Já fui atendido");

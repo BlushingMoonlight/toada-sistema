@@ -142,7 +142,7 @@ O título é o que aparece no topo da tela. O **botão principal** é o único `
 
 | Tela | Título | Botão principal | Outros textos |
 | --- | --- | --- | --- |
-| H Hoje | O dia (`data-data`) e "Oi, Ana" | "Começar o treino" ou "Registrar refeição" (muda com o momento) | "+ água", "Falar com a Dani" |
+| H Hoje | O dia (`data-data`) e "Oi, Ana" | "Começar o treino" ou "Registrar refeição" (muda com o momento) | "+ água", "Falar com a Dani" (no Figma e nas telas reais, só o botão do topo, DEC-113) |
 | P Conversa | Dani | "Enviar" (ao lado do campo "Escreva para a Dani") | Proposta: "Aplicar" e "Agora não" |
 | C Comida | Comida | "Registrar refeição" | "Ontem" e "Amanhã" (trocar de dia); "Metas do dia"; "Água e sal" |
 | C2 Registrar refeição | Registrar refeição | "Tirar foto" | "Ler código de barras", "Buscar alimento", "Repetir", "Escrever"; "Qual refeição: Almoço" |

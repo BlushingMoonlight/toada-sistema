@@ -44,7 +44,7 @@ Aplicada em `fluxo/arvore.md` (Hoje), `fluxo/funcionalidades.md` (itens 2.01 e 2
   2; cada seção seguinte nasce num arquivo próprio, com a mesma Capa e os mesmos Tokens.
 - **O escuro em variáveis à parte:** o Starter tem 1 modo de variável; o escuro fica nas variáveis `escuro/...`, ao lado
   das `claro/...`.
-- **Pendência fora deste repositório:** o ADR 0004 diz que a escrita pelo MCP "não tem limite"; o orquestrador confere
+- **Pendência fora deste repositório:** o ADR 0004 diz que a escrita pelo MCP fica "sem limite"; o orquestrador confere
   com o que aconteceu aqui.
 
 Aplicada em `scripts/figma_ler.mjs`, `scripts/LEIA-ME.md`, `design/figma.md` e `questoes-abertas.md`.

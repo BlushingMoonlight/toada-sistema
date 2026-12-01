@@ -1,6 +1,7 @@
 # O Toada no Figma
 
-Escrito em 01/12/2026; no mesmo dia, o plano Starter, a leitura pelo script e um arquivo por seção (DEC-112). A trilha de design do ADR 0004 do `saas-standards` (atualizado em 01/12/2026): fluxo, pesquisa,
+Escrito em 01/12/2026; no mesmo dia, o plano Starter, a leitura pelo script e um arquivo por seção
+(DEC-112). A trilha de design do ADR 0004 do `saas-standards` (atualizado em 01/12/2026): fluxo, pesquisa,
 Figma e só então código (DEC-109). O protótipo em HTML (`toada/prototipo/`) é o ponto de partida; as telas reais da
 Fase 3 nascem do Figma **aprovado pelo Jean**, não do HTML.
 
@@ -76,8 +77,8 @@ O Jean fica no plano **Starter** do Figma (DEC-112, responde a Q-186), como no A
 
 ## O ajuste pendente da seção 2
 
-A área "Depois" (a seção do Figma em volta das quatro telas) termina antes da lista "O que mudou e por quê": a área vai
-até 1.100 de altura, e a lista desce uns 220 além dela, para fora da área. Lido pelo script em 01/12/2026. O ajuste não
+A área "Depois" (a seção do Figma em volta das quatro telas) termina antes da lista "O que mudou e por quê": a área
+termina em y=2600 (1.100 de altura), e a lista vai até y≈2817, uns 217 para fora da área. Lido pelo script em 01/12/2026. O ajuste não
 saiu pelo conector (o limite, acima). Como o Jean faz no iPad, antes de aprovar:
 
 1. No Figma, abrir a página "2 · Hoje e a conversa (H, P, PQ)".
