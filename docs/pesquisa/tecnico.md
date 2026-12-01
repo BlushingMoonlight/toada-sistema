@@ -5,7 +5,7 @@ Consultado em 19/11/2026.
 ## Resumo
 
 - O desenho funciona: site estático, n8n como API (webhooks), Postgres como banco. Ponha a API num subdomínio do mesmo domínio do app (ex.: `api.seudominio`).
-- **Decidido depois desta pesquisa:** o n8n fica na VPS do Jean na Hostinger, com o **Dokploy** (DEC-003), e o banco é o Postgres do **Supabase** (DEC-093, ADR 0002 do `saas-standards`; em 30/11/2026); o app fica no **GitHub Pages** (DEC-015), com o risco da regra de uso comercial registrado na seção 1; a IA é a **OpenAI** (DEC-016), com a escolha de modelo e o custo refeitos nas seções 6 e 8 em 19/11/2026.
+- **Decidido depois desta pesquisa:** o n8n fica na VPS do Jean na Hostinger, com o **Dokploy** (DEC-003), e o banco é o Postgres do mesmo projeto no Dokploy (DEC-110, ADR 0012 do `saas-standards`; o Supabase, de 30/11/2026, saiu em 01/12/2026); o app fica no **GitHub Pages** (DEC-015), com o risco da regra de uso comercial registrado na seção 1; a IA é a **OpenAI** (DEC-016), com a escolha de modelo e o custo refeitos nas seções 6 e 8 em 19/11/2026.
 - A regra do GitHub Pages pode ser um problema para um produto pago. Os limites (1 GB, 100 GB/mês) são confirmados. A proibição de "SaaS comercial" não foi confirmada hoje.
 - O n8n pode ser o "motor" por trás do app, segundo o FAQ da licença. O usuário nunca pode ver o n8n. Use a hospedagem própria com fila (queue mode) quando crescer.
 - Entrada: **código de 6 dígitos por e-mail** digitado no app. O link mágico abre no Safari, fora do app instalado. Passkey fica para depois.
@@ -40,10 +40,10 @@ api.seudominio  ── Traefik do Dokploy (HTTPS) → n8n (webhooks)
 
 - **Servidor:** a VPS do Jean na Hostinger, com o Dokploy. Um projeto do Toada com o n8n. O proxy com HTTPS é o
   **Traefik** do Dokploy (não Caddy nem Nginx).
-- **Banco (DEC-093, 30/11/2026):** o Postgres do **Supabase**, conforme o ADR 0002 do `saas-standards` (o Toada é o
-  piloto); substitui o Postgres no Dokploy. Em São Paulo (DEC-095); o banco do próprio n8n no Dokploy, sem Adminer
-  (DEC-096); a entrada própria (DEC-097); o app só pelo n8n (DEC-098); a cópia diária do plano pago (DEC-099). O
-  desenho acima, com o Postgres na VPS, é o da pesquisa.
+- **Banco (DEC-110, 01/12/2026):** o banco `toada` do Postgres do modelo "n8n with Postgres", no projeto do Toada no
+  Dokploy (ADR 0012 do `saas-standards`), separado do banco do próprio n8n, sem porta pública e sem Adminer; a entrada
+  própria e o app só pelo n8n; a cópia é o backup da VPS. O Supabase (DEC-093, de 30/11/2026) saiu. É o desenho acima,
+  com o Postgres na VPS.
 - **Ligação com o GitHub (DEC-005):** a cópia diária dos workflows para `n8n/` e a publicação no Merge, igual à RXSync.
 - A VPS é a mesma do RXSync, na Hostinger, em São Paulo (Q-061, respondida em 01/12/2026).
 - **Endereços (DEC-103, 01/12/2026):** sem domínio próprio por enquanto. O app em
@@ -400,7 +400,7 @@ Os preços da Anthropic que estavam aqui (Claude Haiku 5.5 e Sonnet 5.5) saíram
 **Fase 2 (primeira versão com usuários de teste):**
 
 1. Sem domínio próprio no teste (DEC-103): a API no endereço automático do Dokploy (n8n, Traefik com HTTPS; DEC-003), o
-   banco no Supabase (DEC-093) e o app no GitHub Pages, em `/toada/` (DEC-015). O domínio vem antes do lançamento.
+   banco no Postgres do Dokploy (DEC-110) e o app no GitHub Pages, em `/toada/` (DEC-015). O domínio vem antes do lançamento.
 2. Entrada por código de 6 dígitos por e-mail. Token opaco no app, hash no banco.
 3. Um fluxo "porteiro" no n8n valida o token em toda chamada. CORS restrito à origem do app
    (`https://blushingmoonlight.github.io`). Essa origem é a mesma de outros sites da conta sem domínio próprio, e o CORS

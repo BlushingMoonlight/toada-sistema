@@ -1,8 +1,8 @@
 # SQL
 
-O banco (o Postgres do Supabase, DEC-093), em arquivos numerados `NNN_assunto.sql` (`001_sistema.sql`). As tabelas do
-app ficam no esquema `toada`, nunca no `public` (DEC-098, DEC-104). O usuário do n8n é o dono do esquema e aplica os
-arquivos pelo workflow 00 (DEC-101).
+O banco (o banco `toada` do Postgres do projeto no Dokploy, DEC-110), em arquivos numerados `NNN_assunto.sql` (`001_sistema.sql`). As tabelas do
+app ficam no esquema `toada`, nunca no `public` (DEC-104, DEC-110). O usuário do n8n é o dono do banco e do esquema e
+aplica os arquivos pelo workflow 00 (DEC-110).
 
 - Sempre o próximo número livre.
 - **Um arquivo aplicado nunca é editado.** Para corrigir, crie outro.
@@ -43,35 +43,21 @@ e a `aplicar_sql` podem ficar no banco: é esperado, e a próxima publicação m
 valor com o `String.replace` do JavaScript, e um `$'` do SQL (o fim de uma regex, por exemplo) some. O SQL vai sempre
 como parâmetro (`$1`, `$2`... nas "Query Parameters"), e o conferidor barra consulta montada por expressão.
 
-## Passo zero: o usuário e o esquema (feito em 01/12/2026, fora dos `sql/`)
+## Passo zero: o usuário, o banco e o esquema (fora dos `sql/`, DEC-110)
 
 O workflow 00 precisa de um usuário para entrar no banco antes de existir qualquer arquivo aplicado. Por isso o usuário
-`toada_n8n` e o esquema `toada` foram criados pelo orquestrador, direto no projeto `toada` do Supabase (São Paulo,
-plano grátis, DEC-095), com o usuário `postgres`. O SQL abaixo é o que rodou (conferido pelo orquestrador; os `ALTER DEFAULT PRIVILEGES` rodaram logo depois, no mesmo dia), e dá o resultado conferido no banco
-(o dono do esquema, o `search_path` e nenhuma permissão para `anon`, `authenticated` e `PUBLIC`), com a senha trocada
-por `<senha>`: a senha fica só na credencial "Banco do Toada (Supabase)" do n8n.
+`toada_n8n`, o banco `toada` e o esquema `toada` são criados à mão, uma vez, pelo Jean, no terminal do contêiner do
+Postgres do projeto **toada** no Dokploy, com o usuário do próprio modelo "n8n with Postgres". O SQL e o passo a passo
+estão em [`docs/fase3/plano.md`](../docs/fase3/plano.md), passo 2.2; a senha fica só na credencial "Banco do Toada" do
+n8n e no Bitwarden do Jean.
 
-```sql
--- O usuário do n8n: não é o postgres nem o dono do projeto (DEC-101).
-CREATE ROLE toada_n8n LOGIN PASSWORD '<senha>' NOSUPERUSER NOCREATEDB NOCREATEROLE;
--- O postgres do Supabase não é superusuário: precisa ser membro do toada_n8n para criar o esquema com ele como dono.
-GRANT toada_n8n TO postgres;
--- O esquema do app, com o toada_n8n como dono (DEC-098, DEC-101, DEC-104).
-CREATE SCHEMA toada AUTHORIZATION toada_n8n;
-ALTER ROLE toada_n8n SET search_path = toada, public;
--- Ninguém de fora no esquema: o app só chega ao banco pelo n8n (DEC-098).
-REVOKE ALL ON SCHEMA toada FROM PUBLIC, anon, authenticated;
-ALTER DEFAULT PRIVILEGES FOR ROLE toada_n8n IN SCHEMA toada REVOKE ALL ON TABLES FROM PUBLIC, anon, authenticated;
-ALTER DEFAULT PRIVILEGES FOR ROLE toada_n8n IN SCHEMA toada REVOKE ALL ON SEQUENCES FROM PUBLIC, anon, authenticated;
-ALTER DEFAULT PRIVILEGES FOR ROLE toada_n8n IN SCHEMA toada REVOKE ALL ON FUNCTIONS FROM anon, authenticated;
--- O EXECUTE para PUBLIC é um padrão global: só sai sem o IN SCHEMA (o 001_sistema.sql repete isto como toada_n8n).
-ALTER DEFAULT PRIVILEGES FOR ROLE toada_n8n REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC;
-```
+O resultado: o `toada_n8n` sem superusuário, dono do banco `toada` e do esquema `toada`, com o `search_path`
+`toada, public`; ninguém além dele no banco `toada`, e ninguém além do dono no banco do n8n; o Postgres sem porta
+pública e sem Adminer. Os papéis `anon` e `authenticated`, sem entrada e sem permissão, existem só porque o
+`001_sistema.sql` (escrito quando o banco era o Supabase, de 30/11 a 01/12/2026) tira permissões deles e não pode ser
+editado.
 
-E no painel do Supabase (não é SQL): a "Data API" desligada ("Enable Data API" desligado, DEC-098).
-
-O n8n entra pelo pooler em modo sessão (DEC-098), com o usuário `toada_n8n.uswkzmlrlhialtynklfw` (o nome do usuário
-seguido do código do projeto), porta 5432 e SSL.
+O n8n entra pela rede interna do Docker: o nome interno do serviço do Postgres, porta 5432, banco `toada`, sem SSL.
 
 ## Os arquivos
 

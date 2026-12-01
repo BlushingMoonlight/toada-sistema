@@ -11,7 +11,7 @@ lugar, fora de uma linha da DEC-102, que cita o nome antigo, e só onde ele é o
 
 - **Por que rever:** o app se chamava Boora. O `boora.com.br` está registrado até 17/01/2028, o `boora.app` foi
   registrado em 10/09/2026, e o Google Play tem dois apps chamados "Boora": o "Boora: amizades pra rolês" (anexo) e um
-  segundo, "Boora" (`com.boora.app`). O nome vai parar no domínio, no projeto do Supabase (DEC-095), no esquema do
+  segundo, "Boora" (`com.boora.app`). O nome vai parar no domínio, no banco (na época, o projeto do Supabase, DEC-095; hoje o Postgres do Dokploy, DEC-110), no esquema do
   banco (DEC-098 e DEC-101), na marca do protótipo (DEC-047) e nos repositórios. Mudar depois custaria mais.
 - **O que achei:** palavras comuns do português ligadas a treino (Ritmo, Prumo, Rumo, Brio, Fôlego, Pulso, Eixo,
   Vigor, Passo, Avante, Constância e outras) estão **todas** com o `.com.br` e o `.app` registrados. Os nomes com um
@@ -94,7 +94,7 @@ apps de mesmo nome no Google Play e o risco do anexo.
 | Onde | O que mudou |
 | --- | --- |
 | **Repositórios** | Renomeados pelo Jean para `toada` e `toada-sistema` (o GitHub redireciona os endereços antigos); a Action "Conferir a Fase 2" usa o `toada` |
-| **Esquema do banco e projeto do Supabase** | `toada` (DEC-104). Ainda não existiam: nenhuma migração |
+| **Esquema do banco e projeto do Supabase** (o Supabase saiu, DEC-110) | `toada` (DEC-104). Ainda não existiam: nenhuma migração |
 | **Domínio** | Nenhum por enquanto (DEC-103): `https://blushingmoonlight.github.io/toada/` e a API no endereço automático do Dokploy |
 | **Marca** (DEC-047, `docs/design/marca.md`) | Logo "toada" no mesmo desenho de traços redondos, o símbolo "a", o favicon e os ícones do app (`toada/assets/marca/`) |
 | **Textos** (`docs/design/voz.md`) e o protótipo | O nome novo em toda frase, título e meta tag; o `toada.js` (o tema, com a chave `toada-tema`) |

@@ -18,7 +18,7 @@ Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas qu
 
 **Quatro questões em aberto:** a Q-184, para antes do item 2 da entrega 1 (a conta), e a Q-186 a Q-188, da trilha de
 design (DEC-109). A última da Fase 2, a Q-174,
-virou a DEC-089; as do banco no Supabase (Q-175 a Q-179 e Q-181) viraram as DEC-095 a DEC-099 e a DEC-101; o nome do
+virou a DEC-089; as do banco no Supabase (Q-175 a Q-179 e Q-181) viraram as DEC-095 a DEC-099 e a DEC-101, e a Q-180 saiu com o Supabase (DEC-110); o nome do
 app (Q-182) virou a DEC-102, e o artigo (Q-185), a DEC-105. Depois vêm as tarefas do Jean, separadas: não mudam o fluxo nem o desenho.
 
 - **Q-184** O e-mail dos códigos de entrada sem domínio próprio (de [fase3/plano.md](fase3/plano.md)). A entrada é
@@ -58,10 +58,7 @@ Não mudam o fluxo; são coisas a fazer.
 
 **Tarefas jurídicas do Jean (DEC-036)**
 - **Q-006** Revisão geral de proteção de dados e saúde antes do lançamento (fortemente recomendada pelos 14 anos),
-  incluindo o texto da devolução (DEC-034). Vai a um advogado, junto com a Q-180 (DEC-100).
-- **Q-180** (com o advogado, junto da Q-006, antes do primeiro usuário; DEC-100) O Supabase como operador (DEC-093): o
-  acordo de tratamento de dados e o que a Política de Privacidade do Toada diz sobre onde ficam os dados. A região é São
-  Paulo (DEC-095).
+  incluindo o texto da devolução (DEC-034). Vai a um advogado (DEC-110).
 - **Q-064** Como aferir a idade além da autodeclaração (ECA Digital e Decreto 12.880/2026).
 - **Q-065** O que o responsável pode ver. O Toada já aplica o vínculo de 14 a 17 (DEC-035), mais do que a leitura
   mínima da lei; falta confirmar o limite do que ele vê (a proposta: não vê a conversa nem os registros de comida e
@@ -157,6 +154,7 @@ Não mudam o fluxo; são coisas a fazer.
 | Q-178 Por onde o app chega ao banco | DEC-098 |
 | Q-179 Backup | DEC-099 |
 | Q-181 Dono das tabelas | DEC-101 |
+| Q-180 O Supabase como operador | Saiu com o Supabase (DEC-110) |
 | Q-061 País da VPS | Respondida pelo Jean em 01/12/2026: a VPS é a mesma do RXSync, na Hostinger, em São Paulo (fato, sem DEC) |
 | Q-182 Nome do app | DEC-102 (Toada) |
 | Q-185 O artigo do nome | DEC-105 ("o Toada") |

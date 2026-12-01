@@ -1,7 +1,7 @@
 # Arquitetura (rascunho)
 
-Escrito em 19/11/2026. Atualizado em 20/11/2026 (frente profissional) e em 30/11/2026 (o banco no Supabase, DEC-093 a DEC-101) e em 01/12/2026 (o sistema no ar: os workflows 00 a 03 e as tabelas do grupo Sistema, DEC-106). **O resto é rascunho.** Serve para ver se o esqueleto cabe na infraestrutura
-decidida (DEC-003: o n8n no Dokploy da VPS da Hostinger; DEC-093: o banco no Supabase) e na ligação com o GitHub (DEC-005) e para a Fase 3 começar com um mapa. As escolhas técnicas vêm de
+Escrito em 19/11/2026. Atualizado em 20/11/2026 (frente profissional) e em 01/12/2026 (o sistema no ar: os workflows 00 a 03 e as tabelas do grupo Sistema, DEC-106; o banco no Postgres do Dokploy, DEC-110). **O resto é rascunho.** Serve para ver se o esqueleto cabe na infraestrutura
+decidida (DEC-003: o n8n no Dokploy da VPS da Hostinger; DEC-110: o banco no Postgres do mesmo projeto) e na ligação com o GitHub (DEC-005) e para a Fase 3 começar com um mapa. As escolhas técnicas vêm de
 [tecnico.md](../pesquisa/tecnico.md); os nomes dos dados, de [dados.md](dados.md).
 
 ## O desenho
@@ -14,11 +14,10 @@ flowchart LR
     subgraph VPS["VPS Hostinger com Dokploy"]
         API["Traefik do Dokploy<br/>endereço automático, HTTPS (DEC-103)"]
         N["n8n"]
-        N8DB[("Postgres do n8n<br/>(sem dado de saúde, DEC-096)")]
-    end
-
-    subgraph SB["Supabase (DEC-093)"]
-        DB[("Postgres do app, esquema toada<br/>São Paulo; API de dados desligada")]
+        subgraph PG["Postgres do modelo, sem porta pública (DEC-110)"]
+            N8DB[("banco do n8n<br/>(sem dado de saúde)")]
+            DB[("banco toada, esquema toada<br/>(dados do app)")]
+        end
     end
 
     subgraph GH["GitHub: toada-sistema"]
@@ -39,7 +38,7 @@ flowchart LR
 
     A -- "baixa o app" --> GP
     A -- "chamadas com o token" --> API --> N
-    N -- "pooler em modo sessão, SSL<br/>(DEC-098)" --> DB
+    N -- "usuário toada_n8n, rede interna<br/>(DEC-110)" --> DB
     N --> N8DB
     N --> IA
     N --> OFF
@@ -59,15 +58,13 @@ flowchart LR
     RC -- "antes do Merge: cenários<br/>pelo 78 (DEC-067)" --> N
 ```
 
-- **Infraestrutura (DEC-003, DEC-093 a DEC-101):** o banco do app é o Postgres do **Supabase** (ADR 0002 do
-  `saas-standards`; o Toada é o piloto). O n8n fica num projeto do Toada no Dokploy da VPS do Jean na Hostinger, e o
-  Traefik do Dokploy cuida do HTTPS. O projeto do Supabase fica em São Paulo, no plano grátis até o primeiro usuário de
-  verdade, quando passa ao pago, com a cópia diária (DEC-095, DEC-099). O banco do próprio n8n é um Postgres no Dokploy,
-  separado dos dados de saúde e sem porta aberta para fora; não há Adminer, e o banco do app é olhado pelo painel do
-  Supabase (DEC-096). **O app só fala com o n8n (DEC-098):** a API de dados do Supabase fica desligada, as tabelas ficam
-  no esquema `toada`, e o n8n conecta com SSL, pelo pooler em modo sessão, com um usuário só, que não é o `postgres` nem
-  o dono do projeto e é dono do esquema `toada`; o workflow 00 aplica os `sql/` com ele (DEC-101). A entrada é a
-  própria, pelo n8n (DEC-097).
+- **Infraestrutura (DEC-003, DEC-110):** o n8n e o banco ficam no projeto do Toada no Dokploy da VPS do Jean na
+  Hostinger, em São Paulo, e o Traefik do Dokploy cuida do HTTPS. O banco do app é o banco `toada` do Postgres do modelo
+  "n8n with Postgres" (ADR 0012 do `saas-standards`), separado do banco do próprio n8n, **sem porta pública e sem
+  Adminer**. **O app só fala com o n8n:** as tabelas ficam no esquema `toada`, e o n8n conecta pela rede interna com o
+  usuário `toada_n8n`, dono do banco e do esquema, sem acesso às tabelas do n8n; o workflow 00 aplica os `sql/` com ele.
+  A entrada é a própria, pelo n8n. A cópia é o backup da VPS inteira, com a restauração testada. O Supabase
+  (DEC-093, 30/11/2026) saiu em 01/12/2026.
 - O app é estático (HTML, JS, CSS e o service worker), servido pelo GitHub Pages (DEC-015) em
   `https://blushingmoonlight.github.io/toada/`, sem domínio próprio por enquanto (DEC-103), com caminhos relativos
   (o escopo do app é o `/toada/`). A API fica no endereço automático do Dokploy (um nome em `sslip.io`), na frente do
@@ -290,17 +287,16 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
 
 ## Segurança e LGPD (o que o rascunho já prevê)
 
-- O n8n na VPS da Hostinger (DEC-003) e o banco no Supabase, em São Paulo (DEC-093, DEC-095). A VPS é a mesma do RXSync,
-  em São Paulo (Q-061, respondida em 01/12/2026): os dados de saúde que o n8n passa ficam no Brasil. O acordo com o
-  Supabase vai ao advogado, junto da Q-006 (Q-180, DEC-100). As cópias de segurança: a diária do plano pago, antes do
-  primeiro usuário (DEC-099). A IA é a OpenAI, fora do Brasil (DEC-016): é transferência internacional e pede as
+- O n8n e o banco na VPS da Hostinger (DEC-003, DEC-110). A VPS é a mesma do RXSync, em São Paulo (Q-061, respondida
+  em 01/12/2026): os dados de saúde ficam no Brasil. As cópias de segurança: o backup da VPS inteira, com a
+  restauração testada antes do primeiro usuário (DEC-110). A IA é a OpenAI, fora do Brasil (DEC-016): é transferência internacional e pede as
   cláusulas-padrão (tarefa jurídica do Jean, DEC-036; ver [tecnico.md](../pesquisa/tecnico.md), seção 10).
 - **Pagamento:** o número do cartão e o CPF nunca passam pelo banco do Toada; vão direto ao Asaas
   ([assinatura.md](assinatura.md)).
 - **Administrador:** a área nunca devolve conteúdo de saúde; os alertas de segurança só em número
   ([administrador.md](administrador.md)).
-- **Sem Adminer** (DEC-096). O painel do Supabase dá acesso direto ao banco com dados de saúde: a conta tem a
-  autenticação em dois fatores. O Supabase não tem nenhuma porta de dados aberta ao app (DEC-098).
+- **Sem Adminer e sem porta pública** (DEC-110). O banco só é alcançado de dentro do Docker: pelo n8n, com o usuário
+  `toada_n8n`, e pelo terminal do contêiner, no painel do Dokploy (a conta do Dokploy com a autenticação em dois fatores).
 - Os workflows copiados para o `toada-sistema` não levam credenciais (o n8n guarda só a referência delas), e nenhum
   dado de usuário vai para o GitHub.
 - Criptografia no caminho (HTTPS) e no disco. As execuções do n8n não guardam o conteúdo das chamadas com sucesso.
@@ -334,9 +330,8 @@ Tudo acima está desenhado. Os workflows entram na mesma ordem das entregas de [
 
 Todas respondidas:
 
-1. ~~Onde hospedar~~ → o n8n no Dokploy da VPS da Hostinger (DEC-003) e o banco no Supabase (DEC-093). A VPS fica em
-   São Paulo, a mesma do RXSync (Q-061, respondida em 01/12/2026); o Supabase, nas DEC-095 a DEC-099, e o acordo
-   com ele vai ao advogado (Q-180, DEC-100).
+1. ~~Onde hospedar~~ → o n8n no Dokploy da VPS da Hostinger (DEC-003) e o banco no Postgres do mesmo projeto (DEC-110). A VPS
+   fica em São Paulo, a mesma do RXSync (Q-061, respondida em 01/12/2026).
 2. ~~Qual IA~~ → a OpenAI (DEC-016); o modelo das fotos sai do teste das 50 fotos ([tecnico.md](../pesquisa/tecnico.md)).
 3. **Domínio** → antes do lançamento, tarefa do Jean (Q-183, DEC-103).
 4. ~~Onde servir o app~~ → GitHub Pages (DEC-015).

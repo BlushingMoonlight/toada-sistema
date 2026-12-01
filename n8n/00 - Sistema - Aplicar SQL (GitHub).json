@@ -155,7 +155,7 @@
       ],
       "credentials": {
         "postgres": {
-          "name": "Banco do Toada (Supabase)"
+          "name": "Banco do Toada"
         }
       },
       "onError": "continueRegularOutput"
@@ -178,7 +178,7 @@
       ],
       "credentials": {
         "postgres": {
-          "name": "Banco do Toada (Supabase)"
+          "name": "Banco do Toada"
         }
       },
       "onError": "continueRegularOutput"
@@ -280,7 +280,7 @@
       ],
       "credentials": {
         "postgres": {
-          "name": "Banco do Toada (Supabase)"
+          "name": "Banco do Toada"
         }
       }
     },
@@ -336,7 +336,7 @@
       ],
       "credentials": {
         "postgres": {
-          "name": "Banco do Toada (Supabase)"
+          "name": "Banco do Toada"
         }
       },
       "onError": "continueErrorOutput"
@@ -391,7 +391,7 @@
       ],
       "credentials": {
         "postgres": {
-          "name": "Banco do Toada (Supabase)"
+          "name": "Banco do Toada"
         }
       },
       "onError": "continueErrorOutput"
