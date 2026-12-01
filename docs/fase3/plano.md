@@ -106,7 +106,7 @@ em PR, Issue ou commit.
 3. Conferir no painel da Hostinger em que país fica a VPS (Q-061). O n8n passa os dados de saúde: fora do Brasil, é
    transferência internacional. O banco do app fica no Supabase em São Paulo (DEC-095).
 
-### 2. O banco no Supabase e o n8n no Dokploy (DEC-093 a DEC-099)
+### 2. O banco no Supabase e o n8n no Dokploy (DEC-093 a DEC-101)
 
 1. **Supabase (DEC-095):** criar o projeto **boora** na conta do Supabase, com a autenticação em dois fatores na
    conta, na **região de São Paulo** e no **plano grátis**. O banco do app é o Postgres desse projeto; ele é olhado
@@ -114,10 +114,11 @@ em PR, Issue ou commit.
 2. **Fechar a API de dados (DEC-098):** no painel do projeto, na "Data API", desligar "Enable Data API". O app nunca
    fala com o Supabase, só com o n8n, e não guarda chave nenhuma dele. As tabelas do app ficam no esquema `boora`, que
    não entra nos esquemas expostos e não dá permissão nenhuma aos papéis `anon` e `authenticated`.
-3. **O usuário do n8n (DEC-098):** um usuário só do n8n, que não é o dono do banco, com as permissões no esquema
-   `boora`. O n8n conecta com SSL pelo **pooler em modo sessão** (o endereço do pooler, porta 5432; o usuário leva o
-   código do projeto, `usuario.<projeto>`), que funciona em IPv4 e em IPv6 e deixa o workflow 00 aplicar cada `sql/`
-   numa transação. Se o 00 usa este mesmo usuário ou um segundo, só para aplicar o SQL, é a Q-181.
+3. **O usuário do n8n (DEC-098, DEC-101):** **um usuário só**, que não é o `postgres` nem o dono do projeto, e é o
+   **dono do esquema `boora`**. O n8n usa esse usuário no dia a dia, e o workflow 00 aplica os `sql/` com ele. O n8n
+   conecta com SSL pelo **pooler em modo sessão** (o endereço do pooler, porta 5432; o usuário leva o código do
+   projeto, `usuario.<projeto>`), que funciona em IPv4 e em IPv6 e deixa o workflow 00 aplicar cada `sql/` numa
+   transação. Risco aceito: se a credencial do n8n vazar, ela também pode criar e apagar tabelas.
 4. **A entrada (DEC-097):** nada a ligar no Supabase. A entrada é a própria, pelo n8n (o código no e-mail, a sessão
    por token e o porteiro 03); a entrada do Supabase não é usada.
 5. **Backup (DEC-099):** no grátis, sem cópia própria (só há dados inventados). A cópia diária vem com o plano pago,
@@ -177,12 +178,9 @@ em PR, Issue ou commit.
 
 ## Questões abertas para o Jean
 
-Nenhuma de produto. As Q-175 a Q-179 foram respondidas (DEC-095 a DEC-099). Ficam uma técnica e uma jurídica,
-também em [questoes-abertas.md](../questoes-abertas.md):
+Nenhuma de produto. As Q-175 a Q-179 e a Q-181 foram respondidas (DEC-095 a DEC-099 e DEC-101). Fica só uma
+tarefa jurídica, também em [questoes-abertas.md](../questoes-abertas.md):
 
 1. **Q-180 (com o advogado, junto da Q-006; DEC-100) O Supabase como operador.** O acordo de tratamento de dados com o
    Supabase e o que a Política de Privacidade do Boora diz sobre onde ficam os dados. A região é São Paulo (DEC-095);
    o n8n, na VPS, depende ainda do país da VPS (Q-061). Antes do primeiro usuário de verdade.
-2. **Q-181 Quem fica dono das tabelas.** O workflow 00 aplica os `sql/` com o mesmo usuário do dia a dia (que vira dono
-   do esquema `boora` e pode criar tabelas) ou com um segundo, só para aplicar o SQL, e o do dia a dia só lê e grava?
-   (Sugestão: dois usuários, nenhum deles o `postgres`.) Antes da entrega 1.
