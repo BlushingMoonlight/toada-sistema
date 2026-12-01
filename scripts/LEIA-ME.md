@@ -7,6 +7,13 @@ Scripts de apoio. Cada um explica no topo o que faz e como rodar.
 | `conferir_fase2.mjs` | O fechamento da Fase 2: as telas da árvore contra o protótipo, as jornadas clicadas com a conta de toques, as funcionalidades, o dicionário de `voz.md`, os dados das personas de `cenarios.md`, os links e o verificador de design | Action "Conferir a Fase 2", em todo PR (com o `toada` do branch de mesmo nome, ou da main) |
 | `verificar_design.mjs` | Cópia do verificador do `toada` (a fonte fica lá): tokens, contraste, alvos, texto, rolagem, um botão principal, datas e palavras | No `toada`, Action "Verificar design" |
 | `verificar_conhecimento.mjs` | A base técnica de `conhecimento/`: cabeçalhos, limites fixos, 14 a 17, Modo profissional, assinaturas | Action "Verificar conhecimento" |
+| `conferir_n8n.mjs` | Os arquivos de `n8n/` (nome, "não guardar execuções que dão certo", nunca "Available in MCP", o 01 como workflow de erro, nenhum segredo escrito) e de `sql/` (nome, cabeçalho, os dois `SET LOCAL`, sem `BEGIN`/`COMMIT`, sem `$1`) | Action "Conferir n8n e SQL", em todo PR que mexe neles, e a "Publicar no banco e no n8n" |
+| `publicar_n8n.mjs` | Publica os workflows alterados pela API do n8n (`--infra`: o 00 e o 01; `--resto`: os outros); o workflow de erro e os sub-workflows pelo nome | Action "Publicar no banco e no n8n" |
+| `aplicar_sql.mjs` | Manda cada arquivo de `sql/` ao workflow 00, com o resumo (SHA-256); para no primeiro erro | Action "Publicar no banco e no n8n" |
+| `n8n_00.mjs` | Fala com o 00: o `DEPLOY_TOKEN` e a prova do GitHub (OIDC) | Usado pelo `aplicar_sql.mjs` |
+| `n8n_api.mjs` | A API do n8n (`N8N_URL` e `N8N_API_KEY`), os nomes que viram códigos e a ordem de publicação | Usado pelos de publicação e cópia |
+| `backup_n8n.mjs` | Copia todos os workflows do n8n para `n8n/` | Action "Cópia diária do n8n" |
+| `conferir_publicacao.mjs` | Antes da cópia: para se alguma publicação desde a última cópia não ficou verde | Action "Cópia diária do n8n" |
 
 Para rodar a conferência no computador, com o `toada` ao lado: `node scripts/conferir_fase2.mjs` (ou `--estatico`, sem
 navegador). Cada tela do protótipo declara o seu código da árvore (`<html data-tela="C7" data-estado="normal">`).

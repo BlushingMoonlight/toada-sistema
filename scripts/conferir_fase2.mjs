@@ -12,7 +12,7 @@
 //      protótipo declara um código da árvore (<html data-tela="C7" data-estado="normal">) e o seu "hoje" (data-hoje).
 //   2. Jornadas: cada jornada de jornadas.md percorrida clicando no protótipo, com a conta de toques igual à do
 //      documento (digitar conta 1 toque, DEC-089).
-//   3. Funcionalidades: todo item de funcionalidades.md "desenhado na Fase 2", com a coluna "Tela" citando telas que
+//   3. Funcionalidades: todo item de funcionalidades.md "desenhado na Fase 2" (ou "no ar", na Fase 3), com a coluna "Tela" citando telas que
 //      existem no protótipo.
 //   4. Textos: os títulos e os botões principais das telas batem com o dicionário de voz.md (6.1 e 6.2).
 //   5. Personas: os dados de exemplo de cenarios.md (peso, metas, datas, treinos, valores) iguais em todas as telas.
@@ -87,7 +87,8 @@ function conferirFuncionalidades() {
     const m = linha.match(/^\| (\d+\.\d+) \|/); if (!m) continue; n++;
     const col = linha.split('|').map((c) => c.trim());
     const [id, nome, , , tela, , , situacao] = col.slice(1);
-    if (!/^desenhado na Fase 2/.test(situacao)) erro('funcionalidades', `${id} ${nome}: a situação é "${situacao}", não "desenhado na Fase 2"`);
+    // Na Fase 3, o item que entrou no ar passa a "no ar" (DEC-106): continua com a tela da árvore conferida abaixo.
+    if (!/^(desenhado na Fase 2|no ar)/.test(situacao)) erro('funcionalidades', `${id} ${nome}: a situação é "${situacao}", não "desenhado na Fase 2" nem "no ar"`);
     const cods = (tela.replace(/\([^)]*\)/g, '').match(/\b(passo-\d+|[A-Z][A-Z0-9a-z]{0,3})\b/g) || []);
     for (const c of cods) if (!CODIGOS.has(c)) erro('funcionalidades', `${id} ${nome}: "${c}" não é uma tela da árvore`);
     if (!cods.length) erro('funcionalidades', `${id} ${nome}: a coluna "Tela" está vazia`);

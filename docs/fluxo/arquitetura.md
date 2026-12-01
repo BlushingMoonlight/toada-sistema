@@ -1,6 +1,6 @@
 # Arquitetura (rascunho)
 
-Escrito em 19/11/2026. Atualizado em 20/11/2026 (frente profissional) e em 30/11/2026 (o banco no Supabase, DEC-093 a DEC-101). **Só o rascunho, nada implementado.** Serve para ver se o esqueleto cabe na infraestrutura
+Escrito em 19/11/2026. Atualizado em 20/11/2026 (frente profissional) e em 30/11/2026 (o banco no Supabase, DEC-093 a DEC-101) e em 01/12/2026 (o sistema no ar: os workflows 00 a 03 e as tabelas do grupo Sistema, DEC-106). **O resto é rascunho.** Serve para ver se o esqueleto cabe na infraestrutura
 decidida (DEC-003: o n8n no Dokploy da VPS da Hostinger; DEC-093: o banco no Supabase) e na ligação com o GitHub (DEC-005) e para a Fase 3 começar com um mapa. As escolhas técnicas vêm de
 [tecnico.md](../pesquisa/tecnico.md); os nomes dos dados, de [dados.md](dados.md).
 
@@ -75,7 +75,9 @@ flowchart LR
   [tecnico.md](../pesquisa/tecnico.md), seção 1). O domínio fica para antes do lançamento (Q-183).
 - **Ligação com o GitHub (DEC-005), igual à RXSync:** a Action "Cópia diária do n8n" grava os workflows em `n8n/`; a
   Action "Publicar no banco e no n8n", no Merge, publica os workflows alterados e manda os `sql/` novos ao workflow 00,
-  que os aplica. Segredos no GitHub: `N8N_URL`, `N8N_API_KEY` e `DEPLOY_TOKEN`.
+  que os aplica. Segredos no GitHub: `N8N_URL`, `N8N_API_KEY` e `DEPLOY_TOKEN`. No ar desde 01/12/2026 (DEC-106):
+  primeiro o 00 e o 01, depois os SQL, depois o resto; a regra de cada workflow do sistema fica numa função do esquema
+  `toada`, e o conferidor `scripts/conferir_n8n.mjs` roda em todo PR que mexe em `n8n/` ou `sql/`.
 - Entrada por código de 6 dígitos no e-mail; sessão por token guardado no app, só com o hash no banco.
 - **Todo webhook começa pelo mesmo subworkflow porteiro (workflow 03)**, que valida a sessão. Nenhum workflow confia em dado do
   pedido para saber quem é a pessoa.
@@ -156,10 +158,10 @@ Nome `NN - Área - Nome`, arquivo com o mesmo nome (ver o `CLAUDE.md`).
 
 | Nº | Nome | Disparo | O que faz |
 | --- | --- | --- | --- |
-| 00 | `00 - Sistema - Aplicar SQL (GitHub)` | Webhook, chamado só pela Action "Publicar no banco e no n8n" | Confere o token de publicação e a prova do GitHub (OIDC) de que vem da Action na `main`; aplica o SQL numa transação e anota o que já rodou (DEC-005; igual ao 00 da RXSync) |
-| 01 | `01 - Sistema - Falhas` | Erro em qualquer workflow | Registra o tipo do erro (sem dados de saúde) na tabela `falhas`; o aviso aparece **só** na área do administrador (DEC-018) |
-| 02 | `02 - Sistema - Limpeza` | Todo dia, de madrugada | Apaga sessões vencidas, códigos usados e os dados das contas excluídas depois dos 7 dias para desfazer (DEC-030) |
-| 03 | `03 - Sistema - Porteiro` | Chamado por todos os webhooks do app | Valida o token, devolve a pessoa ou recusa |
+| 00 | `00 - Sistema - Aplicar SQL (GitHub)` | Webhook `POST /aplicar-sql`, chamado só pela Action "Publicar no banco e no n8n" | Confere o token de publicação (a credencial "Token do deploy (GitHub)" no próprio Webhook) e a prova do GitHub (OIDC) de que vem da Action na `main`; aplica o SQL numa transação pela `toada.aplicar_sql` e anota em `sql_aplicados`; o `001_sistema.sql` entra direto (DEC-005, DEC-106) |
+| 01 | `01 - Sistema - Falhas` | Erro em qualquer workflow (o workflow de erro de todos) | Registra o workflow, o nó e o tipo do erro (a classe e o código, nunca a mensagem) na tabela `falhas` pela `toada.registrar_falha`; o aviso aparece **só** na área do administrador (DEC-018, DEC-106) |
+| 02 | `02 - Sistema - Limpeza` | Todo dia, às 3h30 | Chama a `toada.limpeza_diaria()`: apaga sessões vencidas, códigos usados e os dados das contas excluídas depois dos 7 dias para desfazer (DEC-030). Cada grupo de tabelas acrescenta a sua regra à função (DEC-106) |
+| 03 | `03 - Sistema - Porteiro` | Chamado por todos os webhooks do app | Chama a `toada.porteiro(token)`: devolve a pessoa ou recusa. A conferência da sessão entra com o `002_conta`; até lá, recusa tudo (DEC-106) |
 | 04 | `04 - Sistema - Publicar conhecimento` | Webhook, chamado só pela Action "Publicar no banco e no n8n" quando `conhecimento/` muda | Confere o token e a prova do GitHub, como o 00; grava `protocolos`, `trechos_protocolo` e `exercicios`; só `estado: aprovado` passa a valer para o motor e para o 24; o rascunho fica guardado para o administrador ver (DEC-051) |
 | 10 | `10 - Conta - Entrar` | Webhook | Manda o código por e-mail; confere o código; cria a sessão |
 | 11 | `11 - Conta - Começo` | Webhook | Recebe as respostas do começo ([entrada.md](entrada.md)), grava perfil, corpo, objetivo, triagem e consentimento. **Muda (DEC-061):** a experiência por modalidade com o `maior_treino_recente`, o `local_treino`, a triagem própria com os dois itens a mais e o passo "Antes do déficit" (`condicoes_saude`, `medicamentos_relevantes`, `historico_ta`) |
@@ -226,11 +228,12 @@ restrito.
 | Personal | `mensagens`, `memoria`, `propostas` |
 | Avisos | `inscricoes_push`, `avisos_enviados`, `preferencias_avisos` |
 | Assinatura | `assinaturas` (plano, estado, datas, forma, quem paga, códigos do Asaas), `pagamentos`, `asaas_eventos_vistos` (cada aviso do Asaas tratado uma vez só) |
-| Administrador | `admin_acesso`, `admin_sessoes`, `admin_lembrancas`, `admin_registro`, `admin_chaves` (com `modo_profissional`: ligada ou não, quem ligou, quando), `falhas`, `uso_ia`, `precos_ia` |
+| Administrador | `admin_acesso`, `admin_sessoes`, `admin_lembrancas`, `admin_registro`, `admin_chaves` (com `modo_profissional`: ligada ou não, quem ligou, quando), `uso_ia`, `precos_ia` (as falhas ficam no grupo Sistema) |
 | Base técnica | `protocolos` (id, versão, área, para quem vale, regras, fontes, estado, `aprovado_por`, `aprovado_em`), `trechos_protocolo` (os pedaços para a busca, com o índice de texto), `amostras_plano` (os planos dos cenários, nunca de pessoas) (DEC-051, DEC-067) |
-| Sistema | `estado_workflows`, `textos_fixos` (as mensagens de segurança, com versão), `sql_aplicados` (o que o workflow 00 já aplicou, com o resumo de cada arquivo) |
+| Sistema (`sql/001_sistema.sql`, DEC-106) | `estado_workflows` (o que cada workflow lembra; a última rodada de cada rotina), `falhas` (DEC-018), `textos_fixos` (as mensagens de segurança e as palavras de risco, com versão), `sql_aplicados` (o que o workflow 00 já aplicou, com o resumo de cada arquivo) |
 
-O SQL vai em arquivos numerados (`sql/001_...`), um por grupo, na Fase 3.
+O SQL vai em arquivos numerados (`sql/001_...`), um por grupo, na Fase 3. O primeiro, `001_sistema.sql`, entrou em
+01/12/2026 (DEC-106); a ordem e o passo zero (o usuário `toada_n8n` e o esquema) estão em `sql/LEIA-ME.md`.
 
 ## Webhooks que o app chama (rascunho)
 

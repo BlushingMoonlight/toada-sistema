@@ -3,7 +3,38 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-105**.
+Próximo número livre: **DEC-107**.
+
+## DEC-106 — O sistema no ar: a regra no banco e os workflows 00 a 03 finos
+
+01/12/2026. Entrega 1, item 1 (`fase3/plano.md`). Proposta do Claude, dentro do desenho de `fluxo/arquitetura.md` e da
+DEC-005; o Merge é do orquestrador (DEC-094).
+
+- **A regra fica no banco.** Cada workflow do sistema chama uma função do esquema `toada` e devolve o resultado:
+  `toada.aplicar_sql` (00), `toada.registrar_falha` (01), `toada.limpeza_diaria` (02) e `toada.porteiro` (03), no
+  `sql/001_sistema.sql`. A regra muda por SQL novo (`CREATE OR REPLACE`), conferido no PR e anotado no banco.
+- **O porteiro e a limpeza crescem com as tabelas.** A tabela das sessões nasce no `002_conta`, que troca a
+  `toada.porteiro` pela que confere o hash do token; até lá, o porteiro recusa tudo. Cada grupo de tabelas acrescenta a
+  sua regra à `toada.limpeza_diaria`; hoje ela só marca a rodada.
+- **O token de publicação fica numa credencial do n8n**, e não no banco: o Webhook do 00 usa a autenticação por
+  cabeçalho com a credencial **"Token do deploy (GitHub)"** (tipo Header Auth, cabeçalho `X-Deploy-Token`, valor igual
+  ao segredo `DEPLOY_TOKEN`). Pedido sem o token certo é recusado pelo próprio n8n, sem rodar nada. Por cima, a prova
+  do GitHub (OIDC) de que vem da Action na `main`, como na RXSync.
+- **O primeiro arquivo entra direto.** A `toada.aplicar_sql` nasce no `001_sistema.sql`; enquanto ela não existe, o 00
+  aceita só o 001 e o roda numa consulta só, depois o anota. O 001 pode rodar de novo.
+- **Falha só na área do administrador** (DEC-018): o 01 grava o workflow, o nó e o tipo do erro (a classe e o código),
+  nunca a mensagem, que pode ter dado de pessoa. Pedido recusado no 00 também vira falha. Sem Telegram nem e-mail.
+- **Em todo workflow:** "não guardar execuções que dão certo", o fuso de Brasília, o 01 como workflow de erro e nunca
+  "Available in MCP". O conferidor `scripts/conferir_n8n.mjs` cobra isso em todo PR (Action "Conferir n8n e SQL").
+- **As Actions** seguem as da RXSync (DEC-005), sem o Telegram: a vermelha no GitHub é o aviso.
+
+Aplicada em `sql/`, `n8n/`, `scripts/`, `.github/`, `fase3/plano.md`, `fluxo/arquitetura.md` e
+`fluxo/funcionalidades.md`.
+
+## DEC-105 — "O Toada"
+
+Resposta do Jean de 01/12/2026. Responde a Q-185. O nome vai no masculino, **"o Toada"** (o app), como os textos já
+estavam desde a troca (DEC-102). Nenhum texto do app mudou.
 
 ## DEC-104 — O esquema do banco e o projeto do Supabase se chamam `toada`
 
@@ -43,8 +74,8 @@ Aplicada em `fase3/plano.md`, `fluxo/arquitetura.md`, `pesquisa/tecnico.md` e `q
 - **Marca nova, no mesmo sistema** (DEC-047 e DEC-048): o logo "toada" em letras minúsculas de traços redondos, com o
   "o" no azul de destaque; o símbolo é o "a" branco sobre o quadrado azul; o favicon e os ícones do app saem do
   símbolo (`docs/design/marca.md`). As capturas onde o logo aparece foram refeitas.
-- **Nos textos**, o nome trocou e as frases ficaram iguais, com o artigo de antes ("o Toada", o app). Se o artigo
-  passa a ser "a Toada" (a palavra é feminina) é a Q-185.
+- **Nos textos**, o nome trocou e as frases ficaram iguais, com o artigo de antes ("o Toada", o app), confirmado pela
+  DEC-105.
 - Os repositórios se chamam `toada` e `toada-sistema` (renomeados pelo Jean; o GitHub redireciona os endereços
   antigos). O nome novo está em todos os arquivos, nas Actions e nas Issues abertas.
 
@@ -974,6 +1005,8 @@ do **Treinador silencioso**: o Início é o Hoje, a IA aparece em propostas conf
 poucos avisos e nenhuma culpa. Decisão do Jean.
 
 ## DEC-005 — Ligação do n8n com o GitHub, igual à da RXSync
+
+Implementada em 01/12/2026 pela DEC-106 (o token de publicação numa credencial do n8n, e a regra no banco).
 
 19/11/2026. Os workflows do n8n e o banco ficam guardados e são publicados por este repositório, do mesmo jeito
 que no `rxsync-sistema` (referência: `.github/workflows/backup.yml`, `publicar.yml` e `scripts/backup_n8n.mjs` de

@@ -1,0 +1,84 @@
+{
+  "name": "02 - Sistema - Limpeza",
+  "active": true,
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Limpeza\n\nTodo dia às 3h30 (Brasília), chama **toada.limpeza_diaria()**. As regras ficam no banco, com as tabelas de cada grupo: as sessões vencidas e os códigos usados (002_conta), os dados das contas excluídas depois dos 7 dias para desfazer (DEC-030). Devolve só contagens e marca a rodada (a área do administrador destaca a rotina parada há mais de 26 horas).",
+        "height": 260,
+        "width": 420
+      },
+      "id": "b6d37345-ecd4-539b-a11f-7e1a0de26ef4",
+      "name": "Leia-me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -200,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 3,
+              "triggerAtMinute": 30
+            }
+          ]
+        }
+      },
+      "id": "aaae53f2-bcdb-551a-8907-e75e1d414083",
+      "name": "Todo dia de madrugada",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT toada.limpeza_diaria() AS resultado;",
+        "options": {}
+      },
+      "id": "e1e1484e-579d-5e9e-b34f-1e0227f854bc",
+      "name": "Limpar o que venceu",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        220,
+        200
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada (Supabase)"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Todo dia de madrugada": {
+      "main": [
+        [
+          {
+            "node": "Limpar o que venceu",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "timezone": "America/Sao_Paulo",
+    "availableInMCP": false,
+    "errorWorkflow": "nome:01 - Sistema - Falhas"
+  }
+}

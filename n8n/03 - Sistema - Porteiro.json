@@ -1,0 +1,109 @@
+{
+  "name": "03 - Sistema - Porteiro",
+  "active": true,
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Porteiro\n\nTodo webhook do app começa chamando este workflow com o **token** que veio no cabeçalho. Ele devolve a pessoa (`ok: true` e o `pessoa_id`) ou a recusa (`ok: false` e o `motivo`). Nenhum workflow confia em dado do pedido para saber quem é a pessoa.\n\nA regra fica no banco (**toada.porteiro**): o 002_conta troca a função pela que confere o hash do token na tabela das sessões. Até lá, recusa tudo.",
+        "height": 300,
+        "width": 420
+      },
+      "id": "d6f40fb6-2808-5f9b-a015-e22ecdf9ac13",
+      "name": "Leia-me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -200,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "token",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "id": "26b0566f-a85e-55d2-87cb-eb877e122573",
+      "name": "Receber o token",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT toada.porteiro($1) AS resultado;",
+        "options": {
+          "queryReplacement": "={{ [ String($json.token || '') ] }}"
+        }
+      },
+      "id": "ff2c89d3-699c-54a6-ae91-992470fec2e7",
+      "name": "Conferir o token",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        220,
+        200
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada (Supabase)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Devolve { ok, pessoa_id } ou { ok: false, motivo }. O token nunca sai daqui.\nconst r = $input.first().json.resultado || {};\nreturn [{ json: { ok: r.ok === true, pessoa_id: r.pessoa_id || null, motivo: r.motivo || '' } }];\n"
+      },
+      "id": "78595581-5433-5c02-bf62-2a374b5b2112",
+      "name": "Devolver a pessoa ou a recusa",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        200
+      ]
+    }
+  ],
+  "connections": {
+    "Receber o token": {
+      "main": [
+        [
+          {
+            "node": "Conferir o token",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir o token": {
+      "main": [
+        [
+          {
+            "node": "Devolver a pessoa ou a recusa",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "timezone": "America/Sao_Paulo",
+    "availableInMCP": false,
+    "errorWorkflow": "nome:01 - Sistema - Falhas",
+    "callerPolicy": "workflowsFromSameOwner"
+  }
+}

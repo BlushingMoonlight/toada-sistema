@@ -13,7 +13,8 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 - **Entrega** (DEC-027): **1** base (com assinatura e administrador) · **2** musculação · **3** corrida, caminhada e bike
   · **4** evolução · **5** voz · **6** Zepp, por último (DEC-084). A Polar entra na entrega 3.
 - **Situação:** **desenhado** (o fluxo) → **desenhado na Fase 2** (as telas no protótipo, `docs/design/telas.md`) →
-  "no ar", quando cada item for implementado.
+  "no ar", quando cada item for implementado. Os primeiros "no ar" são os do sistema (14.01 a 14.04, entrega 1, item 1,
+  em 01/12/2026, DEC-106).
 - **Modo profissional (DEC-052):** os itens 15.07 a 15.15 só existem com a chave ligada **e** o protocolo do item
   aprovado. "Plano alimentar", "cardápio" e "dieta" só aparecem nesses itens. Os limites fixos e as regras de 14 a 17
   ficam por cima de tudo (DEC-051).
@@ -206,10 +207,10 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 
 | # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 14.01 | Porteiro | Confere a sessão em todo pedido do app | workflow 03 | passo-15 (sessão acabou) | rotina | 1 | desenhado na Fase 2 | DEC-005 |
-| 14.02 | Ligação com o GitHub | Cópia diária dos workflows e publicação no Merge; os SQL aplicados pelo workflow 00 | workflow 00; Actions | AY | rotina | 1 | desenhado na Fase 2 | DEC-005 |
-| 14.03 | Limpeza | Sessões, códigos e contas excluídas depois de 7 dias | workflow 02 | AY | rotina | 1 | desenhado na Fase 2 | DEC-030 |
-| 14.04 | Registro de falhas | Só o tipo do erro, sem dado de saúde | workflow 01 | AF | rotina | 1 | desenhado na Fase 2 | DEC-018 |
+| 14.01 | Porteiro | Confere a sessão em todo pedido do app | workflow 03 | passo-15 (sessão acabou) | rotina | 1 | no ar o workflow; a conferência da sessão entra com o `002_conta` | DEC-005, DEC-106 |
+| 14.02 | Ligação com o GitHub | Cópia diária dos workflows e publicação no Merge; os SQL aplicados pelo workflow 00 | workflow 00; Actions | AY | rotina | 1 | no ar | DEC-005, DEC-106 |
+| 14.03 | Limpeza | Sessões, códigos e contas excluídas depois de 7 dias | workflow 02 | AY | rotina | 1 | no ar o workflow; as regras entram com as tabelas de cada grupo | DEC-030, DEC-106 |
+| 14.04 | Registro de falhas | Só o tipo do erro, sem dado de saúde | workflow 01 | AF | rotina | 1 | no ar | DEC-018, DEC-106 |
 | 14.05 | Custo de IA por chamada | Tokens e custo de cada chamada, sem o texto | workflows 20, 31, 50, 61, 64, 65, 66 e 77 | AI | rotina | 1 | desenhado na Fase 2 | DEC-025 |
 
 ## 15. Base profissional e Modo profissional
