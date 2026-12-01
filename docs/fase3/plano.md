@@ -106,7 +106,7 @@ em PR, Issue ou commit.
 3. Conferir no painel da Hostinger em que país fica a VPS (Q-061). O n8n passa os dados de saúde: fora do Brasil, é
    transferência internacional. O banco do app fica no Supabase em São Paulo (DEC-095).
 
-### 2. O banco no Supabase e o n8n no Dokploy (DEC-093 a DEC-099)
+### 2. O banco no Supabase e o n8n no Dokploy (DEC-093 a DEC-101)
 
 1. **Supabase (DEC-095):** criar o projeto **boora** na conta do Supabase, com a autenticação em dois fatores na
    conta, na **região de São Paulo** e no **plano grátis**. O banco do app é o Postgres desse projeto; ele é olhado

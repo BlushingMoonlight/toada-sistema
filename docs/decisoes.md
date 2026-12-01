@@ -11,7 +11,7 @@ Resposta do Jean de 30/11/2026, registrada em 01/12/2026. Responde a Q-181. Deci
 
 - O workflow 00 aplica os `sql/` com **o mesmo usuário que o n8n usa no dia a dia**. Ele não é o `postgres` nem o dono
   do projeto, e fica **dono do esquema `boora`** (cria, muda e lê as tabelas do app).
-- **Por quê:** é mais simples. Uma credencial só no n8n, sem um segundo usuário para guardar e trocar.
+- **Por quê:** é mais simples (decisão do Jean).
 - **Risco aceito:** se a credencial do n8n vazar, ela também pode criar e apagar tabelas.
 - Com o n8n dono das tabelas, o RLS não o barraria; a DEC-098 continua igual, porque quem fecha o acesso de fora é a
   API de dados desligada, e não o RLS.
@@ -48,12 +48,14 @@ conexão foram escolhidas pelo Claude, a pedido dele, como a opção mais simple
   O `public` fica sem tabelas do app.
 - **Por que não o "RLS ligado sem regras":** o RLS sem regras também barra o usuário do n8n, que não é o dono do banco
   (ele teria de ganhar a permissão de passar por cima do RLS, que é mais um poder para proteger), e precisa ser lembrado
-  em toda tabela nova. As duas travas acima bastam e não dependem de lembrar.
-- **A conexão do n8n:** um usuário só do n8n, que não é o dono do banco, com SSL, pelo **pooler do Supabase em modo
-  sessão** (porta 5432 do endereço do pooler). A conexão direta é só IPv6 (sem o adicional pago de IPv4), e o modo
-  sessão funciona em IPv4 e em IPv6, aceita transação e mantém a mesma conexão do começo ao fim. Assim o workflow 00
-  aplica cada `sql/` numa transação (DEC-005) sem depender de a VPS ter IPv6. O modo transação (porta 6543) não é usado.
-  Pelo pooler, o nome do usuário leva o código do projeto (`usuario.<projeto>`).
+  em toda tabela nova. As duas travas acima bastam e não dependem de lembrar. (Com a DEC-101, o n8n é dono das tabelas e
+  o RLS já não o barraria; as duas travas continuam valendo.)
+- **A conexão do n8n:** um usuário só do n8n, que não é o `postgres` nem o dono do projeto (e é dono do esquema `boora`,
+  DEC-101), com SSL, pelo **pooler do Supabase em modo sessão** (porta 5432 do endereço do pooler). A conexão direta é
+  só IPv6 (sem o adicional pago de IPv4), e o modo sessão funciona em IPv4 e em IPv6, aceita transação e mantém a mesma
+  conexão do começo ao fim. Assim o workflow 00 aplica cada `sql/` numa transação (DEC-005) sem depender de a VPS ter
+  IPv6. O modo transação (porta 6543) não é usado. Pelo pooler, o nome do usuário leva o código do projeto
+  (`usuario.<projeto>`).
 - **Quem fica dono das tabelas** (o usuário que aplica os `sql/` pelo workflow 00 é o mesmo do dia a dia ou outro) era a
   Q-181: respondida na DEC-101 (o mesmo usuário, dono do esquema `boora`).
 

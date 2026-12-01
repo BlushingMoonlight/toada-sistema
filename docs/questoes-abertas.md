@@ -17,8 +17,8 @@ Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas qu
 ## Em aberto
 
 **Nenhuma questão de produto em aberto** (fechamento da Fase 2, 21/11/2026). A última, a Q-174, virou a DEC-089.
-As do banco no Supabase (Q-175 a Q-179 e Q-181) viraram as DEC-095 a DEC-099 e a DEC-101. O que
-sobra são as tarefas do Jean, abaixo, separadas: não mudam o fluxo nem o desenho.
+As do banco no Supabase (Q-175 a Q-179 e Q-181) viraram as DEC-095 a DEC-099 e a DEC-101. O que sobra são as tarefas
+do Jean, abaixo, separadas: não mudam o fluxo nem o desenho.
 
 ## Tarefas fora do esqueleto (DEC-031)
 

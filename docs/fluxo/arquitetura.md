@@ -1,6 +1,6 @@
 # Arquitetura (rascunho)
 
-Escrito em 19/11/2026. Atualizado em 20/11/2026 (frente profissional) e em 01/12/2026 (o banco no Supabase, DEC-093 a DEC-099). **Só o rascunho, nada implementado.** Serve para ver se o esqueleto cabe na infraestrutura
+Escrito em 19/11/2026. Atualizado em 20/11/2026 (frente profissional) e em 01/12/2026 (o banco no Supabase, DEC-093 a DEC-101). **Só o rascunho, nada implementado.** Serve para ver se o esqueleto cabe na infraestrutura
 decidida (DEC-003: o n8n no Dokploy da VPS da Hostinger; DEC-093: o banco no Supabase) e na ligação com o GitHub (DEC-005) e para a Fase 3 começar com um mapa. As escolhas técnicas vêm de
 [tecnico.md](../pesquisa/tecnico.md); os nomes dos dados, de [dados.md](dados.md).
 
