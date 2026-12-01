@@ -1,6 +1,6 @@
 # Área do administrador
 
-Escrito em 19/11/2026. Atualizado em 20/11/2026 (frente profissional) e em 30/11/2026 (o servidor que cai: o n8n no Dokploy e o banco do app no Supabase, DEC-096). Sem visual (ver [LEIA-ME.md](LEIA-ME.md)). É
+Escrito em 19/11/2026. Atualizado em 20/11/2026 (frente profissional) e em 30/11/2026 (o servidor que cai: o n8n e o banco no Dokploy, DEC-096) e em 01/12/2026 (o banco do app no mesmo Postgres, DEC-110). Sem visual (ver [LEIA-ME.md](LEIA-ME.md)). É
 a área **só do Jean**, no jeito da Central da RXSync (DEC-025). Entra na **entrega 1** (DEC-027). Os nomes dos dados
 entram em [dados.md](dados.md) e os workflows em [arquitetura.md](arquitetura.md).
 
@@ -143,7 +143,7 @@ flowchart TD
 - **O que mostra:** cada falha com o workflow (pelo número), o tipo do erro, quando aconteceu e quantas vezes repetiu.
   Nunca o conteúdo da execução (pode ter dado de saúde).
 - **Falha (2 toques):** o detalhe técnico sem dado pessoal e "Marcar como resolvida" (nível 0, com "Desfazer").
-- **Quando o próprio servidor cai** (o n8n e o banco dele, no Dokploy, ou o banco do app, no Supabase; DEC-096): a
+- **Quando o próprio servidor cai** (o n8n ou o Postgres, que guarda o banco dele e o do app, no Dokploy; DEC-110): a
   área não consegue pedir nada ao servidor, então não daria para mostrar a pior falha. Por isso:
   - a página do administrador é estática (no GitHub Pages, como o app) e, ao abrir, **tenta falar com o servidor**.
     Sem resposta, ela mostra primeiro, no Hoje: "O servidor não respondeu às HH:MM", com a última vez que respondeu,

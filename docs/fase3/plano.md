@@ -1,11 +1,11 @@
 # Fase 3: o plano
 
-Escrito em 21/11/2026, no fechamento da Fase 2 (DEC-092). Atualizado em 30/11/2026: o banco é o Supabase (DEC-093), como
-ele fica montado (DEC-095 a DEC-099) e o Merge é do orquestrador (DEC-094). Atualizado em 01/12/2026: os passos 2 a 4
-de "Antes da entrega 1" feitos e o item 1 da entrega 1, o sistema (DEC-106); e a trilha de design: as telas reais nascem
-do Figma aprovado (DEC-109). A Fase 3 põe o Toada de pé: o servidor (o n8n no Dokploy e o banco no Supabase), a IA de
-verdade e as telas reais, desenhadas no Figma a partir do protótipo. **Este documento não começa o código:** diz o
-que entra em cada entrega, em que ordem, como se testa e o que o Jean precisa fazer antes da entrega 1.
+Escrito em 21/11/2026, no fechamento da Fase 2 (DEC-092). Atualizado em 30/11/2026: o Merge é do orquestrador (DEC-094).
+Atualizado em 01/12/2026: o item 1 da entrega 1, o sistema (DEC-106); a trilha de design, com as telas reais nascendo do
+Figma aprovado (DEC-109); e o banco no Postgres do Dokploy, com a saída do Supabase (DEC-110). A Fase 3 põe o Toada de
+pé: o servidor (o n8n e o banco no Dokploy), a IA de verdade e as telas reais, desenhadas no Figma a partir do
+protótipo. **Este documento não começa o código:** diz o que entra em cada entrega, em que ordem, como se testa e o que
+o Jean precisa fazer antes da entrega 1.
 
 ## O que a Fase 3 recebe pronto
 
@@ -32,7 +32,7 @@ flowchart LR
 1. **SQL primeiro.** As tabelas da entrega, num arquivo novo `sql/NNN_assunto.sql` (o próximo número livre), com o
    cabeçalho (o que é, quem usa, se pode rodar de novo) e um comentário por coluna. Um arquivo aplicado nunca é editado.
    No Merge, a Action "Publicar no banco e no n8n" manda o SQL ao workflow 00, que aplica numa transação no banco do
-   Supabase (DEC-005 e DEC-093).
+   Postgres do Dokploy (DEC-005 e DEC-110).
 2. **Os workflows.** Antes de editar um que já existe, uma cópia nova do n8n (Action "Cópia diária do n8n"). Um arquivo
    por workflow em `n8n/`, com o nome `NN - Área - Nome`. Todo webhook começa pelo porteiro (03); toda falha vai ao 01 e
    aparece só no administrador (DEC-018).
@@ -106,8 +106,9 @@ Os cenários usam só as personas inventadas; nenhum teste usa dado de pessoa re
 ## Antes da entrega 1: o que o Jean faz
 
 Um passo a passo, na ordem. Nenhum destes passos põe senha, token ou chave no GitHub fora dos segredos das Actions, nem
-em PR, Issue ou commit. Os passos 1 a 4 estão feitos (01/12/2026); falta o 5, conta a conta, com a entrega que usa cada
-uma, e o 6, antes do primeiro usuário de verdade.
+em PR, Issue ou commit. Os passos 1, 3 e 4 estão feitos (01/12/2026); o 2 mudou com a DEC-110 (o banco no Postgres do Dokploy) e
+se faz junto do Merge daquele PR; falta o 5, conta a conta, com a entrega que usa cada uma, e o 6, antes do primeiro
+usuário de verdade.
 
 ### 1. O nome e os endereços (DEC-102, DEC-103)
 
@@ -122,27 +123,86 @@ usuário de verdade.
    `N8N_HOST`, no `WEBHOOK_URL` e no segredo `N8N_URL`. Ele fica só aqui (repositório privado) e nunca vai para o
    `toada` (público): o app recebe o endereço da API na configuração da publicação.
 3. **A VPS** (Q-061, respondida em 01/12/2026): é a mesma do RXSync, na Hostinger, em **São Paulo**. O n8n, que passa
-   os dados de saúde, fica no Brasil, como o banco do app no Supabase (DEC-095): nenhum dos dois é transferência
+   os dados de saúde, fica no Brasil, como o banco do app, na mesma VPS (DEC-110): nenhum dos dois é transferência
    internacional. A VPS é compartilhada com o RXSync: o que mexe nela é recurso compartilhado (bloco do
    `saas-standards`).
 
-### 2. O banco no Supabase e o n8n no Dokploy (DEC-093 a DEC-101) — feito em 01/12/2026
+### 2. O banco no Postgres do Dokploy e o n8n (DEC-110)
 
-1. **Supabase (DEC-095):** o projeto **toada** (código `uswkzmlrlhialtynklfw`), na **região de São Paulo** e no
-   **plano grátis**, com a autenticação em dois fatores na conta. O banco do app é o Postgres desse projeto; ele é
-   olhado pelo painel do Supabase (DEC-096).
-2. **A API de dados fechada (DEC-098):** "Enable Data API" desligado. O app nunca fala com o Supabase, só com o n8n, e
-   não guarda chave nenhuma dele.
-3. **O usuário do n8n (DEC-098, DEC-101):** o `toada_n8n`, **um usuário só**, que não é o `postgres` nem o dono do
-   projeto, e é o **dono do esquema `toada`** (`search_path` `toada, public`); `anon`, `authenticated` e `PUBLIC` sem
-   nada no esquema. Foi criado pelo orquestrador, fora dos `sql/` (o passo zero, com o SQL, em `sql/LEIA-ME.md`). O n8n
-   usa esse usuário no dia a dia, e o workflow 00 aplica os `sql/` com ele. Risco aceito: se a credencial do n8n vazar,
-   ela também pode criar e apagar tabelas.
-4. **A entrada (DEC-097):** nada a ligar no Supabase. A entrada é a própria, pelo n8n.
-5. **Backup (DEC-099):** no grátis, sem cópia própria (só há dados inventados). A cópia diária vem com o plano pago,
-   no passo 6.
-6. **Dokploy (DEC-096):** o projeto **toada**, do modelo "n8n with Postgres": o Postgres é só o banco do próprio n8n,
-   separado dos dados de saúde e sem porta aberta para fora. Sem Adminer.
+O banco do app é o banco `toada` do Postgres do modelo "n8n with Postgres", no projeto **toada** do Dokploy (ADR 0012
+do `saas-standards`). O Supabase, usado de 30/11 a 01/12/2026, saiu (DEC-110); o projeto dele é apagado pelo
+orquestrador depois do item 2.5.
+
+1. **Dokploy:** o projeto **toada**, do modelo "n8n with Postgres". O mesmo Postgres guarda dois bancos separados: o do
+   próprio n8n (credenciais, execuções) e o `toada` (os dados do app). **Sem porta pública e sem Adminer**: no Compose,
+   o serviço do Postgres não tem `ports:`, só a rede interna.
+2. **O usuário e o banco (o Jean faz, uma vez, antes do Merge do PR da DEC-110).**
+   1. Antes de tudo, o snapshot do dia da VPS na Hostinger (ADR 0012, item 4).
+   2. A senha nova do `toada_n8n`: o Jean gera no gerenciador de senhas (Bitwarden), longa e aleatória, só com letras e
+      números, e guarda lá. Ela não vai para o GitHub, nem para PR, nem para o chat.
+   3. Dokploy › projeto **toada** › o serviço Compose › aba **Logs** ou **Terminal** › escolher o contêiner do
+      **Postgres** (não o do n8n) › abrir o terminal (`sh`) e entrar no Postgres com o usuário do próprio modelo:
+
+      ```sh
+      psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"
+      ```
+
+   4. Colar, de uma vez, o bloco abaixo. O `\password` pede a senha nova duas vezes, sem mostrar (assim ela não fica no
+      histórico):
+
+      ```sql
+      -- O usuário do n8n para os dados do app (DEC-110): sem superusuário, sem criar banco nem usuário.
+      CREATE ROLE toada_n8n LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE;
+      \password toada_n8n
+      -- O banco do app, separado do banco do n8n, com o toada_n8n como dono.
+      CREATE DATABASE toada OWNER toada_n8n;
+      REVOKE ALL ON DATABASE toada FROM PUBLIC;
+      -- Ninguém além do dono entra no banco do n8n (o dono continua entrando).
+      SELECT format('REVOKE CONNECT ON DATABASE %I FROM PUBLIC', current_database()) \gexec
+      -- O 001_sistema.sql foi escrito para o Supabase e tira permissões de "anon" e "authenticated": os dois existem
+      -- aqui só para ele rodar sem ser editado. Sem entrada e sem permissão nenhuma.
+      CREATE ROLE anon NOLOGIN;
+      CREATE ROLE authenticated NOLOGIN;
+      -- Dentro do banco novo: o esquema toada, do toada_n8n.
+      \c toada
+      CREATE SCHEMA toada AUTHORIZATION toada_n8n;
+      REVOKE ALL ON SCHEMA public FROM PUBLIC;
+      ALTER ROLE toada_n8n IN DATABASE toada SET search_path = toada, public;
+      ALTER DEFAULT PRIVILEGES FOR ROLE toada_n8n IN SCHEMA toada REVOKE ALL ON TABLES FROM PUBLIC;
+      ALTER DEFAULT PRIVILEGES FOR ROLE toada_n8n IN SCHEMA toada REVOKE ALL ON SEQUENCES FROM PUBLIC;
+      ALTER DEFAULT PRIVILEGES FOR ROLE toada_n8n REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC;
+      ```
+
+   5. Conferir, ainda no `psql`, e sair:
+
+      ```sql
+      \l toada
+      \dn toada
+      \q
+      ```
+
+      O `\l` mostra o banco `toada` com o dono `toada_n8n`; o `\dn`, o esquema `toada` com o mesmo dono.
+3. **A credencial do n8n (logo antes do Merge).** No n8n › **Credentials** › "Banco do Toada (Supabase)" › editar:
+   - **Name:** `Banco do Toada` (sem o "(Supabase)": os workflows 00 a 03 já usam o nome novo);
+   - **Host:** o mesmo valor de `DB_POSTGRESDB_HOST` que está no `environment:` do serviço `n8n` no Compose (o nome
+     interno do serviço do Postgres; o n8n já usa esse endereço para o banco dele);
+   - **Database:** `toada`; **User:** `toada_n8n`; **Password:** a senha nova; **Port:** `5432`;
+   - **SSL:** `disable` (a conexão não sai da rede interna do Docker);
+   - **Save**: o n8n testa a conexão e mostra "Connection tested successfully".
+
+   Entre este passo e o Merge, os workflows 01 a 03 apontam para um banco ainda vazio: o Merge vem logo em seguida.
+4. **O Merge aplica o SQL.** O Jean avisa o orquestrador que os passos 2 e 3 estão feitos, e o orquestrador dá o Merge.
+   A Action "Publicar no banco e no n8n" roda sozinha (o PR muda `n8n/`): publica os workflows com o nome novo da
+   credencial e manda os `sql/` ao workflow 00. Como o banco novo começa sem `sql_aplicados`, o 00 aceita primeiro só o
+   `001_sistema.sql` (cria o aplicador e depois aplica o 001, DEC-107) e em seguida o `002`. O resumo da Action mostra
+   "001_sistema.sql aplicado" e "002_falha_webcrypto_resolvida.sql aplicado".
+   - **Se a Action não rodar ou falhar:** GitHub › `toada-sistema` › **Actions** › "Publicar no banco e no n8n" ›
+     **Run workflow** (pode deixar "Publicar TODOS" desmarcado). Ela manda de novo o que faltar.
+5. **Conferir e avisar.** No n8n › **Executions**: o 00 com sucesso nas duas chamadas; na manhã seguinte, o 02
+   (Limpeza, às 3h30) com sucesso. O Jean avisa o orquestrador que o 00 a 03 rodam no banco novo, e o orquestrador
+   apaga o projeto `toada` do Supabase e tira o conector do Supabase (DEC-110).
+6. **A cópia (DEC-110):** o backup da VPS inteira da Hostinger, com a restauração testada, e o snapshot do dia antes de
+   mudança grande. Não há plano de banco a assinar.
 7. **n8n:** a versão fixa **2.40.5**, o fuso de Brasília (`GENERIC_TIMEZONE=America/Sao_Paulo`),
    `EXECUTIONS_DATA_SAVE_ON_SUCCESS=none`, `EXECUTIONS_DATA_PRUNE=true` e `NODE_FUNCTION_ALLOW_BUILTIN=crypto` (o
    `crypto` do Node nos Code nodes, para conferir a prova do GitHub, DEC-108), no endereço do passo 1.2, com o HTTPS do
@@ -161,8 +221,8 @@ usuário de verdade.
 3. O conector **"n8n Toada"** no Claude, só para ler: o orquestrador confere os workflows por ele. Nenhum workflow fica
    com "Available in MCP" (DEC-106).
 4. As credenciais (ficam só no n8n, nunca no repositório; os workflows as usam pelo nome):
-   - **"Banco do Toada (Supabase)"** (Postgres): o pooler em modo sessão `aws-1-sa-east-1.pooler.supabase.com`, porta
-     5432, banco `postgres`, usuário `toada_n8n.uswkzmlrlhialtynklfw`, SSL `require` (DEC-098);
+   - **"Banco do Toada"** (Postgres): o nome interno do serviço do Postgres no Compose (o mesmo `DB_POSTGRESDB_HOST`
+     do n8n), porta 5432, banco `toada`, usuário `toada_n8n`, SSL `disable` (DEC-110, passo 2.3);
    - **"Token do deploy (GitHub)"** (Header Auth, cabeçalho `X-Deploy-Token`, o valor do `DEPLOY_TOKEN`): a que o
      Webhook do workflow 00 confere (DEC-106), criada pelo Jean antes do primeiro deploy;
    - as outras entram com a entrega que as usa: a OpenAI, o e-mail de envio (SMTP, Q-184), as chaves VAPID do Web Push
@@ -191,25 +251,23 @@ usuário de verdade.
 
 ### 6. Antes do primeiro usuário de verdade
 
-1. **Passar o Supabase para o plano pago** (DEC-095): o grátis pausa o projeto parado e não tem cópia diária. Com o
-   pago, vale a cópia diária do plano (DEC-099). Nenhum usuário de verdade entra antes disto.
+1. **A restauração do backup da VPS testada** (DEC-110): o banco do app vai junto com a cópia da VPS inteira da
+   Hostinger. Nenhum usuário de verdade entra antes de uma restauração de teste dar certo.
 2. As tarefas jurídicas de `questoes-abertas.md` que valem para o lançamento: a revisão geral de dados e saúde (Q-006)
-   e, junto com ela, com o advogado (DEC-100), o acordo com o Supabase (Q-180); a aferição de idade (Q-064), o que o
+   com um advogado (DEC-110); a aferição de idade (Q-064), o que o
    responsável vê (Q-065), o encarregado de dados (Q-013), os textos fixos de segurança (Q-016) e a licença do n8n para
    os tokens dos relógios (Q-173, antes da entrega 3).
 
 ## Questões abertas para o Jean
 
 As Q-175 a Q-179, a Q-181, a Q-182 e a Q-185 foram respondidas (DEC-095 a DEC-099, DEC-101, DEC-102 e DEC-105), e a
-Q-061 também (a VPS fica em São Paulo). Ficam três, também em [questoes-abertas.md](../questoes-abertas.md):
+Q-061 também (a VPS fica em São Paulo). A Q-180 (o Supabase como operador) saiu com o Supabase (DEC-110). Ficam duas,
+também em [questoes-abertas.md](../questoes-abertas.md):
 
-1. **Q-180 (com o advogado, junto da Q-006; DEC-100) O Supabase como operador.** O acordo de tratamento de dados com o
-   Supabase e o que a Política de Privacidade do Toada diz sobre onde ficam os dados. A região é São Paulo (DEC-095),
-   e a VPS do n8n também (Q-061). Antes do primeiro usuário de verdade.
-2. **Q-183 Antes do lançamento: a marca, o @ e o domínio** (DEC-103). A busca e o pedido de "Toada" no INPI (classes
+1. **Q-183 Antes do lançamento: a marca, o @ e o domínio** (DEC-103). A busca e o pedido de "Toada" no INPI (classes
    9, 41, 42 e 44), o @ no Instagram e o domínio (o `toada.app` e o `toadaapp.com.br` estavam livres em
    01/12/2026; [pesquisa/marca.md](../pesquisa/marca.md)). Tarefa do Jean.
-3. **Q-184 O e-mail dos códigos sem domínio próprio.** A entrada é pelo código no e-mail (DEC-097), e o e-mail precisa
+2. **Q-184 O e-mail dos códigos sem domínio próprio.** A entrada é pelo código no e-mail (DEC-097), e o e-mail precisa
    sair de um domínio verificado (SPF e DKIM) para não cair no spam. Sem domínio do Toada (DEC-103), no teste: usar um
    domínio que o Jean já tem (o que mexe em outro SaaS é recurso compartilhado), registrar só o domínio do e-mail agora,
    ou testar só com o Jean e poucas pessoas aceitando o risco do spam? Antes do item 2 da entrega 1 (a conta).

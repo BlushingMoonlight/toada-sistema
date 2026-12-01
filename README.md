@@ -29,5 +29,5 @@ Tudo entra por pull request em português, lido por um revisor independente. O M
 
 1. **Fase 1** (fechada): estrutura, pesquisa e esqueleto.
 2. **Fase 2** (fechada, DEC-092): fluxo e design juntos (layout, UI, UX e UX writing).
-3. **Fase 3** (a próxima): o app, o servidor (n8n) e o banco (Supabase, DEC-093), pelo
+3. **Fase 3** (a próxima): o app, o servidor (n8n) e o banco (o Postgres do Dokploy, DEC-110), pelo
    [plano](docs/fase3/plano.md).

@@ -3,7 +3,44 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-110**.
+Próximo número livre: **DEC-111**.
+
+## DEC-110 — O Supabase sai: o banco do Toada fica no Postgres do Dokploy
+
+01/12/2026. Aplica o ADR 0012 do `saas-standards` (decisão do Jean de 01/12/2026), que substitui o ADR 0002. O Supabase
+grátis aceita só 2 projetos ativos, pausa o projeto parado e não tem cópia diária; o pago cobra por projeto. **Substitui
+a parte do banco da DEC-093 e as DEC-095 a DEC-101**; a Q-180 sai (não há mais operador de banco de fora).
+
+- **Onde:** o banco do app é o banco **`toada`** do Postgres que vem com o modelo "n8n with Postgres", no projeto
+  **toada** do Dokploy, na VPS da Hostinger em São Paulo. É um banco **separado** do banco do próprio n8n, no mesmo
+  Postgres: o n8n atualiza o dele sem tocar nos dados do app. Postgres à parte só se um dia precisar, dentro do mesmo
+  projeto (ADR 0012, item 2).
+- **Quem entra:** o usuário **`toada_n8n`**, dono do banco `toada` e do esquema `toada`, com o `search_path`
+  `toada, public`. É o mesmo usuário do dia a dia do n8n e o que aplica os `sql/` pelo workflow 00 (continua o que a
+  DEC-101 dizia, e o mesmo risco aceito: se a credencial vazar, ela também cria e apaga tabelas). Ele não entra no banco
+  do n8n.
+- **Fechado para fora:** o Postgres **sem porta pública** e **sem Adminer**. O app só chega ao banco pelo n8n, com o
+  porteiro (workflow 03), como antes (o que a DEC-098 dizia continua, sem a parte do Supabase). A credencial do n8n,
+  "Banco do Toada", aponta para o nome interno do serviço do Postgres, sem SSL (a conexão não sai do Docker).
+- **A entrada:** continua a própria, pelo n8n (o que a DEC-097 dizia).
+- **A cópia:** o **backup da VPS inteira** da Hostinger, com a restauração testada, e o snapshot do dia antes de mudança
+  grande (ADR 0012, item 4). Não há plano pago a assinar antes do primeiro usuário (sai a condição da DEC-095 e a
+  DEC-099).
+- **O advogado:** a revisão geral de dados e saúde (Q-006) continua indo a um advogado antes do primeiro usuário (o que a
+  DEC-100 dizia); o acordo com o Supabase (Q-180) sai. Os dados de saúde ficam no Brasil: o banco e o n8n na mesma VPS,
+  em São Paulo.
+- **A mudança:** o banco novo começa vazio, sem `sql_aplicados`. O Jean cria o usuário e o banco pelo terminal do
+  contêiner do Postgres e troca a credencial do n8n; no Merge deste PR, a Action manda o `001_sistema.sql` e o
+  `002_falha_webcrypto_resolvida.sql` ao workflow 00, que aplica os dois no banco novo (passo a passo em
+  `fase3/plano.md`, passo 2). O `001` cita os papéis `anon` e `authenticated` do Supabase; no Postgres do Dokploy, os dois
+  são criados sem entrada e sem permissão nenhuma, só para o `001` rodar sem ser editado.
+- **Depois:** quando o Jean confirmar que os workflows 00 a 03 rodam no banco novo, o orquestrador apaga o projeto
+  `toada` do Supabase (só tabelas de sistema, sem dado de pessoa) e o conector do Supabase sai.
+- O `CLAUDE.md` passa ao bloco `saas-standards` v7 (o `toada` também, na variante pública).
+
+Aplicada no `CLAUDE.md`, no `README.md`, em `fase3/plano.md`, `fluxo/arquitetura.md`, `fluxo/administrador.md`,
+`sql/LEIA-ME.md`, `questoes-abertas.md`, `design/telas.md`, nos `pesquisa/` que citavam o Supabase, nos workflows 00 a 03
+(o nome da credencial) e na tela "O servidor não respondeu" (`admin/index-servidor.html`, no `toada`).
 
 ## DEC-109 — A trilha de design: o Figma aprovado manda nas telas reais
 
@@ -160,6 +197,8 @@ Aplicada em todos os arquivos dos dois repositórios.
 
 ## DEC-101 — Um usuário só no banco do app, dono do esquema `toada`
 
+**Substituída pela DEC-110** (01/12/2026: o Supabase saiu; o que continua valendo está escrito lá).
+
 Resposta do Jean de 30/11/2026, registrada em 30/11/2026. Responde a Q-181. Decisão do Jean.
 
 - O workflow 00 aplica os `sql/` com **o mesmo usuário que o n8n usa no dia a dia**. Ele não é o `postgres` nem o dono
@@ -173,12 +212,16 @@ Aplicada em `fase3/plano.md` (passo 2.3), `fluxo/arquitetura.md` e `sql/LEIA-ME.
 
 ## DEC-100 — A Q-006 e a Q-180 vão a um advogado
 
+**Substituída pela DEC-110** (01/12/2026: o Supabase saiu; o que continua valendo está escrito lá).
+
 Resposta do Jean de 30/11/2026, registrada em 30/11/2026. **Exceção à DEC-036:** a revisão geral de proteção de dados e
 saúde (Q-006) e o Supabase como operador (Q-180) vão **a um advogado**, juntas, antes do primeiro usuário de verdade.
 As outras tarefas jurídicas continuam com o Jean (DEC-036). Aplicada em `questoes-abertas.md`, `fase3/plano.md` e
 `fluxo/arquitetura.md`.
 
 ## DEC-099 — O backup do banco do app: a cópia diária do plano pago
+
+**Substituída pela DEC-110** (01/12/2026: o Supabase saiu; o que continua valendo está escrito lá).
 
 Resposta do Jean de 30/11/2026, registrada em 30/11/2026. Responde a Q-179. Decisão do Jean. Enquanto o projeto estiver
 no plano grátis e sem usuário de verdade, **não há cópia própria**: o banco só tem dados inventados. Ao passar para o
@@ -187,6 +230,8 @@ banco do n8n, no Dokploy (DEC-096), não tem dado de saúde; os workflows estão
 fica guardada fora da VPS. Aplicada em `fase3/plano.md` (passos 2 e 6) e `fluxo/arquitetura.md`.
 
 ## DEC-098 — O app só chega ao banco pelo n8n
+
+**Substituída pela DEC-110** (01/12/2026: o Supabase saiu; o que continua valendo está escrito lá).
 
 Resposta do Jean de 30/11/2026, registrada em 30/11/2026. Responde a Q-178. Decisão do Jean; a forma de fechar a API e a
 conexão foram escolhidas pelo Claude, a pedido dele, como a opção mais simples e segura.
@@ -216,12 +261,16 @@ Aplicada em `fase3/plano.md`, `fluxo/arquitetura.md` e `sql/LEIA-ME.md`.
 
 ## DEC-097 — A entrada é a própria, pelo n8n
 
+**Substituída pela DEC-110** (01/12/2026: o Supabase saiu; o que continua valendo está escrito lá).
+
 Resposta do Jean de 30/11/2026, registrada em 30/11/2026. Responde a Q-177. Decisão do Jean. A entrada fica **como foi
 desenhada**: o código de 6 dígitos no e-mail, a sessão por token com só o hash no banco e o porteiro no workflow 03; a
 Apple e o Google entram na entrega 5, pelo workflow 10. **Não se usa a entrada do Supabase.** Nada muda nas telas, nos
 toques nem nos workflows 03 e 10 a 15.
 
 ## DEC-096 — O banco do n8n fica no Dokploy, e o Adminer sai
+
+**Substituída pela DEC-110** (01/12/2026: o Supabase saiu; o que continua valendo está escrito lá).
 
 Resposta do Jean de 30/11/2026, registrada em 30/11/2026. Responde a Q-176. Decisão do Jean.
 
@@ -235,6 +284,8 @@ Aplicada no `CLAUDE.md`, em `fase3/plano.md`, `fluxo/arquitetura.md`, `fluxo/adm
 administrador "O servidor não respondeu" (`admin/index-servidor.html`, no `toada`).
 
 ## DEC-095 — O Supabase em São Paulo, no plano grátis até o primeiro usuário
+
+**Substituída pela DEC-110** (01/12/2026: o Supabase saiu; o que continua valendo está escrito lá).
 
 Resposta do Jean de 30/11/2026, registrada em 30/11/2026. Responde a Q-175. Decisão do Jean. O projeto do Supabase fica
 na **região de São Paulo** (os dados de saúde não saem do Brasil por causa do banco) e começa no **plano grátis**.
@@ -256,6 +307,8 @@ Merge em ordem" passam a ser os links dos PRs em ordem de Merge). Aplicada no `C
 PR, em `fase3/plano.md`, `fluxo/arquitetura.md` e `fluxo/cenarios.md`.
 
 ## DEC-093 — O banco é o Supabase (o Toada é o piloto)
+
+**A parte do banco foi substituída pela DEC-110** (01/12/2026: o banco é o Postgres do Dokploy, ADR 0012).
 
 30/11/2026. Aplica o ADR 0002 do `saas-standards` (decisão do Jean): **o Supabase é o padrão de banco dos SaaS na
 nuvem**, e o Toada, que ainda não tem servidor, é o **piloto** e começa direto nele. Substitui a parte do banco da

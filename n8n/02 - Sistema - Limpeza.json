@@ -55,7 +55,7 @@
       ],
       "credentials": {
         "postgres": {
-          "name": "Banco do Toada (Supabase)"
+          "name": "Banco do Toada"
         }
       }
     }

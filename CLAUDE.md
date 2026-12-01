@@ -1,4 +1,4 @@
-<!-- bloco-saas-standards v6 — início (copiado do saas-standards; não editar à mão). ADICIONADO no topo do CLAUDE.md do repo; o conteúdo local continua abaixo. -->
+<!-- bloco-saas-standards v7 — início (copiado do saas-standards; não editar à mão). ADICIONADO no topo do CLAUDE.md do repo; o conteúdo local continua abaixo. -->
 Este repositório segue os padrões de `saas-standards` (fonte única da verdade).
 **Em conflito entre este bloco e o conteúdo local abaixo, o bloco vence** (ex.: fluxo, PR, revisão, merge).
 
@@ -7,9 +7,9 @@ Este repositório segue os padrões de `saas-standards` (fonte única da verdade
 - **Tudo por PR em português, com revisor independente; nunca push na `main`.** Quem dá o merge é o **orquestrador** (sessão do `saas-standards`), com a CI verde; PR que apaga dado em produção precisa do ok do Jean antes. Esta sessão abre o PR e para; não mergeia.
 - **Alinhamento perfeito:** o PR escreve a doc no estado de **depois do merge** ("saiu", "concluída", nunca "aberto" sobre si mesmo); o último PR de um trabalho fecha tudo; Issues e índice são atualizados logo depois do merge.
 - **Transversal é ADR; local é DEC; ADR vence DEC.**
-- **Banco:** o **destino** é Supabase (ADR 0002). **Até a migração deste repo acontecer por plano aprovado, o banco atual segue valendo** — não migre nem adapte por conta própria.
+- **Banco:** mora no projeto de cada um no Dokploy, no Postgres do modelo "n8n with Postgres", num banco separado do banco do n8n (ADR 0012). **Sem Supabase.** Mudança de banco só por plano aprovado — não migre nem adapte por conta própria.
 - **Recurso compartilhado: pare e pergunte.** A VPS é única (n8n, Postgres, Chatwoot, Evolution juntos) e o formulário da AVX passa pelo workflow 41 do RXSync. A "Central RXSync" é o painel admin do RXSync e **fica** (a antiga Central pessoal já foi apagada).
-<!-- bloco-saas-standards v6 — fim -->
+<!-- bloco-saas-standards v7 — fim -->
 
 # Instruções para o Claude neste repositório
 
@@ -66,13 +66,12 @@ desenhado; o que não entra na primeira entrega é marcado com a ordem de implem
   Antes de editar um workflow, peça uma cópia nova do n8n e trabalhe em cima dela; nunca edite só na tela do n8n o
   que está no repositório. A regra fica no banco, numa função do esquema `toada`, e o workflow só a chama (DEC-106); o
   `scripts/conferir_n8n.mjs` cobra o padrão dos workflows e dos SQL (Action "Conferir n8n e SQL").
-- **Infraestrutura (DEC-003, DEC-093 a DEC-101):** o banco é o **Supabase** (Postgres), conforme o ADR 0002 do
-  `saas-standards`: o Toada é o piloto. Como o Toada ainda não tem banco, não há migração: o banco nasce direto no
-  Supabase, em São Paulo, no plano grátis até o primeiro usuário de verdade (DEC-095); o app só chega ao banco pelo n8n,
-  com a API de dados desligada e as tabelas no esquema `toada`, do qual o usuário do n8n é o dono (DEC-098, DEC-101); a
-  entrada é a própria, pelo n8n (DEC-097); a cópia diária vem com o plano pago (DEC-099). O n8n fica no Dokploy da VPS
-  da Hostinger (Traefik com HTTPS), com o banco dele num Postgres separado e sem Adminer (DEC-096). O passo a passo está
-  em [`docs/fase3/plano.md`](docs/fase3/plano.md).
+- **Infraestrutura (DEC-003, DEC-110):** o banco é o banco `toada` do Postgres que vem com o modelo "n8n with
+  Postgres", no projeto **toada** do Dokploy, na VPS da Hostinger em São Paulo (ADR 0012 do `saas-standards`), separado
+  do banco do próprio n8n. O usuário `toada_n8n` é o dono do banco e do esquema `toada`, e o n8n entra por ele pelo nome
+  interno do serviço; sem porta pública e sem Adminer. O app só chega ao banco pelo n8n, e a entrada é a própria, pelo
+  n8n. A cópia é o backup da VPS inteira da Hostinger, com a restauração testada. **Sem Supabase** (saiu em 01/12/2026).
+  O n8n e o Traefik (HTTPS) ficam no mesmo projeto. O passo a passo está em [`docs/fase3/plano.md`](docs/fase3/plano.md).
 - `scripts/`: scripts de apoio (conferências, geração de listas). Cada um explica no topo o que faz e como rodar.
 - `docs/`: `produto/` (o que é o Toada), `fluxo/` (o esqueleto: dados, telas, jornadas, IA, motor, arquitetura),
   `pesquisa/` (design, concorrentes, ciência, técnica, regulação, marca).
@@ -104,7 +103,7 @@ Peso, medidas, fotos, alimentação, restrições, lesões, gravidez, sono e tre
 - **Fase 1** (fechada): estrutura, pesquisa e esqueleto completo (`docs/fluxo/`), DEC-001 a DEC-035.
 - **Fase 2** (fechada, DEC-092): juntar fluxo e design (visual, UI, UX e UX writing), DEC-036 a DEC-092. Regras na seção
   abaixo; a conferência (`scripts/conferir_fase2.mjs`, Action "Conferir a Fase 2") continua em todo PR.
-- **Fase 3** (a próxima): o servidor (o n8n no Dokploy e o banco no Supabase, DEC-093) e a IA de verdade, pelo plano de
+- **Fase 3** (a próxima): o servidor (o n8n e o banco no Dokploy, DEC-110) e a IA de verdade, pelo plano de
   [`docs/fase3/plano.md`](docs/fase3/plano.md).
 
 ## Fase 2: design (DEC-039)
@@ -126,5 +125,4 @@ Peso, medidas, fotos, alimentação, restrições, lesões, gravidez, sono e tre
 - **Toda entrega termina com os links dos PRs em ordem de Merge**, dizendo qual repositório entra primeiro quando houver
   par; o orquestrador confere e dá o Merge nessa ordem.
 - **Jurídico:** o Jean é formado em Direito; o que antes ia "ao advogado" é **tarefa jurídica do Jean** (DEC-036),
-  menos a revisão geral de dados e saúde (Q-006) e o acordo com o Supabase (Q-180), que vão juntas a um advogado antes
-  do primeiro usuário de verdade (DEC-100).
+  menos a revisão geral de dados e saúde (Q-006), que vai a um advogado antes do primeiro usuário de verdade (DEC-110).
