@@ -1,6 +1,6 @@
 # Área do administrador
 
-Escrito em 19/11/2026. Atualizado em 20/11/2026 (frente profissional). Sem visual (ver [LEIA-ME.md](LEIA-ME.md)). É
+Escrito em 19/11/2026. Atualizado em 20/11/2026 (frente profissional) e em 30/11/2026 (o servidor que cai: o n8n no Dokploy e o banco do app no Supabase, DEC-096). Sem visual (ver [LEIA-ME.md](LEIA-ME.md)). É
 a área **só do Jean**, no jeito da Central da RXSync (DEC-025). Entra na **entrega 1** (DEC-027). Os nomes dos dados
 entram em [dados.md](dados.md) e os workflows em [arquitetura.md](arquitetura.md).
 

@@ -124,4 +124,6 @@ Peso, medidas, fotos, alimentação, restrições, lesões, gravidez, sono e tre
 - **PR em par:** quando a entrega mexe no `boora` e no `boora-sistema`, os dois PRs se citam e dizem a ordem do Merge.
 - **Toda entrega termina com os links dos PRs em ordem de Merge**, dizendo qual repositório entra primeiro quando houver
   par; o orquestrador confere e dá o Merge nessa ordem.
-- **Jurídico:** o Jean é formado em Direito; o que antes ia "ao advogado" é **tarefa jurídica do Jean** (DEC-036).
+- **Jurídico:** o Jean é formado em Direito; o que antes ia "ao advogado" é **tarefa jurídica do Jean** (DEC-036),
+  menos a revisão geral de dados e saúde (Q-006) e o acordo com o Supabase (Q-180), que vão juntas a um advogado antes
+  do primeiro usuário de verdade (DEC-100).
