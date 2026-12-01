@@ -10,25 +10,29 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-182**. (A Q-129 ficou sem uso.)
+Próximo número livre: **Q-183**. (A Q-129 ficou sem uso.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
 ## Em aberto
 
-**Nenhuma questão de produto em aberto** (fechamento da Fase 2, 21/11/2026). A última, a Q-174, virou a DEC-089.
-As do banco no Supabase (Q-175 a Q-179 e Q-181) viraram as DEC-095 a DEC-099 e a DEC-101. O que sobra são as tarefas
-do Jean, abaixo, separadas: não mudam o fluxo nem o desenho.
+**Uma questão em aberto, a Q-182** (o nome do app, abaixo), que vem antes da infraestrutura. A última da Fase 2, a
+Q-174, virou a DEC-089; as do banco no Supabase (Q-175 a Q-179 e Q-181) viraram as DEC-095 a DEC-099 e a DEC-101.
+Depois vêm as tarefas do Jean, separadas: não mudam o fluxo nem o desenho.
+
+- **Q-182** O nome do app (de [pesquisa/nome-app.md](pesquisa/nome-app.md), Fase 3, passo 1). O `boora.com.br` está
+  registrado até 2028, o `boora.app` desde 10/09/2026, e o Google Play tem dois apps "Boora". Escolher entre **Toada**
+  (recomendado: `toada.app` e `toadaapp.com.br` livres), **Embalo** (`useembalo.com.br` livre), **Passada**
+  (`passada.app` livre) ou **manter "Boora"** com o `useboora.com.br` (livre em 01/12/2026). Antes, a busca no INPI do
+  nome escolhido. O passo 2 do [plano da Fase 3](fase3/plano.md) só começa depois da resposta.
 
 ## Tarefas fora do esqueleto (DEC-031)
 
 Não mudam o fluxo; são coisas a fazer.
 
 **Do Jean**
-- **Q-061** Ver no painel da Hostinger em que país fica a VPS (LGPD: o n8n, que passa os dados de saúde, fica lá; fora
-  do Brasil, é transferência internacional). O banco do app fica em São Paulo (DEC-095).
-- **Q-009** Ver no registro.br se o `boora.com.br` está livre; senão, o `boora.app` ou parecido (DEC-038). O desenho
-  não depende disso.
+- **Q-009** Registrar o domínio do nome escolhido na Q-182 (o `boora.com.br` e o `boora.app` já são de outras
+  pessoas; DEC-038).
 - **Q-060** Testar num iPhone e num iPad de verdade antes de cada entrega.
 - **Q-155** Levar os protocolos de `conhecimento/` (Parte 2 da frente) ao CRN e ao CREF para revisão e assinatura, a
   cada mudança e uma vez por ano (DEC-058).
@@ -142,3 +146,4 @@ Não mudam o fluxo; são coisas a fazer.
 | Q-178 Por onde o app chega ao banco | DEC-098 |
 | Q-179 Backup | DEC-099 |
 | Q-181 Dono das tabelas | DEC-101 |
+| Q-061 País da VPS | Respondida pelo Jean em 01/12/2026: a VPS é a mesma do RXSync, na Hostinger, em São Paulo (fato, sem DEC) |

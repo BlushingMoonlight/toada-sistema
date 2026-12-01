@@ -958,7 +958,8 @@ dele é o `boora`. O servidor é o n8n (webhooks) e o banco é Postgres.
 
 **Infraestrutura:** a VPS do Jean na Hostinger, com o **Dokploy**. ~~Lá fica um projeto novo do Boora com o n8n, o
 Postgres e o Adminer.~~ Lá fica um projeto novo do Boora com o n8n. O proxy com HTTPS é o Traefik do próprio Dokploy.
-~~O Adminer fica desligado quando não está em uso.~~ Falta conferir em que país está a VPS, por causa da LGPD (Q-061).
+~~O Adminer fica desligado quando não está em uso.~~ ~~Falta conferir em que país está a VPS, por causa da LGPD (Q-061).~~ A VPS fica em São Paulo, a mesma do
+RXSync (Q-061, respondida em 01/12/2026).
 
 **Banco substituído por DEC-093:** o Postgres do app é o do Supabase (ADR 0002 do `saas-standards`), fora do Dokploy;
 o banco do próprio n8n fica num Postgres no Dokploy e o Adminer sai (DEC-096). O resto continua valendo.

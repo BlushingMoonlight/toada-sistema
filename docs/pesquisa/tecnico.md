@@ -45,7 +45,7 @@ api.seudominio  ── Traefik do Dokploy (HTTPS) → n8n (webhooks)
   (DEC-096); a entrada própria (DEC-097); o app só pelo n8n (DEC-098); a cópia diária do plano pago (DEC-099). O
   desenho acima, com o Postgres na VPS, é o da pesquisa.
 - **Ligação com o GitHub (DEC-005):** a cópia diária dos workflows para `n8n/` e a publicação no Merge, igual à RXSync.
-- Falta conferir em que país fica a VPS (LGPD; Q-061).
+- A VPS é a mesma do RXSync, na Hostinger, em São Paulo (Q-061, respondida em 01/12/2026).
 
 ### Onde servir o app: decidido pelo GitHub Pages (DEC-015)
 
@@ -441,7 +441,8 @@ Os preços da Anthropic que estavam aqui (Claude Haiku 5.5 e Sonnet 5.5) saíram
 
 1. ~~Onde servir o app~~ → GitHub Pages, com o risco registrado na seção 1 (DEC-015).
 2. **Domínio próprio** → tarefa do Jean (DEC-031, Q-009).
-3. ~~Onde roda o n8n~~ → Dokploy na VPS da Hostinger (DEC-003). O país da VPS é tarefa (Q-061).
+3. ~~Onde roda o n8n~~ → Dokploy na VPS da Hostinger (DEC-003). A VPS fica em São Paulo (Q-061, respondida em
+   01/12/2026).
 4. ~~Guardar as fotos~~ → apagadas depois da estimativa (DEC-029).
 5. ~~Faixa ou número~~ → número com "~" e a faixa ao tocar (DEC-019).
 6. ~~Confirmar os itens da foto~~ → "conferir e Salvar" (DEC-027).

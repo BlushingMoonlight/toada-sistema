@@ -20,6 +20,7 @@ prepara os protocolos de `conhecimento/`. Ela informa as decisões; não decide 
 | [tecnico.md](tecnico.md) | GitHub Pages + n8n + Postgres, entrada, avisos no iPhone, câmera, código de barras, bases de alimentos, IA e custo |
 | [regulacao.md](regulacao.md) | LGPD, CONFEF/CREF, CFN/CRN, menores de idade e os sinais de risco |
 | [marca.md](marca.md) | Domínios, INPI, redes sociais e nomes parecidos com Boora |
+| [nome-app.md](nome-app.md) | Fase 3, passo 1: 15 nomes para o app, com o `.com.br`, o `.app` e as lojas conferidos, os 3 melhores e o que muda se o nome mudar |
 | [design-visual.md](design-visual.md) | Fase 2: a linguagem visual dos melhores apps (tipografia, cor, números, escuro, ícones, movimento) e 3 direções |
 | [nome-ia.md](nome-ia.md) | Fase 2: 15 nomes próprios avaliados para a IA, com os 3 favoritos |
 | [nutricao-profissional.md](nutricao-profissional.md) | Frente profissional: como um nutricionista esportivo trabalha (anamnese, necessidades, equivalentes, periodização, suplementos, hidratação, encaminhamento) |

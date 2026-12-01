@@ -285,12 +285,11 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
 
 ## Segurança e LGPD (o que o rascunho já prevê)
 
-- O n8n na VPS da Hostinger (DEC-003) e o banco no Supabase, em São Paulo (DEC-093, DEC-095). **Falta conferir o país
-  da VPS** (Q-061): fora do Brasil, os dados de saúde que o n8n passa são transferência internacional. O acordo com o
-  Supabase vai ao advogado, junto da Q-006 (Q-180, DEC-100). As cópias de segurança: a diária do plano pago, antes do primeiro
-  usuário (DEC-099). A IA é a OpenAI, fora do Brasil (DEC-016): também é
-  transferência internacional e pede as cláusulas-padrão (tarefa jurídica do Jean, DEC-036; ver
-  [tecnico.md](../pesquisa/tecnico.md), seção 10).
+- O n8n na VPS da Hostinger (DEC-003) e o banco no Supabase, em São Paulo (DEC-093, DEC-095). A VPS é a mesma do RXSync,
+  em São Paulo (Q-061, respondida em 01/12/2026): os dados de saúde que o n8n passa ficam no Brasil. O acordo com o
+  Supabase vai ao advogado, junto da Q-006 (Q-180, DEC-100). As cópias de segurança: a diária do plano pago, antes do
+  primeiro usuário (DEC-099). A IA é a OpenAI, fora do Brasil (DEC-016): é transferência internacional e pede as
+  cláusulas-padrão (tarefa jurídica do Jean, DEC-036; ver [tecnico.md](../pesquisa/tecnico.md), seção 10).
 - **Pagamento:** o número do cartão e o CPF nunca passam pelo banco do Boora; vão direto ao Asaas
   ([assinatura.md](assinatura.md)).
 - **Administrador:** a área nunca devolve conteúdo de saúde; os alertas de segurança só em número
@@ -330,10 +329,11 @@ Tudo acima está desenhado. Os workflows entram na mesma ordem das entregas de [
 
 Todas respondidas:
 
-1. ~~Onde hospedar~~ → o n8n no Dokploy da VPS da Hostinger (DEC-003) e o banco no Supabase (DEC-093). O país da VPS
-   é tarefa do Jean (Q-061, DEC-031); o Supabase, nas DEC-095 a DEC-099, e o acordo com ele vai ao advogado (Q-180, DEC-100).
+1. ~~Onde hospedar~~ → o n8n no Dokploy da VPS da Hostinger (DEC-003) e o banco no Supabase (DEC-093). A VPS fica em
+   São Paulo, a mesma do RXSync (Q-061, respondida em 01/12/2026); o Supabase, nas DEC-095 a DEC-099, e o acordo
+   com ele vai ao advogado (Q-180, DEC-100).
 2. ~~Qual IA~~ → a OpenAI (DEC-016); o modelo das fotos sai do teste das 50 fotos ([tecnico.md](../pesquisa/tecnico.md)).
-3. **Domínio** → tarefa do Jean (Q-009, DEC-031).
+3. **Domínio** → tarefa do Jean (Q-009, DEC-031), depois do nome do app (Q-182, [nome-app.md](../pesquisa/nome-app.md)).
 4. ~~Onde servir o app~~ → GitHub Pages (DEC-015).
 5. ~~Faixas dos workflows~~ → valem, com a 70–79 (DEC-030).
 6. ~~Avisos de falha~~ → só na área do administrador (DEC-018).
