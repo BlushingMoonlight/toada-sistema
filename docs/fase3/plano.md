@@ -250,7 +250,7 @@ orquestrador depois do item 2.5.
      do n8n), porta 5432, banco `toada`, usuário `toada_n8n`, SSL `disable` (DEC-110, passo 2.3);
    - **"Token do deploy (GitHub)"** (Header Auth, cabeçalho `X-Deploy-Token`, o valor do `DEPLOY_TOKEN`): a que o
      Webhook do workflow 00 confere (DEC-106), criada pelo Jean antes do primeiro deploy;
-   - as outras entram com a entrega que as usa: a OpenAI, o e-mail de envio (SMTP, Q-184), as chaves VAPID do Web Push
+   - as outras entram com a entrega que as usa: a OpenAI, o envio de e-mail (a chave do Resend, DEC-111), as chaves VAPID do Web Push
      e o Asaas, em teste primeiro.
 
 ### 4. O GitHub — feito em 01/12/2026
@@ -270,8 +270,9 @@ orquestrador depois do item 2.5.
 - **OpenAI:** a conta do Toada, com o pedido de retenção zero para os dados de saúde (Q-156) e as cláusulas-padrão da
   ANPD (tarefa jurídica).
 - **Asaas:** a conta do Toada, primeiro em teste. A produção só depois do teste de ponta a ponta da assinatura.
-- **E-mail de envio:** um serviço de SMTP com o domínio verificado (SPF e DKIM), para o código chegar na caixa de
-  entrada e não no spam. Sem domínio próprio por enquanto (DEC-103), de qual domínio sai o e-mail no teste é a Q-184.
+- **E-mail de envio (DEC-111):** o Resend, com o domínio **duartecavalheiro.com**, que o Jean já tem verificado (SPF e
+  DKIM), até o Toada ter domínio próprio (DEC-103). A chave vem pelo orquestrador quando o fluxo da conta for
+  construído (entrega 1, item 2).
 - **Polar** (antes da entrega 3) e **Zepp** (na entrega 6): as tarefas de `questoes-abertas.md`.
 
 ### 6. Antes do primeiro usuário de verdade
@@ -286,13 +287,9 @@ orquestrador depois do item 2.5.
 ## Questões abertas para o Jean
 
 As Q-175 a Q-179, a Q-181, a Q-182 e a Q-185 foram respondidas (DEC-095 a DEC-099, DEC-101, DEC-102 e DEC-105), e a
-Q-061 também (a VPS fica em São Paulo). A Q-180 (o Supabase como operador) saiu com o Supabase (DEC-110). Ficam duas,
-também em [questoes-abertas.md](../questoes-abertas.md):
+Q-061 também (a VPS fica em São Paulo). A Q-180 (o Supabase como operador) saiu com o Supabase (DEC-110), e a Q-184
+(o e-mail dos códigos) virou a DEC-111. Fica uma, também em [questoes-abertas.md](../questoes-abertas.md):
 
 1. **Q-183 Antes do lançamento: a marca, o @ e o domínio** (DEC-103). A busca e o pedido de "Toada" no INPI (classes
    9, 41, 42 e 44), o @ no Instagram e o domínio (o `toada.app` e o `toadaapp.com.br` estavam livres em
    01/12/2026; [pesquisa/marca.md](../pesquisa/marca.md)). Tarefa do Jean.
-2. **Q-184 O e-mail dos códigos sem domínio próprio.** A entrada é pelo código no e-mail (DEC-097, mantida pela DEC-110), e o e-mail precisa
-   sair de um domínio verificado (SPF e DKIM) para não cair no spam. Sem domínio do Toada (DEC-103), no teste: usar um
-   domínio que o Jean já tem (o que mexe em outro SaaS é recurso compartilhado), registrar só o domínio do e-mail agora,
-   ou testar só com o Jean e poucas pessoas aceitando o risco do spam? Antes do item 2 da entrega 1 (a conta).
