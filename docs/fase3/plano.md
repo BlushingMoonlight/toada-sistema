@@ -2,7 +2,7 @@
 
 Escrito em 21/11/2026, no fechamento da Fase 2 (DEC-092). Atualizado em 30/11/2026: o Merge é do orquestrador (DEC-094).
 Atualizado em 01/12/2026: o item 1 da entrega 1, o sistema (DEC-106); a trilha de design, com as telas reais nascendo do
-Figma aprovado (DEC-109); e o banco no Postgres do Dokploy, com a saída do Supabase (DEC-110); e o fuso do n8n (passo 2.8). A Fase 3 põe o Toada de
+Figma aprovado (DEC-109); e o banco no Postgres do Dokploy, com a saída do Supabase (DEC-110) e o fuso do n8n (passo 2.8). A Fase 3 põe o Toada de
 pé: o servidor (o n8n e o banco no Dokploy), a IA de verdade e as telas reais, desenhadas no Figma a partir do
 protótipo. **Este documento não começa o código:** diz o que entra em cada entrega, em que ordem, como se testa e o que
 o Jean precisa fazer antes da entrega 1.
@@ -248,7 +248,7 @@ orquestrador depois do item 2.5.
      no Dokploy. O `001_sistema.sql` grava a última rodada com `AT TIME ZONE 'America/Sao_Paulo'`, sem depender do n8n.
    - **Por que corrigir mesmo assim:** o `GENERIC_TIMEZONE` é o fuso de qualquer workflow que não diga o seu (um
      criado na tela do n8n, por exemplo) e o fuso padrão que a tela mostra. Com Brasília lá também, um esquecimento não
-     vira um horário cinco horas errado (quatro no horário de verão da Europa).
+     vira um horário quatro horas errado (cinco no horário de verão da Europa).
    - **O passo a passo (o Jean, uma vez):**
      1. Fora das 3h30 e sem nenhuma Action "Publicar no banco e no n8n" rodando (GitHub › `toada-sistema` ›
         **Actions**). Não precisa do snapshot: nada no banco muda.
@@ -271,7 +271,7 @@ orquestrador depois do item 2.5.
    - **O que conferir depois:**
      1. O n8n abre e pede a entrada de sempre; em **Overview**, os workflows 00 a 03 continuam ligados.
      2. Abrir o 02 › **⋯** › **Settings** › **Timezone**: ele continua `America/Sao_Paulo`. Abrir a lista do campo
-        (sem mudar nada): a primeira opção agora diz "Default - America/Sao_Paulo". Fechar com **Cancel**, sem salvar.
+        (sem mudar nada): a primeira opção agora diz "Default - America/Sao_Paulo". Fechar sem salvar (o X no canto).
      3. Em **Executions**, na manhã seguinte: o 02 rodou com sucesso às 3h30 (a lista mostra a hora no fuso do iPad,
         o de Brasília).
      4. Se o n8n não abrir depois do Deploy: Dokploy › o serviço Compose › **Logs** do `n8n`, e chamar o orquestrador
