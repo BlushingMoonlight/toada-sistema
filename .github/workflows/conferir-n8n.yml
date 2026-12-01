@@ -8,6 +8,14 @@ on:
       - 'n8n/**'
       - 'sql/**'
       - 'scripts/conferir_n8n.mjs'
+      - 'scripts/publicar_n8n.mjs'
+      - 'scripts/aplicar_sql.mjs'
+      - 'scripts/n8n_api.mjs'
+      - 'scripts/n8n_00.mjs'
+      - 'scripts/backup_n8n.mjs'
+      - 'scripts/conferir_publicacao.mjs'
+      - '.github/workflows/publicar.yml'
+      - '.github/workflows/backup.yml'
   workflow_dispatch:
 
 permissions:

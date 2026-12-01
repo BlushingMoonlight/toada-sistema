@@ -198,4 +198,5 @@ COMMENT ON FUNCTION toada.porteiro(text) IS 'Workflow 03: valida o token do app.
 REVOKE ALL ON ALL TABLES IN SCHEMA toada FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON ALL SEQUENCES IN SCHEMA toada FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON ALL FUNCTIONS IN SCHEMA toada FROM PUBLIC, anon, authenticated;
-ALTER DEFAULT PRIVILEGES IN SCHEMA toada REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC;
+-- Sem IN SCHEMA: só assim o padrão global do Postgres (EXECUTE para PUBLIC) sai das funções que o toada_n8n criar.
+ALTER DEFAULT PRIVILEGES REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC;

@@ -30,6 +30,8 @@ flowchart LR
 2. O 00 confere o token (a credencial "Token do deploy (GitHub)") e a prova do GitHub (OIDC) de que o pedido vem da
    Action na `main`, e chama `toada.aplicar_sql`: o arquivo roda inteiro ou nada, e fica anotado.
 3. Arquivo já aplicado não roda de novo. Se ele mudou depois de aplicado, a Action avisa (amarelo) e não roda.
+4. O limite de tempo de cada arquivo é de 60 segundos (o `SET LOCAL statement_timeout` do nó "Aplicar no banco" do 00);
+   o `lock_timeout` do próprio arquivo também vale.
 
 **O primeiro arquivo:** o `001_sistema.sql` cria a própria `toada.aplicar_sql`. Enquanto ela não existe, o 00 aceita
 só o `001_sistema.sql` e o roda direto, numa consulta só (uma transação), e depois o anota. Por isso o 001 pode rodar de
@@ -53,7 +55,9 @@ ALTER ROLE toada_n8n SET search_path = toada, public;
 REVOKE ALL ON SCHEMA toada FROM PUBLIC, anon, authenticated;
 ALTER DEFAULT PRIVILEGES FOR ROLE toada_n8n IN SCHEMA toada REVOKE ALL ON TABLES FROM PUBLIC, anon, authenticated;
 ALTER DEFAULT PRIVILEGES FOR ROLE toada_n8n IN SCHEMA toada REVOKE ALL ON SEQUENCES FROM PUBLIC, anon, authenticated;
-ALTER DEFAULT PRIVILEGES FOR ROLE toada_n8n IN SCHEMA toada REVOKE ALL ON FUNCTIONS FROM PUBLIC, anon, authenticated;
+ALTER DEFAULT PRIVILEGES FOR ROLE toada_n8n IN SCHEMA toada REVOKE ALL ON FUNCTIONS FROM anon, authenticated;
+-- O EXECUTE para PUBLIC é um padrão global: só sai sem o IN SCHEMA (o 001_sistema.sql repete isto como toada_n8n).
+ALTER DEFAULT PRIVILEGES FOR ROLE toada_n8n REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC;
 ```
 
 E no painel do Supabase (não é SQL): a "Data API" desligada ("Enable Data API" desligado, DEC-098).

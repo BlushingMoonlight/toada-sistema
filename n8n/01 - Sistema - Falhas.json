@@ -1,6 +1,6 @@
 {
   "name": "01 - Sistema - Falhas",
-  "active": false,
+  "active": true,
   "nodes": [
     {
       "parameters": {
@@ -30,7 +30,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// A falha vai para a área do administrador e só para lá (DEC-018): nada de e-mail, Telegram nem aviso no aparelho.\n// Guarda só onde e o tipo do erro (a classe e o código). A mensagem não é guardada: ela pode ter dado de pessoa.\nconst d = $input.first().json || {};\nconst ex = d.execution || {};\nconst e = ex.error || (d.trigger || {}).error || {};\nconst limpo = (s, n) => String(s || '').replace(/[^\\w .:()-]/g, '').trim().slice(0, n);\nconst classe = limpo(e.name || (e.constructor && e.constructor.name) || 'Erro', 60) || 'Erro';\nconst codigo = limpo(e.httpCode || e.code || (e.cause && e.cause.code) || '', 20);\nreturn [{ json: {\n  workflow_nome: limpo((d.workflow || {}).name, 120) || '(sem nome)',\n  no: limpo(ex.lastNodeExecuted || (e.node && e.node.name) || '', 120),\n  tipo: classe + (codigo ? ':' + codigo : ''),\n} }];\n"
+        "jsCode": "// A falha vai para a área do administrador e só para lá (DEC-018): nada de e-mail, Telegram nem aviso no aparelho.\n// Guarda só onde e o tipo do erro (a classe e o código). A mensagem não é guardada: ela pode ter dado de pessoa.\nconst d = $input.first().json || {};\nconst ex = d.execution || {};\nconst e = ex.error || (d.trigger || {}).error || {};\nconst limpo = (s, n) => String(s || '').replace(/[^\\p{L}\\p{N} .:()_-]/gu, '').trim().slice(0, n);\nconst classe = limpo(e.name || 'Erro', 60) || 'Erro';\nconst codigo = limpo(e.httpCode || e.code || (e.cause && e.cause.code) || '', 20);\nreturn [{ json: {\n  workflow_nome: limpo((d.workflow || {}).name, 120) || '(sem nome)',\n  no: limpo(ex.lastNodeExecuted || (e.node && e.node.name) || '', 120),\n  tipo: classe + (codigo ? ':' + codigo : ''),\n} }];\n"
       },
       "id": "2cc8296b-5a94-59b4-9e9d-f2bc649e7f5d",
       "name": "Montar a falha",

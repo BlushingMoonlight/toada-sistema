@@ -321,7 +321,7 @@
     {
       "parameters": {
         "operation": "executeQuery",
-        "query": "-- O arquivo roda inteiro ou nada e fica anotado em toada.sql_aplicados (DEC-005).\nSELECT toada.aplicar_sql($1, $2, $3) AS resultado;",
+        "query": "-- O arquivo roda inteiro ou nada e fica anotado em toada.sql_aplicados (DEC-005). O limite de tempo vale para o arquivo todo.\nSET LOCAL statement_timeout = '60s';\nSELECT toada.aplicar_sql($1, $2, $3) AS resultado;",
         "options": {
           "queryReplacement": "={{ [ $('Conferir pedido').first().json.arquivo, $('Conferir pedido').first().json.sql, $('Conferir pedido').first().json.resumo ] }}"
         }
