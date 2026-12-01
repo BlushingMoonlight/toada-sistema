@@ -1,0 +1,690 @@
+{
+  "name": "00 - Sistema - Aplicar SQL (GitHub)",
+  "active": true,
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Aplicar SQL (vem do GitHub)\n\nQuando um arquivo novo entra na pasta **sql/** do toada-sistema, a Action \"Publicar no banco e no n8n\" manda para cá e ele roda no banco **uma única vez**, inteiro ou nada (toada.aplicar_sql).\n\nSó aceita o pedido com:\n1. o token de publicação no cabeçalho X-Deploy-Token (a credencial **Token do deploy (GitHub)**, igual ao segredo DEPLOY_TOKEN);\n2. a prova do GitHub (OIDC) de que veio da Action na **main**.\n\nO primeiro arquivo (001_sistema.sql) roda direto, porque cria a toada.aplicar_sql. Pedido recusado não roda nada e vira falha na área do administrador (DEC-018). Deixe sempre **ativo**.",
+        "height": 380,
+        "width": 460
+      },
+      "id": "b9073dfb-f6bc-5a22-9e03-2d37f3bf878b",
+      "name": "Leia-me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -200,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "aplicar-sql",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "42dfc7f8-11dd-5547-ac0e-367dab09cfc4",
+      "name": "Receber do GitHub",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Token do deploy (GitHub)"
+        }
+      },
+      "webhookId": "8aa64dbf-6810-5d81-b0ae-f093ab5f46c0"
+    },
+    {
+      "parameters": {
+        "url": "https://token.actions.githubusercontent.com/.well-known/jwks",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "eae01fef-eb3c-50f3-b0b6-5eb706d6ee44",
+      "name": "Buscar chaves do GitHub",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Só a Action \"Publicar no banco e no n8n\" (publicar.yml) rodando na main do toada-sistema aplica SQL (DEC-005, DEC-106).\n// A prova é o token OIDC que o próprio GitHub assina para a Action (cabeçalho X-GitHub-OIDC, pedido pelo\n// scripts/n8n_00.mjs com \"permissions: id-token: write\"). As chaves públicas do GitHub vêm do nó anterior: nada aqui é\n// segredo. A assinatura (RS256) é conferida pelo Web Crypto (globalThis.crypto.subtle), sem require.\n// O token de publicação (X-Deploy-Token) já foi conferido pelo próprio Webhook (credencial \"Token do deploy (GitHub)\").\n// Sem o Web Crypto no n8n: não trava a publicação; vale só o token, e a falha fica registrada para o administrador.\nconst REPO = 'blushingmoonlight/toada-sistema';\nconst PUBLICAR = REPO + '/.github/workflows/publicar.yml@refs/heads/main';\nconst DESTINO = 'toada-aplicar-sql';\nconst EMISSOR = 'https://token.actions.githubusercontent.com';\nconst h = $('Receber do GitHub').first().json.headers || {};\nconst jwt = String(h['x-github-oidc'] || '').trim();\nconst b64 = s => Buffer.from(String(s).replace(/-/g, '+').replace(/_/g, '/'), 'base64');\nconst subtle = (globalThis.crypto && globalThis.crypto.subtle && typeof globalThis.crypto.subtle.verify === 'function') ? globalThis.crypto.subtle : null;\n\nasync function conferir() {\n  const partes = jwt.split('.');\n  if (partes.length !== 3 || partes.some(p => !/^[A-Za-z0-9_-]+$/.test(p))) return 'veio sem a prova do GitHub (X-GitHub-OIDC)';\n  let cab, cl;\n  try { cab = JSON.parse(b64(partes[0]).toString('utf8')); cl = JSON.parse(b64(partes[1]).toString('utf8')); }\n  catch (e) { return 'prova do GitHub ilegível'; }\n  if (!cab || cab.alg !== 'RS256') return 'prova com assinatura de tipo inesperado';\n  const jwks = $input.first().json || {};\n  const chaves = Array.isArray(jwks.keys) ? jwks.keys : [];\n  if (!chaves.length) return 'não deu para buscar as chaves públicas do GitHub';\n  const k = chaves.find(x => x && x.kty === 'RSA' && x.kid === cab.kid && x.n && x.e);\n  if (!k) return 'prova assinada com uma chave que o GitHub não publica';\n  const RSA = { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' };\n  let chave;\n  try { chave = await subtle.importKey('jwk', { kty: 'RSA', n: k.n, e: k.e, alg: 'RS256', ext: true }, RSA, false, ['verify']); }\n  catch (e) { return 'chave pública do GitHub ilegível'; }\n  if (!(await subtle.verify(RSA, chave, b64(partes[2]), Buffer.from(partes[0] + '.' + partes[1])))) return 'assinatura da prova não confere';\n  const agora = Math.floor(Date.now() / 1000);\n  if (cl.iss !== EMISSOR) return 'prova de outro emissor';\n  if (!(Array.isArray(cl.aud) ? cl.aud : [cl.aud]).includes(DESTINO)) return 'prova feita para outro destino';\n  if (!(Number(cl.exp) > agora - 60) || Number(cl.nbf || 0) > agora + 60) return 'prova vencida';\n  if (String(cl.repository || '').toLowerCase() !== REPO) return 'pedido de outro repositório';\n  if (cl.ref !== 'refs/heads/main') return 'pedido fora da main';\n  if (String(cl.workflow_ref || '').toLowerCase() !== PUBLICAR) return 'pedido de outra Action';\n  return '';\n}\n\nif (!subtle) return [{ json: { ok: true, motivo: '', sem_webcrypto: true } }];\nlet motivo;\ntry { motivo = await conferir(); } catch (e) { motivo = 'erro ao conferir a prova do GitHub'; }\nreturn [{ json: { ok: motivo === '', motivo, sem_webcrypto: false } }];\n"
+      },
+      "id": "c24f27c6-7998-5d56-9c48-4c2f104ec8cf",
+      "name": "Conferir origem",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1f4572ec-6085-5952-beed-f0d235cea0fa",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "e2e40b21-c354-54e6-aac7-235ff800caf0",
+      "name": "Veio da main?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "392fca33-32a9-5061-a367-e85278ae8341",
+              "leftValue": "={{ $json.sem_webcrypto }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "5bcfa1e3-58dd-5408-8bc6-49fc6b02b012",
+      "name": "Sem Web Crypto?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        460
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- A prova do GitHub não foi conferida (o n8n sem Web Crypto): o SQL entra só com o token. Fica como falha aberta para o administrador.\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '00 - Sistema - Aplicar SQL (GitHub)', 'Conferir origem', 'prova_nao_conferida:sem_webcrypto' ] }}"
+        }
+      },
+      "id": "e5a1b7f9-dee7-58de-8a30-59d8c4de475e",
+      "name": "Registrar aviso (sem Web Crypto)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        880,
+        460
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada (Supabase)"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Pedido recusado: nada roda no banco. Só o motivo, nunca o token nem o SQL (DEC-018).\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '00 - Sistema - Aplicar SQL (GitHub)', 'Conferir origem', 'pedido_recusado:' + $('Conferir origem').first().json.motivo ] }}"
+        }
+      },
+      "id": "5f22beae-4d87-52c2-af4d-86cbea2765b5",
+      "name": "Registrar recusa",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        880,
+        60
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada (Supabase)"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, erro: 'Pedido recusado: ' + $('Conferir origem').first().json.motivo + '. Nada rodou no banco.' }) }}",
+        "options": {
+          "responseCode": 403
+        }
+      },
+      "id": "e6fbb4e0-c258-51dc-b68a-cc44396cb71a",
+      "name": "Responder recusado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        60
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Confere o pedido antes de tocar no banco: o nome do arquivo, o resumo (SHA-256) e o texto do SQL.\nconst b = $('Receber do GitHub').first().json.body || {};\nconst arquivo = String(b.arquivo || '');\nconst resumo = String(b.resumo || '');\nconst sql = typeof b.sql === 'string' ? b.sql : '';\nlet erro = '';\nif (!/^[0-9]{3}_[a-z0-9_]+\\.sql$/.test(arquivo)) erro = 'nome de arquivo inválido';\nelse if (!/^[0-9a-f]{64}$/.test(resumo)) erro = 'resumo inválido';\nelse if (!sql.trim()) erro = 'SQL vazio';\nelse if (sql.length > 1000000) erro = 'SQL grande demais';\nreturn [{ json: { ok: erro === '', erro, arquivo, resumo, sql } }];\n"
+      },
+      "id": "48e9aaec-a7d3-51e8-ba1f-8524443eadcb",
+      "name": "Conferir pedido",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "04936016-cd41-51b9-bd80-d71a569db34d",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "5e7b33d0-18a2-5c05-b90d-f71fca71756e",
+      "name": "Pedido certo?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, erro: 'Pedido inválido: ' + $('Conferir pedido').first().json.erro + '. Nada rodou no banco.' }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "6b70dd0d-901b-5591-934c-1a1e91e5aec1",
+      "name": "Responder pedido inválido",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1320,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- A toada.aplicar_sql nasce no 001_sistema.sql. Antes dele, só o 001 pode entrar (direto).\nSELECT to_regprocedure('toada.aplicar_sql(text,text,text)') IS NOT NULL AS tem;",
+        "options": {}
+      },
+      "id": "a4c992f6-0e6d-528a-a6fa-5a35320bc00e",
+      "name": "Ver se o aplicador existe",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1320,
+        200
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada (Supabase)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "dbfcd853-f1c4-5913-a240-b301ad81ac20",
+              "leftValue": "={{ $json.tem }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "67121f70-44ce-5c7b-8f87-883555a7e5e5",
+      "name": "Tem o aplicador?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1540,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O arquivo roda inteiro ou nada e fica anotado em toada.sql_aplicados (DEC-005). O limite de tempo vale para o arquivo todo.\nSET LOCAL statement_timeout = '60s';\nSELECT toada.aplicar_sql($1, $2, $3) AS resultado;",
+        "options": {
+          "queryReplacement": "={{ [ $('Conferir pedido').first().json.arquivo, $('Conferir pedido').first().json.sql, $('Conferir pedido').first().json.resumo ] }}"
+        }
+      },
+      "id": "753777b9-71e5-55e4-8739-9bc0fb613832",
+      "name": "Aplicar no banco",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1760,
+        100
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada (Supabase)"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e79a7c56-2843-5b58-9261-cb89d5dc1a68",
+              "leftValue": "={{ $('Conferir pedido').first().json.arquivo === '001_sistema.sql' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c99ed964-60d9-5a12-b3f9-c2f37ba695bc",
+      "name": "É o primeiro arquivo?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1760,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "={{ $('Conferir pedido').first().json.sql }}",
+        "options": {}
+      },
+      "id": "bf517bc2-82bd-5674-8dd8-7e0ea45cab0b",
+      "name": "Aplicar o primeiro arquivo",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1980,
+        260
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada (Supabase)"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH anotado AS (\n  INSERT INTO toada.sql_aplicados (arquivo, resumo) VALUES ($1, $2) ON CONFLICT (arquivo) DO NOTHING\n)\nSELECT 'aplicado' AS resultado;",
+        "options": {
+          "queryReplacement": "={{ [ $('Conferir pedido').first().json.arquivo, $('Conferir pedido').first().json.resumo ] }}"
+        }
+      },
+      "id": "b7eade01-f656-5a66-b49f-cc57cefd4ab8",
+      "name": "Anotar o primeiro arquivo",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        2200,
+        240
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada (Supabase)"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, arquivo: $('Conferir pedido').first().json.arquivo, resultado: $json.resultado }) }}",
+        "options": {}
+      },
+      "id": "0a4e44cc-a02d-583a-8633-c2da5429a978",
+      "name": "Responder ok",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        2420,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, arquivo: $('Conferir pedido').first().json.arquivo, erro: String(($json.error && ($json.error.message || $json.error)) || $json.message || 'erro desconhecido').slice(0, 1000) }) }}",
+        "options": {
+          "responseCode": 500
+        }
+      },
+      "id": "f835c430-7d5c-5efa-81de-0f4b829ea3ab",
+      "name": "Responder erro",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        2420,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, erro: 'O 001_sistema.sql precisa entrar antes de ' + $('Conferir pedido').first().json.arquivo + '. Nada rodou no banco.' }) }}",
+        "options": {
+          "responseCode": 409
+        }
+      },
+      "id": "3feac827-9abf-5684-ae7e-44b2987a979d",
+      "name": "Responder (falta o 001)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1980,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Receber do GitHub": {
+      "main": [
+        [
+          {
+            "node": "Buscar chaves do GitHub",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar chaves do GitHub": {
+      "main": [
+        [
+          {
+            "node": "Conferir origem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir origem": {
+      "main": [
+        [
+          {
+            "node": "Veio da main?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Sem Web Crypto?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sem Web Crypto?": {
+      "main": [
+        [
+          {
+            "node": "Registrar aviso (sem Web Crypto)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Veio da main?": {
+      "main": [
+        [
+          {
+            "node": "Conferir pedido",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar recusa",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar recusa": {
+      "main": [
+        [
+          {
+            "node": "Responder recusado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir pedido": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo?": {
+      "main": [
+        [
+          {
+            "node": "Ver se o aplicador existe",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ver se o aplicador existe": {
+      "main": [
+        [
+          {
+            "node": "Tem o aplicador?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tem o aplicador?": {
+      "main": [
+        [
+          {
+            "node": "Aplicar no banco",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "É o primeiro arquivo?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aplicar no banco": {
+      "main": [
+        [
+          {
+            "node": "Responder ok",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É o primeiro arquivo?": {
+      "main": [
+        [
+          {
+            "node": "Aplicar o primeiro arquivo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder (falta o 001)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aplicar o primeiro arquivo": {
+      "main": [
+        [
+          {
+            "node": "Anotar o primeiro arquivo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anotar o primeiro arquivo": {
+      "main": [
+        [
+          {
+            "node": "Responder ok",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "timezone": "America/Sao_Paulo",
+    "availableInMCP": false,
+    "errorWorkflow": "nome:01 - Sistema - Falhas"
+  }
+}

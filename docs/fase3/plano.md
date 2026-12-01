@@ -1,7 +1,8 @@
 # Fase 3: o plano
 
 Escrito em 21/11/2026, no fechamento da Fase 2 (DEC-092). Atualizado em 30/11/2026: o banco é o Supabase (DEC-093), como
-ele fica montado (DEC-095 a DEC-099) e o Merge é do orquestrador (DEC-094). A Fase 3 põe o Toada de pé: o servidor (o
+ele fica montado (DEC-095 a DEC-099) e o Merge é do orquestrador (DEC-094). Atualizado em 01/12/2026: os passos 2 a 4
+de "Antes da entrega 1" feitos e o item 1 da entrega 1, o sistema (DEC-106). A Fase 3 põe o Toada de pé: o servidor (o
 n8n no Dokploy e o banco no Supabase), a IA de verdade e as telas reais, a partir do protótipo. **Este documento não
 começa o código:** diz o que entra em cada entrega, em que ordem, como se testa e o que o Jean precisa fazer antes da
 entrega 1.
@@ -59,9 +60,11 @@ anterior e de o Jean testar num iPhone e num iPad de verdade (Q-060).
 
 É a maior, porque leva junto tudo o que as outras usam. A ordem dentro dela:
 
-1. **O sistema (00 a 04):** a ligação com o GitHub de pé, antes de qualquer outro workflow (DEC-005). O primeiro PR da
-   Fase 3 é só isto: o `001_sistema.sql`, os workflows 00 a 03 e as duas Actions. O 04 publica `conhecimento/` (só o
-   que está `aprovado` vale para o motor e para a Dani).
+1. **O sistema (00 a 04):** a ligação com o GitHub de pé, antes de qualquer outro workflow (DEC-005). **Feito em
+   01/12/2026 (DEC-106):** o `001_sistema.sql`, os workflows 00 a 03, as Actions "Publicar no banco e no n8n" e "Cópia
+   diária do n8n" e o conferidor `conferir_n8n.mjs`. A regra fica no banco; o porteiro (03) recusa tudo até o
+   `002_conta` trazer as sessões. Falta o 04, que publica `conhecimento/` (só o que está `aprovado` vale para o motor e
+   para a Dani): entra junto com as tabelas da base técnica.
 2. **A conta (10 a 15):** entrar pelo código, o começo, os consentimentos, meus dados, excluir e o responsável.
 3. **O administrador (75 a 78):** cedo, porque é o único lugar das falhas (DEC-018). A entrada com o código e o lembrar
    aparelho, o Hoje do administrador com "O servidor não respondeu" e as rotinas paradas.
@@ -99,7 +102,8 @@ Os cenários usam só as personas inventadas; nenhum teste usa dado de pessoa re
 ## Antes da entrega 1: o que o Jean faz
 
 Um passo a passo, na ordem. Nenhum destes passos põe senha, token ou chave no GitHub fora dos segredos das Actions, nem
-em PR, Issue ou commit.
+em PR, Issue ou commit. Os passos 1 a 4 estão feitos (01/12/2026); falta o 5, conta a conta, com a entrega que usa cada
+uma, e o 6, antes do primeiro usuário de verdade.
 
 ### 1. O nome e os endereços (DEC-102, DEC-103)
 
@@ -109,68 +113,61 @@ Pages, e a API no endereço automático do Dokploy. O domínio, a marca no INPI 
 usuário de verdade.
 
 1. **O app:** `https://blushingmoonlight.github.io/toada/` (o GitHub Pages do repositório `toada`, passo 4.3).
-2. **A API:** o endereço automático que o Dokploy dá ao n8n (um nome em `sslip.io`, como o n8n do RXSync), com o HTTPS
-   do Traefik. É esse endereço que entra no `N8N_HOST`, no `WEBHOOK_URL` e no segredo `N8N_URL`. Ele não vai para o
-   repositório `toada` (público): o app recebe o endereço da API na configuração da publicação.
+2. **A API:** o endereço automático que o Dokploy deu ao n8n,
+   `https://toada-n8nwithpostgres-21aa04-187-127-49-110.sslip.io`, com o HTTPS do Traefik. É esse endereço que está no
+   `N8N_HOST`, no `WEBHOOK_URL` e no segredo `N8N_URL`. Ele fica só aqui (repositório privado) e nunca vai para o
+   `toada` (público): o app recebe o endereço da API na configuração da publicação.
 3. **A VPS** (Q-061, respondida em 01/12/2026): é a mesma do RXSync, na Hostinger, em **São Paulo**. O n8n, que passa
    os dados de saúde, fica no Brasil, como o banco do app no Supabase (DEC-095): nenhum dos dois é transferência
    internacional. A VPS é compartilhada com o RXSync: o que mexe nela é recurso compartilhado (bloco do
    `saas-standards`).
 
-### 2. O banco no Supabase e o n8n no Dokploy (DEC-093 a DEC-101)
+### 2. O banco no Supabase e o n8n no Dokploy (DEC-093 a DEC-101) — feito em 01/12/2026
 
-1. **Supabase (DEC-095):** criar o projeto **toada** na conta do Supabase, com a autenticação em dois fatores na
-   conta, na **região de São Paulo** e no **plano grátis**. O banco do app é o Postgres desse projeto; ele é olhado
-   pelo painel do Supabase (DEC-096).
-2. **Fechar a API de dados (DEC-098):** no painel do projeto, na "Data API", desligar "Enable Data API". O app nunca
-   fala com o Supabase, só com o n8n, e não guarda chave nenhuma dele. As tabelas do app ficam no esquema `toada`, que
-   não entra nos esquemas expostos e não dá permissão nenhuma aos papéis `anon` e `authenticated`.
-3. **O usuário do n8n (DEC-098, DEC-101):** **um usuário só**, que não é o `postgres` nem o dono do projeto, e é o
-   **dono do esquema `toada`**. O n8n usa esse usuário no dia a dia, e o workflow 00 aplica os `sql/` com ele. O n8n
-   conecta com SSL pelo **pooler em modo sessão** (o endereço do pooler, porta 5432; o usuário leva o código do
-   projeto, `usuario.<projeto>`), que funciona em IPv4 e em IPv6 e deixa o workflow 00 aplicar cada `sql/` numa
-   transação. Risco aceito: se a credencial do n8n vazar, ela também pode criar e apagar tabelas.
-4. **A entrada (DEC-097):** nada a ligar no Supabase. A entrada é a própria, pelo n8n (o código no e-mail, a sessão
-   por token e o porteiro 03); a entrada do Supabase não é usada.
+1. **Supabase (DEC-095):** o projeto **toada** (código `uswkzmlrlhialtynklfw`), na **região de São Paulo** e no
+   **plano grátis**, com a autenticação em dois fatores na conta. O banco do app é o Postgres desse projeto; ele é
+   olhado pelo painel do Supabase (DEC-096).
+2. **A API de dados fechada (DEC-098):** "Enable Data API" desligado. O app nunca fala com o Supabase, só com o n8n, e
+   não guarda chave nenhuma dele.
+3. **O usuário do n8n (DEC-098, DEC-101):** o `toada_n8n`, **um usuário só**, que não é o `postgres` nem o dono do
+   projeto, e é o **dono do esquema `toada`** (`search_path` `toada, public`); `anon`, `authenticated` e `PUBLIC` sem
+   nada no esquema. Foi criado pelo orquestrador, fora dos `sql/` (o passo zero, com o SQL, em `sql/LEIA-ME.md`). O n8n
+   usa esse usuário no dia a dia, e o workflow 00 aplica os `sql/` com ele. Risco aceito: se a credencial do n8n vazar,
+   ela também pode criar e apagar tabelas.
+4. **A entrada (DEC-097):** nada a ligar no Supabase. A entrada é a própria, pelo n8n.
 5. **Backup (DEC-099):** no grátis, sem cópia própria (só há dados inventados). A cópia diária vem com o plano pago,
    no passo 6.
-6. **Dokploy (DEC-096):** no Dokploy da VPS, criar o projeto **toada**, com um **Postgres só para o banco do próprio
-   n8n** (as credenciais, as execuções e o estado dos workflows), separado dos dados de saúde, **sem porta aberta para
-   fora** e com uma senha forte gerada pelo Dokploy. Sem Adminer.
-7. **n8n:** um serviço com a imagem oficial do n8n, numa versão fixa (não `latest`), com estas variáveis:
-   - `DB_TYPE=postgresdb` e as `DB_POSTGRESDB_*` apontando para o Postgres do item 6;
-   - `N8N_ENCRYPTION_KEY`: uma chave longa gerada uma vez e guardada fora da VPS (sem ela, as credenciais do n8n se
-     perdem);
-   - `N8N_HOST=<endereço da API>`, `N8N_PROTOCOL=https`, `WEBHOOK_URL=https://<endereço da API>/` (o do passo 1.2);
-   - `GENERIC_TIMEZONE=America/Sao_Paulo`;
-   - `EXECUTIONS_DATA_SAVE_ON_SUCCESS=none` (as execuções que dão certo não guardam o conteúdo, que pode ter dado de
-     saúde) e `EXECUTIONS_DATA_PRUNE=true`.
-8. **HTTPS:** no Dokploy, o endereço automático no n8n (passo 1.2), com o certificado do Let's Encrypt pelo Traefik.
+6. **Dokploy (DEC-096):** o projeto **toada**, do modelo "n8n with Postgres": o Postgres é só o banco do próprio n8n,
+   separado dos dados de saúde e sem porta aberta para fora. Sem Adminer.
+7. **n8n:** a versão fixa **2.40.5**, o fuso de Brasília (`GENERIC_TIMEZONE=America/Sao_Paulo`),
+   `EXECUTIONS_DATA_SAVE_ON_SUCCESS=none` e `EXECUTIONS_DATA_PRUNE=true`, no endereço do passo 1.2, com o HTTPS do
+   Traefik. A `N8N_ENCRYPTION_KEY` fica guardada fora da VPS.
 
-### 3. O n8n
+### 3. O n8n — feito em 01/12/2026
 
-1. Criar a conta de dono do n8n, com a autenticação em dois fatores.
-2. Em Configurações › n8n API, criar uma **chave da API** (vai para o GitHub, no passo 4).
-3. Criar as credenciais (ficam só no n8n, nunca no repositório):
-   - o Postgres do Supabase (o banco do app), com o usuário do passo 2.3, SSL e o pooler em modo sessão (DEC-098);
-   - a OpenAI (a chave da API da conta do Toada);
-   - o e-mail de envio (SMTP), para os códigos de entrada e os avisos;
-   - as chaves VAPID do Web Push (como na RXSync);
-   - o Asaas, em teste (sandbox) primeiro;
-   - o `DEPLOY_TOKEN` (o mesmo do passo 4), que o workflow 00 confere.
+1. A conta de dono do n8n, com a autenticação em dois fatores.
+2. A **chave da API** (Configurações › n8n API), no segredo `N8N_API_KEY` (passo 4).
+3. O conector **"n8n Toada"** no Claude, só para ler: o orquestrador confere os workflows por ele. Nenhum workflow fica
+   com "Available in MCP" (DEC-106).
+4. As credenciais (ficam só no n8n, nunca no repositório; os workflows as usam pelo nome):
+   - **"Banco do Toada (Supabase)"** (Postgres): o pooler em modo sessão `aws-1-sa-east-1.pooler.supabase.com`, porta
+     5432, banco `postgres`, usuário `toada_n8n.uswkzmlrlhialtynklfw`, SSL `require` (DEC-098);
+   - **"Token do deploy (GitHub)"** (Header Auth, cabeçalho `X-Deploy-Token`, o valor do `DEPLOY_TOKEN`): a que o
+     Webhook do workflow 00 confere (DEC-106), criada pelo Jean antes do primeiro deploy;
+   - as outras entram com a entrega que as usa: a OpenAI, o e-mail de envio (SMTP, Q-184), as chaves VAPID do Web Push
+     e o Asaas, em teste primeiro.
 
-### 4. O GitHub
+### 4. O GitHub — feito em 01/12/2026
 
-1. No `toada-sistema`, em Settings › Secrets and variables › Actions, criar os segredos (DEC-005):
-   - `N8N_URL` = `https://<endereço da API>` (passo 1.2);
-   - `N8N_API_KEY` = a chave do passo 3.2;
-   - `DEPLOY_TOKEN` = um texto aleatório longo, o mesmo da credencial do workflow 00.
+1. No `toada-sistema`, os segredos das Actions (DEC-005): `N8N_URL` (o endereço do passo 1.2), `N8N_API_KEY` (passo
+   3.2) e `DEPLOY_TOKEN` (um texto aleatório longo, o mesmo da credencial "Token do deploy (GitHub)"; o Jean guarda uma
+   cópia no Bitwarden).
 2. A proteção da `main`: o `toada-sistema` é privado, e o plano grátis do GitHub não deixa proteger; no `toada`
    (público) dá para ligar (Merge só por PR, com "Verificar design" passando). Ligar ou não é decisão do Jean, marcada
    para antes da fase dos agentes autônomos (ADR 0007 e "Precisa do Jean" no `BACKLOG.md` do `saas-standards`); até lá,
    a regra "nunca push na `main`" do `CLAUDE.md` faz esse papel.
-3. No `toada`, em Settings › Pages, publicar a partir da `main`, sem domínio próprio: o endereço fica
-   `https://blushingmoonlight.github.io/toada/`, com "Enforce HTTPS" (DEC-103).
+3. O GitHub Pages do `toada` ligado na `main`, na raiz, sem domínio próprio, com HTTPS:
+   `https://blushingmoonlight.github.io/toada/` (DEC-103).
 
 ### 5. As contas de fora
 
@@ -192,8 +189,8 @@ usuário de verdade.
 
 ## Questões abertas para o Jean
 
-As Q-175 a Q-179, a Q-181 e a Q-182 foram respondidas (DEC-095 a DEC-099, DEC-101 e DEC-102), e a Q-061 também (a VPS
-fica em São Paulo). Ficam quatro, também em [questoes-abertas.md](../questoes-abertas.md):
+As Q-175 a Q-179, a Q-181, a Q-182 e a Q-185 foram respondidas (DEC-095 a DEC-099, DEC-101, DEC-102 e DEC-105), e a
+Q-061 também (a VPS fica em São Paulo). Ficam três, também em [questoes-abertas.md](../questoes-abertas.md):
 
 1. **Q-180 (com o advogado, junto da Q-006; DEC-100) O Supabase como operador.** O acordo de tratamento de dados com o
    Supabase e o que a Política de Privacidade do Toada diz sobre onde ficam os dados. A região é São Paulo (DEC-095),
@@ -204,5 +201,4 @@ fica em São Paulo). Ficam quatro, também em [questoes-abertas.md](../questoes-
 3. **Q-184 O e-mail dos códigos sem domínio próprio.** A entrada é pelo código no e-mail (DEC-097), e o e-mail precisa
    sair de um domínio verificado (SPF e DKIM) para não cair no spam. Sem domínio do Toada (DEC-103), no teste: usar um
    domínio que o Jean já tem (o que mexe em outro SaaS é recurso compartilhado), registrar só o domínio do e-mail agora,
-   ou testar só com o Jean e poucas pessoas aceitando o risco do spam? Antes da entrega 1.
-4. **Q-185 O artigo do nome.** "O Toada" (como ficou na troca) ou "a Toada" (a palavra é feminina)? Muda só os textos.
+   ou testar só com o Jean e poucas pessoas aceitando o risco do spam? Antes do item 2 da entrega 1 (a conta).

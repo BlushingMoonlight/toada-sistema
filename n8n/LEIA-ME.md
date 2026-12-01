@@ -1,11 +1,34 @@
 # n8n
 
-Os workflows do n8n, um arquivo por workflow.
+Os workflows do n8n, um arquivo por workflow (`id`, `name`, `active`, `nodes`, `connections`, `settings`).
 
 - Nome do workflow: `NN - Área - Nome`. O arquivo tem o mesmo nome (`10 - Conta - Entrar.json`).
 - Nós em português, começando pelo que fazem ("Ler perfil", "Calcular metas").
 - Nos textos, cite o workflow pelo número ("o workflow 20").
-- As faixas de número por área estão propostas em `docs/fluxo/arquitetura.md`.
-- Nenhuma credencial, token ou dado de usuário nos arquivos.
+- As faixas de número por área estão em `docs/fluxo/arquitetura.md` (DEC-030).
+- Nenhum token, senha ou dado de usuário nos arquivos. As credenciais entram pelo nome (o n8n guarda só a referência).
+- **Em todo workflow:** "não guardar execuções que dão certo" (`saveDataSuccessExecution: none`), o fuso de Brasília,
+  o 01 como workflow de erro (menos no próprio 01) e nunca "Available in MCP" (`availableInMCP: false`).
+- **A regra fica no banco** (DEC-106): o workflow chama uma função do esquema `toada` e devolve o resultado.
+- **Referência pelo nome:** o workflow de erro se escreve `"errorWorkflow": "nome:01 - Sistema - Falhas"`, e um
+  sub-workflow, `"nome:NN - Área - Nome"` no `workflowId`. Na publicação, o nome vira o código do n8n.
 
-Ainda vazio: a Fase 1 não implementa nada.
+## Como entra no n8n (DEC-005)
+
+- **Publicar:** no Merge que muda `n8n/` ou `sql/`, a Action "Publicar no banco e no n8n" publica os workflows
+  alterados pela API do n8n: primeiro o 00 e o 01, depois os SQL novos pelo 00, depois o resto. Ela compara com o
+  commit de antes do push: um workflow que falhou na publicação só volta com "Re-run jobs" naquela mesma execução ou
+  com "Run workflow" marcando "Publicar TODOS". Enquanto uma publicação estiver vermelha, a cópia diária para e não grava
+  por cima.
+- **Copiar:** a Action "Cópia diária do n8n" grava os workflows do n8n aqui, num commit `[backup]` na `main`. Antes de
+  editar um workflow, peça uma cópia nova criando ou mudando o arquivo `.github/backup-agora` (um commit na `main`, a
+  exceção do `saas-standards`) e trabalhe em cima dela.
+
+## Os workflows
+
+| Workflow | Disparo | O que faz |
+| --- | --- | --- |
+| 00 - Sistema - Aplicar SQL (GitHub) | Webhook `POST /aplicar-sql`, só a Action | Confere o token (credencial "Token do deploy (GitHub)") e a prova do GitHub; aplica o SQL pela `toada.aplicar_sql` |
+| 01 - Sistema - Falhas | Erro em qualquer workflow | Grava em `toada.falhas` só o workflow, o nó e o tipo do erro (DEC-018) |
+| 02 - Sistema - Limpeza | Todo dia às 3h30 | Chama `toada.limpeza_diaria()` e marca a rodada |
+| 03 - Sistema - Porteiro | Chamado pelos webhooks do app | Chama `toada.porteiro(token)` e devolve a pessoa ou a recusa |

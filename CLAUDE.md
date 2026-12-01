@@ -64,7 +64,8 @@ desenhado; o que não entra na primeira entrega é marcado com a ordem de implem
 - **n8n e GitHub (DEC-005):** a Action "Cópia diária do n8n" grava os workflows em `n8n/`, e a Action "Publicar no
   banco e no n8n" publica, no Merge, os workflows alterados e aplica os `sql/` novos pelo workflow 00 ("Aplicar SQL").
   Antes de editar um workflow, peça uma cópia nova do n8n e trabalhe em cima dela; nunca edite só na tela do n8n o
-  que está no repositório.
+  que está no repositório. A regra fica no banco, numa função do esquema `toada`, e o workflow só a chama (DEC-106); o
+  `scripts/conferir_n8n.mjs` cobra o padrão dos workflows e dos SQL (Action "Conferir n8n e SQL").
 - **Infraestrutura (DEC-003, DEC-093 a DEC-101):** o banco é o **Supabase** (Postgres), conforme o ADR 0002 do
   `saas-standards`: o Toada é o piloto. Como o Toada ainda não tem banco, não há migração: o banco nasce direto no
   Supabase, em São Paulo, no plano grátis até o primeiro usuário de verdade (DEC-095); o app só chega ao banco pelo n8n,

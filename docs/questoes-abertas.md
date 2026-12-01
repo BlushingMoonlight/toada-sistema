@@ -16,18 +16,15 @@ Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas qu
 
 ## Em aberto
 
-**Duas questões em aberto, a Q-184 e a Q-185** (abaixo), para antes da entrega 1. A última da Fase 2, a Q-174, virou a DEC-089;
-as do banco no Supabase (Q-175 a Q-179 e Q-181) viraram as DEC-095 a DEC-099 e a DEC-101; o nome do app (Q-182) virou
-a DEC-102. Depois vêm as tarefas do Jean, separadas: não mudam o fluxo nem o desenho.
+**Uma questão em aberto, a Q-184** (abaixo), para antes do item 2 da entrega 1 (a conta). A última da Fase 2, a Q-174,
+virou a DEC-089; as do banco no Supabase (Q-175 a Q-179 e Q-181) viraram as DEC-095 a DEC-099 e a DEC-101; o nome do
+app (Q-182) virou a DEC-102, e o artigo (Q-185), a DEC-105. Depois vêm as tarefas do Jean, separadas: não mudam o fluxo nem o desenho.
 
 - **Q-184** O e-mail dos códigos de entrada sem domínio próprio (de [fase3/plano.md](fase3/plano.md)). A entrada é
   pelo código no e-mail (DEC-097), e o e-mail precisa sair de um domínio verificado (SPF e DKIM). Sem domínio do Toada
   por enquanto (DEC-103): usar no teste um domínio que o Jean já tem (o que mexe em outro SaaS é recurso
   compartilhado), registrar só o domínio do e-mail agora, ou testar só com o Jean e poucas pessoas, aceitando o risco
-  do spam? Antes da entrega 1.
-- **Q-185** O artigo do nome (de [decisoes.md](decisoes.md), DEC-102). Na troca, os textos ficaram com o artigo de
-  antes: "o Toada" (o app). A palavra "toada" é feminina: fica "o Toada" ou passa a "a Toada" ("a Toada acompanha seu
-  treino")? Se mudar, um PR troca os artigos e as concordâncias nos textos da voz, nas telas e nos documentos.
+  do spam? Antes do item 2 da entrega 1 (a conta, que manda o primeiro código).
 
 ## Tarefas fora do esqueleto (DEC-031)
 
@@ -152,4 +149,5 @@ Não mudam o fluxo; são coisas a fazer.
 | Q-181 Dono das tabelas | DEC-101 |
 | Q-061 País da VPS | Respondida pelo Jean em 01/12/2026: a VPS é a mesma do RXSync, na Hostinger, em São Paulo (fato, sem DEC) |
 | Q-182 Nome do app | DEC-102 (Toada) |
+| Q-185 O artigo do nome | DEC-105 ("o Toada") |
 | Q-009 Domínio | Juntada à Q-183 (DEC-103: sem domínio por enquanto) |
