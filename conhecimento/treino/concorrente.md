@@ -36,7 +36,7 @@ exercicios:
 
 ## Para quem vale
 
-Quem marca musculação **e** corrida, caminhada rápida ou bike na mesma semana, em qualquer idade do Boora. De 14 a
+Quem marca musculação **e** corrida, caminhada rápida ou bike na mesma semana, em qualquer idade do Toada. De 14 a
 17, as regras são as mesmas, por cima das de `treino.adolescentes`.
 
 ## As regras

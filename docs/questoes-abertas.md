@@ -10,35 +10,36 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-183**. (A Q-129 ficou sem uso.)
+Próximo número livre: **Q-185**. (A Q-129 ficou sem uso.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
 ## Em aberto
 
-**Uma questão em aberto, a Q-182** (o nome do app, abaixo), que vem antes da infraestrutura. A última da Fase 2, a
-Q-174, virou a DEC-089; as do banco no Supabase (Q-175 a Q-179 e Q-181) viraram as DEC-095 a DEC-099 e a DEC-101.
-Depois vêm as tarefas do Jean, separadas: não mudam o fluxo nem o desenho.
+**Uma questão em aberto, a Q-184** (abaixo), para antes da entrega 1. A última da Fase 2, a Q-174, virou a DEC-089;
+as do banco no Supabase (Q-175 a Q-179 e Q-181) viraram as DEC-095 a DEC-099 e a DEC-101; o nome do app (Q-182) virou
+a DEC-102. Depois vêm as tarefas do Jean, separadas: não mudam o fluxo nem o desenho.
 
-- **Q-182** O nome do app (de [pesquisa/nome-app.md](pesquisa/nome-app.md), Fase 3, passo 1). O `boora.com.br` está
-  registrado até 2028, o `boora.app` desde 10/09/2026, e o Google Play tem dois apps "Boora". Escolher entre **Toada**
-  (recomendado: `toada.app` e `toadaapp.com.br` livres), **Embalo** (`useembalo.com.br` livre), **Passada**
-  (`passada.app` livre) ou **manter "Boora"** com o `useboora.com.br` (livre em 01/12/2026). Antes, a busca no INPI do
-  nome escolhido. O passo 2 do [plano da Fase 3](fase3/plano.md) só começa depois da resposta.
+- **Q-184** O e-mail dos códigos de entrada sem domínio próprio (de [fase3/plano.md](fase3/plano.md)). A entrada é
+  pelo código no e-mail (DEC-097), e o e-mail precisa sair de um domínio verificado (SPF e DKIM). Sem domínio do Toada
+  por enquanto (DEC-103): usar no teste um domínio que o Jean já tem (o que mexe em outro SaaS é recurso
+  compartilhado), registrar só o domínio do e-mail agora, ou testar só com o Jean e poucas pessoas, aceitando o risco
+  do spam? Antes da entrega 1.
 
 ## Tarefas fora do esqueleto (DEC-031)
 
 Não mudam o fluxo; são coisas a fazer.
 
 **Do Jean**
-- **Q-009** Registrar o domínio do nome escolhido na Q-182 (o `boora.com.br` e o `boora.app` já são de outras
-  pessoas; DEC-038).
+- **Q-183** Antes do lançamento (DEC-103): a busca e o pedido da marca "Toada" no INPI (classes 9, 41, 42 e 44), o @
+  no Instagram e no TikTok e o domínio (o `toada.app` e o `toadaapp.com.br` estavam livres em 01/12/2026). O passo a
+  passo está em [pesquisa/marca.md](pesquisa/marca.md). Junta a antiga Q-009 (o domínio).
 - **Q-060** Testar num iPhone e num iPad de verdade antes de cada entrega.
 - **Q-155** Levar os protocolos de `conhecimento/` (Parte 2 da frente) ao CRN e ao CREF para revisão e assinatura, a
   cada mudança e uma vez por ano (DEC-058).
 - **Q-153** A revisão da lista de valores críticos dos exames por um médico (patologista clínico ou clínico), junto com
   o CRN e o CREF (DEC-058, DEC-065).
-- **Criar o cliente na Polar AccessLink** (`admin.polaraccesslink.com`, com a conta Polar Flow do Boora) antes da
+- **Criar o cliente na Polar AccessLink** (`admin.polaraccesslink.com`, com a conta Polar Flow do Toada) antes da
   entrega 3, aceitando o acordo da API (DEC-080, DEC-084).
 - **Pedir a parceria da Zepp com o CNPJ** (`dev.huami.com`) na entrega 6, a última (DEC-080, DEC-084). Levar as
   perguntas da seção 2.6 de `pesquisa/integracoes-relogios.md`.
@@ -49,10 +50,10 @@ Não mudam o fluxo; são coisas a fazer.
 - **Q-006** Revisão geral de proteção de dados e saúde antes do lançamento (fortemente recomendada pelos 14 anos),
   incluindo o texto da devolução (DEC-034). Vai a um advogado, junto com a Q-180 (DEC-100).
 - **Q-180** (com o advogado, junto da Q-006, antes do primeiro usuário; DEC-100) O Supabase como operador (DEC-093): o
-  acordo de tratamento de dados e o que a Política de Privacidade do Boora diz sobre onde ficam os dados. A região é São
+  acordo de tratamento de dados e o que a Política de Privacidade do Toada diz sobre onde ficam os dados. A região é São
   Paulo (DEC-095).
 - **Q-064** Como aferir a idade além da autodeclaração (ECA Digital e Decreto 12.880/2026).
-- **Q-065** O que o responsável pode ver. O Boora já aplica o vínculo de 14 a 17 (DEC-035), mais do que a leitura
+- **Q-065** O que o responsável pode ver. O Toada já aplica o vínculo de 14 a 17 (DEC-035), mais do que a leitura
   mínima da lei; falta confirmar o limite do que ele vê (a proposta: não vê a conversa nem os registros de comida e
   peso).
 - **Q-013** Quem é o encarregado de dados (DPO).
@@ -147,3 +148,5 @@ Não mudam o fluxo; são coisas a fazer.
 | Q-179 Backup | DEC-099 |
 | Q-181 Dono das tabelas | DEC-101 |
 | Q-061 País da VPS | Respondida pelo Jean em 01/12/2026: a VPS é a mesma do RXSync, na Hostinger, em São Paulo (fato, sem DEC) |
+| Q-182 Nome do app | DEC-102 (Toada) |
+| Q-009 Domínio | Juntada à Q-183 (DEC-103: sem domínio por enquanto) |

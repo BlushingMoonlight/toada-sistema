@@ -1,4 +1,4 @@
-# Informações úteis: o que o Boora mostra para ajudar a decidir
+# Informações úteis: o que o Toada mostra para ajudar a decidir
 
 Consultado em 19/11/2026.
 
@@ -18,7 +18,7 @@ resumo], conferidos agora: Scott e Nowlis 2013 (meta em faixa) e AAP 2016 (foco 
   0,38 de "saudável". O que fica abaixo de 0,4 precisa de outro texto (sem rótulo).
 - Meta em faixa, Resumo: "perder 1 a 2 kg" → "perder 2 a 4 libras na semana, cerca de 1 a 2 kg" (Scott e Nowlis, 2013,
   resumo). **Atenção:** é o exemplo do estudo, e 1 a 2 kg por semana passa da faixa segura de `ciencia.md` (0,5 a 1% do
-  peso por semana). O que o Boora tira do estudo é o formato em faixa, não o número.
+  peso por semana). O que o Toada tira do estudo é o formato em faixa, não o número.
 - sRPE: "funciona melhor que frequência cardíaca em musculação e intervalado" não está no resumo de Haddad (2017) nem
   achei no texto da revisão; passou para [secundário]. A validade (36 estudos) e o método de Foster (2001) ficaram
   [confirmado].
@@ -45,18 +45,18 @@ texto completo. Por isso as marcas:
 - **[secundário]**: o número veio de imprensa, de outro artigo que cita, ou de um trecho que não conferi na fonte.
 - **[não confirmado]**: conhecimento prévio ou fonte que não consegui abrir.
 
-Cada seção separa **Fato** (com fonte) de **Opinião** (minha leitura para o Boora). Este documento não tem visual: diz
+Cada seção separa **Fato** (com fonte) de **Opinião** (minha leitura para o Toada). Este documento não tem visual: diz
 **o que** mostrar e **para quê**, nunca **como**. Os nomes de tela (H, C8, E2...) são os de `arvore.md`, e os nomes de
 dado são os de `dados.md`; o que não existe lá está marcado "novo".
 
 Sobre as palavras: "plano alimentar", "cardápio" e "dieta" só aparecem no **Modo profissional** (chave do
-administrador, desligada). Fora dele, o Boora fala em "ideias de refeição" e "metas do dia" (`voz.md`, `regulacao.md`).
+administrador, desligada). Fora dele, o Toada fala em "ideias de refeição" e "metas do dia" (`voz.md`, `regulacao.md`).
 
 ## Resumo
 
 1. **Registrar e ver o próprio progresso ajuda.** Revisões ligam o auto-monitoramento à perda de peso, e uma
    meta-análise de 138 experimentos mostra que acompanhar o progresso ajuda a chegar ao objetivo (d = 0,40). O ganho é
-   maior quando o registro fica gravado. Isso justifica o Boora mostrar o progresso, não só guardar.
+   maior quando o registro fica gravado. Isso justifica o Toada mostrar o progresso, não só guardar.
 2. **Tendência, não o número do dia.** O peso sobe e desce até 1 kg de um dia para o outro e tem ritmo semanal (sobe no
    fim de semana). A tendência responde "estou perdendo de verdade?"; o peso do dia não.
 3. **A pergunta mais útil para quem quer perder gordura é dupla:** tendência de peso + cintura. A cintura pela altura
@@ -77,11 +77,11 @@ administrador, desligada). Fora dele, o Boora fala em "ideias de refeição" e "
    e o que vem), as trocas de alimento, as metas por refeição e os testes repetidos de tempos em tempos.
 10. **Números demais fazem mal para alguns.** Estudos ligam contar calorias e usar app de treino a sintomas de
     transtorno alimentar, e pessoas com o transtorno dizem que o foco em números piora. Experimentos não acharam
-    causa. Com `alerta_seguranca`, o Boora mostra só hábitos, sem números.
+    causa. Com `alerta_seguranca`, o Toada mostra só hábitos, sem números.
 11. **De 14 a 17 anos, menos peso e menos caloria.** Pesar-se com frequência previu mais comportamento alimentar de
     risco em meninas adolescentes, e a pediatria americana pede para não falar de peso nem de dieta com adolescentes.
     O foco vira constância, força, corrida e comer bem.
-12. **Opinião:** o Boora já tem a maior parte dos dados. O que falta é sobretudo **explicação** ("por que este
+12. **Opinião:** o Toada já tem a maior parte dos dados. O que falta é sobretudo **explicação** ("por que este
     número"), **comparação com a própria história** e um **retorno do mês**, como faz o profissional.
 
 ---
@@ -121,10 +121,10 @@ administrador, desligada). Fora dele, o Boora fala em "ideias de refeição" e "
 
 ### Opinião
 
-- O Boora **não** monta plano alimentar (fora do Modo profissional). Mas pode mostrar três coisas do retorno do
+- O Toada **não** monta plano alimentar (fora do Modo profissional). Mas pode mostrar três coisas do retorno do
   nutricionista: **o que mudou nas medidas**, **o que foi difícil** e **o que muda agora**. Isso já está perto do
   `resumo_semana`; falta a versão do mês.
-- "Trocas" cabem no Boora como **ideias de refeição** ("no lugar do pão, tapioca ou cuscuz rendem parecido"), sem
+- "Trocas" cabem no Toada como **ideias de refeição** ("no lugar do pão, tapioca ou cuscuz rendem parecido"), sem
   virar lista fixa. No Modo profissional, viram a lista de substituições assinada pelo nutricionista.
 - Meta de proteína **por refeição** responde "comi proteína suficiente no café?" melhor do que só o total do dia.
   Proposta, não decidido.
@@ -154,7 +154,7 @@ administrador, desligada). Fora dele, o Boora fala em "ideias de refeição" e "
 
 [não confirmado por fonte única]
 
-- Anamnese e triagem (o Boora já tem `triagem_seguranca`, tipo PAR-Q+).
+- Anamnese e triagem (o Toada já tem `triagem_seguranca`, tipo PAR-Q+).
 - Avaliação inicial: medidas, testes (flexões, abdominais, banco de Wells, um teste de caminhada ou corrida).
 - **Ficha de treino**: divisão, exercícios, séries, repetições, carga, descanso, ordem.
 - **Progressão**: quando sobe a carga e quanto.
@@ -163,7 +163,7 @@ administrador, desligada). Fora dele, o Boora fala em "ideias de refeição" e "
 
 ### Opinião
 
-- O Boora já tem a ficha (`plano_musculacao`, T2, T9) e a progressão (motor). Faltam: **a fase do ciclo** ("semana 3
+- O Toada já tem a ficha (`plano_musculacao`, T2, T9) e a progressão (motor). Faltam: **a fase do ciclo** ("semana 3
   de 4; a próxima é mais leve") e **os testes repetidos**, que dão a comparação mais honesta com a própria história.
 - A data da próxima troca de treino responde "até quando faço este treino?", pergunta comum de aluno.
 
@@ -202,8 +202,8 @@ administrador, desligada). Fora dele, o Boora fala em "ideias de refeição" e "
 ### Opinião
 
 - O que os apps fazem melhor que o profissional: **dado contínuo** (tendência, gasto, volume por semana). O que fazem pior: **explicar e decidir**. O Strava admite que só a forma física não basta; o Athlete Intelligence fica vago por não saber a meta. A Dani sabe a meta: esse é o espaço.
-- Recuperação muscular em % (Fitbod) e recuperação do corpo (WHOOP) parecem precisas, mas a do Fitbod é estimada só pelo treino, e a do WHOOP precisa de pulseira. Sem relógio, o Boora tem `disposicao`, `dor_muscular`, `sono` e as séries: dá para dizer "peito descansado, pernas ainda cansadas" **como estimativa**, sem porcentagem.
-- A carga por esforço × minutos é a melhor escolha para o Boora: funciona sem relógio, para musculação, corrida e bike.
+- Recuperação muscular em % (Fitbod) e recuperação do corpo (WHOOP) parecem precisas, mas a do Fitbod é estimada só pelo treino, e a do WHOOP precisa de pulseira. Sem relógio, o Toada tem `disposicao`, `dor_muscular`, `sono` e as séries: dá para dizer "peito descansado, pernas ainda cansadas" **como estimativa**, sem porcentagem.
+- A carga por esforço × minutos é a melhor escolha para o Toada: funciona sem relógio, para musculação, corrida e bike.
 
 ---
 
@@ -217,7 +217,7 @@ administrador, desligada). Fora dele, o Boora fala em "ideias de refeição" e "
 - **Acompanhar o progresso:** 138 experimentos (19.951 pessoas): estimular a pessoa a acompanhar o progresso aumenta o acompanhamento (d = 1,98) e a chance de chegar ao objetivo (d = 0,40); o efeito é maior quando o registro fica **gravado** ou é compartilhado [confirmado] ([Harkin e outros, 2016](https://pubmed.ncbi.nlm.nih.gov/26479070/), resumo oficial: d = 1,98 [IC 1,71 a 2,24] e d = 0,40 [IC 0,32 a 0,48]; [texto](https://eprints.whiterose.ac.uk/id/eprint/87431/)).
 - **Pesar-se:** meta-análise: pesar-se dentro de um programa com outras ações deu cerca de 3,3 kg a mais de perda; pesar-se sozinho não teve efeito; diário e menos que diário deram resultado parecido [confirmado] ([Madigan e outros, 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4546162); [errata](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4815132/)).
 - **O peso oscila:** em 80 adultos, o peso subiu no fim de semana e caiu nos dias úteis [confirmado] ([Orsama e outros, 2014](https://pubmed.ncbi.nlm.nih.gov/24504358/)). Variar 1 kg entre dias seguidos é comum [secundário].
-- **Meta em faixa:** quem tinha meta em faixa (perder 2 a 4 libras na semana, cerca de 1 a 2 kg) retomou a meta mais do que quem tinha um número só (perder 3 libras) [confirmado no resumo] ([Scott e Nowlis, 2013](https://profiles.wustl.edu/en/publications/the-effect-of-goal-specificity-on-consumer-goal-reengagement/)). No programa de perda de peso, mais gente se reinscreveu, **sem diferença no peso perdido** [secundário: nota da universidade, não o artigo, que é pago] ([WashU, 2013](https://source.washu.edu/2013/06/why-is-it-easier-to-lose-24-pounds-rather-than-3-pounds/)). O "2 a 4 libras" é o exemplo do estudo, não uma faixa para o Boora (a faixa segura fica em `ciencia.md`).
+- **Meta em faixa:** quem tinha meta em faixa (perder 2 a 4 libras na semana, cerca de 1 a 2 kg) retomou a meta mais do que quem tinha um número só (perder 3 libras) [confirmado no resumo] ([Scott e Nowlis, 2013](https://profiles.wustl.edu/en/publications/the-effect-of-goal-specificity-on-consumer-goal-reengagement/)). No programa de perda de peso, mais gente se reinscreveu, **sem diferença no peso perdido** [secundário: nota da universidade, não o artigo, que é pago] ([WashU, 2013](https://source.washu.edu/2013/06/why-is-it-easier-to-lose-24-pounds-rather-than-3-pounds/)). O "2 a 4 libras" é o exemplo do estudo, não uma faixa para o Toada (a faixa segura fica em `ciencia.md`).
 - **Sequência:** quebrar uma sequência reduz um pouco a motivação (já em `design.md`) [secundário].
 - **Risco com transtorno alimentar:**
   - 493 universitários: usar contador de calorias e de exercício se associou a sintomas de transtorno; o de exercício se destacou [confirmado no resumo] ([Simpson e Mazzeo, 2017](https://pubmed.ncbi.nlm.nih.gov/28214452/)).
@@ -271,7 +271,7 @@ por transtorno alimentar.
 
 ### Peso e corpo
 
-| Informação | A pergunta que responde | Quem mostra hoje | Evidência ou risco | Lugar no Boora | Dados | 14 a 17 |
+| Informação | A pergunta que responde | Quem mostra hoje | Evidência ou risco | Lugar no Toada | Dados | 14 a 17 |
 | --- | --- | --- | --- | --- | --- | --- |
 | Tendência de peso com o ritmo por semana ("−0,4 kg/semana") | Estou perdendo (ou ganhando) de verdade? | MacroFactor, Happy Scale; nutricionista no retorno | Peso oscila ~1 kg/dia e sobe no fim de semana (Orsama 2014). Risco com TA | E, E2 | `peso_tendencia`, `peso` | Só em E2, sem ritmo de perda. TA: sem |
 | Peso do dia ao lado da tendência, com o porquê da diferença ("sal, carboidrato, ciclo") | Por que a balança subiu hoje se fiz tudo certo? | MacroFactor (parcial) | Explicar reduz a reação ao número do dia (opinião; sem estudo) | E2 | `peso`, `peso_tendencia`, `sodio_dia`, `ciclo_menstrual` | Muda: sem número em destaque. TA: sem |
@@ -285,7 +285,7 @@ por transtorno alimentar.
 
 ### Comida e água
 
-| Informação | A pergunta que responde | Quem mostra hoje | Evidência ou risco | Lugar no Boora | Dados | 14 a 17 |
+| Informação | A pergunta que responde | Quem mostra hoje | Evidência ou risco | Lugar no Toada | Dados | 14 a 17 |
 | --- | --- | --- | --- | --- | --- | --- |
 | Calorias do dia contra a meta, como faixa | Posso comer mais hoje? | Todos os apps de comida | Auto-monitoramento ajuda (Burke 2011); risco com TA (Levinson 2017) | H, C | `consumo_dia`, `meta_calorias` | Muda: não é o primeiro número; nunca déficit. TA: sem |
 | Proteína do dia contra a meta | Comi proteína suficiente para o treino? | MacroFactor, MFP; nutricionista | 1,4 a 2,0 g/kg/dia (ISSN) | H, C | `consumo_dia`, `meta_proteina` | Igual (com teto menor, Q-066). TA: sem número; "teve proteína no almoço?" |
@@ -306,7 +306,7 @@ por transtorno alimentar.
 
 ### Musculação
 
-| Informação | A pergunta que responde | Quem mostra hoje | Evidência ou risco | Lugar no Boora | Dados | 14 a 17 |
+| Informação | A pergunta que responde | Quem mostra hoje | Evidência ou risco | Lugar no Toada | Dados | 14 a 17 |
 | --- | --- | --- | --- | --- | --- | --- |
 | Carga e repetições por exercício ao longo do tempo | Estou ficando mais forte? | Hevy, Strong, Fitbod; ficha do profissional | Sobrecarga progressiva (ACSM 2009) | T8, E3 | `serie` | Igual |
 | O que fiz da última vez | Que carga uso agora? | Hevy, Strong | Base da progressão dupla (`ciencia.md`) | T3 | `serie` | Igual |
@@ -321,7 +321,7 @@ por transtorno alimentar.
 
 ### Corrida e bike
 
-| Informação | A pergunta que responde | Quem mostra hoje | Evidência ou risco | Lugar no Boora | Dados | 14 a 17 |
+| Informação | A pergunta que responde | Quem mostra hoje | Evidência ou risco | Lugar no Toada | Dados | 14 a 17 |
 | --- | --- | --- | --- | --- | --- | --- |
 | Plano da semana com o volume total | O que faço cada dia e quanto no total? | Runna, Strava | Runna mostra a quilometragem da semana | T, T9 | `plano_corrida`, `plano_bike` | Igual |
 | Volume por semana contra as últimas 4 | Estou aumentando rápido demais? | Strava, Garmin | Treino >10% maior que o maior em 30 dias aumenta lesão (Frandsen 2025, `ciencia.md`) | E4, T5 | `volume_semana_corrida`, `volume_semana_bike` | Igual, saltos menores |
@@ -334,7 +334,7 @@ por transtorno alimentar.
 
 ### Recuperação, hábito e relatórios
 
-| Informação | A pergunta que responde | Quem mostra hoje | Evidência ou risco | Lugar no Boora | Dados | 14 a 17 |
+| Informação | A pergunta que responde | Quem mostra hoje | Evidência ou risco | Lugar no Toada | Dados | 14 a 17 |
 | --- | --- | --- | --- | --- | --- | --- |
 | Sono e disposição da semana | Estou descansando o suficiente para treinar? | WHOOP, Garmin, Oura (com aparelho) | Linha de base da própria pessoa (WHOOP) | E5, H | `sono`, `qualidade_sono`, `disposicao` | Igual |
 | Pronto para treinar hoje, como frase ("dormiu pouco; treino mais leve") | Treino forte ou leve hoje? | WHOOP (0 a 100%), Garmin | Sem relógio, só como estimativa (opinião) | H, T2 | `sono`, `disposicao`, `dor_muscular`, `carga_sessao` (novo) | Igual |
@@ -344,7 +344,7 @@ por transtorno alimentar.
 | Testes repetidos (flexões, prancha, caminhada ou 1 km) | Melhorei de verdade desde o começo? | Profissional de EF (avaliação física) | Avaliação e reavaliação são parte da profissão (CONFEF, ACSM) | Tela nova "Testes" (E) | novo: `teste_fisico` | Igual, sem carga máxima |
 | Marcos | O que já conquistei? | Strava, Hevy | Retorno positivo (Michie 2009) | E, T4 | `marcos` | Igual, sem marco de peso |
 | Mudanças de meta com o porquê | O que mudou e por quê? | MacroFactor; nutricionista | Transparência (`dados.md`) | C8 | `historico_metas` | Igual, sem déficit |
-| Relatório para levar ao profissional | O que mostro ao meu nutricionista ou médico? | Cronometer, MFP (exportar) | Opinião: o Boora indica profissional (`ia.md`) | V10 ou tela nova "Levar ao profissional" | todos, com escolha da pessoa | Muda: o adolescente escolhe; o responsável não vê sem ele querer |
+| Relatório para levar ao profissional | O que mostro ao meu nutricionista ou médico? | Cronometer, MFP (exportar) | Opinião: o Toada indica profissional (`ia.md`) | V10 ou tela nova "Levar ao profissional" | todos, com escolha da pessoa | Muda: o adolescente escolhe; o responsável não vê sem ele querer |
 | Ciclo menstrual ligado ao peso e à disposição | Por que estou mais pesada ou cansada esta semana? | Apps de ciclo; poucos de treino | Explicação do peso do dia (`dados.md`) | E2, H | `ciclo_menstrual` | Igual, nunca ligado a meta de peso |
 
 ---
@@ -396,7 +396,7 @@ que responde e onde poderia ficar (nível 2, para cumprir a regra 4 de `arvore.m
 3. **Julgamento de alimento como "bom" ou "ruim".** O retorno de "ganhou" e "perdeu" aparece como gatilho em quem tem
    transtorno (Eikey 2021).
 4. **Previsão de data para chegar ao peso-alvo** para quem ainda não tem 3 semanas de dados; e nunca de 14 a 17.
-5. **"Risco de lesão" como número ou porcentagem.** Não há base para isso; o Boora mostra só "aumentou mais que o
+5. **"Risco de lesão" como número ou porcentagem.** Não há base para isso; o Toada mostra só "aumentou mais que o
    normal".
 6. **Recuperação em porcentagem sem aparelho.** Passa uma precisão que não existe.
 7. **Carga máxima estimada de 14 a 17 anos** e teste de carga máxima em qualquer idade.

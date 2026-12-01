@@ -66,7 +66,7 @@ De 14 a 17, a progressão é a de `treino.adolescentes` (mais lenta).
 ### 1. Dupla progressão (o padrão)
 
 O que as fontes dizem: o ACSM 2009 sugere subir **2–10%** da carga quando a pessoa faz **1–2 repetições a mais** que
-o alvo [confirmado no resumo]. O Boora usa só a parte de baixo disso, pelo limite 10 (um degrau de ~2,5–5%).
+o alvo [confirmado no resumo]. O Toada usa só a parte de baixo disso, pelo limite 10 (um degrau de ~2,5–5%).
 
 A regra fixa da carga sugerida da próxima série (motor.md, peça 5):
 
@@ -119,7 +119,7 @@ O que as fontes dizem:
 - Rogerson 2024 (246 atletas de força e físico): deload típico de **6,4 ± 1,7 dias**, a cada **5,6 ± 2,3 semanas**;
   reduz repetições e séries e **mantém a frequência** [confirmado no resumo]. É relato de prática, não ensaio.
 
-A regra do Boora (o que vier primeiro):
+A regra do Toada (o que vier primeiro):
 
 | Gatilho | Regra |
 | --- | --- |

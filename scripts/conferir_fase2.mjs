@@ -1,11 +1,11 @@
-// Boora — conferir_fase2.mjs (etapa 10, fechamento da Fase 2).
-// Confere o protótipo (no repositório boora) contra os documentos daqui (boora-sistema). Sai com código 1 se algo não bate.
+// Toada — conferir_fase2.mjs (etapa 10, fechamento da Fase 2).
+// Confere o protótipo (no repositório toada) contra os documentos daqui (toada-sistema). Sai com código 1 se algo não bate.
 //
-// Como rodar (na raiz do boora-sistema, com o boora ao lado ou em outra pasta):
-//   node scripts/conferir_fase2.mjs                  → tudo (as jornadas e o design precisam do Playwright do boora)
-//   node scripts/conferir_fase2.mjs --boora ../boora → onde está o boora (padrão: ../boora, ou ./boora na Action)
+// Como rodar (na raiz do toada-sistema, com o toada ao lado ou em outra pasta):
+//   node scripts/conferir_fase2.mjs                  → tudo (as jornadas e o design precisam do Playwright do toada)
+//   node scripts/conferir_fase2.mjs --toada ../toada → onde está o toada (padrão: ../toada, ou ./toada na Action)
 //   node scripts/conferir_fase2.mjs --estatico       → só o que não precisa de navegador
-// A Action "Conferir a Fase 2" roda o mesmo em todo PR, com o boora do branch de mesmo nome (ou da main).
+// A Action "Conferir a Fase 2" roda o mesmo em todo PR, com o toada do branch de mesmo nome (ou da main).
 //
 // O que confere:
 //   1. Telas: toda tela da árvore (arvore.md, entrada.md e administrador.md) existe no protótipo, e toda tela do
@@ -17,7 +17,7 @@
 //   4. Textos: os títulos e os botões principais das telas batem com o dicionário de voz.md (6.1 e 6.2).
 //   5. Personas: os dados de exemplo de cenarios.md (peso, metas, datas, treinos, valores) iguais em todas as telas.
 //   6. Links: nenhum link quebrado (páginas, arquivos e ícones).
-//   7. Design: o verificar_design.mjs do boora passando em tudo.
+//   7. Design: o verificar_design.mjs do toada passando em tudo.
 import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
@@ -27,9 +27,9 @@ import { spawnSync } from 'node:child_process';
 const ARG = process.argv.slice(2);
 const valor = (n, padrao) => { const i = ARG.indexOf(n); return i >= 0 ? ARG[i + 1] : padrao; };
 const SIS = process.cwd();
-const BOORA = path.resolve(valor('--boora', fs.existsSync(path.join(SIS, 'boora/prototipo')) ? 'boora' : '../boora'));
+const TOADA = path.resolve(valor('--toada', fs.existsSync(path.join(SIS, 'toada/prototipo')) ? 'toada' : '../toada'));
 const ESTATICO = ARG.includes('--estatico');
-const PROTO = path.join(BOORA, 'prototipo');
+const PROTO = path.join(TOADA, 'prototipo');
 const SECOES = ['comeco', 'hoje', 'comida', 'treino', 'evolucao', 'voce', 'responsavel', 'admin'];
 const ler = (p) => fs.readFileSync(p, 'utf8');
 const doc = (p) => ler(path.join(SIS, p));
@@ -38,7 +38,7 @@ const erros = [];
 const resumo = [];
 const erro = (parte, msg) => erros.push(`[${parte}] ${msg}`);
 
-if (!fs.existsSync(PROTO)) { console.error(`Não achei o protótipo em ${PROTO}. Use --boora <pasta do boora>.`); process.exit(2); }
+if (!fs.existsSync(PROTO)) { console.error(`Não achei o protótipo em ${PROTO}. Use --toada <pasta do toada>.`); process.exit(2); }
 
 // ---------- As telas do protótipo ----------
 const TELAS = [];
@@ -195,7 +195,7 @@ function conferirPersonas() {
 // ---------- 6. Links ----------
 function conferirLinks() {
   const paginas = [...TELAS.map((t) => t.rel), 'index.html', 'componentes/index.html'];
-  const icones = new Set([...ler(path.join(BOORA, 'assets/icones/phosphor.svg')).matchAll(/id="([^"]+)"/g)].map((m) => m[1]));
+  const icones = new Set([...ler(path.join(TOADA, 'assets/icones/phosphor.svg')).matchAll(/id="([^"]+)"/g)].map((m) => m[1]));
   let n = 0;
   for (const rel of paginas) {
     const h = ler(path.join(PROTO, rel));
@@ -302,8 +302,8 @@ async function conferirJornadas(chromium, base) {
 
 // ---------- 7. Design ----------
 function conferirDesign() {
-  const r = spawnSync(process.execPath, ['scripts/verificar_design.mjs', ...(ESTATICO ? ['--estatico'] : [])], { cwd: BOORA, encoding: 'utf8' });
-  if (r.status !== 0) erro('design', 'o verificar_design.mjs do boora não passou:\n' + (r.stdout + r.stderr).trim().split('\n').slice(-15).join('\n'));
+  const r = spawnSync(process.execPath, ['scripts/verificar_design.mjs', ...(ESTATICO ? ['--estatico'] : [])], { cwd: TOADA, encoding: 'utf8' });
+  if (r.status !== 0) erro('design', 'o verificar_design.mjs do toada não passou:\n' + (r.stdout + r.stderr).trim().split('\n').slice(-15).join('\n'));
   resumo.push('Design: verificar_design.mjs' + (ESTATICO ? ' (parte estática)' : ''));
 }
 
@@ -312,9 +312,9 @@ function servidor() {
   const tipos = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2' };
   return new Promise((ok) => {
     const s = http.createServer((req, res) => {
-      let f = path.join(BOORA, decodeURIComponent(req.url.split('?')[0]));
+      let f = path.join(TOADA, decodeURIComponent(req.url.split('?')[0]));
       if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
-      if (!f.startsWith(BOORA) || !fs.existsSync(f)) { res.writeHead(404); res.end(); return; }
+      if (!f.startsWith(TOADA) || !fs.existsSync(f)) { res.writeHead(404); res.end(); return; }
       res.writeHead(200, { 'content-type': tipos[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res);
     }).listen(0, () => ok(s));
   });
@@ -322,8 +322,8 @@ function servidor() {
 conferirTelas(); conferirFuncionalidades(); conferirTextos(); conferirPersonas(); conferirLinks();
 if (!ESTATICO) {
   let chromium = null;
-  for (const de of [import.meta.url, path.join(BOORA, 'package.json')]) { try { chromium = createRequire(de)('playwright').chromium; break; } catch {} }
-  if (!chromium) erro('jornadas', 'sem o Playwright: rode npm install no boora, ou use --estatico');
+  for (const de of [import.meta.url, path.join(TOADA, 'package.json')]) { try { chromium = createRequire(de)('playwright').chromium; break; } catch {} }
+  if (!chromium) erro('jornadas', 'sem o Playwright: rode npm install no toada, ou use --estatico');
   else { const s = await servidor(); await conferirJornadas(chromium, `http://localhost:${s.address().port}/prototipo/`); s.close(); }
 }
 conferirDesign();

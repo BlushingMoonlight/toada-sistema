@@ -1,6 +1,6 @@
-# Fluxo: o esqueleto do Boora
+# Fluxo: o esqueleto do Toada
 
-Esta pasta descreve **o que** o Boora tem e **como** a pessoa usa, sem nenhum visual. É o passo 1 do método: primeiro
+Esta pasta descreve **o que** o Toada tem e **como** a pessoa usa, sem nenhum visual. É o passo 1 do método: primeiro
 o fluxo, depois o design.
 
 ## A regra desta pasta
@@ -28,7 +28,7 @@ O jeito de mostrar é a Fase 2.
 | [arquitetura.md](arquitetura.md) | Rascunho dos workflows do n8n, tabelas, webhooks e avisos |
 | [assinatura.md](assinatura.md) | O teste de 7 dias, os planos, o Asaas, o atraso, o cancelamento e o responsável que paga de 14 a 17 |
 | [administrador.md](administrador.md) | A área só do Jean: pessoas, assinaturas, custo de IA, falhas, segurança em número e textos fixos |
-| [funcionalidades.md](funcionalidades.md) | A lista única de tudo o que o Boora faz, com a entrega de cada item (DEC-026) |
+| [funcionalidades.md](funcionalidades.md) | A lista única de tudo o que o Toada faz, com a entrega de cada item (DEC-026) |
 | [cenarios.md](cenarios.md) | 15 personas com o resultado esperado; rodam antes do Merge de toda mudança de protocolo (DEC-067) |
 
 ## Como contar os toques
@@ -40,7 +40,7 @@ O jeito de mostrar é a Fase 2.
 
 ## Termos usados
 
-- **Dani**: a IA do Boora (DEC-041), no feminino (DEC-042). Nunca "personal trainer" nem "treinador" no que a pessoa
+- **Dani**: a IA do Toada (DEC-041), no feminino (DEC-042). Nunca "personal trainer" nem "treinador" no que a pessoa
   lê. "Personal" ainda aparece em nomes internos (a área dos workflows 20 a 29 e a coluna "Usa" de `dados.md`).
 - **Início**: a primeira tela do app.
 - **Registro**: qualquer coisa que a pessoa anota (refeição, água, treino, peso, sono).

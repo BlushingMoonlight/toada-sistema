@@ -1,4 +1,4 @@
-# A base técnica do Boora
+# A base técnica do Toada
 
 Escrito em 20/11/2026. A pasta `conhecimento/` guarda os **protocolos** de nutrição, treino, exames, medidas e
 micronutrientes, e o **catálogo de exercícios**. É a base que o motor e a Dani usam (DEC-051, DEC-053), escrita para
@@ -25,7 +25,7 @@ motor usa as regras fixas de `docs/fluxo/motor.md`, que são o mesmo conteúdo d
 | --- | --- | --- |
 | `nutricao/` | Necessidades por objetivo e idade, distribuição por refeição, equivalentes e substituições, periodização (treino, descanso, prova), hidratação e sódio, suplementos, energia disponível, condições especiais, adolescentes | CRN |
 | `treino/` | Avaliação inicial, divisões por dias, volume e intensidade, progressão e deload, corrida, bike, treino concorrente, adolescentes, contraindicações, análise de corrida e bike com o relógio (os padrões de risco também com o médico, DEC-082) | CREF (e CRM nos padrões de risco) |
-| `exames/` | O que o Boora faz com cada marcador, os valores críticos, a leitura do laudo, 14 a 17 | CRN e CRM (os valores críticos, CRM) |
+| `exames/` | O que o Toada faz com cada marcador, os valores críticos, a leitura do laudo, 14 a 17 | CRN e CRM (os valores críticos, CRM) |
 | `medidas/` | Os pontos de medida e o guia, a estimativa de gordura, a bioimpedância, as dobras, quando "mudou", os testes, 14 a 17 | CREF e CRN |
 | `micronutrientes/` | Os grupos da semana, os nutrientes do Modo profissional, as referências, a ligação com os exames, vegetarianos, gestação, 14 a 17 | CRN |
 | `exercicios.json` | O catálogo: músculos, equipamento, nível, padrão de movimento, região que carrega, substitutos, contraindicações e como fazer | CREF |

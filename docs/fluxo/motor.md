@@ -30,7 +30,7 @@ flowchart TD
     subgraph CALCULOS["Cálculos (fórmula fixa)"]
         K1["Gasto em repouso<br/>Mifflin-St Jeor ou Katch-McArdle"]
         K2["Gasto da rotina<br/>(fator baixo pela rotina_trabalho)"]
-        K3["Gasto dos treinos: o do Boora<br/>(MET e dados reais) e o do relógio,<br/>combinados (peça 16)"]
+        K3["Gasto dos treinos: o do Toada<br/>(MET e dados reais) e o do relógio,<br/>combinados (peça 16)"]
         K4["Gasto estimado do dia"]
         K5["Peso pela tendência"]
         K6["Gordura estimada<br/>(medidas)"]
@@ -224,7 +224,7 @@ protocolo passa por cima delas.
 - **Rotina:** repouso × um fator de **1,2 a 1,4**, pela `rotina_trabalho` (1,2 mais sentado, 1,3 mais em pé, 1,4
   trabalho braçal), corrigido depois pelo ajuste da semana (DEC-029).
 - **Treinos:** para corrida, caminhada e bike, **MET líquido (MET − 1) × peso × horas**, com os METs do Compendium
-  2024 pela velocidade ou intensidade. **Com relógio (DEC-081):** o Boora calcula com os dados reais (o ritmo e a
+  2024 pela velocidade ou intensidade. **Com relógio (DEC-081):** o Toada calcula com os dados reais (o ritmo e a
   subida medidos; a potência na bike; a FC pela equação do protocolo) e combina com o número do relógio pela peça 16.
   Musculação: um valor por minuto de treino, marcado como a estimativa mais fraca.
 - **Gasto estimado do dia** = repouso + rotina + treinos (`gasto_estimado`).
@@ -326,7 +326,7 @@ limitam o que ela pode montar:
   relógio, pela distância e pela duração **medidas**, depois da peça 15); a
   maior parte em intensidade leve. Na primeira semana, o "maior dos últimos 30 dias" é **o começo da faixa** do
   `maior_treino_recente`, até o primeiro registro (DEC-068). As zonas são pela fala e pelo esforço percebido; a frequência cardíaca por fórmula
-  é opcional, com aviso (`zonas_corrida`; DEC-059). O Boora vai sozinho **até 21 km**; maratona e ultra só no Modo
+  é opcional, com aviso (`zonas_corrida`; DEC-059). O Toada vai sozinho **até 21 km**; maratona e ultra só no Modo
   profissional, com plano assinado.
 - **Concorrente:** com força e corrida (ou bike) na mesma semana, a perna pesada fica longe do longão e dos tiros.
 - **Teste de campo (DEC-060):** depois de 2 semanas, só 18 ou mais, uma oferta única e opcional; o resultado ajusta o
@@ -463,7 +463,7 @@ para a idade; se o peso cai, o motor não comemora e a IA olha os sinais da seç
   aparecem (carga da semana bem acima das 4 anteriores, esforço subindo com a mesma carga, sono e disposição caindo,
   dor; com relógio, também a VFC da noite abaixo da linha de base na média de 7 dias, a FC de repouso subindo e a FC
   maior no mesmo ritmo, pelo protocolo de análise). A semana leve chega como `proposta`. A carga do relógio aparece ao
-  lado, mas a que vale é a do Boora (peça 13).
+  lado, mas a que vale é a do Toada (peça 13).
 - As séries por músculo na semana são comparadas com a faixa do nível.
 - **14 a 17:** o protocolo de adolescentes (treino) define ciclos mais conservadores.
 
@@ -478,7 +478,7 @@ O mesmo treino pode chegar duas vezes: digitado e importado, ou de dois relógio
 3. **Quem vale em cada campo:**
    - o relógio, para o que ele mede (distância, duração, FC, amostras, rota);
    - a pessoa, para o que ela diz (esforço, tipo do treino, observação) e para **todo número que ela corrigiu** (o valor
-     dela passa a valer, como em todo o Boora);
+     dela passa a valer, como em todo o Toada);
    - na musculação, as séries, as repetições e as cargas vêm do registro da pessoa; a duração e a FC, do relógio.
 4. **Dois relógios conectados:** vale o que tem as amostras de FC; empatados, o que chegou primeiro. O outro fica
    guardado, sem contar.
@@ -486,7 +486,7 @@ O mesmo treino pode chegar duas vezes: digitado e importado, ou de dois relógio
 
 ### 16. O gasto do treino com os dois números — fórmula fixa (DEC-081)
 
-- **O do Boora** (`gasto_atividade_boora`): sem relógio, o MET da peça 2. Com relógio, pelos dados reais:
+- **O do Toada** (`gasto_atividade_toada`): sem relógio, o MET da peça 2. Com relógio, pelos dados reais:
   - na corrida e na caminhada, o MET pelo ritmo e pela subida **medidos**;
   - na bike com potenciômetro, pelo trabalho (kJ);
   - com FC, pela equação do protocolo de análise (a escolher pelo CREF).
@@ -497,7 +497,7 @@ O mesmo treino pode chegar duas vezes: digitado e importado, ou de dois relógio
     12) de um número inflado.
 - O combinado segue as regras de sempre: volta **50%** para a meta do dia (DEC-029) e entra na energia disponível (peça
   9).
-- **Na tela**, os dois números aparecem juntos, cada um com a fonte ("Polar", "Boora"); o PQ mostra a conta.
+- **Na tela**, os dois números aparecem juntos, cada um com a fonte ("Polar", "Toada"); o PQ mostra a conta.
 - **De 14 a 17**, nenhum número de caloria aparece (DEC-063); a conta existe só por dentro, pelo nível de atividade
   (peça 2).
 
@@ -509,9 +509,9 @@ um sintoma de risco (dor no peito, falta de ar, desmaio), vale a resposta da se�
 
 | Padrão | Quando dispara (números do protocolo, para a revisão médica) |
 | --- | --- |
-| SpO2 baixa repetida | Pelo menos **2 testes válidos** em **7 dias** com a classe "baixa" ou "muito baixa" dada pelo **próprio relógio**, abaixo de 1.500 m de altitude. O Boora não cria um corte próprio de SpO2 |
+| SpO2 baixa repetida | Pelo menos **2 testes válidos** em **7 dias** com a classe "baixa" ou "muito baixa" dada pelo **próprio relógio**, abaixo de 1.500 m de altitude. O Toada não cria um corte próprio de SpO2 |
 | FC de repouso alta | A FC de repouso da noite **10 bpm ou mais** acima da linha de base (a mediana das 4 semanas anteriores) por **3 noites seguidas** |
-| Ritmo irregular | Só quando o **próprio relógio** indicar ritmo irregular. A Polar não classifica o ritmo do ECG, e o Boora não lê o traçado; hoje, só a Zepp poderia mandar isso (não confirmado) |
+| Ritmo irregular | Só quando o **próprio relógio** indicar ritmo irregular. A Polar não classifica o ritmo do ECG, e o Toada não lê o traçado; hoje, só a Zepp poderia mandar isso (não confirmado) |
 
 - Cada padrão aparece no máximo uma vez a cada 14 dias, salvo se piorar.
 - **De 14 a 17**, a mesma regra; a mensagem indica o pediatra ou o hebiatra e sugere contar ao responsável (DEC-069). O

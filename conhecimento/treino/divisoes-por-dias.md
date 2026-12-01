@@ -137,7 +137,7 @@ pedala usa esta divisão com as regras de `treino.concorrente`.
 | 4 | Superior e inferior, 2 vezes (Sup A, Inf A, Sup B, Inf B) | 2 vezes | Padrão do intermediário |
 | 5 | Superior e inferior 2 vezes + corpo inteiro C | 2 a 3 vezes | Quem já treina |
 | 6 | Empurrar, puxar e pernas, 2 vezes | 2 vezes | Só avançado; 1 dia de descanso total |
-| 7 | Como 6, e o 7º dia sem musculação (descanso ou caminhada leve) | 2 vezes | Ninguém faz musculação 7 dias no Boora [proposta] |
+| 7 | Como 6, e o 7º dia sem musculação (descanso ou caminhada leve) | 2 vezes | Ninguém faz musculação 7 dias no Toada [proposta] |
 
 Regras de encaixe:
 
@@ -327,5 +327,5 @@ Nada. A divisão é a mesma com a chave ligada (DEC-052).
    Revisar a ordem e os exercícios de barra livre (`adolescentes: false`).
 5. Remada em mesa ou em porta ficou **fora** do catálogo por risco de queda (`treino-profissional.md`, seção 6).
    Decidir se entra alguma versão.
-6. Em casa sem elástico nem barra não há puxar: confirmar que o Boora só sugere comprar um elástico, sem trocar por
+6. Em casa sem elástico nem barra não há puxar: confirmar que o Toada só sugere comprar um elástico, sem trocar por
    outro padrão.

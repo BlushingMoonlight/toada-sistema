@@ -76,7 +76,7 @@ De 14 a 18 anos [confirmado, NASEM 2019, Apêndice J; DEC-068]:
 | Cálcio | 3.000 mg | `ul_calcio_mg_14_17` |
 | Ferro, vitamina D, magnésio de suplemento | iguais aos de adulto (45 mg, 100 µg, 350 mg) | os de adulto |
 
-- **Aos 18 anos:** a NASEM põe os 18 anos na faixa de 14 a 18. No Boora, 18 anos é adulto. Proposta: aos 18, usar
+- **Aos 18 anos:** a NASEM põe os 18 anos na faixa de 14 a 18. No Toada, 18 anos é adulto. Proposta: aos 18, usar
   **o menor teto de cada par** (zinco 34 mg, folato 800 µg, cálcio 2.500 mg), que é o mais protetor. Ver "Para o
   revisor".
 

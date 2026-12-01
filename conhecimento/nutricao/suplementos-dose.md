@@ -65,7 +65,7 @@ dose).
 A dose é a do **COI 2018** (Tabela 3 [confirmado]), **dentro da regra da ANVISA** para o que um suplemento pode trazer
 no Brasil. Quando as duas diferem, vale a **mais baixa**.
 
-| Suplemento | Dose do COI 2018 | A dose do Boora | Por quê |
+| Suplemento | Dose do COI 2018 | A dose do Toada | Por quê |
 | --- | --- | --- | --- |
 | Creatina | Carga de ~20 g/dia em 4 doses por 5 a 7 dias; depois 3 a 5 g/dia [confirmado] | **3 g por dia**, sem carga | A ANVISA permite exatamente 3 g/dia, 19 anos ou mais [confirmado]; a carga passa do que o produto pode trazer |
 | Cafeína | 3 a 6 mg/kg cerca de 60 min antes; acima de 9 mg/kg não melhora e piora os efeitos [confirmado] | **3 a 6 mg/kg**, 60 min antes; começar pelo menor | ISSN 2021: 3 a 6 mg/kg; a mínima pode ser 2 mg/kg [confirmado] |

@@ -1,4 +1,4 @@
-# Boora: exames de sangue (a área para enviar o exame)
+# Toada: exames de sangue (a área para enviar o exame)
 
 Consultado em 19/11/2026.
 
@@ -38,7 +38,7 @@ EUA e Europa no processamento. A Austrália, citada aqui, não apareceu no trech
 - Para a próxima rodada: liberar a leitura de gov.br, labcorp.com, mayocliniclabs.com, pmc e developers.openai.com
   (Q-128).
 
-Aviso: o Boora não é médico, nutricionista nem profissional de educação física. Este documento descreve **o que os
+Aviso: o Toada não é médico, nutricionista nem profissional de educação física. Este documento descreve **o que os
 exames mostram e o que as normas dizem**, como base para regras fixas e para protocolos que um profissional vai
 revisar e assinar. Nada aqui passa por cima dos limites fixos de [ciencia.md](ciencia.md), dos sinais de risco de
 [ia.md](../fluxo/ia.md) (seção 7) nem das regras de 14 a 17 anos (DEC-012). O "Modo profissional" (chave geral que só o
@@ -63,7 +63,7 @@ REDs, doença renal, diabetes com insulina e GLP-1 já estão em [nutricao-profi
 
 1. O exame de sangue mostra ferro, vitaminas, glicose, gorduras, rim, fígado, músculo, tireoide e sais. Também mostra
    **doença**, e doença é assunto do médico.
-2. O exame é **dado sensível de saúde** (LGPD, art. 5º, II e art. 11), o mais sensível que o Boora já pensou em guardar.
+2. O exame é **dado sensível de saúde** (LGPD, art. 5º, II e art. 11), o mais sensível que o Toada já pensou em guardar.
 3. **A faixa certa é a do laudo**, não uma tabela fixa: muda com método, aparelho, sexo e idade.
 4. **A IA lê o PDF ou a foto, mas erra** de jeitos previsíveis (vírgula, unidade, linha trocada, "resultado
    anterior"). Por isso **a pessoa confirma cada valor**.
@@ -71,7 +71,7 @@ REDs, doença renal, diabetes com insulina e GLP-1 já estão em [nutricao-profi
    **mudam entre laboratórios**. Não achei lista oficial da SBPC/ML; ela pede que cada laboratório tenha a sua.
 6. Proposta: valor crítico confirmado leva à **mensagem fixa** e ao médico **na hora**, e o `alerta_seguranca` pausa
    metas e números até a pessoa dizer que foi atendida.
-7. Fora do crítico, o Boora **registra, mostra a evolução e explica** o que o marcador mede. **Nunca diz o que a pessoa
+7. Fora do crítico, o Toada **registra, mostra a evolução e explica** o que o marcador mede. **Nunca diz o que a pessoa
    tem**, nem sugere remédio, suplemento ou dose por causa do exame.
 8. O **nutricionista pode pedir exames** para o cuidado nutricional (Lei 8.234/1991; Res. CFN 306/2003). O diagnóstico
    de doença é do médico. Para o profissional de educação física, não achei norma sobre exames.
@@ -98,10 +98,10 @@ REDs, doença renal, diabetes com insulina e GLP-1 já estão em [nutricao-profi
 
 - A área ajuda quem já tem o exame e quer entender, mostra sinais de falta de ferro e de baixa energia que o diário
   não mostra, e dá sentido aos micronutrientes (decisão já aceita).
-- O risco: o app vira "médico de bolso". Cada passo precisa deixar claro que o Boora guarda e mostra; quem interpreta é
+- O risco: o app vira "médico de bolso". Cada passo precisa deixar claro que o Toada guarda e mostra; quem interpreta é
   o profissional.
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 A área entra **só por iniciativa da pessoa** (como a foto do corpo), nunca como pergunta do começo. O app não pede nem
 sugere exames.
@@ -166,7 +166,7 @@ sugere exames.
   dias antes da coleta?" e "usa creatina ou biotina?" e guardar junto. Isso não interpreta; dá contexto ao profissional.
 - **Hormônios** são o ponto mais delicado (anabolizante, transição de gênero, gravidez): só registrar, sem texto.
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 Uma lista fechada de marcadores reconhecidos (tabela "Cada marcador"). O resto fica como "outro", sem explicação.
 
@@ -190,7 +190,7 @@ Uma lista fechada de marcadores reconhecidos (tabela "Cada marcador"). O resto f
 - O app guarda **a faixa como está no laudo** e compara só com ela. Sem faixa no laudo, mostra o valor sem "dentro" nem
   "fora". A única tabela fixa é a de **valores críticos** (seção 5), onde errar para o lado da cautela é aceitável.
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 Cada resultado guarda `valor`, `unidade`, `faixa_texto`, `faixa_min`, `faixa_max` e o sinal do laudo (H, L, *). A
 evolução só junta resultados da **mesma unidade**; se o laboratório mudou, o app avisa que a faixa mudou.
@@ -238,7 +238,7 @@ evolução só junta resultados da **mesma unidade**; se o laboratório mudou, o
 - Antes de lançar, um teste como o das 50 fotos do prato (DEC-016): 30 laudos inventados, de laboratórios diferentes,
   contando erro por campo.
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 A IA lê, o servidor confere, **a pessoa confirma**. Só então o número vira `resultado_exame`. O PDF com texto vem
 primeiro: erra menos e não manda imagem à OpenAI.
@@ -273,7 +273,7 @@ O resto da tabela segue [secundário].
 
 Links no grupo "Valores críticos" das Fontes.
 
-### Opinião: a regra do Boora
+### Opinião: a regra do Toada
 
 - **Usar o corte mais protetor** de cada linha (o baixo mais alto e o alto mais baixo) até um médico revisar (Q-120):
   glicose ≤ 50 ou ≥ 265 mg/dL; potássio ≤ 2,8 ou ≥ 6,0; sódio ≤ 125 ou ≥ 154; cálcio ≤ 7,0 ou ≥ 13,0; magnésio
@@ -288,12 +288,12 @@ Links no grupo "Valores críticos" das Fontes.
   quando a pessoa diz que foi atendida, ou com um exame novo, confirmado, sem o valor crítico.
 - Nos casos "logo", o alerta é leve: sem déficit até a pessoa marcar que falou com o médico; o resto segue.
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 Uma lista fixa de críticos, guardada no sistema e revisada por gente, como as mensagens de segurança. A conferência de
 segurança de [motor.md](../fluxo/motor.md) (peça 4) passa a olhar também o último exame confirmado.
 
-## 6. O que o Boora pode e não pode fazer com cada marcador
+## 6. O que o Toada pode e não pode fazer com cada marcador
 
 ### Fato
 
@@ -315,7 +315,7 @@ segurança de [motor.md](../fluxo/motor.md) (peça 4) passa a olhar também o ú
 4. **Nunca**, nem no Modo profissional: nomear doença, sugerir ou mudar remédio, pedir exame, dizer que um crítico
    "não é nada".
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 A Dani fala dos exames com textos fixos por marcador e os números da pessoa. Texto livre só para perguntas gerais ("o
 que é ferritina?"), sem os valores dela no meio, até Q-124 ser decidida.
@@ -339,7 +339,7 @@ que é ferritina?"), sem os valores dela no meio, até Q-124 ser decidida.
   protocolos que usam o exame **como trava do treino** (pausar progressão), sem interpretá-lo.
 - A lista de valores críticos é assunto médico: nem CRN nem CREF são a pessoa certa para assiná-la (Q-120).
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 O "procure um profissional" diz **qual**: médico para crítico, doença e hormônio; nutricionista para ferro, vitaminas
 e comida; o profissional de educação física recebe o "pode treinar" do médico.
@@ -350,7 +350,7 @@ e comida; o profissional de educação física recebe o "pode treinar" do médic
 
 - Exame é **dado de saúde**, logo **sensível** (LGPD, art. 5º, II); base no art. 11 ([regulacao.md](regulacao.md),
   seção 1) [confirmado]. Minimização: tratar só o necessário (art. 6º, III) [não confirmado nesta sessão].
-- O Boora já apaga a foto do prato depois da estimativa (DEC-029) e trata a OpenAI como transferência internacional
+- O Toada já apaga a foto do prato depois da estimativa (DEC-029) e trata a OpenAI como transferência internacional
   ([tecnico.md](tecnico.md), seção 10).
 - **OpenAI:** a API guarda registros de monitoramento de abuso **por até 30 dias**, que podem conter o que foi enviado;
   clientes aprovados podem ter **retenção zero** [confirmado, documentação via busca]. A residência de dados tem
@@ -369,7 +369,7 @@ e comida; o profissional de educação física recebe o "pode treinar" do médic
 - A pessoa vê, corrige e apaga cada resultado e o exame inteiro (art. 18).
 - Consentimento, base legal e cláusulas com a OpenAI são **tarefa jurídica do Jean** (DEC-036); nada é proposto aqui.
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 Com a área, duas entradas em [dados.md](../fluxo/dados.md): `exame_laboratorial` (data da coleta, laboratório,
 arquivo temporário) e `resultado_exame` (os campos acima). Um consentimento próprio para exames, com texto do Jean.
@@ -385,7 +385,7 @@ arquivo temporário) e `resultado_exame` (os campos acima). Um consentimento pr�
   ([PubMed 38432242](https://pubmed.ncbi.nlm.nih.gov/38432242/)).
 - Há **valores próprios** de lipídios para crianças e adolescentes (consenso 2016; SBP) [secundário]. As listas de
   críticos têm faixas por idade [secundário].
-- LGPD, art. 14 (melhor interesse) e as regras do Boora (DEC-012; vínculo com o responsável, DEC-035) estão em
+- LGPD, art. 14 (melhor interesse) e as regras do Toada (DEC-012; vínculo com o responsável, DEC-035) estão em
   [regulacao.md](regulacao.md), seção 5.
 
 ### Opinião: o fluxo, se um dia entrar
@@ -396,7 +396,7 @@ arquivo temporário) e `resultado_exame` (os campos acima). Um consentimento pr�
 4. Sem hormônios, sem ligar exame a peso ou corpo, sem sugestão de comida por causa do exame.
 5. Profissional indicado: **pediatra ou hebiatra**; nutricionista para comida.
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 De 14 a 17, a área fica **fora da primeira entrega**, desenhada no esqueleto com ordem posterior (DEC-010) (Q-123).
 
@@ -404,7 +404,7 @@ De 14 a 17, a área fica **fora da primeira entrega**, desenhada no esqueleto co
 
 ## Cada marcador
 
-| Marcador | O que mostra | Ligação com treino e comida | O que o Boora faz | Valor crítico que leva ao médico na hora | 14 a 17 |
+| Marcador | O que mostra | Ligação com treino e comida | O que o Toada faz | Valor crítico que leva ao médico na hora | 14 a 17 |
 | --- | --- | --- | --- | --- | --- |
 | Hemoglobina, hematócrito | Anemia ou sangue grosso | Oxigênio para o músculo; anemia derruba a resistência | Registra, evolução, texto fixo; abaixo da faixa: médico logo | Hb ≤ 6,1 ou ≥ 20 g/dL | Faixa por idade e sexo |
 | Glóbulos brancos | Defesa | Treino pesado e REDs baixam a defesa | Só registra | Não proposto (não achei corte) | Faixa própria |
@@ -435,7 +435,7 @@ Os cortes críticos são a **proposta** da seção 5, feita com fontes [secundá
 
 ## Do consultório para o app
 
-| O que o profissional faz | O que o Boora faz sozinho, por regra fixa | O que precisa do profissional ou do Modo profissional |
+| O que o profissional faz | O que o Toada faz sozinho, por regra fixa | O que precisa do profissional ou do Modo profissional |
 | --- | --- | --- |
 | Pede exames com indicação | Nada: não pede, não sugere, não lembra de fazer exame | Pedir exame: fora do app |
 | Lê o laudo e a faixa do laboratório | Lê o arquivo; a pessoa confirma cada valor; guarda com a faixa do laudo | — |
@@ -500,7 +500,7 @@ Consultadas em 19/11/2026, pelo resumo da busca (as páginas não abriram nesta 
 as listas da Mayo, da Labcorp e dos hospitais (só em trecho); o que a RDC 978/2025 exige no laudo; corte de hemoglobina
 da OMS para mulheres (confirmado em 20/11/2026); fatores de unidade e categorias da TFG (confirmados em 20/11/2026);
 norma do CONFEF sobre exames; vigência da Res. CFN
-856/2026; se a OpenAI dá retenção zero ao Boora.
+856/2026; se a OpenAI dá retenção zero ao Toada.
 
 ---
 

@@ -49,7 +49,7 @@ leitura do Jean e do revisor, um PR por documento.
   - a potência de corrida pelo pulso da Polar teve baixa repetibilidade.
 - **A proposta (opinião):**
   - entram os dados que têm uso. São os da tabela final;
-  - não entram os que não têm uso no Boora ou são de território médico: o ECG, o SpO2, a temperatura da pele e do
+  - não entram os que não têm uso no Toada ou são de território médico: o ECG, o SpO2, a temperatura da pele e do
     corpo, o SleepWise e a FC contínua de 24 horas (Q-168);
   - **as calorias do relógio não substituem o cálculo do motor** (Q-167).
 
@@ -71,14 +71,14 @@ leitura do Jean e do revisor, um PR por documento.
 
 ### 1.1 Como conecta [confirmado]
 
-1. O Boora cria um **cliente** em `admin.polaraccesslink.com` com uma conta Polar Flow. A documentação diz: "Any
+1. O Toada cria um **cliente** em `admin.polaraccesslink.com` com uma conta Polar Flow. A documentação diz: "Any
    registered Polar Flow user can create API client". Recebe o `client_id` e o `client_secret`.
 2. A pessoa autoriza pelo OAuth 2.0 (`flow.polar.com/oauth2/authorization`):
    - o código de autorização vale **10 minutos** e só pode ser usado uma vez;
    - o escopo é um só, `accesslink.read_all`, e dá acesso a tudo. Não há escopo por tipo de dado.
 3. O token de acesso vale **cerca de 1 ano** (`expires_in: 31535999`, no exemplo da documentação). A documentação não
    descreve renovação por *refresh token*.
-4. Depois do token, o Boora **registra a pessoa** (`POST /v3/users`). Sem esse registro, nada chega.
+4. Depois do token, o Toada **registra a pessoa** (`POST /v3/users`). Sem esse registro, nada chega.
 5. A pessoa também precisa ter aceitado os consentimentos obrigatórios da Polar, que ela muda em `account.polar.com`.
 6. **Desconectar:** `DELETE /v3/users/{user-id}` tira o registro e revoga o token.
 
@@ -101,7 +101,7 @@ Fontes:
 
   | Dado | Janela |
   | --- | --- |
-  | Treinos (`/v3/exercises`) | Só os enviados ao Polar Flow nos **últimos 30 dias** e **depois** do registro da pessoa no Boora |
+  | Treinos (`/v3/exercises`) | Só os enviados ao Polar Flow nos **últimos 30 dias** e **depois** do registro da pessoa no Toada |
   | Atividade do dia | Os últimos 28 dias por padrão; dá para pedir datas até 365 dias atrás, em faixas de até 28 dias. Não diz se vem o que é anterior ao registro [não confirmado] |
   | Sono, Nightly Recharge, SleepWise e Elixir | Os últimos 28 dias |
   | Carga cardio | Os últimos 28 dias, ou um período em dias ou meses |
@@ -216,7 +216,7 @@ no arquivo FIT ou TCX [não confirmado o conteúdo das voltas no FIT da Polar].
     (PowerCenter), não na Polar
     ([Polar, Stryd](https://support.polar.com/ie-en/how-to-use-grit-x-vantage-with-stryd-running-power-meter)).
 - **Passada, oscilação vertical e tempo de contato com o solo:** não existem na API da Polar [confirmado: não estão nas
-  amostras]. A passada média dá para calcular no Boora: velocidade (m/min) ÷ cadência (passos/min).
+  amostras]. A passada média dá para calcular no Toada: velocidade (m/min) ÷ cadência (passos/min).
 - **Os modelos que têm FC contínua, SleepWise e Elixir:** a documentação aponta para páginas de suporte com a lista,
   que não abriram [não confirmado]. O site da Polar lista hoje Vantage V3, Vantage M3, Grit X2, Pacer, Pacer Pro, Ignite
   3 e outros [confirmado que existem; não confirmado o que cada um mede].
@@ -236,16 +236,16 @@ Fonte: [Polar API Limited License Agreement](https://www.polar.com/en/legal/pola
   - tem política de privacidade;
   - **cita a Polar como fonte** sempre que mostra um dado, ou um dado derivado dele, como mandam as diretrizes de marca
     da Polar. As diretrizes não abriram hoje [não confirmado o texto].
-- **Quando a pessoa sai ou pede (seção 3.3):** o Boora para de acessar, revoga o token e o apaga do banco. O acordo
-  manda apagar o **token**. O que fazer com os treinos já importados fica com a lei e a política do Boora (LGPD).
+- **Quando a pessoa sai ou pede (seção 3.3):** o Toada para de acessar, revoga o token e o apaga do banco. O acordo
+  manda apagar o **token**. O que fazer com os treinos já importados fica com a lei e a política do Toada (LGPD).
 - **IA:** o acordo não fala de IA nem de aprendizado de máquina [confirmado: não há essa palavra]. Vale a regra geral da
   autorização explícita e das fontes externas.
 - **Papel:** quem usa a AccessLink também é **controlador** dos dados (seção 5.3).
 - **A Polar pode cortar o acesso** de qualquer um, a qualquer momento, "por qualquer motivo ou nenhum" (seção 8.3).
-  Encerrado o acordo, o Boora apaga os dados (seção 8.4).
+  Encerrado o acordo, o Toada apaga os dados (seção 8.4).
 - **Lei:** a da Finlândia, e o texto que vale é o em inglês (seção 13.7). A responsabilidade da Polar fica limitada a 500
   euros.
-- **Marca:** o Boora pode dizer que funciona com a Polar, seguindo as diretrizes; não pode usar a marca da Polar em
+- **Marca:** o Toada pode dizer que funciona com a Polar, seguindo as diretrizes; não pode usar a marca da Polar em
   propaganda sem autorização escrita (seção 7).
 
 ## 2. Zepp (Amazfit)
@@ -266,7 +266,7 @@ Fonte: [Polar API Limited License Agreement](https://www.polar.com/en/legal/pola
   - o ZeppBridge é um projeto aberto, e isso põe em dúvida se a parceria é **só** para empresa [não confirmado].
 - **Fontes que dizem que não há API pública** [secundário]: a vitalera escreve que a Huami "não publica uma API para
   desenvolvedores" e usa o caminho do aplicativo, com e-mail e senha da pessoa
-  ([vitalera](https://docs-v2.vitalera.io/device-integrations/amazfit)). Esse caminho **não serve ao Boora**: pede a
+  ([vitalera](https://docs-v2.vitalera.io/device-integrations/amazfit)). Esse caminho **não serve ao Toada**: pede a
   senha da pessoa, não é oficial e pode quebrar.
 - **Opinião:** os dois relatos não se contradizem. A API existe, mas é **fechada a parceiros aprovados** e sem
   documentação pública.
@@ -287,7 +287,7 @@ Fonte: [Polar API Limited License Agreement](https://www.polar.com/en/legal/pola
   confirmado se vêm pela API oficial].
 - **Agregadores:** o Terra e o Spike dizem integrar Amazfit e Zepp
   ([Terra](https://tryterra.co/integrations/zepp), [Spike](https://www.spikeapi.com/integrations/amazfit)). Não servem
-  ao Boora: põem mais um terceiro com os dados de saúde, e a DEC-075 é pela parceria direta.
+  ao Toada: põem mais um terceiro com os dados de saúde, e a DEC-075 é pela parceria direta.
 
 ### 2.3 Como chega [secundário]
 
@@ -326,7 +326,7 @@ O acordo da parceria não é público. O que perguntar à Zepp está na seção 
 - **O que deixar pronto antes de pedir (opinião, pelo que a Polar e a LGPD pedem):**
   - o CNPJ;
   - o site com a política de privacidade e os termos de uso;
-  - a descrição do Boora e do uso de cada dado (a tabela da seção 4);
+  - a descrição do Toada e do uso de cada dado (a tabela da seção 4);
   - o endereço de retorno do OAuth e o do webhook (o servidor da Fase 3);
   - o texto do consentimento de conexão.
 - **O que perguntar à Zepp:**
@@ -363,7 +363,7 @@ parecidas: mesmo ritmo (ou mesma faixa de ritmo), mesmo tipo de treino, de prefe
 tendência de várias sessões, nunca uma só. O número da menor mudança que importa para cada dado sai do protocolo de
 análise, para o CREF assinar (parte 2).
 
-## 4. Cada dado no Boora
+## 4. Cada dado no Toada
 
 As peças do motor (`motor.md`) e os protocolos (`conhecimento/`) citados são os de hoje. O que muda neles entra no
 encaixe, com DEC.
@@ -375,7 +375,7 @@ encaixe, com DEC.
     - preenche `atividade_corrida` e `atividade_bike` (T6), sem digitar;
     - dá o **maior treino dos últimos 30 dias** para o limite 9 (`corrida.md`, regra 3), agora medido;
     - entra na carga da semana (peça 13) e em E4.
-  - **Ciência:** o GPS do relógio é a medida de referência que o Boora tem; a de antes era a da pessoa.
+  - **Ciência:** o GPS do relógio é a medida de referência que o Toada tem; a de antes era a da pessoa.
   - **Sem o dado:** a pessoa digita, como hoje.
   - **Na Polar:** o histórico começa no dia da conexão. Na primeira semana, segue o começo da faixa do
     `maior_treino_recente` (DEC-068).
@@ -422,7 +422,7 @@ encaixe, com DEC.
   - **Para que serve:** a **tendência** em Evolução (E4), pela média de 4 semanas, como manda a própria Polar.
   - **Ciência:** o erro individual é grande (Molina-Garcia 2022). Opinião: nunca usar como número da pessoa nem para
     montar o plano.
-  - **Sem o dado:** o teste de campo (E9, DEC-060) segue como a medida do Boora.
+  - **Sem o dado:** o teste de campo (E9, DEC-060) segue como a medida do Toada.
 - **Rota (GPS):**
   - **Para que serve:** saber se duas corridas foram no **mesmo percurso**, para comparar o que é comparável.
   - **Opinião:** guardar só o necessário, porque a rota mostra onde a pessoa mora e treina. O ZeppBridge, por exemplo,
@@ -434,7 +434,7 @@ encaixe, com DEC.
   - **Sem o dado:** a análise fica no treino inteiro.
 - **Carga** (Polar: `cardio-load`, `muscle-load`, `strain`, `tolerance`, `cardio_load_ratio`; Zepp: carga de treino
   [secundário]):
-  - **Para que serve:** pouco. A carga do Boora continua **esforço × minutos** (DEC-063), igual para todos e para quem
+  - **Para que serve:** pouco. A carga do Toada continua **esforço × minutos** (DEC-063), igual para todos e para quem
     não tem relógio. O TRIMP da Polar pode aparecer ao lado, como "a carga pelo relógio".
   - **A razão `strain` ÷ `tolerance` não entra:** é a razão aguda/crônica, sem evidência (Impellizzeri 2020), e a
     DEC-063 já diz que a carga "nunca vira risco de lesão".
@@ -455,7 +455,7 @@ encaixe, com DEC.
   - **Sem o dado:** sem mudança.
 - **Esforço que a pessoa deu no relógio** (Polar: `user-rpe`):
   - **Para que serve:** já preencher o esforço da sessão; a pessoa só confirma.
-  - **Sem o dado:** a pessoa dá o esforço no Boora (T4).
+  - **Sem o dado:** a pessoa dá o esforço no Toada (T4).
 
 ### 4.3 Atividade do dia
 
@@ -465,7 +465,7 @@ encaixe, com DEC.
   - **Ciência:** passos são bem medidos (Fuller 2020).
   - **Sem o dado:** segue o que a pessoa disse no passo 11.
 - **Calorias do dia** (`calories`, `active_calories`): não entram, pelo mesmo motivo das calorias do treino (Q-167).
-- **Zonas de atividade** (dormindo, sentado, leve…): sem uso no Boora. Proposta: não importar.
+- **Zonas de atividade** (dormindo, sentado, leve…): sem uso no Toada. Proposta: não importar.
 
 ### 4.4 Sono
 
@@ -498,15 +498,15 @@ encaixe, com DEC.
     - a reserva de FC para as zonas, quando a pessoa usa FC.
   - **Sem o dado:** a pessoa pode medir e digitar, ou fica vazio.
 - **Nightly Recharge** (`ans_charge`, `nightly_recharge_status`):
-  - **Para que serve:** a Dani pode citar ("o seu relógio marcou recuperação abaixo do normal"), com a fonte. O Boora
+  - **Para que serve:** a Dani pode citar ("o seu relógio marcou recuperação abaixo do normal"), com a fonte. O Toada
     não refaz a conta da Polar.
   - **Sem o dado:** não aparece.
-- **Respiração na noite** (`breathing_rate_avg`): sem uso no Boora. Proposta: não importar (Q-168).
+- **Respiração na noite** (`breathing_rate_avg`): sem uso no Toada. Proposta: não importar (Q-168).
 
 ### 4.6 Corpo
 
 - **Peso:**
-  - na Polar, `weight` com `weight-source`: se for "digitado", é o mesmo número que a pessoa já dá ao Boora;
+  - na Polar, `weight` com `weight-source`: se for "digitado", é o mesmo número que a pessoa já dá ao Toada;
   - na Zepp, saiu da API em 07/2025 [secundário].
   - **Opinião:** o peso continua pela pessoa. O da Polar só entra se for medido, e com a fonte.
 - **Composição corporal:** não vem de nenhuma das duas hoje. A bioimpedância continua pelo relatório (DEC-066).
@@ -544,7 +544,7 @@ encaixe, com DEC.
 Confiança: **alta** (medida boa e documentada), **média** (boa só em certas condições, ou só por fonte secundária),
 **baixa** (erro grande ou sem validação).
 
-| Dado | De onde vem | Para que serve no Boora | Onde aparece | Confiança |
+| Dado | De onde vem | Para que serve no Toada | Onde aparece | Confiança |
 | --- | --- | --- | --- | --- |
 | Distância, duração, ritmo, subida | Polar, Zepp, pessoa | Preencher o treino; maior dos últimos 30 dias (limite 9); carga da semana | T6, T5, E4 | Alta |
 | FC média, máxima e zonas | Polar, Zepp | Análise da sessão; zonas medidas ao lado das da fala (DEC-059) | Análise da sessão, E4 | Média (corrida alta; bike e musculação menor) |
@@ -557,7 +557,7 @@ Confiança: **alta** (medida boa e documentada), **média** (boa só em certas c
 | Running Index, VO2 máx | Polar, Amazfit | Tendência de 4 semanas | E4 | Baixa no indivíduo |
 | Rota | Polar, Zepp | Saber se foi o mesmo percurso | Análise (comparação) | Alta |
 | Voltas e trechos | Polar, Zepp (FIT) | Análise do intervalado | Análise da sessão | Média (defeito relatado na Zepp) |
-| Carga cardio (TRIMP) | Polar; Zepp [secundário] | Referência ao lado da carga do Boora | E4 | Média |
+| Carga cardio (TRIMP) | Polar; Zepp [secundário] | Referência ao lado da carga do Toada | E4 | Média |
 | Razão `strain`/`tolerance` | Polar | Não entra | — | Sem evidência |
 | Calorias do treino e do dia | Polar, Zepp | Só referência; o motor segue pelo MET (Q-167) | Análise da sessão | Baixa |
 | Esforço no relógio (`user-rpe`) | Polar | Preencher o esforço da sessão | T4 | Alta (é da pessoa) |
@@ -663,7 +663,7 @@ Todas consultadas em 20/11/2026.
 - **Q-167** As calorias do treino vindas do relógio erram 20% ou mais. O motor mantém o cálculo pelo MET e mostra o
   número do relógio só como referência? Isso muda `motor.md` (peça 7), `necessidades.md` e `energia-disponivel.md`, que
   hoje mandam usar o número medido.
-- **Q-168** Os dados sem uso no Boora não entram? São o ECG, o SpO2, a temperatura do corpo e da pele, o SleepWise, a
+- **Q-168** Os dados sem uso no Toada não entram? São o ECG, o SpO2, a temperatura do corpo e da pele, o SleepWise, a
   FC de 24 horas, a respiração da noite, as zonas de atividade, e as fases e a nota do sono como dado. Pela DEC-078,
   proponho não importar; a nota do sono poderia entrar só como contexto da Dani.
 - **Q-169** A parceria da Zepp: o ZeppBridge, um projeto aberto, virou parceiro. Mesmo assim, o pedido sai com o CNPJ,

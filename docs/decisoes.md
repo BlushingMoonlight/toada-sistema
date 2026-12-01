@@ -3,14 +3,56 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-102**.
+Próximo número livre: **DEC-105**.
 
-## DEC-101 — Um usuário só no banco do app, dono do esquema `boora`
+## DEC-104 — O esquema do banco e o projeto do Supabase se chamam `toada`
+
+01/12/2026. Decisão do Jean, junto com o nome (DEC-102). O esquema das tabelas do app (DEC-098, DEC-101) e o projeto do
+Supabase (DEC-095) se chamam **`toada`**. Os dois ainda não existiam: não há migração. Aplicada em `fase3/plano.md`,
+`fluxo/arquitetura.md` e `sql/LEIA-ME.md`.
+
+## DEC-103 — Sem domínio por enquanto: o app em teste no GitHub Pages
+
+01/12/2026. Decisão do Jean. Substitui a DEC-038.
+
+- O app fica **meses em teste** como PWA no GitHub Pages, em `https://blushingmoonlight.github.io/toada/`, sem domínio
+  próprio.
+- A API fica no **endereço automático do Dokploy** (um nome em `sslip.io`, como o n8n do RXSync), com o HTTPS do
+  Traefik.
+- A sessão continua como desenhada: o token vai no cabeçalho de cada chamada, e não num cookie, então o app e a API em
+  endereços diferentes não mudam nada (`pesquisa/tecnico.md`, seção 1). O app só aceita chamar a API em HTTPS.
+- O app vive no caminho `/toada/`: o manifesto, o service worker e os links usam caminhos relativos (o escopo é o
+  `/toada/`), e nenhum caminho começa na raiz do domínio.
+- **Antes do lançamento** (Q-183, tarefa do Jean): a busca e o pedido da marca "Toada" no INPI (classes 9, 41, 42 e
+  44), o @ no Instagram e no TikTok e o domínio. Junta a antiga Q-009 (o domínio).
+
+Aplicada em `fase3/plano.md`, `fluxo/arquitetura.md`, `pesquisa/tecnico.md` e `questoes-abertas.md`.
+
+## DEC-102 — O app se chama Toada
+
+01/12/2026. Responde a Q-182. Decisão do Jean.
+
+- O app se chama **Toada**: "na mesma toada", seguir no ritmo, sem pressa e sem parar. É o tom do Treinador silencioso
+  e do Painel calmo.
+- O app se chamava Boora até 01/12/2026; motivo em docs/pesquisa/nome-app.md.
+- **Fica igual:** a Dani (DEC-041 a DEC-043), a direção visual (DEC-040), os tokens, os componentes, o fluxo, os
+  workflows, os preços e as decisões de infraestrutura (DEC-093 a DEC-101), menos o nome do esquema e do projeto
+  (DEC-104).
+- **Marca nova, no mesmo sistema** (DEC-047 e DEC-048): o logo "toada" em letras minúsculas de traços redondos, com o
+  "o" no azul de destaque; o símbolo é o "a" branco sobre o quadrado azul; o favicon e os ícones do app saem do
+  símbolo (`docs/design/marca.md`). As capturas onde o logo aparece foram refeitas.
+- **Nos textos**, "o Toada" (o app), com o artigo de antes: as frases continuam iguais, só com o nome novo.
+- Os repositórios se chamam `toada` e `toada-sistema` (renomeados pelo Jean; o GitHub redireciona os endereços
+  antigos). O nome novo está em todos os arquivos, nas Actions e nas Issues abertas.
+
+Aplicada em todos os arquivos dos dois repositórios.
+
+## DEC-101 — Um usuário só no banco do app, dono do esquema `toada`
 
 Resposta do Jean de 30/11/2026, registrada em 30/11/2026. Responde a Q-181. Decisão do Jean.
 
 - O workflow 00 aplica os `sql/` com **o mesmo usuário que o n8n usa no dia a dia**. Ele não é o `postgres` nem o dono
-  do projeto, e fica **dono do esquema `boora`** (cria, muda e lê as tabelas do app).
+  do projeto, e fica **dono do esquema `toada`** (cria, muda e lê as tabelas do app).
 - **Por quê:** é mais simples (decisão do Jean).
 - **Risco aceito:** se a credencial do n8n vazar, ela também pode criar e apagar tabelas.
 - Com o n8n dono das tabelas, o RLS não o barraria; a DEC-098 continua igual, porque quem fecha o acesso de fora é a
@@ -43,21 +85,21 @@ conexão foram escolhidas pelo Claude, a pedido dele, como a opção mais simple
 - **A API de dados do Supabase fica desligada** no projeto (no painel do Supabase, a "Data API", com "Enable Data API"
   desligado). É o que a documentação do Supabase recomenda para quem não usa a API: com ela desligada, nenhum endereço
   da API responde, quaisquer que sejam as permissões ou o RLS. É uma chave só, para o projeto inteiro.
-- **Segunda trava:** as tabelas do app ficam num esquema próprio, `boora`, que não entra nos esquemas expostos do
+- **Segunda trava:** as tabelas do app ficam num esquema próprio, `toada`, que não entra nos esquemas expostos do
   painel e não dá nenhuma permissão (`GRANT`) aos papéis `anon` e `authenticated` do Supabase. Isso o SQL mostra no PR.
   O `public` fica sem tabelas do app.
 - **Por que não o "RLS ligado sem regras":** o RLS sem regras também barra o usuário do n8n, que não é o dono do banco
   (ele teria de ganhar a permissão de passar por cima do RLS, que é mais um poder para proteger), e precisa ser lembrado
   em toda tabela nova. As duas travas acima bastam e não dependem de lembrar. (Com a DEC-101, o n8n é dono das tabelas e
   o RLS já não o barraria; as duas travas continuam valendo.)
-- **A conexão do n8n:** um usuário só do n8n, que não é o `postgres` nem o dono do projeto (e é dono do esquema `boora`,
+- **A conexão do n8n:** um usuário só do n8n, que não é o `postgres` nem o dono do projeto (e é dono do esquema `toada`,
   DEC-101), com SSL, pelo **pooler do Supabase em modo sessão** (porta 5432 do endereço do pooler). A conexão direta é
   só IPv6 (sem o adicional pago de IPv4), e o modo sessão funciona em IPv4 e em IPv6, aceita transação e mantém a mesma
   conexão do começo ao fim. Assim o workflow 00 aplica cada `sql/` numa transação (DEC-005) sem depender de a VPS ter
   IPv6. O modo transação (porta 6543) não é usado. Pelo pooler, o nome do usuário leva o código do projeto
   (`usuario.<projeto>`).
 - **Quem fica dono das tabelas** (o usuário que aplica os `sql/` pelo workflow 00 é o mesmo do dia a dia ou outro) era a
-  Q-181: respondida na DEC-101 (o mesmo usuário, dono do esquema `boora`).
+  Q-181: respondida na DEC-101 (o mesmo usuário, dono do esquema `toada`).
 
 Aplicada em `fase3/plano.md`, `fluxo/arquitetura.md` e `sql/LEIA-ME.md`.
 
@@ -73,13 +115,13 @@ toques nem nos workflows 03 e 10 a 15.
 Resposta do Jean de 30/11/2026, registrada em 30/11/2026. Responde a Q-176. Decisão do Jean.
 
 - **O banco do próprio n8n** (as credenciais, as execuções e o estado dos workflows) fica num **Postgres no Dokploy**,
-  no projeto do Boora, **separado dos dados de saúde** e **sem porta aberta para fora**.
+  no projeto do Toada, **separado dos dados de saúde** e **sem porta aberta para fora**.
 - **Sem Adminer.** O banco do app é olhado pelo painel do Supabase, com a autenticação em dois fatores na conta. O banco
   do n8n não precisa ser olhado à mão.
 - Substitui a parte do Adminer da DEC-003.
 
 Aplicada no `CLAUDE.md`, em `fase3/plano.md`, `fluxo/arquitetura.md`, `fluxo/administrador.md` e na tela do
-administrador "O servidor não respondeu" (`admin/index-servidor.html`, no `boora`).
+administrador "O servidor não respondeu" (`admin/index-servidor.html`, no `toada`).
 
 ## DEC-095 — O Supabase em São Paulo, no plano grátis até o primeiro usuário
 
@@ -102,10 +144,10 @@ começa com o bloco `saas-standards` v6, que vence o conteúdo local em conflito
 Merge em ordem" passam a ser os links dos PRs em ordem de Merge). Aplicada no `CLAUDE.md`, no `README.md`, no modelo de
 PR, em `fase3/plano.md`, `fluxo/arquitetura.md` e `fluxo/cenarios.md`.
 
-## DEC-093 — O banco é o Supabase (o Boora é o piloto)
+## DEC-093 — O banco é o Supabase (o Toada é o piloto)
 
 30/11/2026. Aplica o ADR 0002 do `saas-standards` (decisão do Jean): **o Supabase é o padrão de banco dos SaaS na
-nuvem**, e o Boora, que ainda não tem servidor, é o **piloto** e começa direto nele. Substitui a parte do banco da
+nuvem**, e o Toada, que ainda não tem servidor, é o **piloto** e começa direto nele. Substitui a parte do banco da
 DEC-003 (o Postgres no Dokploy).
 
 - **Muda:** o banco do app é o Postgres do Supabase, e não mais um serviço Postgres no Dokploy.
@@ -147,7 +189,7 @@ convite, digitar o código, marcar a autorização, confirmar). Aplicada em `arv
 sem regra nova:
 
 - **Devolver um pagamento** (nível 3, digitar o e-mail da pessoa): só dentro dos 7 dias da primeira cobrança (DEC-034).
-  O Boora pede a devolução ao Asaas, e a conta fica pausada, como no cancelamento dentro dos 7 dias. Fora do prazo, a
+  O Toada pede a devolução ao Asaas, e a conta fica pausada, como no cancelamento dentro dos 7 dias. Fora do prazo, a
   ficha mostra que não há pagamento para devolver e por quê; o anual vale até o fim, sem devolução proporcional.
 - **Pausar o acesso** (nível 2, com o motivo, que fica no registro): a conta passa ao estado **pausada** de
   assinatura.md: ver tudo, baixar os dados e excluir a conta continuam; registrar, conversar e os avisos param; a
@@ -217,7 +259,7 @@ Dani conhecer a pessoa a fundo e cruzar os dados. Substitui a proposta de não i
 - A Dani usa esses dados para **associar e explicar, nunca para diagnosticar** (ECG e SpO2 sobretudo).
 - Os **padrões de risco** viram regra fixa com **mensagem fixa indicando o médico, sem alarme**: SpO2 baixa repetida,
   FC de repouso muito acima da linha de base por vários dias e ritmo irregular quando o próprio relógio o indicar (a
-  Polar não classifica o ritmo do ECG; o Boora não lê o traçado). Os números ficam no protocolo, para a revisão
+  Polar não classifica o ritmo do ECG; o Toada não lê o traçado). Os números ficam no protocolo, para a revisão
   médica (DEC-058).
 
 Aplicada em `dados.md`, `motor.md` (peça 17), `ia.md`, `voz.md` e no protocolo.
@@ -227,7 +269,7 @@ Aplicada em `dados.md`, `motor.md` (peça 17), `ia.md`, `voz.md` e no protocolo.
 20/11/2026. Resposta do Jean à Q-167. O motor calcula o gasto do treino com os dados reais que o relógio manda (FC,
 ritmo e potência), e o número do relógio também entra. O resultado combina os dois por uma regra fixa do protocolo
 `treino.analise-corrida-bike` (para o CREF assinar); quando os dois divergem muito, a Dani explica. Na tela aparecem os
-dois, com a fonte de cada um ("Polar" e "Boora"). De 14 a 17, nenhuma caloria aparece (DEC-063). Muda a peça 7 de
+dois, com a fonte de cada um ("Polar" e "Toada"). De 14 a 17, nenhuma caloria aparece (DEC-063). Muda a peça 7 de
 `motor.md` e a regra "usa o número da integração" de `necessidades.md` e `energia-disponivel.md`, que passam a usar o
 número combinado. Aplicada em `motor.md` (peça 16), `dados.md` e no protocolo.
 
@@ -246,7 +288,7 @@ cliente na Polar AccessLink (antes da entrega 3) e de pedir a parceria da Zepp c
 
 ## DEC-078 — Cada dado do relógio tem um uso, e a Dani analisa o treino como um profissional
 
-20/11/2026. Decisão do Jean (frente das integrações com relógios). O que a Polar e a Zepp entregam só entra no Boora se
+20/11/2026. Decisão do Jean (frente das integrações com relógios). O que a Polar e a Zepp entregam só entra no Toada se
 tiver um uso: um cálculo do motor, uma análise da Dani, uma tela de Evolução ou um sinal de segurança. A Dani analisa
 os treinos como um profissional de educação física experiente: compara a sessão com as anteriores parecidas e mostra a
 evolução (a passada maior, a oscilação vertical menor, a cadência maior, a frequência cardíaca menor no mesmo ritmo; a
@@ -257,11 +299,11 @@ documento.
 
 ## DEC-077 — O Atalho do iPhone e o Apple Saúde saem, sem plano B
 
-20/11/2026. Decisão do Jean. O Atalho do iPhone e o Apple Saúde saem do Boora. Se a Zepp recusar a parceria, quem usa
+20/11/2026. Decisão do Jean. O Atalho do iPhone e o Apple Saúde saem do Toada. Se a Zepp recusar a parceria, quem usa
 Amazfit fica sem integração e registra à mão, como quem não tem relógio. Não há plano B. Aplicado em `tecnico.md`
 (seção 7), `arvore.md`, `arquitetura.md`, `motor.md`, `dados.md`, `jornadas.md` e `funcionalidades.md`.
 
-## DEC-076 — A Strava sai do Boora
+## DEC-076 — A Strava sai do Toada
 
 20/11/2026. Decisão do Jean. A Strava sai de todos os documentos. Substitui a parte da Strava da DEC-030 (Q-056).
 Aplicado em `arvore.md`, `dados.md`, `jornadas.md`, `arquitetura.md`, `motor.md`, `funcionalidades.md`, `voz.md` e
@@ -270,7 +312,7 @@ mercado).
 
 ## DEC-075 — As integrações são só duas: Polar e Zepp
 
-20/11/2026. Decisão do Jean. O Boora se conecta a dois fabricantes de relógio, e só a eles:
+20/11/2026. Decisão do Jean. O Toada se conecta a dois fabricantes de relógio, e só a eles:
 
 - **Polar:** pela AccessLink (API v3), com OAuth 2.0 e webhooks.
 - **Zepp (Amazfit):** pela parceria de dados da Zepp (dev.huami.com), que só aceita empresa, por OAuth 2.0.
@@ -308,7 +350,7 @@ na Q-016):
 
 > "Pare o treino e sente-se. Se tiver dor ou aperto no peito, falta de ar forte ou se desmaiou, ligue agora para o SAMU, 192. Se for só o coração acelerado e passar em poucos minutos, não treine mais hoje."
 
-Aplicado em `docs/design/voz.md` (7.1), `docs/fluxo/ia.md` (seção 7) e nas telas do alerta do Hoje (`boora`,
+Aplicado em `docs/design/voz.md` (7.1), `docs/fluxo/ia.md` (seção 7) e nas telas do alerta do Hoje (`toada`,
 `prototipo/hoje/index-alerta-peito*.html`), com as capturas refeitas.
 
 ## DEC-070 — Rabdomiólise é sinal de emergência
@@ -476,7 +518,7 @@ aceitas pelo Jean em 19/11/2026.
 - **Q-103:** pescoço e quadril saem do calendário da Dani e ficam na seção de medidas (DEC-066).
 - **Q-105:** os dias incompletos ficam fora do gasto real; a regra do que é "incompleto" fica no protocolo.
 - **Q-106:** campo novo e opcional, `historico_peso` (maior e menor peso adulto, tentativas anteriores de perder peso).
-- **Q-107:** com remédio para emagrecer, o Boora segue com meta, sem déficit extra (DEC-022), e indica o médico.
+- **Q-107:** com remédio para emagrecer, o Toada segue com meta, sem déficit extra (DEC-022), e indica o médico.
 
 ## DEC-061 — O começo novo
 
@@ -488,7 +530,7 @@ toda pergunta com saída. A conta de toques antes e depois está em `docs/fluxo/
   que não é: os termos da PAR-Q+ Collaboration pedem autorização prévia por escrito (e pode haver taxa) para usar o
   questionário num aplicativo ou numa triagem automática, ou mudar o texto
   (`docs/pesquisa/treino-profissional.md`, conferência). Por isso, a triagem do passo 11 continua com a **lista própria
-  do Boora**, que não se chama PAR-Q+, e ganha o que falta pela pesquisa: outra doença crônica e remédio para doença
+  do Toada**, que não se chama PAR-Q+, e ganha o que falta pela pesquisa: outra doença crônica e remédio para doença
   crônica. Pedir a licença à PAR-Q+ Collaboration é tarefa do Jean (Q-152); com ela, a triagem passa para a PAR-Q+.
 - **Q-096 e Q-097:** para quem escolhe "perder gordura", um passo condicional de segurança antes da proposta: diabetes
   com insulina ou doença renal; remédio para emagrecer; já teve ou trata transtorno alimentar (uma pergunta só). O
@@ -514,7 +556,7 @@ semanas, só para 18 ou mais. Os testes repetidos são os da DEC-063 (Q-113).
   com aviso; a medida entra quando houver integração.
 - **Q-092:** de 14 a 17, o longão sobe no máximo 5% por vez.
 - **Q-093:** o catálogo de exercícios ganha "padrão de movimento" e "região que carrega".
-- **Q-094:** o Boora vai sozinho até 21 km. Maratona e ultra, só no Modo profissional, com plano assinado.
+- **Q-094:** o Toada vai sozinho até 21 km. Maratona e ultra, só no Modo profissional, com plano assinado.
 
 ## DEC-058 — O que os profissionais assinam e a revisão médica
 
@@ -582,7 +624,7 @@ as regras fixas de hoje e indica o profissional. Os limites fixos e as mensagens
 
 ## DEC-051 — A base técnica e os protocolos
 
-20/11/2026. Pedido do Jean (prompt da frente profissional). O Boora ganha uma **base técnica de nível profissional**
+20/11/2026. Pedido do Jean (prompt da frente profissional). O Toada ganha uma **base técnica de nível profissional**
 em nutrição e em treino, na pasta `conhecimento/` (Parte 2 da frente), escrita para ser revisada e assinada por um
 nutricionista (CRN) e por um profissional de educação física (CREF). Cada protocolo tem `id`, versão, para quem vale,
 as regras com os números, as fontes, `estado` (rascunho, em revisão, aprovado), `aprovado_por` e `aprovado_em`.
@@ -594,17 +636,17 @@ as regras com os números, as fontes, `estado` (rascunho, em revisão, aprovado)
 
 ## DEC-050 — Sem emoji, nunca
 
-19/11/2026. Responde a Q-080 (resposta do Jean, registrada pelo revisor no PR #28). O Boora não usa emoji: nem nos
+19/11/2026. Responde a Q-080 (resposta do Jean, registrada pelo revisor no PR #28). O Toada não usa emoji: nem nos
 textos fixos, nem na fala da Dani, nem nos avisos, **mesmo quando a pessoa usar emoji**. O `verificar_design.mjs`
 bloqueia emoji nos textos das telas (`docs/design/voz.md`, seção 2). Decisão do Jean.
 
-## DEC-049 — A voz e os textos do Boora (Fase 2, etapa 3)
+## DEC-049 — A voz e os textos do Toada (Fase 2, etapa 3)
 
 19/11/2026. Pedido da etapa 3 do prompt da Fase 2. Vale com o Merge do Jean. `docs/design/voz.md` passa a ser a fonte
 dos textos que a pessoa lê:
 
-1. **Duas vozes:** o Boora (a interface, neutra e curta) e a Dani (primeira pessoa, no feminino, DEC-042).
-2. **Sem gênero para a pessoa** ("Que bom ter você aqui", nunca "bem-vindo(a)"): o Boora não sabe o gênero de ninguém.
+1. **Duas vozes:** o Toada (a interface, neutra e curta) e a Dani (primeira pessoa, no feminino, DEC-042).
+2. **Sem gênero para a pessoa** ("Que bom ter você aqui", nunca "bem-vindo(a)"): o Toada não sabe o gênero de ninguém.
 3. **Os nomes definitivos** das seções, das telas e dos botões (voz.md, seção 6). As cinco seções ficam como estavam
    (Hoje, Comida, Treino, Evolução, Você). Mudam: C3 "Confira a refeição", T4 "Treino feito", T5 "Corrida de hoje",
    V3 "Objetivo", V4 "Preferências de comida", V5 "Como você treina", V9 "Apps conectados", R3 "Permissões e limites",
@@ -621,14 +663,14 @@ dos textos que a pessoa lê:
 2. **O dia da semana é gerado a partir da data**, nunca escrito à mão (19/11/2026 é uma quinta-feira; as direções
    tinham "Terça").
 
-## DEC-047 — A marca Boora é criada agora, com o sistema de design
+## DEC-047 — A marca Toada é criada agora, com o sistema de design
 
 19/11/2026. Responde a Q-079. Não existia marca. O logo, as cores e a fonte da marca são criados na Fase 2, junto com o
 sistema de design, na direção A (`docs/design/marca.md`). Decisão do Jean.
 
 ## DEC-046 — Ícones Phosphor
 
-19/11/2026. Responde a Q-078. Os ícones do Boora são os do **Phosphor** (licença MIT). Decisão do Jean.
+19/11/2026. Responde a Q-078. Os ícones do Toada são os do **Phosphor** (licença MIT). Decisão do Jean.
 
 ## DEC-045 — Vermelho só para erro e sinal de risco
 
@@ -637,7 +679,7 @@ comida, peso ou treino. Meta não cumprida não é erro. Decisão do Jean.
 
 ## DEC-044 — O tema segue o aparelho; a pessoa pode fixar um
 
-19/11/2026. Responde a Q-076. O Boora abre no tema do aparelho (claro ou escuro). A pessoa pode fixar "Claro" ou
+19/11/2026. Responde a Q-076. O Toada abre no tema do aparelho (claro ou escuro). A pessoa pode fixar "Claro" ou
 "Escuro" em Você › Aparência, uma tela nova (V14 em `docs/fluxo/arvore.md`, o dado `tema` em `dados.md` e o item 10.09
 de `funcionalidades.md`). Decisão do Jean.
 
@@ -657,7 +699,7 @@ público, a busca de "Dani" no INPI (classes 9, 41 e 44) é **tarefa jurídica d
 
 ## DEC-040 — Direção visual A, "Painel calmo"
 
-19/11/2026. Responde a Q-072. O visual do Boora segue a direção **A · Painel calmo** (`docs/design/direcoes.md`):
+19/11/2026. Responde a Q-072. O visual do Toada segue a direção **A · Painel calmo** (`docs/design/direcoes.md`):
 neutro e claro, destaque azul, Plus Jakarta Sans nos títulos e Inter no texto e nos números. As direções B e C ficam
 só como registro. Decisão do Jean.
 
@@ -676,8 +718,10 @@ só como registro. Decisão do Jean.
 
 ## DEC-038 — Domínio
 
-19/11/2026. Decisão do Jean. O domínio é o `boora.com.br`, se estiver livre; senão, o `boora.app` ou parecido. A
-escolha e o registro são do Jean (tarefa Q-009), e o desenho não depende dela.
+~~19/11/2026. Decisão do Jean. O domínio é o `.com.br` do nome do app, se estiver livre; senão, o `.app` ou parecido. A
+escolha e o registro são do Jean (tarefa Q-009), e o desenho não depende dela.~~
+
+**Substituída por DEC-103:** sem domínio por enquanto; o domínio fica para antes do lançamento (Q-183).
 
 ## DEC-037 — O custo da IA é medido na prática
 
@@ -724,13 +768,13 @@ teste. Decisão do Jean.
 19/11/2026. Proposta do revisor, aceita pelo Jean. As questões que não mudam o fluxo saem da lista de questões e
 viram tarefas em `docs/questoes-abertas.md` ("Tarefas fora do esqueleto"):
 
-- **do Jean:** Q-061 (país da VPS, no painel da Hostinger), Q-009 (ver no registro.br se o `boora.com.br` está livre) e
+- **do Jean:** Q-061 (país da VPS, no painel da Hostinger), Q-009 (ver no registro.br se o domínio do app está livre) e
   Q-060 (testar em iPhone e iPad);
 - **para o advogado:** Q-006, Q-064, Q-065, Q-013 (encarregado de dados), Q-016 (quem revisa as mensagens de
   segurança), Q-018 e Q-011 (INPI);
 - **de pesquisa:** Q-063 (nome da IA), Q-032 (conferir os números, incluindo o NASEM 2023) e a pesquisa visual da Fase 2.
 
-A Q-010 (subtítulo de loja) sai da lista: o Boora é um site.
+A Q-010 (subtítulo de loja) sai da lista: o Toada é um site.
 
 ## DEC-030 — Técnica: Strava, bases de alimentos, exclusão e faixas dos workflows
 
@@ -794,7 +838,7 @@ A Q-010 (subtítulo de loja) sai da lista: o Boora é um site.
 ## DEC-026 — `docs/fluxo/funcionalidades.md`, a lista única
 
 19/11/2026. Pedido do Jean (registrado pelo revisor). `docs/fluxo/funcionalidades.md` é a lista única de tudo o que o
-Boora faz, com a entrega de cada item, no jeito do catálogo da RXSync. Todo PR que acrescenta, tira ou muda uma
+Toada faz, com a entrega de cada item, no jeito do catálogo da RXSync. Todo PR que acrescenta, tira ou muda uma
 funcionalidade atualiza a lista no mesmo PR.
 
 ## DEC-025 — Área do administrador
@@ -817,7 +861,7 @@ da DEC-012. Desenho em `docs/fluxo/assinatura.md`. Entra na entrega 1 (DEC-027).
 
 ## DEC-022 — Gravidez, doença renal e insulina: aceita, com funções limitadas
 
-19/11/2026. Responde a Q-014. O Boora aceita essas pessoas, com funções limitadas: sem déficit, sem sal, sem proteína
+19/11/2026. Responde a Q-014. O Toada aceita essas pessoas, com funções limitadas: sem déficit, sem sal, sem proteína
 alta e sempre indicando o médico (`docs/fluxo/motor.md` e `docs/fluxo/ia.md`, seção 7). Decisão do Jean.
 
 ## DEC-021 — Ciclo menstrual: opcional, para todas
@@ -843,18 +887,20 @@ sem forçar. Junto com a DEC-009 (ajuste pela experiência). Decisão do Jean.
 
 ## DEC-017 — Sem recurso social
 
-19/11/2026. Responde a Q-007. O Boora não tem recurso social (treinar junto, encontros, ranking). Isso também afasta o
-Boora do app "Boora: amizades pra rolês" (`docs/pesquisa/marca.md`). Decisão do Jean.
+19/11/2026. Responde a Q-007. O Toada não tem recurso social (treinar junto, encontros, ranking). Isso também o afastava do app
+social de mesmo nome que existia na época (`docs/pesquisa/nome-app.md`, anexo). Decisão do Jean.
 
 ## DEC-016 — IA pela OpenAI, como na RXSync
 
-19/11/2026. Responde a Q-055. A IA do Boora (conversa, foto do prato, resumo da semana e avisos) usa a **OpenAI**,
+19/11/2026. Responde a Q-055. A IA do Toada (conversa, foto do prato, resumo da semana e avisos) usa a **OpenAI**,
 como a RXSync. A escolha de modelo, a conta de custo e o teste com 50 fotos de comida brasileira entre dois modelos dela
 estão em `docs/pesquisa/tecnico.md` (seções 6 e 8). A OpenAI fica fora do Brasil: é transferência internacional, e
 falta conferir com ela as cláusulas-padrão da ANPD (tarefa do advogado, DEC-031). Substitui a recomendação anterior da
 pesquisa (Claude). Decisão do Jean.
 
 ## DEC-015 — O app fica no GitHub Pages
+
+Completada pela DEC-103: no começo, sem domínio próprio, em `https://blushingmoonlight.github.io/toada/`.
 
 19/11/2026. Responde a Q-053 e confirma a DEC-003. O app continua servido pelo **GitHub Pages**. O risco da regra de
 uso comercial do Pages fica registrado em `docs/pesquisa/tecnico.md` (seção 1), com o caminho de saída (o Dokploy) se um
@@ -867,12 +913,12 @@ dia for preciso. Decisão do Jean.
 
 ## DEC-013 — Assinatura com teste de 7 dias: R$ 19,90 por mês ou R$ 149,90 por ano
 
-19/11/2026. Responde a Q-003. O Boora é por assinatura, com **teste grátis de 7 dias** e tudo liberado no teste.
+19/11/2026. Responde a Q-003. O Toada é por assinatura, com **teste grátis de 7 dias** e tudo liberado no teste.
 Planos: **R$ 19,90 por mês** ou **R$ 149,90 por ano**. Decisão do Jean.
 
 ## DEC-012 — Idade mínima: 14 anos, com regras próprias de 14 a 17
 
-19/11/2026. Responde a Q-012. O Boora aceita pessoas a partir de **14 anos**. Abaixo de 14, o app não segue e não
+19/11/2026. Responde a Q-012. O Toada aceita pessoas a partir de **14 anos**. Abaixo de 14, o app não segue e não
 guarda nada. De **14 a 17 anos**, a conta fica no **modo adolescente**:
 
 - sem meta de perda de peso e sem déficit calórico; sem peso-alvo; sem fotos do corpo; sem ranking nem comparação;
@@ -888,7 +934,7 @@ fortemente levar este ponto ao advogado (Q-006). Decisão do Jean.
 
 ## DEC-011 — Profissionais responsáveis: sim, mas o desenho não depende deles
 
-19/11/2026. Responde a Q-005. O Boora vai ter profissionais (nutricionista e profissional de educação física), mas o
+19/11/2026. Responde a Q-005. O Toada vai ter profissionais (nutricionista e profissional de educação física), mas o
 desenho não depende deles: a IA faz tudo. Os **limites de segurança e as mensagens de segurança continuam como regra e
 texto fixos, conferidos pelo servidor** (`docs/fluxo/motor.md` e `docs/fluxo/ia.md`, seção 7); a IA opera dentro deles
 e não os substitui. Decisão do Jean, com a nota do revisor.
@@ -904,12 +950,12 @@ e a ordem proposta está na árvore. Decisão do Jean.
 
 ## DEC-009 — Público: todos, desde o lançamento
 
-19/11/2026. Responde a Q-001. O Boora é para iniciantes, para quem está voltando e para quem já treina, desde o
+19/11/2026. Responde a Q-001. O Toada é para iniciantes, para quem está voltando e para quem já treina, desde o
 lançamento. O tom e o nível de detalhe se ajustam pela `experiencia` (ver `docs/fluxo/ia.md`). Decisão do Jean.
 
 ## DEC-008 — A IA tem um nome próprio
 
-19/11/2026. Responde a Q-008. A IA do Boora tem um **nome próprio**, ainda a escolher (Q-063; pode virar uma pesquisa
+19/11/2026. Responde a Q-008. A IA do Toada tem um **nome próprio**, ainda a escolher (Q-063; pode virar uma pesquisa
 curta de nomes). No que a pessoa lê, ela nunca é apresentada como "personal trainer" nem "treinador"
 (`docs/pesquisa/regulacao.md`, seção 8). Nos documentos, "personal" continua como nome de trabalho. Decisão do Jean.
 
@@ -954,10 +1000,10 @@ quando o Jean aprovar a Fase 1. Na Fase 1 não se escreve código do app. Pedido
 ## DEC-003 — Arquitetura inicial
 
 19/11/2026. O app é um site (HTML, JS e CSS) usado no celular e no iPad e instalado na Tela de Início; o repositório
-dele é o `boora`. O servidor é o n8n (webhooks) e o banco é Postgres.
+dele é o `toada`. O servidor é o n8n (webhooks) e o banco é Postgres.
 
-**Infraestrutura:** a VPS do Jean na Hostinger, com o **Dokploy**. ~~Lá fica um projeto novo do Boora com o n8n, o
-Postgres e o Adminer.~~ Lá fica um projeto novo do Boora com o n8n. O proxy com HTTPS é o Traefik do próprio Dokploy.
+**Infraestrutura:** a VPS do Jean na Hostinger, com o **Dokploy**. ~~Lá fica um projeto novo do Toada com o n8n, o
+Postgres e o Adminer.~~ Lá fica um projeto novo do Toada com o n8n. O proxy com HTTPS é o Traefik do próprio Dokploy.
 ~~O Adminer fica desligado quando não está em uso.~~ ~~Falta conferir em que país está a VPS, por causa da LGPD (Q-061).~~ A VPS fica em São Paulo, a mesma do
 RXSync (Q-061, respondida em 01/12/2026).
 
@@ -965,17 +1011,17 @@ RXSync (Q-061, respondida em 01/12/2026).
 o banco do próprio n8n fica num Postgres no Dokploy e o Adminer sai (DEC-096). O resto continua valendo.
 
 **Onde o app é servido:** no GitHub Pages (confirmado pela DEC-015). A pesquisa recomendava servir pelo Dokploy,
-na mesma VPS, a partir do próprio repositório `boora` (ver `docs/pesquisa/tecnico.md`).
+na mesma VPS, a partir do próprio repositório `toada` (ver `docs/pesquisa/tecnico.md`).
 
 O detalhe e os riscos estão em `docs/pesquisa/tecnico.md` e o rascunho em `docs/fluxo/arquitetura.md`. Pedido do Jean.
 
 ## DEC-002 — Dois repositórios
 
-19/11/2026. `BlushingMoonlight/boora-sistema` (privado): documentos, n8n, SQL e scripts; é o único com Issues.
-`BlushingMoonlight/boora` (público, GitHub Pages): o site e o app; nada interno, nenhuma senha, token ou dado de
+19/11/2026. `BlushingMoonlight/toada-sistema` (privado): documentos, n8n, SQL e scripts; é o único com Issues.
+`BlushingMoonlight/toada` (público, GitHub Pages): o site e o app; nada interno, nenhuma senha, token ou dado de
 usuário. Pedido do Jean.
 
-## DEC-001 — O nome é Boora
+## DEC-001 — O nome é Toada
 
-19/11/2026. O nome do app é Boora. A conferência de domínios, marcas e nomes parecidos está em
+19/11/2026. O nome do app é Toada. A conferência de domínios, marcas e nomes parecidos está em
 `docs/pesquisa/marca.md`. Decisão do Jean.

@@ -1,25 +1,28 @@
-# Marca Boora
+# Marca Toada
 
-Escrito em 19/11/2026. A marca foi criada agora, junto com o sistema de design (DEC-047), na direção A (DEC-040). Os
-arquivos ficam no `boora`, em `assets/marca/`.
+Escrito em 19/11/2026, com o sistema de design (DEC-047), na direção A (DEC-040). Refeita em 01/12/2026 para o nome
+Toada (DEC-102), no mesmo desenho. Os arquivos ficam no `toada`, em `assets/marca/`.
 
 ## O logo
 
-![Logo do Boora](boora-logo.svg)
+![Logo do Toada](toada-logo.svg)
 
-- **"boora" em letras minúsculas, desenhadas com traços redondos** (círculos e hastes, todos com a mesma espessura e a
-  ponta arredondada). Leve e amigável, sem parecer academia "pesada".
-- **O segundo "o" vem no azul de destaque.** É o único ponto de cor, como no visual: só o que importa tem cor.
-- Versões: `boora-logo.svg` (para fundo claro: texto `#14181F` e "o" `#2F5BD3`) e `boora-logo-escuro.svg` (para fundo
+- **"toada" em letras minúsculas, desenhadas com traços redondos** (círculos e hastes, todos com a mesma espessura e a
+  ponta arredondada). Leve e amigável, sem parecer academia "pesada". O "t" é uma haste com a curva no pé e o corte
+  no alto; o "o" é um círculo; cada "a" e o "d" são um círculo com a haste à direita (a do "d" sobe mais).
+- **O "o" vem no azul de destaque.** É o único ponto de cor, como no visual: só o que importa tem cor. Nas telas, ele
+  usa a classe `marca__destaque`.
+- Versões: `toada-logo.svg` (para fundo claro: texto `#14181F` e "o" `#2F5BD3`) e `toada-logo-escuro.svg` (para fundo
   escuro: `#ECEEF2` e `#8AA8FF`). Nas telas, o logo vai no próprio HTML, com as cores dos tokens.
 
 ## O símbolo e o ícone do app
 
-![Símbolo do Boora](boora-simbolo.svg)
+![Símbolo do Toada](toada-simbolo.svg)
 
-- **Os dois "oo" brancos sobre o quadrado azul.** É o ícone do app na Tela de Início e no navegador.
+- **O "a" branco, no mesmo traço do logo, sobre o quadrado azul.** É o ícone do app na Tela de Início e no
+  navegador.
 - Arquivos:
-  - `boora-simbolo.svg` e `favicon.svg`;
+  - `toada-simbolo.svg` e `favicon.svg`;
   - `apple-touch-icon.png` (180 px, sem cantos, porque o iPhone arredonda);
   - `icone-192.png` e `icone-512.png`;
   - `icone-512-mascaravel.png` (com margem, para o Android recortar).
@@ -35,7 +38,7 @@ arquivos ficam no `boora`, em `assets/marca/`.
   seções basta.
 - Espaço livre em volta do logo: pelo menos a altura de um "o".
 - Não usar o logo em vermelho, em degradê, esticado nem com sombra.
-- O nome se escreve "Boora" no texto corrido, e "boora" só no logo.
+- O nome se escreve "Toada" no texto corrido, e "toada" só no logo.
 
 ## Questões abertas para o Jean
 

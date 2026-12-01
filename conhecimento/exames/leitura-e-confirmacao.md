@@ -171,7 +171,7 @@ sem arredondar antes de comparar.
 
 - **A linha do tempo** de um marcador junta só resultados **da mesma unidade**. Se o laboratório ou a unidade mudou, o
   app avisa que a faixa mudou (pesquisa, seção 3).
-- **Sem faixa no laudo:** o valor aparece sem "dentro" nem "fora". A faixa é **sempre a do laudo**; o Boora não tem
+- **Sem faixa no laudo:** o valor aparece sem "dentro" nem "fora". A faixa é **sempre a do laudo**; o Toada não tem
   tabela própria de faixa normal (pesquisa, seção 3). A única tabela fixa é a de valores críticos.
 
 ### 8. O que fica guardado e o que é apagado

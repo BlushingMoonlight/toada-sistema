@@ -62,7 +62,7 @@ Mulheres: %G = 163,205 × log10((cintura + quadril − pescoço) / 2,54) − 97,
 - **Homens** (`sexo_calculo` masculino): usa o `abdomen` (no umbigo, o ponto da Marinha) [confirmado, Foulis 2023,
   AR 600-9]. Não usa a `cintura` do ponto médio.
 - **Mulheres** (`sexo_calculo` feminino): usa `cintura`, `quadril` (parte mais larga dos glúteos) e `pescoco`. A
-  Marinha mede a cintura das mulheres na parte **mais fina** [confirmado]; o Boora mede no ponto médio (DEC-066). Ver
+  Marinha mede a cintura das mulheres na parte **mais fina** [confirmado]; o Toada mede no ponto médio (DEC-066). Ver
   "Para o revisor".
 - **"Prefiro não dizer":** a média das duas fórmulas (`docs/fluxo/dados.md`), o que pede abdômen, cintura, quadril e
   pescoço.
@@ -102,7 +102,7 @@ idade): homens %G = −26,97 − 0,12 × peso (lb) + 1,99 × abdômen (pol); mul
 abdômen (pol) [confirmado, ALARACT 053/2024 reproduzido por Potter e Friedl 2025]. Um estudo interno com 2.690
 soldados achou 35% de resultados errados no método antigo [confirmado no site do Exército].
 
-**O Boora continua com a Marinha** até um profissional assinar a troca (DEC-066, Q-138). A equação do Exército não
+**O Toada continua com a Marinha** até um profissional assinar a troca (DEC-066, Q-138). A equação do Exército não
 aceita "prefiro não dizer" sem uma regra nova.
 
 ## Os limites fixos por cima
@@ -135,11 +135,11 @@ Nada na fórmula. As dobras uma a uma estão em [dobras.md](dobras.md).
 
 ## Para o revisor
 
-1. **Cintura das mulheres:** a Marinha usa a parte mais fina; o Boora mede no ponto médio (DEC-066). Decida: (a) usar
+1. **Cintura das mulheres:** a Marinha usa a parte mais fina; o Toada mede no ponto médio (DEC-066). Decida: (a) usar
    o ponto médio e aceitar a diferença (anotada no "Por que este número"); ou (b) pedir uma medida própria na parte
    mais fina só para a fórmula. A diferença entre os dois pontos não foi medida [não confirmado].
 2. A faixa de **±4 pontos** é proposta, tirada do erro padrão. Confirme ou ajuste (por exemplo, ±3,5 para homens e ±4
    para mulheres).
 3. "Prefiro não dizer" pela média das duas fórmulas: confirme, ou diga que não estima nesse caso.
 4. A troca para a equação do Exército (Q-138): ela foi feita com soldados (1.904, DEXA). Diga se assina para o
-   público do Boora.
+   público do Toada.

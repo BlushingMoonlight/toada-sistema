@@ -111,7 +111,7 @@ Quanto: **"comece com 300 a 500 mg de sódio por hora"**, como estimativa (`cien
 [secundário]: por isso o número fica no começo da faixa.
 
 - O `sodio_dia` estimado pode **reforçar** ("comeu pouco sal ontem"), nunca criar a sugestão sozinho.
-- **Fora do treino**, o Boora segue a OMS: menos de **2 g de sódio por dia** (5 g de sal) [confirmado], e não
+- **Fora do treino**, o Toada segue a OMS: menos de **2 g de sódio por dia** (5 g de sal) [confirmado], e não
   incentiva sal. O sódio dos industrializados aparece só pela lupa, com o aviso de que o sal de casa não entra
   (DEC-064).
 

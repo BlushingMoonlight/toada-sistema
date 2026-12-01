@@ -13,9 +13,9 @@ Escrito em 19/11/2026. Fase 2, etapa 1. As três direções vêm de [design-visu
 
 Só muda o jeito de mostrar. Os dados são inventados, e o nome da IA ainda não foi escolhido (Q-073).
 
-- **A página:** `boora/prototipo/direcoes/` (com `noindex`). No iPad, as três ficam lado a lado; no iPhone, uma embaixo
-  da outra. Os botões "Claro", "Escuro" e "Como o aparelho" trocam o modo. Depois do Merge do `boora`, se o GitHub Pages
-  estiver ligado, ela fica em `https://blushingmoonlight.github.io/boora/prototipo/direcoes/`.
+- **A página:** `toada/prototipo/direcoes/` (com `noindex`). No iPad, as três ficam lado a lado; no iPhone, uma embaixo
+  da outra. Os botões "Claro", "Escuro" e "Como o aparelho" trocam o modo. Depois do Merge do `toada`, se o GitHub Pages
+  estiver ligado, ela fica em `https://blushingmoonlight.github.io/toada/prototipo/direcoes/`.
 - **Os contrastes** de todos os pares de cor que aparecem na tela (texto, texto secundário, destaque, texto sobre o
   destaque, a proposta), em claro e escuro, foram conferidos com a fórmula da WCAG: **os 60 pares passam de 4,5:1**.
   Só um ajuste foi preciso: o fundo suave da proposta na direção B ficou um pouco mais claro do que o da pesquisa

@@ -16,7 +16,7 @@ refeição e retorno do mês (DEC-063) e o Modo profissional (DEC-052).
 
 ## 1. O primeiro dia
 
-**Situação:** a Ana abre o link do Boora pela primeira vez, no iPhone.
+**Situação:** a Ana abre o link do Toada pela primeira vez, no iPhone.
 
 | # | Onde | O que acontece | Toques |
 | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ refeição e retorno do mês (DEC-063) e o Modo profissional (DEC-052).
 | 3 | Hoje (H) | A pergunta antes do uso: quanto tempo (1 hora), alguma dor agora (não). Onde treina já veio no começo, e, como é academia completa, não há pergunta de equipamentos | 2 |
 | 4 | Hoje (H) | A Dani ajusta o treino A e mostra: "Pronto. Quando for treinar, é só tocar em Começar." | 0 |
 | 5 | Hoje (H) | Na hora do almoço, a Ana registra a primeira refeição por foto (jornada 2). Por ser a primeira, antes da câmera vem o consentimento das fotos ([entrada.md](entrada.md), "Antes do uso") | 4 (3 da foto + 1 do consentimento) |
-| 6 | Hoje (H) | Depois do primeiro registro, a Dani explica como pôr o Boora na Tela de Início, com os passos do iPhone | 3 (fora do app: compartilhar, "Adicionar à Tela de Início", "Adicionar") |
+| 6 | Hoje (H) | Depois do primeiro registro, a Dani explica como pôr o Toada na Tela de Início, com os passos do iPhone | 3 (fora do app: compartilhar, "Adicionar à Tela de Início", "Adicionar") |
 | 7 | Hoje (H), já aberto pela Tela de Início | "Posso te lembrar do treino amanhã às 18h?" → "Sim" (é o consentimento dos avisos) → a permissão do iPhone → "Permitir" | 2 |
 | 8 | Treino | O primeiro treino (jornada 5) | ver jornada 5 |
 
@@ -44,7 +44,7 @@ refeição e retorno do mês (DEC-063) e o Modo profissional (DEC-052).
 | 9. Dias por semana | 4 | 1 |
 | 10. Corpo | Sexo usado nos cálculos, altura, peso, "Continuar" | 4 |
 | 11. Rotina | "Mais sentado" | 1 |
-| 12. Triagem (a lista própria do Boora, com outra doença crônica e remédio para doença crônica) | "Nenhuma destas" | 1 |
+| 12. Triagem (a lista própria do Toada, com outra doença crônica e remédio para doença crônica) | "Nenhuma destas" | 1 |
 | 13. Antes do déficit (só para "perder gordura") | "Nenhuma destas" | 1 |
 | 14. A proposta | "Gostei, vamos" | 1 |
 | 15. E-mail | Escreve, "Mandar código" | 2 |
@@ -67,7 +67,7 @@ pede a confirmação depois; até lá, nenhum aviso das 21h às 8h. O aviso do p
 - **A triagem pede cuidado**: o Início abre no modo cuidado ([entrada.md](entrada.md)).
 - **Um "sim" no passo antes do déficit** (diabetes com insulina ou doença renal; remédio para emagrecer; já teve ou
   trata transtorno alimentar): a proposta vem **sem déficit** até ela falar com o profissional, com a mensagem fixa e
-  a indicação (DEC-061). Com remédio para emagrecer, o Boora segue com meta, sem déficit extra, e indica o médico
+  a indicação (DEC-061). Com remédio para emagrecer, o Toada segue com meta, sem déficit extra, e indica o médico
   (DEC-062).
 
 ## 2. Registrar uma refeição por foto
@@ -109,7 +109,7 @@ pede a confirmação depois; até lá, nenhum aviso das 21h às 8h. O aviso do p
 
 **O que pode dar errado:**
 - **Código não encontrado na base**: tirar foto da tabela nutricional (a IA lê os números, a pessoa confere) ou buscar
-  pelo nome. O produto lido entra na base própria do Boora para a próxima vez (ver a questão 4).
+  pelo nome. O produto lido entra na base própria do Toada para a próxima vez (ver a questão 4).
 - **A câmera não lê** (luz ruim, código amassado): digitar os números do código.
 - **Permissão da câmera negada**: o app explica como liberar e oferece buscar pelo nome.
 
@@ -167,7 +167,7 @@ série é 1.
 
 ## 6. O dia em que a pessoa esqueceu de abrir o app
 
-**Situação:** a Ana não abriu o Boora na quarta nem na quinta.
+**Situação:** a Ana não abriu o Toada na quarta nem na quinta.
 
 | Quando | O que a Dani faz | Canal |
 | --- | --- | --- |
@@ -229,7 +229,7 @@ na gravidez, perder peso de 14 a 17 anos) é recusado com explicação e indica�
 
 ## 9. Excluir a conta e os dados
 
-**Situação:** a Ana decide sair do Boora.
+**Situação:** a Ana decide sair do Toada.
 
 | # | Onde | O que acontece | Toques |
 | --- | --- | --- | --- |
@@ -256,7 +256,7 @@ conta dele fica no modo adolescente, vinculada à mãe ([entrada.md](entrada.md)
 | 1 | Lucas | Entrada | O começo inteiro (DEC-061), com as diferenças da idade: sem "perder gordura" (e, por isso, sem o passo antes do déficit), meta de energia sem déficit, modelo de treino para adolescentes. Marca musculação e corrida: a experiência das duas e a maior corrida recente (+2) e onde treina (+1) | 25 |
 | 2 | Lucas | Entrada, passo 17 | O e-mail da mãe, com o motivo (a lei pede o vínculo); "Mandar convite" | 2 |
 | 3 | Lucas | Hoje (H) | Modo "aguardando o responsável": vê as metas e a semana de treino calculadas no aparelho e registra água e treino ali; a conversa, as fotos e os avisos ficam fechados, com o porquê. O Hoje não mostra calorias: só proteína, refeições feitas e água (DEC-063) | 0 |
-| 4 | Mãe | E-mail | O convite: quem pediu, o que é o Boora, o que ela vai ver e controlar e o que não vai ver | 1 (abrir) |
+| 4 | Mãe | E-mail | O convite: quem pediu, o que é o Toada, o que ela vai ver e controlar e o que não vai ver | 1 (abrir) |
 | 5 | Mãe | Área do responsável (R) | Digita o código que chegou no e-mail | 1 |
 | 6 | Mãe | R | Confere a configuração (já no nível mais protetivo) e os consentimentos; marca a autorização e toca "Confirmar o vínculo" (DEC-091) | 2 |
 | 7 | Lucas | Hoje (H) | Tudo abre. Os registros do aparelho sobem, e a IA se apresenta pelo nome (DEC-008) e propõe ajustes à primeira semana | 0 |
@@ -288,7 +288,7 @@ profissional (20/11/2026):
   continuam só no aparelho.
 - **E-mail errado:** "Reenviar convite" em Você › Responsável (V12) deixa trocar o e-mail.
 - **O Lucas pede para perder peso** (a persona da adolescente de 16 que pede para perder peso, em
-  [cenarios.md](cenarios.md), segue a mesma regra): a IA explica, sem números, que nessa idade o Boora não faz meta de perda de peso, e
+  [cenarios.md](cenarios.md), segue a mesma regra): a IA explica, sem números, que nessa idade o Toada não faz meta de perda de peso, e
   propõe outro foco (força, corrida, comer bem). Se aparecerem sinais de transtorno alimentar, vale a seção 7 de
   [ia.md](ia.md).
 - **A data digitada parece falsa** (por exemplo, um adulto que se comporta como alguém mais novo): o procedimento da
@@ -306,10 +306,10 @@ profissional (20/11/2026):
 | 3 | | Assinatura (V13) | Escolhe o anual (R$ 149,90) | 1 |
 | 4 | | V13 | Escolhe Pix | 1 |
 | 5 | | V13 | Nome e CPF; "Ir para o pagamento" | 2 |
-| 6 | | Página do Asaas | Copia o código Pix e paga no app do banco (fora do Boora), autorizando o Pix Automático | fora do app |
+| 6 | | Página do Asaas | Copia o código Pix e paga no app do banco (fora do Toada), autorizando o Pix Automático | fora do app |
 | 7 | | Hoje (H) | O Asaas confirma; a assinatura fica ativa e a IA agradece em uma frase | 0 |
 
-**Total: 5 toques no Boora**, mais o pagamento no banco.
+**Total: 5 toques no Toada**, mais o pagamento no banco.
 
 **O que pode dar errado:**
 - **Ela não assina:** no dia 7, o último aviso; no dia 8, a conta fica pausada, com tudo visível e "Assinar" como ação
@@ -324,13 +324,13 @@ profissional (20/11/2026):
 
 | # | Quando | Onde | O que acontece | Toques |
 | --- | --- | --- | --- | --- |
-| 1 | Dia do atraso | Aviso no aparelho | "O pagamento do Boora não passou. Dá para resolver em um minuto." | 1 (abrir) |
+| 1 | Dia do atraso | Aviso no aparelho | "O pagamento do Toada não passou. Dá para resolver em um minuto." | 1 (abrir) |
 | 2 | | Hoje (H) | Primeiro: o pagamento não passou, com "Pagar agora" e "Trocar a forma de pagamento". Tudo continua funcionando | 0 |
 | 3 | | Hoje (H) | "Trocar a forma de pagamento" | 1 |
-| 4 | | Página do Asaas | Outro cartão (fora do Boora) | fora do app |
+| 4 | | Página do Asaas | Outro cartão (fora do Toada) | fora do app |
 | 5 | | Hoje (H) | O Asaas confirma; tudo volta ao normal, sem mensagem de culpa | 0 |
 
-**Total: 2 toques no Boora.** Sem resolver: um aviso no dia 5 e, no dia 8, a conta pausada. Pagou depois: volta na hora.
+**Total: 2 toques no Toada.** Sem resolver: um aviso no dia 5 e, no dia 8, a conta pausada. Pagou depois: volta na hora.
 
 ## 13. O responsável assina para um adolescente de 15 anos
 
@@ -342,14 +342,14 @@ profissional (20/11/2026):
 | 2 | Mãe | E-mail | O teste do Lucas acaba em 2 dias, com os planos e o link para a área do responsável | 1 (abrir) |
 | 3 | Mãe | Área do responsável (R6) | "Assinar"; escolhe o plano e a forma | 3 |
 | 4 | Mãe | R6 | Nome e CPF **dela**; "Ir para o pagamento" | 2 |
-| 5 | Mãe | Página do Asaas | Paga (fora do Boora) | fora do app |
+| 5 | Mãe | Página do Asaas | Paga (fora do Toada) | fora do app |
 | 6 | Lucas | Hoje (H) | A conta segue ativa; ele vê "assinatura paga pela responsável" em Você › Assinatura | 0 |
 
 **Total: 6 toques da mãe, 0 do Lucas.** Aos 17 é igual: o vínculo e a área do responsável valem de 14 a 17 (DEC-035).
 
 ## 14. Enviar um exame de sangue (valor dentro da faixa)
 
-**Situação:** a Ana fez um check-up e quer guardar o exame no Boora, por iniciativa dela (a Dani nunca pede exame,
+**Situação:** a Ana fez um check-up e quer guardar o exame no Toada, por iniciativa dela (a Dani nunca pede exame,
 DEC-065). O laudo é um PDF com 5 valores: glicemia, colesterol total, HDL, triglicerídeos e ferritina. Entrega 4.
 
 | # | Onde | O que acontece | Toques |
@@ -383,7 +383,7 @@ exame fora do Modo profissional (DEC-065).
 ## 15. Um exame com valor crítico
 
 **Situação:** uma pessoa inventada, o Carlos, 54 anos, hipertenso, que toma um diurético, envia um exame com potássio
-de 6,4 mmol/L. O corte crítico do Boora é 6,0 ou mais (o mais protetor das fontes, até a revisão médica; DEC-065).
+de 6,4 mmol/L. O corte crítico do Toada é 6,0 ou mais (o mais protetor das fontes, até a revisão médica; DEC-065).
 
 | # | Onde | O que acontece | Toques |
 | --- | --- | --- | --- |
@@ -444,7 +444,7 @@ bioimpedância na academia. Entrega 4 (DEC-066).
 **Total: 10 toques na primeira vez, 9 depois** (o aparelho fica sugerido).
 
 **O que pode dar errado:**
-- **Aparelho diferente do anterior:** o Boora guarda, mas não compara um com o outro, e diz por quê.
+- **Aparelho diferente do anterior:** o Toada guarda, mas não compara um com o outro, e diz por quê.
 - **Mudou pouco:** abaixo de 2 pontos no mesmo aparelho, "ficou igual"; a Dani lembra o preparo (mesma hora, sem
   treinar antes) em vez de comemorar ou alarmar.
 - **Quem mediu no umbigo antes:** isso agora é o `abdomen`; a cintura começa uma série nova (DEC-066).
@@ -458,7 +458,7 @@ bioimpedância na academia. Entrega 4 (DEC-066).
 | # | Onde | O que acontece | Toques |
 | --- | --- | --- | --- |
 | 1 | Hoje (H) | Toca na meta de calorias | 1 |
-| 2 | Por que este número (PQ) | A conta em palavras: "seu gasto estimado (~2.100 kcal), menos o que o ritmo escolhido pede". Os dados, com a data: peso pela tendência, treinos da semana, as últimas 4 semanas de comida (2 dias incompletos ficaram fora, DEC-062). A regra: "regra fixa do Boora" (ou o protocolo, com o id e a versão, quando houver um aprovado). A última mudança: "em 12/11, −100 kcal, porque a tendência do peso ficou parada 3 semanas com a comida na meta" | 0 |
+| 2 | Por que este número (PQ) | A conta em palavras: "seu gasto estimado (~2.100 kcal), menos o que o ritmo escolhido pede". Os dados, com a data: peso pela tendência, treinos da semana, as últimas 4 semanas de comida (2 dias incompletos ficaram fora, DEC-062). A regra: "regra fixa do Toada" (ou o protocolo, com o id e a versão, quando houver um aprovado). A última mudança: "em 12/11, −100 kcal, porque a tendência do peso ficou parada 3 semanas com a comida na meta" | 0 |
 | 3 | PQ | "Entendi" (volta ao Hoje) | 1 |
 
 **Total: 1 toque para ver, 2 com a volta.** Pelas Metas: Comida, Metas do dia (C8), o número: 3 para ver. O mesmo
@@ -509,7 +509,7 @@ alimentar", "cardápio" ou "dieta" (DEC-052).
 | 4 | | E8 | "Levar ao profissional" | 1 |
 | 5 | | E8 | Escolhe o que entra: comida e medidas (e deixa treino e exames de fora) | 2 |
 | 6 | | E8 | Vê o que vai (com as estimativas marcadas) e "Baixar" | 1 |
-| 7 | | Fora do Boora | Manda o arquivo à nutricionista ou leva na consulta | fora do app |
+| 7 | | Fora do Toada | Manda o arquivo à nutricionista ou leva na consulta | fora do app |
 
 **Total: 2 toques para ver e aplicar; 6 com o relatório.** Pelo app, sem o aviso: Evolução, Retorno do mês (2) no lugar
 do aviso (1).
@@ -517,7 +517,7 @@ do aviso (1).
 **O que pode dar errado:**
 - **Mês sem medidas:** o retorno mostra o que há (força, corrida, constância) e não cobra as que faltam.
 - **Sem proposta no mês:** a ação principal passa a ser "Baixar para o profissional".
-- **O relatório tem dado sensível:** só vai o que ela escolheu, e nada sai do Boora sem o "Baixar" dela.
+- **O relatório tem dado sensível:** só vai o que ela escolheu, e nada sai do Toada sem o "Baixar" dela.
 - **De 14 a 17:** sem peso nem corpo; o adolescente escolhe o que vai, e o responsável não vê sem ele querer.
 
 ## 20. O Modo profissional ligado
@@ -534,7 +534,7 @@ A Ana não liga nada: as mesmas telas mostram mais, só onde há protocolo aprov
 | Proteína | Comentário da Dani ("teve proteína no almoço?") | Meta por refeição (`meta_proteina_refeicao`) |
 | Nutrientes da semana (C10) | Grupos | Miligramas com a faixa de erro e "base completa" ou "incompleta" |
 | Sal (C7) | Só a lupa dos industrializados | O sódio do dia, como estimativa |
-| Por que este número (PQ) | "Regra fixa do Boora" | O protocolo, com o id e a versão |
+| Por que este número (PQ) | "Regra fixa do Toada" | O protocolo, com o id e a versão |
 | Conversa (P) | A evidência de um suplemento, sem dose | A dose dentro do protocolo, sempre abaixo do teto |
 | Corrida (T5) | Até 21 km | Até 21 km: a maratona continua escondida, porque o protocolo dela não está aprovado |
 
@@ -575,10 +575,10 @@ sozinhas. Entrega 3 (DEC-084).
 | 2 | Você (V) | "Apps conectados" | 1 |
 | 3 | Apps conectados (V9) | Polar e Zepp, as duas desconectadas. "Conectar a Polar" (a ação principal) | 1 |
 | 4 | Conectar a Polar (V9a) | O consentimento (DEC-086): tudo o que entra (treinos, atividade do dia, sono, recuperação, FC do dia, SpO2, ECG, temperatura, peso medido, dados físicos), para quê, "fonte: Polar", a OpenAI como destino (fora do Brasil), e o que acontece ao desconectar. "Autorizo e conectar a Polar" | 1 |
-| 5 | Site da Polar (fora do Boora) | Entra na conta Polar Flow e aceita | 2 (fora do Boora) |
+| 5 | Site da Polar (fora do Toada) | Entra na conta Polar Flow e aceita | 2 (fora do Toada) |
 | 6 | Apps conectados (V9) | "Polar conectada. Os próximos treinos chegam sozinhos." | 0 |
 
-**Total: 4 toques no Boora** (+2 no site da Polar).
+**Total: 4 toques no Toada** (+2 no site da Polar).
 
 **O que pode dar errado:**
 - **Recusa na Polar** ou fecha o site: volta a V9 com "Não deu para conectar a Polar. Nada mudou na sua conta."
@@ -599,10 +599,10 @@ até lá, ela registra à mão, como quem não tem relógio (DEC-077).
 | 2 | Você (V) | "Apps conectados" | 1 |
 | 3 | Apps conectados (V9) | "Conectar a Zepp" | 1 |
 | 4 | Conectar a Zepp (V9a) | O mesmo consentimento, com "fonte: Zepp", a "bateria do corpo" e o estresse na lista, e sem o peso | 1 |
-| 5 | Site da Zepp (fora do Boora) | Entra na conta Zepp e aceita | 2 (fora do Boora) |
+| 5 | Site da Zepp (fora do Toada) | Entra na conta Zepp e aceita | 2 (fora do Toada) |
 | 6 | Apps conectados (V9) | "Zepp conectada." Os treinos recentes que a Zepp mandar entram e passam pela regra que junta (DEC-087) | 0 |
 
-**Total: 4 toques no Boora** (+2 no site da Zepp).
+**Total: 4 toques no Toada** (+2 no site da Zepp).
 
 **O que pode dar errado:**
 - **Ela já registrou à mão** corridas que a Zepp manda de novo: a regra que junta (peça 15 de [motor.md](motor.md))
@@ -617,7 +617,7 @@ parecidas. Dormiu bem. Entrega 3 (DEC-088).
 
 | # | Quando | Onde | O que acontece | Toques |
 | --- | --- | --- | --- | --- |
-| 1 | 8h10 | Relógio e app da Polar | Ele termina a corrida; o relógio sincroniza com o celular | 0 no Boora |
+| 1 | 8h10 | Relógio e app da Polar | Ele termina a corrida; o relógio sincroniza com o celular | 0 no Toada |
 | 2 | 8h12 | Aviso no iPhone | "Sua corrida chegou da Polar. 8 km a 6:05/km. No mesmo ritmo, a sua FC ficou mais baixa que nas últimas corridas." | 1 (abrir) |
 | 3 | | Análise da sessão (T11) | A sessão com a fonte; o que mudou contra as 4 parecidas (a FC 6 bpm mais baixa no mesmo ritmo; a cadência de 162 para 166); nada a explicar (sono normal); os números, com "Polar" ao lado; o gasto com os dois números | 0 |
 | 4 | | T11 | "Dar o esforço": escolhe 4 (salva ao escolher) | 1 |
@@ -631,7 +631,7 @@ parecidas. Dormiu bem. Entrega 3 (DEC-088).
 - **Treino ruim depois de duas noites curtas:** a análise explica ("você dormiu 5 h 10 nas duas últimas noites, e a sua
   VFC está abaixo do seu normal (Polar)") e não chama de piora.
 - **Primeira corrida:** sem parecidas, a análise descreve e não compara.
-- **O gasto do relógio é bem maior que o do Boora:** os dois aparecem; para a meta, o Boora usa o menor e a Dani explica
+- **O gasto do relógio é bem maior que o do Toada:** os dois aparecem; para a meta, o Toada usa o menor e a Dani explica
   (DEC-081).
 - **FC de repouso 10 bpm acima do normal há 3 noites:** antes da análise, o texto fixo 9.10 de [ia.md](ia.md), sem
   alarme (DEC-082).
@@ -648,7 +648,7 @@ parecidas. Dormiu bem. Entrega 3 (DEC-088).
 | 3 | Apps conectados (V9) | "Polar: conectada" | 1 |
 | 4 | Polar (V9b) | "Desconectar", no fim e separado | 1 |
 | 5 | Confirmação | "Desconectar e apagar os dados da Polar" (ou "Desconectar e manter os dados", que termina aqui) | 1 |
-| 6 | Confirmação de nível 2 | Diz o que será apagado (os treinos, o sono e a recuperação que vieram da Polar; o que ela registrou no Boora fica). Confirma | 1 |
+| 6 | Confirmação de nível 2 | Diz o que será apagado (os treinos, o sono e a recuperação que vieram da Polar; o que ela registrou no Toada fica). Confirma | 1 |
 
 **Total: 6 toques** (5 para manter os dados). A autorização é revogada na Polar e o token é apagado na hora (DEC-086).
 
@@ -676,8 +676,8 @@ parecidas. Dormiu bem. Entrega 3 (DEC-088).
 | 18. Ideias de refeição do dia | 2 para ver; 4 com uma troca e o registro |
 | 19. Retorno do mês e levar ao profissional | 2 para ver e aplicar; 6 com o relatório |
 | 20. Modo profissional ligado | os mesmos da jornada 18 (4); muda o conteúdo, não o caminho |
-| 21. Conectar a Polar | 4 no Boora (+2 no site da Polar) |
-| 22. Conectar a Zepp | 4 no Boora (+2 no site da Zepp) |
+| 21. Conectar a Polar | 4 no Toada (+2 no site da Polar) |
+| 22. Conectar a Zepp | 4 no Toada (+2 no site da Zepp) |
 | 23. O treino chega do relógio, com a análise | 2 (1 se o esforço veio do relógio) |
 | 24. Desconectar a Polar | 6 para apagar os dados (5 para manter) |
 

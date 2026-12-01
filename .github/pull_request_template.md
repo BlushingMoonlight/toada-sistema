@@ -30,4 +30,4 @@
 
 - [ ] Nenhum token, senha ou dado de usuário no PR.
 - [ ] Decisões novas em `docs/decisoes.md` (DEC-NNN), ou não houve decisão nova.
-- [ ] Se mexe também no `boora` (público): a ordem do Merge está escrita aqui.
+- [ ] Se mexe também no `toada` (público): a ordem do Merge está escrita aqui.

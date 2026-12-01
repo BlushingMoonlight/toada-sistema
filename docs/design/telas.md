@@ -1,14 +1,16 @@
 # As telas do protótipo
 
-Escrito em 19/11/2026; seção 3 em 20/11/2026; seções 4, 5, 6 e 7 e o fechamento (etapa 10) em 21/11/2026. Fase 2, etapa 4. As telas do Boora em HTML estático, navegáveis entre si, no `boora`
+Escrito em 19/11/2026; seção 3 em 20/11/2026; seções 4, 5, 6 e 7 e o fechamento (etapa 10) em 21/11/2026. Fase 2, etapa 4. As telas do Toada em HTML estático, navegáveis entre si, no `toada`
 (`prototipo/`, com `noindex`), com dados inventados: a Ana (32 anos, quer perder gordura, musculação e corrida) e o
 Lucas (15 anos, quer ganhar massa e correr melhor) com a mãe, a responsável. O fluxo é o de `docs/fluxo/`; os textos são
 os de [voz.md](voz.md); o visual é o de [sistema.md](sistema.md).
 
 - **Por onde começar:** `prototipo/index.html`, o mapa, com o link de cada tela e de cada estado.
+- **O nome Toada (DEC-102):** as capturas das 55 telas onde o nome ou o logo aparecem foram refeitas em 01/12/2026,
+  com a marca nova.
 - **Capturas:** cada tela em 390 px (iPhone) e 820 px (iPad), em claro e escuro, em `capturas/<seção>/`. Telas mais
   longas que o aparelho aparecem inteiras, com a ação fixa no fim.
-- **Uma seção por PR**, sempre em par (`boora` e `boora-sistema`), na ordem da etapa 4.
+- **Uma seção por PR**, sempre em par (`toada` e `toada-sistema`), na ordem da etapa 4.
 
 | Seção | Telas | Situação |
 | --- | --- | --- |
@@ -215,7 +217,7 @@ A ação principal muda com o momento: "Começar o treino" perto do treino, "Reg
 - **De 14 a 17** (DEC-063): o Hoje e a conversa do Lucas não têm calorias: proteína, refeições feitas e água.
 - **Gestação** com o Modo profissional desligado (DEC-054): o que comeu e a proteína, sem meta de calorias.
 - **Cada número do Hoje abre o PQ** com 1 toque: a conta em palavras, os dados com a data, a regra (o protocolo com a
-  versão, ou "regra fixa do Boora") e a última mudança.
+  versão, ou "regra fixa do Toada") e a última mudança.
 
 **Toques do Início, conferidos com arvore.md e jornadas.md:**
 
@@ -414,8 +416,8 @@ treino de hoje", e "Registrar atividade" em dia sem plano.
 - **"Senti dor"** pergunta onde e como; na articulação, o texto fixo 7.3 de [voz.md](voz.md), que tira a região dos
   próximos treinos. Dor no peito leva à mensagem 7.1 (DEC-071).
 - **Corrida e bike:** a intensidade pela fala e pelo esforço (DEC-059), cada uma abrindo o PQ; o preparo do dia; e,
-  sempre, que o Boora não grava o percurso.
-- **A Polar:** todo número que veio dela leva "· Polar" (DEC-085); a passada diz "calculada pelo Boora"; o gasto
+  sempre, que o Toada não grava o percurso.
+- **A Polar:** todo número que veio dela leva "· Polar" (DEC-085); a passada diz "calculada pelo Toada"; o gasto
   mostra os dois números, com a regra no PQ (DEC-081); escolher o esforço já salva, por isso a análise sem esforço não
   tem botão principal fixo.
 - **De 14 a 17:** sem carga máxima, sem falha, técnica antes de carga, longão +5% e nenhuma caloria na análise.
@@ -438,7 +440,7 @@ treino de hoje", e "Registrar atividade" em dia sem plano.
 
 **Limites do protótipo:** os botões de menos e mais e o cronômetro não mudam os números. O Hoje do Diego, que abre a
 análise com 1 toque, está na seção 2 (`hoje/index-polar.html`). Os números do Diego saem dos dados brutos do cenário 16
-(10 km em 59 min, cadência 166, 74 kg), calculados pelo gerador: ritmo 5:54/km, passada 1,02 m, 604 kcal pelo Boora
+(10 km em 59 min, cadência 166, 74 kg), calculados pelo gerador: ritmo 5:54/km, passada 1,02 m, 604 kcal pelo Toada
 (MET líquido 8,3), 720 pela Polar e 662 combinados.
 
 ### T. Treino da semana
@@ -491,7 +493,7 @@ análise com 1 toque, está na seção 2 (`hoje/index-polar.html`). Os números 
 
 ### T7. Histórico, T8. Exercício, T9. Plano e T10. Ciclo
 
-- **Histórico da Ana (fonte: Boora)** (`historico.html`; sem botão principal (escolher o esforço já salva)): [390 claro](capturas/treino/historico-390-claro.png) · [escuro](capturas/treino/historico-390-escuro.png) · [820 claro](capturas/treino/historico-820-claro.png) · [escuro](capturas/treino/historico-820-escuro.png)
+- **Histórico da Ana (fonte: Toada)** (`historico.html`; sem botão principal (escolher o esforço já salva)): [390 claro](capturas/treino/historico-390-claro.png) · [escuro](capturas/treino/historico-390-escuro.png) · [820 claro](capturas/treino/historico-820-claro.png) · [escuro](capturas/treino/historico-820-escuro.png)
 - **Histórico do Diego, com a fonte de cada treino** (`historico-polar.html`; sem botão principal (escolher o esforço já salva)): [390 claro](capturas/treino/historico-polar-390-claro.png) · [escuro](capturas/treino/historico-polar-390-escuro.png) · [820 claro](capturas/treino/historico-polar-820-claro.png) · [escuro](capturas/treino/historico-polar-820-escuro.png)
 - **Um treino do histórico** (`historico-sessao.html`; ação principal "Falar com a Dani"): [390 claro](capturas/treino/historico-sessao-390-claro.png) · [escuro](capturas/treino/historico-sessao-390-escuro.png) · [820 claro](capturas/treino/historico-sessao-820-claro.png) · [escuro](capturas/treino/historico-sessao-820-escuro.png)
 - **Exercício: o movimento, a região que carrega, as cargas e o recorde** (`exercicio.html`; ação principal "Ver como fazer"): [390 claro](capturas/treino/exercicio-390-claro.png) · [escuro](capturas/treino/exercicio-390-escuro.png) · [820 claro](capturas/treino/exercicio-820-claro.png) · [escuro](capturas/treino/exercicio-820-escuro.png)
@@ -541,7 +543,7 @@ marcos; os atalhos para Medidas, Exames e Testes. A ação principal é "Registr
   9.2 de [ia.md](../fluxo/ia.md), com "Ligar para o 192" e "Já tive atendimento"; fora da faixa sem ser crítico, só
   indica o profissional. Nunca "você tem", nunca sugestão por causa do exame.
 - **Com a Polar:** cada número tem a fonte; a FC no mesmo ritmo, a cadência e a passada pelas sessões parecidas; a
-  VFC contra o normal da pessoa e o sono como recuperação; a carga do Boora é a que vale.
+  VFC contra o normal da pessoa e o sono como recuperação; a carga do Toada é a que vale.
 - **De 14 a 17:** sem peso, sem gordura, sem medidas do corpo (só a altura), sem testes; o exame é enviado pelo
   responsável e o texto indica o pediatra ou o hebiatra (DEC-069).
 - **Palavras:** o guia de medidas fala de abdômen e glúteos; "barriga" é bloqueada pelo verificador.
@@ -673,7 +675,7 @@ conta. Cada linha mostra o estado ("Teste: dia 5 de 7", "12 lembranças"). É um
   de nível 2.
 - **Cancelar sem insistir:** a tela diz o que acontece (vale até o fim do período pago, 90 dias de dados, devolução nos
   7 dias), tem uma pergunta opcional e nenhuma oferta para ficar (assinatura.md).
-- **Pagamento:** o CPF e o cartão vão direto ao Asaas; o Boora não guarda nenhum dos dois.
+- **Pagamento:** o CPF e o cartão vão direto ao Asaas; o Toada não guarda nenhum dos dois.
 - **O consentimento do relógio:** o texto de [voz.md](voz.md), 6.10, sem a frase sobre treinar os modelos da OpenAI,
   que espera a conferência da Q-170.
 - **Palavras:** a confirmação de um objetivo novo se chama "Confirmar a mudança"; "antes e depois" é bloqueado pelo
@@ -696,7 +698,7 @@ conta. Cada linha mostra o estado ("Teste: dia 5 de 7", "12 lembranças"). É um
 | Os exames do Lucas (R7) | 2 da área; enviar 2 valores: +6 | arvore.md (R7) |
 
 **Limites do protótipo:** o pagamento (a página do Asaas), o site da Polar e o e-mail do pedido de exclusão ficam fora
-do Boora e não foram desenhados. "Retirar" uma permissão mostra o caso das fotos.
+do Toada e não foram desenhados. "Retirar" uma permissão mostra o caso das fotos.
 
 ### V. Você
 
@@ -943,7 +945,7 @@ principal por "Reativar o acesso".
 
 A etapa 10 conferiu o protótipo inteiro contra os documentos com um script que fica no repositório,
 [`scripts/conferir_fase2.mjs`](../../scripts/conferir_fase2.mjs), e roda no GitHub em todo PR (Action "Conferir a Fase
-2", com o `boora` do branch de mesmo nome). Cada tela declara o seu código da árvore (`<html data-tela="C7"
+2", com o `toada` do branch de mesmo nome). Cada tela declara o seu código da árvore (`<html data-tela="C7"
 data-estado="normal">`). O que ele confere, e o resultado:
 
 | Conferência | O que olha | Resultado |
@@ -1022,7 +1024,7 @@ As telas que mudaram de conteúdo têm as capturas refeitas nas suas seções (a
 Cada tela do protótipo declara o dia em que se passa (`<html data-hoje="AAAA-MM-DD">`), e o mapa mostra esse dia no
 começo de cada seção. O `verificar_design.mjs` bloqueia uma tela sem o seu "hoje" e uma data de registro depois dele;
 um plano futuro (a próxima semana leve, a troca do treino) leva `data-futuro` e fica liberado. Datas de outro ano
-mostram o ano ("Quarta, 12 de novembro de 2025"), pelo `boora.js` e pela regra de [voz.md](voz.md). Hoje, todas as
+mostram o ano ("Quarta, 12 de novembro de 2025"), pelo `toada.js` e pela regra de [voz.md](voz.md). Hoje, todas as
 seções se passam em quinta, 19/11/2026.
 
 ## Pendências para fechar a Fase 2

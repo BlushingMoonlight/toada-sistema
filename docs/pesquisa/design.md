@@ -5,7 +5,7 @@ Consultado em 19/11/2026
 ## Resumo
 
 - Os melhores apps entregam valor antes de pedir muito: Fitbod mostra o primeiro treino pronto; Strava leva direto ao "Gravar".
-- Questionários longos (Noom, Cal AI) existem para vender assinatura. O Boora não precisa disso.
+- Questionários longos (Noom, Cal AI) existem para vender assinatura. O Toada não precisa disso.
 - Registro de comida rápido = foto ou texto + correção fácil por ingrediente. A IA erra porções; a correção é parte do design.
 - Peso diário assusta. O padrão bom é mostrar a **tendência** (média suavizada) em destaque e o peso do dia em segundo plano.
 - Coach com IA funciona melhor como chat + cartões com ação confirmável e um "por quê" visível (MacroFactor, WHOOP, Oura).
@@ -51,7 +51,7 @@ Consultado em 19/11/2026
 
 ### Opinião
 
-- Para o Boora: 4–6 perguntas no máximo antes do primeiro valor (objetivo, nível, onde treina, dias livres, peso).
+- Para o Toada: 4–6 perguntas no máximo antes do primeiro valor (objetivo, nível, onde treina, dias livres, peso).
 - Entregar algo concreto na primeira sessão: "seu treino de hoje" e "sua meta de água hoje".
 - O resto se pergunta depois, na conversa, quando for útil ("quer que eu considere sua corrida de sábado?").
 - Dizer claramente que o personal "ainda está aprendendo" nas primeiras 2 semanas, como Oura e MacroFactor fazem.

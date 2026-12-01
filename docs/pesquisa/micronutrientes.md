@@ -1,4 +1,4 @@
-# Boora: micronutrientes (vitaminas e minerais)
+# Toada: micronutrientes (vitaminas e minerais)
 
 Consultado em 19/11/2026.
 
@@ -38,16 +38,16 @@ compilado da ANVISA), TACO 4ª ed. (PDF do NEPA), POF 2017-2018 (livro do IBGE) 
 foto (fora da prioridade desta rodada); ferritina e inflamação, remédios e B12 (conhecimento prévio); erro da foto por
 micronutriente (não há estudo).
 
-Aviso: o Boora não é nutricionista nem médico. Este documento junta o que se sabe sobre vitaminas e minerais para
+Aviso: o Toada não é nutricionista nem médico. Este documento junta o que se sabe sobre vitaminas e minerais para
 servir de base a protocolos que um nutricionista (CRN) vai revisar e assinar. Nada aqui libera o app a passar dos
 limites fixos de [ciencia.md](ciencia.md) ("Limites que o app nunca ultrapassa") nem das regras de 14 a 17 anos
 (DEC-012). Esses limites ficam **por cima de tudo** o que vem abaixo. De 14 a 17, não há sugestão de sal.
 
-**O que já foi decidido pelo Jean e vale aqui:** micronutrientes entram no Boora, ligados aos exames de sangue (a
+**O que já foi decidido pelo Jean e vale aqui:** micronutrientes entram no Toada, ligados aos exames de sangue (a
 pesquisa `exames-laboratoriais.md` está sendo feita em paralelo); o que a base cobre bem aparece como estimativa; o
 detalhe completo fica no **Modo profissional** (chave geral que só o Jean liga, com protocolo assinado por CRN).
 
-**Sobre as palavras.** "Dieta", "plano alimentar" e "cardápio" só aparecem no Modo profissional. Fora dele, o Boora
+**Sobre as palavras.** "Dieta", "plano alimentar" e "cardápio" só aparecem no Modo profissional. Fora dele, o Toada
 diz "ideias de refeição" e "metas do dia" ([regulacao.md](regulacao.md), seções 3 e 8).
 
 **Como esta pesquisa foi feita.** Cerca de 30 buscas na web, com os resumos das fontes. A leitura direta das páginas
@@ -84,7 +84,7 @@ treino ficam em [ciencia.md](ciencia.md); licenças e custo da foto, em [tecnico
 9. **A ingestão não explica o exame.** Ferritina depende de perda de sangue, inflamação e absorção; a vitamina D
    depende mais do sol que da comida. A estimativa ajuda a conversa, não o diagnóstico.
 10. **Mostrar miligramas fora do Modo profissional é falsa precisão** e pode alimentar controle excessivo. Fora dele, o
-    Boora mostra "dias com fonte de ferro", "porções de frutas e verduras" e os grupos do Guia Alimentar (2014).
+    Toada mostra "dias com fonte de ferro", "porções de frutas e verduras" e os grupos do Guia Alimentar (2014).
 11. **De 14 a 17:** só grupos, sem número, sem meta de mg, sem sal, sem suplemento; tudo com indicação ao pediatra.
 12. **Proposta central:** grupos de alimentos para todos; números com faixa só no Modo profissional; exame alterado
     sempre leva ao médico ou nutricionista, nunca a uma conta do app.
@@ -127,7 +127,7 @@ treino ficam em [ciencia.md](ciencia.md); licenças e custo da foto, em [tecnico
 - Para industrializados, o OFF serve para **sódio** (obrigatório no rótulo) e para fortificados. Não serve para
   vitaminas e minerais em geral.
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 - Cada nutriente de cada alimento guarda a **origem** e se o valor é **medido, emprestado ou ausente**. Ausente nunca
   vira zero. O dia com muitos ausentes não mostra total daquele nutriente.
@@ -161,7 +161,7 @@ treino ficam em [ciencia.md](ciencia.md); licenças e custo da foto, em [tecnico
 - O VDR é um número de **rótulo**, igual para todos. Não serve como meta pessoal (uma mulher de 25 anos precisa de 18
   mg de ferro pela DRI, não de 14).
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 - No código de barras (jornada 3), guardar **sódio sempre** e vitaminas e minerais **só se o rótulo declarar**. Na
   leitura da tabela por foto, a IA lê também as linhas de vitaminas e minerais quando existirem.
@@ -217,12 +217,12 @@ treino ficam em [ciencia.md](ciencia.md); licenças e custo da foto, em [tecnico
 
 ### Opinião
 
-- As DRIs são a melhor base para o Boora: separam idade, sexo e gestação, e o Brasil já as usa na pesquisa. A EFSA
+- As DRIs são a melhor base para o Toada: separam idade, sexo e gestação, e o Brasil já as usa na pesquisa. A EFSA
   serve para conferir.
 - A RDA é feita para grupos. Ficar abaixo dela num dia não é "falta". Ficar abaixo da **EAR** por semanas, com base
   completa, é um sinal para olhar.
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 - A tabela de referências (DRIs por idade, sexo, gestação e vegetariano) fica num lugar só, com fonte e data, e entra
   no protocolo que o CRN assina. Fora do Modo profissional, ela não aparece como número.
@@ -268,7 +268,7 @@ treino ficam em [ciencia.md](ciencia.md); licenças e custo da foto, em [tecnico
 | B12 | Não, salvo "comeu alimento de origem animal?" | Fortificados não se distinguem na foto; a TACO não tem |
 | Sódio | **Não** | O sal de adição e o tempero pronto não aparecem; é a maior parte do sódio de casa |
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 - **Foto não gera número de micronutriente para a pessoa.** Gera só **grupos** ("teve fonte de ferro", "teve
   fruta"). A conferência dos itens (jornada 2) serve para corrigir o grupo, não para pedir gramas.
@@ -308,7 +308,7 @@ treino ficam em [ciencia.md](ciencia.md); licenças e custo da foto, em [tecnico
 
 ### Opinião
 
-- A ordem de importância para o público do Boora: **ferro** (mulheres que menstruam, corredoras, vegetarianas),
+- A ordem de importância para o público do Toada: **ferro** (mulheres que menstruam, corredoras, vegetarianas),
   **cálcio** (quem come pouco leite e derivados; adolescentes), **B12** (veganos e vegetarianos), **sódio** (excesso,
   não falta, para a maioria), **vitamina D** (mais sol e exame que comida). Magnésio, zinco e folato não pedem
   acompanhamento fora do Modo profissional.
@@ -316,7 +316,7 @@ treino ficam em [ciencia.md](ciencia.md); licenças e custo da foto, em [tecnico
   proposto ([nutricao-profissional.md](nutricao-profissional.md), seção 10). Cansaço com poucos dias de fonte de
   ferro reforça esse sinal, sem diagnosticar nada.
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 - Para vegetarianos e veganos (`escolhas_alimentares`), um **texto fixo**, uma vez, revisado pelo CRN: B12 vem de
   fortificado ou suplemento; vale conversar com médico ou nutricionista. Sem dose fora do Modo profissional.
@@ -352,10 +352,10 @@ treino ficam em [ciencia.md](ciencia.md); licenças e custo da foto, em [tecnico
 
 - A inadequação "de pesquisa" de vitamina D (mais de 85%) é muito maior que a falta medida no sangue (cerca de 20%).
   Isso mostra, de novo, que a vitamina D da comida diz pouco: o sol manda.
-- O problema mais comum e mais certo no Brasil é **pouco cálcio e muito sódio**. São também os dois que o Boora
+- O problema mais comum e mais certo no Brasil é **pouco cálcio e muito sódio**. São também os dois que o Toada
   consegue tratar por grupos (leite e derivados; industrializados com lupa).
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 - As ideias de refeição da Dani priorizam o que falta no Brasil: **fontes de cálcio** e **feijão, frutas e verduras**.
 - O alerta de sódio olha os **industrializados registrados** (lupa e rótulo), que é onde o app tem dado.
@@ -386,7 +386,7 @@ treino ficam em [ciencia.md](ciencia.md); licenças e custo da foto, em [tecnico
   metformina e omeprazol baixam B12 [não confirmado]). Um exame baixo com ingestão "boa" é motivo a mais para o médico.
 - O app nunca diz que o exame está baixo "por causa da comida".
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 - Quando a pessoa informa um exame fora da faixa do laboratório, a Dani mostra, lado a lado, os **grupos** das últimas
   4 semanas (por exemplo, "dias com fonte de ferro: 9 de 28"), diz que a comida explica só uma parte e **indica médico
@@ -416,7 +416,7 @@ treino ficam em [ciencia.md](ciencia.md); licenças e custo da foto, em [tecnico
 
 - **Falsa precisão:** "você comeu 11,3 mg de ferro" com erro de 40% ou mais é um número inventado com cara de
   medido. Pior: dá a sensação de "falta" quando o dado da base está vazio (seção 1).
-- **Obsessão:** quem já conta calorias pode passar a contar dez números a mais. O Boora deve diminuir o que a pessoa
+- **Obsessão:** quem já conta calorias pode passar a contar dez números a mais. O Toada deve diminuir o que a pessoa
   precisa olhar, não aumentar.
 - **Grupos são honestos e úteis:** "você teve feijão em 5 dos 7 dias" é quase certo (a foto vê feijão) e leva a uma
   ação simples.
@@ -436,7 +436,7 @@ treino ficam em [ciencia.md](ciencia.md); licenças e custo da foto, em [tecnico
   boa base de ferro").
 - Os grupos não entram na `aderencia` nem no ajuste da semana (não viram cobrança).
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 - Novo dado proposto: `grupos_semana` (dias com fonte de ferro, de cálcio, com feijão; porções de frutas e verduras),
   por cálculo, a partir de `item_refeicao`. Substitui a ideia de `nutrientes_semana`
@@ -453,7 +453,7 @@ ferro 1,8 vez maior [confirmado]; B12 só de fortificado ou suplemento [secundá
 
 **Opinião.** São os grupos com mais necessidade e mais risco de errar. O app deve fazer menos, não mais.
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 - **14 a 17:** só os grupos da seção 8, sem número, sem meta, sem sal, sem suplemento e sem leitura de exame pela
   Dani (exame vai ao pediatra e ao responsável, dentro do vínculo, DEC-035). O responsável não vê os grupos sem o
@@ -467,7 +467,7 @@ ferro 1,8 vez maior [confirmado]; B12 só de fortificado ou suplemento [secundá
 Legenda da coluna "a base cobre bem?": TACO / TBCA / OFF / foto. "Sim", "parcial" ou "não". Cobertura da TACO
 [confirmado] e da TBCA [não confirmado] na seção 1.
 
-| Nutriente | Por que importa para quem treina | Quem tem mais risco | A base cobre bem? (TACO / TBCA / OFF / foto) | O que o Boora mostra fora do Modo profissional | No Modo profissional | Ligação com exame | 14 a 17 |
+| Nutriente | Por que importa para quem treina | Quem tem mais risco | A base cobre bem? (TACO / TBCA / OFF / foto) | O que o Toada mostra fora do Modo profissional | No Modo profissional | Ligação com exame | 14 a 17 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Ferro | Leva oxigênio; falta derruba o rendimento e cansa | Mulheres que menstruam, corredoras, vegetarianos, adolescentes, gestantes | Sim / sim / não (só fortificado) / parcial, como grupo | Dias com fonte de ferro | mg/dia com faixa de erro; RDA por idade, sexo e vegetariano | Ferritina, hemoglobina (ligação fraca) | Só dias com fonte; exame vai ao pediatra |
 | Cálcio | Osso; fratura por estresse e REDs | Quem come pouco laticínio, veganos, adolescentes, mulheres com ciclo ausente | Sim / sim / parcial (fortificado) / parcial, como grupo | Dias com fonte de cálcio | mg/dia com faixa; RDA | Não há exame de ingestão; cálcio no sangue não mostra a ingestão | Só dias com fonte |
@@ -482,7 +482,7 @@ Legenda da coluna "a base cobre bem?": TACO / TBCA / OFF / foto. "Sim", "parcial
 
 ## Do consultório para o app
 
-| O profissional faz | O Boora pode fazer sozinho, por regra fixa | Precisa do profissional (Modo profissional, CRN) |
+| O profissional faz | O Toada pode fazer sozinho, por regra fixa | Precisa do profissional (Modo profissional, CRN) |
 | --- | --- | --- |
 | Avalia a ingestão de micronutrientes (recordatório, QFA) | Contar **grupos** de alimentos da foto, da conversa e do código | Calcular mg por nutriente, interpretar o sub-relato |
 | Compara com DRI (EAR, RDA, UL) | Guardar a tabela de referências; usar o UL como regra fixa para suplementos | Escolher a referência individual (atleta, vegetariano, gestante) |

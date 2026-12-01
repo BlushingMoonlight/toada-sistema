@@ -19,7 +19,7 @@ prepara os protocolos de `conhecimento/`. Ela informa as decisões; não decide 
 | [ciencia.md](ciencia.md) | Fórmulas de gasto, METs, proteína, água, sódio, carga e gordura corporal, com faixas seguras |
 | [tecnico.md](tecnico.md) | GitHub Pages + n8n + Postgres, entrada, avisos no iPhone, câmera, código de barras, bases de alimentos, IA e custo |
 | [regulacao.md](regulacao.md) | LGPD, CONFEF/CREF, CFN/CRN, menores de idade e os sinais de risco |
-| [marca.md](marca.md) | Domínios, INPI, redes sociais e nomes parecidos com Boora |
+| [marca.md](marca.md) | Domínios, INPI, redes sociais e nomes parecidos com Toada |
 | [nome-app.md](nome-app.md) | Fase 3, passo 1: 15 nomes para o app, com o `.com.br`, o `.app` e as lojas conferidos, os 3 melhores e o que muda se o nome mudar |
 | [design-visual.md](design-visual.md) | Fase 2: a linguagem visual dos melhores apps (tipografia, cor, números, escuro, ícones, movimento) e 3 direções |
 | [nome-ia.md](nome-ia.md) | Fase 2: 15 nomes próprios avaliados para a IA, com os 3 favoritos |
@@ -30,7 +30,7 @@ prepara os protocolos de `conhecimento/`. Ela informa as decisões; não decide 
 | [exames-laboratoriais.md](exames-laboratoriais.md) | Frente profissional (1B): a área do exame de sangue (marcadores, leitura pela IA com confirmação, valores críticos, guarda dos dados, 14 a 17) |
 | [medidas-corporais.md](medidas-corporais.md) | Frente profissional (1B): as medidas completas do corpo (perimetria e como medir sozinho, bioimpedância, dobras, foto do corpo) |
 | [micronutrientes.md](micronutrientes.md) | Frente profissional (1B): o que as bases e a foto cobrem, as referências, os que importam para quem treina e a ligação com os exames |
-| [integracoes-relogios.md](integracoes-relogios.md) | Frente das integrações: a Polar (AccessLink) e a Zepp, campo por campo, os termos, a ciência de cada dado e o uso no Boora |
+| [integracoes-relogios.md](integracoes-relogios.md) | Frente das integrações: a Polar (AccessLink) e a Zepp, campo por campo, os termos, a ciência de cada dado e o uso no Toada |
 
 ## Atualização
 

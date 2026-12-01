@@ -87,7 +87,7 @@ Adultos (18 ou mais) que marcam musculação, em qualquer `local_treino`. De 14 
 - **Proximidade da falha** (Robinson 2024): a hipertrofia melhora quanto mais perto da falha; a força fica parecida
   numa faixa larga. Análise exploratória [confirmado no resumo].
 
-### A tabela do Boora (proposta para o CREF assinar)
+### A tabela do Toada (proposta para o CREF assinar)
 
 Por objetivo:
 
@@ -117,7 +117,7 @@ Como o motor escolhe:
 5. Ordem na sessão: aquecimento específico (1 a 2 séries leves do primeiro exercício) → básicos de várias articulações
    (`varias_articulacoes: true` no catálogo) → acessórios → tronco (`core`) [ACSM 2009, confirmado no resumo].
 6. A faixa de força (3–6) só entra para quem já treina e escolheu ficar mais forte, em **um** básico por sessão, e
-   nunca nas 4 primeiras semanas no Boora [proposta].
+   nunca nas 4 primeiras semanas no Toada [proposta].
 
 ### Tempo por treino
 
@@ -155,7 +155,7 @@ não seguidos).
 ## Quando indica um profissional
 
 - Quando a pessoa não progride em 6 semanas seguidas, ou progride rápido demais (vários degraus por semana), a Dani
-  sugere uma avaliação com um profissional de educação física. O Boora não ajusta casos fora do padrão.
+  sugere uma avaliação com um profissional de educação física. O Toada não ajusta casos fora do padrão.
 - Dor durante a série: `treino.contraindicacoes`.
 
 ## O que muda no Modo profissional
@@ -178,10 +178,10 @@ Nada. As faixas são as mesmas com a chave ligada (DEC-052).
 
 1. As faixas por nível e por objetivo são **proposta** montada com as fontes; só "≥ 10 séries", "≥ 2 vezes por semana",
    "≥ 2 séries por exercício" e "8–12 RM no iniciante" são números confirmados.
-2. O teto de 20 séries é limite fixo do Boora (limite 10), não número oficial. Não pode subir neste protocolo.
+2. O teto de 20 séries é limite fixo do Toada (limite 10), não número oficial. Não pode subir neste protocolo.
 3. Quanto ainda dava 1–3 para adultos e 2–3 nas 4 primeiras semanas do iniciante: **proposta**.
 4. A subida de no máximo 2 séries por músculo por semana entre ciclos: **proposta** sem fonte.
 5. A tabela de tempo por treino: **proposta**.
 6. "60–70% de 1RM" do iniciante (ACSM 2009) e o "~3 séries" de Pelland seguem **[não confirmado]** (texto completo
-   pago). O Boora não usa % de 1RM para prescrever: usa repetições e quanto ainda dava.
+   pago). O Toada não usa % de 1RM para prescrever: usa repetições e quanto ainda dava.
 7. Contar exercício indireto como meia série (Pelland): confirmar se o CREF quer esse método na conta do teto.

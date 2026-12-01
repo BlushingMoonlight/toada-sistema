@@ -1,4 +1,4 @@
-# Boora: como trabalha um nutricionista esportivo
+# Toada: como trabalha um nutricionista esportivo
 
 Consultado em 19/11/2026.
 
@@ -44,14 +44,14 @@ consultas); se o limite de creatina de 5 g entrou no texto final (a IN 373/2025 
 limites de cafeína da IN 28 (antigo.anvisa.gov.br recusa); a "alteração de dezembro de 2025"; o capítulo 7 do NASEM
 (a página deu erro no servidor).
 
-Aviso: o Boora não é nutricionista. Este documento descreve **como o profissional trabalha**, para servir de base a
+Aviso: o Toada não é nutricionista. Este documento descreve **como o profissional trabalha**, para servir de base a
 protocolos que um nutricionista (CRN) vai revisar e assinar. Nada aqui libera o app a passar dos limites fixos de
 [ciencia.md](ciencia.md) ("Limites que o app nunca ultrapassa") nem das regras de 14 a 17 anos (DEC-012). Esses
 limites ficam **por cima de tudo** o que vem abaixo.
 
 **Sobre as palavras.** Ao descrever o consultório, este texto usa "dieta", "plano alimentar" e "cardápio", porque é
 assim que o nutricionista fala. **No app, essas palavras só aparecem no "Modo profissional"** (uma chave do
-administrador, desligada por padrão, para quando um nutricionista com CRN assina o conteúdo). Fora dele, o Boora diz
+administrador, desligada por padrão, para quando um nutricionista com CRN assina o conteúdo). Fora dele, o Toada diz
 "ideias de refeição" e "metas do dia" (ver [regulacao.md](regulacao.md), seções 3 e 8).
 
 **Como esta pesquisa foi feita.** Usei buscas na web (cerca de 30), com resumos das fontes. A leitura direta das
@@ -72,9 +72,9 @@ diária, água e taxa de suor, sódio no suor). Cito a seção.
 1. O nutricionista trabalha num ciclo: **avaliar, diagnosticar, intervir, monitorar** (PCN, CFN e ASBRAN). O app
    pode imitar a coleta e o monitoramento; diagnóstico e prescrição são do profissional.
 2. A **anamnese** junta objetivo, saúde, remédios, treino, rotina, preferências, história de peso e a relação com a
-   comida. O Boora já pergunta quase tudo isso "aos poucos" ([entrada.md](../fluxo/entrada.md)); faltam a história de
+   comida. O Toada já pergunta quase tudo isso "aos poucos" ([entrada.md](../fluxo/entrada.md)); faltam a história de
    peso, os sintomas digestivos e o rastreio de baixa energia.
-3. **Recordatório de 24 h, frequência e diário** erram para menos (sub-relato). O registro do Boora é um diário: serve
+3. **Recordatório de 24 h, frequência e diário** erram para menos (sub-relato). O registro do Toada é um diário: serve
    para tendência, não para diagnóstico.
 4. **Adolescentes:** o NASEM 2023 traz equações próprias, por sexo e nível de atividade, com um pequeno acréscimo do
    crescimento (+20 kcal/dia de 14 a 18 anos). Coeficientes conferidos em 19/11/2026 (seção 3).
@@ -133,7 +133,7 @@ físicos e história da pessoa [secundário]; a lista abaixo é a prática comum
 
 ### Opinião
 
-- O Boora já coleta quase tudo, espalhado no tempo: `objetivo`, `condicoes_saude`, `restricoes`,
+- O Toada já coleta quase tudo, espalhado no tempo: `objetivo`, `condicoes_saude`, `restricoes`,
   `escolhas_alimentares`, `como_come_hoje`, `suplementos`, `ciclo_menstrual`, remédios no mês 1
   ([dados.md](../fluxo/dados.md), [entrada.md](../fluxo/entrada.md)). É uma anamnese "aos poucos".
 - **Faltam três blocos:** história de peso e tentativas anteriores de emagrecer; sintomas digestivos; e um rastreio leve de baixa energia
@@ -141,7 +141,7 @@ físicos e história da pessoa [secundário]; a lista abaixo é a prática comum
 - O **diagnóstico de nutrição** (por exemplo, "ingestão de energia insuficiente para o treino") é ato do
   profissional. O app não escreve diagnóstico.
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 A Dani pode montar um **resumo da anamnese** a partir do que já foi dito, para a pessoa levar a um nutricionista (ou
 para o nutricionista do Modo profissional ler antes da consulta). Os três blocos que faltam entram no calendário "aos
@@ -168,14 +168,14 @@ poucos", com "Prefiro não dizer". De 14 a 17, a história de peso e de emagreci
 
 ### Opinião
 
-- O registro do Boora (foto, conversa, código de barras) é um **diário alimentar contínuo**. É ótimo para tendência e
+- O registro do Toada (foto, conversa, código de barras) é um **diário alimentar contínuo**. É ótimo para tendência e
   para o ajuste da semana; é fraco para medir um nutriente isolado num dia.
 - A foto já ajuda a lembrar ("o que você bebeu junto?"). A Dani pode fazer **uma volta de "esquecidos"** no fim do dia
   (óleo, açúcar no café, bebida, beliscos), que é a parte do AMPM que mais acrescenta.
 - O sub-relato reforça a regra de [motor.md](../fluxo/motor.md): o gasto real só vale depois de 3 semanas, e muda no
   máximo 150 kcal por semana.
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 - Nada de QFA longo. No máximo, uma pergunta de frequência por vez (por exemplo, "quantas vezes por semana você come
   fruta?"), dentro da regra de uma pergunta por dia.
@@ -251,7 +251,7 @@ poucos", com "Prefiro não dizer". De 14 a 17, a história de peso e de emagreci
 - Nas condições especiais, os números dependem de exame (função do rim, glicemia, pressão) que o app não tem. Por
   isso **o app não deve calcular** proteína para quem tem doença renal nem carboidrato para quem usa insulina.
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 - **14 a 17:** trocar Mifflin pelo NASEM 2023 continua certo. Os coeficientes foram conferidos na fonte em
   19/11/2026 (tabela acima); falta a aprovação. Até lá, o modo adolescente não deveria mostrar um número de
@@ -294,7 +294,7 @@ poucos", com "Prefiro não dizer". De 14 a 17, a história de peso e de emagreci
 - Para musculação e treinos de até 1 h, o que importa é o total do dia e a proteína espalhada em 3 a 5 refeições. O
   "antes, durante e depois" pesa de verdade em quem faz endurance longo ou treina duas vezes no dia.
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 - **Por regra fixa, sem profissional:** dividir a meta de proteína do dia em fatias por refeição (pelos horários de
   `como_come_hoje`) e sugerir **ideias de refeição** que cabem nelas; lembrar de comer algo depois do treino.
@@ -325,7 +325,7 @@ poucos", com "Prefiro não dizer". De 14 a 17, a história de peso e de emagreci
 
 - Equivalentes deixam a pessoa trocar arroz por macarrão sem conta. O Guia diz **o que** preferir; eles, **quanto**.
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 - As **ideias de refeição** podem usar a lógica de grupos: "no almoço, um prato com arroz e feijão, uma carne ou ovo,
   salada", com trocas do mesmo grupo e porções em medida caseira, sem prescrever gramas exatos. Isso é orientação
@@ -356,12 +356,12 @@ poucos", com "Prefiro não dizer". De 14 a 17, a história de peso e de emagreci
 
 ### Opinião
 
-- Para quem faz musculação e corre um pouco (o público principal do Boora), a periodização prática é simples: **mais
+- Para quem faz musculação e corre um pouco (o público principal do Toada), a periodização prática é simples: **mais
   carboidrato no dia de treino longo, um pouco menos no descanso**, proteína igual todo dia.
 - "Treinar com pouco carboidrato" exige profissional: aumenta o risco de baixa energia (seção 10) e piora o treino se
   mal feito.
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 - O motor já tem a base: a meta do dia muda com o treino (devolve 50% do gasto estimado do treino, DEC-029) e "mais
   carboidrato nos dias de treino longo" para quem quer melhorar na corrida ou na bike.
@@ -419,7 +419,7 @@ poucos", com "Prefiro não dizer". De 14 a 17, a história de peso e de emagreci
 - O nutricionista prescreve suplemento (dose, horário, marca certificada) e acompanha. Prescrição é ato do
   profissional; o app não indica suplemento para a pessoa.
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 - **Sem profissional:** a Dani pode **explicar** o que a ciência diz (o que tem evidência, o que não tem, risco de
   contaminação) e registrar o que a pessoa já usa (`suplementos`). Não sugere começar, nem dose.
@@ -450,7 +450,7 @@ poucos", com "Prefiro não dizer". De 14 a 17, a história de peso e de emagreci
 
 - O teste de pesagem é simples e seguro; o "quanto de sódio" é a parte individual e de risco (pressão, rim, gestação).
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 - O app já tem o `peso_antes_depois` antes do primeiro treino longo. Pode **guiar o teste** passo a passo (roupa
   mínima, secar, anotar o que bebeu, urina) e guardar a taxa por clima, repetindo a cada estação (proposta).
@@ -479,10 +479,10 @@ poucos", com "Prefiro não dizer". De 14 a 17, a história de peso e de emagreci
 
 ### Opinião
 
-- O ajuste da semana do Boora ([motor.md](../fluxo/motor.md), peça 7) é um "retorno automático" semanal, mais
+- O ajuste da semana do Toada ([motor.md](../fluxo/motor.md), peça 7) é um "retorno automático" semanal, mais
   frequente que o consultório, mas mais limitado: olha peso, registro e aderência, não exames nem corpo.
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 - Acrescentar ao resumo da semana, por regra fixa, perguntas de **como a pessoa está** (fome, energia, sono, treino),
   não só números. Se duas ou mais pioram, a proposta não é "comer menos", e a Dani olha os sinais da seção 10.
@@ -514,12 +514,12 @@ poucos", com "Prefiro não dizer". De 14 a 17, a história de peso e de emagreci
 
 ### Opinião
 
-- O Boora tem dados para uma **estimativa grosseira de DE**: energia registrada, gasto do treino (MET) e, se houver,
+- O Toada tem dados para uma **estimativa grosseira de DE**: energia registrada, gasto do treino (MET) e, se houver,
   gordura de exame. É ruído demais para diagnóstico, mas serve como **sinal para olhar**.
 - Atenção a um ponto: o piso de 1.200/1.500 kcal não leva o treino em conta. Quem treina muito pode ficar acima do
   piso e mesmo assim com DE baixa (por exemplo, 1.600 kcal com 800 kcal de treino).
 
-### O que isso muda no Boora
+### O que isso muda no Toada
 
 - Proposta de **sinal de baixa energia** (regra fixa, depois de 2 semanas de registro): consumo registrado menos o
   gasto dos treinos abaixo do gasto em repouso estimado, várias vezes na semana; ou ciclo menstrual registrado que
@@ -534,7 +534,7 @@ poucos", com "Prefiro não dizer". De 14 a 17, a história de peso e de emagreci
 
 ## Do consultório para o app
 
-| O profissional faz | O Boora pode fazer sozinho, por regra fixa | Precisa do profissional (Modo profissional, CRN) |
+| O profissional faz | O Toada pode fazer sozinho, por regra fixa | Precisa do profissional (Modo profissional, CRN) |
 | --- | --- | --- |
 | Anamnese completa | Perguntar "aos poucos", com saída; montar um resumo para levar à consulta | Ler, interpretar, fechar o diagnóstico de nutrição |
 | Recordatório de 24 h e QFA | Diário contínuo (foto, conversa, código); volta de "esquecidos" opcional | Escolher o método, interpretar o sub-relato |

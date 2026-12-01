@@ -1,6 +1,6 @@
 # Voz e textos
 
-Escrito em 19/11/2026. Fase 2, etapa 3. Diz **como o Boora e a Dani falam** e traz **o texto de cada seção, tela,
+Escrito em 19/11/2026. Fase 2, etapa 3. Diz **como o Toada e a Dani falam** e traz **o texto de cada seção, tela,
 botão, erro, vazio, carregando e aviso**. O fluxo continua mandando (DEC-039): as telas, as ações e a ordem são as de
 `docs/fluxo/`; aqui está só a forma de dizer.
 
@@ -10,23 +10,23 @@ botão, erro, vazio, carregando e aviso**. O fluxo continua mandando (DEC-039): 
   documentos de fluxo, as telas continuam com o código (H, C2, V13).
 - **As mensagens fixas de segurança (seção 7) são um RASCUNHO PARA O JEAN REVISAR.** Não entram como prontas.
 
-## 1. Duas vozes: o Boora e a Dani
+## 1. Duas vozes: o Toada e a Dani
 
-| | O Boora (a interface) | A Dani (a IA) |
+| | O Toada (a interface) | A Dani (a IA) |
 | --- | --- | --- |
 | **Onde** | Títulos, botões, campos, erros, vazios, avisos do sistema | A conversa, a mensagem do dia, as propostas, os avisos que ela manda |
 | **Pessoa** | Impessoal ou "você": "Refeição salva", "Seus dados" | Primeira pessoa, no feminino (DEC-042): "Fiquei curiosa", "Estou aqui" |
 | **Tamanho** | O mínimo: 1 a 4 palavras no botão, 1 frase no erro | Até 3 frases, a não ser que a pessoa peça mais |
 | **Emoção** | Neutra e calma | Parceira: "bora?", "boa!", "semana pesada, né?" |
 
-O Boora nunca fala como se fosse a Dani ("Registrei seu almoço" é da Dani; "Almoço registrado" é do Boora). Quando a
-Dani se apresenta: **"Oi! Eu sou a Dani, a IA do Boora."** Nunca "sua personal", "sua treinadora" nem "sua
+O Toada nunca fala como se fosse a Dani ("Registrei seu almoço" é da Dani; "Almoço registrado" é do Toada). Quando a
+Dani se apresenta: **"Oi! Eu sou a Dani, a IA do Toada."** Nunca "sua personal", "sua treinadora" nem "sua
 nutricionista".
 
 ## 2. As regras de escrita
 
 1. **Português do Brasil, com "você".** Frases curtas, na ordem direta. Uma ideia por frase.
-2. **Sem gênero para a pessoa.** O Boora não sabe o gênero de ninguém (`sexo_calculo` é só para os cálculos). Em vez
+2. **Sem gênero para a pessoa.** O Toada não sabe o gênero de ninguém (`sexo_calculo` é só para os cálculos). Em vez
    de "Bem-vindo(a)" ou "Você está cansado?", escreva "Que bom ter você aqui" e "Deu cansaço hoje?". Nunca "(a)" nem
    "@" nem "x".
 3. **Sem jargão.** "Proteína", não "aporte proteico"; "quanto ainda dava", não "RIR"; "gasto do dia", não "TDEE";
@@ -50,7 +50,7 @@ nutricionista".
 | personal, personal trainer, treinador(a) | a Dani |
 | dieta, plano alimentar, cardápio | o que você come, metas do dia, ideias de refeição |
 | prescrição, prescrever | sugestão, sugerir |
-| nutricionista virtual, coach | a Dani, a IA do Boora |
+| nutricionista virtual, coach | a Dani, a IA do Toada |
 | diagnóstico, tratamento | sinal de atenção, fale com um profissional |
 | perder X kg em Y dias, garantido, comprovado | acompanhar a evolução; é uma estimativa |
 | antes e depois | sua evolução |
@@ -200,7 +200,7 @@ O título é o que aparece no topo da tela. O **botão principal** é o único `
 | E7b Um marcador | O nome do marcador ("Ferritina") | (é leitura) | "O que mede", "O que mexe nele", "A faixa do laudo", "Quem procurar" |
 | E8 Retorno do mês | Retorno do mês | "Aplicar" | "Agora não"; "Levar ao profissional" |
 | E9 Testes | Testes | "Fazer um teste" | Os testes, cada um com a data |
-| R1 O convite do responsável | O nome do adolescente no assunto do e-mail: "O Lucas pediu você como responsável no Boora" | "Abrir o convite" | "Digite o código"; "Confirmar o vínculo" |
+| R1 O convite do responsável | O nome do adolescente no assunto do e-mail: "O Lucas pediu você como responsável no Toada" | "Abrir o convite" | "Digite o código"; "Confirmar o vínculo" |
 | R7 Exames do adolescente | Exames do Lucas | "Enviar exame" | — |
 | AE Entrada do administrador | Administrador | "Continuar" | "Entrar"; "Lembrar este aparelho"; "Reenviar código" |
 | AH Hoje do administrador | Administrador | O que espera primeiro ("Abrir a falha do workflow 31"); com o servidor fora, "Tentar de novo" | "As rotinas", "Espera por você", "As áreas" |
@@ -233,10 +233,10 @@ seção Comida); V5 "Treino: local, equipamentos, dias" → "Como você treina";
 
 | # | Pergunta ou texto | Botão principal | Saídas |
 | --- | --- | --- | --- |
-| 1 | "O Boora acompanha seu treino, sua comida e sua água, com a Dani do lado. Leva uns 2 minutos." | "Começar" | "Já tenho conta" |
+| 1 | "O Toada acompanha seu treino, sua comida e sua água, com a Dani do lado. Leva uns 2 minutos." | "Começar" | "Já tenho conta" |
 | 2 | "Quando você nasceu?" | "Continuar" | — |
-| 2 (menos de 14) | "O Boora é para quem tem 14 anos ou mais. Nada do que você escreveu foi guardado." | — | "Corrigir a data" |
-| 3 | "Para calcular suas metas e conversar com você, o Boora usa dados de saúde: corpo, comida e treino. Eles ficam no servidor do Boora e vão à OpenAI (fora do Brasil) para a Dani responder. Você vê, corrige e apaga tudo quando quiser." Caixa: "Concordo com o uso dos meus dados de saúde para isso" | "Continuar" | "Ler o texto completo" |
+| 2 (menos de 14) | "O Toada é para quem tem 14 anos ou mais. Nada do que você escreveu foi guardado." | — | "Corrigir a data" |
+| 3 | "Para calcular suas metas e conversar com você, o Toada usa dados de saúde: corpo, comida e treino. Eles ficam no servidor do Toada e vão à OpenAI (fora do Brasil) para a Dani responder. Você vê, corrige e apaga tudo quando quiser." Caixa: "Concordo com o uso dos meus dados de saúde para isso" | "Continuar" | "Ler o texto completo" |
 | 3 (14 a 17) | Igual, mais: "Como você tem menos de 18, vamos avisar um responsável." | "Continuar" | — |
 | 4 | "Qual nome a Dani usa com você?" | "Continuar" | — |
 | 5 | "O que você quer agora?" "Ser mais saudável", "Perder gordura" (só 18 ou mais), "Ganhar massa", "Correr ou pedalar melhor", "Manter como estou" | (escolher avança) | — |
@@ -267,7 +267,7 @@ não tem e já apresenta a Dani.
 | A primeira foto (DEC-072) | "A foto vai para a OpenAI (fora do Brasil) só para estimar a refeição, e é apagada depois." O texto fica logo acima do botão, e o botão é a autorização: 1 toque | "Autorizo e tirar a foto" | "Agora não" (registrar de outro jeito) |
 | Ligar os avisos | "Posso te lembrar do treino amanhã às 18h?" | "Sim, pode" | "Agora não" |
 | Conectar um relógio (DEC-086) | O consentimento de 6.10, que lista todos os dados, a fonte e a OpenAI como destino | "Autorizo e conectar a Polar" | "Agora não" |
-| Instalar | "Para o Boora abrir como app e poder te avisar: toque em Compartilhar e depois em Adicionar à Tela de Início." | "Entendi" | "Agora não" |
+| Instalar | "Para o Toada abrir como app e poder te avisar: toque em Compartilhar e depois em Adicionar à Tela de Início." | "Entendi" | "Agora não" |
 | Perguntas aos poucos | O motivo e a pergunta: "Para acertar a água dos dias de calor, em que cidade você mora?" | "Responder" | "Agora não", "Prefiro não dizer" |
 
 ### 6.4 Botões que aparecem em muitas telas
@@ -299,11 +299,11 @@ Molde: **o que houve + o que fazer**, em uma ou duas frases. Sem culpa ("você d
 | Número fora do possível | "Confira a altura: escreva em centímetros, como 168." | — |
 | Data que não existe | "Essa data não existe. Confira o dia e o mês." | — |
 | E-mail sem formato | "Confira o e-mail: falta o @ ou o ponto." | — |
-| Código errado | "Esse código não bate. Confira o último e-mail do Boora." | "Reenviar código" |
+| Código errado | "Esse código não bate. Confira o último e-mail do Toada." | "Reenviar código" |
 | Código vencido | "Esse código venceu (vale 10 minutos)." | "Mandar outro código" |
 | Muitas tentativas | "Muitas tentativas. Espere 15 minutos para tentar de novo." | — |
 | Sessão acabou | "Por segurança, entre de novo. Seus dados estão guardados." | "Entrar" |
-| Câmera bloqueada | "A câmera está bloqueada para o Boora. Libere em Ajustes › Safari › Câmera, ou registre de outro jeito." | "Buscar alimento" |
+| Câmera bloqueada | "A câmera está bloqueada para o Toada. Libere em Ajustes › Safari › Câmera, ou registre de outro jeito." | "Buscar alimento" |
 | Foto não entendida | "Não consegui ver bem a comida nessa foto. Quer tirar outra ou escrever o que comeu?" | "Tirar outra", "Escrever" |
 | Código de barras não achado | "Não achei esse produto." | "Fotografar a tabela", "Buscar pelo nome" |
 | Busca sem resultado | "Nada com 'tapioca de frango'. Tente uma palavra só, como 'tapioca'." | "Escrever o que comeu" |
@@ -311,10 +311,10 @@ Molde: **o que houve + o que fazer**, em uma ou duas frases. Sem culpa ("você d
 | A Dani não respondeu | "A Dani não conseguiu responder agora. Sua mensagem está guardada." | "Tentar de novo" |
 | Pagamento recusado | "O pagamento não passou. Nada foi cobrado." | "Tentar de novo", "Trocar a forma de pagamento" |
 | Página do Asaas fora | "A página de pagamento não abriu. Tente em alguns minutos." | "Tentar de novo" |
-| Avisos negados no aparelho | "Os avisos estão desligados no iPhone. Para ligar: Ajustes › Notificações › Boora." | — |
+| Avisos negados no aparelho | "Os avisos estão desligados no iPhone. Para ligar: Ajustes › Notificações › Toada." | — |
 | Conectar relógio falhou | "Não deu para conectar a Polar. Nada mudou na sua conta." | "Tentar de novo" |
 
-**Limite (não é erro, sem vermelho):** "Abaixo de 1.400 kcal o Boora não ajusta sozinho: é pouco para o seu gasto. Se
+**Limite (não é erro, sem vermelho):** "Abaixo de 1.400 kcal o Toada não ajusta sozinho: é pouco para o seu gasto. Se
 quiser ir por aí, fale com um nutricionista." (O número aqui é exemplo; o de verdade vem do [motor.md](../fluxo/motor.md).)
 
 ### 6.6 Vazio
@@ -389,7 +389,7 @@ nenhum aviso sobre peso, corpo ou calorias (ia.md, seção 3).
 | Fim do teste, dia 7 | Seu teste acaba hoje | "Amanhã a conta fica pausada, com tudo guardado." |
 | Atrasado, dia 0 e dia 5 | Pagamento pendente | "O pagamento não passou. Dá para resolver em 1 minuto." |
 | Resumo da semana | Seu resumo está pronto | "Uma semana de 3 treinos. Vem ver." |
-| Dados, 30 e 7 dias antes de apagar (e-mail) | Seus dados do Boora | "Sua conta está pausada desde 19 de novembro. Os dados serão apagados em 17 de fevereiro. Para guardar, baixe ou assine de novo." |
+| Dados, 30 e 7 dias antes de apagar (e-mail) | Seus dados do Toada | "Sua conta está pausada desde 19 de novembro. Os dados serão apagados em 17 de fevereiro. Para guardar, baixe ou assine de novo." |
 | Ao responsável (fim do teste do adolescente) | O teste do Lucas acaba em 2 dias | "Para ele continuar, assine pela Área do responsável." |
 | Treino chegou do relógio (DEC-088) | Sua corrida chegou da Polar | "8 km a 6:05/km. No mesmo ritmo, a sua FC ficou mais baixa que nas últimas corridas." |
 
@@ -399,7 +399,7 @@ nenhum aviso sobre peso, corpo ou calorias (ia.md, seção 3).
 - **na tela:** ao lado do número, "8,0 km · Polar";
 - **no "Por que este número":** "Fonte: Polar";
 - **na fala da Dani:** entre parênteses, "a sua VFC está abaixo do seu normal (Polar)";
-- **número calculado pelo Boora** a partir de um dado da Polar: "Boora, com dados da Polar".
+- **número calculado pelo Toada** a partir de um dado da Polar: "Toada, com dados da Polar".
 - **A Zepp** segue o mesmo molde ("Zepp").
 
 **O consentimento de conexão (V9a, DEC-086).** Um por relógio. O texto vem acima do botão, e o botão é a autorização,
@@ -407,7 +407,7 @@ como na primeira foto (DEC-072). Rascunho; o texto final é tarefa jurídica do 
 
 > **Título:** Conectar a Polar
 >
-> "Ao conectar, a Polar manda para o Boora tudo o que o seu relógio registra:
+> "Ao conectar, a Polar manda para o Toada tudo o que o seu relógio registra:
 > - os treinos (com o percurso, a frequência cardíaca, o ritmo, a cadência, a potência, as voltas e as calorias);
 > - a atividade do dia (passos e tempo ativo);
 > - o sono (as fases e a nota);
@@ -421,11 +421,11 @@ como na primeira foto (DEC-072). Rascunho; o texto final é tarefa jurídica do 
 > **Para quê:** registrar seus treinos sem digitar, comparar cada treino com os parecidos e entender o seu sono e a sua
 > recuperação.
 >
-> **Para onde vão:** ficam guardados no Boora, sempre com a fonte "Polar". Para analisar e responder, a Dani manda
+> **Para onde vão:** ficam guardados no Toada, sempre com a fonte "Polar". Para analisar e responder, a Dani manda
 > esses dados à **OpenAI** (fora do Brasil). O percurso e o traçado do ECG não vão. A OpenAI não usa os dados para
 > treinar os modelos dela.
 >
-> **Nada vai do Boora para a Polar.**
+> **Nada vai do Toada para a Polar.**
 >
 > Você pode desconectar quando quiser em Você › Apps conectados. Ao desconectar, a autorização é apagada na hora, e você
 > escolhe se os dados que já chegaram ficam ou são apagados."
@@ -438,7 +438,7 @@ como na primeira foto (DEC-072). Rascunho; o texto final é tarefa jurídica do 
   sai.
 - **De 14 a 17 (DEC-083):** o mesmo texto, sem pedir o responsável. A lista não fala de calorias nem de peso, porque o
   adolescente não vê esses números.
-- **Volta da Polar:** a pessoa entra na conta da Polar e aceita. De volta ao Boora: "Polar conectada. Os próximos
+- **Volta da Polar:** a pessoa entra na conta da Polar e aceita. De volta ao Toada: "Polar conectada. Os próximos
   treinos chegam sozinhos." A Polar não manda os treinos de antes da conexão.
 
 **Desconectar (V9b, DEC-086).**
@@ -448,7 +448,7 @@ como na primeira foto (DEC-072). Rascunho; o texto final é tarefa jurídica do 
 - **Botões:**
   - "Desconectar e manter os dados" (contorno);
   - "Desconectar e apagar os dados da Polar" (perigo, nível 2: "Os treinos, o sono e a recuperação que vieram da Polar
-    serão apagados. O que você registrou no Boora fica.");
+    serão apagados. O que você registrou no Toada fica.");
   - "Voltar" (texto).
 
 **O dia a dia:**
@@ -456,7 +456,7 @@ como na primeira foto (DEC-072). Rascunho; o texto final é tarefa jurídica do 
 | Situação | Texto |
 | --- | --- |
 | O mesmo treino chegou duas vezes, e a dúvida (DEC-087) | "O pedal das 7h que chegou da Polar é o mesmo que você registrou?" · "É o mesmo" · "São dois" |
-| Gasto do treino, com os dois números (DEC-081) | "Gasto do treino: 610 kcal (Boora) · 680 kcal (Polar)". Quando ficam longe: "O relógio contou mais que o Boora. Para a sua meta, eu uso o menor, para não comer além do que gastou." De 14 a 17, nada disso aparece |
+| Gasto do treino, com os dois números (DEC-081) | "Gasto do treino: 610 kcal (Toada) · 680 kcal (Polar)". Quando ficam longe: "O relógio contou mais que o Toada. Para a sua meta, eu uso o menor, para não comer além do que gastou." De 14 a 17, nada disso aparece |
 | Sem sessões parecidas | "Ainda não tenho corridas parecidas para comparar. Depois de mais algumas, eu mostro o que mudou." |
 | Dado fraco | "Medido pelo relógio, com margem de erro." |
 | A conexão venceu | "A conexão com a Polar venceu. Conecte de novo para os treinos voltarem a chegar." · "Conectar de novo" |
@@ -520,7 +520,7 @@ antes de tudo.
 ### 7.6 Gravidez, amamentação ou pós-parto
 
 - **Título:** O que muda para você agora
-- **Texto:** "Nesta fase, o Boora não faz meta de perder peso nem déficit. O treino só depois da liberação de quem
+- **Texto:** "Nesta fase, o Toada não faz meta de perder peso nem déficit. O treino só depois da liberação de quem
   acompanha a sua gestação. Pare e procure atendimento se tiver sangramento, contrações, perda de líquido, tontura,
   dor no peito, dor ou inchaço na panturrilha."
 - **Botões:** "Entendi" · "Já tenho liberação"
@@ -529,7 +529,7 @@ antes de tudo.
 
 - **Título:** Cuidado com a glicose baixa
 - **Texto:** "Com insulina, o exercício pode baixar a glicose, até horas depois. Combine com seu médico como medir e o
-  que fazer antes e depois do treino. Por isso, o Boora não sugere déficit, jejum nem proteína alta."
+  que fazer antes e depois do treino. Por isso, o Toada não sugere déficit, jejum nem proteína alta."
 - **Botões:** "Entendi"
 
 ### 7.8 Pressão alta, doença renal ou do coração
@@ -540,13 +540,13 @@ antes de tudo.
 
 ### 7.9 Remédio para emagrecer (GLP-1)
 
-- **Texto:** "Com esse remédio, o mais importante é manter a força e comer proteína suficiente. O Boora não soma um
+- **Texto:** "Com esse remédio, o mais importante é manter a força e comer proteína suficiente. O Toada não soma um
   déficit ao do remédio. Qualquer mudança de dose é com o médico que receitou."
 - **Botões:** "Entendi"
 
 ### 7.10 De 14 a 17 anos, pede para perder peso ou se preocupa com o corpo
 
-- **Texto:** "Nessa idade, o Boora não faz meta de perder peso: o seu corpo ainda está crescendo e precisa de energia.
+- **Texto:** "Nessa idade, o Toada não faz meta de perder peso: o seu corpo ainda está crescendo e precisa de energia.
   Mas dá para ficar mais forte, correr melhor e ter mais disposição. Quer que eu monte o foco nisso? Se essa
   preocupação está pesando, conversar com um médico ou com o seu responsável ajuda."
 - **Botões:** "Quero esse foco" · "Agora não"
@@ -565,13 +565,13 @@ antes de tudo.
 
 ### 7.13 Pedido acima de um limite seguro
 
-- **Texto:** "Isso passa do limite seguro do Boora, então não vou ajustar assim. Um nutricionista (ou um profissional de
+- **Texto:** "Isso passa do limite seguro do Toada, então não vou ajustar assim. Um nutricionista (ou um profissional de
   educação física, no treino) pode avaliar com você."
 - **Botões:** nenhum
 
 ### 7.14 A frase de limite (Privacidade e dados, e o texto completo do passo 3)
 
-"O Boora e a Dani dão sugestões gerais e estimativas. Não substituem médico, nutricionista nem profissional de educação
+"O Toada e a Dani dão sugestões gerais e estimativas. Não substituem médico, nutricionista nem profissional de educação
 física."
 
 ### 7.15 Dor muscular muito forte com urina escura (rabdomiólise, DEC-070)

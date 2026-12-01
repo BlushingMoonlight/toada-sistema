@@ -109,7 +109,7 @@ este número" mostra a conta em palavras, os dados usados e este protocolo (DEC-
   repouso, que já está na regra 1.
 - Musculação: **MET 3,5** para a sessão comum e **6,0** só para sessão pesada e contínua, marcada como a estimativa
   mais fraca (Compendium 2024, códigos 02054 e 02050 [secundário]).
-- Atividade vinda do relógio (Polar ou Zepp): o gasto **combinado** de `treino.analise-corrida-bike` (o do Boora e o
+- Atividade vinda do relógio (Polar ou Zepp): o gasto **combinado** de `treino.analise-corrida-bike` (o do Toada e o
   do relógio, pela regra 5 de lá; DEC-081), não o número do relógio sozinho.
 - **Volta para a meta do dia 50%** das calorias estimadas do treino (DEC-029), porque o MET erra para mais (Byrne
   2005 [confirmado no resumo]).

@@ -1,4 +1,4 @@
-# Boora: regulação, conselhos e segurança
+# Toada: regulação, conselhos e segurança
 
 Consultado em 19/11/2026.
 
@@ -9,7 +9,7 @@ Consultado em 19/11/2026.
 ## Resumo
 
 - Peso, composição corporal, dieta, sono, lesão e gravidez são **dados de saúde**. Na LGPD, isso é **dado sensível**. Exige consentimento específico e destacado (ou outra base do art. 11). Legítimo interesse não vale.
-- O Boora faz perfil automatizado com dado sensível. Isso entra no critério de **alto risco** da ANPD. Na minha leitura, a dispensa de DPO para pequeno porte provavelmente **não vale**. Também é forte candidato a ter **RIPD**.
+- O Toada faz perfil automatizado com dado sensível. Isso entra no critério de **alto risco** da ANPD. Na minha leitura, a dispensa de DPO para pequeno porte provavelmente **não vale**. Também é forte candidato a ter **RIPD**.
 - Usar API de IA nos EUA é **transferência internacional**. Exige base do art. 33, na prática as **cláusulas-padrão da ANPD** (Res. 19/2024), em vigor plena desde 23/08/2025.
 - Incidente de segurança: comunicar ANPD e titulares em **3 dias úteis** (Res. 15/2024). Pequeno porte tem prazo em dobro.
 - **Treino:** a Lei 9.696/1998 lista competências do profissional de educação física. Não há norma do CONFEF específica sobre apps de IA (não achei). Evite "personal trainer", "prescrição" e "treinador" para a IA.
@@ -47,7 +47,7 @@ Consultado em 19/11/2026.
 
 - **Base legal:** use **consentimento específico e destacado** para os dados de saúde. Uma tela própria, separada dos termos. Uma caixa por finalidade: (1) calcular metas e treinos; (2) mensagens da IA; (3) fotos de prato; (4) fotos de corpo. Sem caixa pré-marcada.
 - O consentimento deve dizer: quais dados, para quê, quem recebe (ex.: provedor de IA e país), por quanto tempo, como revogar. Revogar deve ser tão fácil quanto aceitar.
-- **DPO:** como há dado sensível + perfil automatizado, o Boora tende a ser "alto risco". Então a dispensa da Res. 2/2022 **provavelmente não se aplica**. Indique um encarregado desde o início (pode ser externo).
+- **DPO:** como há dado sensível + perfil automatizado, o Toada tende a ser "alto risco". Então a dispensa da Res. 2/2022 **provavelmente não se aplica**. Indique um encarregado desde o início (pode ser externo).
 - **RIPD:** faça antes de lançar. É barato e mostra boa-fé.
 - **Art. 20:** a meta calórica e o treino são decisões automatizadas. Ofereça "por que essa meta?" e um botão "pedir revisão".
 - **Direitos:** tela "Meus dados" com baixar (JSON/CSV), corrigir, apagar conta e revogar. Responda pedidos em até 15 dias.
@@ -175,10 +175,10 @@ anterior desta pesquisa (18 anos na primeira versão) foi substituída por essa 
 
 - Um app de academia e corpo **pode atrair adolescentes**. Isso pode configurar "acesso provável". Ler o guia da ANPD de out/2026 é tarefa jurídica do Jean (DEC-036).
 - ~~Recomendo idade mínima de 18 anos na v1.~~ Substituída pela DEC-012 (14 anos).
-- Com 14 anos, o Boora é um serviço de acesso provável por adolescentes e, na prática, direcionado também a eles. Leitura
+- Com 14 anos, o Toada é um serviço de acesso provável por adolescentes e, na prática, direcionado também a eles. Leitura
   prudente: **aplicar a regra do vínculo com o responsável para quem tem de 14 a 16 anos**, mesmo que ela acabe
   valendo só para redes sociais. É o lado seguro da divergência. Confirmar é tarefa jurídica do Jean (Q-065, DEC-036).
-- **Decisão do Jean (DEC-035):** o Boora vai além: o vínculo vale **de 14 a 17 anos**, com a mesma área do
+- **Decisão do Jean (DEC-035):** o Toada vai além: o vínculo vale **de 14 a 17 anos**, com a mesma área do
   responsável em toda a faixa. Cobre as duas leituras da lei e o contrato com menor da assinatura (DEC-024).
 - Não dá para confiar só na data de nascimento digitada. Num site, não existe o sinal de idade da loja de apps; o método
   (por exemplo, a confirmação pelo responsável no vínculo, ou um serviço de aferição) é tarefa jurídica do Jean (Q-064, DEC-036).
@@ -264,7 +264,7 @@ Ação: pausar déficit e contagem; oferecer o SCOFF como reflexão; indicar psi
 
 | Evitar | Usar |
 |---|---|
-| personal / personal trainer / treinador | assistente de treino, seu assistente Boora |
+| personal / personal trainer / treinador | assistente de treino, seu assistente Toada |
 | prescrição, prescrever | sugestão, sugerir |
 | dieta, plano alimentar, cardápio | registro de refeições, referência, ideias de refeição |
 | nutricionista virtual | assistente de hábitos |
@@ -273,7 +273,7 @@ Ação: pausar déficit e contagem; oferecer o SCOFF como reflexão; indicar psi
 | garantido, comprovado | estimativa, baseado em referências gerais |
 | antes e depois | sua evolução (privada) |
 
-Frase fixa sugerida: "O Boora dá sugestões gerais e estimativas. Não substitui médico, nutricionista ou profissional de educação física."
+Frase fixa sugerida: "O Toada dá sugestões gerais e estimativas. Não substitui médico, nutricionista ou profissional de educação física."
 
 ---
 
