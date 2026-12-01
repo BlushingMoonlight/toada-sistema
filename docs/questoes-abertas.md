@@ -16,20 +16,11 @@ Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas qu
 
 ## Em aberto
 
-**Três questões em aberto:** a Q-186 a Q-188, da trilha de design (DEC-109). A Q-184 (o e-mail dos códigos) virou a
-DEC-111. A última da Fase 2, a Q-174, virou a DEC-089; as do banco no Supabase (Q-175 a Q-179 e Q-181) viraram as
-DEC-095 a DEC-099 e a DEC-101, e a Q-180 saiu com o Supabase (DEC-110); o nome do app (Q-182) virou a DEC-102, e o
-artigo (Q-185), a DEC-105. Depois vêm as tarefas do Jean, separadas: não mudam o fluxo nem o desenho.
-
-- **Q-186** Qual plano do Figma? (de [design/figma.md](design/figma.md)) O arquivo "Toada — App" está no Starter: 3
-  páginas por arquivo, 1 modo de variável (sem o escuro como modo) e um limite de uso do conector do Claude, que acabou
-  no fim da seção 2. Sugestão: o Professional, com lugar de edição para o Jean, enquanto durar a trilha de design.
-- **Q-187** No Hoje, "Falar com a Dani" fica só no botão do topo e as ações rápidas ficam duas ("Registrar refeição" e
-  "+ água")? (de [pesquisa/design.md](pesquisa/design.md), seção 9) A árvore lista as três; o redesenho tira a
-  repetição, com o mesmo toque. Sugestão: sim, com a `arvore.md` atualizada no PR que registrar a aprovação da seção 2.
-- **Q-188** No treino em andamento (T3), a tela fica acesa sozinha (Wake Lock, só no site instalado)? (de
-  [pesquisa/design.md](pesquisa/design.md), seção 9) É comportamento novo: se o Jean aceitar, entra em `docs/fluxo/` e
-  em `funcionalidades.md` antes do desenho. Sugestão: sim, com um ajuste para desligar em Você.
+**Nenhuma questão de produto em aberto.** As da trilha de design viraram decisões: a Q-186 (o plano do Figma), a
+DEC-112; a Q-187 (as ações rápidas do Hoje), a DEC-113; a Q-188 (a tela acesa no treino), a DEC-114. A Q-184 (o e-mail
+dos códigos) virou a DEC-111. A última da Fase 2, a Q-174, virou a DEC-089; as do banco no Supabase (Q-175 a Q-179 e
+Q-181) viraram as DEC-095 a DEC-099 e a DEC-101, e a Q-180 saiu com o Supabase (DEC-110); o nome do app (Q-182) virou a
+DEC-102, e o artigo (Q-185), a DEC-105. Depois vêm as tarefas do Jean, separadas: não mudam o fluxo nem o desenho.
 
 ## Tarefas fora do esqueleto (DEC-031)
 
@@ -156,3 +147,6 @@ Não mudam o fluxo; são coisas a fazer.
 | Q-184 O e-mail dos códigos sem domínio próprio | DEC-111 (duartecavalheiro.com, pelo Resend) |
 | Q-185 O artigo do nome | DEC-105 ("o Toada") |
 | Q-009 Domínio | Juntada à Q-183 (DEC-103: sem domínio por enquanto) |
+| Q-186 O plano do Figma | DEC-112 (o Starter) |
+| Q-187 As ações rápidas do Hoje | DEC-113 |
+| Q-188 A tela acesa no treino | DEC-114 (não) |

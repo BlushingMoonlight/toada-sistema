@@ -2,7 +2,7 @@
 
 A lista única de tudo o que o Toada faz (DEC-026), com a entrega de cada item. Escrita em 19/11/2026, a partir do
 esqueleto completo (DEC-010). Os relógios (seção 17) entraram em 20/11/2026 (DEC-080 a DEC-088). Atualizado em 20/11/2026 (frente profissional): itens novos e mudados com as DEC-051 a
-DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação dos itens 3, 4 e 15 que ganharam tela; e em 21/11/2026 (Fase 2, Treino), a dos itens 5, 6, 7 e 17 que ganharam tela; e em 21/11/2026 (Fase 2, Evolução), a dos itens 8, 16 e 17.11; (Fase 2, Você e responsável), a dos itens 10, 11, 12, 16.07 e 17.01 a 17.05; (Fase 2, Administrador), a dos itens 13, 15.04, 15.05 e 17.18; e em 21/11/2026 (fechamento da Fase 2), a coluna "Tela" e todos os itens desenhados na Fase 2. Sem visual (ver [LEIA-ME.md](LEIA-ME.md)).
+DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação dos itens 3, 4 e 15 que ganharam tela; e em 21/11/2026 (Fase 2, Treino), a dos itens 5, 6, 7 e 17 que ganharam tela; e em 21/11/2026 (Fase 2, Evolução), a dos itens 8, 16 e 17.11; (Fase 2, Você e responsável), a dos itens 10, 11, 12, 16.07 e 17.01 a 17.05; (Fase 2, Administrador), a dos itens 13, 15.04, 15.05 e 17.18; e em 21/11/2026 (fechamento da Fase 2), a coluna "Tela" e todos os itens desenhados na Fase 2; e em 01/12/2026, as ações rápidas do Hoje (itens 2.01 e 2.02, DEC-113). Sem visual (ver [LEIA-ME.md](LEIA-ME.md)).
 
 - **Quando muda:** todo PR que acrescenta, tira ou muda uma funcionalidade atualiza esta lista no mesmo PR (DEC-026).
   Um número que sai fica riscado e não é reaproveitado.
@@ -43,8 +43,8 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 
 | # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2.01 | Hoje | O que espera a pessoa, a mensagem do dia, o treino, comida e água; a ação principal muda com o momento. De 14 a 17, sem calorias: proteína, refeições feitas e água; na gestação e na lactação fora do Modo profissional, sem meta de calorias | H; workflow 23 | H | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-006, DEC-007, DEC-027, DEC-054, DEC-063 |
-| 2.02 | Conversa com a IA | A 1 toque de qualquer tela, sem ser seção; sabe de onde a pessoa veio | P; workflow 20 | P | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-007 |
+| 2.01 | Hoje | O que espera a pessoa, a mensagem do dia, o treino, comida e água; a ação principal muda com o momento; as ações rápidas são "Registrar refeição" e "+ água", e "Falar com a Dani" fica no botão do topo (DEC-113). De 14 a 17, sem calorias: proteína, refeições feitas e água; na gestação e na lactação fora do Modo profissional, sem meta de calorias | H; workflow 23 | H | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-006, DEC-007, DEC-027, DEC-054, DEC-063, DEC-113 |
+| 2.02 | Conversa com a IA | A 1 toque de qualquer tela, pelo botão do topo (no Hoje, só por ele, DEC-113), sem ser seção; sabe de onde a pessoa veio | P; workflow 20 | P | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-007, DEC-113 |
 | 2.03 | Nome próprio da IA | Nunca "personal trainer" nem "treinador" no que a pessoa lê | [ia.md](ia.md) | P | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-008 |
 | 2.04 | Tom parceiro, ajustável | Ajusta pela experiência e pelo pedido da pessoa; se adapta com o tempo, sem forçar | ia.md, seção 4 | P | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-009, DEC-020 |
 | 2.05 | Registrar pela conversa | "Comi um pão com ovo" vira registro, com "Desfazer" | P; workflow 20 | P | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-028 |
