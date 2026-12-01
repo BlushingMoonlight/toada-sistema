@@ -286,7 +286,7 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
 
 - O n8n na VPS da Hostinger (DEC-003) e o banco no Supabase, em São Paulo (DEC-093, DEC-095). **Falta conferir o país
   da VPS** (Q-061): fora do Brasil, os dados de saúde que o n8n passa são transferência internacional. O acordo com o
-  Supabase vai ao advogado, junto da Q-006 (Q-180). As cópias de segurança: a diária do plano pago, antes do primeiro
+  Supabase vai ao advogado, junto da Q-006 (Q-180, DEC-100). As cópias de segurança: a diária do plano pago, antes do primeiro
   usuário (DEC-099). A IA é a OpenAI, fora do Brasil (DEC-016): também é
   transferência internacional e pede as cláusulas-padrão (tarefa do advogado, DEC-031; ver
   [tecnico.md](../pesquisa/tecnico.md), seção 10).
@@ -330,7 +330,7 @@ Tudo acima está desenhado. Os workflows entram na mesma ordem das entregas de [
 Todas respondidas:
 
 1. ~~Onde hospedar~~ → o n8n no Dokploy da VPS da Hostinger (DEC-003) e o banco no Supabase (DEC-093). O país da VPS
-   é tarefa do Jean (Q-061, DEC-031); o Supabase, nas DEC-095 a DEC-099, e o acordo com ele vai ao advogado (Q-180).
+   é tarefa do Jean (Q-061, DEC-031); o Supabase, nas DEC-095 a DEC-099, e o acordo com ele vai ao advogado (Q-180, DEC-100).
 2. ~~Qual IA~~ → a OpenAI (DEC-016); o modelo das fotos sai do teste das 50 fotos ([tecnico.md](../pesquisa/tecnico.md)).
 3. **Domínio** → tarefa do Jean (Q-009, DEC-031).
 4. ~~Onde servir o app~~ → GitHub Pages (DEC-015).

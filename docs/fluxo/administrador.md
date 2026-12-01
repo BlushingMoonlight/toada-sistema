@@ -144,8 +144,7 @@ flowchart TD
   Nunca o conteúdo da execução (pode ter dado de saúde).
 - **Falha (2 toques):** o detalhe técnico sem dado pessoal e "Marcar como resolvida" (nível 0, com "Desfazer").
 - **Quando o próprio servidor cai** (o n8n e o banco dele, no Dokploy, ou o banco do app, no Supabase; DEC-096): a
-  área não consegue pedir nada ao servidor, então não
-  daria para mostrar a pior falha. Por isso:
+  área não consegue pedir nada ao servidor, então não daria para mostrar a pior falha. Por isso:
   - a página do administrador é estática (no GitHub Pages, como o app) e, ao abrir, **tenta falar com o servidor**.
     Sem resposta, ela mostra primeiro, no Hoje: "O servidor não respondeu às HH:MM", com a última vez que respondeu,
     guardada no próprio aparelho;

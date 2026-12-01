@@ -10,15 +10,20 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-181**. (A Q-129 ficou sem uso.)
+Próximo número livre: **Q-182**. (A Q-129 ficou sem uso.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
 ## Em aberto
 
 **Nenhuma questão de produto em aberto** (fechamento da Fase 2, 21/11/2026). A última, a Q-174, virou a DEC-089.
-As do banco no Supabase (Q-175 a Q-179) viraram as DEC-095 a DEC-099. O que sobra são as tarefas do
-Jean, abaixo, separadas: não mudam o fluxo nem o desenho.
+As do banco no Supabase (Q-175 a Q-179) viraram as DEC-095 a DEC-099. Fica uma técnica, abaixo, e as tarefas do
+Jean, separadas: não mudam o fluxo nem o desenho.
+
+- **Q-181** Quem fica dono das tabelas do app no Supabase (de [fase3/plano.md](fase3/plano.md), passo 2). O workflow
+  00 aplica os `sql/` com o mesmo usuário que o n8n usa no dia a dia (ele vira dono do esquema `boora` e pode criar
+  tabelas) ou com um segundo usuário, só para aplicar o SQL, e o do dia a dia só lê e grava dados? (Sugestão: dois
+  usuários, nenhum deles o `postgres`.) Antes da entrega 1.
 
 ## Tarefas fora do esqueleto (DEC-031)
 
@@ -42,11 +47,10 @@ Não mudam o fluxo; são coisas a fazer.
   por escrito, e pode haver taxa). Com ela, a triagem passa para a PAR-Q+ (DEC-061).
 
 **Tarefas jurídicas do Jean (DEC-036)**
-- **Q-006** Revisão geral de proteção de dados e saúde antes do lançamento (fortemente recomendada pelos 14 anos; vai
-  ao advogado junto com a Q-180),
-  incluindo o texto da devolução (DEC-034).
-- **Q-180** (com o advogado, junto da Q-006, antes do primeiro usuário) O Supabase como operador (DEC-093): o acordo
-  de tratamento de dados e o que a Política de Privacidade do Boora diz sobre onde ficam os dados. A região é São
+- **Q-006** Revisão geral de proteção de dados e saúde antes do lançamento (fortemente recomendada pelos 14 anos),
+  incluindo o texto da devolução (DEC-034). Vai a um advogado, junto com a Q-180 (DEC-100).
+- **Q-180** (com o advogado, junto da Q-006, antes do primeiro usuário; DEC-100) O Supabase como operador (DEC-093): o
+  acordo de tratamento de dados e o que a Política de Privacidade do Boora diz sobre onde ficam os dados. A região é São
   Paulo (DEC-095).
 - **Q-064** Como aferir a idade além da autodeclaração (ECA Digital e Decreto 12.880/2026).
 - **Q-065** O que o responsável pode ver. O Boora já aplica o vínculo de 14 a 17 (DEC-035), mais do que a leitura

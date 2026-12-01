@@ -1,9 +1,10 @@
 # Fase 3: o plano
 
-Escrito em 21/11/2026, no fechamento da Fase 2 (DEC-092). Atualizado em 01/12/2026: o banco é o Supabase (DEC-093),
-como ele fica montado (DEC-095 a DEC-099) e o Merge é do orquestrador (DEC-094). A Fase 3 põe o Boora de pé: o servidor (o n8n no Dokploy e o banco no Supabase),
-a IA de verdade e as telas reais, a partir do protótipo. **Este documento não começa o código:** diz o que
-entra em cada entrega, em que ordem, como se testa e o que o Jean precisa fazer antes da entrega 1.
+Escrito em 21/11/2026, no fechamento da Fase 2 (DEC-092). Atualizado em 01/12/2026: o banco é o Supabase (DEC-093), como
+ele fica montado (DEC-095 a DEC-099) e o Merge é do orquestrador (DEC-094). A Fase 3 põe o Boora de pé: o servidor (o
+n8n no Dokploy e o banco no Supabase), a IA de verdade e as telas reais, a partir do protótipo. **Este documento não
+começa o código:** diz o que entra em cada entrega, em que ordem, como se testa e o que o Jean precisa fazer antes da
+entrega 1.
 
 ## O que a Fase 3 recebe pronto
 
@@ -112,10 +113,11 @@ em PR, Issue ou commit.
    pelo painel do Supabase (DEC-096).
 2. **Fechar a API de dados (DEC-098):** no painel do projeto, na "Data API", desligar "Enable Data API". O app nunca
    fala com o Supabase, só com o n8n, e não guarda chave nenhuma dele. As tabelas do app ficam no esquema `boora`, que
-   nunca entra nos esquemas expostos.
+   não entra nos esquemas expostos e não dá permissão nenhuma aos papéis `anon` e `authenticated`.
 3. **O usuário do n8n (DEC-098):** um usuário só do n8n, que não é o dono do banco, com as permissões no esquema
-   `boora`. O n8n conecta com SSL pelo **pooler em modo sessão** (o endereço do pooler, porta 5432), que funciona em
-   IPv4 e em IPv6 e deixa o workflow 00 aplicar cada `sql/` numa transação.
+   `boora`. O n8n conecta com SSL pelo **pooler em modo sessão** (o endereço do pooler, porta 5432; o usuário leva o
+   código do projeto, `usuario.<projeto>`), que funciona em IPv4 e em IPv6 e deixa o workflow 00 aplicar cada `sql/`
+   numa transação. Se o 00 usa este mesmo usuário ou um segundo, só para aplicar o SQL, é a Q-181.
 4. **A entrada (DEC-097):** nada a ligar no Supabase. A entrada é a própria, pelo n8n (o código no e-mail, a sessão
    por token e o porteiro 03); a entrada do Supabase não é usada.
 5. **Backup (DEC-099):** no grátis, sem cópia própria (só há dados inventados). A cópia diária vem com o plano pago,
@@ -169,15 +171,18 @@ em PR, Issue ou commit.
 1. **Passar o Supabase para o plano pago** (DEC-095): o grátis pausa o projeto parado e não tem cópia diária. Com o
    pago, vale a cópia diária do plano (DEC-099). Nenhum usuário de verdade entra antes disto.
 2. As tarefas jurídicas de `questoes-abertas.md` que valem para o lançamento: a revisão geral de dados e saúde (Q-006)
-   e, junto com ela, com o advogado, o acordo com o Supabase (Q-180); a aferição de idade (Q-064), o que o responsável
-   vê (Q-065), o encarregado de dados (Q-013), os textos fixos de segurança (Q-016) e a licença do n8n para os tokens
-   dos relógios (Q-173, antes da entrega 3).
+   e, junto com ela, com o advogado (DEC-100), o acordo com o Supabase (Q-180); a aferição de idade (Q-064), o que o
+   responsável vê (Q-065), o encarregado de dados (Q-013), os textos fixos de segurança (Q-016) e a licença do n8n para
+   os tokens dos relógios (Q-173, antes da entrega 3).
 
 ## Questões abertas para o Jean
 
-Nenhuma de produto. As Q-175 a Q-179 foram respondidas (DEC-095 a DEC-099). Fica só uma tarefa jurídica, também em
-[questoes-abertas.md](../questoes-abertas.md):
+Nenhuma de produto. As Q-175 a Q-179 foram respondidas (DEC-095 a DEC-099). Ficam uma técnica e uma jurídica,
+também em [questoes-abertas.md](../questoes-abertas.md):
 
-1. **Q-180 (com o advogado, junto da Q-006) O Supabase como operador.** O acordo de tratamento de dados com o
+1. **Q-180 (com o advogado, junto da Q-006; DEC-100) O Supabase como operador.** O acordo de tratamento de dados com o
    Supabase e o que a Política de Privacidade do Boora diz sobre onde ficam os dados. A região é São Paulo (DEC-095);
    o n8n, na VPS, depende ainda do país da VPS (Q-061). Antes do primeiro usuário de verdade.
+2. **Q-181 Quem fica dono das tabelas.** O workflow 00 aplica os `sql/` com o mesmo usuário do dia a dia (que vira dono
+   do esquema `boora` e pode criar tabelas) ou com um segundo, só para aplicar o SQL, e o do dia a dia só lê e grava?
+   (Sugestão: dois usuários, nenhum deles o `postgres`.) Antes da entrega 1.

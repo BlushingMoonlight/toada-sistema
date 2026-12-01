@@ -3,27 +3,36 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-100**.
+Próximo número livre: **DEC-101**.
+
+## DEC-100 — A Q-006 e a Q-180 vão a um advogado
+
+Resposta do Jean de 30/11/2026, registrada em 01/12/2026. **Exceção à DEC-036:** a revisão geral de proteção de dados e
+saúde (Q-006) e o Supabase como operador (Q-180) vão **a um advogado**, juntas, antes do primeiro usuário de verdade.
+As outras tarefas jurídicas continuam com o Jean (DEC-036). Aplicada em `questoes-abertas.md`, `fase3/plano.md` e
+`fluxo/arquitetura.md`.
 
 ## DEC-099 — O backup do banco do app: a cópia diária do plano pago
 
-30/11/2026. Responde a Q-179. Decisão do Jean. Enquanto o projeto estiver no plano grátis e sem usuário de verdade,
-**não há cópia própria**: o banco só tem dados inventados. Ao passar para o plano pago, antes do primeiro usuário de
-verdade (DEC-095), vale a **cópia diária do próprio plano** do Supabase. O banco do n8n, no Dokploy (DEC-096), não tem dado de
-saúde: os workflows estão no git (DEC-005), e ele fica na cópia da VPS inteira da Hostinger. Aplicada em `fase3/plano.md` (passos 2 e 6) e `fluxo/arquitetura.md`.
+Resposta do Jean de 30/11/2026, registrada em 01/12/2026. Responde a Q-179. Decisão do Jean. Enquanto o projeto estiver
+no plano grátis e sem usuário de verdade, **não há cópia própria**: o banco só tem dados inventados. Ao passar para o
+plano pago, antes do primeiro usuário de verdade (DEC-095), vale a **cópia diária do próprio plano** do Supabase. O
+banco do n8n, no Dokploy (DEC-096), não tem dado de saúde; os workflows estão no git (DEC-005), e a `N8N_ENCRYPTION_KEY`
+fica guardada fora da VPS. Aplicada em `fase3/plano.md` (passos 2 e 6) e `fluxo/arquitetura.md`.
 
 ## DEC-098 — O app só chega ao banco pelo n8n
 
-30/11/2026. Responde a Q-178. Decisão do Jean; a forma de fechar a API e a conexão foram escolhidas pelo Claude, a
-pedido dele, como a opção mais simples e segura.
+Resposta do Jean de 30/11/2026, registrada em 01/12/2026. Responde a Q-178. Decisão do Jean; a forma de fechar a API e a
+conexão foram escolhidas pelo Claude, a pedido dele, como a opção mais simples e segura.
 
 - **O app nunca fala com o Supabase.** Tudo passa pelo n8n, com o porteiro (workflow 03), como já estava desenhado. O
   app não guarda chave nenhuma do Supabase.
 - **A API de dados do Supabase fica desligada** no projeto (no painel do Supabase, a "Data API", com "Enable Data API"
   desligado). É o que a documentação do Supabase recomenda para quem não usa a API: com ela desligada, nenhum endereço
   da API responde, quaisquer que sejam as permissões ou o RLS. É uma chave só, para o projeto inteiro.
-- **Segunda trava, no próprio SQL:** as tabelas do app ficam num esquema próprio, `boora`, que nunca entra na lista
-  dos esquemas expostos (fica conferível no PR, sem depender do painel). O `public` fica sem tabelas do app.
+- **Segunda trava:** as tabelas do app ficam num esquema próprio, `boora`, que não entra nos esquemas expostos do
+  painel e não dá nenhuma permissão (`GRANT`) aos papéis `anon` e `authenticated` do Supabase. Isso o SQL mostra no PR.
+  O `public` fica sem tabelas do app.
 - **Por que não o "RLS ligado sem regras":** o RLS sem regras também barra o usuário do n8n, que não é o dono do banco
   (ele teria de ganhar a permissão de passar por cima do RLS, que é mais um poder para proteger), e precisa ser lembrado
   em toda tabela nova. As duas travas acima bastam e não dependem de lembrar.
@@ -31,18 +40,22 @@ pedido dele, como a opção mais simples e segura.
   sessão** (porta 5432 do endereço do pooler). A conexão direta é só IPv6 (sem o adicional pago de IPv4), e o modo
   sessão funciona em IPv4 e em IPv6, aceita transação e mantém a mesma conexão do começo ao fim. Assim o workflow 00
   aplica cada `sql/` numa transação (DEC-005) sem depender de a VPS ter IPv6. O modo transação (porta 6543) não é usado.
+  Pelo pooler, o nome do usuário leva o código do projeto (`usuario.<projeto>`).
+- **Quem fica dono das tabelas** (o usuário que aplica os `sql/` pelo workflow 00 é o mesmo do dia a dia ou outro) é a
+  Q-181, em aberto.
 
 Aplicada em `fase3/plano.md`, `fluxo/arquitetura.md` e `sql/LEIA-ME.md`.
 
 ## DEC-097 — A entrada é a própria, pelo n8n
 
-30/11/2026. Responde a Q-177. Decisão do Jean. A entrada fica **como foi desenhada**: o código de 6 dígitos no e-mail,
-a sessão por token com só o hash no banco e o porteiro no workflow 03; a Apple e o Google entram na entrega 5, pelo
-workflow 10. **Não se usa a entrada do Supabase.** Nada muda nas telas, nos toques nem nos workflows 03 e 10 a 15.
+Resposta do Jean de 30/11/2026, registrada em 01/12/2026. Responde a Q-177. Decisão do Jean. A entrada fica **como foi
+desenhada**: o código de 6 dígitos no e-mail, a sessão por token com só o hash no banco e o porteiro no workflow 03; a
+Apple e o Google entram na entrega 5, pelo workflow 10. **Não se usa a entrada do Supabase.** Nada muda nas telas, nos
+toques nem nos workflows 03 e 10 a 15.
 
 ## DEC-096 — O banco do n8n fica no Dokploy, e o Adminer sai
 
-30/11/2026. Responde a Q-176. Decisão do Jean.
+Resposta do Jean de 30/11/2026, registrada em 01/12/2026. Responde a Q-176. Decisão do Jean.
 
 - **O banco do próprio n8n** (as credenciais, as execuções e o estado dos workflows) fica num **Postgres no Dokploy**,
   no projeto do Boora, **separado dos dados de saúde** e **sem porta aberta para fora**.
@@ -55,11 +68,11 @@ administrador "O servidor não respondeu" (`admin/index-servidor.html`, no `boor
 
 ## DEC-095 — O Supabase em São Paulo, no plano grátis até o primeiro usuário
 
-30/11/2026. Responde a Q-175. Decisão do Jean. O projeto do Supabase fica na **região de São Paulo** (os dados de
-saúde não saem do Brasil por causa do banco) e começa no **plano grátis**. **Condição:** passar para o plano pago
-**antes do primeiro usuário de verdade**, porque o grátis pausa o projeto parado e não tem cópia diária (DEC-099).
-O acordo com o Supabase e a Política de Privacidade são a Q-180, com o advogado, junto da Q-006, também antes do
-primeiro usuário. Aplicada em `fase3/plano.md` (passos 2 e 6).
+Resposta do Jean de 30/11/2026, registrada em 01/12/2026. Responde a Q-175. Decisão do Jean. O projeto do Supabase fica
+na **região de São Paulo** (os dados de saúde não saem do Brasil por causa do banco) e começa no **plano grátis**.
+**Condição:** passar para o plano pago **antes do primeiro usuário de verdade**, porque o grátis pausa o projeto parado
+e não tem cópia diária (DEC-099). O acordo com o Supabase e a Política de Privacidade são a Q-180, com o advogado, junto
+da Q-006, também antes do primeiro usuário. Aplicada em `fase3/plano.md` (passos 2 e 6).
 
 ## DEC-094 — O Merge passa a ser do orquestrador
 
@@ -662,6 +675,8 @@ que a OpenAI devolve em cada chamada. Sai das tarefas "conferir o preço no pain
 19/11/2026. O Jean é formado em Direito e cuida da parte jurídica. Onde os documentos diziam "advogado" ou "levar ao
 advogado", agora é **"tarefa jurídica do Jean"**. As decisões antigas que citam o advogado (DEC-012, DEC-016, DEC-031,
 DEC-034) passam a ler assim, sem reescrever o histórico. Decisão do Jean.
+
+**Em parte substituída por DEC-100:** a Q-006 e a Q-180 vão a um advogado.
 
 ## DEC-035 — Aos 17, o responsável tem a mesma área de 14 a 16: o vínculo vale de 14 a 17
 
