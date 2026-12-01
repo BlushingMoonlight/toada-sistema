@@ -16,10 +16,12 @@ for (const f of arquivos) {
   try { r = await pedir00({ arquivo: f, sql, resumo }); } catch (e) { console.log('::error::' + e.message); process.exit(1); }
   const j = r.j;
   if (!r.ok) {
-    const txt = j.erro || ('HTTP ' + r.status);
+    // A resposta pode trazer o erro como objeto: nunca imprimir [object Object] (DEC-107).
+    const comoTexto = v => (typeof v === 'string' ? v : JSON.stringify(v));
+    const txt = (j.erro !== undefined && j.erro !== null && j.erro !== '' ? comoTexto(j.erro) : '') || comoTexto(j.message || '') || ('HTTP ' + r.status);
     console.log(`::error title=SQL ${f}::${String(txt).replace(/\n/g, ' ')}`);
     console.log(`❌ ${f}: ${txt}`);
-    console.log('Nada deste arquivo ficou no banco. Corrija com um PR e publique de novo.');
+    console.log('Nada deste arquivo ficou anotado no banco (no 001, o aplicador pode ter ficado: é esperado). Corrija com um PR e publique de novo.');
     process.exit(1);
   }
   if (j.resultado === 'aplicado') console.log(`::notice title=SQL::${f} aplicado`);

@@ -4,9 +4,12 @@
 // O que confere:
 //   n8n/: o nome "NN - Área - Nome" e o arquivo com o mesmo nome; "não guardar execuções que dão certo"
 //   (saveDataSuccessExecution: none); nunca "Available in MCP"; o 01 como workflow de erro (menos no próprio 01); nenhum
-//   nó com cara de segredo (token, senha ou chave escritos no arquivo); toda credencial com nome.
+//   nó com cara de segredo (token, senha ou chave escritos no arquivo); toda credencial com nome; nenhum nó Postgres
+//   com a consulta vinda de expressão (o n8n troca a expressão com String.replace e estraga o SQL; os valores vão nos
+//   parâmetros, DEC-107); o "Criar o aplicador" do 00 com o mesmo texto do sql/001_sistema.sql.
 //   sql/: o nome NNN_assunto.sql, sem número repetido nem pulado; o cabeçalho (o que é, quem usa, pode rodar de novo);
-//   os dois SET LOCAL do começo; nenhum BEGIN/COMMIT; nenhum $1, $2... (o primeiro arquivo vai direto ao banco).
+//   os dois SET LOCAL do começo; nenhum BEGIN/COMMIT; nenhum $1, $2... (o arquivo roda pelo EXECUTE da toada.aplicar_sql,
+//   sem parâmetros).
 import fs from 'node:fs'; import path from 'node:path';
 
 const erros = [];
@@ -25,6 +28,18 @@ for (const f of fs.existsSync('n8n') ? fs.readdirSync('n8n').filter(x => x.endsW
   if (ehErro && s.errorWorkflow) erro(f, 'o 01 não aponta para si mesmo como workflow de erro');
   for (const n of w.nodes || []) {
     for (const [tipo, c] of Object.entries(n.credentials || {})) if (!c || !c.name) erro(f, `o nó "${n.name}" usa uma credencial ${tipo} sem nome`);
+    if (n.type === 'n8n-nodes-base.postgres' && /^=/.test(String(n.parameters?.query || '')))
+      erro(f, `o nó "${n.name}" monta a consulta por expressão: passe os valores em "Query Parameters" (DEC-107)`);
+    if (n.type === 'n8n-nodes-base.postgres' && /\{\{/.test(String(n.parameters?.query || '')))
+      erro(f, `o nó "${n.name}" tem chaves duplas na consulta: o n8n as trata como expressão`);
+    if (n.name === 'Criar o aplicador' && fs.existsSync('sql/001_sistema.sql')) {
+      const s001 = fs.readFileSync('sql/001_sistema.sql', 'utf8');
+      const trecho = (ini, fim) => { const i = s001.indexOf(ini), j = s001.indexOf('\n', s001.indexOf(fim, i)); return i < 0 ? null : s001.slice(i, j + 1); };
+      for (const [ini, fim] of [['CREATE TABLE IF NOT EXISTS toada.sql_aplicados', 'COMMENT ON COLUMN toada.sql_aplicados.aplicado_em'], ['CREATE OR REPLACE FUNCTION toada.aplicar_sql', 'COMMENT ON FUNCTION toada.aplicar_sql']]) {
+        const t = trecho(ini, fim);
+        if (!t || !String(n.parameters?.query || '').includes(t)) erro(f, `o "Criar o aplicador" não tem o mesmo texto do 001 (${ini.split(' ').slice(-1)[0]})`);
+      }
+    }
     const txt = JSON.stringify(n.parameters || {});
     if (/(sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}|password["']?\s*[:=]\s*["'][^"']{6,})/i.test(txt)) erro(f, `o nó "${n.name}" parece ter um segredo escrito`);
   }

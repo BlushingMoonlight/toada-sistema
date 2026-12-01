@@ -11,8 +11,8 @@ arquivos pelo workflow 00 (DEC-101).
 - Os dois primeiros comandos são `SET LOCAL lock_timeout = '5s';` e `SET LOCAL statement_timeout = '60s';`: o arquivo
   falha rápido em vez de travar o banco.
 - Sem `BEGIN`/`COMMIT`: o arquivo inteiro já roda numa transação (a Action tira os que sobrarem).
-- Nada de `$1`, `$2`... fora de um corpo de função com nome nos parâmetros (o primeiro arquivo vai direto ao banco e o
-  n8n trataria `$1` como parâmetro). Use `$fn$` para o corpo das funções.
+- Nada de `$1`, `$2`... fora de um corpo de função com nome nos parâmetros: o arquivo roda pelo `EXECUTE` da
+  `toada.aplicar_sql`, que não recebe parâmetros. Use `$fn$` para o corpo das funções.
 - Dados de saúde são sensíveis: veja o `CLAUDE.md`.
 
 ## Como um arquivo chega ao banco (DEC-005, DEC-106)
@@ -33,9 +33,15 @@ flowchart LR
 4. O limite de tempo de cada arquivo é de 60 segundos (o `SET LOCAL statement_timeout` do nó "Aplicar no banco" do 00);
    o `lock_timeout` do próprio arquivo também vale.
 
-**O primeiro arquivo:** o `001_sistema.sql` cria a própria `toada.aplicar_sql`. Enquanto ela não existe, o 00 aceita
-só o `001_sistema.sql` e o roda direto, numa consulta só (uma transação), e depois o anota. Por isso o 001 pode rodar de
-novo sem estragar nada.
+**O primeiro arquivo (DEC-107):** o `001_sistema.sql` cria a própria `toada.aplicar_sql`. Enquanto ela não existe, o
+00 aceita só o `001_sistema.sql`: primeiro cria só a `toada.sql_aplicados` e a `toada.aplicar_sql`, com o mesmo texto
+deste arquivo (nó "Criar o aplicador"; o `scripts/conferir_n8n.mjs` confere que o texto é igual), e depois manda o 001
+por ela, como todos os outros. O 001 pode rodar de novo sem estragar nada. Se o 001 falhar, a `sql_aplicados` (vazia)
+e a `aplicar_sql` podem ficar no banco: é esperado, e a próxima publicação manda o 001 de novo pela `aplicar_sql`.
+
+**O SQL nunca vai dentro do texto da consulta por expressão** (DEC-107): o nó Postgres do n8n troca a expressão pelo
+valor com o `String.replace` do JavaScript, e um `$'` do SQL (o fim de uma regex, por exemplo) some. O SQL vai sempre
+como parâmetro (`$1`, `$2`... nas "Query Parameters"), e o conferidor barra consulta montada por expressão.
 
 ## Passo zero: o usuário e o esquema (feito em 01/12/2026, fora dos `sql/`)
 

@@ -3,7 +3,29 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-107**.
+Próximo número livre: **DEC-108**.
+
+## DEC-107 — O primeiro arquivo passa pelo aplicador, e o SQL nunca vai por expressão
+
+01/12/2026. Correção do primeiro deploy do #92 (entrega 1, item 1), mantendo a DEC-106. Proposta do Claude, a partir do
+erro reproduzido num n8n 2.40.5 local.
+
+- **A causa:** o "Aplicar o primeiro arquivo" mandava o 001 inteiro como a consulta, por expressão. O nó Postgres do
+  n8n troca a expressão pelo valor com o `String.replace` do JavaScript, que trata `$'` como código: o `\.sql$'` da regex
+  do 001 virou `\.sql)`, e o Postgres recusou ("Syntax error at line 19"). O erro saiu como `[object Object]` porque a
+  resposta lia o objeto do erro em vez da mensagem.
+- **O caminho novo:** enquanto a `toada.aplicar_sql` não existe, o 00 aceita só o `001_sistema.sql` e, numa consulta
+  fixa (o nó "Criar o aplicador"), cria só a `toada.sql_aplicados` e a `toada.aplicar_sql`, com o mesmo texto do 001.
+  Depois manda o 001 pela `aplicar_sql`, como parâmetro, igual a todos os outros arquivos: inteiro numa transação e
+  anotado.
+- **A regra que fica:** nenhum nó Postgres monta a consulta por expressão; os valores vão sempre nas "Query
+  Parameters". O `scripts/conferir_n8n.mjs` barra a consulta por expressão e confere que o "Criar o aplicador" tem o
+  mesmo texto do 001.
+- **O erro de verdade:** o 00 responde com a mensagem do nó, a descrição e o código do Postgres (sem o texto do SQL, até
+  1000 letras), e o `scripts/aplicar_sql.mjs` nunca imprime `[object Object]`.
+
+Aplicada em `n8n/00 - Sistema - Aplicar SQL (GitHub).json`, `scripts/`, `sql/LEIA-ME.md`, `sql/001_sistema.sql` (o
+cabeçalho; o arquivo ainda não tinha sido aplicado) e `fluxo/arquitetura.md`.
 
 ## DEC-106 — O sistema no ar: a regra no banco e os workflows 00 a 03 finos
 
@@ -20,8 +42,9 @@ DEC-005; o Merge é do orquestrador (DEC-094).
   cabeçalho com a credencial **"Token do deploy (GitHub)"** (tipo Header Auth, cabeçalho `X-Deploy-Token`, valor igual
   ao segredo `DEPLOY_TOKEN`). Pedido sem o token certo é recusado pelo próprio n8n, sem rodar nada. Por cima, a prova
   do GitHub (OIDC) de que vem da Action na `main`, como na RXSync.
-- **O primeiro arquivo entra direto.** A `toada.aplicar_sql` nasce no `001_sistema.sql`; enquanto ela não existe, o 00
-  aceita só o 001 e o roda numa consulta só, depois o anota. O 001 pode rodar de novo.
+- ~~**O primeiro arquivo entra direto.** A `toada.aplicar_sql` nasce no `001_sistema.sql`; enquanto ela não existe, o 00
+  aceita só o 001 e o roda numa consulta só, depois o anota.~~ Substituído pela DEC-107: o 00 cria antes só o
+  aplicador e manda o 001 por ele. O 001 pode rodar de novo.
 - **Falha só na área do administrador** (DEC-018): o 01 grava o workflow, o nó e o tipo do erro (a classe e o código),
   nunca a mensagem, que pode ter dado de pessoa. Pedido recusado no 00 também vira falha. Sem Telegram nem e-mail.
 - **Em todo workflow:** "não guardar execuções que dão certo", o fuso de Brasília, o 01 como workflow de erro e nunca

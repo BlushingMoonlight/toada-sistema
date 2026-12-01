@@ -4,7 +4,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Aplicar SQL (vem do GitHub)\n\nQuando um arquivo novo entra na pasta **sql/** do toada-sistema, a Action \"Publicar no banco e no n8n\" manda para cá e ele roda no banco **uma única vez**, inteiro ou nada (toada.aplicar_sql).\n\nSó aceita o pedido com:\n1. o token de publicação no cabeçalho X-Deploy-Token (a credencial **Token do deploy (GitHub)**, igual ao segredo DEPLOY_TOKEN);\n2. a prova do GitHub (OIDC) de que veio da Action na **main**.\n\nO primeiro arquivo (001_sistema.sql) roda direto, porque cria a toada.aplicar_sql. Pedido recusado não roda nada e vira falha na área do administrador (DEC-018). Deixe sempre **ativo**.",
+        "content": "## Aplicar SQL (vem do GitHub)\n\nQuando um arquivo novo entra na pasta **sql/** do toada-sistema, a Action \"Publicar no banco e no n8n\" manda para cá e ele roda no banco **uma única vez**, inteiro ou nada (toada.aplicar_sql).\n\nSó aceita o pedido com:\n1. o token de publicação no cabeçalho X-Deploy-Token (a credencial **Token do deploy (GitHub)**, igual ao segredo DEPLOY_TOKEN);\n2. a prova do GitHub (OIDC) de que veio da Action na **main**.\n\nAntes do primeiro arquivo, o 00 cria só a toada.sql_aplicados e a toada.aplicar_sql (o mesmo texto do 001_sistema.sql) e manda o 001 por ela (DEC-107). Pedido recusado não roda nada e vira falha na área do administrador (DEC-018). Deixe sempre **ativo**.",
         "height": 380,
         "width": 460
       },
@@ -267,7 +267,7 @@
     {
       "parameters": {
         "operation": "executeQuery",
-        "query": "-- A toada.aplicar_sql nasce no 001_sistema.sql. Antes dele, só o 001 pode entrar (direto).\nSELECT to_regprocedure('toada.aplicar_sql(text,text,text)') IS NOT NULL AS tem;",
+        "query": "-- A toada.aplicar_sql nasce no 001_sistema.sql. Antes dele, só o 001 pode entrar, pelo nó Criar o aplicador.\nSELECT to_regprocedure('toada.aplicar_sql(text,text,text)') IS NOT NULL AS tem;",
         "options": {}
       },
       "id": "a4c992f6-0e6d-528a-a6fa-5a35320bc00e",
@@ -378,11 +378,11 @@
     {
       "parameters": {
         "operation": "executeQuery",
-        "query": "={{ $('Conferir pedido').first().json.sql }}",
+        "query": "-- Cria só a tabela toada.sql_aplicados e a toada.aplicar_sql, com o MESMO texto do sql/001_sistema.sql (o\n-- scripts/conferir_n8n.mjs confere). O SQL nunca vai dentro do texto da consulta por expressão: o n8n troca a\n-- expressão pelo valor com String.replace, e o dólar seguido de aspa de uma regex some (DEC-107). O 001 vai\n-- depois, como parâmetro da aplicar_sql.\nSET LOCAL lock_timeout = '5s';\n\nCREATE TABLE IF NOT EXISTS toada.sql_aplicados (\n  arquivo     text        PRIMARY KEY CHECK (arquivo ~ '^[0-9]{3}_[a-z0-9_]+\\.sql$'),\n  resumo      text        NOT NULL CHECK (resumo ~ '^[0-9a-f]{64}$'),\n  aplicado_em timestamptz NOT NULL DEFAULT now()\n);\nCOMMENT ON TABLE  toada.sql_aplicados IS 'Cada arquivo de sql/ que o workflow 00 já aplicou. Arquivo aplicado não roda de novo (DEC-005).';\nCOMMENT ON COLUMN toada.sql_aplicados.arquivo IS 'O nome do arquivo (NNN_assunto.sql).';\nCOMMENT ON COLUMN toada.sql_aplicados.resumo IS 'O SHA-256 do texto do arquivo, como a Action mandou: mostra se o arquivo mudou depois de aplicado.';\nCOMMENT ON COLUMN toada.sql_aplicados.aplicado_em IS 'Quando foi aplicado.';\n\nCREATE OR REPLACE FUNCTION toada.aplicar_sql(p_arquivo text, p_sql text, p_resumo text)\nRETURNS text\nLANGUAGE plpgsql\nSET search_path = toada, public\nAS $fn$\nDECLARE\n  v_resumo text;\nBEGIN\n  IF p_arquivo IS NULL OR p_arquivo !~ '^[0-9]{3}_[a-z0-9_]+\\.sql$' THEN\n    RAISE EXCEPTION 'nome de arquivo inválido';\n  END IF;\n  IF p_resumo IS NULL OR p_resumo !~ '^[0-9a-f]{64}$' THEN\n    RAISE EXCEPTION 'resumo inválido';\n  END IF;\n  -- Um pedido de cada vez: duas publicações juntas esperam uma pela outra.\n  PERFORM pg_advisory_xact_lock(hashtext('toada.aplicar_sql'));\n  SELECT s.resumo INTO v_resumo FROM toada.sql_aplicados s WHERE s.arquivo = p_arquivo;\n  IF FOUND THEN\n    RETURN CASE WHEN v_resumo = p_resumo THEN 'ja_aplicado' ELSE 'ja_aplicado_diferente' END;\n  END IF;\n  EXECUTE p_sql;\n  INSERT INTO toada.sql_aplicados (arquivo, resumo) VALUES (p_arquivo, p_resumo);\n  RETURN 'aplicado';\nEND\n$fn$;\nCOMMENT ON FUNCTION toada.aplicar_sql(text, text, text) IS 'Workflow 00: aplica um arquivo de sql/ uma vez só, inteiro ou nada, e anota em sql_aplicados.';\n\n-- Fechada para PUBLIC já aqui, sem esperar o fim do 001 (o 001 repete o REVOKE).\nREVOKE ALL ON FUNCTION toada.aplicar_sql(text, text, text) FROM PUBLIC;\n",
         "options": {}
       },
-      "id": "bf517bc2-82bd-5674-8dd8-7e0ea45cab0b",
-      "name": "Aplicar o primeiro arquivo",
+      "id": "b738f42c-6ac2-50b1-8ae1-21261d2e2ccf",
+      "name": "Criar o aplicador",
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.6,
       "position": [
@@ -398,26 +398,16 @@
     },
     {
       "parameters": {
-        "operation": "executeQuery",
-        "query": "WITH anotado AS (\n  INSERT INTO toada.sql_aplicados (arquivo, resumo) VALUES ($1, $2) ON CONFLICT (arquivo) DO NOTHING\n)\nSELECT 'aplicado' AS resultado;",
-        "options": {
-          "queryReplacement": "={{ [ $('Conferir pedido').first().json.arquivo, $('Conferir pedido').first().json.resumo ] }}"
-        }
+        "jsCode": "// Monta a mensagem de erro de verdade (DEC-107): a mensagem do nó, a descrição, o código do Postgres; ou o objeto em\n// JSON. Sem o texto do SQL (\"Failed query: ...\") e até 1000 letras. O 00 só recebe arquivos de sql/: não há dado de pessoa.\nconst j = $input.first().json || {};\nconst e = j.error;\nconst partes = [];\nconst add = s => { s = String(s || '').replace(/\\s+/g, ' ').trim(); if (s && !partes.includes(s)) partes.push(s); };\nif (typeof e === 'string') add(e);\nadd(j.message);\nif (e && typeof e === 'object') {\n  add(e.message);\n  if (e.description && !String(e.description).startsWith('Failed query')) add(e.description);\n  const codigo = e.code || (e.cause && e.cause.code) || (e.context && e.context.code);\n  if (codigo) add('código ' + codigo);\n}\nlet texto = partes.join(' — ');\nif (!texto) { try { texto = JSON.stringify(e === undefined ? j : e); } catch (x) { texto = 'erro desconhecido'; } }\nreturn [{ json: { texto: String(texto).slice(0, 1000) } }];\n"
       },
-      "id": "b7eade01-f656-5a66-b49f-cc57cefd4ab8",
-      "name": "Anotar o primeiro arquivo",
-      "type": "n8n-nodes-base.postgres",
-      "typeVersion": 2.6,
+      "id": "39283458-b4c9-5275-8a7b-ca6773cba7de",
+      "name": "Montar o erro",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
       "position": [
-        2200,
-        240
-      ],
-      "credentials": {
-        "postgres": {
-          "name": "Banco do Toada (Supabase)"
-        }
-      },
-      "onError": "continueErrorOutput"
+        2420,
+        400
+      ]
     },
     {
       "parameters": {
@@ -437,7 +427,7 @@
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({ ok: false, arquivo: $('Conferir pedido').first().json.arquivo, erro: String(($json.error && ($json.error.message || $json.error)) || $json.message || 'erro desconhecido').slice(0, 1000) }) }}",
+        "responseBody": "={{ JSON.stringify({ ok: false, arquivo: $('Conferir pedido').first().json.arquivo, erro: $json.texto }) }}",
         "options": {
           "responseCode": 500
         }
@@ -447,8 +437,8 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        2420,
-        360
+        2640,
+        400
       ]
     },
     {
@@ -617,7 +607,7 @@
         ],
         [
           {
-            "node": "Responder erro",
+            "node": "Montar o erro",
             "type": "main",
             "index": 0
           }
@@ -628,7 +618,7 @@
       "main": [
         [
           {
-            "node": "Aplicar o primeiro arquivo",
+            "node": "Criar o aplicador",
             "type": "main",
             "index": 0
           }
@@ -642,33 +632,26 @@
         ]
       ]
     },
-    "Aplicar o primeiro arquivo": {
+    "Criar o aplicador": {
       "main": [
         [
           {
-            "node": "Anotar o primeiro arquivo",
+            "node": "Aplicar no banco",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Responder erro",
+            "node": "Montar o erro",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Anotar o primeiro arquivo": {
+    "Montar o erro": {
       "main": [
-        [
-          {
-            "node": "Responder ok",
-            "type": "main",
-            "index": 0
-          }
-        ],
         [
           {
             "node": "Responder erro",
