@@ -16,9 +16,9 @@ Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas qu
 
 ## Em aberto
 
-**Nenhuma questão de produto em aberto** (fechamento da Fase 2, 21/11/2026). A última, a Q-174, virou a DEC-089.
-As do banco no Supabase (Q-175 a Q-179 e Q-181) viraram as DEC-095 a DEC-099 e a DEC-101. Fica uma, abaixo, que vem
-antes da infraestrutura, e as tarefas do Jean, separadas: não mudam o fluxo nem o desenho.
+**Uma questão em aberto, a Q-182** (o nome do app, abaixo), que vem antes da infraestrutura. A última da Fase 2, a
+Q-174, virou a DEC-089; as do banco no Supabase (Q-175 a Q-179 e Q-181) viraram as DEC-095 a DEC-099 e a DEC-101.
+Depois vêm as tarefas do Jean, separadas: não mudam o fluxo nem o desenho.
 
 - **Q-182** O nome do app (de [pesquisa/nome-app.md](pesquisa/nome-app.md), Fase 3, passo 1). O `boora.com.br` está
   registrado até 2028, o `boora.app` desde 10/09/2026, e o Google Play tem dois apps "Boora". Escolher entre **Toada**

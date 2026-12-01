@@ -81,7 +81,7 @@ em [marca.md](marca.md), seção 2) vem **antes** de registrar o domínio.
    corrida que a musculação.
 
 **Recomendação:** **Toada**, com o `toada.app` como domínio principal e o `toadaapp.com.br` registrado junto, se o INPI
-estiver limpo nas classes 9, 41 e 44. Se o INPI barrar, a segunda é **Embalo**.
+estiver limpo nas classes 9, 41, 42 e 44. Se o INPI barrar, a segunda é **Embalo**.
 
 **Manter "Boora"** fica como a quarta opção da Q-182: o `useboora.com.br` e o `useboora.app` estão livres, nada muda
 nos repositórios, mas os dois apps "Boora" no Google Play e o risco de [marca.md](marca.md) continuam.
@@ -97,10 +97,10 @@ Nada disto é feito agora. Fica para o PR depois da escolha (a DEC do nome, o do
 | **Projeto do Supabase** (DEC-095) | Nome do projeto | Ainda não foi criado: nasce com o nome novo |
 | **Projeto no Dokploy** e o domínio `api.` | Nome do projeto e o endereço | Ainda não foram criados |
 | **Domínio** (DEC-038, Q-009) | `app.` e `api.` no domínio novo | A DEC-038 é substituída pela DEC do nome |
-| **Marca do protótipo** (DEC-047, `docs/design/marca.md`) | Logo, símbolo, favicon e ícones (`boora/assets/marca/`: 4 SVG e 4 PNG) | As cores, a fonte e a direção A ficam. Só o desenho do nome muda |
+| **Marca do protótipo** (DEC-047, `docs/design/marca.md`) | Logo, símbolo, favicon e ícones (`boora/assets/marca/`: 5 SVG e 4 PNG) | As cores, a fonte e a direção A ficam. Só o desenho do nome muda |
 | **Textos** (`docs/design/voz.md`) | Toda frase com "o Boora" (o começo, os erros, os e-mails, a Polar) | A regra das duas vozes fica igual: "o [nome]" é a interface, "a Dani" é a IA |
-| **Protótipo** (`boora/prototipo/`) | Títulos das páginas e os textos com o nome | Hoje o nome aparece cerca de 890 vezes em 400 arquivos do `boora` e 715 vezes em 73 arquivos daqui (contagem com `grep -i boora`, que inclui os nomes de arquivo e de repositório) |
-| **Verificador** (`verificar_design.mjs`, nos dois repositórios) | Os comentários do cabeçalho; e o nome, se ele entrar nas palavras conferidas | A lista de palavras proibidas não cita "Boora" hoje |
+| **Protótipo** (`boora/prototipo/`) | Títulos das páginas e os textos com o nome | Hoje o nome aparece cerca de 890 vezes em 400 arquivos do `boora` e cerca de 760 vezes em 74 arquivos daqui (contagem com `grep -i boora` em 01/12/2026, que inclui os nomes de arquivo e de repositório) |
+| **Verificador** (`verificar_design.mjs`, nos dois repositórios) | Os comentários do cabeçalho; e o nome, se ele entrar nas palavras conferidas | A lista de palavras proibidas não cita "Boora" hoje. As regras da DEC-048 (um botão principal, o dia da semana pela data) não mudam |
 | **Capturas** (`docs/design/capturas/`) | Refazer as telas onde o nome aparece | Pelo mesmo script de Playwright das capturas |
 | **Issues** (#85 e as próximas) | O título e o texto do índice | O histórico (PRs e DECs antigas) não se reescreve |
 | **Documentos** (`docs/`) | O nome no texto corrido | As DECs antigas ficam como estão, com a nota de que a DEC do nome as substitui |
@@ -129,7 +129,9 @@ Todas consultadas em 01/12/2026.
 - registro.br, disponibilidade de cada `.com.br`: `https://registro.br/v2/ajax/avail/raw/NOME.com.br`
 - RDAP do `.app` (Google Registry): `https://pubapi.registry.google/rdap/domain/NOME.app`
 - Google Play, busca no Brasil: `https://play.google.com/store/search?q=NOME&c=apps&hl=pt_BR&gl=BR`
-- App Store, por busca web: [Ochy – Análise da passada](https://apps.apple.com/br/app/ochy-an%C3%A1lise-da-passada/id1531481638),
-  [eBatuque](https://apps.apple.com/us/app/ebatuque/id1554007194), [Ritmove](https://apps.apple.com/ca/app/ritmove/id6743711012)
+- App Store, por busca web:
+  - [Ochy – Análise da passada](https://apps.apple.com/br/app/ochy-an%C3%A1lise-da-passada/id1531481638)
+  - [eBatuque](https://apps.apple.com/us/app/ebatuque/id1554007194)
+  - [Ritmove](https://apps.apple.com/ca/app/ritmove/id6743711012)
 - [marca.md](marca.md), de 19/11/2026: o app "Boora: amizades pra rolês" e o passo a passo do INPI
 - Não conferidos (rede bloqueada nesta sessão): `busca.inpi.gov.br`, a busca da App Store e o Instagram

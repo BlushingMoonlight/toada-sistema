@@ -441,7 +441,8 @@ Os preços da Anthropic que estavam aqui (Claude Haiku 5.5 e Sonnet 5.5) saíram
 
 1. ~~Onde servir o app~~ → GitHub Pages, com o risco registrado na seção 1 (DEC-015).
 2. **Domínio próprio** → tarefa do Jean (DEC-031, Q-009).
-3. ~~Onde roda o n8n~~ → Dokploy na VPS da Hostinger (DEC-003). A VPS fica em São Paulo (Q-061, respondida em 01/12/2026).
+3. ~~Onde roda o n8n~~ → Dokploy na VPS da Hostinger (DEC-003). A VPS fica em São Paulo (Q-061, respondida em
+   01/12/2026).
 4. ~~Guardar as fotos~~ → apagadas depois da estimativa (DEC-029).
 5. ~~Faixa ou número~~ → número com "~" e a faixa ao tocar (DEC-019).
 6. ~~Confirmar os itens da foto~~ → "conferir e Salvar" (DEC-027).
