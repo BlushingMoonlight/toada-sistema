@@ -172,9 +172,8 @@ orquestrador depois do item 2.5.
         -- O banco do app, separado do banco do n8n, com o toada_n8n como dono.
         CREATE DATABASE toada OWNER toada_n8n;
         REVOKE ALL ON DATABASE toada FROM PUBLIC;
-        -- Ninguém além do dono entra no banco do n8n nem no banco "postgres" (os donos continuam entrando).
-        SELECT format('REVOKE CONNECT ON DATABASE %I FROM PUBLIC', current_database()) \gexec
-        REVOKE CONNECT ON DATABASE postgres FROM PUBLIC;
+        -- O banco do n8n fica como está: o n8n pode entrar com um usuário que não é o dono, e tirar a entrada de todos
+        -- poderia derrubá-lo. O toada_n8n até conecta lá, mas não lê nem grava nada (as tabelas são do usuário do n8n).
         -- O 001_sistema.sql foi escrito para o Supabase e tira permissões de "anon" e "authenticated": os dois existem
         -- aqui só para ele rodar sem ser editado. Valem para o Postgres inteiro, sem entrada e sem permissão nenhuma.
         CREATE ROLE anon NOLOGIN;
