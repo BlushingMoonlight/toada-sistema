@@ -15,7 +15,7 @@ o Jean precisa fazer antes da entrega 1.
   17, os tokens e os componentes. Cada tela declara o seu código da árvore (`data-tela`).
 - **A conferência** (`scripts/conferir_fase2.mjs`): continua rodando em todo PR. Na Fase 3, ela segue conferindo o
   protótipo, que é o ponto de partida das pranchetas (DEC-115).
-- **A trilha de design** (DEC-109): a pesquisa de 01/12/2026 (`docs/pesquisa/design.md`, seção 9) e as pranchetas em HTML
+- **A trilha de design** (DEC-109 e DEC-115): a pesquisa de 01/12/2026 (`docs/pesquisa/design.md`, seção 9) e as pranchetas em HTML
   (`docs/design/pranchetas.md`), uma seção da árvore por vez, com o redesenho e o ponto de partida, para o Jean aprovar.
 - **A base técnica** (`conhecimento/`): 47 protocolos em rascunho, esperando o CRN e o CREF (Q-155).
 
