@@ -207,7 +207,7 @@ Etapa 4, seção 2 (20/11/2026).
 
 **O que o Hoje mostra, nesta ordem** (arvore.md): o que espera a pessoa, uma coisa por vez (alerta de segurança;
 pagamento atrasado ou conta pausada; proposta; pergunta do dia); a mensagem da Dani; o treino de hoje; a comida
-(calorias e proteína, cada número abre o PQ); a água; os atalhos ("Registrar refeição", "+ água", "Falar com a Dani").
+(calorias e proteína, cada número abre o PQ); a água; os atalhos ("Registrar refeição", "+ água", "Falar com a Dani"; no Figma e nas telas reais, "Falar com a Dani" fica só no botão do topo, DEC-113).
 A ação principal muda com o momento: "Começar o treino" perto do treino, "Registrar refeição" depois.
 
 **As regras de desenho que valem aqui:**

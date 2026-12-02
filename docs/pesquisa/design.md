@@ -439,11 +439,11 @@ pedir mudança de fluxo vira questão para o Jean (abaixo). O Figma traz o antes
 | Todas | A raiz com `font: -apple-system-body` (a família continua a Inter), para o texto acompanhar o tamanho do sistema no iPhone | 9.5 |
 | Todas | A ação fixa e a barra não cobrem o campo em foco; o esqueleto para de brilhar depois de 5 s | 9.5, 9.6 |
 | 1. Começo | O número do passo escrito, não só a barra de progresso | 9.5 |
-| 2. Hoje (H) | O item 1 (o que espera a pessoa: alerta, proposta, pergunta) continua no topo. Hierarquia: a mensagem da Dani como título do dia, o treino de hoje como o bloco principal; comida e água num grupo só, uma linha por meta, com número e meta na mesma linha (no protótipo, "1.070 de 1.517 kcal" quebra em duas linhas a 390 px); as ações rápidas logo abaixo da mensagem (no protótipo, ficam atrás da ação fixa), e "Falar com a Dani" só no botão do topo (Q-187); o convite para instalar (H, estado "instalar") mais curto, porque no iOS 26 o site da Tela de Início já abre como app | 9.3, 9.4 |
+| 2. Hoje (H) | O item 1 (o que espera a pessoa: alerta, proposta, pergunta) continua no topo. Hierarquia: a mensagem da Dani como título do dia, o treino de hoje como o bloco principal; comida e água num grupo só, uma linha por meta, com número e meta na mesma linha (no protótipo, "1.070 de 1.517 kcal" quebra em duas linhas a 390 px); as ações rápidas logo abaixo da mensagem (no protótipo, ficam atrás da ação fixa), e "Falar com a Dani" só no botão do topo (DEC-113); o convite para instalar (H, estado "instalar") mais curto, porque no iOS 26 o site da Tela de Início já abre como app | 9.3, 9.4 |
 | 2. Conversa (P) | O campo e o "Enviar" inteiros, com 48 px de altura; o "por quê" da proposta coerente com o que ela propõe (no protótipo, a proposta de proteína vem com um motivo de hidratação) | 9.3, 9.5 |
 | 2. Por que este número (PQ) | O número uma vez só (no protótipo, o título e o número repetem "1.517 kcal"); as quatro partes num grupo só, separadas por linhas finas, em vez de quatro cartões | 9.3 |
 | 3. Comida | A foto como a entrada mais à mão no C2; no C3, a correção por item com a porção em passos grandes e "Desfazer" | 9.2 |
-| 4. Treino | Na tela de uso (T3): a série anterior ao lado da atual ("na última: 40 kg × 10"), os botões de mais e menos grandes, ao alcance do polegar. Manter a tela acesa durante o treino (Wake Lock, só no site instalado) é comportamento novo: fica na Q-188 | 9.1, 9.4 |
+| 4. Treino | Na tela de uso (T3): a série anterior ao lado da atual ("na última: 40 kg × 10"), os botões de mais e menos grandes, ao alcance do polegar. Manter a tela acesa durante o treino (Wake Lock, só no site instalado) não entra (DEC-114) | 9.1, 9.4 |
 | 5. Evolução | A tendência em destaque, com os pesos do dia apagados atrás; quando a tendência revisar dias passados, o PQ diz quando e por quê; cada gráfico com a tabela por trás para o leitor de tela | 9.2, 9.5 |
 | 6. Você e o responsável | De 14 a 17, nenhum ajuste começa no modo menos protetivo, e a tela diz que o responsável só pode deixar mais restrito (DEC-012) | 9.7 |
 | 7. Administrador | Sem mudança de padrão: denso, para o iPad; só a barra e a raiz de texto de "Todas" | — |
@@ -571,15 +571,9 @@ alegações delas, sem verificação independente.
 8. ~~Código de barras no começo?~~ Respondida: tudo está desenhado, com a ordem das entregas (DEC-010).
 9. ~~Sequências?~~ Respondida: só constância semanal (DEC-027).
 
-As de 19/11/2026, todas respondidas. Da seção 9 (01/12/2026):
+As de 19/11/2026, todas respondidas. As da seção 9 (01/12/2026) também:
 
-10. **Q-186** Qual plano do Figma? O arquivo do Toada está no plano Starter, que aceita 3 páginas por arquivo, 1 modo
-    de variável (o escuro não vira modo) e um limite de uso do conector do Claude, que acabou no fim da seção 2.
-    Sugestão: o Professional para o Jean (com lugar de edição), enquanto durar a trilha de design. Sem ele, uma seção
-    por vez, com pausas.
-11. **Q-187** No Hoje, "Falar com a Dani" fica só no botão do topo (o mesmo toque, num lugar só) e as ações rápidas
-    ficam duas ("Registrar refeição" e "+ água")? A árvore lista as três; o redesenho propõe tirar a repetição.
-    Sugestão: sim, com a árvore atualizada no PR que aprovar a seção.
-12. **Q-188** No treino em andamento (T3), a tela fica acesa sozinha (Wake Lock, só no site instalado, iOS 18.4 ou
-    mais novo)? É comportamento novo: entra em `docs/fluxo/` e em `funcionalidades.md` se o Jean aceitar. Sugestão:
-    sim, com um ajuste para desligar em Você.
+10. ~~Qual plano do Figma?~~ Respondida: o Starter, com a leitura pelo `scripts/figma_ler.mjs` e um arquivo por seção
+    (DEC-112).
+11. ~~No Hoje, "Falar com a Dani" só no botão do topo e duas ações rápidas?~~ Respondida: sim (DEC-113).
+12. ~~A tela acesa sozinha no treino em andamento (T3)?~~ Respondida: não; nada entra no fluxo (DEC-114).

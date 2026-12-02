@@ -3,7 +3,51 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-112**.
+Próximo número livre: **DEC-115**.
+
+## DEC-114 — A tela não fica acesa sozinha no treino
+
+01/12/2026. Responde a Q-188 (de `pesquisa/design.md`, seção 9.8).
+
+- **A decisão do Jean:** não. No treino em andamento (T3), a tela segue o que o aparelho faz (apaga no tempo de sempre);
+  o Toada não usa o Wake Lock.
+- **Nada entra no fluxo:** a `arvore.md`, a `funcionalidades.md` e o desenho da seção 4 (Treino) ficam como estão; não
+  existe ajuste novo em Você.
+
+Aplicada em `pesquisa/design.md` (seção 9.8), `design/figma.md` e `questoes-abertas.md`.
+
+## DEC-113 — No Hoje, "Falar com a Dani" fica só no botão do topo
+
+01/12/2026. Responde a Q-187 (de `pesquisa/design.md`, seção 9.8, linha "2. Hoje"; o redesenho da seção 2 no Figma).
+
+- **A decisão do Jean:** sim. No Hoje (H), "Falar com a Dani" fica só no botão do topo, o mesmo de toda tela (regra 2 da
+  `arvore.md`), e as ações rápidas ficam duas: "Registrar refeição" (quando não for a ação principal) e "+ água".
+- **Os toques não mudam:** a conversa continua a 1 toque do Hoje e de qualquer tela; sai só a repetição.
+- O protótipo no `toada` fica como está, como referência (DEC-109); as telas reais do Hoje seguem o Figma.
+
+Aplicada em `fluxo/arvore.md` (Hoje), `fluxo/funcionalidades.md` (itens 2.01 e 2.02), `pesquisa/design.md` (seção 9.8),
+`design/figma.md` e `questoes-abertas.md`.
+
+## DEC-112 — O Figma no plano Starter: ler pelo script, um arquivo por seção
+
+01/12/2026. Responde a Q-186. Aplica o ADR 0004 do `saas-standards` (seção "Como ler e escrever no Figma", 01/12/2026).
+
+- **A decisão do Jean:** fica no plano **Starter** do Figma.
+- **Ler:** sempre pela API REST, com o `scripts/figma_ler.mjs` (cópia do `saas-standards`): a lista das páginas e das
+  telas, a captura (PNG) e a estrutura (JSON) de cada tela. O token (`FIGMA_TOKEN`, só leitura de arquivo) fica nas
+  variáveis do ambiente do Claude Code, nunca no repositório. Conferido nesta sessão: a lista das páginas do "Toada —
+  App" e a captura da área "Depois" da seção 2 vieram pelo script.
+- **Escrever:** pelo MCP do Figma (`use_figma`). O ADR 0004 diz que a escrita fica fora do limite do Starter, mas, em
+  01/12/2026, a primeira chamada desta sessão foi recusada com o aviso do limite de chamadas do Starter. Por isso o ajuste
+  pendente da seção 2 não saiu e fica com o Jean, à mão, ou para quando o conector voltar (`design/figma.md`).
+- **Um arquivo por seção:** o Starter aceita 3 páginas por arquivo. O "Toada — App" fica com a Capa, os Tokens e a seção
+  2; cada seção seguinte nasce num arquivo próprio, com a mesma Capa e os mesmos Tokens.
+- **O escuro em variáveis à parte:** o Starter tem 1 modo de variável; o escuro fica nas variáveis `escuro/...`, ao lado
+  das `claro/...`.
+- **Pendência fora deste repositório:** o ADR 0004 diz que a escrita pelo MCP fica "sem limite"; o orquestrador confere
+  com o que aconteceu aqui.
+
+Aplicada em `scripts/figma_ler.mjs`, `scripts/LEIA-ME.md`, `design/figma.md` e `questoes-abertas.md`.
 
 ## DEC-111 — Os e-mails do código saem do duartecavalheiro.com, pelo Resend
 
