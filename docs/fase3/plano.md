@@ -2,7 +2,7 @@
 
 Escrito em 21/11/2026, no fechamento da Fase 2 (DEC-092). Atualizado em 30/11/2026: o Merge é do orquestrador (DEC-094).
 Atualizado em 01/12/2026: o item 1 da entrega 1, o sistema (DEC-106); a trilha de design, com as telas reais nascendo do
-Figma aprovado (DEC-109); e o banco no Postgres do Dokploy, com a saída do Supabase (DEC-110). A Fase 3 põe o Toada de
+Figma aprovado (DEC-109); e o banco no Postgres do Dokploy, com a saída do Supabase (DEC-110) e o fuso do n8n (passo 2.8). A Fase 3 põe o Toada de
 pé: o servidor (o n8n e o banco no Dokploy), a IA de verdade e as telas reais, desenhadas no Figma a partir do
 protótipo. **Este documento não começa o código:** diz o que entra em cada entrega, em que ordem, como se testa e o que
 o Jean precisa fazer antes da entrega 1.
@@ -232,11 +232,50 @@ orquestrador depois do item 2.5.
    `crypto` do Node nos Code nodes, para conferir a prova do GitHub, DEC-108), no endereço do passo 1.2, com o HTTPS do
    Traefik. A `N8N_ENCRYPTION_KEY` fica guardada fora da VPS.
    - **Como uma variável entra no n8n do Toada:** o modelo "n8n with Postgres" lista as variáveis uma a uma no
-     `environment:` do serviço `n8n`, no próprio Compose (não lê a aba Environment do Dokploy). Então: Dokploy › projeto
+     `environment:` do serviço `n8n`, no próprio Compose. A aba Environment do Dokploy só chega ao n8n quando o Compose
+     a cita com `${NOME}` (ex.: `- GENERIC_TIMEZONE=${GENERIC_TIMEZONE}`); o que vale é o que o `environment:` diz.
+     Então: Dokploy › projeto
      **toada** › o serviço Compose › a aba do Compose (o editor do `docker-compose.yml`) › dentro de `n8n:` ›
      `environment:`, acrescentar a linha (ex.: `- NODE_FUNCTION_ALLOW_BUILTIN=crypto`) › **Save** › **Deploy**. Conferir
      que a imagem continua fixa em `n8nio/n8n:2.40.5` (o modelo vem com `latest`). O task runner do n8n 2.x roda dentro
      do mesmo serviço, então a variável basta ali.
+8. **O fuso do n8n: arrumação (01/12/2026).** Na aba Environment do projeto **toada** no Dokploy está
+   `GENERIC_TIMEZONE=Europe/Berlin` (o padrão do modelo), e o item 7 pede `America/Sao_Paulo`.
+   - **O que já está certo:** os workflows 00 a 03 fixam o fuso de Brasília em `settings.timezone`
+     (`America/Sao_Paulo`), e o fuso do workflow vence o `GENERIC_TIMEZONE`. A publicação manda o `timezone` ao n8n e
+     republica o workflow se ele estiver diferente lá (`scripts/n8n_api.mjs`, DEC-108). O único gatilho com hora é o do
+     02 (Limpeza): todo dia às 3h30 no fuso do workflow, ou seja, **3h30 de Brasília** (6h30 em UTC), mesmo com Berlim
+     no Dokploy. O `001_sistema.sql` grava a última rodada com `AT TIME ZONE 'America/Sao_Paulo'`, sem depender do n8n.
+   - **Por que corrigir mesmo assim:** o `GENERIC_TIMEZONE` é o fuso de qualquer workflow que não diga o seu (um
+     criado na tela do n8n, por exemplo) e o fuso padrão que a tela mostra. Com Brasília lá também, um esquecimento não
+     vira um horário quatro horas errado (cinco no horário de verão da Europa).
+   - **O passo a passo (o Jean, uma vez):**
+     1. Fora das 3h30 e sem nenhuma Action "Publicar no banco e no n8n" rodando (GitHub › `toada-sistema` ›
+        **Actions**). Não precisa do snapshot: nada no banco muda.
+     2. Dokploy › projeto **toada** › o serviço Compose (o "n8n with Postgres") › a aba do Compose (o editor do
+        `docker-compose.yml`) › dentro de `n8n:` › `environment:`, procurar a linha do `GENERIC_TIMEZONE`:
+        - se ela diz `- GENERIC_TIMEZONE=Europe/Berlin` (ou outro fuso escrito ali), trocar por
+          `- GENERIC_TIMEZONE=America/Sao_Paulo`;
+        - se ela diz `- GENERIC_TIMEZONE=${GENERIC_TIMEZONE}`, deixar a linha como está (o valor vem da aba
+          Environment, passo 3);
+        - se não há a linha, acrescentar `- GENERIC_TIMEZONE=America/Sao_Paulo` junto das outras do `environment:`
+          do `n8n:` (não no do Postgres).
+     3. Na aba **Environment** do mesmo serviço, trocar `GENERIC_TIMEZONE=Europe/Berlin` por
+        `GENERIC_TIMEZONE=America/Sao_Paulo`, para as duas telas dizerem o mesmo (mesmo quando o Compose não lê esta aba).
+     4. Antes de salvar, conferir que nada mais mudou no Compose: a imagem continua `n8nio/n8n:2.40.5`, e seguem lá o
+        `NODE_FUNCTION_ALLOW_BUILTIN=crypto`, o `EXECUTIONS_DATA_SAVE_ON_SUCCESS=none` e o
+        `EXECUTIONS_DATA_PRUNE=true`.
+     5. **Save** (no editor do Compose e na aba Environment) › **Deploy**. O n8n reinicia em alguns segundos; nesse
+        tempo, os webhooks não respondem. O Postgres e os dois bancos (o do n8n e o `toada`) ficam como estão: **nenhum
+        dado é apagado**.
+   - **O que conferir depois:**
+     1. O n8n abre e pede a entrada de sempre; em **Overview**, os workflows 00 a 03 continuam ligados.
+     2. Abrir o 02 › **⋯** › **Settings** › **Timezone**: ele continua `America/Sao_Paulo`. Abrir a lista do campo
+        (sem mudar nada): a primeira opção agora diz "Default - America/Sao_Paulo". Fechar sem salvar (o X no canto).
+     3. Em **Executions**, na manhã seguinte: o 02 rodou com sucesso às 3h30 (a lista mostra a hora no fuso do iPad,
+        o de Brasília).
+     4. Se o n8n não abrir depois do Deploy: Dokploy › o serviço Compose › **Logs** do `n8n`, e chamar o orquestrador
+        com a mensagem (sem copiar nenhuma senha ou chave que apareça ali).
 
 ### 3. O n8n — feito em 01/12/2026
 
