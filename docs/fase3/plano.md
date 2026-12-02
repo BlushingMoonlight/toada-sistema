@@ -1,10 +1,10 @@
 # Fase 3: o plano
 
 Escrito em 21/11/2026, no fechamento da Fase 2 (DEC-092). Atualizado em 30/11/2026: o Merge é do orquestrador (DEC-094).
-Atualizado em 01/12/2026: o item 1 da entrega 1, o sistema (DEC-106); a trilha de design, com as telas reais nascendo do
-Figma aprovado (DEC-109); e o banco no Postgres do Dokploy, com a saída do Supabase (DEC-110) e o fuso do n8n (passo 2.8). A Fase 3 põe o Toada de
-pé: o servidor (o n8n e o banco no Dokploy), a IA de verdade e as telas reais, desenhadas no Figma a partir do
-protótipo. **Este documento não começa o código:** diz o que entra em cada entrega, em que ordem, como se testa e o que
+Atualizado em 01/12/2026: o item 1 da entrega 1, o sistema (DEC-106); a trilha de design, com as telas reais nascendo da
+prancheta aprovada (DEC-115); e o banco no Postgres do Dokploy, com a saída do Supabase (DEC-110) e o fuso do n8n (passo 2.8). A Fase 3 põe o Toada de
+pé: o servidor (o n8n e o banco no Dokploy), a IA de verdade e as telas reais, desenhadas nas pranchetas em HTML a
+partir do protótipo. **Este documento não começa o código:** diz o que entra em cada entrega, em que ordem, como se testa e o que
 o Jean precisa fazer antes da entrega 1.
 
 ## O que a Fase 3 recebe pronto
@@ -14,9 +14,9 @@ o Jean precisa fazer antes da entrega 1.
 - **O desenho** (`docs/design/` e o protótipo no `toada`): 384 telas em HTML, com os estados, as versões de 14 a
   17, os tokens e os componentes. Cada tela declara o seu código da árvore (`data-tela`).
 - **A conferência** (`scripts/conferir_fase2.mjs`): continua rodando em todo PR. Na Fase 3, ela segue conferindo o
-  protótipo, que é o ponto de partida do Figma (DEC-109).
-- **A trilha de design** (DEC-109): a pesquisa de 01/12/2026 (`docs/pesquisa/design.md`, seção 9) e o arquivo do Toada
-  no Figma (`docs/design/figma.md`), uma seção da árvore por vez, com o antes e o depois, para o Jean aprovar.
+  protótipo, que é o ponto de partida das pranchetas (DEC-115).
+- **A trilha de design** (DEC-109): a pesquisa de 01/12/2026 (`docs/pesquisa/design.md`, seção 9) e as pranchetas em HTML
+  (`docs/design/pranchetas.md`), uma seção da árvore por vez, com o redesenho e o ponto de partida, para o Jean aprovar.
 - **A base técnica** (`conhecimento/`): 47 protocolos em rascunho, esperando o CRN e o CREF (Q-155).
 
 ## Como cada entrega trabalha
@@ -24,7 +24,7 @@ o Jean precisa fazer antes da entrega 1.
 ```mermaid
 flowchart LR
     A["SQL novo<br/>sql/NNN_assunto.sql"] --> B["Workflows<br/>n8n/NN - Área - Nome.json"]
-    B --> C["Telas reais<br/>do Figma aprovado"]
+    B --> C["Telas reais<br/>da prancheta aprovada"]
     C --> D["Testes<br/>cenários e jornadas"]
     D --> E["Merge do orquestrador, com a CI verde<br/>a Action publica no banco e no n8n"]
 ```
@@ -36,7 +36,7 @@ flowchart LR
 2. **Os workflows.** Antes de editar um que já existe, uma cópia nova do n8n (Action "Cópia diária do n8n"). Um arquivo
    por workflow em `n8n/`, com o nome `NN - Área - Nome`. Todo webhook começa pelo porteiro (03); toda falha vai ao 01 e
    aparece só no administrador (DEC-018).
-3. **As telas reais**, no `toada`, a partir da seção **aprovada no Figma** (DEC-109): o desenho do Figma, a mesma tela
+3. **As telas reais**, no `toada`, a partir da **prancheta aprovada** da seção (DEC-115): o desenho da prancheta, a mesma tela
    da árvore (o mesmo `data-tela`), os textos de `voz.md` e os tokens, com as chamadas aos webhooks de `arquitetura.md`
    no lugar dos dados de exemplo. Seção ainda não aprovada não ganha tela real. O protótipo fica como está, como
    referência. O `verificar_design.mjs` vale também para as telas reais.
@@ -80,8 +80,9 @@ anterior e de o Jean testar num iPhone e num iPad de verdade (Q-060).
 - **Onde:** no `toada`, numa pasta nova do app (o nome sai no primeiro PR de tela), servida pelo GitHub Pages em
   `https://blushingmoonlight.github.io/toada/`, sem domínio próprio por enquanto (DEC-015, DEC-103). O protótipo
   continua em `prototipo/`, com `noindex`.
-- **Como:** cada tela real nasce da tela **aprovada no Figma** (`docs/design/figma.md`), com o mesmo `data-tela` do
-  protótipo e os mesmos tokens; o HTML do protótipo serve de base só no que o Figma não mudou. Os números de exemplo
+- **Como:** cada tela real nasce da tela **aprovada na prancheta** (`docs/design/pranchetas.md`), com o mesmo `data-tela`
+  do protótipo, os mesmos tokens e os mesmos componentes; o HTML do protótipo serve de base só no que a prancheta não
+  mudou. Os números de exemplo
   viram chamadas aos webhooks (`arquitetura.md`, "Webhooks que o app chama"). O `prototipo.js` não
   vai para o app; o `toada.js` (datas e tema) vai.
 - **O que entra junto:** o manifesto e o service worker (para instalar na Tela de Início e receber Web Push), a sessão

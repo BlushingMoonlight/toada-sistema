@@ -1,15 +1,15 @@
-<!-- bloco-saas-standards v7 — início (copiado do saas-standards; não editar à mão). ADICIONADO no topo do CLAUDE.md do repo; o conteúdo local continua abaixo. -->
+<!-- bloco-saas-standards v9 — início (copiado do saas-standards; não editar à mão). ADICIONADO no topo do CLAUDE.md do repo; o conteúdo local continua abaixo. -->
 Este repositório segue os padrões de `saas-standards` (fonte única da verdade).
 **Em conflito entre este bloco e o conteúdo local abaixo, o bloco vence** (ex.: fluxo, PR, revisão, merge).
 
-- **Fluxograma primeiro:** toda feature nova **ou mudança de comportamento** passa pelo fluxograma antes do design. Depois: pesquisa → Figma → código. O fluxograma é fluxo/dados/conexões/toques, não visual.
+- **Fluxograma primeiro:** toda feature nova **ou mudança de comportamento** passa pelo fluxograma antes do design. Depois: pesquisa → protótipo em HTML → código. O fluxograma é fluxo/dados/conexões/toques, não visual.
 - **Git é a única via de escrita em produção;** MCP é leitura/rascunho.
 - **Tudo por PR em português, com revisor independente; nunca push na `main`.** Quem dá o merge é o **orquestrador** (sessão do `saas-standards`), com a CI verde; PR que apaga dado em produção precisa do ok do Jean antes. Esta sessão abre o PR e para; não mergeia.
 - **Alinhamento perfeito:** o PR escreve a doc no estado de **depois do merge** ("saiu", "concluída", nunca "aberto" sobre si mesmo); o último PR de um trabalho fecha tudo; Issues e índice são atualizados logo depois do merge.
 - **Transversal é ADR; local é DEC; ADR vence DEC.**
 - **Banco:** mora no projeto de cada um no Dokploy, no Postgres do modelo "n8n with Postgres", num banco separado do banco do n8n (ADR 0012). **Sem Supabase.** Mudança de banco só por plano aprovado — não migre nem adapte por conta própria.
-- **Recurso compartilhado: pare e pergunte.** A VPS é única (n8n, Postgres, Chatwoot, Evolution juntos) e o formulário da AVX passa pelo workflow 41 do RXSync. A "Central RXSync" é o painel admin do RXSync e **fica** (a antiga Central pessoal já foi apagada).
-<!-- bloco-saas-standards v7 — fim -->
+- **Recurso compartilhado: pare e pergunte.** A VPS da Hostinger e o Dokploy são de todos os projetos (ADR 0011); dentro deles, cada projeto tem o seu n8n, banco e Evolution, sem nada dividido entre projetos. A "Central RXSync" é o painel admin do RXSync e **fica**.
+<!-- bloco-saas-standards v9 — fim -->
 
 # Instruções para o Claude neste repositório
 
@@ -39,8 +39,9 @@ O método é o centro do projeto ([`docs/fluxo/LEIA-ME.md`](docs/fluxo/LEIA-ME.m
 2. **O encaixe**: em que ponto da árvore ([`docs/fluxo/arvore.md`](docs/fluxo/arvore.md)) a tela ou a ação entra, com
    os nomes do dicionário ([`docs/fluxo/dados.md`](docs/fluxo/dados.md)).
 3. **Só então o visual** (layout, UI, UX e UX writing), que começa na Fase 2, depois que o Jean aprovar a Fase 1.
-   Layout passa pela pesquisa e pelo Figma antes do código (ADR 0004 do `saas-standards`, DEC-109): o protótipo em HTML
-   é o ponto de partida, e as telas reais nascem do Figma aprovado pelo Jean ([`docs/design/figma.md`](docs/design/figma.md)).
+   Layout passa pela pesquisa e pela prancheta em HTML antes do código (ADR 0004 do `saas-standards`, DEC-115): uma
+   prancheta por seção no `toada` (`prototipo/pranchetas/`), ajustes em lote, e as telas reais nascem da prancheta
+   aprovada pelo Jean ([`docs/design/pranchetas.md`](docs/design/pranchetas.md)).
 
 Todo PR que muda tela, ação ou texto que a pessoa lê mostra a árvore e os toques (seção "Fluxo e design" do modelo).
 
