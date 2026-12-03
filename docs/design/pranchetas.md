@@ -1,7 +1,7 @@
 # As pranchetas do Toada
 
 Para o Jean e as sessões que desenham. Escrito em 02/12/2026 (DEC-115), pelo ADR 0004 do `saas-standards` ("Design:
-fluxo → pesquisa → HTML → código"), e depois pela DEC-116 (o que acontece na aprovação). O desenho mora no código: as
+fluxo → pesquisa → HTML → código"), e depois pelas DEC-116 e DEC-117 (o que acontece na aprovação). O desenho mora no código: as
 telas reais da Fase 3 nascem da prancheta **aprovada pelo Jean**, já aplicada nas telas do protótipo daquela seção.
 
 - **A pesquisa que manda no redesenho:** [`docs/pesquisa/design.md`](../pesquisa/design.md), seção 9 (a tabela "O que
@@ -64,9 +64,9 @@ flowchart LR
 
 | Seção | Telas | Prancheta | Situação |
 | --- | --- | --- | --- |
-| 1. Começo | Passos 1 a 17, R1 | `toada/prototipo/pranchetas/secao-1/` | Pronta, esperando o Jean |
+| 1. Começo | Passos 1 a 17, R1 | Aplicada em `toada/prototipo/comeco/` | Aprovada em 03/12/2026 (DEC-117) |
 | 2. Hoje e a conversa | H (adulto e 14 a 17), P, PQ | Aplicada em `toada/prototipo/hoje/` | Aprovada em 03/12/2026 (DEC-116) |
-| 3. Comida | C a C10 | — | A fazer |
+| 3. Comida | C a C10 | `toada/prototipo/pranchetas/secao-3/` | Pronta, esperando o Jean |
 | 4. Treino | T a T11 | — | A fazer |
 | 5. Evolução | E a E9 | — | A fazer |
 | 6. Você e o responsável | V a V14, R a R7 | — | A fazer |
@@ -103,10 +103,11 @@ a ação rápida.
 
 ### A seção 1: o Começo
 
-- **O endereço**, depois do Merge do `toada`:
-  `https://blushingmoonlight.github.io/toada/prototipo/pranchetas/secao-1/` (os 17 passos e o R1, com os estados de erro
-  do passo 2 e do 10 e o carregamento do 14; com `?perfil=adolescente` no endereço de uma tela, o caminho de 14 a 17).
-- **As capturas** (03/12/2026, a rodada final), em 390 e 820 px, claro e escuro:
+- **Aprovada pelo Jean em 03/12/2026** ("Aprovado"), sem ajuste (DEC-117). O desenho está aplicado nas 40 telas de
+  `toada/prototipo/comeco/`, e a prancheta saiu do `toada`.
+- **As telas aplicadas** (03/12/2026, 390 px, claro): [nome](capturas/pranchetas/secao-1/aplicada-04-nome-390-claro.png) ·
+  [primeira semana](capturas/pranchetas/secao-1/aplicada-14-proposta-390-claro.png).
+- **As capturas da prancheta aprovada** (03/12/2026, o registro), em 390 e 820 px, claro e escuro:
   [boas-vindas](capturas/pranchetas/secao-1/01-boas-vindas-390-claro.png) ·
   [nascimento com erro](capturas/pranchetas/secao-1/02-nascimento-erro-390-claro.png) ·
   [nome](capturas/pranchetas/secao-1/04-nome-390-claro.png) · [corpo](capturas/pranchetas/secao-1/10-corpo-390-claro.png) ·
@@ -120,8 +121,33 @@ a ação rápida.
   barra fina embaixo, lido uma vez só pelo leitor de tela; o campo em foco nunca atrás da ação fixa (WCAG 2.2, 2.4.11);
   o texto que acompanha o tamanho escolhido no iPhone; o brilho do carregamento que para em uns 4 segundos; e, no passo
   14, as metas numa linha cada, como no Hoje aprovado.
-- **As variantes novas** do `componentes.css`: `.passo--escrito`, `.foco-livre`, `.texto-do-sistema` e
-  `.esqueleto--para`.
+- **O que virou padrão** no `componentes.css` (DEC-117): o `.passo` com o passo escrito em cima; o esqueleto que para em
+  uns 4 segundos; na raiz (`html`), a fonte do sistema e o `scroll-padding-bottom` que tira o campo em foco de trás da
+  ação fixa e da barra, em todas as seções.
+
+### A seção 3: a Comida
+
+- **O endereço**, depois do Merge do `toada`:
+  `https://blushingmoonlight.github.io/toada/prototipo/pranchetas/secao-3/` (as telas: `c.html`, `c-adolescente.html`,
+  `registrar.html`, `confira.html`, `confira-mudou.html`, `codigo.html`, `refeicao.html` e `agua.html`; o C8, o C9 e o
+  C10 aparecem como estão, porque não mudam).
+- **As capturas** (03/12/2026, a rodada final), em 390 e 820 px, claro e escuro:
+  [Comida](capturas/pranchetas/secao-3/c-390-claro.png) ·
+  [Comida de 14 a 17](capturas/pranchetas/secao-3/c-adolescente-390-claro.png) ·
+  [Registrar](capturas/pranchetas/secao-3/registrar-390-claro.png) ·
+  [O que foi entendido](capturas/pranchetas/secao-3/confira-390-claro.png) ·
+  [depois de mudar a porção](capturas/pranchetas/secao-3/confira-mudou-390-claro.png) ·
+  [Produto do código](capturas/pranchetas/secao-3/codigo-390-claro.png) ·
+  [Refeição](capturas/pranchetas/secao-3/refeicao-390-claro.png) · [Água e sal](capturas/pranchetas/secao-3/agua-390-claro.png)
+  (o escuro e o 820 com o mesmo nome, trocando `390-claro` por `390-escuro`, `820-claro` ou `820-escuro`); a prancheta
+  inteira em [820](capturas/pranchetas/secao-3/prancheta-820-claro.png).
+- **O que entrou** (pesquisa, seção 9.8, linha "3. Comida", e os padrões das seções 1 e 2):
+  - o total do dia (C) e a água (C7) em linhas de meta;
+  - no C2, a câmera primeiro, com o quadro inteiro tocável, e as três ações rápidas com o ícone e a palavra na mesma
+    linha, uma por linha;
+  - no C3 e no C6, a porção de cada item com "−" e "+" de 52 px e o "Desfazer" no recado;
+  - no C4, a tabela por porção em linhas.
+- **As variantes novas** do `componentes.css`: `.atalhos--tres`, `.camera--tocar`, `.itens` e `.item`, `.porcao`.
 
 ## Questões abertas para o Jean
 

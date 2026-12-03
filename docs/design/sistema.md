@@ -104,7 +104,9 @@ forte para `#7C8594`.
   `viewport-fit=cover`), no topo, embaixo e dos lados (iPhone deitado).
 - **Teclado:** campo de 16 px ou mais (sem zoom); o campo em foco precisa ficar visível acima do teclado. Nas telas da
   etapa 4, a ação fixa embaixo acompanha o `visualViewport` ou se esconde enquanto o teclado estiver aberto, e isso é
-  conferido num iPhone de verdade (tarefa Q-060).
+  conferido num iPhone de verdade (tarefa Q-060). A raiz rola o campo em foco para cima da ação fixa e da barra das
+  seções (`scroll-padding-bottom`, WCAG 2.2, 2.4.11) e usa a fonte do sistema (`-apple-system-body`, com a família
+  trocada para a Inter), para o texto acompanhar o tamanho escolhido nos Ajustes do iPhone (DEC-117).
 - Sem a barra do Safari, todo nível abaixo do primeiro tem "‹ Voltar" (`.voltar`).
 
 ## 9. Ícones
@@ -139,7 +141,7 @@ A página `prototipo/componentes/` mostra cada um em todos os estados:
 | Vazio, carregando, erro | `.vazio`, `.esqueleto`, `.falhou` | Toda lista e tela de dados |
 | Confirmação de nível 2 | `.veu` e `.folha` | Cancelar, mudar meta, excluir |
 | Seções | `.secoes` (barra ou trilho) | Toda tela de primeiro nível |
-| Telas de passo | `.tela--passo`, `.acao-fixa--sozinha`, `.passo` (a barra de passos), `.opcao--texto`, `.opcoes--grade`, `.campo__entrada--codigo`, `.detalhe`, `.rascunho` | O começo e outras sequências, sem a barra das seções |
+| Telas de passo | `.tela--passo`, `.acao-fixa--sozinha`, `.passo` (o passo escrito em cima e a barra fina embaixo, DEC-117), `.opcao--texto`, `.opcoes--grade`, `.campo__entrada--codigo`, `.detalhe`, `.rascunho` | O começo e outras sequências, sem a barra das seções |
 
 ## 11. O verificador
 
