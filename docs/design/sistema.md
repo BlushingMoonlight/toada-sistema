@@ -133,9 +133,10 @@ A página `prototipo/componentes/` mostra cada um em todos os estados:
 | Mensagem da Dani e conversa | `.dani` (e `.dani--titulo`, a mensagem como título do dia), `.balao`, `.balao--pessoa`, `.compositor` | Hoje, conversa |
 | Avisos | `.aviso--risco`, `--atencao`, `--bom`; `.recado` (Desfazer) | Hoje, assinatura, todo registro |
 | Medidas e progresso | `.medidas`, `.medida`, `.progresso`; `.aprox` (~650 kcal, DEC-019) | Comida, Evolução |
-| Metas do dia | `.metas`, `.meta` (uma linha por meta, com a barra embaixo; DEC-116) | Hoje, conversa |
+| Metas do dia | `.metas`, `.meta` (uma linha por meta, com a barra embaixo; DEC-116) | Hoje, conversa, Comida, Começo |
 | "Por que este número" | `.numero-tela`, `.partes`, `.parte` (DEC-116) | PQ |
-| Ações rápidas | `.atalhos` (duas no Hoje; três, com o ícone em cima, no registro da Comida) | Hoje, Comida |
+| Ações rápidas | `.atalhos` (duas lado a lado no Hoje; três, uma por linha, no registro da Comida, DEC-118) | Hoje, Comida |
+| Câmera e itens da refeição | `a.camera` (o quadro inteiro tira a foto), `.itens`, `.item`, `.porcao` (a porção com "−" e "+" de 52 px; DEC-118) | Comida |
 | Listas | `.lista`, `.linha` (e `.linha--destaque`, o bloco principal da tela) | Você, Treino, Comida, Hoje |
 | Formulário | `.campo` (com erro), `.opcoes` e `.opcao`, `.interruptor` | Começo, Você |
 | Vazio, carregando, erro | `.vazio`, `.esqueleto`, `.falhou` | Toda lista e tela de dados |

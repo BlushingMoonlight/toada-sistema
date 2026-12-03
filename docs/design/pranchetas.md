@@ -1,7 +1,7 @@
 # As pranchetas do Toada
 
 Para o Jean e as sessões que desenham. Escrito em 02/12/2026 (DEC-115), pelo ADR 0004 do `saas-standards` ("Design:
-fluxo → pesquisa → HTML → código"), e depois pelas DEC-116 e DEC-117 (o que acontece na aprovação). O desenho mora no código: as
+fluxo → pesquisa → HTML → código"), e depois pelas DEC-116 a DEC-118 (o que acontece na aprovação). O desenho mora no código: as
 telas reais da Fase 3 nascem da prancheta **aprovada pelo Jean**, já aplicada nas telas do protótipo daquela seção.
 
 - **A pesquisa que manda no redesenho:** [`docs/pesquisa/design.md`](../pesquisa/design.md), seção 9 (a tabela "O que
@@ -66,8 +66,8 @@ flowchart LR
 | --- | --- | --- | --- |
 | 1. Começo | Passos 1 a 17, R1 | Aplicada em `toada/prototipo/comeco/` | Aprovada em 03/12/2026 (DEC-117) |
 | 2. Hoje e a conversa | H (adulto e 14 a 17), P, PQ | Aplicada em `toada/prototipo/hoje/` | Aprovada em 03/12/2026 (DEC-116) |
-| 3. Comida | C a C10 | `toada/prototipo/pranchetas/secao-3/` | Pronta, esperando o Jean |
-| 4. Treino | T a T11 | — | A fazer |
+| 3. Comida | C a C10 | Aplicada em `toada/prototipo/comida/` | Aprovada em 03/12/2026 (DEC-118) |
+| 4. Treino | T a T11 | `toada/prototipo/pranchetas/secao-4/` | Pronta, esperando o Jean |
 | 5. Evolução | E a E9 | — | A fazer |
 | 6. Você e o responsável | V a V14, R a R7 | — | A fazer |
 | 7. Administrador | AE, AH, AP a AY | — | A fazer |
@@ -127,11 +127,15 @@ a ação rápida.
 
 ### A seção 3: a Comida
 
-- **O endereço**, depois do Merge do `toada`:
-  `https://blushingmoonlight.github.io/toada/prototipo/pranchetas/secao-3/` (as telas: `c.html`, `c-adolescente.html`,
-  `registrar.html`, `confira.html`, `confira-mudou.html`, `codigo.html`, `refeicao.html` e `agua.html`; o C8, o C9 e o
-  C10 aparecem como estão, porque não mudam).
-- **As capturas** (03/12/2026, a rodada final), em 390 e 820 px, claro e escuro:
+- **Aprovada pelo Jean em 03/12/2026** ("Aprovado"), sem ajuste, inclusive as três ações rápidas uma por linha
+  (DEC-118). O desenho está aplicado nas telas de `toada/prototipo/comida/` (as 18 que tinham as peças antigas, em todos
+  os estados, e o estado novo `confira-mudou.html`, depois de mudar uma porção), e a prancheta saiu do `toada`.
+- **As telas aplicadas** (03/12/2026, 390 px, claro): [Comida](capturas/pranchetas/secao-3/aplicada-index-390-claro.png) ·
+  [Registrar](capturas/pranchetas/secao-3/aplicada-registrar-390-claro.png) ·
+  [O que foi entendido](capturas/pranchetas/secao-3/aplicada-confira-390-claro.png) ·
+  [Refeição](capturas/pranchetas/secao-3/aplicada-refeicao-390-claro.png) ·
+  [Água e sal](capturas/pranchetas/secao-3/aplicada-agua-390-claro.png).
+- **As capturas da prancheta aprovada** (03/12/2026, o registro), em 390 e 820 px, claro e escuro:
   [Comida](capturas/pranchetas/secao-3/c-390-claro.png) ·
   [Comida de 14 a 17](capturas/pranchetas/secao-3/c-adolescente-390-claro.png) ·
   [Registrar](capturas/pranchetas/secao-3/registrar-390-claro.png) ·
@@ -147,7 +151,38 @@ a ação rápida.
     linha, uma por linha;
   - no C3 e no C6, a porção de cada item com "−" e "+" de 52 px e o "Desfazer" no recado;
   - no C4, a tabela por porção em linhas.
-- **As variantes novas** do `componentes.css`: `.atalhos--tres`, `.camera--tocar`, `.itens` e `.item`, `.porcao`.
+- **O que virou padrão** no `componentes.css` (DEC-118): as ações rápidas, quando são três, uma por linha; a câmera
+  (`a.camera`) que tira a foto com um toque; os itens de uma refeição (`.itens`, `.item`) e a porção (`.porcao`) como
+  componentes.
+
+### A seção 4: o Treino
+
+- **O endereço**, depois do Merge do `toada`:
+  `https://blushingmoonlight.github.io/toada/prototipo/pranchetas/secao-4/` (as telas: `t.html`, `t-adolescente.html`,
+  `hoje.html`, `serie.html`, `serie-descanso.html`, `serie-adolescente.html`, `fim.html`, `registrar.html`, `ciclo.html`
+  e `analise.html`; o T5, o T7, o T8 e o T9 aparecem como estão, porque já seguiam os padrões aprovados).
+- **As capturas** (03/12/2026, a rodada final), em 390 e 820 px, claro e escuro:
+  [Treino](capturas/pranchetas/secao-4/t-390-claro.png) ·
+  [Treino de 14 a 17](capturas/pranchetas/secao-4/t-adolescente-390-claro.png) ·
+  [Treino em andamento](capturas/pranchetas/secao-4/serie-390-claro.png) ·
+  [descanso](capturas/pranchetas/secao-4/serie-descanso-390-claro.png) ·
+  [Fim do treino](capturas/pranchetas/secao-4/fim-390-claro.png) ·
+  [Registrar atividade](capturas/pranchetas/secao-4/registrar-390-claro.png) ·
+  [O ciclo do treino](capturas/pranchetas/secao-4/ciclo-390-claro.png) ·
+  [Análise da sessão](capturas/pranchetas/secao-4/analise-390-claro.png)
+  (o escuro e o 820 com o mesmo nome, trocando `390-claro` por `390-escuro`, `820-claro` ou `820-escuro`); a prancheta
+  inteira em [820](capturas/pranchetas/secao-4/prancheta-820-claro.png).
+- **O que entrou** (pesquisa, seção 9.8, linha "4. Treino", e os padrões das seções 1 a 3):
+  - no T, o resumo da semana em linhas de meta (os treinos feitos e a semana do ciclo, que leva ao T10) e o treino de
+    hoje em destaque;
+  - no T3, a tela de uso: no celular, a carga, as repetições e "Quanto ainda dava?" embaixo, perto do polegar e do
+    "Feita"; a série anterior ao lado de cada número ("Carga · na última: 12 kg cada"); o passo escrito com a barra dos
+    exercícios em cima; o que se usa de vez em quando junto, em cima; o descanso numa faixa. A tela não fica acesa
+    sozinha (DEC-114);
+  - no T4, no T6 e no T11, as escalas de 1 a 5 e de 1 a 10 com cinco números por linha;
+  - no T10, as séries por músculo em linhas de meta.
+- **As variantes novas** do `componentes.css`: `.opcoes--escala`, `.tela--uso` com `.ajustes`, `.descanso` e o número
+  da série anterior dentro de `.ajuste__rotulo`.
 
 ## Questões abertas para o Jean
 
