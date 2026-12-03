@@ -128,10 +128,13 @@ A página `prototipo/componentes/` mostra cada um em todos os estados:
 | Botões | `.botao` + `--principal`, `--suave`, `--contorno`, `--texto`, `--perigo` | Em toda tela |
 | Cabeçalho, voltar, Dani | `.cabecalho`, `.voltar`, `.botao-dani`, `.dia`, `.saudacao` | Topo de toda tela |
 | Bloco e proposta | `.bloco`, `.proposta`, `.rotulo`, `.acoes` | Hoje, Comida, Treino |
-| Mensagem da Dani e conversa | `.dani`, `.balao`, `.balao--pessoa` | Hoje, conversa |
+| Mensagem da Dani e conversa | `.dani` (e `.dani--titulo`, a mensagem como título do dia), `.balao`, `.balao--pessoa`, `.compositor` | Hoje, conversa |
 | Avisos | `.aviso--risco`, `--atencao`, `--bom`; `.recado` (Desfazer) | Hoje, assinatura, todo registro |
-| Medidas e progresso | `.medidas`, `.medida`, `.progresso`; `.aprox` (~650 kcal, DEC-019) | Hoje, Comida, Evolução |
-| Listas | `.lista`, `.linha` | Você, Treino, Comida |
+| Medidas e progresso | `.medidas`, `.medida`, `.progresso`; `.aprox` (~650 kcal, DEC-019) | Comida, Evolução |
+| Metas do dia | `.metas`, `.meta` (uma linha por meta, com a barra embaixo; DEC-116) | Hoje, conversa |
+| "Por que este número" | `.numero-tela`, `.partes`, `.parte` (DEC-116) | PQ |
+| Ações rápidas | `.atalhos` (duas no Hoje; três, com o ícone em cima, no registro da Comida) | Hoje, Comida |
+| Listas | `.lista`, `.linha` (e `.linha--destaque`, o bloco principal da tela) | Você, Treino, Comida, Hoje |
 | Formulário | `.campo` (com erro), `.opcoes` e `.opcao`, `.interruptor` | Começo, Você |
 | Vazio, carregando, erro | `.vazio`, `.esqueleto`, `.falhou` | Toda lista e tela de dados |
 | Confirmação de nível 2 | `.veu` e `.folha` | Cancelar, mudar meta, excluir |

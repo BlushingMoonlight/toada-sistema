@@ -29,7 +29,7 @@ flowchart LR
   - **"O que mudou e por quê":** a lista numerada, com a seção da pesquisa, logo abaixo das telas, na mesma área;
   - **o ponto de partida:** as telas do protótipo da Fase 2 (`toada/prototipo/<seção>/`), como estão.
 - **As peças novas** entram no `componentes.css` como variantes dos componentes de sempre (por exemplo,
-  `.secoes--pilula`), para o ponto de partida continuar igual. Com a seção aprovada, cada variante vira o padrão do seu
+  `.passo--escrito`), para o ponto de partida continuar igual. Com a seção aprovada, cada variante vira o padrão do seu
   componente, uma vez, e não tela por tela.
 - **O design decide como mostrar, nunca o quê** (DEC-039): se a prancheta pedir uma tela, uma ação ou um toque
   diferente, a mudança entra antes em `docs/fluxo/`, com DEC, e vira questão para o Jean enquanto não for decidida (como

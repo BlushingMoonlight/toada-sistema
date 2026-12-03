@@ -190,7 +190,7 @@ O título é o que aparece no topo da tela. O **botão principal** é o único `
 | R4 Avisos e tempo de uso | Avisos e tempo de uso | "Salvar" | — |
 | R5 Encerrar o vínculo | Encerrar o vínculo ou excluir a conta | "Encerrar o vínculo" | "Excluir a conta do Lucas" |
 | R6 Assinatura | Assinatura do Lucas | "Assinar" | — |
-| PQ Por que este número | O número ("Por que 1.517 kcal") | "Entendi" | "A conta", "Os dados usados", "De onde vem a regra", "A última mudança"; "Falar com a Dani sobre este número" |
+| PQ Por que este número | "Por que esta meta de calorias" (de proteína, de água), com o número uma vez só embaixo | "Entendi" | "A conta", "Os dados usados", "De onde vem a regra", "A última mudança"; "Falar com a Dani sobre este número" |
 | C10 Nutrientes da semana | Nutrientes da semana | (é leitura) | Os grupos da semana; "Com o seu exame" |
 | T10 O ciclo do treino | O ciclo do treino | "Ver a próxima semana" | "Semana leve" e os sinais |
 | E6 Medidas do corpo | Medidas do corpo | "Registrar medidas" | "Importar relatório"; "Como medir" |

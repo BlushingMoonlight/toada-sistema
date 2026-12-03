@@ -17,8 +17,9 @@ da aprovação.
   como título do dia e o treino como bloco principal ficam como modificadores de papel (`.dani--titulo` e
   `.linha--destaque`), porque só o Hoje usa, e a mensagem da Dani nas outras seções continua como está.
 - **A seção aprovada vai para o protótipo:** as 41 telas de `toada/prototipo/hoje/` (o Hoje em todos os estados, a
-  conversa e o "Por que este número") seguem o desenho aprovado, com a proposta de proteína de 140 para 150 g e o motivo
-  coerente com ela. A página de componentes mostra as peças novas.
+  conversa e o "Por que este número") seguem o desenho aprovado. A proposta da Dani volta a ser a da água dos dias de treino (de 2,4 para
+  2,7 L), com o motivo de hidratação: a proteína da Ana já está em 2,0 g/kg (`telas.md`), e assim a proposta, a conversa
+  e a tela "aplicada" contam a mesma coisa; a coerência entre o que ela propõe e o porquê, que a prancheta pedia, fica. A página de componentes mostra as peças novas.
 - **A prancheta aprovada sai:** depois de aplicada, a prancheta da seção sai do `toada`, para não haver duas cópias da
   mesma tela; as telas da seção no protótipo passam a ser o desenho aprovado, de onde nascem as telas reais, e as
   capturas da prancheta ficam em `docs/design/capturas/pranchetas/` como registro.
