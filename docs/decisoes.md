@@ -14,7 +14,7 @@ Próximo número livre: **DEC-118**.
   uns 4 segundos em todo esqueleto; e, na raiz de toda tela, o texto que acompanha o tamanho escolhido no iPhone e o
   campo em foco nunca atrás da ação fixa nem da barra das seções (WCAG 2.2, 2.4.11). Os dois últimos valem para todas as
   seções, como a pesquisa pede (linha "Todas" da seção 9.8).
-- **A seção aprovada vai para o protótipo:** as 40 telas de `toada/prototipo/comeco/` seguem o desenho aprovado, com as
+- **A seção aprovada vai para o protótipo:** as 39 telas de passo de `toada/prototipo/comeco/` seguem o desenho aprovado, com as
   metas do passo 14 numa linha cada, em todos os estados (de 14 a 17, sem calorias, sem peso); o `prototipo.js` escreve
   "Passo N de 17" no caminho de 14 a 17. A prancheta da seção 1 saiu do `toada`, e as capturas ficam aqui como registro.
 - **A próxima prancheta é a da seção 3 (Comida)**, no mesmo método:

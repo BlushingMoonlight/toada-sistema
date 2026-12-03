@@ -103,7 +103,7 @@ a ação rápida.
 
 ### A seção 1: o Começo
 
-- **Aprovada pelo Jean em 03/12/2026** ("Aprovado"), sem ajuste (DEC-117). O desenho está aplicado nas 40 telas de
+- **Aprovada pelo Jean em 03/12/2026** ("Aprovado"), sem ajuste (DEC-117). O desenho está aplicado nas 39 telas de passo de
   `toada/prototipo/comeco/`, e a prancheta saiu do `toada`.
 - **As telas aplicadas** (03/12/2026, 390 px, claro): [nome](capturas/pranchetas/secao-1/aplicada-04-nome-390-claro.png) ·
   [primeira semana](capturas/pranchetas/secao-1/aplicada-14-proposta-390-claro.png).
