@@ -6,7 +6,8 @@ Lucas (15 anos, quer ganhar massa e correr melhor) com a mãe, a responsável. O
 os de [voz.md](voz.md); o visual é o de [sistema.md](sistema.md).
 
 - **O ponto de partida das pranchetas (DEC-115):** estas telas ficam embaixo de cada prancheta, como o ponto de partida
-  ([pranchetas.md](pranchetas.md)); as telas reais da Fase 3 nascem da prancheta aprovada, não deste HTML.
+  ([pranchetas.md](pranchetas.md)). Com a seção aprovada, as telas dela aqui passam a seguir o desenho aprovado, e é delas
+  que nascem as telas reais da Fase 3 (DEC-116); a seção 2 (Hoje e a conversa) já está assim.
 - **Por onde começar:** `prototipo/index.html`, o mapa, com o link de cada tela e de cada estado.
 - **O nome Toada (DEC-102):** as capturas das 55 telas onde o nome ou o logo aparecem foram refeitas em 01/12/2026,
   com a marca nova.

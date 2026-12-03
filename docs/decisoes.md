@@ -3,7 +3,31 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-116**.
+Próximo número livre: **DEC-117**.
+
+## DEC-116 — A seção 2 aprovada vira o padrão; a prancheta da seção 1
+
+03/12/2026. O Jean aprovou a prancheta da seção 2 ("Aprovado", 03/12/2026). Completa a DEC-115 no que acontece depois
+da aprovação.
+
+- **As variantes viram o padrão, uma vez, no `componentes.css`:** a barra das seções em pílula, as ações rápidas lado a
+  lado com ícone e palavra na mesma linha (as três da Comida continuam empilhadas até a prancheta da seção 3) e o campo e
+  o "Enviar" da conversa inteiros passam a ser o desenho de sempre desses componentes; as metas do dia (uma linha por
+  meta), as partes do "Por que este número" e o número escrito uma vez só entram como componentes; a mensagem da Dani
+  como título do dia e o treino como bloco principal ficam como modificadores de papel (`.dani--titulo` e
+  `.linha--destaque`), porque só o Hoje usa, e a mensagem da Dani nas outras seções continua como está.
+- **A seção aprovada vai para o protótipo:** as 41 telas de `toada/prototipo/hoje/` (o Hoje em todos os estados, a
+  conversa e o "Por que este número") seguem o desenho aprovado, com a proposta de proteína de 140 para 150 g e o motivo
+  coerente com ela. A página de componentes mostra as peças novas.
+- **A prancheta aprovada sai:** depois de aplicada, a prancheta da seção sai do `toada`, para não haver duas cópias da
+  mesma tela; as telas da seção no protótipo passam a ser o desenho aprovado, de onde nascem as telas reais, e as
+  capturas da prancheta ficam em `docs/design/capturas/pranchetas/` como registro.
+- **A próxima prancheta é a da seção 1 (Começo)**, no mesmo método: o passo escrito em cima da barra, o campo em foco
+  nunca atrás da ação fixa, o texto que acompanha o tamanho do iPhone, o carregamento que para de brilhar e, no passo 14,
+  as metas numa linha cada; as peças novas entram como variantes até o Jean aprovar.
+
+Aplicada em `design/pranchetas.md`, `design/telas.md`, `fase3/plano.md` e, no `toada`, em `assets/design/componentes.css`,
+`prototipo/hoje/`, `prototipo/componentes/`, `prototipo/prototipo.js` e `prototipo/pranchetas/secao-1/`.
 
 ## DEC-115 — O design em HTML: fluxo, pesquisa, prancheta e código
 
