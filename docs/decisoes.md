@@ -3,7 +3,30 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-117**.
+Próximo número livre: **DEC-118**.
+
+## DEC-117 — O Começo aprovado vira o padrão; a prancheta da seção 3
+
+03/12/2026. O Jean aprovou a prancheta da seção 1, o Começo ("Aprovado", 03/12/2026). Segue o caminho da DEC-116.
+
+- **As variantes viram o padrão, uma vez, no `componentes.css`:** a barra dos passos com o passo escrito em cima
+  ("Passo 4 de 16") e a barra fina embaixo, lido uma vez só pelo leitor de tela; o brilho do carregamento que para em
+  uns 4 segundos em todo esqueleto; e, na raiz de toda tela, o texto que acompanha o tamanho escolhido no iPhone e o
+  campo em foco nunca atrás da ação fixa nem da barra das seções (WCAG 2.2, 2.4.11). Os dois últimos valem para todas as
+  seções, como a pesquisa pede (linha "Todas" da seção 9.8).
+- **A seção aprovada vai para o protótipo:** as 39 telas de passo de `toada/prototipo/comeco/` seguem o desenho aprovado, com as
+  metas do passo 14 numa linha cada, em todos os estados (de 14 a 17, sem calorias, sem peso); o `prototipo.js` escreve
+  "Passo N de 17" no caminho de 14 a 17. A prancheta da seção 1 saiu do `toada`, e as capturas ficam aqui como registro.
+- **A próxima prancheta é a da seção 3 (Comida)**, no mesmo método:
+  - o total do dia e a água em linhas de meta, como no Hoje;
+  - no C2, a câmera primeiro, com o quadro inteiro tirando a foto, e as três ações rápidas no desenho aprovado na seção
+    2, uma por linha, porque três não cabem lado a lado a 390 px;
+  - no C3 e no C6, a porção de cada item com "−" e "+" grandes e o "Desfazer";
+  - no C4, a tabela por porção em linhas.
+  As telas C8, C9 e C10 não mudam. O fluxo não muda: mudar a quantidade de um item já é uma ação do C3 na `arvore.md`.
+
+Aplicada em `design/pranchetas.md`, `design/sistema.md` e, no `toada`, em `assets/design/componentes.css`,
+`prototipo/comeco/`, `prototipo/componentes/`, `prototipo/prototipo.js` e `prototipo/pranchetas/secao-3/`.
 
 ## DEC-116 — A seção 2 aprovada vira o padrão; a prancheta da seção 1
 
