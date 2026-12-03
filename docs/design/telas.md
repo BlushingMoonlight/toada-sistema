@@ -6,7 +6,8 @@ Lucas (15 anos, quer ganhar massa e correr melhor) com a mãe, a responsável. O
 os de [voz.md](voz.md); o visual é o de [sistema.md](sistema.md).
 
 - **O ponto de partida das pranchetas (DEC-115):** estas telas ficam embaixo de cada prancheta, como o ponto de partida
-  ([pranchetas.md](pranchetas.md)); as telas reais da Fase 3 nascem da prancheta aprovada, não deste HTML.
+  ([pranchetas.md](pranchetas.md)). Com a seção aprovada, as telas dela aqui passam a seguir o desenho aprovado, e é delas
+  que nascem as telas reais da Fase 3 (DEC-116); a seção 2 (Hoje e a conversa) já está assim.
 - **Por onde começar:** `prototipo/index.html`, o mapa, com o link de cada tela e de cada estado.
 - **O nome Toada (DEC-102):** as capturas das 55 telas onde o nome ou o logo aparecem foram refeitas em 01/12/2026,
   com a marca nova.
@@ -206,8 +207,10 @@ O Hoje (H), a conversa (P) e "Por que este número" (PQ) de [arvore.md](../fluxo
 Etapa 4, seção 2 (20/11/2026).
 
 **O que o Hoje mostra, nesta ordem** (arvore.md): o que espera a pessoa, uma coisa por vez (alerta de segurança;
-pagamento atrasado ou conta pausada; proposta; pergunta do dia); a mensagem da Dani; o treino de hoje; a comida
-(calorias e proteína, cada número abre o PQ); a água; os atalhos ("Registrar refeição", "+ água", "Falar com a Dani"; na prancheta e nas telas reais, "Falar com a Dani" fica só no botão do topo, DEC-113).
+pagamento atrasado ou conta pausada; proposta; pergunta do dia); a mensagem da Dani, como título do dia; logo abaixo, as
+duas ações rápidas ("Registrar refeição" e "+ água"; "Falar com a Dani" fica só no botão do topo, DEC-113); o treino de
+hoje, o bloco principal; comida e água num grupo só, uma linha por meta (calorias, proteína e água; cada número abre o
+PQ). Desenho da seção 2 aprovado em 03/12/2026 (DEC-116).
 A ação principal muda com o momento: "Começar o treino" perto do treino, "Registrar refeição" depois.
 
 **As regras de desenho que valem aqui:**

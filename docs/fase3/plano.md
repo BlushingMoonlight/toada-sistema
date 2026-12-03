@@ -36,10 +36,10 @@ flowchart LR
 2. **Os workflows.** Antes de editar um que já existe, uma cópia nova do n8n (Action "Cópia diária do n8n"). Um arquivo
    por workflow em `n8n/`, com o nome `NN - Área - Nome`. Todo webhook começa pelo porteiro (03); toda falha vai ao 01 e
    aparece só no administrador (DEC-018).
-3. **As telas reais**, no `toada`, a partir da **prancheta aprovada** da seção (DEC-115): o desenho da prancheta, a mesma tela
+3. **As telas reais**, no `toada`, a partir da **prancheta aprovada** da seção (DEC-115 e DEC-116), já aplicada nas telas do
+   protótipo daquela seção: o desenho aprovado, a mesma tela
    da árvore (o mesmo `data-tela`), os textos de `voz.md` e os tokens, com as chamadas aos webhooks de `arquitetura.md`
-   no lugar dos dados de exemplo. Seção ainda não aprovada não ganha tela real. O protótipo fica como está, como
-   referência. O `verificar_design.mjs` vale também para as telas reais.
+   no lugar dos dados de exemplo. Seção ainda não aprovada não ganha tela real. O `verificar_design.mjs` vale também para as telas reais.
 4. **Os testes**, antes do Merge (ver "Os testes", abaixo).
 5. **PR em par** (`toada` e `toada-sistema`), em português, com a ordem do Merge e os links dos PRs no fim. A sessão
    abre os PRs, roda os conferidores e o revisor e para; o orquestrador confere e dá o Merge com a CI verde (DEC-094).

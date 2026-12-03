@@ -448,7 +448,7 @@ pedir mudança de fluxo vira questão para o Jean (abaixo). A prancheta de cada 
 | 6. Você e o responsável | De 14 a 17, nenhum ajuste começa no modo menos protetivo, e a tela diz que o responsável só pode deixar mais restrito (DEC-012) | 9.7 |
 | 7. Administrador | Sem mudança de padrão: denso, para o iPad; só a barra e a raiz de texto de "Todas" | — |
 
-A seção 2 (Hoje e a conversa) é a primeira prancheta, porque fixa os padrões que as outras usam: a barra das seções, a
+A seção 2 (Hoje e a conversa) foi a primeira prancheta (aprovada em 03/12/2026, DEC-116; a seguinte é a da seção 1), porque fixa os padrões que as outras usam: a barra das seções, a
 ação fixa, a linha de meta e a ação rápida.
 
 ### Fontes da seção 9

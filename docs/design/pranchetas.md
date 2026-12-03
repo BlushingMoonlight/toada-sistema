@@ -1,8 +1,8 @@
 # As pranchetas do Toada
 
 Para o Jean e as sessões que desenham. Escrito em 02/12/2026 (DEC-115), pelo ADR 0004 do `saas-standards` ("Design:
-fluxo → pesquisa → HTML → código"). O desenho mora no código: as telas reais da Fase 3 nascem da prancheta **aprovada
-pelo Jean**, não do protótipo da Fase 2, que fica como o ponto de partida.
+fluxo → pesquisa → HTML → código"), e depois pela DEC-116 (o que acontece na aprovação). O desenho mora no código: as
+telas reais da Fase 3 nascem da prancheta **aprovada pelo Jean**, já aplicada nas telas do protótipo daquela seção.
 
 - **A pesquisa que manda no redesenho:** [`docs/pesquisa/design.md`](../pesquisa/design.md), seção 9 (a tabela "O que
   muda nas telas do protótipo").
@@ -18,7 +18,8 @@ flowchart LR
     C --> D["Rodadas de ajuste<br/>lista numerada do Jean"]
     D --> C
     C --> E["Aprovada<br/>PR registra aqui"]
-    E --> F["Telas reais"]
+    E --> G["Variantes viram o padrão<br/>e a seção vai para o protótipo"]
+    G --> F["Telas reais"]
 ```
 
 - **Uma prancheta por seção da árvore** ([`arvore.md`](../fluxo/arvore.md)), na ordem de [`telas.md`](telas.md): a
@@ -28,7 +29,7 @@ flowchart LR
   - **"O que mudou e por quê":** a lista numerada, com a seção da pesquisa, logo abaixo das telas, na mesma área;
   - **o ponto de partida:** as telas do protótipo da Fase 2 (`toada/prototipo/<seção>/`), como estão.
 - **As peças novas** entram no `componentes.css` como variantes dos componentes de sempre (por exemplo,
-  `.secoes--pilula`), para o ponto de partida continuar igual. Com a seção aprovada, cada variante vira o padrão do seu
+  `.passo--escrito`), para o ponto de partida continuar igual. Com a seção aprovada, cada variante vira o padrão do seu
   componente, uma vez, e não tela por tela.
 - **O design decide como mostrar, nunca o quê** (DEC-039): se a prancheta pedir uma tela, uma ação ou um toque
   diferente, a mudança entra antes em `docs/fluxo/`, com DEC, e vira questão para o Jean enquanto não for decidida (como
@@ -40,8 +41,14 @@ flowchart LR
 2. Lê "O que mudou e por quê" e compara com o ponto de partida, embaixo.
 3. Responde **"Aprovado"** ou a **lista numerada do que mudar** ("1. o título menor; 2. o botão embaixo"), tudo de uma
    vez.
-4. Com a seção aprovada, um PR registra a aprovação aqui (a tabela abaixo) e, se o redesenho pediu, as mudanças de fluxo,
-   com DEC nova. Só então as telas reais da seção são escritas.
+4. Com a seção aprovada, um PR (DEC-116):
+   - registra a aprovação aqui (a tabela abaixo) e, se o redesenho pediu, as mudanças de fluxo, com DEC nova;
+   - faz as variantes virarem o padrão no `componentes.css`, uma vez (o que só aquela tela usa fica como modificador de
+     papel, como `.dani--titulo`);
+   - aplica o desenho aprovado nas telas da seção no protótipo (`toada/prototipo/<seção>/`), em todos os estados;
+   - tira a prancheta da seção do `toada`, para não haver duas cópias da mesma tela; as capturas dela ficam aqui como
+     registro.
+   Só então as telas reais da seção são escritas, a partir das telas do protótipo.
 
 ## Como gastar pouco a cada ajuste
 
@@ -57,23 +64,26 @@ flowchart LR
 
 | Seção | Telas | Prancheta | Situação |
 | --- | --- | --- | --- |
-| 1. Começo | Passos 1 a 17, R1 | — | A fazer |
-| 2. Hoje e a conversa | H (adulto e 14 a 17), P, PQ | `toada/prototipo/pranchetas/secao-2/` | Pronta, esperando o Jean |
+| 1. Começo | Passos 1 a 17, R1 | `toada/prototipo/pranchetas/secao-1/` | Pronta, esperando o Jean |
+| 2. Hoje e a conversa | H (adulto e 14 a 17), P, PQ | Aplicada em `toada/prototipo/hoje/` | Aprovada em 03/12/2026 (DEC-116) |
 | 3. Comida | C a C10 | — | A fazer |
 | 4. Treino | T a T11 | — | A fazer |
 | 5. Evolução | E a E9 | — | A fazer |
 | 6. Você e o responsável | V a V14, R a R7 | — | A fazer |
 | 7. Administrador | AE, AH, AP a AY | — | A fazer |
 
-A seção 2 veio antes da 1 porque fixa os padrões que as outras usam: a barra das seções, a ação fixa, a linha de meta e
+A seção 2 veio antes da 1 (e foi aprovada primeiro) porque fixa os padrões que as outras usam: a barra das seções, a ação fixa, a linha de meta e
 a ação rápida.
 
 ### A seção 2: Hoje e a conversa
 
-- **O endereço**, depois do Merge do `toada`:
-  `https://blushingmoonlight.github.io/toada/prototipo/pranchetas/secao-2/` (as telas: `h.html`, `h-adolescente.html`,
-  `p.html` e `pq.html`).
-- **As capturas** (02/12/2026): [Hoje 390 claro](capturas/pranchetas/secao-2/h-390-claro.png) ·
+- **Aprovada pelo Jean em 03/12/2026** ("Aprovado"), sem ajuste (DEC-116). O desenho está aplicado nas 41 telas de
+  `toada/prototipo/hoje/`, e a prancheta saiu do `toada`.
+- **As telas aplicadas** (03/12/2026, 390 px, claro): [Hoje](capturas/pranchetas/secao-2/aplicada-index-390-claro.png) ·
+  [Hoje de 14 a 17](capturas/pranchetas/secao-2/aplicada-index-adolescente-390-claro.png) ·
+  [Conversa](capturas/pranchetas/secao-2/aplicada-conversa-390-claro.png) ·
+  [Por que este número](capturas/pranchetas/secao-2/aplicada-pq-390-claro.png).
+- **As capturas da prancheta aprovada** (02/12/2026, o registro): [Hoje 390 claro](capturas/pranchetas/secao-2/h-390-claro.png) ·
   [escuro](capturas/pranchetas/secao-2/h-390-escuro.png) · [820 claro](capturas/pranchetas/secao-2/h-820-claro.png) ·
   [escuro](capturas/pranchetas/secao-2/h-820-escuro.png); [Hoje de 14 a 17 390 claro](capturas/pranchetas/secao-2/h-adolescente-390-claro.png) ·
   [escuro](capturas/pranchetas/secao-2/h-adolescente-390-escuro.png) ·
@@ -87,8 +97,31 @@ a ação rápida.
 - **O que entrou:** o redesenho da pesquisa (seção 9.8, linha "2. Hoje"), com a DEC-113 (no Hoje, "Falar com a Dani" só
   no botão do topo; as ações rápidas "Registrar refeição" e "+ água"), e a lista "O que mudou e por quê" dentro da área
   do redesenho.
-- **As variantes novas** do `componentes.css`: `.dani--titulo`, `.atalhos--dois`, `.linha--destaque`, `.metas` e
-  `.meta`, `.partes` e `.parte`, `.numero-tela`, `.secoes--pilula` e `.compositor--inteiro`.
+- **O que virou padrão** no `componentes.css` (DEC-116): a barra das seções em pílula, as ações rápidas com ícone e
+  palavra na mesma linha, o campo e o "Enviar" inteiros; as metas (`.metas`, `.meta`), as partes (`.partes`, `.parte`) e
+  o número da tela (`.numero-tela`) como componentes; `.dani--titulo` e `.linha--destaque` como modificadores de papel.
+
+### A seção 1: o Começo
+
+- **O endereço**, depois do Merge do `toada`:
+  `https://blushingmoonlight.github.io/toada/prototipo/pranchetas/secao-1/` (os 17 passos e o R1, com os estados de erro
+  do passo 2 e do 10 e o carregamento do 14; com `?perfil=adolescente` no endereço de uma tela, o caminho de 14 a 17).
+- **As capturas** (03/12/2026, a rodada final), em 390 e 820 px, claro e escuro:
+  [boas-vindas](capturas/pranchetas/secao-1/01-boas-vindas-390-claro.png) ·
+  [nascimento com erro](capturas/pranchetas/secao-1/02-nascimento-erro-390-claro.png) ·
+  [nome](capturas/pranchetas/secao-1/04-nome-390-claro.png) · [corpo](capturas/pranchetas/secao-1/10-corpo-390-claro.png) ·
+  [triagem](capturas/pranchetas/secao-1/12-triagem-390-claro.png) ·
+  [carregando](capturas/pranchetas/secao-1/14-proposta-carregando-390-claro.png) ·
+  [primeira semana](capturas/pranchetas/secao-1/14-proposta-390-claro.png) ·
+  [responsável](capturas/pranchetas/secao-1/17-responsavel-390-claro.png) (o escuro e o 820 com o mesmo nome, trocando
+  `390-claro` por `390-escuro`, `820-claro` ou `820-escuro`); a prancheta inteira em
+  [820](capturas/pranchetas/secao-1/prancheta-820-claro.png).
+- **O que entrou** (pesquisa, seção 9.8, linhas "Todas" e "1. Começo"): o passo escrito em cima ("Passo 4 de 16") e a
+  barra fina embaixo, lido uma vez só pelo leitor de tela; o campo em foco nunca atrás da ação fixa (WCAG 2.2, 2.4.11);
+  o texto que acompanha o tamanho escolhido no iPhone; o brilho do carregamento que para em uns 4 segundos; e, no passo
+  14, as metas numa linha cada, como no Hoje aprovado.
+- **As variantes novas** do `componentes.css`: `.passo--escrito`, `.foco-livre`, `.texto-do-sistema` e
+  `.esqueleto--para`.
 
 ## Questões abertas para o Jean
 

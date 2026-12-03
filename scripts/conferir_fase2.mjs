@@ -266,7 +266,7 @@ const JORNADAS = [
   [13, 'O responsável assina', 'responsavel/index.html', [{ css: '.acao-fixa a' }, 'Assinatura', 'Assinar', { label: 'Mensal' }, { label: 'Pix' }, 'Ir para o pagamento'], null, 6],
   [16, 'Medidas (cintura e quadril)', 'hoje/index.html', [EV, 'Medidas do corpo', 'Registrar medidas', { fill: '#cint', v: '79,5' }, { fill: '#quad', v: '100' }, 'Salvar'], 'evolucao/medidas.html', 6],
   [16, 'Bioimpedância, depois da primeira vez', 'hoje/index.html', [EV, 'Medidas do corpo', 'Importar relatório', 'Tirar foto', 'Confere', 'Confere', 'Confere', 'Confere', 'Salvar'], 'evolucao/medidas.html', 9],
-  [17, 'Por que este número, do Hoje', 'hoje/index.html', [{ css: '.medida--link' }], 'hoje/pq.html', 1],
+  [17, 'Por que este número, do Hoje', 'hoje/index.html', [{ css: 'a.meta' }], 'hoje/pq.html', 1],
   [18, 'Ver as ideias de refeição', 'hoje/index.html', [S, 'Ideias de refeição'], 'comida/ideias.html', 2],
   [21, 'Conectar a Polar', 'hoje/index.html', [VC, 'Apps conectados', 'Conectar a Polar', 'Autorizo e conectar a Polar'], null, 4],
   [23, 'O treino chega do relógio, com a análise', 'hoje/index-polar.html', ['Ver a análise', { label: '4' }], null, 2],
