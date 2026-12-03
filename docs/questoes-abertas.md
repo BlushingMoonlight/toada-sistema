@@ -16,8 +16,8 @@ Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas qu
 
 ## Em aberto
 
-**Nenhuma questão de produto em aberto.** As da trilha de design viraram decisões: a Q-186 (o plano do Figma), a
-DEC-112; a Q-187 (as ações rápidas do Hoje), a DEC-113; a Q-188 (a tela acesa no treino), a DEC-114. A Q-184 (o e-mail
+**Nenhuma questão de produto em aberto.** As da trilha de design viraram decisões: a Q-186, a DEC-112 (substituída
+pela DEC-115); a Q-187 (as ações rápidas do Hoje), a DEC-113; a Q-188 (a tela acesa no treino), a DEC-114. A Q-184 (o e-mail
 dos códigos) virou a DEC-111. A última da Fase 2, a Q-174, virou a DEC-089; as do banco no Supabase (Q-175 a Q-179 e
 Q-181) viraram as DEC-095 a DEC-099 e a DEC-101, e a Q-180 saiu com o Supabase (DEC-110); o nome do app (Q-182) virou a
 DEC-102, e o artigo (Q-185), a DEC-105. Depois vêm as tarefas do Jean, separadas: não mudam o fluxo nem o desenho.
@@ -147,6 +147,6 @@ Não mudam o fluxo; são coisas a fazer.
 | Q-184 O e-mail dos códigos sem domínio próprio | DEC-111 (duartecavalheiro.com, pelo Resend) |
 | Q-185 O artigo do nome | DEC-105 ("o Toada") |
 | Q-009 Domínio | Juntada à Q-183 (DEC-103: sem domínio por enquanto) |
-| Q-186 O plano do Figma | DEC-112 (o Starter) |
+| Q-186 A ferramenta do redesenho | DEC-112 (substituída pela DEC-115: o design em HTML) |
 | Q-187 As ações rápidas do Hoje | DEC-113 |
 | Q-188 A tela acesa no treino | DEC-114 (não) |

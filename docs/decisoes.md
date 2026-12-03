@@ -3,7 +3,41 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-115**.
+Próximo número livre: **DEC-116**.
+
+## DEC-115 — O design em HTML: fluxo, pesquisa, prancheta e código
+
+02/12/2026. Decisão do Jean de 01/12/2026, que aplica o ADR 0004 do `saas-standards` reescrito no mesmo dia ("Design:
+fluxo → pesquisa → HTML → código") e o bloco v9 nos dois `CLAUDE.md`. **Substitui a DEC-109** (no lugar e no jeito do
+redesenho) **e a DEC-112**.
+
+- **O caminho de toda tela ou mudança visual:** o fluxo (`docs/fluxo/`), a pesquisa (`docs/pesquisa/design.md`), o
+  protótipo em HTML no `toada`, onde acontecem as idas e vindas, e só então o código das telas reais. Não há ferramenta
+  de design de fora: o desenho mora no código.
+- **Sistema antes das telas:** os valores ficam só no `toada/assets/design/tokens.css` e as peças, num arquivo só de
+  componentes, o `toada/assets/design/componentes.css`; as telas só montam componentes. Mudar uma cor, um espaço ou um
+  botão é mudar o token ou o componente, uma vez.
+- **Uma prancheta por seção da árvore:** uma página HTML no `toada`, em `prototipo/pranchetas/secao-N/` (com `noindex`
+  e fora do sitemap, como todo o protótipo), com todas as telas e estados da seção lado a lado, a origem de cada uma no
+  fluxo, a lista numerada "O que mudou e por quê" e, embaixo, o ponto de partida (as telas do protótipo da Fase 2). As
+  peças novas entram como variantes dos componentes de sempre e viram o padrão quando o Jean aprovar a seção.
+- **A aprovação:** o Jean vê a prancheta e as capturas no iPad e responde "Aprovado" ou a lista numerada do que mudar.
+  Um PR registra a aprovação em [`docs/design/pranchetas.md`](design/pranchetas.md); só depois as telas reais daquela
+  seção são escritas.
+- **Para gastar pouco a cada ajuste:** o Jean manda os ajustes **em lote**, numa lista numerada, e a sessão faz todos
+  numa rodada; a sessão **edita só o trecho** (nunca reescreve a página inteira, nem relê o arquivo todo a cada rodada);
+  durante as rodadas, as **capturas só do que mudou**, em 390 px e claro; o **jogo completo** (390 e 820 px, claro e
+  escuro, os estados) só na rodada final, antes do PR, em `docs/design/capturas/pranchetas/`. Conserto pequeno sem
+  mudança de layout vai direto ao código, sem prancheta.
+- **O fluxo continua mandando** (DEC-039): o que a prancheta pedir de mudança de tela, ação ou toque vira questão e, se
+  o Jean aceitar, DEC e `docs/fluxo/` antes.
+- **A primeira prancheta:** a da seção 2 (Hoje e a conversa: H adulto e de 14 a 17, P e PQ), com o redesenho que já
+  existia, a DEC-113 aplicada e a lista do que mudou dentro da área do redesenho.
+- Saem o script de leitura e o documento da ferramenta de fora; o `docs/design/pranchetas.md` ocupa o lugar.
+
+Aplicada nos dois `CLAUDE.md` (bloco v9), em `design/pranchetas.md` (novo), `design/telas.md`, `design/voz.md`,
+`fase3/plano.md`, `pesquisa/design.md`, `questoes-abertas.md`, `scripts/LEIA-ME.md` e, no `toada`, em
+`assets/design/componentes.css` e `prototipo/pranchetas/secao-2/`.
 
 ## DEC-114 — A tela não fica acesa sozinha no treino
 
@@ -14,40 +48,25 @@ Próximo número livre: **DEC-115**.
 - **Nada entra no fluxo:** a `arvore.md`, a `funcionalidades.md` e o desenho da seção 4 (Treino) ficam como estão; não
   existe ajuste novo em Você.
 
-Aplicada em `pesquisa/design.md` (seção 9.8), `design/figma.md` e `questoes-abertas.md`.
+Aplicada em `pesquisa/design.md` (seção 9.8) e `questoes-abertas.md`.
 
 ## DEC-113 — No Hoje, "Falar com a Dani" fica só no botão do topo
 
-01/12/2026. Responde a Q-187 (de `pesquisa/design.md`, seção 9.8, linha "2. Hoje"; o redesenho da seção 2 no Figma).
+01/12/2026. Responde a Q-187 (de `pesquisa/design.md`, seção 9.8, linha "2. Hoje"; o redesenho da seção 2).
 
 - **A decisão do Jean:** sim. No Hoje (H), "Falar com a Dani" fica só no botão do topo, o mesmo de toda tela (regra 2 da
   `arvore.md`), e as ações rápidas ficam duas: "Registrar refeição" (quando não for a ação principal) e "+ água".
 - **Os toques não mudam:** a conversa continua a 1 toque do Hoje e de qualquer tela; sai só a repetição.
-- O protótipo no `toada` fica como está, como referência (DEC-109); as telas reais do Hoje seguem o Figma.
+- O protótipo da Fase 2 (`toada/prototipo/hoje/`) fica como está, como ponto de partida; o redesenho do Hoje está na
+  prancheta da seção 2 (DEC-115).
 
-Aplicada em `fluxo/arvore.md` (Hoje), `fluxo/funcionalidades.md` (itens 2.01 e 2.02), `pesquisa/design.md` (seção 9.8),
-`design/figma.md` e `questoes-abertas.md`.
+Aplicada em `fluxo/arvore.md` (Hoje), `fluxo/funcionalidades.md` (itens 2.01 e 2.02), `pesquisa/design.md` (seção 9.8)
+e `questoes-abertas.md`.
 
-## DEC-112 — O Figma no plano Starter: ler pelo script, um arquivo por seção
+## DEC-112 — Substituída pela DEC-115
 
-01/12/2026. Responde a Q-186. Aplica o ADR 0004 do `saas-standards` (seção "Como ler e escrever no Figma", 01/12/2026).
-
-- **A decisão do Jean:** fica no plano **Starter** do Figma.
-- **Ler:** sempre pela API REST, com o `scripts/figma_ler.mjs` (cópia do `saas-standards`): a lista das páginas e das
-  telas, a captura (PNG) e a estrutura (JSON) de cada tela. O token (`FIGMA_TOKEN`, só leitura de arquivo) fica nas
-  variáveis do ambiente do Claude Code, nunca no repositório. Conferido nesta sessão: a lista das páginas do "Toada —
-  App" e a captura da área "Depois" da seção 2 vieram pelo script.
-- **Escrever:** pelo MCP do Figma (`use_figma`). O ADR 0004 diz que a escrita fica fora do limite do Starter, mas, em
-  01/12/2026, a primeira chamada desta sessão foi recusada com o aviso do limite de chamadas do Starter. Por isso o ajuste
-  pendente da seção 2 não saiu e fica com o Jean, à mão, ou para quando o conector voltar (`design/figma.md`).
-- **Um arquivo por seção:** o Starter aceita 3 páginas por arquivo. O "Toada — App" fica com a Capa, os Tokens e a seção
-  2; cada seção seguinte nasce num arquivo próprio, com a mesma Capa e os mesmos Tokens.
-- **O escuro em variáveis à parte:** o Starter tem 1 modo de variável; o escuro fica nas variáveis `escuro/...`, ao lado
-  das `claro/...`.
-- **Pendência fora deste repositório:** o ADR 0004 diz que a escrita pelo MCP fica "sem limite"; o orquestrador confere
-  com o que aconteceu aqui.
-
-Aplicada em `scripts/figma_ler.mjs`, `scripts/LEIA-ME.md`, `design/figma.md` e `questoes-abertas.md`.
+01/12/2026. Respondia a Q-186, sobre a ferramenta em que o redesenho era feito. **Substituída pela DEC-115:** o design
+do Toada passa a ser feito no próprio HTML do protótipo, sem ferramenta de fora.
 
 ## DEC-111 — Os e-mails do código saem do duartecavalheiro.com, pelo Resend
 
@@ -111,28 +130,19 @@ Aplicada no `CLAUDE.md`, no `README.md`, em `fase3/plano.md`, `fluxo/arquitetura
 `sql/LEIA-ME.md`, `questoes-abertas.md`, `design/telas.md`, nos `pesquisa/` que citavam o Supabase, nos workflows 00 a 03
 (o nome da credencial) e na tela "O servidor não respondeu" (`admin/index-servidor.html`, no `toada`).
 
-## DEC-109 — A trilha de design: o Figma aprovado manda nas telas reais
+## DEC-109 — A trilha de design: o redesenho aprovado manda nas telas reais (substituída pela DEC-115)
 
-01/12/2026. Aplica o ADR 0004 do `saas-standards`, atualizado em 01/12/2026, a pedido do Jean (pelo orquestrador). Muda a
-regra do `CLAUDE.md` "o que já foi aprovado em HTML no protótipo não se refaz", que sai.
+01/12/2026. Aplicava o ADR 0004 do `saas-standards` de 01/12/2026, a pedido do Jean (pelo orquestrador), e tirou do
+`CLAUDE.md` a regra "o que já foi aprovado em HTML no protótipo não se refaz".
 
-- **O protótipo em HTML é o ponto de partida, não o fim.** O caminho é fluxo, pesquisa, Figma e só então código. As
-  telas reais da Fase 3 nascem do Figma aprovado pelo Jean, não do HTML do protótipo. O protótipo fica no `toada`
-  como está, como referência e para a conferência das jornadas (`conferir_fase2.mjs`).
+- **O protótipo da Fase 2 é o ponto de partida, não o fim:** as telas reais da Fase 3 nascem do redesenho aprovado pelo
+  Jean. O protótipo fica no `toada` como está, como referência e para a conferência das jornadas (`conferir_fase2.mjs`).
 - **A pesquisa:** a seção 9 de `docs/pesquisa/design.md` (01/12/2026), com as fontes e as datas, e a tabela do que muda
-  em cada seção do protótipo.
-- **O Figma:** o arquivo "Toada — App" ([`docs/design/figma.md`](design/figma.md)), uma seção da árvore por vez, cada
-  uma com o antes (o protótipo importado como camadas), o depois (o redesenho) e a lista do que mudou e por quê; cada
-  tela cita o trecho do fluxo de onde veio. Os valores vêm do `tokens.css`, como variáveis; valor novo nasce no
-  `tokens.css`. Primeira seção: a 2 (Hoje e a conversa), porque fixa os padrões das outras.
-- **A aprovação:** o Jean comenta "Aprovado" (ou o que mudar) na seção, no Figma; um PR registra a aprovação em
-  `docs/design/figma.md`. Só depois as telas reais daquela seção são escritas.
-- **O fluxo continua mandando** (DEC-039): o que o Figma pedir de mudança de tela, ação ou toque vira questão e, se o
-  Jean aceitar, DEC e `docs/fluxo/` antes do código.
-- **O que fica com o Jean:** o plano do Figma (Q-186), a mudança proposta no Hoje (Q-187) e a tela acesa no treino
-  (Q-188).
-- **Pendência fora deste repositório:** o `standards/figma-first.md` do `saas-standards` ainda diz que "o que já foi
-  aprovado em HTML (protótipos do Toada) não se refaz"; o orquestrador alinha com o ADR 0004.
+  em cada seção do protótipo. Primeira seção: a 2 (Hoje e a conversa), porque fixa os padrões das outras.
+- **O fluxo continua mandando** (DEC-039): o que o redesenho pedir de mudança de tela, ação ou toque vira questão e, se
+  o Jean aceitar, DEC e `docs/fluxo/` antes do código. Foi assim com a Q-187 (DEC-113) e a Q-188 (DEC-114).
+- **Substituída pela DEC-115** no lugar e no jeito do redesenho (o próprio HTML, por pranchetas); a pesquisa, o ponto de
+  partida e o fluxo mandando continuam.
 
 ## DEC-108 — A prova do GitHub pelo crypto do Node, e a publicação compara com o n8n
 

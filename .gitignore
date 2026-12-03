@@ -10,5 +10,3 @@ build/
 __pycache__/
 *.pyc
 
-# Capturas do Figma (scripts/figma_ler.mjs)
-figma/

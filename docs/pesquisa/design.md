@@ -14,7 +14,7 @@ Consultado em 19/11/2026; a seção 9 (a trilha de design, DEC-109) em 01/12/202
   instável em barras fixas.
 - Três direções no fim: **Conversa primeiro**, **Painel do dia** e **Treinador silencioso**.
 - **Seção 9 (01/12/2026):** o que os apps e as plataformas mostram em 2026 e o que muda em cada seção do protótipo,
-  que é o ponto de partida do Figma (DEC-109): hierarquia no Hoje, barra das seções sólida (sem imitar o Liquid
+  que é o ponto de partida das pranchetas (DEC-115): hierarquia no Hoje, barra das seções sólida (sem imitar o Liquid
   Glass), texto que acompanha o tamanho do sistema no iPhone e o modo de 14 a 17 no nível mais protetivo por padrão.
 
 ---
@@ -303,9 +303,9 @@ no iPad, e não depende 100% da qualidade da IA em cada resposta. A decisão é 
 
 ## 9. A trilha de design: o que os apps e as plataformas mostram em 2026 (DEC-109)
 
-Consultado em 01/12/2026, para a trilha do ADR 0004 do `saas-standards` (fluxo, pesquisa, Figma e só então código). As
+Consultado em 01/12/2026, para a trilha do ADR 0004 do `saas-standards` (fluxo, pesquisa, protótipo em HTML e só então código). As
 seções 1 a 8 continuam valendo; esta seção acrescenta o que mudou de 19/11/2026 para cá e diz o que muda nas telas do
-protótipo. O protótipo em HTML é o ponto de partida do Figma, não o fim (DEC-109). Cada fonte, com a data, está em
+protótipo. O protótipo da Fase 2 é o ponto de partida das pranchetas, não o fim (DEC-115). Cada fonte, com a data, está em
 "Fontes da seção 9", no fim.
 
 ### 9.1 Apps de treino
@@ -430,8 +430,8 @@ nada começa no modo menos protetivo, e a tela diz que o responsável só pode d
 ### 9.8 O que muda nas telas do protótipo
 
 O fluxo não muda (a ordem, as ações e os toques são os de `docs/fluxo/`, DEC-039): muda como cada tela mostra. O que
-pedir mudança de fluxo vira questão para o Jean (abaixo). O Figma traz o antes e o depois de cada seção
-([`docs/design/figma.md`](../design/figma.md)).
+pedir mudança de fluxo vira questão para o Jean (abaixo). A prancheta de cada seção traz o redesenho e o ponto de partida
+([`docs/design/pranchetas.md`](../design/pranchetas.md)).
 
 | Seção | O que muda | Por quê (seção) |
 | --- | --- | --- |
@@ -448,7 +448,7 @@ pedir mudança de fluxo vira questão para o Jean (abaixo). O Figma traz o antes
 | 6. Você e o responsável | De 14 a 17, nenhum ajuste começa no modo menos protetivo, e a tela diz que o responsável só pode deixar mais restrito (DEC-012) | 9.7 |
 | 7. Administrador | Sem mudança de padrão: denso, para o iPad; só a barra e a raiz de texto de "Todas" | — |
 
-A seção 2 (Hoje e a conversa) é a primeira no Figma, porque fixa os padrões que as outras usam: a barra das seções, a
+A seção 2 (Hoje e a conversa) é a primeira prancheta, porque fixa os padrões que as outras usam: a barra das seções, a
 ação fixa, a linha de meta e a ação rápida.
 
 ### Fontes da seção 9
@@ -573,7 +573,6 @@ alegações delas, sem verificação independente.
 
 As de 19/11/2026, todas respondidas. As da seção 9 (01/12/2026) também:
 
-10. ~~Qual plano do Figma?~~ Respondida: o Starter, com a leitura pelo `scripts/figma_ler.mjs` e um arquivo por seção
-    (DEC-112).
+10. ~~Q-186~~ Respondida (DEC-112, substituída pela DEC-115: o design é feito no próprio HTML).
 11. ~~No Hoje, "Falar com a Dani" só no botão do topo e duas ações rápidas?~~ Respondida: sim (DEC-113).
 12. ~~A tela acesa sozinha no treino em andamento (T3)?~~ Respondida: não; nada entra no fluxo (DEC-114).
