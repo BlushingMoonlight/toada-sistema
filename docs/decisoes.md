@@ -3,7 +3,32 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-118**.
+Próximo número livre: **DEC-119**.
+
+## DEC-118 — A Comida aprovada vira o padrão; a prancheta da seção 4
+
+03/12/2026. O Jean aprovou a prancheta da seção 3, a Comida ("Aprovado", 03/12/2026), inclusive as três ações rápidas
+uma por linha. Segue o caminho da DEC-116.
+
+- **As variantes viram o padrão, uma vez, no `componentes.css`:** as ações rápidas, quando são três, ficam uma por
+  linha, com o ícone e a palavra na mesma linha; a câmera do registro é um toque só (o quadro inteiro tira a foto); os
+  itens de uma refeição, com o nome e as calorias numa linha e a porção com "−" e "+" de 52 px embaixo, viram
+  componentes (`.itens`, `.item`, `.porcao`).
+- **A seção aprovada vai para o protótipo:** as telas de `toada/prototipo/comida/` seguem o desenho aprovado em todos
+  os estados (as metas do total do dia, da água e do produto em linhas; a câmera primeiro no C2; os itens com a porção
+  no C3 e no C6; de 14 a 17, sem calorias), e o estado "depois de mudar uma porção", com o "Desfazer", entra no
+  protótipo (`confira-mudou.html`). A prancheta da seção 3 saiu do `toada`, e as capturas ficam aqui como registro.
+- **A próxima prancheta é a da seção 4 (Treino)**, no mesmo método:
+  - no T, o resumo da semana em linhas de meta (os treinos feitos e a semana do ciclo) e o treino de hoje em destaque;
+  - no T3, a tela de uso: no celular, a carga, as repetições e "Quanto ainda dava?" embaixo, perto do polegar e do
+    "Feita", com a série anterior ao lado de cada número; o que se usa de vez em quando sobe; o descanso numa faixa,
+    para os ajustes continuarem à vista. A tela não fica acesa sozinha (DEC-114);
+  - no T4, no T6 e no T11, as escalas de 1 a 5 e de 1 a 10 com cinco números por linha;
+  - no T10, as séries por músculo em linhas de meta.
+  As telas T2, T5, T7, T8 e T9 não mudam. O fluxo não muda: as mesmas ações, na mesma tela, com os mesmos toques.
+
+Aplicada em `design/pranchetas.md`, `design/sistema.md`, `design/telas.md` e, no `toada`, em
+`assets/design/componentes.css`, `prototipo/comida/`, `prototipo/componentes/` e `prototipo/pranchetas/secao-4/`.
 
 ## DEC-117 — O Começo aprovado vira o padrão; a prancheta da seção 3
 
