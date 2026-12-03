@@ -25,8 +25,7 @@ uma por linha. Segue o caminho da DEC-116.
     para os ajustes continuarem à vista. A tela não fica acesa sozinha (DEC-114);
   - no T4, no T6 e no T11, as escalas de 1 a 5 e de 1 a 10 com cinco números por linha;
   - no T10, as séries por músculo em linhas de meta.
-  As telas T5, T7, T8 e T9 não mudam. O fluxo não muda: as mesmas ações, na mesma tela, com os mesmos toques (o ciclo já
-  era um destino do T na `arvore.md`).
+  As telas T2, T5, T7, T8 e T9 não mudam. O fluxo não muda: as mesmas ações, na mesma tela, com os mesmos toques.
 
 Aplicada em `design/pranchetas.md`, `design/sistema.md`, `design/telas.md` e, no `toada`, em
 `assets/design/componentes.css`, `prototipo/comida/`, `prototipo/componentes/` e `prototipo/pranchetas/secao-4/`.
