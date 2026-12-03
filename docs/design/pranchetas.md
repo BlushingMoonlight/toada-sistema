@@ -175,8 +175,7 @@ a ação rápida.
   (o escuro e o 820 com o mesmo nome, trocando `390-claro` por `390-escuro`, `820-claro` ou `820-escuro`); a prancheta
   inteira em [820](capturas/pranchetas/secao-4/prancheta-820-claro.png).
 - **O que entrou** (pesquisa, seção 9.8, linha "4. Treino", e os padrões das seções 1 a 3):
-  - no T, o resumo da semana em linhas de meta (os treinos feitos e a semana do ciclo) e o treino de
-    hoje em destaque;
+  - no T, o resumo da semana em linhas de meta (os treinos feitos e a semana do ciclo);
   - no T3, a tela de uso: no celular, a carga, as repetições e "Quanto ainda dava?" embaixo, perto do polegar e do
     "Feita"; a série anterior ao lado de cada número ("Carga · na última: 12 kg cada"); o passo escrito com a barra dos
     exercícios em cima; o que se usa de vez em quando junto, em cima; o descanso numa faixa. A tela não fica acesa

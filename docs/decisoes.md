@@ -14,7 +14,7 @@ Próximo número livre: **DEC-120**.
   (`.tela--uso`), em que, no celular, o que se toca a cada série fica embaixo, perto do polegar e do "Feita"; e o
   descanso numa faixa (`.descanso`). As três últimas são de uma tela só e ficam como modificadores de papel.
 - **A seção aprovada vai para o protótipo:** as telas de `toada/prototipo/treino/` seguem o desenho aprovado em todos os
-  estados (o resumo da semana em linhas de meta e o treino de hoje em destaque no T; a tela de uso no T3, de 14 a 17
+  estados (o resumo da semana em linhas de meta no T; a tela de uso no T3, de 14 a 17
   também; as escalas no T4, no T6 e no T11; as séries por músculo em linhas de meta no T10). A prancheta da seção 4 saiu
   do `toada`, e as capturas ficam aqui como registro.
 - **As capturas de `telas.md` das seções aprovadas** (Começo, Hoje e a conversa, Comida e Treino) foram refeitas com o
