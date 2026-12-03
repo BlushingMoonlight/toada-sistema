@@ -3,7 +3,36 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-119**.
+Próximo número livre: **DEC-120**.
+
+## DEC-119 — O Treino aprovado vira o padrão; as capturas das seções aprovadas; a prancheta da seção 5
+
+03/12/2026. O Jean aprovou a prancheta da seção 4, o Treino ("Aprovado", 03/12/2026). Segue o caminho da DEC-116.
+
+- **As variantes viram o padrão, uma vez, no `componentes.css`:** as escalas de 1 a 5 e de 1 a 10 com cinco números
+  por linha (`.opcoes--escala`); a série anterior no rótulo do ajuste ("Carga · na última: 12 kg cada"); a tela de uso
+  (`.tela--uso`), em que, no celular, o que se toca a cada série fica embaixo, perto do polegar e do "Feita"; e o
+  descanso numa faixa (`.descanso`). As três últimas são de uma tela só e ficam como modificadores de papel.
+- **A seção aprovada vai para o protótipo:** as telas de `toada/prototipo/treino/` seguem o desenho aprovado em todos os
+  estados (o resumo da semana em linhas de meta e o treino de hoje em destaque no T; a tela de uso no T3, de 14 a 17
+  também; as escalas no T4, no T6 e no T11; as séries por músculo em linhas de meta no T10). A prancheta da seção 4 saiu
+  do `toada`, e as capturas ficam aqui como registro.
+- **As capturas de `telas.md` das seções aprovadas** (Começo, Hoje e a conversa, Comida e Treino) foram refeitas com o
+  desenho aprovado, com os mesmos nomes de arquivo; fecha o que ficou de fora nas DEC-116 a DEC-118.
+- **A próxima prancheta é a da seção 5 (Evolução)**, no mesmo método:
+  - no E, a constância em linhas de meta;
+  - no E2, o peso pela tendência numa linha de meta e o gráfico das 4 semanas, com a tendência em destaque e os pesos
+    do dia apagados atrás, e a tabela por trás para o leitor de tela;
+  - o "Por que este número" da tendência no desenho aprovado na seção 2; a conta não muda, e como a média do Toada não
+    reescreve os dias passados, o aviso de "a tendência mudou para trás" da pesquisa não entra;
+  - no E4, os quilômetros por semana em barras, com a lista embaixo;
+  - no E6a e no E7a, o passo escrito em cima, como no Começo aprovado.
+  As telas E3, E5, E6, E7, E7b, E8 e E9 não mudam. O fluxo não muda: as mesmas ações, na mesma tela, com os mesmos
+  toques.
+
+Aplicada em `design/pranchetas.md`, `design/sistema.md`, `design/telas.md` (e as capturas de `design/capturas/comeco/`,
+`hoje/`, `comida/` e `treino/`) e, no `toada`, em `assets/design/componentes.css`, `prototipo/treino/`,
+`prototipo/componentes/` e `prototipo/pranchetas/secao-5/`.
 
 ## DEC-118 — A Comida aprovada vira o padrão; a prancheta da seção 4
 
