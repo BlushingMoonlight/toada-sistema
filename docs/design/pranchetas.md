@@ -1,7 +1,7 @@
 # As pranchetas do Toada
 
 Para o Jean e as sessões que desenham. Escrito em 02/12/2026 (DEC-115), pelo ADR 0004 do `saas-standards` ("Design:
-fluxo → pesquisa → HTML → código"), e depois pelas DEC-116 a DEC-118 (o que acontece na aprovação). O desenho mora no código: as
+fluxo → pesquisa → HTML → código"), e depois pelas DEC-116 a DEC-119 (o que acontece na aprovação). O desenho mora no código: as
 telas reais da Fase 3 nascem da prancheta **aprovada pelo Jean**, já aplicada nas telas do protótipo daquela seção.
 
 - **A pesquisa que manda no redesenho:** [`docs/pesquisa/design.md`](../pesquisa/design.md), seção 9 (a tabela "O que
@@ -67,8 +67,8 @@ flowchart LR
 | 1. Começo | Passos 1 a 17, R1 | Aplicada em `toada/prototipo/comeco/` | Aprovada em 03/12/2026 (DEC-117) |
 | 2. Hoje e a conversa | H (adulto e 14 a 17), P, PQ | Aplicada em `toada/prototipo/hoje/` | Aprovada em 03/12/2026 (DEC-116) |
 | 3. Comida | C a C10 | Aplicada em `toada/prototipo/comida/` | Aprovada em 03/12/2026 (DEC-118) |
-| 4. Treino | T a T11 | `toada/prototipo/pranchetas/secao-4/` | Pronta, esperando o Jean |
-| 5. Evolução | E a E9 | — | A fazer |
+| 4. Treino | T a T11 | Aplicada em `toada/prototipo/treino/` | Aprovada em 03/12/2026 (DEC-119) |
+| 5. Evolução | E a E9 | `toada/prototipo/pranchetas/secao-5/` | Pronta, esperando o Jean |
 | 6. Você e o responsável | V a V14, R a R7 | — | A fazer |
 | 7. Administrador | AE, AH, AP a AY | — | A fazer |
 
@@ -157,11 +157,13 @@ a ação rápida.
 
 ### A seção 4: o Treino
 
-- **O endereço**, depois do Merge do `toada`:
-  `https://blushingmoonlight.github.io/toada/prototipo/pranchetas/secao-4/` (as telas: `t.html`, `t-adolescente.html`,
-  `serie.html`, `serie-descanso.html`, `serie-adolescente.html`, `fim.html`, `registrar.html`, `ciclo.html`
-  e `analise.html`; o T2, o T5, o T7, o T8 e o T9 aparecem como estão, porque já seguiam os padrões aprovados).
-- **As capturas** (03/12/2026, a rodada final), em 390 e 820 px, claro e escuro:
+- **Aprovada pelo Jean em 03/12/2026** ("Aprovado"), sem ajuste (DEC-119). O desenho está aplicado nas telas de
+  `toada/prototipo/treino/` (as 18 que tinham as peças antigas, em todos os estados), e a prancheta saiu do `toada`.
+- **As telas aplicadas** (03/12/2026, 390 px, claro): [Treino](capturas/pranchetas/secao-4/aplicada-index-390-claro.png) ·
+  [Treino em andamento](capturas/pranchetas/secao-4/aplicada-serie-390-claro.png) ·
+  [Fim do treino](capturas/pranchetas/secao-4/aplicada-fim-390-claro.png) ·
+  [O ciclo do treino](capturas/pranchetas/secao-4/aplicada-ciclo-390-claro.png).
+- **As capturas da prancheta aprovada** (03/12/2026, o registro), em 390 e 820 px, claro e escuro:
   [Treino](capturas/pranchetas/secao-4/t-390-claro.png) ·
   [Treino de 14 a 17](capturas/pranchetas/secao-4/t-adolescente-390-claro.png) ·
   [Treino em andamento](capturas/pranchetas/secao-4/serie-390-claro.png) ·
@@ -173,16 +175,42 @@ a ação rápida.
   (o escuro e o 820 com o mesmo nome, trocando `390-claro` por `390-escuro`, `820-claro` ou `820-escuro`); a prancheta
   inteira em [820](capturas/pranchetas/secao-4/prancheta-820-claro.png).
 - **O que entrou** (pesquisa, seção 9.8, linha "4. Treino", e os padrões das seções 1 a 3):
-  - no T, o resumo da semana em linhas de meta (os treinos feitos e a semana do ciclo) e o treino de
-    hoje em destaque;
+  - no T, o resumo da semana em linhas de meta (os treinos feitos e a semana do ciclo);
   - no T3, a tela de uso: no celular, a carga, as repetições e "Quanto ainda dava?" embaixo, perto do polegar e do
     "Feita"; a série anterior ao lado de cada número ("Carga · na última: 12 kg cada"); o passo escrito com a barra dos
     exercícios em cima; o que se usa de vez em quando junto, em cima; o descanso numa faixa. A tela não fica acesa
     sozinha (DEC-114);
   - no T4, no T6 e no T11, as escalas de 1 a 5 e de 1 a 10 com cinco números por linha;
   - no T10, as séries por músculo em linhas de meta.
-- **As variantes novas** do `componentes.css`: `.opcoes--escala`, `.tela--uso` com `.ajustes`, `.descanso` e o número
-  da série anterior dentro de `.ajuste__rotulo`.
+- **O que virou padrão** no `componentes.css` (DEC-119): a série anterior dentro do rótulo do ajuste
+  (`.ajuste__rotulo .num`); `.opcoes--escala`, `.tela--uso` com `.ajustes` e `.descanso` como modificadores de papel.
+
+### A seção 5: a Evolução
+
+- **O endereço**, depois do Merge do `toada`:
+  `https://blushingmoonlight.github.io/toada/prototipo/pranchetas/secao-5/` (as telas: `e.html`, `e-adolescente.html`,
+  `peso.html`, `pq-tendencia.html`, `corrida.html`, `bio-conferir.html` e `exame-conferir-1.html`; o E3, o E5, o E6, o E7,
+  o E7b, o E8 e o E9 aparecem como estão, porque já seguiam os padrões aprovados).
+- **As capturas** (03/12/2026, a rodada final), em 390 e 820 px, claro e escuro:
+  [Evolução](capturas/pranchetas/secao-5/e-390-claro.png) ·
+  [Evolução de 14 a 17](capturas/pranchetas/secao-5/e-adolescente-390-claro.png) ·
+  [Peso e cintura](capturas/pranchetas/secao-5/peso-390-claro.png) ·
+  [Por que este número](capturas/pranchetas/secao-5/pq-tendencia-390-claro.png) ·
+  [Corrida e bike](capturas/pranchetas/secao-5/corrida-390-claro.png) ·
+  [Conferir a bioimpedância](capturas/pranchetas/secao-5/bio-conferir-390-claro.png) ·
+  [Conferir o exame](capturas/pranchetas/secao-5/exame-conferir-1-390-claro.png)
+  (o escuro e o 820 com o mesmo nome, trocando `390-claro` por `390-escuro`, `820-claro` ou `820-escuro`); a prancheta
+  inteira em [820](capturas/pranchetas/secao-5/prancheta-820-claro.png).
+- **O que entrou** (pesquisa, seção 9.8, linha "5. Evolução", e os padrões das seções 1 a 4):
+  - no E, a constância em linhas de meta;
+  - no E2, o peso pela tendência numa linha de meta e o gráfico das 4 semanas: a tendência em destaque, os pesos do dia
+    apagados atrás, a legenda e a tabela por trás para o leitor de tela;
+  - o "Por que este número" da tendência no desenho aprovado na seção 2 (a média do Toada não reescreve os dias
+    passados, então o aviso da tendência que se revisa não entra);
+  - no E4, os quilômetros por semana em barras, a desta semana em destaque, com a lista embaixo;
+  - no E6a e no E7a, o passo escrito em cima com a barra fina, e o número lido em destaque.
+- **As variantes novas** do `componentes.css`: `.grafico` (com `.grafico__tendencia`, `.grafico__dia` e
+  `.grafico__eixo`) e `.grafico--barras`.
 
 ## Questões abertas para o Jean
 
