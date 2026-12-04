@@ -138,6 +138,7 @@ A página `prototipo/componentes/` mostra cada um em todos os estados:
 | Ações rápidas | `.atalhos` (duas lado a lado no Hoje; três, uma por linha, no registro da Comida, DEC-118) | Hoje, Comida |
 | Câmera e itens da refeição | `a.camera` (o quadro inteiro tira a foto), `.itens`, `.item`, `.porcao` (a porção com "−" e "+" de 52 px; DEC-118) | Comida |
 | Treino em uso | `.ajuste` (a série anterior no rótulo), `.tela--uso` com `.ajustes`, `.descanso`, `.opcoes--escala` (DEC-119) | Treino |
+| Gráficos | `.grafico` (a tendência em destaque, os pontos do dia atrás, a tabela por trás para o leitor de tela), `.grafico--barras` (DEC-120) | Evolução |
 | Listas | `.lista`, `.linha` (e `.linha--destaque`, o bloco principal da tela) | Você, Treino, Comida, Hoje |
 | Formulário | `.campo` (com erro), `.opcoes` e `.opcao`, `.interruptor` | Começo, Você |
 | Vazio, carregando, erro | `.vazio`, `.esqueleto`, `.falhou` | Toda lista e tela de dados |
