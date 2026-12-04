@@ -19,8 +19,8 @@ DEC-116.
   cima em todos os passos do E6a e do E7a). A prancheta da seção 5 saiu do `toada`, e as capturas ficam aqui como
   registro.
 - **As capturas refeitas:** as da `telas.md` da Evolução foram refeitas com o desenho aprovado, com os mesmos nomes. A
-  compressão usada na DEC-119 juntava o fundo e a superfície numa cor só, e os cartões sumiam nas imagens; as capturas
-  das seções 1 a 5 e das pranchetas 4 e 5 foram refeitas com uma compressão que guarda as duas cores.
+  compressão das capturas da DEC-119 (a paleta de 256 cores pelo método "fast octree" do Pillow) juntava o fundo e a superfície numa cor só, e os cartões sumiam nas imagens; as capturas
+  das seções 1 a 5 e das pranchetas 4 e 5 foram refeitas com a paleta de 256 cores pelo método "median cut", que guarda as duas cores.
 - **A próxima prancheta é a da seção 6 (Você e o responsável)**, no mesmo método:
   - no V, as mesmas linhas, na mesma ordem, em três grupos com um título curto;
   - no V8, "Quais avisos" numa lista só de chaves;
