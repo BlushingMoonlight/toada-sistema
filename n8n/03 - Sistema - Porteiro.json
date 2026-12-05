@@ -61,7 +61,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Devolve { ok, quem, pessoa_id, responsavel_id, faixa_etaria, estado } ou { ok: false, motivo }. O token nunca sai\n// daqui. Motivos: sem_sessao, sessao_vencida, conta_excluindo, menos_de_14 (toada.porteiro, DEC-125).\nconst r = $input.first().json.resultado || {};\nif (r.ok !== true) return [{ json: { ok: false, motivo: r.motivo || 'sem_sessao' } }];\nreturn [{ json: { ok: true, quem: r.quem || '', pessoa_id: r.pessoa_id || null, responsavel_id: r.responsavel_id || null, faixa_etaria: r.faixa_etaria || null, estado: r.estado || null, motivo: '' } }];\n"
+        "jsCode": "// Devolve { ok, quem, pessoa_id, responsavel_id, faixa_etaria, estado } ou { ok: false, motivo }. O token nunca sai\n// daqui. Motivos: sem_sessao, sessao_vencida, conta_excluindo, menos_de_14, sem_vinculo (toada.porteiro, DEC-125).\nconst r = $input.first().json.resultado || {};\nif (r.ok !== true) return [{ json: { ok: false, motivo: r.motivo || 'sem_sessao' } }];\nreturn [{ json: { ok: true, quem: r.quem || '', pessoa_id: r.pessoa_id || null, responsavel_id: r.responsavel_id || null, faixa_etaria: r.faixa_etaria || null, estado: r.estado || null, motivo: '' } }];\n"
       },
       "id": "78595581-5433-5c02-bf62-2a374b5b2112",
       "name": "Devolver a pessoa ou a recusa",

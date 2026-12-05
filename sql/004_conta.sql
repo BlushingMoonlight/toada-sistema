@@ -32,7 +32,7 @@ COMMENT ON COLUMN toada.pessoas.nome IS 'Como a pessoa quer ser chamada (passo 4
 COMMENT ON COLUMN toada.pessoas.data_nascimento IS 'Para a idade e a faixa (toada.faixa_etaria): 14 a 17 ou 18 ou mais. Abaixo de 14 a conta não existe (DEC-012).';
 COMMENT ON COLUMN toada.pessoas.estado IS 'ativa; aguardando_responsavel (14 a 17 até o responsável confirmar, DEC-035); excluindo (pediu para excluir: bloqueada, apagada depois dos 7 dias, DEC-030).';
 COMMENT ON COLUMN toada.pessoas.criada_em IS 'Quando a conta foi criada.';
-COMMENT ON COLUMN toada.pessoas.atualizada_em IS 'A última mudança nesta linha.';
+COMMENT ON COLUMN toada.pessoas.atualizada_em IS 'A última mudança nesta linha (cada função que muda a pessoa grava o valor).';
 
 -- A faixa que muda as regras do app, calculada da data de nascimento no dia de hoje em Brasília (dados.md, faixa_etaria).
 CREATE OR REPLACE FUNCTION toada.faixa_etaria(p_nascimento date)
@@ -68,7 +68,7 @@ COMMENT ON COLUMN toada.responsaveis.criado_em IS 'Quando confirmou o primeiro v
 CREATE TABLE IF NOT EXISTS toada.vinculos (
   id               uuid        PRIMARY KEY DEFAULT gen_random_uuid(),
   adolescente_id   uuid        NOT NULL REFERENCES toada.pessoas (id) ON DELETE CASCADE,
-  email_convidado  text        NOT NULL CHECK (email_convidado = lower(email_convidado) AND length(email_convidado) <= 254),
+  email_convidado  text        NOT NULL CHECK (email_convidado = lower(email_convidado) AND email_convidado ~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' AND length(email_convidado) <= 254),
   responsavel_id   uuid        REFERENCES toada.responsaveis (id) ON DELETE SET NULL,
   estado           text        NOT NULL DEFAULT 'convidado' CHECK (estado IN ('convidado', 'confirmado', 'recusado', 'encerrado')),
   configuracoes    jsonb       NOT NULL DEFAULT '{}'::jsonb,
@@ -89,6 +89,28 @@ COMMENT ON COLUMN toada.vinculos.configuracoes IS 'O que o responsável controla
 COMMENT ON COLUMN toada.vinculos.convidado_em IS 'Quando o convite saiu (ou saiu de novo).';
 COMMENT ON COLUMN toada.vinculos.confirmado_em IS 'Quando o responsável confirmou.';
 COMMENT ON COLUMN toada.vinculos.encerrado_em IS 'Quando o vínculo acabou.';
+
+-- O responsável que sai (exclui a própria conta) encerra os vínculos antes: o adolescente de 14 a 17 volta a esperar um
+-- responsável (as travas da DEC-035 voltam), e o vínculo encerrado fica sem o responsavel_id.
+CREATE OR REPLACE FUNCTION toada.responsavel_saindo()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path = toada, public
+AS $fn$
+BEGIN
+  UPDATE toada.pessoas p SET estado = 'aguardando_responsavel', atualizada_em = now()
+    FROM toada.vinculos v
+   WHERE v.responsavel_id = OLD.id AND v.estado = 'confirmado' AND p.id = v.adolescente_id
+     AND p.estado = 'ativa' AND toada.faixa_etaria(p.data_nascimento) = '14-17';
+  UPDATE toada.vinculos SET estado = 'encerrado', encerrado_em = now()
+   WHERE responsavel_id = OLD.id AND estado IN ('convidado', 'confirmado');
+  RETURN OLD;
+END
+$fn$;
+COMMENT ON FUNCTION toada.responsavel_saindo() IS 'Antes de apagar um responsável: encerra os vínculos vivos dele e devolve o adolescente de 14 a 17 ao estado aguardando_responsavel (DEC-035, DEC-125).';
+DROP TRIGGER IF EXISTS responsavel_saindo ON toada.responsaveis;
+CREATE TRIGGER responsavel_saindo BEFORE DELETE ON toada.responsaveis
+  FOR EACH ROW EXECUTE FUNCTION toada.responsavel_saindo();
 
 CREATE TABLE IF NOT EXISTS toada.afericoes_idade (
   id         uuid        PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -163,7 +185,9 @@ CREATE TABLE IF NOT EXISTS toada.consentimentos (
   dado          boolean     NOT NULL,
   versao_texto  text        NOT NULL CHECK (length(versao_texto) BETWEEN 1 AND 40),
   por           text        NOT NULL DEFAULT 'pessoa' CHECK (por IN ('pessoa', 'responsavel')),
-  registrado_em timestamptz NOT NULL DEFAULT now()
+  responsavel_id uuid       REFERENCES toada.responsaveis (id) ON DELETE SET NULL,
+  registrado_em timestamptz NOT NULL DEFAULT now(),
+  CHECK (por = 'responsavel' OR responsavel_id IS NULL)
 );
 CREATE INDEX IF NOT EXISTS consentimentos_pessoa ON toada.consentimentos (pessoa_id, tipo, registrado_em DESC);
 COMMENT ON TABLE  toada.consentimentos IS 'Cada vez que um consentimento foi dado ou retirado (dados.md, consentimentos), sem apagar os anteriores. O que vale é o último de cada tipo (toada.consentimentos_atuais).';
@@ -173,6 +197,7 @@ COMMENT ON COLUMN toada.consentimentos.tipo IS 'saude, avisos, fotos, integracao
 COMMENT ON COLUMN toada.consentimentos.dado IS 'true: deu; false: retirou.';
 COMMENT ON COLUMN toada.consentimentos.versao_texto IS 'A versão do texto que a pessoa leu.';
 COMMENT ON COLUMN toada.consentimentos.por IS 'Quem deu ou retirou: a pessoa, ou o responsável (14 a 17, DEC-035).';
+COMMENT ON COLUMN toada.consentimentos.responsavel_id IS 'Qual responsável deu ou retirou (vazio quando foi a pessoa, ou depois que o responsável saiu).';
 COMMENT ON COLUMN toada.consentimentos.registrado_em IS 'Quando.';
 
 CREATE OR REPLACE VIEW toada.consentimentos_atuais AS
@@ -194,6 +219,7 @@ CREATE TABLE IF NOT EXISTS toada.exclusoes (
   apagada_em  timestamptz,
   CHECK (desfeita_em IS NULL OR apagada_em IS NULL)
 );
+CREATE UNIQUE INDEX IF NOT EXISTS exclusoes_uma_viva ON toada.exclusoes (pessoa_id) WHERE desfeita_em IS NULL AND apagada_em IS NULL;
 CREATE INDEX IF NOT EXISTS exclusoes_a_apagar ON toada.exclusoes (apagar_em) WHERE desfeita_em IS NULL AND apagada_em IS NULL;
 COMMENT ON TABLE  toada.exclusoes IS 'Os pedidos de exclusão da conta (workflow 14). A conta fica bloqueada; depois dos 7 dias para desfazer, a limpeza apaga a pessoa e tudo o que é dela (DEC-030). Fica só esta linha, sem e-mail nem dado de saúde.';
 COMMENT ON COLUMN toada.exclusoes.id IS 'O código interno do pedido.';
@@ -208,7 +234,7 @@ COMMENT ON COLUMN toada.exclusoes.apagada_em IS 'Quando a limpeza apagou a conta
 -- 6. O porteiro (workflow 03): o token do app vira a pessoa ou o responsável, ou a recusa
 -- ---------------------------------------------------------------------------------------------------------------
 -- Troca a do 001, que recusava tudo. Devolve ok, quem (pessoa ou responsavel), o id, a faixa e o estado da conta, ou
--- ok false e o motivo (sem_sessao, sessao_vencida, conta_excluindo, menos_de_14). Anota o uso de hora em hora no máximo.
+-- ok false e o motivo (sem_sessao, sessao_vencida, conta_excluindo, menos_de_14, sem_vinculo). Anota o uso de hora em hora no máximo.
 CREATE OR REPLACE FUNCTION toada.porteiro(p_token text)
 RETURNS jsonb
 LANGUAGE plpgsql
@@ -234,6 +260,11 @@ BEGIN
   END IF;
 
   IF v_s.responsavel_id IS NOT NULL THEN
+    -- O responsável só entra enquanto tem um vínculo vivo (convidado ou confirmado).
+    IF NOT EXISTS (SELECT 1 FROM toada.vinculos v WHERE v.responsavel_id = v_s.responsavel_id
+                    AND v.estado IN ('convidado', 'confirmado')) THEN
+      RETURN jsonb_build_object('ok', false, 'motivo', 'sem_vinculo');
+    END IF;
     RETURN jsonb_build_object('ok', true, 'quem', 'responsavel', 'responsavel_id', v_s.responsavel_id);
   END IF;
 
@@ -262,6 +293,7 @@ DECLARE
   v_codigos  integer;
   v_sessoes  integer;
   v_contas   integer := 0;
+  v_resp     integer;
   v_e        record;
 BEGIN
   -- Os códigos de entrada depois de 1 dia (usados, vencidos ou não).
@@ -285,15 +317,23 @@ BEGIN
     v_contas := v_contas + 1;
   END LOOP;
 
+  -- O responsável que ficou sem vínculo vivo há mais de 1 dia (o adolescente saiu, fez 18 ou recusou): o e-mail de um
+  -- terceiro não fica sem finalidade. As sessões dele saem em cascata.
+  DELETE FROM toada.responsaveis r
+   WHERE r.criado_em < now() - interval '1 day'
+     AND NOT EXISTS (SELECT 1 FROM toada.vinculos v WHERE v.responsavel_id = r.id
+                      AND (v.estado IN ('convidado', 'confirmado') OR v.encerrado_em > now() - interval '1 day'));
+  GET DIAGNOSTICS v_resp = ROW_COUNT;
+
   PERFORM toada.marcar_rodada(2::smallint);
-  RETURN jsonb_build_object('apagados', jsonb_build_object('codigos', v_codigos, 'sessoes', v_sessoes, 'contas', v_contas));
+  RETURN jsonb_build_object('apagados', jsonb_build_object('codigos', v_codigos, 'sessoes', v_sessoes, 'contas', v_contas, 'responsaveis', v_resp));
 END
 $fn$;
-COMMENT ON FUNCTION toada.limpeza_diaria() IS 'Workflow 02: a limpeza diária. Códigos de entrada depois de 1 dia, sessões encerradas ou vencidas depois de 30 dias e as contas excluídas depois dos 7 dias (DEC-030, DEC-125). Devolve só contagens.';
+COMMENT ON FUNCTION toada.limpeza_diaria() IS 'Workflow 02: a limpeza diária. Códigos de entrada depois de 1 dia, sessões encerradas ou vencidas depois de 30 dias, as contas excluídas depois dos 7 dias e o responsável sem vínculo vivo (DEC-030, DEC-125). Devolve só contagens.';
 
 -- ---------------------------------------------------------------------------------------------------------------
 -- 8. Ninguém de fora: o app só chega ao banco pelo n8n (DEC-098)
 -- ---------------------------------------------------------------------------------------------------------------
 REVOKE ALL ON toada.pessoas, toada.responsaveis, toada.vinculos, toada.afericoes_idade, toada.codigos_entrada,
               toada.sessoes, toada.consentimentos, toada.consentimentos_atuais, toada.exclusoes FROM PUBLIC;
-REVOKE ALL ON FUNCTION toada.faixa_etaria(date), toada.porteiro(text), toada.limpeza_diaria() FROM PUBLIC;
+REVOKE ALL ON FUNCTION toada.faixa_etaria(date), toada.responsavel_saindo(), toada.porteiro(text), toada.limpeza_diaria() FROM PUBLIC;
