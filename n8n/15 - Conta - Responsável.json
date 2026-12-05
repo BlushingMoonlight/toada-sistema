@@ -4,7 +4,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## O responsável de 14 a 17 (DEC-012, DEC-035, DEC-091, DEC-137)\n\nDo adolescente (com a sessão dele, pelo **porteiro, workflow 03**):\n1. **POST /responsavel/convite** { email, nome }: a **toada.convidar_responsavel** confere a idade e o limite (5 convites por dia) e gera o código; o convite sai pelo Resend (credencial \"Resend (Toada)\") com o código e o link da área do responsável. Não saiu: a **toada.convite_nao_saiu** desconta o convite e apaga o código.\n2. **POST /responsavel/estado**: o vínculo para V12 (**toada.meu_responsavel**), com o e-mail escondido.\n\nDo responsável (pelo e-mail):\n3. **POST /responsavel/codigo** { email }: o limite da rede (**toada.conferir_ip**, o mesmo do workflow 10) e a **toada.pedir_codigo_responsavel**, que só gera o código para um e-mail com vínculo vivo. A resposta é a mesma com ou sem vínculo.\n4. **POST /responsavel/entrar** { email, codigo, aparelho }: a **toada.entrar_responsavel** devolve a sessão da área do responsável (o token vai uma vez só).\n5. **POST /responsavel/area** (sessão do responsável): os adolescentes dele (**toada.area_responsavel**), só o que a área mostra.\n6. **POST /responsavel/confirmar** (sessão do responsável) { vinculo_id, saude, fotos, versao }: a **toada.confirmar_vinculo**; a autorização dos dados de saúde é obrigatória (DEC-091).\n\nAs permissões, os avisos, encerrar e excluir pelo responsável entram no próximo par de PRs. Nenhuma execução fica guardada (o código e o token passam por aqui).",
+        "content": "## O responsável de 14 a 17 (DEC-012, DEC-035, DEC-091, DEC-137)\n\nDo adolescente (com a sessão dele, pelo **porteiro, workflow 03**):\n1. **POST /responsavel/convite** { email, nome } (sem o e-mail, o do convite que vale: \"Reenviar convite\" em V12): a **toada.convidar_responsavel** confere a idade e o limite (5 convites por dia) e gera o código; o convite sai pelo Resend (credencial \"Resend (Toada)\") com o código e o link da área do responsável. Não saiu: a **toada.convite_nao_saiu** devolve o vínculo ao que era e apaga o código; o convite só deixa de contar quando a falha foi do envio (o endereço recusado conta).\n2. **POST /responsavel/estado**: o vínculo para V12 (**toada.meu_responsavel**), com o e-mail escondido.\n\nDo responsável (pelo e-mail):\n3. **POST /responsavel/codigo** { email }: o limite da rede (**toada.conferir_ip**, o mesmo do workflow 10) e a **toada.pedir_codigo_responsavel**, que só gera o código para um e-mail com vínculo vivo. A resposta é a mesma com ou sem vínculo, com o limite do e-mail e quando o e-mail não sai (a falha fica na área do administrador): uma resposta diferente diria que o e-mail é de um responsável.\n4. **POST /responsavel/entrar** { email, codigo, aparelho }: a **toada.entrar_responsavel** devolve a sessão da área do responsável (o token vai uma vez só).\n5. **POST /responsavel/area** (sessão do responsável): os adolescentes dele (**toada.area_responsavel**), só o que a área mostra.\n6. **POST /responsavel/confirmar** (sessão do responsável) { vinculo_id, saude, fotos, versao }: a **toada.confirmar_vinculo**; a autorização dos dados de saúde é obrigatória (DEC-091).\n\nAs permissões, os avisos, encerrar e excluir pelo responsável entram no próximo par de PRs. Nenhuma execução fica guardada (o código e o token passam por aqui).",
         "height": 700,
         "width": 560
       },
@@ -38,7 +38,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const w = $('Receber o convite').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body || {};\nconst txt = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');\nreturn [{ json: { ok: txt(b.email, 300).length > 0, token, email: txt(b.email, 300).toLowerCase(), nome: txt(b.nome, 60) } }];\n"
+        "jsCode": "const w = $('Receber o convite').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body || {};\nconst txt = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');\n// Sem e-mail (\"Reenviar convite\" em V12): a toada.convidar_responsavel usa o do convite que vale.\nreturn [{ json: { ok: b.email === undefined || typeof b.email === 'string', token, email: txt(b.email, 300).toLowerCase(), nome: txt(b.nome, 60) } }];\n"
       },
       "id": "e249feed-979e-43e2-b28b-9bfe129c4df4",
       "name": "Ler o convite",
@@ -328,9 +328,9 @@
     {
       "parameters": {
         "operation": "executeQuery",
-        "query": "-- O convite que não chegou não conta no limite, e o código sai (DEC-137).\nSELECT toada.convite_nao_saiu($1::uuid, $2) AS n;",
+        "query": "-- O vínculo volta ao que era e o código sai; só o endereço recusado conta no limite (DEC-129, DEC-137).\nSELECT toada.convite_nao_saiu($1::uuid, $2, $3::boolean) AS n;",
         "options": {
-          "queryReplacement": "={{ [ $('Conferir quem é (convite)').first().json.pessoa_id, $('Convidar o responsável').first().json.r.email ] }}"
+          "queryReplacement": "={{ [ $('Conferir quem é (convite)').first().json.pessoa_id, $('Convidar o responsável').first().json.r.email, $('Ver a resposta do Resend (convite)').isExecuted && $('Ver a resposta do Resend (convite)').first().json.recusado === true ] }}"
         }
       },
       "id": "5696fcd3-5c98-4fb7-afda-da1b1600bd4d",
@@ -458,7 +458,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const w = $('Receber o estado').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body || {};\nconst txt = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');\nreturn [{ json: { token } }];\n"
+        "jsCode": "const w = $('Receber o estado').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nreturn [{ json: { token } }];\n"
       },
       "id": "ad53a724-ac57-43ae-b0ea-10e24acc3979",
       "name": "Ler o estado",
@@ -694,7 +694,7 @@
     {
       "parameters": {
         "operation": "executeQuery",
-        "query": "-- Só gera o código para um e-mail com vínculo vivo; sem vínculo, nada sai (DEC-137).\nSELECT toada.pedir_codigo_responsavel($1) AS r;",
+        "query": "-- Só gera o código para um e-mail com vínculo vivo; sem vínculo, ou com o limite do e-mail, nada sai e a resposta é a mesma (DEC-137).\nSELECT toada.pedir_codigo_responsavel($1) AS r;",
         "options": {
           "queryReplacement": "={{ [ $('Ler o pedido de código').first().json.email ] }}"
         }
@@ -916,57 +916,8 @@
     },
     {
       "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "loose",
-            "version": 2
-          },
-          "conditions": [
-            {
-              "id": "3eb762e7-e80c-44d3-b7bc-f01a4a8a737a",
-              "leftValue": "={{ $('Ver a resposta do Resend (código)').isExecuted && $('Ver a resposta do Resend (código)').first().json.recusado === true }}",
-              "rightValue": "",
-              "operator": {
-                "type": "boolean",
-                "operation": "true",
-                "singleValue": true
-              }
-            }
-          ],
-          "combinator": "and"
-        },
-        "options": {}
-      },
-      "id": "71765fc2-d289-43bc-bf08-2c1eff744553",
-      "name": "Endereço recusado? (código)",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
-      "position": [
-        2860,
-        500
-      ]
-    },
-    {
-      "parameters": {
-        "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'email_invalido' }) }}",
-        "options": {}
-      },
-      "id": "089e65cc-6d79-4749-a5a4-5a6d6ff1d264",
-      "name": "Responder código recusado",
-      "type": "n8n-nodes-base.respondToWebhook",
-      "typeVersion": 1.1,
-      "position": [
-        3080,
-        420
-      ]
-    },
-    {
-      "parameters": {
         "operation": "executeQuery",
-        "query": "-- O código não saiu: só o tipo (DEC-018).\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "query": "-- O código não saiu: só o tipo (DEC-018). A pessoa vê a mesma resposta de sempre: uma diferente diria que o e-mail tem vínculo (DEC-137).\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
         "options": {
           "queryReplacement": "={{ [ '15 - Conta - Responsável', 'Mandar o código', 'email_nao_saiu' ] }}"
         }
@@ -985,23 +936,6 @@
         }
       },
       "onError": "continueErrorOutput"
-    },
-    {
-      "parameters": {
-        "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'email_falhou' }) }}",
-        "options": {
-          "responseCode": 502
-        }
-      },
-      "id": "d90dbe84-58c6-46cc-befa-830e43b7bc81",
-      "name": "Responder código falhou",
-      "type": "n8n-nodes-base.respondToWebhook",
-      "typeVersion": 1.1,
-      "position": [
-        3300,
-        580
-      ]
     },
     {
       "parameters": {
@@ -1128,7 +1062,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const w = $('Receber a área').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body || {};\nconst txt = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');\nreturn [{ json: { token } }];\n"
+        "jsCode": "const w = $('Receber a área').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nreturn [{ json: { token } }];\n"
       },
       "id": "6520959e-832e-4fe7-88ca-b49f8596641d",
       "name": "Ler a área",
@@ -1467,6 +1401,23 @@
       "position": [
         1540,
         2800
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: $json.ok === true ? 'so_o_responsavel' : ($json.motivo || 'sem_sessao') }) }}",
+        "options": {
+          "responseCode": 401
+        }
+      },
+      "id": "f3285a50-d976-4d43-8229-0402195156ef",
+      "name": "Responder sem sessão (responsável)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        2560
       ]
     }
   ],
@@ -1876,7 +1827,7 @@
         ],
         [
           {
-            "node": "Responder limite",
+            "node": "Responder código mandado",
             "type": "main",
             "index": 0
           }
@@ -1963,25 +1914,7 @@
       "main": [
         [
           {
-            "node": "Endereço recusado? (código)",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
             "node": "Registrar falha do código",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Endereço recusado? (código)": {
-      "main": [
-        [
-          {
-            "node": "Responder código recusado",
             "type": "main",
             "index": 0
           }
@@ -1999,14 +1932,14 @@
       "main": [
         [
           {
-            "node": "Responder código falhou",
+            "node": "Responder código mandado",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Responder código falhou",
+            "node": "Responder código mandado",
             "type": "main",
             "index": 0
           }
@@ -2122,7 +2055,7 @@
         ],
         [
           {
-            "node": "Responder sem sessão",
+            "node": "Responder sem sessão (responsável)",
             "type": "main",
             "index": 0
           }
@@ -2216,7 +2149,7 @@
         ],
         [
           {
-            "node": "Responder sem sessão",
+            "node": "Responder sem sessão (responsável)",
             "type": "main",
             "index": 0
           }

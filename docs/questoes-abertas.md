@@ -54,7 +54,7 @@ A lista do que o Jean faz à mão é a [saas-standards#2](https://github.com/Blu
 **Tarefas jurídicas do Jean (DEC-036)**
 - **Q-006** Revisão geral de proteção de dados e saúde antes do lançamento (fortemente recomendada pelos 14 anos),
   incluindo o texto da devolução (DEC-034). Vai a um advogado (DEC-110).
-- **Q-064** Como aferir a idade além da autodeclaração (ECA Digital e Decreto 12.880/2026).
+- **Q-064** Como aferir a idade além da autodeclaração (ECA Digital e Decreto 12.880/2026). Até lá, a confirmação do responsável só pede o código no e-mail: um adolescente pode convidar outro e-mail dele mesmo, ou de um amigo, e confirmar sozinho (DEC-137). O ECA Digital e a LGPD (art. 14, § 5º) pedem um esforço razoável de verificação: tarefa jurídica do Jean, antes do PR 20.
 - **Q-065** O que o responsável pode ver. O Toada já aplica o vínculo de 14 a 17 (DEC-035), mais do que a leitura
   mínima da lei; falta confirmar o limite do que ele vê (a proposta: não vê a conversa nem os registros de comida e
   peso).

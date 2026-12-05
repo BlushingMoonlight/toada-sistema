@@ -18,24 +18,39 @@ para um par só, e foi dividido em dois pares (o plano diz quais).
   encerrar e excluir pelo responsável (R3 a R5) entram no próximo par; os avisos aos dois aos 18, com o 50.
 - **O convite leva o código:** o e-mail (voz.md, 6.9, como o protótipo R1) traz o código de 10 minutos e o link da área
   do responsável, com o e-mail depois do `#` (fora dos registros do servidor). Se o código venceu, o responsável pede
-  outro na própria página ("Reenviar código"), sem precisar do adolescente. O assunto leva o nome sem artigo ("Lucas
+  outro na própria página ("Reenviar código"), sem precisar do adolescente. "Reenviar convite" (V12) manda sem o
+  e-mail: vale o do convite que está valendo, que o adolescente vê escondido. O assunto leva o nome sem artigo ("Lucas
   pediu você como responsável no Toada"): o Toada não sabe se é "o" ou "a".
-- **Limites:** até 5 convites por dia por adolescente, para o e-mail de um terceiro não receber convite sem parar; o
-  convite que não chega não conta e o código dele sai (`toada.convite_nao_saiu`). O pedido de código do responsável usa o
+- **Limites:** até 5 convites por dia por adolescente, para o e-mail de um terceiro não receber convite sem parar. O
+  convite que não chega volta atrás (`toada.convite_nao_saiu`): o vínculo fica como era antes (o e-mail e o responsável
+  de antes; o vínculo que nasceu nele sai) e o código sai. Ele só deixa de contar no limite quando a falha foi do envio;
+  o endereço que o Resend recusa conta, para ninguém gastar os envios com endereços ruins (como na DEC-129). O pedido de código do responsável usa o
   mesmo limite da rede do workflow 10 (`entrar_codigo`, DEC-129) e os limites do código por e-mail (DEC-126).
-- **Ninguém descobre se um e-mail é de um responsável:** o pedido de código responde igual com ou sem vínculo; sem
-  vínculo, nenhum código é gerado nem mandado.
+- **Ninguém descobre se um e-mail é de um responsável:** o pedido de código responde igual com ou sem vínculo, quando
+  o limite ou o bloqueio do e-mail recusa e quando o e-mail não sai (a falha vai só para a área do administrador); sem
+  vínculo, nenhum código é gerado nem mandado. Só o limite da rede aparece, porque não depende do e-mail. O código de
+  um e-mail que perdeu o vínculo depois de pedido não cria nada: a entrada recusa antes de guardar o e-mail.
 - **O nome do adolescente até a confirmação:** o servidor guarda, no vínculo, o primeiro nome que ele escreveu no
-  convite (até 60 letras), para o convite e a tela de confirmar dizerem de quem é o pedido. Na confirmação, o nome passa
+  convite (uma palavra, só letras, até 30), para o convite e a tela de confirmar dizerem de quem é o pedido. Outro texto
+  não entra: o convite vai ao e-mail de um terceiro, pelo remetente do Toada, e não pode levar link nem frase de quem
+  pediu. O "Baixar meus dados" (workflow 13) passa a levar esse nome. Na confirmação, o nome passa
   para a conta. É o mínimo para o responsável reconhecer o pedido (DEC-126 dizia que até a confirmação só ficam o e-mail
   e a data de nascimento; esta decisão acrescenta o primeiro nome, no vínculo).
 - **Confirmar:** a autorização dos dados de saúde é obrigatória e a das fotos, opcional (DEC-091), cada uma com a versão
   do texto e "por responsável". A confirmação anota a aferição da idade como autodeclaração pendente, até a Q-064.
   O responsável já confirmado não é trocado por outro convite; o e-mail convidado pode mudar enquanto ninguém confirmou.
+- **O risco da autodeclaração, às claras:** a confirmação só pede o código no e-mail do convite. Um adolescente pode
+  convidar outro e-mail dele mesmo, ou de um amigo, e confirmar sozinho, abrindo a Dani e as fotos. É a Q-064 (tarefa
+  jurídica do Jean): o ECA Digital e a LGPD (art. 14, § 5º) pedem um esforço razoável de verificação, e ela fecha antes
+  do PR 20, que abre o app.
 - **A área só mostra o que a árvore diz** (R, Q-065): o nome, a idade, o estado da conta e, depois de confirmado, os
-  consentimentos e as configurações. Nada da conversa, da comida, do peso nem do que a Dani sabe.
+  consentimentos e as configurações. Nada da conversa, da comida, do peso nem do que a Dani sabe. Quem fez 18 some da
+  área no mesmo dia, antes da limpeza; aos 18, a conta que esperava recebe o nome do convite.
+- **Um responsável que já entrou** vê um convite novo (de um irmão, por exemplo) depois de entrar de novo pelo código
+  do convite: o vínculo liga ao responsável na entrada.
 - **Falhas:** o convite ou o código que não sai vira `email_nao_saiu` na área do administrador, só com o tipo; o
-  endereço que o Resend recusa volta como `email_invalido`. Nenhuma execução fica guardada (o código e o token passam
+  endereço que o Resend recusa no convite volta como `email_invalido` ao adolescente. Na área do responsável, a sessão
+  de um adolescente recebe `so_o_responsavel`. Nenhuma execução fica guardada (o código e o token passam
   pelo 15).
 - **Testado** no Postgres local, com o Lucas (15 anos), a Ana adulta e a mãe, todos inventados: as funções do 010 e os
   caminhos do 15, inclusive as falhas do e-mail.
