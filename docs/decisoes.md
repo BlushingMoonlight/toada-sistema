@@ -32,8 +32,9 @@ Próximo número livre: **DEC-145**.
   quando foi o responsável que pediu, "Baixar meus dados" nos 7 dias. O vale e a sessão só para baixar valem só nesta
   tela: nada fica guardado no aparelho.
 - **V10:** a permissão retirada pelo responsável diz "Retirada pelo responsável" e a data. Nenhuma tela promete quem
-  liga de novo o que foi desligado por outra pessoa: o que outro responsável retirou hoje fica desligado para sempre
-  (nem o adolescente nem o responsável novo dão de novo), e isso é a Q-203. R3 diz só quem desligou.
+  liga de novo o que foi desligado por outra pessoa. R3 diz só quem desligou. Com um responsável novo, a saúde volta
+  na confirmação (é obrigatória, Q-199), e as fotos também, se ele as marca; o que um responsável anterior retirou e
+  não volta na confirmação (os avisos, e as fotos não marcadas) hoje fica desligado para sempre, e isso é a Q-203.
 - **Sem vínculo, o app para de contar:** se o workflow 15 responde que não há vínculo confirmado (o responsável
   encerrou em outro aparelho), o app apaga o tempo guardado neste aparelho, a sessão volta a esperar um responsável e
   a contagem para. O tempo sai do aparelho também no "Sair" e quando a sessão acaba.

@@ -40,9 +40,10 @@ Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas qu
   fluxo diz de onde vem a senha). Sugestão, como na Central da RXSync: sem senha gravada, o primeiro acesso manda um
   código ao e-mail do administrador e, com ele, pede a senha nova (no mínimo 12 caracteres); depois disso, a entrada
   normal. Esqueceu a senha: o mesmo caminho, pelo "Esqueci a senha", com o código no e-mail e o registro.
-- **Q-203** Quem liga de novo uma permissão (fotos, saúde) que um responsável retirou depois que o vínculo dele
-  acabou (DEC-143, DEC-144). Hoje ninguém: o adolescente não dá de novo o que o responsável retirou (DEC-035), e o
-  responsável novo só dá de novo o que ele mesmo retirou. Sugestão: o responsável novo pode dar de novo o que outro
+- **Q-203** Quem liga de novo uma permissão que um responsável retirou depois que o vínculo dele acabou (DEC-143,
+  DEC-144). A saúde volta na confirmação do responsável novo (Q-199), e as fotos também, se ele as marca; o resto (os
+  avisos, e as fotos não marcadas na confirmação) hoje ninguém liga: o adolescente não dá de novo o que o responsável
+  retirou (DEC-035), e o responsável novo só dá de novo o que ele mesmo retirou. Sugestão: o responsável novo pode dar de novo o que outro
   responsável retirou (ele assume a palavra do responsável); o que o adolescente retirou continua só com o
   adolescente.
 - **Q-204** O tempo de uso em mais de um aparelho no mesmo dia (DEC-144). Hoje o servidor fica com o maior total que
