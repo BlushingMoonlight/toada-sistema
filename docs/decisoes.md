@@ -3,7 +3,27 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-132**.
+Próximo número livre: **DEC-135**.
+
+## DEC-134 — O banco nega o déficit como o app: coração, remédio para emagrecer e IMC baixo
+
+05/12/2026. Pedido do Jean (pelo orquestrador): a regra do coração no banco não fica para a entrega 2. Os números
+DEC-132 e DEC-133 são dos PRs da base do app (#119) e das telas do Começo (#120), que entram depois deste.
+
+- **O que muda:** o `sql/008_restricoes_como_o_app.sql` troca a `toada.restricoes` do `sql/007` (um arquivo aplicado
+  nunca é editado) para dizer o mesmo que o motor do app (`app/motor.js` do `toada`, DEC-133):
+  - **problema no coração** (a triagem 3): sem déficit e sem proteína alta, **mesmo com a liberação médica**. A
+    liberação só tira o modo cuidado; o limite 11 de `necessidades.md` (com `condicoes-especiais.md`) tira o déficit
+    com doença cardíaca de qualquer jeito. Motivo `problema_coracao`;
+  - **remédio para emagrecer**: além do "nada além do que o remédio faz" (`sem_deficit_extra`), o `sem_deficit`, como
+    no app: o Toada não soma déficit ao do remédio;
+  - **IMC abaixo de 18,5**: com a altura do `corpo` e a pesagem mais recente; sem uma das duas, não conta. Motivo
+    `imc_baixo`.
+- **O resto fica igual:** o modo cuidado, a gestação, a doença renal, a insulina, o transtorno alimentar, as calorias à
+  vista, o jejum e o sal. Nenhuma tabela nova e nenhum dado muda; o arquivo pode rodar de novo.
+- **Testado** no Postgres local, com o 001 ao 008 aplicados do zero e o 008 duas vezes, com a Ana (adulta, 12/03/1994)
+  e o Lucas (15 anos, 02/03/2011), inventados, em datas fixas: 12 casos, todos iguais ao `motor.js`; com a função
+  antiga do 007, os 5 casos novos falham.
 
 ## DEC-131 — Na gestação, o treino só com a liberação de quem acompanha
 
