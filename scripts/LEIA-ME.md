@@ -14,7 +14,7 @@ Scripts de apoio. Cada um explica no topo o que faz e como rodar.
 | `n8n_00.mjs` | Fala com o 00 e o 04: o `DEPLOY_TOKEN` e a prova do GitHub (OIDC), com o destino de cada um | Usado pelo `aplicar_sql.mjs` e pelo `publicar_conhecimento.mjs` |
 | `n8n_api.mjs` | A API do n8n (`N8N_URL` e `N8N_API_KEY`), os nomes que viram códigos e a ordem de publicação | Usado pelos de publicação e cópia |
 | `backup_n8n.mjs` | Copia todos os workflows do n8n para `n8n/` | Action "Cópia diária do n8n" |
-| `conferir_publicacao.mjs` | Antes da cópia: para se alguma publicação desde a última cópia não ficou verde | Action "Cópia diária do n8n" |
+| `conferir_publicacao.mjs` | Antes da cópia: para se uma publicação desde a última cópia não terminou ou ficou vermelha sem uma verde depois que a cubra (DEC-127); `--testar` roda os casos de teste | Action "Cópia diária do n8n" |
 
 Para rodar a conferência no computador, com o `toada` ao lado: `node scripts/conferir_fase2.mjs` (ou `--estatico`, sem
 navegador). Cada tela do protótipo declara o seu código da árvore (`<html data-tela="C7" data-estado="normal">`).
