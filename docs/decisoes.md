@@ -3,7 +3,34 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-130**.
+Próximo número livre: **DEC-131**.
+
+## DEC-130 — O SQL do começo (corpo, saúde e objetivos) vem para o PR 6
+
+05/12/2026. Aprovado pelo Jean (pelo orquestrador). Muda só a **ordem** do plano da entrega 1 (DEC-123): o escopo e o
+que se grava continuam os de `dados.md` e `entrada.md`.
+
+- **Por quê:** o workflow 11 (o começo, PR 6) grava o corpo, a saúde e os objetivos, que estavam no SQL do PR 17. Sem
+  as tabelas, o 11 não tem onde gravar. Agora o `sql/007_corpo_saude_objetivos.sql` entra no PR 6 com o 11; o do
+  administrador passa a ser o `008`.
+- **O que entra no 007:** a `corpo` (o `sexo_calculo` e a altura), a `pesagens`, a `saude` (a triagem, a gestação e o
+  "Antes do déficit"), a `objetivos`, a `experiencias` (por modalidade, DEC-061) e a coluna `rotina_trabalho` da
+  `pessoas`. Do dicionário: a `triagem_seguranca` são as 9 colunas da triagem; da `condicoes_saude`, o começo pergunta
+  só a doença renal e o diabetes com insulina, e da `medicamentos_relevantes`, só o remédio para emagrecer; o resto das
+  duas listas entra com o "Antes do uso" e com Você › Saúde e segurança. **Fica para o PR 17:** as medidas, a
+  bioimpedância, os testes, as lesões, os alertas, a `metas_dia` e a `historico_metas`, com o workflow 34.
+- **Dado sensível (LGPD, art. 11):** um comentário em cada coluna diz para que ela serve; nada grava antes do
+  consentimento de saúde (com a versão do texto) e, de 14 a 17, nada grava antes de o responsável confirmar
+  (DEC-035). A pessoa vê (`toada.ver_perfil`), corrige (`toada.salvar_perfil` com a origem `correcao`) e apaga
+  (`toada.apagar_perfil`: a saúde, as pesagens, o corpo, os objetivos ou tudo, sem fechar a conta). A gravação é tudo
+  ou nada. Tudo apaga em cascata com a conta. As execuções do 11 não ficam guardadas, nem as que falham.
+- **De 14 a 17 anos, no banco (DEC-012, `regulacao.md`):** os gatilhos recusam "perder gordura", o peso-alvo, o ritmo
+  de perda e o "Antes do déficit" (`toada.exigir_adulto`), mesmo vindo de outro caminho; foto do corpo não tem lugar
+  nesse SQL. A `toada.restricoes` diz o que o motor nunca propõe: de 14 a 17, nunca déficit nem calorias à vista; na
+  gestação, também; com doença renal, sem meta de proteína e de água; com insulina ou transtorno alimentar, sem
+  déficit; com remédio para emagrecer, sem déficit extra; triagem sem resposta, ou marcada sem liberação médica, é o
+  modo cuidado. Gestação com o sexo masculino é recusada.
+- **Os testes** usam só pessoas inventadas (a Ana, adulta, e um adolescente de 15 anos).
 
 ## DEC-129 — O limite por IP do pedido de código, no próprio Toada
 
