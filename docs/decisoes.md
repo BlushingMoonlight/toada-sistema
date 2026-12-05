@@ -3,7 +3,37 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-120**.
+Próximo número livre: **DEC-121**.
+
+## DEC-120 — A Evolução aprovada vira o padrão; as capturas refeitas sem perder o fundo; a prancheta da seção 6
+
+04/12/2026. O Jean aprovou a prancheta da seção 5, a Evolução, como está ("Aprovado", 04/12/2026). Segue o caminho da
+DEC-116.
+
+- **As variantes viram o padrão, uma vez, no `componentes.css`:** o gráfico da tendência (`.grafico`, com a linha da
+  tendência em destaque, os pontos do dia atrás e a tabela por trás para o leitor de tela) e as barras por semana
+  (`.grafico--barras`), numa parte própria, "Gráficos", para outras seções usarem.
+- **A seção aprovada vai para o protótipo:** as telas de `toada/prototipo/evolucao/` seguem o desenho aprovado em todos
+  os estados (a constância em linhas de meta no E; o peso pela tendência e o gráfico no E2; o "Por que este número" no
+  desenho da seção 2, também o da cintura e o da carga da semana; as barras no E4, de 14 a 17 também; o passo escrito em
+  cima em todos os passos do E6a e do E7a). A prancheta da seção 5 saiu do `toada`, e as capturas ficam aqui como
+  registro.
+- **As capturas refeitas:** as da `telas.md` da Evolução foram refeitas com o desenho aprovado, com os mesmos nomes. A
+  compressão das capturas da DEC-119 (a paleta de 256 cores pelo método "fast octree" do Pillow) juntava o fundo e a superfície numa cor só, e os cartões sumiam nas imagens; as capturas
+  das seções 1 a 5 e das pranchetas 4 e 5 foram refeitas com a paleta de 256 cores pelo método "median cut", que guarda as duas cores.
+- **A próxima prancheta é a da seção 6 (Você e o responsável)**, no mesmo método:
+  - no V, as mesmas linhas, na mesma ordem, em três grupos com um título curto;
+  - no V8, "Quais avisos" numa lista só de chaves;
+  - no V12 e no R3, o aviso "Começa no mais protegido": de 14 a 17, a conta começa no mais protegido, e o responsável
+    só pode deixar mais restrito, nunca mais aberto (pesquisa, seção 9.7; DEC-012);
+  - no R3, as permissões numa lista só de chaves e o que vale sempre na idade dele em linhas com o cadeado;
+  - no R4, o máximo de 14 a 17 escrito embaixo da escolha.
+  As outras telas de Você e da área do responsável não mudam. O fluxo não muda: as mesmas linhas, as mesmas ações e os
+  mesmos toques.
+
+Aplicada em `design/pranchetas.md`, `design/sistema.md`, `design/telas.md` (e as capturas de `design/capturas/`) e, no
+`toada`, em `assets/design/componentes.css`, `prototipo/evolucao/`, `prototipo/componentes/` e
+`prototipo/pranchetas/secao-6/`.
 
 ## DEC-119 — O Treino aprovado vira o padrão; as capturas das seções aprovadas; a prancheta da seção 5
 

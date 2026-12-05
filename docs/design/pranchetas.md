@@ -1,7 +1,7 @@
 # As pranchetas do Toada
 
 Para o Jean e as sessões que desenham. Escrito em 02/12/2026 (DEC-115), pelo ADR 0004 do `saas-standards` ("Design:
-fluxo → pesquisa → HTML → código"), e depois pelas DEC-116 a DEC-119 (o que acontece na aprovação). O desenho mora no código: as
+fluxo → pesquisa → HTML → código"), e depois pelas DEC-116 a DEC-120 (o que acontece na aprovação). O desenho mora no código: as
 telas reais da Fase 3 nascem da prancheta **aprovada pelo Jean**, já aplicada nas telas do protótipo daquela seção.
 
 - **A pesquisa que manda no redesenho:** [`docs/pesquisa/design.md`](../pesquisa/design.md), seção 9 (a tabela "O que
@@ -68,8 +68,8 @@ flowchart LR
 | 2. Hoje e a conversa | H (adulto e 14 a 17), P, PQ | Aplicada em `toada/prototipo/hoje/` | Aprovada em 03/12/2026 (DEC-116) |
 | 3. Comida | C a C10 | Aplicada em `toada/prototipo/comida/` | Aprovada em 03/12/2026 (DEC-118) |
 | 4. Treino | T a T11 | Aplicada em `toada/prototipo/treino/` | Aprovada em 03/12/2026 (DEC-119) |
-| 5. Evolução | E a E9 | `toada/prototipo/pranchetas/secao-5/` | Pronta, esperando o Jean |
-| 6. Você e o responsável | V a V14, R a R7 | — | A fazer |
+| 5. Evolução | E a E9 | Aplicada em `toada/prototipo/evolucao/` | Aprovada em 04/12/2026 (DEC-120) |
+| 6. Você e o responsável | V a V14, R a R7 | `toada/prototipo/pranchetas/secao-6/` | Pronta, esperando o Jean |
 | 7. Administrador | AE, AH, AP a AY | — | A fazer |
 
 A seção 2 veio antes da 1 (e foi aprovada primeiro) porque fixa os padrões que as outras usam: a barra das seções, a ação fixa, a linha de meta e
@@ -187,11 +187,14 @@ a ação rápida.
 
 ### A seção 5: a Evolução
 
-- **O endereço**, depois do Merge do `toada`:
-  `https://blushingmoonlight.github.io/toada/prototipo/pranchetas/secao-5/` (as telas: `e.html`, `e-adolescente.html`,
-  `peso.html`, `pq-tendencia.html`, `corrida.html`, `bio-conferir.html` e `exame-conferir-1.html`; o E3, o E5, o E6, o E7,
-  o E7b, o E8 e o E9 aparecem como estão, porque já seguiam os padrões aprovados).
-- **As capturas** (03/12/2026, a rodada final), em 390 e 820 px, claro e escuro:
+- **Aprovada pelo Jean em 04/12/2026** ("Aprovado"), sem ajuste (DEC-120). O desenho está aplicado nas telas de
+  `toada/prototipo/evolucao/` (as 23 que tinham as peças antigas, em todos os estados, inclusive o "Por que este número"
+  da cintura e da carga da semana), e a prancheta saiu do `toada`.
+- **As telas aplicadas** (04/12/2026, 390 px, claro): [Evolução](capturas/pranchetas/secao-5/aplicada-index-390-claro.png) ·
+  [Peso e cintura](capturas/pranchetas/secao-5/aplicada-peso-390-claro.png) ·
+  [Corrida e bike](capturas/pranchetas/secao-5/aplicada-corrida-390-claro.png) ·
+  [Conferir o exame](capturas/pranchetas/secao-5/aplicada-exame-conferir-1-390-claro.png).
+- **As capturas da prancheta aprovada** (o registro), em 390 e 820 px, claro e escuro:
   [Evolução](capturas/pranchetas/secao-5/e-390-claro.png) ·
   [Evolução de 14 a 17](capturas/pranchetas/secao-5/e-adolescente-390-claro.png) ·
   [Peso e cintura](capturas/pranchetas/secao-5/peso-390-claro.png) ·
@@ -209,8 +212,36 @@ a ação rápida.
     passados, então o aviso da tendência que se revisa não entra);
   - no E4, os quilômetros por semana em barras, a desta semana em destaque, com a lista embaixo;
   - no E6a e no E7a, o passo escrito em cima com a barra fina, e o número lido em destaque.
-- **As variantes novas** do `componentes.css`: `.grafico` (com `.grafico__tendencia`, `.grafico__dia` e
-  `.grafico__eixo`) e `.grafico--barras`.
+- **O que virou padrão** no `componentes.css` (DEC-120): o gráfico (`.grafico`, com `.grafico__tendencia`,
+  `.grafico__dia` e `.grafico__eixo`) e as barras por semana (`.grafico--barras`) como componentes, numa parte própria,
+  "Gráficos".
+
+### A seção 6: Você e o responsável
+
+- **O endereço**, depois do Merge do `toada`:
+  `https://blushingmoonlight.github.io/toada/prototipo/pranchetas/secao-6/` (as telas: `v.html`, `v-adolescente.html`,
+  `avisos.html`, `responsavel.html`, `r-permissoes.html` e `r-avisos.html`; as outras telas de Você e da área do
+  responsável aparecem como estão, porque já seguiam os padrões aprovados).
+- **As capturas** (04/12/2026, a rodada final), em 390 e 820 px, claro e escuro:
+  [Você](capturas/pranchetas/secao-6/v-390-claro.png) ·
+  [Você de 14 a 17](capturas/pranchetas/secao-6/v-adolescente-390-claro.png) ·
+  [Avisos](capturas/pranchetas/secao-6/avisos-390-claro.png) ·
+  [Responsável](capturas/pranchetas/secao-6/responsavel-390-claro.png) ·
+  [Permissões e limites](capturas/pranchetas/secao-6/r-permissoes-390-claro.png) ·
+  [Avisos e tempo de uso](capturas/pranchetas/secao-6/r-avisos-390-claro.png)
+  (o escuro e o 820 com o mesmo nome, trocando `390-claro` por `390-escuro`, `820-claro` ou `820-escuro`); a prancheta
+  inteira em [820](capturas/pranchetas/secao-6/prancheta-820-claro.png).
+- **O que entrou** (pesquisa, seção 9.8, linha "6. Você e o responsável", a seção 9.7 e os padrões das seções 1 a 5):
+  - no V, as mesmas linhas, na mesma ordem, em três grupos com um título curto ("Sobre você", "A Dani e o aparelho",
+    "A conta");
+  - no V8, "Quais avisos" numa lista só de chaves, com o estado na caixa marcada;
+  - no V12 e no R3, o aviso "Começa no mais protegido": de 14 a 17, a conta começa no mais protegido, e o responsável
+    só pode deixar mais restrito, nunca mais aberto (DEC-012);
+  - no R3, as permissões numa lista só de chaves, com "Desligar deixa mais restrito.", e o que vale sempre na idade
+    dele em linhas com o cadeado;
+  - no R4, "Até 1 por dia é o máximo de 14 a 17." embaixo da escolha.
+- **As variantes novas** do `componentes.css`: o grupo com título (`.grupo`, `.grupo__titulo`) e a lista de chaves
+  (`.opcoes--lista`).
 
 ## Questões abertas para o Jean
 
