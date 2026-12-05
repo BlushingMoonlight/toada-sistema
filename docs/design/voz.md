@@ -327,7 +327,6 @@ Molde: **o que houve + o que fazer**, em uma ou duas frases. Sem culpa ("você d
 | Conta sendo excluída (DEC-126) | "Esta conta está sendo excluída. Para desfazer, use o 'Desfazer' do e-mail que confirmou o pedido (vale 7 dias)." | — |
 | O e-mail da exclusão não saiu (DEC-135) | "Não deu para mandar o e-mail do pedido, e a conta continua como estava. Tente de novo em alguns minutos." | "Tentar de novo" |
 | "Desfazer" vencido ou já usado (DEC-135) | "Este link não vale mais: já foi usado ou passou dos 7 dias." | "Entrar" |
-| Retirar a permissão dos dados de saúde (DEC-135) | "Sem esta permissão o Toada não calcula nada. Para parar, apague os seus dados ou exclua a conta." | — |
 | De 14 a 17, dar de novo o que o responsável retirou (DEC-135) | "Quem tirou esta permissão foi o seu responsável. Só o responsável pode dar de novo." | — |
 | Sessão acabou | "Por segurança, entre de novo. Seus dados estão guardados." | "Entrar" |
 | Câmera bloqueada | "A câmera está bloqueada para o Toada. Libere em Ajustes › Safari › Câmera, ou registre de outro jeito." | "Buscar alimento" |

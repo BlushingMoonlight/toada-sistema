@@ -10,13 +10,18 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-189**. (A Q-129 ficou sem uso.)
+Próximo número livre: **Q-190**. (A Q-129 ficou sem uso.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
 ## Em aberto
 
-**Nenhuma questão de produto em aberto.** As da trilha de design viraram decisões: a Q-186, a DEC-112 (substituída
+- **Q-189** Um e-mail novo do "Desfazer" para quem perdeu o primeiro (DEC-135). Hoje, se o e-mail do pedido de
+  exclusão cai no spam ou se perde, não há como pedir outro, e a conta é apagada no 8º dia. Sugestão: na entrada, a
+  mensagem "Esta conta está sendo excluída" ganha "Mandar o e-mail de novo", depois do código do e-mail; o código novo
+  do "Desfazer" troca o anterior.
+
+**Fora a Q-189, nenhuma questão de produto em aberto.** As da trilha de design viraram decisões: a Q-186, a DEC-112 (substituída
 pela DEC-115); a Q-187 (as ações rápidas do Hoje), a DEC-113; a Q-188 (a tela acesa no treino), a DEC-114. A Q-184 (o e-mail
 dos códigos) virou a DEC-111. A última da Fase 2, a Q-174, virou a DEC-089; as do banco no Supabase (Q-175 a Q-179 e
 Q-181) viraram as DEC-095 a DEC-099 e a DEC-101, e a Q-180 saiu com o Supabase (DEC-110); o nome do app (Q-182) virou a

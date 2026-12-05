@@ -31,9 +31,10 @@ CREATE UNIQUE INDEX IF NOT EXISTS exclusoes_hash_desfazer ON toada.exclusoes (ha
 -- 2. Dar ou retirar um consentimento (workflow 12; V10, "Retirar permissão")
 -- ---------------------------------------------------------------------------------------------------------------
 -- Grava um registro novo (o histórico nunca muda) e devolve os consentimentos que valem. Recusa:
---   tipo_invalido, versao_invalida (dar sem a versão do texto), saude_essencial (o dos dados de saúde não se retira
---   aqui: sem ele o Toada não funciona, e o caminho é apagar os dados ou excluir a conta), responsavel_retirou (de 14 a
---   17, dar de novo o que o responsável retirou), sem_conta.
+--   tipo_invalido, versao_invalida (dar sem a versão do texto), responsavel_retirou (de 14 a 17, dar de novo o que o
+--   responsável retirou), sem_conta. Todos se retiram aqui, inclusive o dos dados de saúde: retirar é tão fácil quanto
+--   dar (LGPD, art. 8, § 5º; arvore.md, V10). Sem ele, nada usa os dados de saúde (toada.saude_consentida, abaixo).
+-- A pessoa fica travada durante a mudança: o adolescente e o responsável (workflow 15) nunca gravam ao mesmo tempo.
 CREATE OR REPLACE FUNCTION toada.mudar_consentimento(p_pessoa uuid, p_tipo text, p_dado boolean, p_versao text)
 RETURNS jsonb
 LANGUAGE plpgsql
@@ -45,13 +46,13 @@ DECLARE
   v_versao text := p_versao;
   v_tem    boolean;
 BEGIN
-  SELECT toada.faixa_etaria(p.data_nascimento) INTO v_faixa FROM toada.pessoas p WHERE p.id = p_pessoa AND p.estado <> 'excluindo';
+  SELECT toada.faixa_etaria(p.data_nascimento) INTO v_faixa FROM toada.pessoas p WHERE p.id = p_pessoa AND p.estado <> 'excluindo'
+     FOR UPDATE;
   IF v_faixa IS NULL THEN RETURN jsonb_build_object('ok', false, 'motivo', 'sem_conta'); END IF;
   IF p_tipo IS NULL OR p_tipo NOT IN ('saude', 'avisos', 'fotos', 'integracao', 'bioimpedancia_ia', 'exames', 'relogio_polar', 'relogio_zepp')
      OR p_dado IS NULL THEN
     RETURN jsonb_build_object('ok', false, 'motivo', 'tipo_invalido');
   END IF;
-  IF p_tipo = 'saude' AND NOT p_dado THEN RETURN jsonb_build_object('ok', false, 'motivo', 'saude_essencial'); END IF;
 
   SELECT c.dado, c.versao_texto, c.por INTO v_atual FROM toada.consentimentos_atuais c WHERE c.pessoa_id = p_pessoa AND c.tipo = p_tipo;
   v_tem := FOUND;
@@ -78,7 +79,18 @@ BEGIN
   RETURN jsonb_build_object('ok', true, 'consentimentos', toada.meus_consentimentos(p_pessoa));
 END
 $fn$;
-COMMENT ON FUNCTION toada.mudar_consentimento(uuid, text, boolean, text) IS 'Workflow 12: a pessoa dá ou retira um consentimento, com a versão do texto; um registro novo por mudança, sem apagar os anteriores. O dos dados de saúde não se retira aqui; de 14 a 17, o que o responsável retirou só ele dá de novo (DEC-035, DEC-135).';
+COMMENT ON FUNCTION toada.mudar_consentimento(uuid, text, boolean, text) IS 'Workflow 12: a pessoa dá ou retira um consentimento, com a versão do texto; um registro novo por mudança, sem apagar os anteriores. Todos se retiram, inclusive o dos dados de saúde; de 14 a 17, o que o responsável retirou só ele dá de novo (DEC-035, DEC-135).';
+
+-- O consentimento dos dados de saúde vale agora? Todo workflow que lê, calcula ou manda à IA dado de saúde (o motor, a
+-- Dani, a comida, o treino, a evolução) pergunta aqui antes e, se não vale, para com o motivo sem_consentimento_saude.
+CREATE OR REPLACE FUNCTION toada.saude_consentida(p_pessoa uuid)
+RETURNS boolean
+LANGUAGE sql STABLE
+SET search_path = toada, public
+AS $fn$
+  SELECT coalesce((SELECT c.dado FROM toada.consentimentos_atuais c WHERE c.pessoa_id = p_pessoa AND c.tipo = 'saude'), false);
+$fn$;
+COMMENT ON FUNCTION toada.saude_consentida(uuid) IS 'Se o consentimento dos dados de saúde vale agora. Todo workflow que usa dado de saúde pergunta aqui antes (DEC-135).';
 
 -- Os consentimentos que valem agora, para a tela V10 (o que foi dado, quando e por quem).
 CREATE OR REPLACE FUNCTION toada.meus_consentimentos(p_pessoa uuid)
@@ -191,8 +203,13 @@ BEGIN
    FOR UPDATE;
   IF NOT FOUND THEN RETURN jsonb_build_object('ok', false, 'motivo', 'codigo_invalido'); END IF;
   UPDATE toada.exclusoes SET desfeita_em = now(), hash_desfazer = NULL WHERE id = v_e.id;
-  UPDATE toada.pessoas SET estado = coalesce(v_e.estado_antes, 'ativa'), atualizada_em = now()
-   WHERE id = v_e.pessoa_id AND estado = 'excluindo';
+  -- De 14 a 17, se o vínculo com o responsável acabou durante os 7 dias, a conta volta aguardando o responsável.
+  UPDATE toada.pessoas p
+     SET estado = CASE WHEN coalesce(v_e.estado_antes, 'ativa') = 'ativa' AND toada.faixa_etaria(p.data_nascimento) = '14-17'
+                        AND NOT EXISTS (SELECT 1 FROM toada.vinculos v WHERE v.adolescente_id = p.id AND v.estado = 'confirmado')
+                       THEN 'aguardando_responsavel' ELSE coalesce(v_e.estado_antes, 'ativa') END,
+         atualizada_em = now()
+   WHERE p.id = v_e.pessoa_id AND p.estado = 'excluindo';
   RETURN jsonb_build_object('ok', true);
 END
 $fn$;
@@ -214,5 +231,5 @@ DROP TRIGGER IF EXISTS exclusao_apagada ON toada.exclusoes;
 CREATE TRIGGER exclusao_apagada BEFORE UPDATE OF apagada_em ON toada.exclusoes
   FOR EACH ROW WHEN (NEW.apagada_em IS NOT NULL) EXECUTE FUNCTION toada.exclusao_apagada();
 
-REVOKE ALL ON FUNCTION toada.mudar_consentimento(uuid, text, boolean, text), toada.meus_consentimentos(uuid), toada.meus_dados(uuid),
+REVOKE ALL ON FUNCTION toada.mudar_consentimento(uuid, text, boolean, text), toada.saude_consentida(uuid), toada.meus_consentimentos(uuid), toada.meus_dados(uuid),
   toada.pedir_exclusao(uuid, text), toada.encerrar_sessoes(uuid), toada.desfazer_exclusao(text), toada.exclusao_apagada() FROM PUBLIC;

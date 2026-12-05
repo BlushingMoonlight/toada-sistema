@@ -13,8 +13,14 @@ Próximo número livre: **DEC-136**.
 - **Consentimentos (o 12):** a pessoa vê o que vale agora (o último registro de cada tipo) e dá ou retira um, com a
   versão do texto que leu; cada mudança é um registro novo, e os anteriores ficam. Retirar usa a versão que estava
   valendo; dar de novo o mesmo, na mesma versão, não grava nada.
-  - **O dos dados de saúde não se retira por aqui:** sem ele o Toada não calcula nada. Quem quer parar apaga os dados
-    (o 11) ou exclui a conta (o 14); a tela V10 mostra esse consentimento como essencial, sem "Retirar".
+  - **Todos se retiram, inclusive o dos dados de saúde** (arvore.md, V10; regulacao.md: revogar é tão fácil quanto
+    aceitar, LGPD, art. 8, § 5º). Sem ele, nada usa dado de saúde: todo workflow que lê, calcula ou manda à IA dado de
+    saúde (o motor, a Dani, a comida, o treino, a evolução) pergunta antes à `toada.saude_consentida` e, se não vale,
+    para com o motivo `sem_consentimento_saude`. Os dados guardados ficam até a pessoa apagar ou excluir a conta, e o
+    de saúde se dá de novo na própria V10. As telas que recebem esse motivo entram com os PRs delas.
+  - **A versão do texto** vem do app, como no 11 (hoje, `saude-v1-rascunho`), e aqui só confere o formato. Conferir
+    com uma lista das versões publicadas fica para a revisão jurídica dos textos (Q-006).
+  - A pessoa fica travada durante a mudança: o adolescente e o responsável (o 15) nunca gravam ao mesmo tempo.
   - **De 14 a 17 (DEC-035):** o adolescente retira qualquer um, mas não dá de novo o que o responsável retirou.
 - **Meus dados (o 13):** um arquivo com tudo o que o Toada guarda da pessoa (a conta, o perfil com o histórico, os
   consentimentos com o histórico, o vínculo com o responsável e os aparelhos), sem nada que sirva para entrar (nenhum
@@ -23,17 +29,22 @@ Próximo número livre: **DEC-136**.
   na hora; o e-mail sai pelo Resend com o "Desfazer", e só então todos os aparelhos saem.
   - **O "Desfazer"** é um link com um código de uso único (o banco guarda só o SHA-256), que vale até a exclusão
     acontecer. O código vai depois do `#` do link, e o navegador não manda essa parte ao servidor das páginas. Ele
-    devolve a conta ao estado de antes (de 14 a 17, aguardando o responsável, se era o caso); a pessoa entra de novo
+    devolve a conta ao estado de antes (de 14 a 17, aguardando o responsável, se era o caso ou se o vínculo acabou
+    durante os 7 dias); a pessoa entra de novo
     pelo código no e-mail. Um link vencido ou usado diz isso e oferece "Entrar".
   - **Se o e-mail não sai**, o pedido volta atrás pelo próprio código: sem o e-mail, a pessoa não teria como desfazer.
     A conta e os aparelhos continuam como estavam, a tela pede para tentar de novo, e a falha `email_nao_saiu` vai
-    para a área do administrador, sem o endereço nem o código.
+    para a área do administrador, sem o endereço nem o código. Se nem o desfazer der certo, a falha é
+    `desfazer_nao_saiu` (a conta ficou bloqueada sem o e-mail, e o administrador desfaz à mão), e a pessoa vê o erro
+    de sempre. Se os aparelhos não saírem, a falha é `sessoes_nao_sairam` (o porteiro já recusa a conta bloqueada).
+  - **Um e-mail novo do "Desfazer"**, para quem perdeu o primeiro, é a Q-189.
   - A assinatura do Asaas é cancelada junto quando ela existir (PR 27). A limpeza (o 02) apaga tudo depois dos 7 dias,
     como já fazia; da exclusão fica só o registro do pedido, sem e-mail nem o código.
 - **Textos:** os erros novos e o e-mail do pedido estão no `voz.md` (6.5 e 6.9).
 - **Testado** no Postgres local, com o 001 ao 009 aplicados e pessoas inventadas (a Ana, adulta, e o Lucas, de 15
-  anos, em datas fixas): 37 casos no banco e 23 caminhos dos três workflows, com o Resend simulado (saiu, recusou,
-  caiu a rede).
+  anos, em datas fixas): 43 casos no banco e 28 caminhos dos três workflows, com o Resend simulado (saiu, recusou,
+  caiu a rede) e as falhas do desfazer e das sessões.
+- **A ordem do Merge:** o link do e-mail abre a `app/desfazer.html` do `toada`, que entra no PR 9, logo depois deste.
 
 ## DEC-134 — O banco nega o déficit como o app: coração, remédio para emagrecer e IMC baixo
 
