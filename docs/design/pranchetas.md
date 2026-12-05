@@ -218,7 +218,7 @@ a ação rápida.
 
 ### A seção 6: Você e o responsável
 
-- **Aprovada pelo Jean em 04/12/2026** ("Aprovado"), sem ajuste (DEC-121). O desenho está aplicado nas telas de
+- **Aprovada pelo Jean em 04/12/2026** ("Aprovado"), sem ajuste (DEC-121), e aplicada em 05/12/2026. O desenho está aplicado nas telas de
   `toada/prototipo/voce/` e `toada/prototipo/responsavel/` (as 7 que tinham as peças antigas, inclusive o V12 esperando a
   confirmação), e a prancheta saiu do `toada`.
 - **As telas aplicadas** (05/12/2026, 390 px, claro): [Você](capturas/pranchetas/secao-6/aplicada-index-390-claro.png) ·
@@ -271,6 +271,9 @@ a ação rápida.
     Hoje aprovado: o primeiro número em destaque, o resto no texto, a barra embaixo quando há uma.
 - **As variantes novas** do `componentes.css`: as duas colunas do administrador no iPad (`.tela--admin`). Só na
   prancheta, a moldura de iPad em pé (`.prancheta__tela--ipad`, com dois tokens novos).
+- **O que fica como está:** as duas colunas são só destas 7 telas; quando a seção for aprovada, os outros estados delas
+  (o Hoje sem nada esperando e com uma rotina atrasada, a Polar religada e com desconexões pendentes) recebem o mesmo
+  desenho. As outras telas do administrador ficam como estão, no celular e no iPad.
 
 ## Questões abertas para o Jean
 

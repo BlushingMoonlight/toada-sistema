@@ -7,8 +7,8 @@ Próximo número livre: **DEC-122**.
 
 ## DEC-121 — Você e o responsável aprovados viram o padrão; a prancheta da seção 7
 
-05/12/2026. O Jean aprovou a prancheta da seção 6, Você e o responsável, como está ("Aprovado", 04/12/2026, 21h13).
-Segue o caminho da DEC-116.
+05/12/2026. O Jean aprovou a prancheta da seção 6, Você e o responsável, como está ("Aprovado", 04/12/2026, 21h13);
+o desenho foi aplicado em 05/12/2026. Segue o caminho da DEC-116.
 
 - **As variantes viram o padrão, uma vez, no `componentes.css`:** o grupo com título (`.grupo`, `.grupo__titulo`), junto
   das listas, e a lista de chaves (`.opcoes--lista`), junto das escolhas. O aviso "Começa no mais protegido", as linhas
@@ -24,8 +24,10 @@ Segue o caminho da DEC-116.
   - no iPad (760 px ou mais), os blocos em duas colunas, lidos na mesma ordem; no celular, uma coluna;
   - os números em linhas de meta, como no Hoje aprovado (o primeiro número em destaque, o resto no texto, a barra
     embaixo quando há uma), no lugar dos números grandes empilhados.
-  A prancheta mostra cada tela no iPad em pé e no celular (uma moldura nova, só na prancheta, com dois tokens). As
-  outras telas do administrador não mudam. O fluxo não muda: as mesmas coisas, na mesma ordem, com as mesmas ações e
+  A prancheta mostra cada tela no iPad em pé e no celular (uma moldura nova, só na prancheta, com dois tokens). As duas
+  colunas são só destas 7 telas (AH, servidor, ficha da pessoa, Assinaturas, Custo de IA, Polar e Segurança das
+  pessoas); quando a seção for aprovada, os outros estados delas recebem o mesmo desenho. As outras telas do
+  administrador ficam como estão, no celular e no iPad. O fluxo não muda: as mesmas coisas, na mesma ordem, com as mesmas ações e
   os mesmos toques de `administrador.md`, e nada de saúde ou de pessoa onde não aparecia.
 
 Aplicada em `design/pranchetas.md`, `design/sistema.md`, `design/telas.md` (e as capturas de `design/capturas/voce/`,
