@@ -79,12 +79,12 @@ BEGIN
       v_sem_deficit := true; v_sem_extra := true; v_mot := array_append(v_mot, 'remedio_emagrecer');
     END IF;
   END IF;
-  -- IMC abaixo de 18,5 (DEC-133, DEC-134): com a altura e a pesagem mais recente; sem uma das duas, não conta.
+  -- IMC abaixo de 18,5 de adulto (DEC-133, DEC-134; de 14 a 17 o déficit já não existe): com a altura e a pesagem mais recente; sem uma das duas, não conta.
   SELECT pg.peso_kg / ((c.altura_cm / 100) ^ 2) INTO v_imc
     FROM toada.corpo c
     JOIN LATERAL (SELECT p.peso_kg FROM toada.pesagens p WHERE p.pessoa_id = c.pessoa_id ORDER BY p.medido_em DESC, p.id DESC LIMIT 1) pg ON true
    WHERE c.pessoa_id = p_pessoa AND c.altura_cm IS NOT NULL;
-  IF v_imc IS NOT NULL AND v_imc < 18.5 THEN
+  IF v_faixa = '18+' AND v_imc IS NOT NULL AND v_imc < 18.5 THEN
     v_sem_deficit := true; v_mot := array_append(v_mot, 'imc_baixo');
   END IF;
   -- Quem perde gordura sem ter respondido o "Antes do déficit" ainda não recebe déficit.
