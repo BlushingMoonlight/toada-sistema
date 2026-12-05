@@ -180,6 +180,7 @@ O título é o que aparece no topo da tela. O **botão principal** é o único `
 | T11 Análise da sessão | O nome da sessão ("Corrida leve, 8 km") | "Dar o esforço" (se faltar) ou "Falar com a Dani" | "Comparada com", "O que explica", "Polar" ao lado de cada número |
 | V10 Privacidade e dados | Privacidade e dados | "Baixar meus dados" | "Retirar permissão"; no fim e separado: "Excluir conta" |
 | V11 Excluir conta | Excluir conta | "Excluir conta e dados" | "Escreva EXCLUIR para confirmar" |
+| V11a Desfazer a exclusão | Desfazer a exclusão | "Desfazer a exclusão"; feito ou vencido, "Entrar" | "A conta voltou" |
 | V12 Responsável | Responsável | "Reenviar convite" (enquanto não confirmado) | "Trocar e-mail", "Mostrar ao responsável" |
 | V13 Assinatura | Assinatura | "Assinar" ou "Trocar de plano" | "Trocar a forma de pagamento", "Pagamentos"; no fim e separado: "Cancelar assinatura". De 14 a 17: "Avisar o responsável" |
 | Escolher o plano e a forma (V13 e R6) | "Escolha o plano", "Como pagar" | "Continuar", visível e desligado até escolher (escolher já avança) | — |
@@ -489,6 +490,21 @@ como na primeira foto (DEC-072). Rascunho; o texto final é tarefa jurídica do 
 | Dado fraco | "Medido pelo relógio, com margem de erro." |
 | A conexão venceu | "A conexão com a Polar venceu. Conecte de novo para os treinos voltarem a chegar." · "Conectar de novo" |
 | Os padrões de risco | Os textos fixos 9.9 a 9.11 de [ia.md](../fluxo/ia.md), sem alarme e sem aviso no aparelho (DEC-082) |
+
+### 6.11 Privacidade e dados: cada permissão (V10, DEC-136)
+
+Molde da linha: o nome, o que vai para onde e "aceito em" a data; retirada, "Retirada em" a data (ou "Retirada pelo
+responsável em", de 14 a 17). A tela "Retirar a permissão" diz o que deixa de acontecer e o que continua.
+
+| Permissão | Na linha | Ao retirar |
+| --- | --- | --- |
+| Dados de saúde (essencial) | "Corpo, comida e treino para as metas e para a Dani (OpenAI, fora do Brasil)" | "Sem esta permissão, o Toada para de usar o seu corpo, a comida e o treino: sem metas e sem a Dani. O que está guardado continua até você apagar ou excluir a conta, e dá para dar a permissão de novo aqui." Retirada, a linha ganha "Dar de novo" (de 14 a 17, só quando foi o próprio adolescente que retirou) |
+| Fotos das refeições à IA | "A foto é apagada depois da estimativa" | "Sem esta permissão, as fotos das refeições deixam de ir à IA. Você continua registrando pela busca, pelo código de barras e escrevendo." |
+| Avisos | "No aparelho" | "Sem esta permissão, o Toada deixa de mandar avisos ao aparelho. O que estava no Hoje continua lá." |
+| Exames | "Só as linhas dos resultados vão à IA" | "Sem esta permissão, os exames novos deixam de ir à IA. Você continua anotando os valores à mão." |
+| Relatório de bioimpedância à IA | "A foto do relatório é apagada depois de lida" | "Sem esta permissão, a foto do relatório deixa de ir à IA. Você continua escrevendo os valores." |
+| Integração com outros apps | "Só o que você conectou" | "Sem esta permissão, o Toada para de receber dados de outros apps. O que já chegou continua no Toada." |
+| Polar, Zepp | "Desconecte em Apps conectados" | Sem "Retirar": sai pelo "Desconectar" de V9b (DEC-086) |
 
 ## 7. As mensagens fixas de segurança
 

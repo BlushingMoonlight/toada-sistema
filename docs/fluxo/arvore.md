@@ -103,6 +103,7 @@ flowchart TD
     V9 --> V9b["Um relógio conectado"]
     V --> V10["Privacidade e dados"]
     V10 --> V11["Excluir conta"]
+    V11 -.->|"o e-mail do pedido"| V11a["Desfazer a exclusão<br/>(pelo e-mail)"]
     V --> V12["Responsável<br/>(14 a 17 anos)"]
     V --> V13["Assinatura"]
     V --> V14["Aparência"]
@@ -575,6 +576,7 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 | Aparência (V14) | "Salvar" (salva ao escolher) | o tema: "Como o aparelho" (padrão), "Claro" ou "Escuro" (DEC-044) | 2 |
 | Privacidade e dados (V10) | "Baixar meus dados" | os `consentimentos` (e retirar cada um, inclusive o dos exames e o dos dados de saúde; o de saúde retirado se dá de novo ali mesmo, DEC-135), o que é guardado e onde; no fim e separado, "Excluir conta" | 2 |
 | Excluir conta (V11) | "Excluir conta e dados" | o que será apagado, quando, e o que não dá para desfazer; confirmação escrevendo uma palavra | 3 |
+| Desfazer a exclusão (V11a), tela de passo, fora do app: abre pelo link do e-mail do pedido (DEC-136) | "Desfazer a exclusão" | que a conta volta como estava e que a pessoa entra de novo pelo código no e-mail; feito, "A conta voltou" e "Entrar"; link usado ou vencido, o aviso e "Entrar". Só desfaz com o toque, nunca só por abrir o link | 1 (do e-mail) |
 | Assinatura (V13) | "Assinar" (no teste ou pausada); "Trocar de plano" (ativa) | o estado, o plano, quem paga, o próximo pagamento, a forma, os pagamentos com recibo, "Trocar a forma de pagamento" e, no fim e separado, "Cancelar assinatura". De 14 a 17, só o estado e quem paga, com "Avisar o responsável" quando o teste estiver acabando ou um pagamento atrasar ([assinatura.md](assinatura.md)) | 2 |
 | Responsável (V12), só de 14 a 17 | "Reenviar convite" (enquanto não confirmado) | quem é o responsável, o estado do vínculo, o que ele vê e controla (inclusive, na entrega 4, que ele pode enviar exames, R7), e "Compartilhar com o responsável" para o que o adolescente quiser mostrar (a proposta de [dados.md](dados.md), `responsavel`; Q-065) | 2 |
 

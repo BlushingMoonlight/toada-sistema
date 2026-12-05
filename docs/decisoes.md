@@ -3,7 +3,32 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-136**.
+Próximo número livre: **DEC-137**.
+
+## DEC-136 — As telas reais de Privacidade e dados, Excluir conta e o "Desfazer"
+
+05/12/2026. O PR 9 da entrega 1 (DEC-123), em par com o `toada`: as telas reais de Você (V), Privacidade e dados
+(V10), Retirar a permissão, Excluir conta (V11), Pedido recebido e a tela nova do "Desfazer" (V11a), sobre os
+workflows 12, 13 e 14 (DEC-135).
+
+- **A tela nova V11a, "Desfazer a exclusão":** o link do e-mail do pedido abre uma tela de passo, fora do app, com uma
+  ação só ("Desfazer a exclusão"), 1 toque do e-mail. Só desfaz com o toque, nunca por abrir o link: um programa que
+  abre os links do e-mail sozinho não desfaz nada. O código sai do endereço na hora. Feito: "A conta voltou" e
+  "Entrar". Link usado ou vencido: o aviso e "Entrar". Entra na árvore, no protótipo e na jornada 9 (passo 6).
+- **Você (V), por enquanto:** só o grupo "A conta", com "Privacidade e dados" e "Sair da conta" (o workflow 10). Os
+  outros grupos entram com os PRs deles. As seções de baixo mostram só "Você", e o atalho para a Dani fica de fora;
+  as outras seções e o atalho entram com os PRs delas, antes de o app abrir no PR 20.
+- **Privacidade e dados (V10):** as permissões vêm do workflow 12. O essencial vem primeiro, depois as que valem e
+  depois as retiradas. As que valem têm "Retirar", inclusive a dos dados de saúde (DEC-135); a dos relógios sai pelo
+  "Desconectar" de V9b. A de saúde retirada ganha "Dar de novo", com a versão do texto do começo (de 14 a 17, só se
+  foi o próprio adolescente que retirou); as outras se dão de novo no lugar em que são usadas. "Baixar meus dados"
+  salva no aparelho o arquivo do workflow 13 (`toada-meus-dados-AAAA-MM-DD.json`).
+- **Excluir conta (V11):** o botão só liga com "EXCLUIR" escrito (maiúsculas ou minúsculas). Feito o pedido, a sessão
+  e o começo guardado saem do aparelho, e a tela "Pedido recebido" mostra até quando dá para desfazer. Se o e-mail não
+  sai, a tela diz que a conta continua como estava (DEC-135).
+- **Textos:** os da linha e do "Retirar" de cada permissão estão no `voz.md` (6.11), e a V11a, na 6.2.
+- **Testado** no Chromium com as respostas do servidor simuladas, em 390 e 820 px, claro e escuro, com as capturas em
+  `docs/design/capturas/app/voce/`.
 
 ## DEC-135 — Privacidade e dados no servidor: consentimentos, meus dados e excluir com "Desfazer"
 
