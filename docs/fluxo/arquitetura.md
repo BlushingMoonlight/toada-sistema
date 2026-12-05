@@ -159,7 +159,7 @@ Nome `NN - Área - Nome`, arquivo com o mesmo nome (ver o `CLAUDE.md`).
 | 00 | `00 - Sistema - Aplicar SQL (GitHub)` | Webhook `POST /aplicar-sql`, chamado só pela Action "Publicar no banco e no n8n" | Confere o token de publicação (a credencial "Token do deploy (GitHub)" no próprio Webhook) e a prova do GitHub (OIDC) de que vem da Action na `main`; aplica o SQL numa transação pela `toada.aplicar_sql` e anota em `sql_aplicados`; antes do `001_sistema.sql`, o 00 cria só o aplicador (o mesmo texto do 001) e manda o 001 por ele; o SQL nunca vai por expressão; a assinatura da prova pelo `crypto` do Node (DEC-005, DEC-106 a DEC-108) |
 | 01 | `01 - Sistema - Falhas` | Erro em qualquer workflow (o workflow de erro de todos) | Registra o workflow, o nó e o tipo do erro (a classe e o código, nunca a mensagem) na tabela `falhas` pela `toada.registrar_falha`; o aviso aparece **só** na área do administrador (DEC-018, DEC-106) |
 | 02 | `02 - Sistema - Limpeza` | Todo dia, às 3h30 | Chama a `toada.limpeza_diaria()`: apaga sessões vencidas, códigos usados e os dados das contas excluídas depois dos 7 dias para desfazer (DEC-030). Cada grupo de tabelas acrescenta a sua regra à função (DEC-106) |
-| 03 | `03 - Sistema - Porteiro` | Chamado por todos os webhooks do app | Chama a `toada.porteiro(token)`: devolve a pessoa ou recusa. A conferência da sessão entra com o `004_conta`; até lá, recusa tudo (DEC-106) |
+| 03 | `03 - Sistema - Porteiro` | Chamado por todos os webhooks do app | Chama a `toada.porteiro(token)`, que confere o SHA-256 do token na tabela `sessoes` (90 dias sem uso, 365 no máximo): devolve quem é (a pessoa ou o responsável, com a faixa e o estado da conta) ou a recusa (DEC-106, DEC-125) |
 | 04 | `04 - Sistema - Publicar conhecimento` | Webhook, chamado só pela Action "Publicar no banco e no n8n" | Confere o token e a prova do GitHub, como o 00; chama a `toada.publicar_conhecimento`, que grava `protocolos`, `trechos_protocolo` e `exercicios`; só `estado: aprovado` passa a valer para o motor e para o 24 (vistas `protocolos_vigentes` e `exercicios_vigentes`); o rascunho fica guardado para o administrador ver; versão aprovada não muda (DEC-051, DEC-124) |
 | 10 | `10 - Conta - Entrar` | Webhook | Manda o código por e-mail; confere o código; cria a sessão |
 | 11 | `11 - Conta - Começo` | Webhook | Recebe as respostas do começo ([entrada.md](entrada.md)), grava perfil, corpo, objetivo, triagem e consentimento. **Muda (DEC-061):** a experiência por modalidade com o `maior_treino_recente`, o `local_treino`, a triagem própria com os dois itens a mais e o passo "Antes do déficit" (`condicoes_saude`, `medicamentos_relevantes`, `historico_ta`) |
@@ -214,7 +214,7 @@ restrito.
 
 | Grupo | Tabelas |
 | --- | --- |
-| Conta | `pessoas` (perfil comum, com a `faixa_etaria`), `responsaveis` (a conta do responsável), `vinculos` (adolescente, responsável, estado, consentimentos e configurações), `afericoes_idade`, `sessoes`, `codigos_entrada`, `consentimentos`, `exclusoes` |
+| Conta (`sql/004_conta.sql`, DEC-125) | `pessoas` (perfil comum; a `faixa_etaria` calculada da data de nascimento, no fuso de Brasília), `responsaveis` (a conta do responsável), `vinculos` (adolescente, responsável, estado, consentimentos e configurações), `afericoes_idade`, `sessoes`, `codigos_entrada`, `consentimentos`, `exclusoes` |
 | Corpo e saúde | `corpo` (altura, `sexo_calculo`), `pesagens`, `medidas` (as medidas da fita, com o lado, DEC-066), `bioimpedancias` (só os números confirmados; a foto não fica), `testes_fisicos` (DEC-063), `saude` (triagem, gestação, condições, remédios, `historico_ta`, `historico_peso`, suplementos com dose), `lesoes`, `alertas_seguranca` |
 | Exames | `exames` (data da coleta, laboratório, quem enviou; o arquivo não fica), `resultados_exame` (marcador, valor, unidade, faixa do laudo, confirmado, crítico) (DEC-065) |
 | Objetivos e metas | `objetivos`, `metas_dia`, `historico_metas` (as duas com o `protocolo_usado`) |
@@ -231,7 +231,7 @@ restrito.
 | Sistema (`sql/001_sistema.sql`, DEC-106) | `estado_workflows` (o que cada workflow lembra; a última rodada de cada rotina), `falhas` (DEC-018), `textos_fixos` (as mensagens de segurança e as palavras de risco, com versão), `sql_aplicados` (o que o workflow 00 já aplicou, com o resumo de cada arquivo) |
 
 O SQL vai em arquivos numerados (`sql/001_...`), um por grupo, na Fase 3. O primeiro, `001_sistema.sql`, entrou em
-01/12/2026 (DEC-106), e o `003_base_tecnica.sql` em 05/12/2026 (DEC-124); a ordem e o passo zero (o usuário `toada_n8n` e o esquema) estão em `sql/LEIA-ME.md`.
+01/12/2026 (DEC-106), o `003_base_tecnica.sql` e o `004_conta.sql` em 05/12/2026 (DEC-124, DEC-125); a ordem e o passo zero (o usuário `toada_n8n` e o esquema) estão em `sql/LEIA-ME.md`.
 
 ## Webhooks que o app chama (rascunho)
 
