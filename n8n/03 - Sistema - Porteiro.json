@@ -4,7 +4,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Porteiro\n\nTodo webhook do app começa chamando este workflow com o **token** que veio no cabeçalho. Ele devolve a pessoa (`ok: true` e o `pessoa_id`) ou a recusa (`ok: false` e o `motivo`). Nenhum workflow confia em dado do pedido para saber quem é a pessoa.\n\nA regra fica no banco (**toada.porteiro**): o 003_conta troca a função pela que confere o hash do token na tabela das sessões. Até lá, recusa tudo.",
+        "content": "## Porteiro\n\nTodo webhook do app começa chamando este workflow com o **token** que veio no cabeçalho. Ele devolve quem é (`ok: true`, `quem` pessoa ou responsavel, o `pessoa_id` ou o `responsavel_id`, a `faixa_etaria` e o `estado` da conta) ou a recusa (`ok: false` e o `motivo`). Nenhum workflow confia em dado do pedido para saber quem é a pessoa.\n\nA regra fica no banco (**toada.porteiro**, do 004_conta, DEC-125): confere o SHA-256 do token na tabela das sessões (90 dias sem uso, 365 no máximo).",
         "height": 300,
         "width": 420
       },
@@ -61,7 +61,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Devolve { ok, pessoa_id } ou { ok: false, motivo }. O token nunca sai daqui.\nconst r = $input.first().json.resultado || {};\nreturn [{ json: { ok: r.ok === true, pessoa_id: r.pessoa_id || null, motivo: r.motivo || '' } }];\n"
+        "jsCode": "// Devolve { ok, quem, pessoa_id, responsavel_id, faixa_etaria, estado } ou { ok: false, motivo }. O token nunca sai\n// daqui. Motivos: sem_sessao, sessao_vencida, conta_excluindo, menos_de_14, sem_vinculo (toada.porteiro, DEC-125).\nconst r = $input.first().json.resultado || {};\nif (r.ok !== true) return [{ json: { ok: false, motivo: r.motivo || 'sem_sessao' } }];\nreturn [{ json: { ok: true, quem: r.quem || '', pessoa_id: r.pessoa_id || null, responsavel_id: r.responsavel_id || null, faixa_etaria: r.faixa_etaria || null, estado: r.estado || null, motivo: '' } }];\n"
       },
       "id": "78595581-5433-5c02-bf62-2a374b5b2112",
       "name": "Devolver a pessoa ou a recusa",

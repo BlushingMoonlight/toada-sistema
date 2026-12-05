@@ -3,7 +3,39 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-125**.
+Próximo número livre: **DEC-126**.
+
+## DEC-125 — A conta no banco: o código de entrada, a sessão e a limpeza
+
+05/12/2026. O PR 3 da entrega 1 (DEC-123): o `sql/004_conta.sql`, com as 8 tabelas do grupo Conta, o porteiro de
+verdade e a limpeza da conta. Os números de segurança que o desenho não fixava, no padrão da entrada do administrador
+(`administrador.md`) e dos textos de `voz.md`:
+
+- **O código de entrada:** 6 dígitos no e-mail, vale **10 minutos** e uma vez só ("Esse código venceu (vale 10
+  minutos)"); **5 erros** vencem o código. Só o SHA-256 do e-mail com o código fica no banco, e a limpeza apaga o pedido
+  depois de 1 dia. O mesmo código serve à pessoa e ao responsável (`para`). O limite de pedidos (até 5 códigos por
+  e-mail por hora, e o bloqueio de 15 minutos depois de 5 erros somados, como na entrada do administrador) fica na
+  função que o workflow 10 chama.
+- **A sessão:** o app guarda o token; o banco guarda só o SHA-256. Acaba com **90 dias sem uso** ou **365 dias** depois
+  de criada; aí vale "Por segurança, entre de novo. Seus dados estão guardados." O uso é anotado de hora em hora, no
+  máximo. A sessão é da pessoa ou do responsável, nunca dos dois.
+- **O porteiro (03)** devolve quem é (`pessoa` ou `responsavel`), o id, a faixa e o estado da conta, ou a recusa:
+  `sem_sessao`, `sessao_vencida`, `conta_excluindo` (a conta pedida para excluir fica bloqueada na hora) ou
+  `menos_de_14`; o responsável só entra enquanto tem um vínculo vivo (`sem_vinculo`).
+- **A faixa** sai da data de nascimento, contada nos anos completos no dia de hoje em Brasília (`toada.faixa_etaria`):
+  aos 18, a conta sai do modo adolescente sem ninguém mexer.
+- **Os consentimentos** ficam como histórico: cada vez que um é dado ou retirado vira uma linha, com a versão do texto e
+  quem deu (a pessoa ou o responsável); vale o último de cada tipo (`consentimentos_atuais`).
+- **A exclusão:** fica só o pedido (quem pediu, quando, quando apagar), sem e-mail nem dado de saúde; a limpeza apaga a
+  pessoa e tudo o que é dela, em cascata, passados os 7 dias (DEC-030).
+- **O responsável:** quando ele sai, os vínculos vivos dele se encerram e o adolescente de 14 a 17 volta a esperar um
+  responsável (as travas da DEC-035). O responsável sem vínculo vivo é apagado pela limpeza depois de 1 dia: o e-mail
+  de um terceiro não fica sem finalidade. O consentimento dado por ele guarda qual responsável deu.
+- **A limpeza (02)** apaga os códigos depois de 1 dia, as sessões encerradas ou vencidas depois de 30 dias, as contas
+  excluídas depois dos 7 dias e o responsável sem vínculo vivo. Cada grupo seguinte acrescenta a sua regra mantendo estas.
+
+Aplicada em `sql/004_conta.sql`, nos workflows 02 e 03 (as notas e o que o 03 devolve), em `fluxo/arquitetura.md`,
+`fluxo/funcionalidades.md` e `sql/LEIA-ME.md`.
 
 ## DEC-124 — O 04 publica a base técnica; só o aprovado vale, e versão aprovada não muda
 

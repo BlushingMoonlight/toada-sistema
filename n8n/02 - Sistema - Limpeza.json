@@ -4,7 +4,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Limpeza\n\nTodo dia às 3h30 (Brasília), chama **toada.limpeza_diaria()**. As regras ficam no banco, com as tabelas de cada grupo: as sessões vencidas e os códigos usados (003_conta), os dados das contas excluídas depois dos 7 dias para desfazer (DEC-030). Devolve só contagens e marca a rodada (a área do administrador destaca a rotina parada há mais de 26 horas).",
+        "content": "## Limpeza\n\nTodo dia às 3h30 (Brasília), chama **toada.limpeza_diaria()**. As regras ficam no banco, com as tabelas de cada grupo: os códigos de entrada depois de 1 dia, as sessões encerradas ou vencidas depois de 30 dias e as contas excluídas depois dos 7 dias para desfazer (004_conta, DEC-030, DEC-125). Devolve só contagens e marca a rodada (a área do administrador destaca a rotina parada há mais de 26 horas).",
         "height": 260,
         "width": 420
       },

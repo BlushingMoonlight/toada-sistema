@@ -69,8 +69,8 @@ anterior e de o Jean testar num iPhone e num iPad de verdade (Q-060).
 
 1. **O sistema (00 a 04):** a ligação com o GitHub de pé, antes de qualquer outro workflow (DEC-005). **Feito em
    01/12/2026 (DEC-106; o primeiro deploy corrigido pela DEC-107):** o `001_sistema.sql`, os workflows 00 a 03, as Actions "Publicar no banco e no n8n" e "Cópia
-   diária do n8n" e o conferidor `conferir_n8n.mjs`. A regra fica no banco; o porteiro (03) recusa tudo até o
-   `004_conta` trazer as sessões. O 04, que publica `conhecimento/` (só o que está `aprovado` vale para o motor e para a
+   diária do n8n" e o conferidor `conferir_n8n.mjs`. A regra fica no banco; o porteiro (03) passou a conferir a
+   sessão com o `004_conta` (PR 3, DEC-125). O 04, que publica `conhecimento/` (só o que está `aprovado` vale para o motor e para a
    Dani), entrou com o `003_base_tecnica` (PR 2, DEC-124): o item 1 está fechado.
 2. **A conta (10 a 15):** entrar pelo código, o começo, os consentimentos, meus dados, excluir e o responsável.
 3. **O administrador (75 a 78):** cedo, porque é o único lugar das falhas (DEC-018). A entrada com o código e o lembrar
