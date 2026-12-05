@@ -31,3 +31,4 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/conferir_n8n.mjs
+      - run: node scripts/conferir_publicacao.mjs --testar

@@ -1,8 +1,9 @@
 name: Cópia diária do n8n
 
 # Todo dia, e quando o Claude pede uma cópia nova (mudando .github/backup-agora), lê todos os workflows pela API do n8n
-# e grava um arquivo por workflow em n8n/, num commit [backup] na main (DEC-005). Antes, confere se a última publicação
-# ficou verde, para não gravar uma versão velha por cima de um PR. Base: o backup.yml do rxsync-sistema.
+# e grava um arquivo por workflow em n8n/, num commit [backup] na main (DEC-005). Antes, confere as publicações desde a
+# última cópia, para não gravar uma versão velha por cima de um PR: a que não terminou para a cópia, e a que falhou só se
+# nenhuma verde veio depois dela (DEC-127). Base: o backup.yml do rxsync-sistema.
 on:
   schedule:
     - cron: '0 9 * * *'   # 6h da manhã (Brasília)
