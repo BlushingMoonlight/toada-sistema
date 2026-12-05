@@ -33,6 +33,26 @@ Próximo número livre: **DEC-130**.
 Aplicada em `sql/006_limite_ip.sql`, `n8n/10 - Conta - Entrar.json`, `design/voz.md` (6.5), `fluxo/arquitetura.md`,
 `fase3/plano.md` e `sql/LEIA-ME.md`. Os números DEC-127 e DEC-128 são os do #114 e do #115.
 
+## DEC-127 — A cópia diária não para pela publicação que uma verde cobriu
+
+05/12/2026. A "Cópia diária do n8n" parava todo dia pela publicação do Merge do #92, que falhou em 01/12/2026 e foi
+resolvida pelas verdes de depois: a conferência (`scripts/conferir_publicacao.mjs`) contava toda publicação não verde
+desde a última cópia boa, e a cópia nunca tinha terminado bem. Agora, como a DEC-250 da Maria Luísa:
+
+- a publicação que **ainda não terminou** para a cópia sempre;
+- a que **falhou ou foi cancelada** para a cópia só se nenhuma publicação verde (que publicou; a pulada não conta) veio
+  depois dela. A verde de depois cobre a anterior: ela publica todo workflow que falta ou está diferente no n8n
+  (DEC-108), aplica os `sql/` que faltam (o banco anota o que já rodou) e manda o `conhecimento/` inteiro;
+- **a exceção:** a verde compara "o arquivo cabe no n8n" e não vê um parâmetro ou uma configuração **tirados** de um
+  workflow, nem o **nome** mudado (ela acha o workflow pelo id), nem um arquivo de workflow **renomeado ou apagado**;
+  só a publicação do próprio push manda isso. A ruim cujo push fez uma dessas continua parando a cópia, até o Claude
+  conferir e o Jean (ou o orquestrador) rodar a cópia com "Copiar mesmo assim". Sem resposta do GitHub, com o diff
+  grande demais para ler ou com mais de 1000 publicações para ler, a ruim também conta;
+- "depois" é pela última tentativa de cada publicação (o "Re-run jobs" de uma antiga conta como nova).
+
+Os casos ficam testados no próprio script (`--testar`), que a Action "Conferir n8n e SQL" roda em todo PR que mexe
+nele. O número DEC-126 é o do PR do workflow 10 (#112).
+
 ## DEC-126 — Entrar pelo código: o workflow 10, o e-mail e os limites
 
 05/12/2026. O PR 4 da entrega 1 (DEC-123): o `sql/005_entrar.sql` e o workflow 10.
