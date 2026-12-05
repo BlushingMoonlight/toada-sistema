@@ -3,7 +3,42 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-137**.
+Próximo número livre: **DEC-138**.
+
+## DEC-137 — O responsável de 14 a 17 no servidor: o convite, a entrada e a confirmação
+
+05/12/2026. O PR 10 da entrega 1 (DEC-123): o `010_responsavel` e a primeira metade do workflow 15, sobre as tabelas
+do `004_conta` (DEC-125). O plano juntava o 15 inteiro e as telas do responsável nos PRs 10 e 11; ficou grande demais
+para um par só, e foi dividido em dois pares (o plano diz quais).
+
+- **O que entra agora:** o adolescente manda o convite (passo 17 do começo e "Reenviar convite" em V12) e vê o estado
+  do vínculo (V12, com o e-mail do responsável escondido); o responsável pede o código, entra pela área do responsável
+  (R2), vê os adolescentes dele (R) e confirma o vínculo com a autorização (R3). Aos 18 anos, a limpeza diária (workflow
+  02) encerra o vínculo e a conta que esperava o responsável passa a valer. As permissões, os avisos, o tempo de uso,
+  encerrar e excluir pelo responsável (R3 a R5) entram no próximo par; os avisos aos dois aos 18, com o 50.
+- **O convite leva o código:** o e-mail (voz.md, 6.9, como o protótipo R1) traz o código de 10 minutos e o link da área
+  do responsável, com o e-mail depois do `#` (fora dos registros do servidor). Se o código venceu, o responsável pede
+  outro na própria página ("Reenviar código"), sem precisar do adolescente. O assunto leva o nome sem artigo ("Lucas
+  pediu você como responsável no Toada"): o Toada não sabe se é "o" ou "a".
+- **Limites:** até 5 convites por dia por adolescente, para o e-mail de um terceiro não receber convite sem parar; o
+  convite que não chega não conta e o código dele sai (`toada.convite_nao_saiu`). O pedido de código do responsável usa o
+  mesmo limite da rede do workflow 10 (`entrar_codigo`, DEC-129) e os limites do código por e-mail (DEC-126).
+- **Ninguém descobre se um e-mail é de um responsável:** o pedido de código responde igual com ou sem vínculo; sem
+  vínculo, nenhum código é gerado nem mandado.
+- **O nome do adolescente até a confirmação:** o servidor guarda, no vínculo, o primeiro nome que ele escreveu no
+  convite (até 60 letras), para o convite e a tela de confirmar dizerem de quem é o pedido. Na confirmação, o nome passa
+  para a conta. É o mínimo para o responsável reconhecer o pedido (DEC-126 dizia que até a confirmação só ficam o e-mail
+  e a data de nascimento; esta decisão acrescenta o primeiro nome, no vínculo).
+- **Confirmar:** a autorização dos dados de saúde é obrigatória e a das fotos, opcional (DEC-091), cada uma com a versão
+  do texto e "por responsável". A confirmação anota a aferição da idade como autodeclaração pendente, até a Q-064.
+  O responsável já confirmado não é trocado por outro convite; o e-mail convidado pode mudar enquanto ninguém confirmou.
+- **A área só mostra o que a árvore diz** (R, Q-065): o nome, a idade, o estado da conta e, depois de confirmado, os
+  consentimentos e as configurações. Nada da conversa, da comida, do peso nem do que a Dani sabe.
+- **Falhas:** o convite ou o código que não sai vira `email_nao_saiu` na área do administrador, só com o tipo; o
+  endereço que o Resend recusa volta como `email_invalido`. Nenhuma execução fica guardada (o código e o token passam
+  pelo 15).
+- **Testado** no Postgres local, com o Lucas (15 anos), a Ana adulta e a mãe, todos inventados: as funções do 010 e os
+  caminhos do 15, inclusive as falhas do e-mail.
 
 ## DEC-136 — As telas reais de Privacidade e dados, Excluir conta e o "Desfazer"
 
@@ -310,7 +345,7 @@ nele. O número DEC-126 é o do PR do workflow 10 (#112).
 - **Conta nova e "Já tenho conta":** a conta nasce quando o código confere no fim do começo, com a data de nascimento;
   abaixo de 14 nada é guardado, nem os códigos do e-mail (DEC-012). De 14 a 17 a conta nasce esperando o responsável
   (DEC-035), só com o e-mail e a data de nascimento (de onde sai a faixa e o dia dos 18); o nome sobe quando ele
-  confirma (`entrada.md`). Quem já tem conta entra só com o e-mail e o código; o e-mail sem conta recebe "Não achamos
+  confirma (`entrada.md`; o primeiro nome do convite fica no vínculo até lá, DEC-137). Quem já tem conta entra só com o e-mail e o código; o e-mail sem conta recebe "Não achamos
   uma conta com esse e-mail." O código é conferido antes de dizer se a conta existe (assim ninguém descobre quem tem
   conta sem o código), então quem toca em "Começar" depois pede outro. Quem faz o começo com um e-mail que já tem
   conta entra na conta antiga (`nova: false`), e o app diz isso antes de seguir.

@@ -1,0 +1,2254 @@
+{
+  "name": "15 - Conta - Responsável",
+  "active": true,
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## O responsável de 14 a 17 (DEC-012, DEC-035, DEC-091, DEC-137)\n\nDo adolescente (com a sessão dele, pelo **porteiro, workflow 03**):\n1. **POST /responsavel/convite** { email, nome }: a **toada.convidar_responsavel** confere a idade e o limite (5 convites por dia) e gera o código; o convite sai pelo Resend (credencial \"Resend (Toada)\") com o código e o link da área do responsável. Não saiu: a **toada.convite_nao_saiu** desconta o convite e apaga o código.\n2. **POST /responsavel/estado**: o vínculo para V12 (**toada.meu_responsavel**), com o e-mail escondido.\n\nDo responsável (pelo e-mail):\n3. **POST /responsavel/codigo** { email }: o limite da rede (**toada.conferir_ip**, o mesmo do workflow 10) e a **toada.pedir_codigo_responsavel**, que só gera o código para um e-mail com vínculo vivo. A resposta é a mesma com ou sem vínculo.\n4. **POST /responsavel/entrar** { email, codigo, aparelho }: a **toada.entrar_responsavel** devolve a sessão da área do responsável (o token vai uma vez só).\n5. **POST /responsavel/area** (sessão do responsável): os adolescentes dele (**toada.area_responsavel**), só o que a área mostra.\n6. **POST /responsavel/confirmar** (sessão do responsável) { vinculo_id, saude, fotos, versao }: a **toada.confirmar_vinculo**; a autorização dos dados de saúde é obrigatória (DEC-091).\n\nAs permissões, os avisos, encerrar e excluir pelo responsável entram no próximo par de PRs. Nenhuma execução fica guardada (o código e o token passam por aqui).",
+        "height": 700,
+        "width": 560
+      },
+      "id": "163033b5-a110-45b1-a0d8-8fd62414f661",
+      "name": "Leia-me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -740
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "responsavel/convite",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      },
+      "id": "aba0273e-bbc9-4475-9569-47ae68fa7e97",
+      "name": "Receber o convite",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "721f711b-c237-4215-a516-64c80d35627c"
+    },
+    {
+      "parameters": {
+        "jsCode": "const w = $('Receber o convite').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body || {};\nconst txt = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');\nreturn [{ json: { ok: txt(b.email, 300).length > 0, token, email: txt(b.email, 300).toLowerCase(), nome: txt(b.nome, 60) } }];\n"
+      },
+      "id": "e249feed-979e-43e2-b28b-9bfe129c4df4",
+      "name": "Ler o convite",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "0b9e56f4-911b-4625-bba5-29dbd6b92e0c",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "812247b4-d731-42be-bc1c-969fdf061a5c",
+      "name": "Pedido certo? (convite)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "nome:03 - Sistema - Porteiro",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "46b724c2-e8ed-4767-a2aa-003800851dbb",
+      "name": "Conferir quem é (convite)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        660,
+        -80
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c158f9f0-6485-47dd-8279-2c26860ebdb7",
+              "leftValue": "={{ $json.ok === true && $json.quem === 'pessoa' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "3b7ba323-af22-4737-b515-8e2da720c22c",
+      "name": "É a própria pessoa? (convite)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Confere a idade e os limites e gera o código do convite (DEC-035, DEC-137).\nSELECT toada.convidar_responsavel($1::uuid, $2, $3) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o convite').first().json.email, $('Ler o convite').first().json.nome ] }}"
+        }
+      },
+      "id": "bf9db3bb-044b-4bac-928b-7b23d8b29028",
+      "name": "Convidar o responsável",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1100,
+        -160
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "07014eda-d15f-40e3-aabd-dd6d482d690d",
+              "leftValue": "={{ $json.r.ok === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "39145c48-7c20-4e23-8919-5359013920ff",
+      "name": "Convite aceito?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// O convite (voz.md, 6.9): quem pediu, o que o responsável vê e o que não vê, o código e o link da área.\nconst r = $('Convidar o responsável').first().json.r;\nconst quem = r.nome || 'Um adolescente';\nconst link = 'https://blushingmoonlight.github.io/toada/app/responsavel/#e=' + encodeURIComponent(r.email);\nconst texto = quem + ' (' + r.idade + ' anos) pediu você como responsável no Toada.\\n\\n'\n  + 'O Toada acompanha treino, comida e água, com a ajuda de uma IA, a Dani. A lei pede que um adulto acompanhe a conta de quem tem de 14 a 17 anos.\\n\\n'\n  + 'O que você vê e controla: os avisos e o tempo de uso; as permissões, que você só pode deixar mais protegidas; a assinatura, que você paga depois do teste.\\n'\n  + 'O que você não vê: a conversa com a Dani, o que ' + quem + ' come e o peso, o que a Dani sabe. A não ser o que ' + quem + ' quiser mostrar.\\n\\n'\n  + 'Seu código: ' + r.codigo + ' (vale 10 minutos; depois, peça outro na própria página).\\n'\n  + 'Abrir o convite: ' + link + '\\n\\n'\n  + 'Se você não conhece quem pediu, ignore este e-mail: nada acontece sem o código.';\nreturn [{ json: { email: r.email, assunto: quem + ' pediu você como responsável no Toada', texto } }];\n"
+      },
+      "id": "035adc2a-b9e9-4dac-a9cd-30a4f424ae81",
+      "name": "Montar o convite",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        -240
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.resend.com/emails",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  from: 'Toada <convite@duartecavalheiro.com>',\n  to: [ $json.email ],\n  subject: $json.assunto,\n  text: $json.texto\n}) }}",
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "38a4aade-a630-47ac-b3f0-edf9fd6919a3",
+      "name": "Mandar o convite",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1760,
+        -240
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Resend (Toada)"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 2xx: saiu. 4xx: o Resend recusou o endereço (não é falha do sistema). O resto (5xx): falha.\nconst s = Number($input.first().json.statusCode) || 0;\nreturn [{ json: { saiu: s >= 200 && s < 300, recusado: s >= 400 && s < 500 } }];\n"
+      },
+      "id": "2f6b03bd-fd08-47d4-88ae-54c37c016bd8",
+      "name": "Ver a resposta do Resend (convite)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1980,
+        -240
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6e0795f0-2f07-4d71-b019-12a55cd14b0c",
+              "leftValue": "={{ $json.saiu }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "fce99bbc-31c0-4495-bb64-9bd5091b3982",
+      "name": "O convite saiu?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2200,
+        -240
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true }) }}",
+        "options": {}
+      },
+      "id": "ee619b9a-60ad-471a-9e91-eec209f52d01",
+      "name": "Responder convite mandado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        2420,
+        -320
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O convite que não chegou não conta no limite, e o código sai (DEC-137).\nSELECT toada.convite_nao_saiu($1::uuid, $2) AS n;",
+        "options": {
+          "queryReplacement": "={{ [ $('Conferir quem é (convite)').first().json.pessoa_id, $('Convidar o responsável').first().json.r.email ] }}"
+        }
+      },
+      "id": "5696fcd3-5c98-4fb7-afda-da1b1600bd4d",
+      "name": "Desfazer o convite",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        2420,
+        -160
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f8843430-bed4-4240-8e8a-d0d734d2e448",
+              "leftValue": "={{ $('Ver a resposta do Resend (convite)').isExecuted && $('Ver a resposta do Resend (convite)').first().json.recusado === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "ed07f17a-7173-4c30-b900-17c34ec8b150",
+      "name": "Endereço recusado? (convite)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2640,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'email_invalido' }) }}",
+        "options": {}
+      },
+      "id": "c27054b6-8fe2-498f-b7d2-c07426d280a5",
+      "name": "Responder convite recusado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        2860,
+        -240
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O convite não saiu: só o tipo, nunca o endereço nem o código (DEC-018).\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '15 - Conta - Responsável', 'Mandar o convite', 'email_nao_saiu' ] }}"
+        }
+      },
+      "id": "e6583268-c6db-4810-ac4a-5a352b9b4d6a",
+      "name": "Registrar falha do convite",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        2860,
+        -80
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'email_falhou' }) }}",
+        "options": {
+          "responseCode": 502
+        }
+      },
+      "id": "61dddf1d-744d-416d-b5b9-2f3c59cf30a9",
+      "name": "Responder convite falhou",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        3080,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "responsavel/estado",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      },
+      "id": "633f6bec-c681-421c-8a68-5d20e8f1e9da",
+      "name": "Receber o estado",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        500
+      ],
+      "webhookId": "feb470f4-f1bb-442b-aa7d-383f2afb0c20"
+    },
+    {
+      "parameters": {
+        "jsCode": "const w = $('Receber o estado').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body || {};\nconst txt = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');\nreturn [{ json: { token } }];\n"
+      },
+      "id": "ad53a724-ac57-43ae-b0ea-10e24acc3979",
+      "name": "Ler o estado",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "nome:03 - Sistema - Porteiro",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "1507e429-5ccd-4e1e-81a3-3c748da0e141",
+      "name": "Conferir quem é (estado)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        440,
+        500
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "502ea5e1-a983-4911-a6c5-b2be3514dc07",
+              "leftValue": "={{ $json.ok === true && $json.quem === 'pessoa' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "1447e426-e93d-4c46-a313-f89ca1ba3615",
+      "name": "É a própria pessoa? (estado)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O estado do vínculo, com o e-mail escondido (V12).\nSELECT toada.meu_responsavel($1::uuid) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.pessoa_id ] }}"
+        }
+      },
+      "id": "16ef1fc7-a99f-4d00-9973-774bb4d320ae",
+      "name": "Ler o vínculo",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        880,
+        420
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "responsavel/codigo",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      },
+      "id": "a686a703-719a-4a60-8fa4-33debe7d7804",
+      "name": "Receber o pedido de código",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        900
+      ],
+      "webhookId": "2be6b780-c9e6-4c29-9da5-b039d682791f"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Só o e-mail. O IP de quem pediu, como no workflow 10 (o X-Real-Ip do Traefik); não vai para log.\nconst w = $('Receber o pedido de código').first().json;\nconst b = w.body || {};\nconst email = typeof b.email === 'string' ? b.email.trim().toLowerCase().slice(0, 300) : '';\nconst h = w.headers || {};\nconst xff = String(h['x-forwarded-for'] || '').split(',').map(x => x.trim()).filter(Boolean);\nconst ip = String(h['x-real-ip'] || xff[xff.length - 1] || '').slice(0, 64);\nreturn [{ json: { ok: email.length > 0, email, ip } }];\n"
+      },
+      "id": "a6f03d8b-5413-4b59-8bf5-63f3090e355b",
+      "name": "Ler o pedido de código",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        900
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1ad33b4e-0ece-4a63-a336-df661b6dce85",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "275f323d-0f17-4bab-985f-c9cf83287248",
+      "name": "Pedido certo? (código)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        900
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O mesmo limite da rede do workflow 10 (DEC-129).\nSELECT toada.conferir_ip($1, 'entrar_codigo') AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $('Ler o pedido de código').first().json.ip ] }}"
+        }
+      },
+      "id": "6330dbf4-4a5a-4ecd-b247-be016fd527cf",
+      "name": "Conferir o limite da rede",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        660,
+        820
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "162f5aa3-110e-4d65-84af-aea1b5464ccb",
+              "leftValue": "={{ $json.r.ok === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "19de39c2-27cc-48f4-9211-379614c92fb6",
+      "name": "Rede dentro do limite?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        820
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Só gera o código para um e-mail com vínculo vivo; sem vínculo, nada sai (DEC-137).\nSELECT toada.pedir_codigo_responsavel($1) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $('Ler o pedido de código').first().json.email ] }}"
+        }
+      },
+      "id": "282087ac-be07-4247-97c0-f9fa777811fc",
+      "name": "Pedir o código",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1100,
+        740
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "47fd1aba-7c1a-467b-8c70-db843218b3c7",
+              "leftValue": "={{ $json.r.ok === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "ee93bacd-5450-46ac-a952-2b9b01689f45",
+      "name": "Código gerado?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        740
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "4134908c-fa64-4cbe-a0c7-abcb8a308eb8",
+              "leftValue": "={{ $json.r.enviar === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "2af85e1c-c322-4c5f-8138-f71bb3b7e9d8",
+      "name": "Tem vínculo?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1540,
+        660
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const r = $('Pedir o código').first().json.r;\nreturn [{ json: { email: $('Ler o pedido de código').first().json.email,\n  texto: 'Seu código para a Área do responsável do Toada é ' + r.codigo + '. Ele vale 10 minutos.\\n\\nSe não foi você que pediu, ignore este e-mail: ninguém entra sem o código.' } }];\n"
+      },
+      "id": "732226ce-b055-4fa3-b6b2-c5451d3b8013",
+      "name": "Montar o e-mail do código",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        580
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.resend.com/emails",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  from: 'Toada <codigo@duartecavalheiro.com>',\n  to: [ $json.email ],\n  subject: 'Seu código do Toada',\n  text: $json.texto\n}) }}",
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "9e709474-8542-494a-a221-c1a48c6dad89",
+      "name": "Mandar o código",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1980,
+        580
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Resend (Toada)"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 2xx: saiu. 4xx: o Resend recusou o endereço (não é falha do sistema). O resto (5xx): falha.\nconst s = Number($input.first().json.statusCode) || 0;\nreturn [{ json: { saiu: s >= 200 && s < 300, recusado: s >= 400 && s < 500 } }];\n"
+      },
+      "id": "371c6a42-de65-4cde-9ead-74e0348c904a",
+      "name": "Ver a resposta do Resend (código)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2200,
+        580
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "06ee1fee-b783-4c48-a119-ab55f2302d83",
+              "leftValue": "={{ $json.saiu }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "8d1eac4a-eac6-4e56-8622-76d6940fe8ab",
+      "name": "O código saiu?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2420,
+        580
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true }) }}",
+        "options": {}
+      },
+      "id": "a842572f-b043-4a10-99c1-4af2c76c02a2",
+      "name": "Responder código mandado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        2640,
+        660
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O código que não chegou não conta no limite.\nSELECT toada.desfazer_codigo($1, 'responsavel') AS n;",
+        "options": {
+          "queryReplacement": "={{ [ $('Ler o pedido de código').first().json.email ] }}"
+        }
+      },
+      "id": "9321d575-ff9b-4161-8239-bc610cd7b8fd",
+      "name": "Desfazer o código",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        2640,
+        500
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3eb762e7-e80c-44d3-b7bc-f01a4a8a737a",
+              "leftValue": "={{ $('Ver a resposta do Resend (código)').isExecuted && $('Ver a resposta do Resend (código)').first().json.recusado === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "71765fc2-d289-43bc-bf08-2c1eff744553",
+      "name": "Endereço recusado? (código)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2860,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'email_invalido' }) }}",
+        "options": {}
+      },
+      "id": "089e65cc-6d79-4749-a5a4-5a6d6ff1d264",
+      "name": "Responder código recusado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        3080,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O código não saiu: só o tipo (DEC-018).\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '15 - Conta - Responsável', 'Mandar o código', 'email_nao_saiu' ] }}"
+        }
+      },
+      "id": "3f90d663-09ae-4521-b907-dda7b2b1f481",
+      "name": "Registrar falha do código",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        3080,
+        580
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'email_falhou' }) }}",
+        "options": {
+          "responseCode": 502
+        }
+      },
+      "id": "d90dbe84-58c6-46cc-befa-830e43b7bc81",
+      "name": "Responder código falhou",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        3300,
+        580
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: $json.r.motivo, espera_minutos: $json.r.espera_minutos || 0 }) }}",
+        "options": {}
+      },
+      "id": "c416293e-54a9-4d60-8dc6-556e09b61cd6",
+      "name": "Responder limite",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        900
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "responsavel/entrar",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      },
+      "id": "dc3829d2-d6ca-471e-b532-b5f5a0ec3990",
+      "name": "Receber o entrar",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        1300
+      ],
+      "webhookId": "035b488a-ddf9-4fee-98c9-91b508e890ff"
+    },
+    {
+      "parameters": {
+        "jsCode": "const b = $('Receber o entrar').first().json.body || {};\nconst txt = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');\nconst email = txt(b.email, 300).toLowerCase(), codigo = txt(b.codigo, 6);\nreturn [{ json: { ok: email.length > 0 && /^[0-9]{6}$/.test(codigo), email, codigo, aparelho: txt(b.aparelho, 120) } }];\n"
+      },
+      "id": "68c0ef82-9d4f-4251-b0ca-7637b7332763",
+      "name": "Ler o entrar",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        1300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "58dd6664-e34c-4137-9c25-1630ee21ad2f",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "7044ef04-7b45-4afe-9b28-b5d3597daf3c",
+      "name": "Pedido certo? (entrar)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        1300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Confere o código e cria a sessão da área do responsável. O token vai uma vez só.\nSELECT toada.entrar_responsavel($1, $2, $3) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.email, $json.codigo, $json.aparelho ] }}"
+        }
+      },
+      "id": "23d3048f-52fd-4774-b55e-ceaef68d70d6",
+      "name": "Entrar o responsável",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        660,
+        1220
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "responsavel/area",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      },
+      "id": "3a7b44f6-e9b1-44fd-a62f-55dfd7624409",
+      "name": "Receber a área",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        1600
+      ],
+      "webhookId": "d38b7050-5804-4e33-9f7b-0cc52cf9b639"
+    },
+    {
+      "parameters": {
+        "jsCode": "const w = $('Receber a área').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body || {};\nconst txt = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');\nreturn [{ json: { token } }];\n"
+      },
+      "id": "6520959e-832e-4fe7-88ca-b49f8596641d",
+      "name": "Ler a área",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        1600
+      ]
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "nome:03 - Sistema - Porteiro",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "d2dec057-a23e-4481-8779-d651dc49bbeb",
+      "name": "Conferir quem é (área)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        440,
+        1600
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "122106d4-cd48-43ee-8f7f-5dc263f9e99d",
+              "leftValue": "={{ $json.ok === true && $json.quem === 'responsavel' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "ce2499d7-cbeb-4a33-a721-3e3abea3223b",
+      "name": "É o responsável? (área)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        1600
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Só o que a área mostra (arvore.md, R; Q-065).\nSELECT toada.area_responsavel($1::uuid) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.responsavel_id ] }}"
+        }
+      },
+      "id": "62f572ed-eca4-4a8b-a477-4881368b8db9",
+      "name": "Ler a área do responsável",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        880,
+        1520
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "responsavel/confirmar",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      },
+      "id": "6a288fce-3195-43d8-9f14-aa24ecb67be8",
+      "name": "Receber o confirmar",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        1900
+      ],
+      "webhookId": "483984b6-a26a-4f92-9d56-cc1a3da1a426"
+    },
+    {
+      "parameters": {
+        "jsCode": "const w = $('Receber o confirmar').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body || {};\nconst txt = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');\nconst id = txt(b.vinculo_id, 36);\nconst ok = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id) && typeof b.saude === 'boolean' && typeof b.fotos === 'boolean';\nreturn [{ json: { ok, token, vinculo_id: id, saude: b.saude === true, fotos: b.fotos === true, versao: txt(b.versao, 40) } }];\n"
+      },
+      "id": "66ed28c7-b96d-47c5-9241-39c2747fc1d2",
+      "name": "Ler o confirmar",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        1900
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "21105a97-89c2-417b-b9b4-dcd08390cf51",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "bde19cd0-a455-463c-a4fe-334524e6c309",
+      "name": "Pedido certo? (confirmar)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        1900
+      ]
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "nome:03 - Sistema - Porteiro",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "22f1383a-1e62-404d-9dbc-9bba2c9604b1",
+      "name": "Conferir quem é (confirmar)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        660,
+        1820
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a23409f7-f8d0-46fa-9d5f-6712ffee560e",
+              "leftValue": "={{ $json.ok === true && $json.quem === 'responsavel' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "fbdb0025-eeff-4bab-9aa1-5d04689c8918",
+      "name": "É o responsável? (confirmar)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        1820
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- A autorização dos dados de saúde é obrigatória; a das fotos, opcional (DEC-091, DEC-137).\nSELECT toada.confirmar_vinculo($1::uuid, $2::uuid, $3::boolean, $4::boolean, $5) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.responsavel_id, $('Ler o confirmar').first().json.vinculo_id, $('Ler o confirmar').first().json.saude, $('Ler o confirmar').first().json.fotos, $('Ler o confirmar').first().json.versao ] }}"
+        }
+      },
+      "id": "851d5fda-8899-4dc0-8a7a-a17f1170dbab",
+      "name": "Confirmar o vínculo",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1100,
+        1740
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.r) }}",
+        "options": {}
+      },
+      "id": "bee7959a-dae8-4497-be19-57bdcd9ca148",
+      "name": "Responder o resultado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        2200
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'pedido_invalido' }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "7b64ca45-2fdd-4255-b97c-2a7faf3b2c09",
+      "name": "Responder pedido inválido",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        2460
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: $json.ok === true ? 'so_a_pessoa' : ($json.motivo || 'sem_sessao') }) }}",
+        "options": {
+          "responseCode": 401
+        }
+      },
+      "id": "a67cd6ed-60b1-46cb-9f66-bb3298c29597",
+      "name": "Responder sem sessão",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        2440
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'erro' }) }}",
+        "options": {
+          "responseCode": 500
+        }
+      },
+      "id": "753b20a4-be8e-4be3-b2db-1dd027b0d940",
+      "name": "Responder erro do servidor",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        2800
+      ]
+    }
+  ],
+  "connections": {
+    "Receber o convite": {
+      "main": [
+        [
+          {
+            "node": "Ler o convite",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o convite": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (convite)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (convite)": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é (convite)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é (convite)": {
+      "main": [
+        [
+          {
+            "node": "É a própria pessoa? (convite)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É a própria pessoa? (convite)": {
+      "main": [
+        [
+          {
+            "node": "Convidar o responsável",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convidar o responsável": {
+      "main": [
+        [
+          {
+            "node": "Convite aceito?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convite aceito?": {
+      "main": [
+        [
+          {
+            "node": "Montar o convite",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar o convite": {
+      "main": [
+        [
+          {
+            "node": "Mandar o convite",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mandar o convite": {
+      "main": [
+        [
+          {
+            "node": "Ver a resposta do Resend (convite)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Desfazer o convite",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ver a resposta do Resend (convite)": {
+      "main": [
+        [
+          {
+            "node": "O convite saiu?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "O convite saiu?": {
+      "main": [
+        [
+          {
+            "node": "Responder convite mandado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Desfazer o convite",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Desfazer o convite": {
+      "main": [
+        [
+          {
+            "node": "Endereço recusado? (convite)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do convite",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Endereço recusado? (convite)": {
+      "main": [
+        [
+          {
+            "node": "Responder convite recusado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do convite",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar falha do convite": {
+      "main": [
+        [
+          {
+            "node": "Responder convite falhou",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder convite falhou",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber o estado": {
+      "main": [
+        [
+          {
+            "node": "Ler o estado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o estado": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é (estado)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é (estado)": {
+      "main": [
+        [
+          {
+            "node": "É a própria pessoa? (estado)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É a própria pessoa? (estado)": {
+      "main": [
+        [
+          {
+            "node": "Ler o vínculo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o vínculo": {
+      "main": [
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber o pedido de código": {
+      "main": [
+        [
+          {
+            "node": "Ler o pedido de código",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o pedido de código": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (código)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (código)": {
+      "main": [
+        [
+          {
+            "node": "Conferir o limite da rede",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir o limite da rede": {
+      "main": [
+        [
+          {
+            "node": "Rede dentro do limite?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rede dentro do limite?": {
+      "main": [
+        [
+          {
+            "node": "Pedir o código",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder limite",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedir o código": {
+      "main": [
+        [
+          {
+            "node": "Código gerado?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Código gerado?": {
+      "main": [
+        [
+          {
+            "node": "Tem vínculo?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder limite",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tem vínculo?": {
+      "main": [
+        [
+          {
+            "node": "Montar o e-mail do código",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder código mandado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar o e-mail do código": {
+      "main": [
+        [
+          {
+            "node": "Mandar o código",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mandar o código": {
+      "main": [
+        [
+          {
+            "node": "Ver a resposta do Resend (código)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Desfazer o código",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ver a resposta do Resend (código)": {
+      "main": [
+        [
+          {
+            "node": "O código saiu?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "O código saiu?": {
+      "main": [
+        [
+          {
+            "node": "Responder código mandado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Desfazer o código",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Desfazer o código": {
+      "main": [
+        [
+          {
+            "node": "Endereço recusado? (código)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do código",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Endereço recusado? (código)": {
+      "main": [
+        [
+          {
+            "node": "Responder código recusado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do código",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar falha do código": {
+      "main": [
+        [
+          {
+            "node": "Responder código falhou",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder código falhou",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber o entrar": {
+      "main": [
+        [
+          {
+            "node": "Ler o entrar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o entrar": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (entrar)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (entrar)": {
+      "main": [
+        [
+          {
+            "node": "Entrar o responsável",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Entrar o responsável": {
+      "main": [
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber a área": {
+      "main": [
+        [
+          {
+            "node": "Ler a área",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler a área": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é (área)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é (área)": {
+      "main": [
+        [
+          {
+            "node": "É o responsável? (área)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É o responsável? (área)": {
+      "main": [
+        [
+          {
+            "node": "Ler a área do responsável",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler a área do responsável": {
+      "main": [
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber o confirmar": {
+      "main": [
+        [
+          {
+            "node": "Ler o confirmar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o confirmar": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (confirmar)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (confirmar)": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é (confirmar)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é (confirmar)": {
+      "main": [
+        [
+          {
+            "node": "É o responsável? (confirmar)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É o responsável? (confirmar)": {
+      "main": [
+        [
+          {
+            "node": "Confirmar o vínculo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Confirmar o vínculo": {
+      "main": [
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false,
+    "timezone": "America/Sao_Paulo",
+    "availableInMCP": false,
+    "errorWorkflow": "nome:01 - Sistema - Falhas"
+  }
+}

@@ -265,7 +265,7 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
 | `POST /avisos/inscricao` | 52 | Ligar os avisos |
 | `POST /perfil` | 11 | Você (as páginas de ajuste) |
 | `POST /consentimento`, `GET /meus-dados`, `POST /excluir` | 12, 13, 14 | Privacidade |
-| `POST /responsavel/convite`, `POST /responsavel/confirmar`, `POST /responsavel/config` | 15 | Vínculo com o responsável (14 a 17 anos) |
+| `POST /responsavel/convite`, `POST /responsavel/estado` (o adolescente); `POST /responsavel/codigo`, `POST /responsavel/entrar` (o responsável, pelo e-mail); `POST /responsavel/area`, `POST /responsavel/confirmar` (o responsável, com a sessão dele); `POST /responsavel/config` (no próximo par, DEC-137) | 15 | Vínculo com o responsável (14 a 17 anos) |
 | `POST /assinatura/assinar`, `POST /assinatura/trocar`, `POST /assinatura/cancelar`, `GET /assinatura` | 70 | Assinatura (a pessoa ou o responsável) |
 | `POST /asaas` | 70 | Avisos do Asaas (não é chamado pelo app) |
 | `POST /admin/entrar`, `POST /admin/codigo`, `POST /admin/acao`, `GET /admin/tela` | 75, 76, 78 | Área do administrador (Protocolos pelo 78) |

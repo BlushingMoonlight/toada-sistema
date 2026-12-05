@@ -49,7 +49,7 @@ protocolo do item aprovado. Eles estão marcados "Modo profissional" na coluna "
 | `consentimentos` | O que a pessoa autorizou: tratar dados de saúde, avisos, guardar fotos, integração, mandar a foto do relatório de bioimpedância à IA (DEC-066), enviar exames (consentimento próprio, DEC-065) e **cada relógio** (Polar e Zepp, um consentimento para cada, com a lista dos dados que entram, a fonte e a OpenAI como destino, DEC-086). Com data e versão do texto | lista | S | Começo (saúde) e Antes do uso (o resto) | Pessoa | Todos | S | N |
 | `faixa_etaria` | A faixa que muda as regras do app: **14 a 17** (modo adolescente, com vínculo ao responsável, DEC-035) ou **18 ou mais**. Abaixo de 14, o app não segue (DEC-012) | opção | S | Começo | Cálculo (da data) | Motor, Personal, Avisos, Telas | S | S |
 | `afericao_idade` | Como a idade foi conferida além da data digitada (método e resultado; o método é a Q-064) | registro | C (14 a 17 e casos suspeitos) | Começo | Cálculo ou integração | Sistema | N | N |
-| `responsavel` | O vínculo com o responsável legal: e-mail, estado (convidado, confirmado, recusado), data, os consentimentos dados por ele e as configurações que ele controla | registro | C (14 a 17, DEC-035) | Começo | Pessoa e responsável | Sistema, Avisos | S | N |
+| `responsavel` | O vínculo com o responsável legal: e-mail, o primeiro nome do adolescente escrito no convite (até a confirmação, DEC-137), estado (convidado, confirmado, recusado), data, os consentimentos dados por ele e as configurações que ele controla | registro | C (14 a 17, DEC-035) | Começo | Pessoa e responsável | Sistema, Avisos | S | N |
 
 O Modo profissional (`modo_profissional`) não é um dado da pessoa: é uma chave do sistema, que só o Jean liga
 (seção 14, DEC-052).
