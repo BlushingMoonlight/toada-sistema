@@ -220,18 +220,18 @@ restrito.
 | Objetivos e metas | `objetivos`, `metas_dia`, `historico_metas` (as duas com o `protocolo_usado`) |
 | Comida | `refeicoes`, `itens_refeicao`, `alimentos` (TACO, Open Food Facts, próprios), `preferencias_comida` |
 | Água e sal | `registros_agua`, `clima_dia` |
-| Treino | `exercicios` (catálogo, gravado pelo 04, com `padrao_movimento` e `regiao_carga`), `planos` (com a `fase_treino` e o `protocolo_usado`), `planos_itens`, `sessoes_treino` (com a carga da sessão), `series`, `atividades` |
+| Treino | `planos` (com a `fase_treino` e o `protocolo_usado`), `planos_itens`, `sessoes_treino` (com a carga da sessão), `series`, `atividades` |
 | Sono | `registros_dia` (sono, disposição, dor) |
 | Relógios (DEC-082, DEC-086) | `conexoes_relogio` (fabricante, estado, datas, versão do consentimento, id da pessoa no fabricante), `tokens_relogio` (separada, cifrada, só os workflows 43, 45, 46 e 49 leem), `treinos_importados`, `amostras_treino`, `rotas_treino` (nunca vão à IA), `noites_relogio`, `recuperacao_relogio` (VFC, FC da noite, respiração, Nightly Recharge, "bateria do corpo"), `atividade_dia_relogio`, `saude_relogio` (SpO2, ECG com o traçado, temperatura, FC de 24 h, SleepWise, estresse), `padroes_risco_relogio`, `analises_sessao`, `relogio_eventos_vistos`. Tudo com `pessoa_id` e a `fonte`; apaga em cascata na exclusão da conta |
 | Personal | `mensagens`, `memoria`, `propostas` |
 | Avisos | `inscricoes_push`, `avisos_enviados`, `preferencias_avisos` |
 | Assinatura | `assinaturas` (plano, estado, datas, forma, quem paga, códigos do Asaas), `pagamentos`, `asaas_eventos_vistos` (cada aviso do Asaas tratado uma vez só) |
 | Administrador | `admin_acesso`, `admin_sessoes`, `admin_lembrancas`, `admin_registro`, `admin_chaves` (com `modo_profissional`: ligada ou não, quem ligou, quando), `uso_ia`, `precos_ia` (as falhas ficam no grupo Sistema) |
-| Base técnica | `protocolos` (id, versão, área, para quem vale, regras, fontes, estado, `aprovado_por`, `aprovado_em`), `trechos_protocolo` (os pedaços para a busca, com o índice de texto), `amostras_plano` (os planos dos cenários, nunca de pessoas) (DEC-051, DEC-067) |
+| Base técnica (`sql/003_base_tecnica.sql`, DEC-124) | `protocolos` (id, versão, área, para quem vale, regras, fontes, estado, `aprovado_por`, `aprovado_em`), `trechos_protocolo` (os pedaços para a busca, com o índice de texto), `exercicios` (o catálogo, com `padrao_movimento` e `regiao_carga`), gravados pelo 04; as vistas `protocolos_vigentes` e `exercicios_vigentes` (só o aprovado); `amostras_plano` (os planos dos cenários, nunca de pessoas) entra com o 78 (DEC-051, DEC-067) |
 | Sistema (`sql/001_sistema.sql`, DEC-106) | `estado_workflows` (o que cada workflow lembra; a última rodada de cada rotina), `falhas` (DEC-018), `textos_fixos` (as mensagens de segurança e as palavras de risco, com versão), `sql_aplicados` (o que o workflow 00 já aplicou, com o resumo de cada arquivo) |
 
 O SQL vai em arquivos numerados (`sql/001_...`), um por grupo, na Fase 3. O primeiro, `001_sistema.sql`, entrou em
-01/12/2026 (DEC-106); a ordem e o passo zero (o usuário `toada_n8n` e o esquema) estão em `sql/LEIA-ME.md`.
+01/12/2026 (DEC-106), e o `003_base_tecnica.sql` em 05/12/2026 (DEC-124); a ordem e o passo zero (o usuário `toada_n8n` e o esquema) estão em `sql/LEIA-ME.md`.
 
 ## Webhooks que o app chama (rascunho)
 

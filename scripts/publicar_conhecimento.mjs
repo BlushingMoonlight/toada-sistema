@@ -1,5 +1,5 @@
 // Publica conhecimento/ no banco pelo workflow 04 ("04 - Sistema - Publicar conhecimento", /webhook/conhecimento), da
-// Action "Publicar no banco e no n8n", depois dos workflows (DEC-051, DEC-123).
+// Action "Publicar no banco e no n8n", depois dos workflows (DEC-051, DEC-124).
 // Antes de mandar, confere a base técnica (scripts/verificar_conhecimento.mjs): com erro, nada é mandado.
 // Manda um pedido por protocolo (o cabeçalho, o texto e os trechos para a busca da Dani) e um pelo catálogo de
 // exercícios, e no fim a lista dos ids que estão na pasta: o que saiu fica marcado como retirado e deixa de valer.

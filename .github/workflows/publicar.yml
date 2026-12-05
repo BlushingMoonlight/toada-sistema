@@ -1,6 +1,6 @@
 name: Publicar no banco e no n8n
 
-# No Merge que muda n8n/, sql/ ou conhecimento/ (DEC-005, DEC-123): confere os arquivos, publica o 00 e o 01 (o que falta
+# No Merge que muda n8n/, sql/ ou conhecimento/ (DEC-005, DEC-124): confere os arquivos, publica o 00 e o 01 (o que falta
 # ou está diferente no n8n, DEC-108), manda os sql/ novos ao 00, que os aplica no banco, publica os outros workflows que
 # faltam ou estão diferentes e manda conhecimento/ ao 04 (o que não mudou o banco reconhece e não regrava). Base: o
 # publicar.yml do rxsync-sistema.

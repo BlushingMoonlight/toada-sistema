@@ -8,7 +8,7 @@
 //   nó com cara de segredo (token, senha ou chave escritos no arquivo); toda credencial com nome; nenhum nó Postgres
 //   com a consulta vinda de expressão (o n8n troca a expressão com String.replace e estraga o SQL; os valores vão nos
 //   parâmetros, DEC-107); o "Criar o aplicador" do 00 com o mesmo texto do sql/001_sistema.sql; o "Conferir origem"
-//   do 04 igual ao do 00, menos o destino da prova e o comentário do começo (DEC-123).
+//   do 04 igual ao do 00, menos o destino da prova e o comentário do começo (DEC-124).
 //   sql/: o nome NNN_assunto.sql, sem número repetido nem pulado; o cabeçalho (o que é, quem usa, pode rodar de novo);
 //   os dois SET LOCAL do começo; nenhum BEGIN/COMMIT; nenhum $1, $2... (o arquivo roda pelo EXECUTE da toada.aplicar_sql,
 //   sem parâmetros).
@@ -48,7 +48,7 @@ for (const f of fs.existsSync('n8n') ? fs.readdirSync('n8n').filter(x => x.endsW
   }
 }
 
-// O 04 confere a origem do pedido como o 00: o mesmo código, só com outro destino na prova (DEC-123).
+// O 04 confere a origem do pedido como o 00: o mesmo código, só com outro destino na prova (DEC-124).
 {
   const ler = f => { try { return JSON.parse(fs.readFileSync(path.join('n8n', f), 'utf8')); } catch (e) { return null; } };
   const w00 = ler('00 - Sistema - Aplicar SQL (GitHub).json'), w04 = ler('04 - Sistema - Publicar conhecimento.json');

@@ -13,6 +13,8 @@ Próximo número livre: **DEC-125**.
   administrador (76, 78). O motor e a busca da Dani leem só as vistas `protocolos_vigentes` (a versão aprovada mais nova
   de cada protocolo que está na pasta) e `exercicios_vigentes` (o catálogo dessa versão). Enquanto tudo está em
   rascunho (Q-155), as duas ficam vazias, e o motor usa as fórmulas de `motor.md` (DEC-051).
+- **Vale a versão que está na pasta.** A que chega retira as maiores do mesmo id (um revert volta de verdade) e
+  devolve as menores; o que vale é a aprovada mais nova até ela. Um rascunho novo (1.2.0) não tira a aprovada (1.1.0).
 - **Versão aprovada não muda.** Se o arquivo de uma versão aprovada chega diferente, o banco recusa e a Action fica
   vermelha: para mudar, sobe a versão no cabeçalho. A versão em rascunho é regravada.
 - **Tudo a cada publicação, e o que saiu fica retirado.** A Action manda todos os arquivos (o que não mudou o banco

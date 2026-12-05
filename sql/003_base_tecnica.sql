@@ -34,14 +34,15 @@ CREATE TABLE IF NOT EXISTS toada.protocolos (
   parametros        jsonb       NOT NULL DEFAULT '{}'::jsonb,
   exercicios        text[]      NOT NULL DEFAULT '{}',
   texto             text        NOT NULL DEFAULT '' CHECK (length(texto) <= 200000),
-  arquivo           text        NOT NULL CHECK (arquivo ~ '^conhecimento/[a-z0-9/._-]+$'),
+  arquivo           text        NOT NULL CHECK (arquivo ~ '^conhecimento/[a-z0-9/._-]+\.(md|json)$' AND arquivo !~ '\.\.'),
   resumo            text        NOT NULL CHECK (resumo ~ '^[0-9a-f]{64}$'),
   publicado_em      timestamptz NOT NULL DEFAULT now(),
   atualizado_em     timestamptz NOT NULL DEFAULT now(),
   retirado_em       timestamptz,
   PRIMARY KEY (id, versao),
   CHECK (estado <> 'aprovado' OR (aprovado_por IS NOT NULL AND aprovado_em IS NOT NULL)),
-  CHECK (NOT (modo_profissional AND '14-17' = ANY (faixas)))
+  CHECK (NOT (modo_profissional AND '14-17' = ANY (faixas))),
+  CHECK ((tipo = 'protocolo') = (arquivo ~ '\.md$'))
 );
 COMMENT ON TABLE  toada.protocolos IS 'A cópia publicada de conhecimento/: cada versão de cada protocolo e do catálogo de exercícios. A fonte é o repositório; nada se edita aqui (DEC-051). Só a versão aprovada mais nova vale (vista protocolos_vigentes).';
 COMMENT ON COLUMN toada.protocolos.id IS 'O id do cabeçalho, igual ao caminho (nutricao/necessidades.md → nutricao.necessidades); o catálogo é treino.exercicios.';
@@ -66,7 +67,7 @@ COMMENT ON COLUMN toada.protocolos.arquivo IS 'O caminho do arquivo no toada-sis
 COMMENT ON COLUMN toada.protocolos.resumo IS 'O SHA-256 do arquivo como a Action mandou: mostra se a mesma versão mudou.';
 COMMENT ON COLUMN toada.protocolos.publicado_em IS 'Quando esta versão chegou ao banco.';
 COMMENT ON COLUMN toada.protocolos.atualizado_em IS 'A última vez que esta versão (ainda não aprovada) foi regravada.';
-COMMENT ON COLUMN toada.protocolos.retirado_em IS 'Quando o arquivo saiu de conhecimento/ (vazio = está lá). Retirado não vale, nem aprovado.';
+COMMENT ON COLUMN toada.protocolos.retirado_em IS 'Quando deixou de valer: o arquivo saiu de conhecimento/, ou a pasta voltou para uma versão menor (vazio = vale). Retirado não vale, nem aprovado.';
 
 -- ---------------------------------------------------------------------------------------------------------------
 -- 2. Os trechos de cada versão (as seções "## " do texto), para a busca de texto da Dani (workflow 24, DEC-053)
@@ -207,10 +208,15 @@ BEGIN
   IF v_tipo = 'catalogo' AND v_id IS DISTINCT FROM 'treino.exercicios' THEN RAISE EXCEPTION 'o catálogo é o treino.exercicios'; END IF;
   IF v_tipo = 'protocolo' AND v_id = 'treino.exercicios' THEN RAISE EXCEPTION 'treino.exercicios é o catálogo'; END IF;
 
+  -- Vale a versão que está na pasta: as maiores ficam retiradas (um revert volta de verdade), as menores voltam a valer.
+  UPDATE toada.protocolos SET retirado_em = now()
+   WHERE id = v_id AND retirado_em IS NULL AND versao_ordem > toada.versao_ordem(v_versao);
+  UPDATE toada.protocolos SET retirado_em = NULL
+   WHERE id = v_id AND retirado_em IS NOT NULL AND versao_ordem <= toada.versao_ordem(v_versao);
+
   SELECT p.resumo, p.estado, p.publicado_em INTO v_atual FROM toada.protocolos p WHERE p.id = v_id AND p.versao = v_versao;
   IF FOUND THEN
     v_existia := true;
-    UPDATE toada.protocolos SET retirado_em = NULL WHERE id = v_id AND retirado_em IS NOT NULL;
     IF v_atual.resumo = v_resumo THEN RETURN 'igual'; END IF;
     IF v_atual.estado = 'aprovado' THEN
       RAISE EXCEPTION 'a versão % de % está aprovada e não muda: suba a versão no cabeçalho', v_versao, v_id;
@@ -227,8 +233,6 @@ BEGIN
           NULLIF(v_d->>'aprovado_em', '')::date, toada.lista_texto(v_d->'decisoes'), toada.lista_texto(v_d->'fontes'),
           COALESCE(v_d->'parametros', '{}'::jsonb), toada.lista_texto(v_d->'exercicios'), COALESCE(v_d->>'texto', ''),
           p_pedido->>'arquivo', v_resumo, CASE WHEN v_existia THEN v_atual.publicado_em ELSE now() END);
-  -- Outras versões do mesmo id voltam a valer, se estavam retiradas.
-  UPDATE toada.protocolos SET retirado_em = NULL WHERE id = v_id AND retirado_em IS NOT NULL;
 
   IF v_tipo = 'protocolo' THEN
     INSERT INTO toada.trechos_protocolo (protocolo_id, versao, ordem, titulo, texto)
