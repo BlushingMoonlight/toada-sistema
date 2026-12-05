@@ -11,19 +11,29 @@ Próximo número livre: **DEC-133**.
 
 - **A pasta:** o app real fica em `app/` no `toada`, servido em `https://blushingmoonlight.github.io/toada/app/`, ao
   lado do protótipo (`prototipo/`, que continua como está). Todo caminho é relativo (DEC-103): o manifesto com
-  `start_url` e `scope` em `./`, o service worker registrado como `sw.js`.
+  `start_url` e `scope` em `./`, o service worker registrado pelo caminho do `app.js` (vale também para as telas de
+  `app/comeco/`).
 - **Fechado até o Hoje:** enquanto o Hoje real não existe (PR 20), as telas de `app/` levam `noindex` e nada no site
   aponta para elas. Quando o Hoje entrar, a raiz do site passa a abrir o app direto no começo (DEC-023) e o `noindex`
   sai, no mesmo PR.
 - **A sessão:** o token que o workflow 10 devolve fica só no aparelho e vai no cabeçalho `Authorization`. Quando o
   porteiro recusa (401), o token sai do aparelho e o app volta ao e-mail com "Sessão acabou" (`voz.md`, 6.5).
 - **As respostas do começo** ficam no aparelho até a conta existir (`entrada.md`: "Até aqui, nada saiu do seu
-  aparelho"). No código, sobem só a data de nascimento e o nome, que o workflow 10 usa; o resto sobe pelo workflow 11.
+  aparelho"). No código, sobem só a data de nascimento e o nome (o nome só de 18 anos em diante; de 14 a 17, quando o
+  responsável confirmar, DEC-126), e só para quem chegou ao e-mail pelo passo 14 (uma marca na aba). Quem entra por
+  "Já tenho conta" não leva respostas que estejam no aparelho, e elas saem dele depois de entrar: num aparelho
+  dividido, a conta nunca nasce com a idade nem o nome de outra pessoa. O resto sobe pelo workflow 11.
+- **O Voltar** existe no e-mail e no código (`voz.md`, 6.4): no e-mail, leva à proposta (passo 14) para quem veio do
+  Começo e à abertura para quem veio de "Já tenho conta".
 - **A fila sem internet:** o que a pessoa registrar sem conexão fica no aparelho e sobe na ordem, um por vez, quando a
-  conexão volta. Recusado de vez pelo servidor (4xx, fora sessão e limite), sai da fila; sem rede, sem sessão ou com o
-  servidor fora, fica.
-- **O service worker:** guarda as telas, o estilo, as fontes e os ícones para o app abrir sem internet; as telas vêm
-  primeiro da rede. A API nunca passa por ele. O Web Push entra no PR 25.
+  conexão volta. Cada registro tem **dono** (o e-mail da sessão em que foi feito) e só sobe na sessão desse dono: num
+  aparelho dividido, nada sobe com o token de outra pessoa, e nada some. Cada registro leva um `id_local`, o mesmo em
+  toda tentativa, e os webhooks de registro (a partir do PR 21) gravam uma vez só por `id_local`. Sai da fila só quando
+  subiu ou quando o servidor recusou o dado (400, ou 409 de já gravado); sem rede, sessão recusada, servidor fora,
+  workflow desligado (404) ou conta aguardando o responsável (403), fica e tenta depois.
+- **O service worker:** guarda as telas, os scripts, o estilo, as fontes e os ícones para o app abrir sem internet.
+  Tudo vem primeiro da rede, menos as fontes e os ícones: a tela nova nunca abre com um script velho nem com o
+  endereço antigo da API. A API nunca passa por ele. O Web Push entra no PR 25.
 - **Os textos** de cada resposta do workflow 10 são os de `voz.md`, 6.5. Nenhum dado de saúde vai para o endereço da
   página nem para o console.
 - **A conferência:** o `verificar_design.mjs` confere também as telas de `app/`.
