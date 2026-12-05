@@ -93,7 +93,8 @@ COMMENT ON COLUMN toada.tempo_uso.dia IS 'O dia, em Brasília.';
 COMMENT ON COLUMN toada.tempo_uso.minutos IS 'Os minutos com a tela do app aberta no dia, somados pelo aparelho.';
 
 -- O app manda o total de cada dia pela fila, uma ou mais vezes por dia: fica o maior (o mesmo total que chega de novo
--- não muda nada). Só de 14 a 17 e só dos últimos 7 dias; o resto é ignorado, sem erro (a fila não fica presa).
+-- não muda nada). Só de 14 a 17 e só dos últimos 7 dias; o resto é ignorado. Um dia que não existe (31 de fevereiro)
+-- recusa o pedido inteiro: o app manda só dias de verdade.
 CREATE OR REPLACE FUNCTION toada.registrar_tempo_uso(p_pessoa uuid, p_dias jsonb)
 RETURNS jsonb
 LANGUAGE plpgsql
@@ -162,6 +163,23 @@ $fn$;
 
 COMMENT ON FUNCTION toada.meu_responsavel(uuid) IS 'Workflow 15: o vínculo do adolescente para V12 (o estado, o e-mail escondido, as datas e, depois de confirmado, a conversa, os avisos por dia e o limite diário que o responsável pôs; DEC-140).';
 
+-- R3: o que este responsável pode dar de novo. Só o que ele mesmo retirou (o último registro é "por responsável" e
+-- dele), ou as fotos que ficaram em aberto na confirmação; nunca o que o adolescente ou outro responsável retirou
+-- (DEC-140, DEC-143).
+CREATE OR REPLACE FUNCTION toada.responsavel_pode_dar(p_resp uuid, p_pessoa uuid, p_tipo text)
+RETURNS boolean
+LANGUAGE sql STABLE
+SET search_path = toada, public
+AS $fn$
+  SELECT CASE WHEN u.tipo IS NULL THEN p_tipo = 'fotos'
+              ELSE NOT u.dado AND u.por = 'responsavel' AND u.responsavel_id = p_resp END
+    FROM (SELECT p_tipo AS t) x
+    LEFT JOIN LATERAL (SELECT c.tipo, c.dado, c.por, c.responsavel_id FROM toada.consentimentos c
+                        WHERE c.pessoa_id = p_pessoa AND c.tipo = p_tipo
+                        ORDER BY c.registrado_em DESC, c.id LIMIT 1) u ON true;
+$fn$;
+COMMENT ON FUNCTION toada.responsavel_pode_dar(uuid, uuid, text) IS 'Workflow 15: se o responsável pode dar de novo a permissão (só o que ele mesmo retirou, ou as fotos em aberto). DEC-140, DEC-143.';
+
 -- R e R2 a R5: o de antes, mais os ajustes, a semana do tempo de uso e, com a conta sendo excluída, quando ela some.
 CREATE OR REPLACE FUNCTION toada.area_responsavel(p_resp uuid)
 RETURNS jsonb
@@ -174,6 +192,9 @@ AS $fn$
            'consentimentos', CASE WHEN v.estado = 'confirmado' THEN toada.meus_consentimentos(p.id) END,
            'configuracoes', CASE WHEN v.estado = 'confirmado' THEN v.configuracoes END,
            'ajustes', CASE WHEN v.estado = 'confirmado' THEN toada.ajustes_vinculo(v.configuracoes) END,
+           'pode_dar', CASE WHEN v.estado = 'confirmado' THEN
+             coalesce((SELECT jsonb_agg(t ORDER BY t) FROM unnest(ARRAY['avisos', 'fotos', 'saude']) t
+                        WHERE toada.responsavel_pode_dar(p_resp, p.id, t)), '[]'::jsonb) END,
            'tempo_semana', CASE WHEN v.estado = 'confirmado' THEN
              (SELECT jsonb_agg(jsonb_build_object('dia', d.dia, 'minutos', coalesce(t.minutos, 0)) ORDER BY d.dia)
                 FROM (SELECT (now() AT TIME ZONE 'America/Sao_Paulo')::date - n AS dia FROM generate_series(0, 6) AS n) d
@@ -239,8 +260,9 @@ COMMENT ON FUNCTION toada.salvar_ajustes_responsavel(uuid, uuid, jsonb) IS 'Work
 
 -- R3: o responsável retira ou dá de novo as fotos, os avisos e os dados de saúde do adolescente. Retirar vale sempre
 -- (fica "por responsável", e o adolescente não dá de novo, DEC-135). Dar de novo só o que ele mesmo retirou, ou as
--- fotos que ficaram em aberto na confirmação; nunca o que o próprio adolescente retirou (DEC-140). Recusa:
--- sem_vinculo, tipo_invalido, versao_invalida, adolescente_retirou (o adolescente retirou ou nunca deu).
+-- fotos que ficaram em aberto na confirmação; nunca o que o próprio adolescente ou outro responsável retirou (DEC-140).
+-- Recusa: sem_vinculo, tipo_invalido, versao_invalida, adolescente_retirou (o adolescente retirou ou nunca deu),
+-- outro_responsavel_retirou (um responsável de antes retirou).
 CREATE OR REPLACE FUNCTION toada.mudar_consentimento_responsavel(p_resp uuid, p_vinculo uuid, p_tipo text, p_dado boolean, p_versao text)
 RETURNS jsonb
 LANGUAGE plpgsql
@@ -266,8 +288,8 @@ BEGIN
     IF v_tem AND v_atual.dado THEN
       RETURN toada.area_responsavel(p_resp);   -- já vale: nada a gravar
     END IF;
-    IF NOT ((v_tem AND v_atual.por = 'responsavel') OR (NOT v_tem AND p_tipo = 'fotos')) THEN
-      RETURN jsonb_build_object('ok', false, 'motivo', 'adolescente_retirou');
+    IF NOT toada.responsavel_pode_dar(p_resp, v_v.adolescente_id, p_tipo) THEN
+      RETURN jsonb_build_object('ok', false, 'motivo', CASE WHEN v_tem AND v_atual.por = 'responsavel' THEN 'outro_responsavel_retirou' ELSE 'adolescente_retirou' END);
     END IF;
   ELSE
     IF NOT v_tem OR NOT v_atual.dado THEN
@@ -348,6 +370,10 @@ BEGIN
   IF NOT FOUND THEN RETURN jsonb_build_object('ok', false, 'motivo', 'codigo_invalido'); END IF;
   UPDATE toada.exclusoes SET desfeita_em = now(), hash_desfazer = NULL, hash_desfazer_novo = NULL, hash_reenvio = NULL, reenvio_vale_ate = NULL
    WHERE id = v_e.id;
+  -- As sessões abertas durante a exclusão (a entrada pelo código, só para baixar os dados) acabam aqui: a conta volta,
+  -- e a pessoa entra de novo pelo código, como antes (DEC-141, DEC-143).
+  UPDATE toada.sessoes SET encerrada_em = now()
+   WHERE pessoa_id = v_e.pessoa_id AND criada_em > v_e.pedida_em AND encerrada_em IS NULL;
   -- De 14 a 17, se o vínculo com o responsável acabou durante os 7 dias, a conta volta aguardando o responsável.
   UPDATE toada.pessoas p
      SET estado = CASE WHEN coalesce(v_e.estado_antes, 'ativa') = 'ativa' AND toada.faixa_etaria(p.data_nascimento) = '14-17'
@@ -487,19 +513,22 @@ END
 $fn$;
 COMMENT ON FUNCTION toada.reenviar_desfazer(text) IS 'Workflow 14: "Mandar o e-mail de novo", com o vale da entrada; gera o código novo do "Desfazer" para quem pediu a exclusão (DEC-141, DEC-142). Só vale depois que o e-mail sai.';
 
--- O e-mail novo saiu: o código novo troca o anterior (só o último vale, DEC-141).
-CREATE OR REPLACE FUNCTION toada.trocar_desfazer(p_exclusao uuid)
+-- O e-mail novo saiu: o código dele troca o anterior (só o último vale, DEC-141). Só se o código ainda for o que está
+-- esperando: com dois pedidos quase juntos, cada e-mail troca só o próprio código, e vale o do último que saiu.
+DROP FUNCTION IF EXISTS toada.trocar_desfazer(uuid);
+CREATE OR REPLACE FUNCTION toada.trocar_desfazer(p_exclusao uuid, p_codigo text)
 RETURNS boolean
 LANGUAGE plpgsql
 SET search_path = toada, public
 AS $fn$
 BEGIN
   UPDATE toada.exclusoes SET hash_desfazer = hash_desfazer_novo, hash_desfazer_novo = NULL
-   WHERE id = p_exclusao AND hash_desfazer_novo IS NOT NULL AND desfeita_em IS NULL AND apagada_em IS NULL;
+   WHERE id = p_exclusao AND p_codigo ~ '^[0-9a-f]{64}$' AND hash_desfazer_novo = toada.hash_hex(p_codigo)
+     AND desfeita_em IS NULL AND apagada_em IS NULL;
   RETURN FOUND;
 END
 $fn$;
-COMMENT ON FUNCTION toada.trocar_desfazer(uuid) IS 'Workflow 14: com o e-mail novo enviado, o código novo do "Desfazer" passa a ser o único que vale (DEC-141).';
+COMMENT ON FUNCTION toada.trocar_desfazer(uuid, text) IS 'Workflow 14: com o e-mail novo enviado, o código dele passa a ser o único que vale, se ainda for o que está esperando (DEC-141).';
 
 -- O 13 nos 7 dias da exclusão pedida pelo responsável (DEC-140; LGPD, art. 18): o porteiro recusa a conta bloqueada,
 -- e só aqui uma sessão dela volta a ser a pessoa, e só para baixar os dados. Fora disso, vazio.
@@ -511,7 +540,8 @@ AS $fn$
   SELECT s.pessoa_id
     FROM toada.sessoes s JOIN toada.pessoas p ON p.id = s.pessoa_id
    WHERE p_token ~ '^[A-Za-z0-9_-]{43,128}$' AND s.hash_token = toada.hash_hex(p_token)
-     AND s.encerrada_em IS NULL AND s.vale_ate > now() AND p.estado = 'excluindo'
+     AND s.encerrada_em IS NULL AND s.vale_ate > now() AND coalesce(s.ultimo_uso_em, s.criada_em) > now() - interval '90 days'
+     AND p.estado = 'excluindo'
      AND EXISTS (SELECT 1 FROM toada.exclusoes e WHERE e.pessoa_id = p.id AND e.pedida_por = 'responsavel'
                   AND e.desfeita_em IS NULL AND e.apagada_em IS NULL AND e.apagar_em > now());
 $fn$;
@@ -557,20 +587,23 @@ COMMENT ON FUNCTION toada.meus_dados(uuid) IS 'Workflow 13: tudo o que o Toada g
 -- ---------------------------------------------------------------------------------------------------------------
 -- 8. Os e-mails dos 90 dias e a limpeza de todo dia (workflow 02)
 -- ---------------------------------------------------------------------------------------------------------------
--- Os e-mails que o 02 manda hoje: 30 dias antes (aos 60) e 7 dias antes (aos 83). Devolve uma linha por e-mail, com o
--- dia em que a conta será apagada. Depois que o e-mail sai, o 02 marca (toada.aviso_sem_responsavel_saiu).
+-- Os e-mails que o 02 manda hoje: 30 dias antes (aos 60) e 7 dias antes (aos 83). O de 30 sai sempre primeiro, e o de 7
+-- só 23 dias depois dele: quando o de 30 sai atrasado (a conta já tinha mais de 60 dias, como no primeiro dia do 011),
+-- a data dos dois é a mesma. Devolve uma linha por e-mail, com o dia em que a conta será apagada. Depois que o e-mail
+-- sai, o 02 marca (toada.aviso_sem_responsavel_saiu).
 CREATE OR REPLACE FUNCTION toada.avisos_sem_responsavel()
 RETURNS TABLE (pessoa_id uuid, email text, dias smallint, apagar_em timestamptz)
 LANGUAGE sql STABLE
 SET search_path = toada, public
 AS $fn$
   SELECT p.id, p.email,
-         CASE WHEN p.aguardando_desde <= now() - interval '83 days' THEN 7 ELSE 30 END::smallint,
+         CASE WHEN p.aviso_sem_responsavel = 30 THEN 7 ELSE 30 END::smallint,
          greatest(p.aguardando_desde + interval '90 days',
-                  CASE WHEN p.aguardando_desde <= now() - interval '83 days' THEN now() + interval '7 days' ELSE now() + interval '30 days' END)
+                  CASE WHEN p.aviso_sem_responsavel = 30 THEN now() + interval '7 days' ELSE now() + interval '30 days' END)
     FROM toada.pessoas p
    WHERE p.estado = 'aguardando_responsavel' AND toada.faixa_etaria(p.data_nascimento) = '14-17'
-     AND ((p.aguardando_desde <= now() - interval '83 days' AND p.aviso_sem_responsavel IS DISTINCT FROM 7)
+     AND ((p.aviso_sem_responsavel = 30 AND p.aguardando_desde <= now() - interval '83 days'
+           AND p.aviso_sem_responsavel_em <= now() - interval '23 days')
        OR (p.aguardando_desde <= now() - interval '60 days' AND p.aviso_sem_responsavel IS NULL))
    ORDER BY p.aguardando_desde
    LIMIT 500;
@@ -650,9 +683,14 @@ BEGIN
                 AND p.aviso_sem_responsavel = 7 AND p.aviso_sem_responsavel_em <= now() - interval '7 days'
               ORDER BY p.aguardando_desde LIMIT 500
   LOOP
-    DELETE FROM toada.pessoas WHERE id = v_e.id;
-    INSERT INTO toada.exclusoes (pessoa_id, pedida_por, apagar_em, apagada_em) VALUES (v_e.id, 'sem_responsavel', now(), now());
-    v_90 := v_90 + 1;
+    -- Confere de novo na hora de apagar: um responsável que confirmou agora mesmo salva a conta.
+    DELETE FROM toada.pessoas
+     WHERE id = v_e.id AND estado = 'aguardando_responsavel' AND aguardando_desde <= now() - interval '90 days'
+       AND aviso_sem_responsavel = 7 AND aviso_sem_responsavel_em <= now() - interval '7 days';
+    IF FOUND THEN
+      INSERT INTO toada.exclusoes (pessoa_id, pedida_por, apagar_em, apagada_em) VALUES (v_e.id, 'sem_responsavel', now(), now());
+      v_90 := v_90 + 1;
+    END IF;
   END LOOP;
 
   -- O responsável que ficou sem vínculo vivo há mais de 1 dia (o adolescente saiu, fez 18, recusou ou ele encerrou):
@@ -678,6 +716,6 @@ COMMENT ON FUNCTION toada.limpeza_diaria() IS 'Workflow 02: a limpeza diária. C
 REVOKE ALL ON FUNCTION toada.relogio_sem_responsavel(), toada.registrar_tempo_uso(uuid, jsonb), toada.meu_responsavel(uuid), toada.ajustes_vinculo(jsonb),
   toada.area_responsavel(uuid), toada.vinculo_do_responsavel(uuid, uuid), toada.salvar_ajustes_responsavel(uuid, uuid, jsonb),
   toada.mudar_consentimento_responsavel(uuid, uuid, text, boolean, text), toada.encerrar_vinculo(uuid, uuid), toada.pedir_exclusao_responsavel(uuid, uuid),
-  toada.desfazer_exclusao(text), toada.exclusao_apagada(), toada.entrar(text, text, jsonb), toada.reenviar_desfazer(text), toada.trocar_desfazer(uuid),
+  toada.desfazer_exclusao(text), toada.exclusao_apagada(), toada.entrar(text, text, jsonb), toada.reenviar_desfazer(text), toada.trocar_desfazer(uuid, text),
   toada.sessao_para_baixar(text), toada.meus_dados(uuid), toada.avisos_sem_responsavel(), toada.aviso_sem_responsavel_saiu(uuid, smallint),
   toada.limpeza_diaria() FROM PUBLIC;

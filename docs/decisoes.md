@@ -3,7 +3,7 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-142**.
+Próximo número livre: **DEC-144**.
 
 ## DEC-143 — R3 a R5 no servidor: os ajustes, o tempo de uso, encerrar, excluir e os 90 dias
 
@@ -15,9 +15,12 @@ Próximo número livre: **DEC-142**.
   Sem mexer, valem a conversa ligada, até 1 aviso por dia (o máximo de 14 a 17) e nenhum limite. O adolescente vê os
   três em V12 (o 15 devolve com o estado do vínculo), e o app compara o limite com os minutos dele (DEC-142).
 - **As permissões (R3):** o responsável retira as fotos, os avisos e os dados de saúde, e o registro fica "por
-  responsável" com quem retirou; dá de novo só o que ele retirou ou as fotos que ficaram em aberto na confirmação. Os
-  avisos que o adolescente nunca deu também ficam com ele (DEC-140). O aviso ao adolescente de que o responsável
-  retirou a saúde é a própria tela dele (V10 mostra "por responsável", no 11b); os avisos no aparelho chegam com o 50.
+  responsável" com quem retirou; dá de novo só o que ele mesmo retirou (nunca o que o adolescente ou outro responsável
+  retirou) ou as fotos que ficaram em aberto na confirmação. Os avisos que o adolescente nunca deu também ficam com ele
+  (DEC-140). R3 recebe a lista do que este responsável pode dar de novo. Na confirmação de um responsável novo, a
+  autorização dos dados de saúde, que é obrigatória (DEC-091), volta a valer mesmo que o adolescente a tenha retirado
+  antes: o choque com a DEC-140 é a Q-199, e até a resposta fica assim. Como o adolescente fica sabendo que o
+  responsável retirou a saúde é a Q-200; até a resposta, é a própria tela dele (V10 mostra "por responsável", no 11b).
 - **O tempo de uso (R4):** o app manda pela fila o total de minutos de cada dia; o servidor guarda só de 14 a 17, só
   os últimos 7 dias, e fica o maior total que chegou para o dia (a fila pode mandar o mesmo dia mais de uma vez). R4
   recebe a semana, com zero nos dias sem uso. A resposta do envio traz o limite diário do responsável: é por ela que o
@@ -26,18 +29,21 @@ Próximo número livre: **DEC-142**.
 - **Encerrar (R5):** o vínculo fica encerrado e a conta volta a esperar um responsável; um e-mail avisa o adolescente
   na hora (se não sai, o vínculo fica encerrado e a falha vai para a área do administrador).
 - **Os 90 dias:** a conta guarda desde quando espera um responsável (a conta nova desde a criação; a do vínculo
-  encerrado desde o encerrar; a que volta pelo "Desfazer" continua com a data de antes). A limpeza diária (workflow
-  02) manda o e-mail de 30 dias antes (aos 60) e o de 7 dias antes (aos 83), e só apaga 7 dias depois do segundo
-  e-mail: o e-mail que atrasou empurra o dia. A conta apagada fica registrada em `exclusoes`, com quem pediu
-  "sem_responsavel".
+  encerrado desde o encerrar; a que volta pelo "Desfazer" continua com a data de antes, o que também está na Q-200). A
+  limpeza diária (workflow 02) manda o e-mail de 30 dias antes (aos 60) e o de 7 dias antes (aos 83, e nunca antes de
+  23 dias depois do de 30), e só apaga 7 dias depois do segundo e-mail: o e-mail que atrasou empurra o dia, e os dois
+  dizem a mesma data. Na hora de apagar, a limpeza confere de novo: a conta que um responsável confirmou no mesmo
+  instante fica. A conta apagada fica registrada em `exclusoes`, com quem pediu "sem_responsavel". Os e-mails saem um
+  por vez, e o workflow 02 não guarda execução (nem a que falha), porque lê os e-mails dos adolescentes.
 - **Excluir pelo responsável (R5):** a mesma exclusão do workflow 14, pelo 15: o e-mail com o "Desfazer" vai ao
   responsável (sem ele, o pedido volta atrás), e outro avisa o adolescente, sem o link do "Desfazer". As sessões do
   adolescente não terminam: o porteiro já recusa a conta bloqueada, e só o 13 a aceita, nos 7 dias, para baixar os
   dados.
 - **"Mandar o e-mail de novo" (DEC-141, DEC-142):** com o código certo, a entrada (workflow 10) dá à conta sendo
   excluída um vale de uso único de 10 minutos e, quando foi o responsável que pediu, uma sessão que só serve para
-  baixar os dados. O 14 troca o vale por um código novo do "Desfazer", que vai para quem pediu; o código novo só passa
-  a valer quando o e-mail sai, e então o anterior deixa de valer. A resposta diz para quem foi, com o e-mail escondido.
+  baixar os dados (e que termina no "Desfazer"). O 14 troca o vale por um código novo do "Desfazer", que vai para quem
+  pediu; o código novo só passa a valer quando o e-mail dele sai, e então o anterior deixa de valer (com dois pedidos
+  quase juntos, vale o do último e-mail que saiu). A resposta diz para quem foi, com o e-mail escondido.
 - **Os textos dos e-mails novos** estão no `design/voz.md` (6.9).
 
 ## DEC-142 — O limite diário que passa e o e-mail novo do "Desfazer" pedido pelo responsável

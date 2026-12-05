@@ -10,7 +10,7 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-199**. (A Q-129 ficou sem uso.)
+Próximo número livre: **Q-201**. (A Q-129 ficou sem uso.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
@@ -20,8 +20,19 @@ Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas qu
   responsável vê só a semana (R4), e o servidor guarda o total de cada dia até a conta ser apagada, porque nenhum
   documento diz outro prazo. Sugestão: guardar só os últimos 14 dias (a semana de R4 e a anterior), e a limpeza diária
   apaga o resto; o "Baixar meus dados" leva o que estiver guardado.
+- **Q-199** O responsável novo e a saúde que o adolescente retirou (DEC-091, DEC-140, DEC-143). Na confirmação, a
+  autorização dos dados de saúde é obrigatória (DEC-091) e volta a valer. Mas, se o adolescente retirou a saúde em V10
+  e depois um responsável novo confirma (o anterior encerrou o vínculo), a saúde volta sem o adolescente fazer nada, e
+  a DEC-140 diz que o responsável nunca dá de novo o que o adolescente retirou. Hoje fica como a DEC-091. Sugestão: a
+  confirmação grava a autorização do responsável, mas, se a última palavra do adolescente foi retirar, a saúde continua
+  desligada até ele dar de novo em V10 (o responsável vê em R3 "Desligada por ele").
+- **Q-200** Duas leituras que o PR 11a fez sem decisão (DEC-143). (1) Como o adolescente fica sabendo que o
+  responsável retirou a saúde (a DEC-140 diz que ele "é avisado"): hoje, só pela própria tela (V10 mostra "Retirada
+  pelo responsável"); os avisos no aparelho chegam com o workflow 50. (2) A conta que volta pelo "Desfazer" continua
+  com a data de antes para os 90 dias sem responsável. Sugestão: as duas como estão; quando o 50 existir, um aviso no
+  aparelho também.
 
-**Fora a Q-198, nenhuma questão de produto em aberto.** As Q-196 e Q-197 viraram a DEC-142, e as Q-189 a Q-195, as DEC-140 e
+**Fora as Q-198 a Q-200, nenhuma questão de produto em aberto.** As Q-196 e Q-197 viraram a DEC-142, e as Q-189 a Q-195, as DEC-140 e
 DEC-141 (05/12/2026). As da trilha de design viraram decisões: a Q-186, a DEC-112 (substituída
 pela DEC-115); a Q-187 (as ações rápidas do Hoje), a DEC-113; a Q-188 (a tela acesa no treino), a DEC-114. A Q-184 (o e-mail
 dos códigos) virou a DEC-111. A última da Fase 2, a Q-174, virou a DEC-089; as do banco no Supabase (Q-175 a Q-179 e

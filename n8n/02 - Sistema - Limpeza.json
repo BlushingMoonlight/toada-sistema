@@ -120,6 +120,12 @@
               "fullResponse": true,
               "neverError": true
             }
+          },
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 600
+            }
           }
         }
       },
@@ -325,6 +331,7 @@
     "errorWorkflow": "gChPluWxeIJwqLg4",
     "timezone": "America/Sao_Paulo",
     "executionOrder": "v1",
-    "availableInMCP": false
+    "availableInMCP": false,
+    "saveDataErrorExecution": "none"
   }
 }
