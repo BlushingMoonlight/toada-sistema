@@ -7,6 +7,7 @@ on:
     paths:
       - 'conhecimento/**'
       - 'scripts/verificar_conhecimento.mjs'
+      - 'scripts/publicar_conhecimento.mjs'
   workflow_dispatch:
 
 permissions:
@@ -21,3 +22,5 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/verificar_conhecimento.mjs
+      # Monta os pedidos que o Merge manda ao 04 (sem mandar): pega um protocolo que o 04 não conseguiria gravar.
+      - run: node scripts/publicar_conhecimento.mjs --mostrar

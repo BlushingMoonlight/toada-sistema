@@ -3,7 +3,32 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-124**.
+Próximo número livre: **DEC-125**.
+
+## DEC-124 — O 04 publica a base técnica; só o aprovado vale, e versão aprovada não muda
+
+05/12/2026. O PR 2 da entrega 1 (DEC-123) fecha o item 1 do plano: o workflow 04 e o `sql/003_base_tecnica.sql`.
+
+- **Tudo vai ao banco, com o estado; só o aprovado vale.** O rascunho e o "em revisão" ficam guardados para a área do
+  administrador (76, 78). O motor e a busca da Dani leem só as vistas `protocolos_vigentes` (a versão aprovada mais nova
+  de cada protocolo que está na pasta) e `exercicios_vigentes` (o catálogo dessa versão). Enquanto tudo está em
+  rascunho (Q-155), as duas ficam vazias, e o motor usa as fórmulas de `motor.md` (DEC-051).
+- **Versão aprovada não muda.** Se o arquivo de uma versão aprovada chega diferente, o banco recusa e a Action fica
+  vermelha: para mudar, sobe a versão no cabeçalho. A versão em rascunho é regravada.
+- **Tudo a cada publicação, e o que saiu fica retirado.** A Action manda todos os arquivos (o que não mudou o banco
+  reconhece pelo resumo, SHA-256, e não regrava) e, no fim, a lista dos ids da pasta: o que saiu fica marcado como
+  retirado e deixa de valer, sem apagar. A lista vazia é recusada. Assim, uma publicação que falhou se acerta na
+  próxima, como os workflows (DEC-108).
+- **A mesma porta do 00.** O 04 aceita o pedido só com o token de publicação e a prova do GitHub de que vem da Action
+  na `main`, com o mesmo código de conferência do 00 e outro destino na prova (`toada-publicar-conhecimento`), para que
+  a prova de um não sirva ao outro. O `conferir_n8n.mjs` cobra que os dois códigos sejam iguais.
+- **Os trechos da busca** são as seções `## ` de cada protocolo (até 8000 letras; seção maior vira mais de um trecho),
+  com o índice de busca em português.
+
+Aplicada em `sql/003_base_tecnica.sql`, `n8n/04 - Sistema - Publicar conhecimento.json`,
+`scripts/publicar_conhecimento.mjs`, `scripts/n8n_00.mjs`, `scripts/conferir_n8n.mjs`, nas Actions "Publicar no banco e
+no n8n" e "Verificar conhecimento", em `fluxo/arquitetura.md`, `fluxo/funcionalidades.md`, `fase3/plano.md`,
+`n8n/LEIA-ME.md`, `sql/LEIA-ME.md` e `scripts/LEIA-ME.md`.
 
 ## DEC-123 — A entrega 1 em 28 PRs; as tarefas do Jean na saas-standards#2
 

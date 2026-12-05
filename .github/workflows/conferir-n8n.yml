@@ -12,6 +12,7 @@ on:
       - 'scripts/aplicar_sql.mjs'
       - 'scripts/n8n_api.mjs'
       - 'scripts/n8n_00.mjs'
+      - 'scripts/publicar_conhecimento.mjs'
       - 'scripts/backup_n8n.mjs'
       - 'scripts/conferir_publicacao.mjs'
       - '.github/workflows/publicar.yml'

@@ -7,7 +7,8 @@
 //   com ou sem o GENERIC_TIMEZONE do n8n); nunca "Available in MCP"; o 01 como workflow de erro (menos no próprio 01); nenhum
 //   nó com cara de segredo (token, senha ou chave escritos no arquivo); toda credencial com nome; nenhum nó Postgres
 //   com a consulta vinda de expressão (o n8n troca a expressão com String.replace e estraga o SQL; os valores vão nos
-//   parâmetros, DEC-107); o "Criar o aplicador" do 00 com o mesmo texto do sql/001_sistema.sql.
+//   parâmetros, DEC-107); o "Criar o aplicador" do 00 com o mesmo texto do sql/001_sistema.sql; o "Conferir origem"
+//   do 04 igual ao do 00, menos o destino da prova e o comentário do começo (DEC-123).
 //   sql/: o nome NNN_assunto.sql, sem número repetido nem pulado; o cabeçalho (o que é, quem usa, pode rodar de novo);
 //   os dois SET LOCAL do começo; nenhum BEGIN/COMMIT; nenhum $1, $2... (o arquivo roda pelo EXECUTE da toada.aplicar_sql,
 //   sem parâmetros).
@@ -44,6 +45,19 @@ for (const f of fs.existsSync('n8n') ? fs.readdirSync('n8n').filter(x => x.endsW
     }
     const txt = JSON.stringify(n.parameters || {});
     if (/(sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}|password["']?\s*[:=]\s*["'][^"']{6,})/i.test(txt)) erro(f, `o nó "${n.name}" parece ter um segredo escrito`);
+  }
+}
+
+// O 04 confere a origem do pedido como o 00: o mesmo código, só com outro destino na prova (DEC-123).
+{
+  const ler = f => { try { return JSON.parse(fs.readFileSync(path.join('n8n', f), 'utf8')); } catch (e) { return null; } };
+  const w00 = ler('00 - Sistema - Aplicar SQL (GitHub).json'), w04 = ler('04 - Sistema - Publicar conhecimento.json');
+  const codigo = w => { const n = w && (w.nodes || []).find(x => x.name === 'Conferir origem'); return n ? String(n.parameters?.jsCode || '') : null; };
+  const sem = (c, destino) => c && c.slice(c.indexOf('const REPO =')).replace(`const DESTINO = '${destino}';`, 'const DESTINO = X;');
+  if (w00 && w04) {
+    const a = sem(codigo(w00), 'toada-aplicar-sql'), b = sem(codigo(w04), 'toada-publicar-conhecimento');
+    if (!a || !b || !a.includes('const DESTINO = X;') || !b.includes('const DESTINO = X;') || a !== b)
+      erro('04 - Sistema - Publicar conhecimento.json', 'o "Conferir origem" precisa ser o do 00, só com o destino toada-publicar-conhecimento');
   }
 }
 
