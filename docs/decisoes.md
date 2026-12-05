@@ -121,7 +121,7 @@ passa a decidido, e os PRs 11a e 11b seguem por ele.
   o motor, a Dani, a comida, o treino e a evolução; ficam ver, baixar e apagar); o adolescente é avisado; só o
   responsável dá de novo.
 - **O tempo de uso (Q-192):** o app soma os minutos com a tela aberta e manda só o total do dia, com a fila
-  (substituído pela DEC-143: direto, sem a fila) (`tempo_uso`, dado novo em `fluxo/dados.md`); R4 mostra a semana; o responsável pode pôr um limite diário opcional
+  (substituída em parte pela DEC-143: direto, sem a fila) (`tempo_uso`, dado novo em `fluxo/dados.md`); R4 mostra a semana; o responsável pode pôr um limite diário opcional
   (`limite_minutos_dia`), que o adolescente sabe que existe (o lugar em que ele vê, V12, é encaixe, não resposta). É o
   "muda" da DEC-035. O que acontece quando o limite passa: o app avisa e não fecha nada (Q-196, DEC-142). **A Política precisa citar o `tempo_uso` antes
   do primeiro usuário.**
