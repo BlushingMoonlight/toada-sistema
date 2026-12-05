@@ -179,8 +179,9 @@ O começo é o mesmo, com estas diferenças:
   responsável (código no e-mail) e confirma o vínculo e os consentimentos. A confirmação dele também serve de
   conferência da idade; o método para adultos com sinais de ser mais novos é a tarefa Q-064 (tarefa jurídica do Jean,
   DEC-036).
-- **Até o responsável confirmar ("aguardando o responsável"):** a conta existe, mas só com o e-mail, a faixa etária e o
-  e-mail do responsável no servidor. O app funciona com o que é calculado no aparelho (metas, modelo de treino,
+- **Até o responsável confirmar ("aguardando o responsável"):** a conta existe, mas só com o e-mail, a data de nascimento (de
+  onde sai a faixa etária e o dia dos 18) e o e-mail do responsável no servidor; o nome sobe quando ele confirma
+  (DEC-126). O app funciona com o que é calculado no aparelho (metas, modelo de treino,
   registros guardados no aparelho); a conversa com a IA, as fotos e os avisos ficam fechados. Quando ele confirma, os
   registros sobem e tudo abre, já com a configuração mais protetiva. Sem confirmação em 7 dias, o app lembra o
   adolescente uma vez e oferece reenviar o convite; os registros continuam só no aparelho.

@@ -4,7 +4,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Entrar (o app)\n\nTrês webhooks do app (entrada.md, passos 15 e 16, e \"Já tenho conta\"):\n\n1. **POST /entrar/codigo** { email }: a **toada.pedir_codigo** confere o e-mail e os limites (até 5 códigos por hora; 5 erros somados bloqueiam 15 minutos) e gera o código, que vai só no e-mail, pelo **Resend** (credencial **Resend (Toada)**, DEC-111). O app nunca recebe o código.\n2. **POST /entrar/confirmar** { email, codigo, data_nascimento, nome, aparelho }: a **toada.entrar** confere o código e devolve a sessão (o token vai uma vez só ao app; o banco guarda o SHA-256). Conta nova, no fim do começo, precisa da data de nascimento.\n3. **POST /sair** (token no cabeçalho Authorization) { todas }: a **toada.sair** encerra a sessão ou todas.\n\nSó aceita chamada do app (CORS: o endereço do GitHub Pages). As execuções que dão certo não ficam guardadas: o código e o token não ficam no n8n (DEC-125, DEC-126).",
+        "content": "## Entrar (o app)\n\nTrês webhooks do app (entrada.md, passos 15 e 16, e \"Já tenho conta\"):\n\n1. **POST /entrar/codigo** { email }: a **toada.pedir_codigo** confere o e-mail e os limites (até 5 códigos por hora; 5 erros somados bloqueiam 15 minutos) e gera o código, que vai só no e-mail, pelo **Resend** (credencial **Resend (Toada)**, DEC-111). O app nunca recebe o código.\n2. **POST /entrar/confirmar** { email, codigo, data_nascimento, nome, aparelho }: a **toada.entrar** confere o código e devolve a sessão (o token vai uma vez só ao app; o banco guarda o SHA-256). Conta nova, no fim do começo, precisa da data de nascimento.\n3. **POST /sair** (token no cabeçalho Authorization) { todas }: a **toada.sair** encerra a sessão ou todas.\n\nNo navegador, só o endereço do app (GitHub Pages) chama estes webhooks (CORS); isso não é autenticação: os limites ficam no banco. As execuções que dão certo não ficam guardadas: o código e o token não ficam no n8n (DEC-125, DEC-126).",
         "height": 520,
         "width": 560
       },
@@ -60,7 +60,7 @@
           },
           "conditions": [
             {
-              "id": "f8c4cee0-2ea9-46bf-80b2-c3acfc0d0046",
+              "id": "0377891f-8d92-47d5-9c7c-c5b01e41f403",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -120,7 +120,8 @@
         "postgres": {
           "name": "Banco do Toada"
         }
-      }
+      },
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -133,7 +134,7 @@
           },
           "conditions": [
             {
-              "id": "f8245a36-97ba-4225-95ec-5920545c0d92",
+              "id": "e7a399f2-d556-4996-8e6a-cb7f467b4bee",
               "leftValue": "={{ $json.r.ok === true }}",
               "rightValue": "",
               "operator": {
@@ -181,7 +182,13 @@
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({\n  from: 'Toada <codigo@duartecavalheiro.com>',\n  to: [ $('Conferir o pedido de código').first().json.email ],\n  subject: 'Seu código do Toada',\n  text: 'Seu código para entrar no Toada é ' + $json.r.codigo + '. Ele vale 10 minutos.\\n\\nSe não foi você que pediu, ignore este e-mail: ninguém entra sem o código.'\n}) }}",
         "options": {
-          "timeout": 15000
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
         }
       },
       "id": "0579eb83-e999-4a61-b660-ec9be96c7f0d",
@@ -201,6 +208,53 @@
     },
     {
       "parameters": {
+        "jsCode": "// 2xx: saiu. 4xx: o Resend recusou o endereço (não é falha do sistema). O resto (5xx): falha.\nconst s = Number($input.first().json.statusCode) || 0;\nreturn [{ json: { saiu: s >= 200 && s < 300, recusado: s >= 400 && s < 500 } }];\n"
+      },
+      "id": "7d4d4357-9f8d-4714-b793-930a8cbafdf8",
+      "name": "Ver a resposta do Resend",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1320,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c0785898-b898-4904-ba39-6a56e45a005e",
+              "leftValue": "={{ $json.saiu }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "f3e42a32-eada-429e-b9c5-33e1658efe88",
+      "name": "O e-mail saiu?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1540,
+        -260
+      ]
+    },
+    {
+      "parameters": {
         "respondWith": "json",
         "responseBody": "={{ JSON.stringify({ ok: true }) }}",
         "options": {}
@@ -210,9 +264,104 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        1320,
+        1760,
+        -340
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f1ea2833-df37-4dad-8921-072a19cf71fd",
+              "leftValue": "={{ $json.recusado }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "e4854d10-202d-4144-a488-4838f94c0d2e",
+      "name": "Endereço recusado?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1760,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O código que não chegou não conta no limite, e o anterior volta a valer.\nSELECT toada.desfazer_codigo($1, 'pessoa') AS n;",
+        "options": {
+          "queryReplacement": "={{ [ $('Conferir o pedido de código').first().json.email ] }}"
+        }
+      },
+      "id": "faf3df03-8088-4bcf-9db0-67ede218f6ed",
+      "name": "Desfazer o pedido (recusado)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1980,
+        -260
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'email_invalido' }) }}",
+        "options": {}
+      },
+      "id": "cb9e0e62-d405-44c5-8b93-d81503b6ebd4",
+      "name": "Responder e-mail recusado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        2200,
         -260
       ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O código que não chegou não conta no limite, e o anterior volta a valer.\nSELECT toada.desfazer_codigo($1, 'pessoa') AS n;",
+        "options": {
+          "queryReplacement": "={{ [ $('Conferir o pedido de código').first().json.email ] }}"
+        }
+      },
+      "id": "878f4fd3-4dd8-45bc-803b-554c06c77784",
+      "name": "Desfazer o pedido (falha)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1980,
+        -100
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
@@ -227,7 +376,7 @@
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.6,
       "position": [
-        1320,
+        2200,
         -100
       ],
       "credentials": {
@@ -250,8 +399,25 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        1540,
+        2420,
         -100
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'erro' }) }}",
+        "options": {
+          "responseCode": 500
+        }
+      },
+      "id": "0ad23cd3-3204-4da9-9c8b-8ea58a7a70df",
+      "name": "Responder erro do servidor",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        260
       ]
     },
     {
@@ -297,7 +463,7 @@
           },
           "conditions": [
             {
-              "id": "1f02b6b7-2e16-4a8d-a882-dd29fec13a8e",
+              "id": "81e0b738-8548-46f4-965a-1e757b8c8cc8",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -357,7 +523,8 @@
         "postgres": {
           "name": "Banco do Toada"
         }
-      }
+      },
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -426,7 +593,8 @@
         "postgres": {
           "name": "Banco do Toada"
         }
-      }
+      },
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -493,6 +661,13 @@
             "type": "main",
             "index": 0
           }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
         ]
       ]
     },
@@ -518,11 +693,80 @@
       "main": [
         [
           {
+            "node": "Ver a resposta do Resend",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Desfazer o pedido (falha)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ver a resposta do Resend": {
+      "main": [
+        [
+          {
+            "node": "O e-mail saiu?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "O e-mail saiu?": {
+      "main": [
+        [
+          {
             "node": "Responder código mandado",
             "type": "main",
             "index": 0
           }
         ],
+        [
+          {
+            "node": "Endereço recusado?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Endereço recusado?": {
+      "main": [
+        [
+          {
+            "node": "Desfazer o pedido (recusado)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Desfazer o pedido (falha)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Desfazer o pedido (recusado)": {
+      "main": [
+        [
+          {
+            "node": "Responder e-mail recusado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Desfazer o pedido (falha)": {
+      "main": [
         [
           {
             "node": "Registrar falha do e-mail",
@@ -591,6 +835,13 @@
             "type": "main",
             "index": 0
           }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
         ]
       ]
     },
@@ -621,6 +872,13 @@
         [
           {
             "node": "Responder o sair",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
             "type": "main",
             "index": 0
           }

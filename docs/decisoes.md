@@ -10,15 +10,22 @@ Próximo número livre: **DEC-127**.
 05/12/2026. O PR 4 da entrega 1 (DEC-123): o `sql/005_entrar.sql` e o workflow 10.
 
 - **Três webhooks** do app: `POST /entrar/codigo` (manda o código), `POST /entrar/confirmar` (confere e devolve a
-  sessão) e `POST /sair` (encerra a sessão ou todas, "Sair de todos os aparelhos"). Só o endereço do app no GitHub
-  Pages pode chamar (CORS).
+  sessão) e `POST /sair` (encerra a sessão ou todas, "Sair de todos os aparelhos"). No navegador, só o endereço do app
+  no GitHub Pages chama (CORS); isso não é autenticação, e os limites ficam no banco.
 - **O código só vai no e-mail.** O app nunca o recebe. Sai pelo Resend, com o remetente "Toada" no domínio da DEC-111,
   assunto "Seu código do Toada" e um texto fixo, sem dado de saúde (`voz.md`, 6.9).
 - **Os limites:** até 5 códigos por e-mail por hora ("Já mandamos muitos códigos…"); 5 erros somados em 15 minutos
-  bloqueiam o e-mail por 15 minutos ("Muitas tentativas…"); um código novo vence os anteriores.
+  bloqueiam o e-mail por até 15 minutos ("Muitas tentativas…"); 20 erros em 24 horas bloqueiam até completar o dia,
+  contra o chute lento. Vale o último código que chegou. Se o e-mail não sai, o pedido é desfeito: não conta no limite
+  e o código anterior volta a valer. O endereço que o Resend recusa recebe "Confira o e-mail" e não vira falha; o
+  limite por IP fica com o servidor, fora do banco (questão para o orquestrador, junto do Traefik).
 - **Conta nova e "Já tenho conta":** a conta nasce quando o código confere no fim do começo, com a data de nascimento;
-  abaixo de 14 nada é guardado (DEC-012), e de 14 a 17 a conta nasce esperando o responsável (DEC-035). Quem já tem
-  conta entra só com o e-mail e o código; o e-mail sem conta recebe "Não achamos uma conta com esse e-mail."
+  abaixo de 14 nada é guardado, nem os códigos do e-mail (DEC-012). De 14 a 17 a conta nasce esperando o responsável
+  (DEC-035), só com o e-mail e a data de nascimento (de onde sai a faixa e o dia dos 18); o nome sobe quando ele
+  confirma (`entrada.md`). Quem já tem conta entra só com o e-mail e o código; o e-mail sem conta recebe "Não achamos
+  uma conta com esse e-mail." O código é conferido antes de dizer se a conta existe (assim ninguém descobre quem tem
+  conta sem o código), então quem toca em "Começar" depois pede outro. Quem faz o começo com um e-mail que já tem
+  conta entra na conta antiga (`nova: false`), e o app diz isso antes de seguir.
 - **O token** são 32 bytes aleatórios em base64url, entregues uma vez ao app; o banco guarda o SHA-256 (DEC-125).
 - **Nada fica no n8n:** o 10 não guarda execução nem quando dá erro (o 01 registra só o tipo); o e-mail que não saiu vira
   falha `email_nao_saiu` na área do administrador.
@@ -27,7 +34,8 @@ Próximo número livre: **DEC-127**.
   depois).
 
 Aplicada em `sql/005_entrar.sql`, `n8n/10 - Conta - Entrar.json`, `design/voz.md` (6.5 e 6.9),
-`fluxo/arquitetura.md`, `fluxo/funcionalidades.md`, `fase3/plano.md`, `n8n/LEIA-ME.md` e `sql/LEIA-ME.md`.
+`fluxo/entrada.md`, `fluxo/arquitetura.md`, `fluxo/funcionalidades.md`, `fase3/plano.md`, `n8n/LEIA-ME.md` e
+`sql/LEIA-ME.md`.
 
 ## DEC-125 — A conta no banco: o código de entrada, a sessão e a limpeza
 

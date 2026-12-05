@@ -67,7 +67,7 @@ O n8n entra pela rede interna do Docker: o nome interno do serviço do Postgres,
 | [002_falha_webcrypto_resolvida.sql](002_falha_webcrypto_resolvida.sql) | Nenhuma tabela: marca como resolvida a falha "prova_nao_conferida:sem_webcrypto" do primeiro deploy (DEC-108) |
 | [003_base_tecnica.sql](003_base_tecnica.sql) | `protocolos`, `trechos_protocolo` (com a busca em português) e `exercicios`; as vistas `protocolos_vigentes` e `exercicios_vigentes` (só o aprovado vale) e a `publicar_conhecimento`, que o workflow 04 chama (DEC-124) |
 | [004_conta.sql](004_conta.sql) | `pessoas`, `responsaveis`, `vinculos`, `afericoes_idade`, `codigos_entrada`, `sessoes`, `consentimentos` (com a vista `consentimentos_atuais`) e `exclusoes`; a `faixa_etaria`, o porteiro que confere a sessão e a limpeza da conta (DEC-125) |
-| [005_entrar.sql](005_entrar.sql) | Nenhuma tabela: as funções do workflow 10 (`pedir_codigo`, `conferir_codigo`, `entrar`, `sair`) e os limites do código (DEC-126) |
+| [005_entrar.sql](005_entrar.sql) | Nenhuma tabela: as funções do workflow 10 (`pedir_codigo`, `desfazer_codigo`, `conferir_codigo`, `entrar`, `sair`) e os limites do código (DEC-126) |
 
 O rascunho das outras tabelas está em `docs/fluxo/arquitetura.md`. A ordem dos próximos está no `docs/fase3/plano.md`
 ("A entrega 1 em PRs", DEC-123): a próxima é a do administrador, com o workflow 75 (o `006`). A `004_conta.sql` trocou a

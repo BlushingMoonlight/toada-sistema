@@ -62,9 +62,8 @@ BEGIN
 
   -- 6 dígitos de 4 bytes aleatórios (o viés do resto da divisão é desprezível: menos de 1 em 4000).
   v_codigo := lpad((('x' || toada.aleatorio_hex(4))::bit(32)::bigint % 1000000)::text, 6, '0');
-  -- O código novo vence os anteriores do mesmo e-mail: vale só o último que chegou.
-  UPDATE toada.codigos_entrada SET vale_ate = least(vale_ate, now())
-   WHERE email = v_email AND para = p_para AND usado_em IS NULL AND vale_ate > now();
+  -- Vale só o último código que chegou (toada.conferir_codigo olha o mais novo). Se o e-mail não sair, o workflow
+  -- desfaz este pedido (toada.desfazer_codigo) e o anterior volta a valer.
   INSERT INTO toada.codigos_entrada (email, para, hash_codigo, vale_ate)
   VALUES (v_email, p_para, toada.hash_hex(v_email || ':' || v_codigo), now() + interval '10 minutes');
   RETURN jsonb_build_object('ok', true, 'codigo', v_codigo, 'vale_ate', now() + interval '10 minutes');
@@ -78,13 +77,37 @@ RETURNS integer
 LANGUAGE sql STABLE
 SET search_path = toada, public
 AS $fn$
-  SELECT CASE WHEN coalesce(sum(c.tentativas), 0) >= 5
-              THEN greatest(1, ceil(extract(epoch FROM (max(c.criado_em) FILTER (WHERE c.tentativas > 0) + interval '15 minutes' - now())) / 60)::integer)
-              ELSE 0 END
+  -- 20 erros somados em 24 horas travam até completar o dia (contra o chute lento, DEC-126).
+  SELECT CASE
+    WHEN coalesce(sum(c.tentativas) FILTER (WHERE c.criado_em > now() - interval '15 minutes'), 0) >= 5
+      THEN greatest(1, ceil(extract(epoch FROM (max(c.criado_em) FILTER (WHERE c.tentativas > 0 AND c.criado_em > now() - interval '15 minutes') + interval '15 minutes' - now())) / 60)::integer)
+    WHEN coalesce(sum(c.tentativas), 0) >= 20
+      THEN greatest(1, ceil(extract(epoch FROM (min(c.criado_em) FILTER (WHERE c.tentativas > 0) + interval '24 hours' - now())) / 60)::integer)
+    ELSE 0 END
     FROM toada.codigos_entrada c
-   WHERE c.email = p_email AND c.para = p_para AND c.criado_em > now() - interval '15 minutes';
+   WHERE c.email = p_email AND c.para = p_para AND c.criado_em > now() - interval '24 hours';
 $fn$;
-COMMENT ON FUNCTION toada.espera_bloqueio(text, text) IS 'Quantos minutos faltam do bloqueio do e-mail (0 = livre): 5 erros somados em 15 minutos bloqueiam por 15 minutos.';
+COMMENT ON FUNCTION toada.espera_bloqueio(text, text) IS 'Quantos minutos faltam do bloqueio do e-mail (0 = livre): 5 erros somados em 15 minutos bloqueiam até 15 minutos; 20 em 24 horas, até completar o dia.';
+
+-- O e-mail não saiu: apaga o pedido que acabou de ser feito (não conta no limite) e o código anterior volta a valer.
+CREATE OR REPLACE FUNCTION toada.desfazer_codigo(p_email text, p_para text)
+RETURNS integer
+LANGUAGE plpgsql
+SET search_path = toada, public
+AS $fn$
+DECLARE
+  v_n integer;
+BEGIN
+  DELETE FROM toada.codigos_entrada WHERE id = (
+    SELECT c.id FROM toada.codigos_entrada c
+     WHERE c.email = lower(trim(coalesce(p_email, ''))) AND c.para = p_para AND c.usado_em IS NULL AND c.tentativas = 0
+       AND c.criado_em > now() - interval '5 minutes'
+     ORDER BY c.criado_em DESC LIMIT 1);
+  GET DIAGNOSTICS v_n = ROW_COUNT;
+  RETURN v_n;
+END
+$fn$;
+COMMENT ON FUNCTION toada.desfazer_codigo(text, text) IS 'Workflow 10: quando o e-mail não sai, apaga o pedido de código que acabou de ser feito.';
 
 -- Confere um código: 'certo' (e marca como usado), 'errado' (soma um erro; no 5º o código vence), 'vencido' (não há
 -- código valendo) ou 'bloqueado'.
@@ -146,9 +169,15 @@ BEGIN
     END IF;
     v_faixa := toada.faixa_etaria(v_nasc);
     -- Abaixo de 14 o app não segue e não guarda nada (DEC-012).
-    IF v_faixa = 'menos_de_14' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'menos_de_14'); END IF;
+    -- O e-mail também sai: os códigos dele são apagados agora, sem esperar a limpeza.
+    IF v_faixa = 'menos_de_14' THEN
+      DELETE FROM toada.codigos_entrada WHERE email = v_email AND para = 'pessoa';
+      RETURN jsonb_build_object('ok', false, 'motivo', 'menos_de_14');
+    END IF;
+    -- De 14 a 17, até o responsável confirmar, só o e-mail e a data de nascimento (a faixa e o dia dos 18) ficam no
+    -- servidor; o nome sobe quando ele confirma (entrada.md, DEC-035, DEC-126).
     INSERT INTO toada.pessoas (email, nome, data_nascimento, estado)
-    VALUES (v_email, NULLIF(left(trim(coalesce(v_d->>'nome', '')), 60), ''), v_nasc,
+    VALUES (v_email, CASE WHEN v_faixa = '14-17' THEN NULL ELSE NULLIF(left(trim(coalesce(v_d->>'nome', '')), 60), '') END, v_nasc,
             CASE WHEN v_faixa = '14-17' THEN 'aguardando_responsavel' ELSE 'ativa' END)
     RETURNING id, estado, data_nascimento INTO v_p;
     v_nova := true;
@@ -192,5 +221,5 @@ $fn$;
 COMMENT ON FUNCTION toada.sair(text, boolean) IS 'Workflow 10: encerra a sessão do token ou todas as da mesma pessoa ("Sair de todos os aparelhos").';
 
 REVOKE ALL ON FUNCTION toada.aleatorio_hex(integer), toada.hash_hex(text), toada.pedir_codigo(text, text),
-  toada.espera_bloqueio(text, text), toada.conferir_codigo(text, text, text), toada.entrar(text, text, jsonb),
+  toada.espera_bloqueio(text, text), toada.desfazer_codigo(text, text), toada.conferir_codigo(text, text, text), toada.entrar(text, text, jsonb),
   toada.sair(text, boolean) FROM PUBLIC;
