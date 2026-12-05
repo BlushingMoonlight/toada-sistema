@@ -3,7 +3,49 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-144**.
+Próximo número livre: **DEC-145**.
+
+## DEC-144 — As telas de R3 a R5, os ajustes em V12 e o tempo de uso no app
+
+05/12/2026. O PR 11b da entrega 1, no `toada`, sobre o servidor da DEC-143. Aplica as DEC-139 a DEC-143.
+
+- **R2:** as linhas "Permissões e limites" e "Avisos e tempo de uso", cada uma com o resumo do que vale, e no fim e
+  separado "Encerrar o vínculo ou excluir a conta". Com a conta sendo excluída, R2 mostra só a data em que ela some, e
+  as telas de R3 a R5 voltam para R2.
+- **R3:** cada permissão mostra o que vale. O que este responsável não pode dar de novo fica desligado, com o porquê
+  (o servidor manda a lista, DEC-143). Retirar a saúde pede a confirmação de nível 2 antes: o primeiro "Salvar"
+  mostra o que para, e o botão vira "Retirar os dados de saúde e salvar". A conversa com a Dani é um dos ajustes.
+- **R4:** os avisos por dia (nenhum ou até 1), o silêncio das 21h às 8h (fixo), a semana do tempo de uso (o total, as
+  barras e os dias, hoje primeiro) e o limite diário em minutos (de 1 a 1440, ou vazio).
+- **R5:** encerrar é de nível 2 (o primeiro toque só pergunta); excluir é de nível 3, numa tela própria, com a palavra
+  EXCLUIR escrita, como em V11.
+- **V12:** confirmado, o adolescente vê o que o responsável ajustou: a conversa, os avisos e o limite com os minutos
+  de hoje. Só para ver: quem muda é o responsável.
+- **O tempo de uso no app (14 a 17, conta aberta, fora da área do responsável):** conta só os segundos com o app na
+  frente; guarda neste aparelho o total de cada dia por 7 dias, só do dono da sessão; manda direto ao 15 a cada 5
+  minutos e ao sair do app (não pela fila: sem internet, o total fica no aparelho e vai na próxima vez, e o servidor
+  fica com o maior). A resposta traz o limite; passado o limite, um recado uma vez por dia, em qualquer tela: "O tempo
+  combinado com o seu responsável acabou por hoje. O app continua aberto." "Entendi" só fecha o recado (DEC-142). A
+  conta que pede a exclusão apaga o tempo deste aparelho junto com a fila.
+- **A conta sendo excluída, na entrada pelo código (DEC-141, DEC-142):** com o código certo, a tela diz que a conta
+  está sendo excluída e oferece "Mandar o e-mail de novo" (para quem pediu, com o e-mail escondido na resposta) e,
+  quando foi o responsável que pediu, "Baixar meus dados" nos 7 dias. O vale e a sessão só para baixar valem só nesta
+  tela: nada fica guardado no aparelho.
+- **V10:** a permissão retirada pelo responsável diz "Retirada pelo responsável" e a data. Nenhuma tela promete quem
+  liga de novo o que foi desligado por outra pessoa: o que outro responsável retirou hoje fica desligado para sempre
+  (nem o adolescente nem o responsável novo dão de novo), e isso é a Q-203. R3 diz só quem desligou.
+- **Sem vínculo, o app para de contar:** se o workflow 15 responde que não há vínculo confirmado (o responsável
+  encerrou em outro aparelho), o app apaga o tempo guardado neste aparelho, a sessão volta a esperar um responsável e
+  a contagem para. O tempo sai do aparelho também no "Sair" e quando a sessão acaba.
+- **Vários aparelhos:** cada aparelho soma o seu tempo e manda o total do dia; o servidor fica com o maior, não com a
+  soma. Quem usa o Toada em dois aparelhos no mesmo dia aparece em R4 com menos do que usou, e o limite passa mais
+  tarde. Fica assim até a Q-204.
+- **O "Mandar o e-mail de novo" que não sai:** o pedido é de uso único; fora o "sem internet", o botão sai, o e-mail
+  anterior continua valendo e, para tentar de novo, a pessoa pede outro código.
+- **A conversa desligada pelo responsável** vale quando a conversa com a Dani existir (o workflow 20): o ajuste já
+  fica guardado e aparece em V12.
+- Os textos estão no `design/voz.md` (6.2, 6.5 e 6.8); as capturas, em `design/capturas/` (`r2-ajustes` a
+  `codigo-excluindo`).
 
 ## DEC-143 — R3 a R5 no servidor: os ajustes, o tempo de uso, encerrar, excluir e os 90 dias
 
@@ -21,7 +63,7 @@ Próximo número livre: **DEC-144**.
   autorização dos dados de saúde, que é obrigatória (DEC-091), volta a valer mesmo que o adolescente a tenha retirado
   antes: o choque com a DEC-140 é a Q-199, e até a resposta fica assim. Como o adolescente fica sabendo que o
   responsável retirou a saúde é a Q-200; até a resposta, é a própria tela dele (V10 mostra "por responsável", no 11b).
-- **O tempo de uso (R4):** o app manda direto, sem a fila, o total de minutos de cada dia; o servidor guarda só de 14
+- **O tempo de uso (R4):** o app manda direto, sem a fila, o total de minutos de cada dia (como, na DEC-144); o servidor guarda só de 14
   a 17, só com o vínculo confirmado (sem ele, a resposta diz que não há vínculo e o app para de contar), só os
   últimos 7 dias, e fica o maior total que chegou para o dia (o app manda o mesmo dia mais de uma vez). R4
   recebe a semana, com zero nos dias sem uso. A resposta do envio traz o limite diário do responsável: é por ela que o

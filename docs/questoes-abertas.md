@@ -10,7 +10,7 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-201**. (A Q-129 ficou sem uso.)
+Próximo número livre: **Q-205**. (A Q-129 ficou sem uso.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
@@ -31,8 +31,25 @@ Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas qu
   pelo responsável"); os avisos no aparelho chegam com o workflow 50. (2) A conta que volta pelo "Desfazer" continua
   com a data de antes para os 90 dias sem responsável. Sugestão: as duas como estão; quando o 50 existir, um aviso no
   aparelho também.
+- **Q-201** Onde fica o e-mail do administrador (`fluxo/administrador.md`, "Entrada e segurança"). O desenho diz
+  "gravado no banco; trocar o e-mail é só por SQL num PR", mas os repositórios estão públicos (desde 05/12/2026) e o
+  e-mail do Jean não pode ir para um SQL. Sugestão: um segredo `ADMIN_EMAIL` no GitHub do `toada-sistema`, que a
+  Action "Publicar no banco e no n8n" manda ao workflow 00 para gravar no banco; trocar o e-mail é trocar o segredo e
+  rodar a Action. Nada do e-mail fica no repositório nem nos logs.
+- **Q-202** Como o Jean cria a primeira senha do administrador (a entrada pede e-mail, senha e código, mas nenhum
+  fluxo diz de onde vem a senha). Sugestão, como na Central da RXSync: sem senha gravada, o primeiro acesso manda um
+  código ao e-mail do administrador e, com ele, pede a senha nova (no mínimo 12 caracteres); depois disso, a entrada
+  normal. Esqueceu a senha: o mesmo caminho, pelo "Esqueci a senha", com o código no e-mail e o registro.
+- **Q-203** Quem liga de novo uma permissão (fotos, saúde) que um responsável retirou depois que o vínculo dele
+  acabou (DEC-143, DEC-144). Hoje ninguém: o adolescente não dá de novo o que o responsável retirou (DEC-035), e o
+  responsável novo só dá de novo o que ele mesmo retirou. Sugestão: o responsável novo pode dar de novo o que outro
+  responsável retirou (ele assume a palavra do responsável); o que o adolescente retirou continua só com o
+  adolescente.
+- **Q-204** O tempo de uso em mais de um aparelho no mesmo dia (DEC-144). Hoje o servidor fica com o maior total que
+  chegou para o dia, então dois aparelhos não somam. Sugestão: cada aparelho manda o seu total com um código do
+  aparelho (sem nada que o identifique fora do Toada), o servidor guarda por aparelho e R4 e o limite usam a soma.
 
-**Fora as Q-198 a Q-200, nenhuma questão de produto em aberto.** As Q-196 e Q-197 viraram a DEC-142, e as Q-189 a Q-195, as DEC-140 e
+**Fora as Q-198 a Q-204, nenhuma questão de produto em aberto.** As Q-196 e Q-197 viraram a DEC-142, e as Q-189 a Q-195, as DEC-140 e
 DEC-141 (05/12/2026). As da trilha de design viraram decisões: a Q-186, a DEC-112 (substituída
 pela DEC-115); a Q-187 (as ações rápidas do Hoje), a DEC-113; a Q-188 (a tela acesa no treino), a DEC-114. A Q-184 (o e-mail
 dos códigos) virou a DEC-111. A última da Fase 2, a Q-174, virou a DEC-089; as do banco no Supabase (Q-175 a Q-179 e

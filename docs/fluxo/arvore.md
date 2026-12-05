@@ -691,8 +691,8 @@ O responsável entra pelo convite (código no e-mail) e vê só o que é dele.
 #### Encerrar o vínculo ou excluir a conta (R5) — 2 toques, no fim e separado (DEC-139, DEC-140)
 
 - **Para que serve:** o responsável deixar de acompanhar, ou pedir que a conta do adolescente seja apagada.
-- **Ação principal:** "Encerrar o vínculo" (nível 2: diz o que acontece antes de encerrar). No protótipo, R5 já diz o
-  que acontece e encerra direto; a confirmação de nível 2 é um passo a mais, que entra com as telas (PR 11b).
+- **Ação principal:** "Encerrar o vínculo" (nível 2: diz o que acontece antes de encerrar, e o primeiro toque só
+  pergunta; DEC-144).
   - O vínculo fica encerrado e a conta volta a esperar um responsável, com as mesmas travas de antes da confirmação: a
     conversa, as fotos e os avisos fecham; o resto funciona (DEC-125, DEC-035). O adolescente pode convidar outro
     responsável em V12.
