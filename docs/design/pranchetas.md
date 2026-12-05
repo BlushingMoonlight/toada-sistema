@@ -1,7 +1,7 @@
 # As pranchetas do Toada
 
 Para o Jean e as sessões que desenham. Escrito em 02/12/2026 (DEC-115), pelo ADR 0004 do `saas-standards` ("Design:
-fluxo → pesquisa → HTML → código"), e depois pelas DEC-116 a DEC-120 (o que acontece na aprovação). O desenho mora no código: as
+fluxo → pesquisa → HTML → código"), e depois pelas DEC-116 a DEC-121 (o que acontece na aprovação). O desenho mora no código: as
 telas reais da Fase 3 nascem da prancheta **aprovada pelo Jean**, já aplicada nas telas do protótipo daquela seção.
 
 - **A pesquisa que manda no redesenho:** [`docs/pesquisa/design.md`](../pesquisa/design.md), seção 9 (a tabela "O que
@@ -69,8 +69,8 @@ flowchart LR
 | 3. Comida | C a C10 | Aplicada em `toada/prototipo/comida/` | Aprovada em 03/12/2026 (DEC-118) |
 | 4. Treino | T a T11 | Aplicada em `toada/prototipo/treino/` | Aprovada em 03/12/2026 (DEC-119) |
 | 5. Evolução | E a E9 | Aplicada em `toada/prototipo/evolucao/` | Aprovada em 04/12/2026 (DEC-120) |
-| 6. Você e o responsável | V a V14, R a R7 | `toada/prototipo/pranchetas/secao-6/` | Pronta, esperando o Jean |
-| 7. Administrador | AE, AH, AP a AY | — | A fazer |
+| 6. Você e o responsável | V a V14, R a R7 | Aplicada em `toada/prototipo/voce/` e `toada/prototipo/responsavel/` | Aprovada em 04/12/2026 (DEC-121) |
+| 7. Administrador | AE, AH, AP a AY | `toada/prototipo/pranchetas/secao-7/` | Pronta, esperando o Jean |
 
 A seção 2 veio antes da 1 (e foi aprovada primeiro) porque fixa os padrões que as outras usam: a barra das seções, a ação fixa, a linha de meta e
 a ação rápida.
@@ -218,11 +218,14 @@ a ação rápida.
 
 ### A seção 6: Você e o responsável
 
-- **O endereço**, depois do Merge do `toada`:
-  `https://blushingmoonlight.github.io/toada/prototipo/pranchetas/secao-6/` (as telas: `v.html`, `v-adolescente.html`,
-  `avisos.html`, `responsavel.html`, `r-permissoes.html` e `r-avisos.html`; as outras telas de Você e da área do
-  responsável aparecem como estão, porque já seguiam os padrões aprovados).
-- **As capturas** (04/12/2026, a rodada final), em 390 e 820 px, claro e escuro:
+- **Aprovada pelo Jean em 04/12/2026** ("Aprovado"), sem ajuste (DEC-121), e aplicada em 05/12/2026. O desenho está aplicado nas telas de
+  `toada/prototipo/voce/` e `toada/prototipo/responsavel/` (as 7 que tinham as peças antigas, inclusive o V12 esperando a
+  confirmação), e a prancheta saiu do `toada`.
+- **As telas aplicadas** (05/12/2026, 390 px, claro): [Você](capturas/pranchetas/secao-6/aplicada-index-390-claro.png) ·
+  [Avisos](capturas/pranchetas/secao-6/aplicada-avisos-390-claro.png) ·
+  [Responsável](capturas/pranchetas/secao-6/aplicada-responsavel-390-claro.png) ·
+  [Permissões e limites](capturas/pranchetas/secao-6/aplicada-r-permissoes-390-claro.png).
+- **As capturas da prancheta aprovada** (o registro), em 390 e 820 px, claro e escuro:
   [Você](capturas/pranchetas/secao-6/v-390-claro.png) ·
   [Você de 14 a 17](capturas/pranchetas/secao-6/v-adolescente-390-claro.png) ·
   [Avisos](capturas/pranchetas/secao-6/avisos-390-claro.png) ·
@@ -240,8 +243,37 @@ a ação rápida.
   - no R3, as permissões numa lista só de chaves, com "Desligar deixa mais restrito.", e o que vale sempre na idade
     dele em linhas com o cadeado;
   - no R4, "Até 1 por dia é o máximo de 14 a 17." embaixo da escolha.
-- **As variantes novas** do `componentes.css`: o grupo com título (`.grupo`, `.grupo__titulo`) e a lista de chaves
-  (`.opcoes--lista`).
+- **O que virou padrão** no `componentes.css` (DEC-121): o grupo com título (`.grupo`, `.grupo__titulo`), junto das
+  listas, e a lista de chaves (`.opcoes--lista`), junto das escolhas. O aviso "Começa no mais protegido", as linhas com o
+  cadeado e o limite de 14 a 17 embaixo da escolha são os componentes de sempre (`.aviso`, `.linha`, `.campo__ajuda`), e
+  a página de componentes mostra cada um.
+
+### A seção 7: o Administrador
+
+- **O endereço**, depois do Merge do `toada`:
+  `https://blushingmoonlight.github.io/toada/prototipo/pranchetas/secao-7/` (as telas: `ah.html`, `ah-servidor.html`,
+  `pessoa.html`, `assinaturas.html`, `custo.html`, `relogio-polar.html` e `seguranca.html`, cada uma no iPad em pé e no
+  celular; a entrada, Pessoas, Falhas, Textos fixos, Protocolos, Relógios e Sistema aparecem como estão).
+- **As capturas** (05/12/2026, a rodada final), em 390 e 820 px, claro e escuro:
+  [Hoje do administrador](capturas/pranchetas/secao-7/ah-820-claro.png) ·
+  [servidor sem resposta](capturas/pranchetas/secao-7/ah-servidor-820-claro.png) ·
+  [Ficha da pessoa](capturas/pranchetas/secao-7/pessoa-820-claro.png) ·
+  [Assinaturas](capturas/pranchetas/secao-7/assinaturas-820-claro.png) ·
+  [Custo de IA](capturas/pranchetas/secao-7/custo-820-claro.png) ·
+  [Polar](capturas/pranchetas/secao-7/relogio-polar-820-claro.png) ·
+  [Segurança das pessoas](capturas/pranchetas/secao-7/seguranca-820-claro.png)
+  (o celular e o escuro com o mesmo nome, trocando `820-claro` por `820-escuro`, `390-claro` ou `390-escuro`); a
+  prancheta inteira em [820](capturas/pranchetas/secao-7/prancheta-820-claro.png).
+- **O que entrou** (pesquisa, seção 9.8, linha "7. Administrador": denso, para o iPad, e os padrões das seções 1 a 6):
+  - no iPad (760 px ou mais), os blocos em duas colunas, lidos na mesma ordem; o cabeçalho, os avisos e o que não é
+    bloco na largura toda; no celular, uma coluna;
+  - os números (os do dia no AH, o Custo de IA, as Assinaturas, o limite de uso da Polar) em linhas de meta, como no
+    Hoje aprovado: o primeiro número em destaque, o resto no texto, a barra embaixo quando há uma.
+- **As variantes novas** do `componentes.css`: as duas colunas do administrador no iPad (`.tela--admin`). Só na
+  prancheta, a moldura de iPad em pé (`.prancheta__tela--ipad`, com dois tokens novos).
+- **O que fica como está:** as duas colunas são só destas 7 telas; quando a seção for aprovada, os outros estados delas
+  (o Hoje sem nada esperando e com uma rotina atrasada, a Polar religada e com desconexões pendentes) recebem o mesmo
+  desenho. As outras telas do administrador ficam como estão, no celular e no iPad.
 
 ## Questões abertas para o Jean
 
