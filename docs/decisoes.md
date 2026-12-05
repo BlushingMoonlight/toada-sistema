@@ -14,14 +14,20 @@ Próximo número livre: **DEC-130**.
   só chama a função antes da `toada.pedir_codigo` (DEC-106), no `POST /entrar/codigo`.
 - **O limite:** até **20 pedidos em 10 minutos** e **200 em 24 horas** por rede. É folga para uma academia ou uma
   operadora com muita gente atrás do mesmo IP, e corta quem tenta mandar e-mail para muitos endereços de um lugar só.
-  Passou do limite, o app mostra "Muitos pedidos de código saíram desta rede agora…" (`voz.md`, 6.5). Os limites por
+  Passou do limite, o app mostra "Muitos pedidos de código saíram desta rede agora…" ou, quando a espera passa de 1 hora,
+  "…desta rede hoje…" (`voz.md`, 6.5). Os limites por
   e-mail da DEC-126 continuam por cima. O pedido conta mesmo quando o e-mail não sai: quem manda endereços ruins de
   propósito também para.
-- **A rede:** o IPv4 inteiro; no IPv6, os primeiros 64 bits (uma casa costuma ter um bloco /64 inteiro). O IP vem do
-  `X-Real-Ip` que o Traefik grava com o endereço da conexão; sem ele, do último endereço do `X-Forwarded-For`. Sem IP
-  que se leia, o pedido passa sem contar, e os limites por e-mail continuam valendo.
+- **A rede:** o IPv4 inteiro (também quando vem escrito como IPv6, `::ffff:1.2.3.4`); no IPv6, os primeiros 64 bits (uma
+  casa costuma ter um bloco /64 inteiro; quem tem um bloco maior passa com mais folga, e os limites por e-mail e a cota
+  do Resend seguram). O IP vem do `X-Real-Ip`; sem ele, do último endereço do `X-Forwarded-For`. Sem IP nenhum, o pedido
+  passa sem contar, e os limites por e-mail continuam valendo; IP que veio mas não se lê conta numa rede só.
+- **A confiança no IP:** com a configuração padrão do Traefik, ele troca o `X-Real-Ip` que o aparelho manda pelo
+  endereço da conexão, e ninguém escapa do limite mudando o cabeçalho. Isso vale enquanto a entrada do Traefik não
+  confiar nos cabeçalhos de fora (`forwardedHeaders.insecure` ou `trustedIPs` largos) e não houver CDN na frente. Uma
+  vez, em produção, o orquestrador confere a entrada do Traefik do Dokploy, só lendo (é recurso compartilhado).
 - **Privacidade:** o IP nunca fica guardado. Fica só o SHA-256 da rede com um segredo aleatório do banco (`segredo_ip`,
-  que nunca sai do banco), apagado depois de 24 horas pela própria função. O resumo não diz quem pediu nem para qual
+  que nunca sai do banco), apagado depois de 24 horas pela `toada.limpeza_diaria` (o workflow 02) e pela própria função. O resumo não diz quem pediu nem para qual
   e-mail.
 
 Aplicada em `sql/006_limite_ip.sql`, `n8n/10 - Conta - Entrar.json`, `design/voz.md` (6.5), `fluxo/arquitetura.md`,
