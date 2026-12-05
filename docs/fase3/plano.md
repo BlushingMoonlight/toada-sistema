@@ -153,8 +153,10 @@ usuário de verdade.
 1. **O app:** `https://blushingmoonlight.github.io/toada/` (o GitHub Pages do repositório `toada`, passo 4.3).
 2. **A API:** o endereço automático que o Dokploy deu ao n8n,
    `https://toada-n8nwithpostgres-21aa04-187-127-49-110.sslip.io`, com o HTTPS do Traefik. É esse endereço que está no
-   `N8N_HOST`, no `WEBHOOK_URL` e no segredo `N8N_URL`. Ele fica só aqui (repositório privado) e nunca vai para o
-   `toada` (público): o app recebe o endereço da API na configuração da publicação.
+   `N8N_HOST`, no `WEBHOOK_URL` e no segredo `N8N_URL` (aqui e no `toada`). Ele fica só aqui (repositório privado) e
+   nunca fica escrito no `toada` (público): a Action "Publicar o site" do `toada` lê o segredo `N8N_URL` de lá e grava o
+   endereço no `assets/config.js` só no que vai para o Pages (passo 4.3); no repositório, o arquivo fica com a API vazia,
+   e o `verificar_design.mjs` recusa endereço de servidor escrito no `toada`.
 3. **A VPS** (Q-061, respondida em 01/12/2026): é a mesma do RXSync, na Hostinger, em **São Paulo**. O n8n, que passa
    os dados de saúde, fica no Brasil, como o banco do app, na mesma VPS (DEC-110): nenhum dos dois é transferência
    internacional. A VPS é compartilhada com o RXSync: o que mexe nela é recurso compartilhado (bloco do
@@ -253,8 +255,9 @@ no histórico deste arquivo, no PR #96.
    (público) dá para ligar (Merge só por PR, com "Verificar design" passando). Ligar ou não é decisão do Jean, marcada
    para antes da fase dos agentes autônomos (ADR 0007; o detalhe, e a lista é a saas-standards#2); até lá,
    a regra "nunca push na `main`" do `CLAUDE.md` faz esse papel.
-3. O GitHub Pages do `toada` ligado na `main`, na raiz, sem domínio próprio, com HTTPS:
-   `https://blushingmoonlight.github.io/toada/` (DEC-103).
+3. O GitHub Pages do `toada` publicado pela Action "Publicar o site" (`.github/workflows/publicar-site.yml`) a cada
+   Merge na `main`, sem domínio próprio, com HTTPS: `https://blushingmoonlight.github.io/toada/` (DEC-103). Em Settings ›
+   Pages do `toada`, a origem é "GitHub Actions"; o segredo `N8N_URL` do `toada` tem o mesmo endereço do passo 1.2.
 
 ### 5. As contas de fora
 

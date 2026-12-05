@@ -33,6 +33,25 @@ Próximo número livre: **DEC-130**.
 Aplicada em `sql/006_limite_ip.sql`, `n8n/10 - Conta - Entrar.json`, `design/voz.md` (6.5), `fluxo/arquitetura.md`,
 `fase3/plano.md` e `sql/LEIA-ME.md`. Os números DEC-127 e DEC-128 são os do #114 e do #115.
 
+## DEC-128 — O site do Toada publicado por uma Action, com o endereço da API num segredo
+
+05/12/2026. Pedido do Jean (pelo orquestrador): o app precisa saber o endereço da API, e o `toada` é público.
+
+- O GitHub Pages do `toada` passa a ser publicado pela Action **"Publicar o site"**
+  (`.github/workflows/publicar-site.yml` do `toada`), a cada Merge na `main` e pelo "Run workflow", e não mais pela
+  branch. O site continua montado pelo Jekyll, igual ao de antes.
+- **O endereço da API nunca fica escrito no `toada`.** O `assets/config.js` fica no repositório com `api: ''`; a Action
+  lê o segredo **`N8N_URL`** do `toada` (o mesmo endereço do passo 1.2 do `fase3/plano.md`), confere que é um endereço
+  `https://` em minúsculas, sem porta e sem caminho, e grava no `config.js` só do que vai para o Pages. No site
+  publicado o endereço fica visível, como em qualquer app que chama uma API: o segredo protege o código, não o endereço.
+- O `verificar_design.mjs` recusa endereço de servidor (sslip, nip, IPv4, caminho de webhook) em qualquer arquivo de
+  texto do `toada`, e o `config.js` com a API preenchida.
+- Sem o segredo, a publicação para com um aviso e o site publicado antes continua no ar.
+
+Aplicada no `toada` (a Action, o `assets/config.js`, o `verificar_design.mjs` e o `CLAUDE.md`) e aqui no
+`fase3/plano.md` (passos 1.2 e 4.3) e na cópia do `scripts/verificar_design.mjs`. Os números DEC-126 e DEC-127 são os
+do #112 e do #114.
+
 ## DEC-127 — A cópia diária não para pela publicação que uma verde cobriu
 
 05/12/2026. A "Cópia diária do n8n" parava todo dia pela publicação do Merge do #92, que falhou em 01/12/2026 e foi
