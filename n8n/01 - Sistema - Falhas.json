@@ -1,13 +1,9 @@
 {
+  "id": "gChPluWxeIJwqLg4",
   "name": "01 - Sistema - Falhas",
   "active": true,
   "nodes": [
     {
-      "parameters": {
-        "content": "## Falhas\n\nTodo workflow do Toada aponta para este como o workflow de erro. Cada falha é gravada em **toada.falhas** só com o workflow, o nó e o tipo do erro (sem a mensagem, que pode ter dado de pessoa). A mesma falha aberta só soma em \"vezes\".\n\nO aviso aparece **só** na área do administrador (DEC-018).",
-        "height": 260,
-        "width": 420
-      },
       "id": "7d28a759-7c96-5ef1-a2d5-157f4785db05",
       "name": "Leia-me",
       "type": "n8n-nodes-base.stickyNote",
@@ -15,10 +11,14 @@
       "position": [
         -200,
         -120
-      ]
+      ],
+      "parameters": {
+        "content": "## Falhas\n\nTodo workflow do Toada aponta para este como o workflow de erro. Cada falha é gravada em **toada.falhas** só com o workflow, o nó e o tipo do erro (sem a mensagem, que pode ter dado de pessoa). A mesma falha aberta só soma em \"vezes\".\n\nO aviso aparece **só** na área do administrador (DEC-018).",
+        "height": 260,
+        "width": 420
+      }
     },
     {
-      "parameters": {},
       "id": "351ba031-5e10-50f4-ae05-c1c60e39b8a1",
       "name": "Receber o erro",
       "type": "n8n-nodes-base.errorTrigger",
@@ -26,12 +26,10 @@
       "position": [
         0,
         200
-      ]
+      ],
+      "parameters": {}
     },
     {
-      "parameters": {
-        "jsCode": "// A falha vai para a área do administrador e só para lá (DEC-018): nada de e-mail, Telegram nem aviso no aparelho.\n// Guarda só onde e o tipo do erro (a classe e o código). A mensagem não é guardada: ela pode ter dado de pessoa.\nconst d = $input.first().json || {};\nconst ex = d.execution || {};\nconst e = ex.error || (d.trigger || {}).error || {};\nconst limpo = (s, n) => String(s || '').replace(/[^\\p{L}\\p{N} .:()_-]/gu, '').trim().slice(0, n);\nconst classe = limpo(e.name || 'Erro', 60) || 'Erro';\nconst codigo = limpo(e.httpCode || e.code || (e.cause && e.cause.code) || '', 20);\nreturn [{ json: {\n  workflow_nome: limpo((d.workflow || {}).name, 120) || '(sem nome)',\n  no: limpo(ex.lastNodeExecuted || (e.node && e.node.name) || '', 120),\n  tipo: classe + (codigo ? ':' + codigo : ''),\n} }];\n"
-      },
       "id": "2cc8296b-5a94-59b4-9e9d-f2bc649e7f5d",
       "name": "Montar a falha",
       "type": "n8n-nodes-base.code",
@@ -39,16 +37,12 @@
       "position": [
         220,
         200
-      ]
+      ],
+      "parameters": {
+        "jsCode": "// A falha vai para a área do administrador e só para lá (DEC-018): nada de e-mail, Telegram nem aviso no aparelho.\n// Guarda só onde e o tipo do erro (a classe e o código). A mensagem não é guardada: ela pode ter dado de pessoa.\nconst d = $input.first().json || {};\nconst ex = d.execution || {};\nconst e = ex.error || (d.trigger || {}).error || {};\nconst limpo = (s, n) => String(s || '').replace(/[^\\p{L}\\p{N} .:()_-]/gu, '').trim().slice(0, n);\nconst classe = limpo(e.name || 'Erro', 60) || 'Erro';\nconst codigo = limpo(e.httpCode || e.code || (e.cause && e.cause.code) || '', 20);\nreturn [{ json: {\n  workflow_nome: limpo((d.workflow || {}).name, 120) || '(sem nome)',\n  no: limpo(ex.lastNodeExecuted || (e.node && e.node.name) || '', 120),\n  tipo: classe + (codigo ? ':' + codigo : ''),\n} }];\n"
+      }
     },
     {
-      "parameters": {
-        "operation": "executeQuery",
-        "query": "SELECT toada.registrar_falha($1, $2, $3) AS id;",
-        "options": {
-          "queryReplacement": "={{ [ $json.workflow_nome, $json.no, $json.tipo ] }}"
-        }
-      },
       "id": "88f162d8-0291-5a74-ad8b-c8b65495627e",
       "name": "Gravar a falha",
       "type": "n8n-nodes-base.postgres",
@@ -57,8 +51,16 @@
         440,
         200
       ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ $json.workflow_nome, $json.no, $json.tipo ] }}"
+        }
+      },
       "credentials": {
         "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
           "name": "Banco do Toada"
         }
       }
@@ -89,10 +91,10 @@
     }
   },
   "settings": {
-    "executionOrder": "v1",
-    "saveDataSuccessExecution": "none",
     "saveManualExecutions": false,
+    "saveDataSuccessExecution": "none",
     "timezone": "America/Sao_Paulo",
+    "executionOrder": "v1",
     "availableInMCP": false
   }
 }
