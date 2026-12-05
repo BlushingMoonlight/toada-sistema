@@ -26,6 +26,9 @@ DEC-102, e o artigo (Q-185), a DEC-105. Depois vêm as tarefas do Jean, separada
 
 Não mudam o fluxo; são coisas a fazer.
 
+A lista do que o Jean faz à mão é a [saas-standards#2](https://github.com/BlushingMoonlight/saas-standards/issues/2)
+(ADR 0015): toda tarefa daqui está lá, e aqui fica o detalhe de cada uma.
+
 **Do Jean**
 - **Q-183** Antes do lançamento (DEC-103): a busca e o pedido da marca "Toada" no INPI (classes 9, 41, 42 e 44), o @
   no Instagram e o domínio (o `toada.app` e o `toadaapp.com.br` estavam livres em 01/12/2026). O passo a
@@ -67,7 +70,7 @@ Não mudam o fluxo; são coisas a fazer.
 - **Q-154** Pedir à USP a autorização de uso comercial da TBCA (licença NC-ND). Até lá, B12, vitamina D e folato ficam
   sem estimativa (DEC-064).
 
-**De pesquisa**
+**De pesquisa** (trabalho das sessões do Claude, não do Jean)
 - **Q-032** Segunda rodada para conferir os números marcados [não confirmado], incluindo o NASEM 2023. Uma rodada foi
   feita em 20/11/2026 (DEC-057); o NASEM 2023 e os coeficientes da Marinha seguem sem abrir. O preço da OpenAI
   não entra: o custo real é medido na prática pela área do administrador (DEC-037).

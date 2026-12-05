@@ -106,8 +106,9 @@ Peso, medidas, fotos, alimentação, restrições, lesões, gravidez, sono e tre
 - **Fase 1** (fechada): estrutura, pesquisa e esqueleto completo (`docs/fluxo/`), DEC-001 a DEC-035.
 - **Fase 2** (fechada, DEC-092): juntar fluxo e design (visual, UI, UX e UX writing), DEC-036 a DEC-092. Regras na seção
   abaixo; a conferência (`scripts/conferir_fase2.mjs`, Action "Conferir a Fase 2") continua em todo PR.
-- **Fase 3** (a próxima): o servidor (o n8n e o banco no Dokploy, DEC-110) e a IA de verdade, pelo plano de
-  [`docs/fase3/plano.md`](docs/fase3/plano.md).
+- **Fase 3** (a atual): o servidor (o n8n e o banco no Dokploy, DEC-110), a IA de verdade e as telas reais, pelo plano
+  de [`docs/fase3/plano.md`](docs/fase3/plano.md). A rodada de pranchetas fechou (as 7 seções aprovadas e aplicadas,
+  DEC-115 a DEC-122), e a entrega 1 segue em 28 PRs, em 5 grupos (DEC-123).
 
 ## Fase 2: design (DEC-039)
 
