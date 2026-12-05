@@ -178,7 +178,7 @@ O título é o que aparece no topo da tela. O **botão principal** é o único `
 | V9a Conectar um relógio | Conectar a Polar (ou a Zepp) | "Autorizo e conectar a Polar" | "Agora não"; os textos em 6.10 |
 | V9b Um relógio conectado | Polar (ou Zepp) | "Ver o que chega" fica como lista; a ação principal é nenhuma | No fim e separado: "Desconectar" |
 | T11 Análise da sessão | O nome da sessão ("Corrida leve, 8 km") | "Dar o esforço" (se faltar) ou "Falar com a Dani" | "Comparada com", "O que explica", "Polar" ao lado de cada número |
-| V10 Privacidade e dados | Privacidade e dados | "Baixar meus dados" | "Retirar permissão"; no fim e separado: "Excluir conta" |
+| V10 Privacidade e dados | Privacidade e dados | "Baixar meus dados" | "Retirar" em cada permissão (a tela: "Retirar a permissão"); a de saúde retirada, "Dar de novo" (a tela: "Dar a permissão"); no fim e separado: "Excluir conta" |
 | V11 Excluir conta | Excluir conta | "Excluir conta e dados" | "Escreva EXCLUIR para confirmar" |
 | V11a Desfazer a exclusão | Desfazer a exclusão | "Desfazer a exclusão"; feito ou vencido, "Entrar" | "A conta voltou" |
 | V12 Responsável | Responsável | "Reenviar convite" (enquanto não confirmado) | "Trocar e-mail", "Mostrar ao responsável" |
@@ -312,6 +312,8 @@ Molde: **o que houve + o que fazer**, em uma ou duas frases. Sem culpa ("você d
 | --- | --- | --- |
 | Sem internet | "Sem internet agora. O que você registrou fica guardado aqui e sobe quando a conexão voltar." | — |
 | O servidor não respondeu | "Não deu para carregar agora." | "Tentar de novo" |
+| Sem internet, numa ação que não entra na fila (retirar, excluir, desfazer; DEC-136) | "Sem internet agora. Confira a conexão e tente de novo." | — (o botão da tela tenta de novo) |
+| Uma ação que o servidor não fez (DEC-136) | "Não deu para fazer isso agora. Tente de novo." (no Desfazer: "Não deu para desfazer agora. Tente de novo.") | — (o botão da tela tenta de novo) |
 | Não salvou | "Não deu para salvar. Seu texto continua aqui." | "Tentar de novo" |
 | Campo obrigatório vazio | "Falta a altura." | — |
 | Número fora do possível | "Confira a altura: escreva em centímetros, como 168." | — |
@@ -326,8 +328,9 @@ Molde: **o que houve + o que fazer**, em uma ou duas frases. Sem culpa ("você d
 | O código não saiu (DEC-126) | "Não deu para mandar o código agora." | "Tentar de novo" |
 | "Já tenho conta" com um e-mail sem conta (DEC-126) | "Não achamos uma conta com esse e-mail." | "Começar", "Trocar e-mail" |
 | Conta sendo excluída (DEC-126) | "Esta conta está sendo excluída. Para desfazer, use o 'Desfazer' do e-mail que confirmou o pedido (vale 7 dias)." | — |
-| O e-mail da exclusão não saiu (DEC-135) | "Não deu para mandar o e-mail do pedido, e a conta continua como estava. Tente de novo em alguns minutos." | "Tentar de novo" |
+| O e-mail da exclusão não saiu (DEC-135) | "Não deu para mandar o e-mail do pedido, e a conta continua como estava. Tente de novo em alguns minutos." | — (num aviso acima de "Excluir conta e dados", que tenta de novo) |
 | "Desfazer" vencido ou já usado (DEC-135) | "Este link não vale mais: já foi usado ou passou dos 7 dias." | "Entrar" |
+| "Desfazer" aberto sem o código (a página recarregada depois de um erro; DEC-136) | "Abra de novo o link do e-mail para desfazer." | "Entrar" |
 | De 14 a 17, dar de novo o que o responsável retirou (DEC-135) | "Quem tirou esta permissão foi o seu responsável. Só o responsável pode dar de novo." | — |
 | Sessão acabou | "Por segurança, entre de novo. Seus dados estão guardados." | "Entrar" |
 | Câmera bloqueada | "A câmera está bloqueada para o Toada. Libere em Ajustes › Safari › Câmera, ou registre de outro jeito." | "Buscar alimento" |

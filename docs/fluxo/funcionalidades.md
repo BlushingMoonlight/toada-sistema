@@ -159,8 +159,8 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 | 10.03 | Saúde e segurança | Triagem, condições, remédios, lesões, gravidez; transtorno alimentar (já teve ou trata), histórico de peso (opcional) e suplementos com a dose | V6 | V6 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-022, DEC-056, DEC-061, DEC-062 |
 | 10.04 | Avisos | Canal, limite, horários de silêncio, tipos | V8 | V8 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-028 |
 | 10.05 | Apps conectados | Conectar e desconectar a Polar e a Zepp; ver a seção 17 | V9, V9a, V9b; workflow 43 | V9, V9a, V9b | pessoa, adolescente | 3 (Zepp, 6) | desenhado na Fase 2 | DEC-075, DEC-083, DEC-084, DEC-086 |
+| 10.06 | Consentimentos e meus dados | Retirar cada consentimento, inclusive o dos dados de saúde, que se dá de novo na própria V10 (de 14 a 17, só se o próprio adolescente retirou); baixar todos os dados | V10; workflows 12 e 13 | V10 | pessoa, adolescente | 1 | no ar os workflows 12 e 13 (PR 8) e as telas reais (`app/voce/`, PR 9), fechadas até o Hoje (PR 20) | DEC-135, DEC-136 |
 | 10.07 | Excluir a conta | 7 dias para desfazer pelo "Desfazer" do e-mail; cancela a assinatura | V11, V11a; workflow 14 | V11, V11a | pessoa, adolescente | 1 | no ar o workflow 14 (PR 8) e as telas reais (`app/voce/` e `app/desfazer.html`, PR 9), fechadas até o Hoje (PR 20); o cancelamento da assinatura entra no PR 27 | DEC-030, DEC-135, DEC-136 |
->>>>>>> Stashed changes
 | 10.08 | Foto do corpo | Só para 18 ou mais, por iniciativa da pessoa; nunca vai à IA; cifrada, sem lembrete; lado a lado só quando a pessoa pede | V2, E6 | V2, E6 | pessoa | 4 | desenhado na Fase 2 | DEC-029, DEC-066 |
 | 10.09 | Aparência | O tema segue o aparelho; a pessoa pode fixar claro ou escuro | V14 | V14 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-044 |
 

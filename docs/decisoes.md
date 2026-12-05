@@ -20,13 +20,23 @@ workflows 12, 13 e 14 (DEC-135).
   as outras seções e o atalho entram com os PRs delas, antes de o app abrir no PR 20.
 - **Privacidade e dados (V10):** as permissões vêm do workflow 12. O essencial vem primeiro, depois as que valem e
   depois as retiradas. As que valem têm "Retirar", inclusive a dos dados de saúde (DEC-135); a dos relógios sai pelo
-  "Desconectar" de V9b. A de saúde retirada ganha "Dar de novo", com a versão do texto do começo (de 14 a 17, só se
-  foi o próprio adolescente que retirou); as outras se dão de novo no lugar em que são usadas. "Baixar meus dados"
+  "Desconectar" de V9b. A de saúde retirada ganha "Dar de novo", que abre o texto do passo 3 do começo, com a caixa
+  "Concordo" e "Dar a permissão" (+1 toque; o registro só diz que a pessoa leu a versão que ela leu de fato). De 14 a
+  17, só se foi o próprio adolescente que retirou. As outras se dão de novo no lugar em que são usadas. A versão do
+  texto fica num lugar só do app (`T.VERSAO_SAUDE`, no `app.js`). "Baixar meus dados"
   salva no aparelho o arquivo do workflow 13 (`toada-meus-dados-AAAA-MM-DD.json`).
 - **Excluir conta (V11):** o botão só liga com "EXCLUIR" escrito (maiúsculas ou minúsculas). Feito o pedido, a sessão
-  e o começo guardado saem do aparelho, e a tela "Pedido recebido" mostra até quando dá para desfazer. Se o e-mail não
-  sai, a tela diz que a conta continua como estava (DEC-135).
-- **Textos:** os da linha e do "Retirar" de cada permissão estão no `voz.md` (6.11), e a V11a, na 6.2.
+  e o começo guardado saem do aparelho, com a fila do que esperava para subir, e a tela "Pedido recebido" mostra até
+  quando dá para desfazer. Se o e-mail não sai, um aviso acima do botão diz que a conta continua como estava (DEC-135);
+  o erro do campo fica só para a palavra.
+- **Desfazer (V11a) sem o código:** se a página é recarregada depois de um erro, o código já saiu do endereço; a tela
+  pede para abrir de novo o link do e-mail, em vez de dizer que o link venceu.
+- **Baixar meus dados no iPad:** o arquivo sai pelo navegador; no app instalado na Tela de Início do iPad, o
+  comportamento varia. Entra no teste num iPad de verdade (Q-060) antes do PR 20.
+- **Textos:** os da linha e do "Retirar" de cada permissão estão no `voz.md` (6.11), a V11a na 6.2 e os erros novos
+  na 6.5.
+- **O protótipo** ganha as variantes de V10: retirar a saúde, a saúde retirada com "Dar de novo", dar a permissão de
+  novo e a de 14 a 17, retirada pelo responsável.
 - **Testado** no Chromium com as respostas do servidor simuladas, em 390 e 820 px, claro e escuro, com as capturas em
   `docs/design/capturas/app/voce/`.
 
