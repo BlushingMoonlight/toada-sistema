@@ -303,6 +303,7 @@ Molde: **o que houve + o que fazer**, em uma ou duas frases. Sem culpa ("você d
 | Código vencido | "Esse código venceu (vale 10 minutos)." | "Mandar outro código" |
 | Muitas tentativas | "Muitas tentativas. Espere 15 minutos para tentar de novo." | — |
 | Muitos códigos pedidos (DEC-126) | "Já mandamos muitos códigos para esse e-mail. Espere uma hora e peça outro." | — |
+| Muitos pedidos da mesma rede (DEC-129) | "Muitos pedidos de código saíram desta rede agora. Espere alguns minutos e tente de novo." | — |
 | O código não saiu (DEC-126) | "Não deu para mandar o código agora." | "Tentar de novo" |
 | "Já tenho conta" com um e-mail sem conta (DEC-126) | "Não achamos uma conta com esse e-mail." | "Começar", "Trocar e-mail" |
 | Conta sendo excluída (DEC-126) | "Esta conta está sendo excluída. Para desfazer, use o 'Desfazer' do e-mail que confirmou o pedido (vale 7 dias)." | — |

@@ -4,7 +4,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Entrar (o app)\n\nTrês webhooks do app (entrada.md, passos 15 e 16, e \"Já tenho conta\"):\n\n1. **POST /entrar/codigo** { email }: a **toada.pedir_codigo** confere o e-mail e os limites (até 5 códigos por hora; 5 erros somados bloqueiam 15 minutos) e gera o código, que vai só no e-mail, pelo **Resend** (credencial **Resend (Toada)**, DEC-111). O app nunca recebe o código.\n2. **POST /entrar/confirmar** { email, codigo, data_nascimento, nome, aparelho }: a **toada.entrar** confere o código e devolve a sessão (o token vai uma vez só ao app; o banco guarda o SHA-256). Conta nova, no fim do começo, precisa da data de nascimento.\n3. **POST /sair** (token no cabeçalho Authorization) { todas }: a **toada.sair** encerra a sessão ou todas.\n\nNo navegador, só o endereço do app (GitHub Pages) chama estes webhooks (CORS); isso não é autenticação: os limites ficam no banco. As execuções que dão certo não ficam guardadas: o código e o token não ficam no n8n (DEC-125, DEC-126).",
+        "content": "## Entrar (o app)\n\nTrês webhooks do app (entrada.md, passos 15 e 16, e \"Já tenho conta\"):\n\n1. **POST /entrar/codigo** { email }: a **toada.conferir_ip** confere o limite da rede de onde veio o pedido (até 20 em 10 minutos e 200 em 24 horas, DEC-129; o IP vem do Traefik e só o resumo dele fica no banco, por 24 horas), e a **toada.pedir_codigo** confere o e-mail e os limites (até 5 códigos por hora; 5 erros somados bloqueiam 15 minutos) e gera o código, que vai só no e-mail, pelo **Resend** (credencial **Resend (Toada)**, DEC-111). O app nunca recebe o código.\n2. **POST /entrar/confirmar** { email, codigo, data_nascimento, nome, aparelho }: a **toada.entrar** confere o código e devolve a sessão (o token vai uma vez só ao app; o banco guarda o SHA-256). Conta nova, no fim do começo, precisa da data de nascimento.\n3. **POST /sair** (token no cabeçalho Authorization) { todas }: a **toada.sair** encerra a sessão ou todas.\n\nNo navegador, só o endereço do app (GitHub Pages) chama estes webhooks (CORS); isso não é autenticação: os limites ficam no banco. As execuções que dão certo não ficam guardadas: o código e o token não ficam no n8n (DEC-125, DEC-126).",
         "height": 520,
         "width": 560
       },
@@ -38,7 +38,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Só o e-mail, em texto. O banco confere o formato e os limites (toada.pedir_codigo).\nconst b = $('Receber o pedido de código').first().json.body || {};\nconst email = typeof b.email === 'string' ? b.email.trim().toLowerCase().slice(0, 300) : '';\nreturn [{ json: { ok: email.length > 0, email } }];\n"
+        "jsCode": "// Só o e-mail, em texto. O banco confere o formato e os limites (toada.conferir_ip e toada.pedir_codigo).\nconst w = $('Receber o pedido de código').first().json;\nconst b = w.body || {};\nconst email = typeof b.email === 'string' ? b.email.trim().toLowerCase().slice(0, 300) : '';\n// O IP de quem pediu: o Traefik grava o X-Real-Ip com o endereço da conexão (o que o aparelho manda nesse cabeçalho\n// ele troca). Sem ele, o último do X-Forwarded-For, que é o que o Traefik acrescentou. O IP não vai para log.\nconst h = w.headers || {};\nconst xff = String(h['x-forwarded-for'] || '').split(',').map(x => x.trim()).filter(Boolean);\nconst ip = String(h['x-real-ip'] || xff[xff.length - 1] || '').slice(0, 64);\nreturn [{ json: { ok: email.length > 0, email, ip } }];\n"
       },
       "id": "0c6fbcce-46c9-4199-9ed3-c1eadf9ada51",
       "name": "Conferir o pedido de código",
@@ -60,7 +60,7 @@
           },
           "conditions": [
             {
-              "id": "0377891f-8d92-47d5-9c7c-c5b01e41f403",
+              "id": "ecb37785-6d6f-41b2-9e97-8609669b8bee",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -103,13 +103,13 @@
     {
       "parameters": {
         "operation": "executeQuery",
-        "query": "-- Gera o código dentro dos limites (DEC-125, DEC-126). O código só segue para o e-mail.\nSELECT toada.pedir_codigo($1, 'pessoa') AS r;",
+        "query": "-- Até 20 pedidos em 10 minutos e 200 em 24 horas por rede (DEC-129). Guarda só o resumo da rede.\nSELECT toada.conferir_ip($1, 'entrar_codigo') AS r;",
         "options": {
-          "queryReplacement": "={{ [ $('Conferir o pedido de código').first().json.email ] }}"
+          "queryReplacement": "={{ [ $('Conferir o pedido de código').first().json.ip ] }}"
         }
       },
-      "id": "e6550348-ea1c-4f46-a079-db616eb358fe",
-      "name": "Pedir o código",
+      "id": "dc533ed6-a59a-4751-8e4f-9678665afcef",
+      "name": "Conferir o limite da rede",
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.6,
       "position": [
@@ -134,7 +134,64 @@
           },
           "conditions": [
             {
-              "id": "e7a399f2-d556-4996-8e6a-cb7f467b4bee",
+              "id": "d674307d-5dd0-45b8-af3f-949a07be9544",
+              "leftValue": "={{ $json.r.ok === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "bd1b5372-8df1-4839-9d87-166aaa0540ee",
+      "name": "Rede dentro do limite?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Gera o código dentro dos limites (DEC-125, DEC-126). O código só segue para o e-mail.\nSELECT toada.pedir_codigo($1, 'pessoa') AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $('Conferir o pedido de código').first().json.email ] }}"
+        }
+      },
+      "id": "e6550348-ea1c-4f46-a079-db616eb358fe",
+      "name": "Pedir o código",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1100,
+        -80
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "84a47bd6-6ad6-427d-9f1b-8a9971143064",
               "leftValue": "={{ $json.r.ok === true }}",
               "rightValue": "",
               "operator": {
@@ -153,7 +210,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        880,
+        1320,
         -80
       ]
     },
@@ -168,7 +225,7 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        1100,
+        1540,
         60
       ]
     },
@@ -196,7 +253,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1100,
+        1540,
         -180
       ],
       "credentials": {
@@ -215,7 +272,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1320,
+        1760,
         -260
       ]
     },
@@ -230,7 +287,7 @@
           },
           "conditions": [
             {
-              "id": "c0785898-b898-4904-ba39-6a56e45a005e",
+              "id": "c93ae1c7-dd53-4227-808b-b6def8db43f7",
               "leftValue": "={{ $json.saiu }}",
               "rightValue": "",
               "operator": {
@@ -249,7 +306,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1540,
+        1980,
         -260
       ]
     },
@@ -264,7 +321,7 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        1760,
+        2200,
         -340
       ]
     },
@@ -279,7 +336,7 @@
           },
           "conditions": [
             {
-              "id": "f1ea2833-df37-4dad-8921-072a19cf71fd",
+              "id": "8e213189-596c-4c52-bc37-4c27fb2dd2e0",
               "leftValue": "={{ $json.recusado }}",
               "rightValue": "",
               "operator": {
@@ -298,7 +355,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1760,
+        2200,
         -180
       ]
     },
@@ -315,7 +372,7 @@
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.6,
       "position": [
-        1980,
+        2420,
         -260
       ],
       "credentials": {
@@ -336,7 +393,7 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        2200,
+        2640,
         -260
       ]
     },
@@ -353,7 +410,7 @@
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.6,
       "position": [
-        1980,
+        2420,
         -100
       ],
       "credentials": {
@@ -376,7 +433,7 @@
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.6,
       "position": [
-        2200,
+        2640,
         -100
       ],
       "credentials": {
@@ -399,7 +456,7 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        2420,
+        2860,
         -100
       ]
     },
@@ -416,7 +473,7 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        1100,
+        1540,
         260
       ]
     },
@@ -463,7 +520,7 @@
           },
           "conditions": [
             {
-              "id": "81e0b738-8548-46f4-965a-1e757b8c8cc8",
+              "id": "46bf12f2-e816-4a03-ae41-bb78114369bc",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -639,7 +696,7 @@
       "main": [
         [
           {
-            "node": "Pedir o código",
+            "node": "Conferir o limite da rede",
             "type": "main",
             "index": 0
           }
@@ -647,6 +704,42 @@
         [
           {
             "node": "Responder pedido inválido (código)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir o limite da rede": {
+      "main": [
+        [
+          {
+            "node": "Rede dentro do limite?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rede dentro do limite?": {
+      "main": [
+        [
+          {
+            "node": "Pedir o código",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder limite",
             "type": "main",
             "index": 0
           }

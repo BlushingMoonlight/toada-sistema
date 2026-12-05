@@ -3,7 +3,29 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-127**.
+Próximo número livre: **DEC-130**.
+
+## DEC-129 — O limite por IP do pedido de código, no próprio Toada
+
+05/12/2026. Pedido do Jean (pelo orquestrador). Substitui, na DEC-126, o "limite por IP com o servidor".
+
+- **Onde:** no banco do Toada, e não no Traefik, que é de todos os projetos da VPS (ADR 0011). A tabela
+  `tentativas_ip` guarda os pedidos de código por rede, e a função `toada.conferir_ip` confere e anota. O workflow 10
+  só chama a função antes da `toada.pedir_codigo` (DEC-106), no `POST /entrar/codigo`.
+- **O limite:** até **20 pedidos em 10 minutos** e **200 em 24 horas** por rede. É folga para uma academia ou uma
+  operadora com muita gente atrás do mesmo IP, e corta quem tenta mandar e-mail para muitos endereços de um lugar só.
+  Passou do limite, o app mostra "Muitos pedidos de código saíram desta rede agora…" (`voz.md`, 6.5). Os limites por
+  e-mail da DEC-126 continuam por cima. O pedido conta mesmo quando o e-mail não sai: quem manda endereços ruins de
+  propósito também para.
+- **A rede:** o IPv4 inteiro; no IPv6, os primeiros 64 bits (uma casa costuma ter um bloco /64 inteiro). O IP vem do
+  `X-Real-Ip` que o Traefik grava com o endereço da conexão; sem ele, do último endereço do `X-Forwarded-For`. Sem IP
+  que se leia, o pedido passa sem contar, e os limites por e-mail continuam valendo.
+- **Privacidade:** o IP nunca fica guardado. Fica só o SHA-256 da rede com um segredo aleatório do banco (`segredo_ip`,
+  que nunca sai do banco), apagado depois de 24 horas pela própria função. O resumo não diz quem pediu nem para qual
+  e-mail.
+
+Aplicada em `sql/006_limite_ip.sql`, `n8n/10 - Conta - Entrar.json`, `design/voz.md` (6.5), `fluxo/arquitetura.md`,
+`fase3/plano.md` e `sql/LEIA-ME.md`. Os números DEC-127 e DEC-128 são os do #114 e do #115.
 
 ## DEC-126 — Entrar pelo código: o workflow 10, o e-mail e os limites
 
@@ -17,8 +39,8 @@ Próximo número livre: **DEC-127**.
 - **Os limites:** até 5 códigos por e-mail por hora ("Já mandamos muitos códigos…"); 5 erros somados em 15 minutos
   bloqueiam o e-mail por até 15 minutos ("Muitas tentativas…"); 20 erros em 24 horas bloqueiam até completar o dia,
   contra o chute lento. Vale o último código que chegou. Se o e-mail não sai, o pedido é desfeito: não conta no limite
-  e o código anterior volta a valer. O endereço que o Resend recusa recebe "Confira o e-mail" e não vira falha; o
-  limite por IP fica com o servidor, fora do banco (questão para o orquestrador, junto do Traefik).
+  e o código anterior volta a valer. O endereço que o Resend recusa recebe "Confira o e-mail" e não vira falha. O
+  limite por IP fica no próprio Toada, no banco (DEC-129, que substitui a ideia de deixá-lo com o servidor).
 - **Conta nova e "Já tenho conta":** a conta nasce quando o código confere no fim do começo, com a data de nascimento;
   abaixo de 14 nada é guardado, nem os códigos do e-mail (DEC-012). De 14 a 17 a conta nasce esperando o responsável
   (DEC-035), só com o e-mail e a data de nascimento (de onde sai a faixa e o dia dos 18); o nome sobe quando ele
