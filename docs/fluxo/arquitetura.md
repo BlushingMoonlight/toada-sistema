@@ -118,8 +118,9 @@ flowchart LR
 - **Antes do Merge (DEC-067):** toda mudança de protocolo roda os cenários de `cenarios.md`. A Action "Rodar os
   cenários" chama o workflow 78, que gera as amostras com a versão nova e diz se cada cenário passou. Cenário que não
   passa segura o Merge.
-- **No Merge:** a Action "Publicar no banco e no n8n" manda os arquivos de `conhecimento/` que mudaram ao workflow 04,
-  com o mesmo token e a mesma prova do GitHub (OIDC) do workflow 00. O 04 grava `protocolos`, `trechos_protocolo` (os
+- **No Merge:** a Action "Publicar no banco e no n8n" manda os arquivos de `conhecimento/` ao workflow 04 (o que não
+  mudou o banco reconhece pelo resumo e não regrava) e, no fim, a lista do que está na pasta: o que saiu fica retirado
+  e deixa de valer. Vai com o mesmo token do workflow 00 e a prova do GitHub (OIDC) feita para o 04 (DEC-124). O 04 grava `protocolos`, `trechos_protocolo` (os
   pedaços para a busca) e `exercicios` (o catálogo, com `padrao_movimento` e `regiao_carga`, DEC-059).
 - **Só `estado: aprovado` vale.** O motor e a busca da Dani leem só a versão aprovada mais nova. O rascunho e o "em
   revisão" ficam guardados para o administrador ver. Sem protocolo aprovado para um assunto, o motor usa as fórmulas
@@ -159,7 +160,7 @@ Nome `NN - Área - Nome`, arquivo com o mesmo nome (ver o `CLAUDE.md`).
 | 01 | `01 - Sistema - Falhas` | Erro em qualquer workflow (o workflow de erro de todos) | Registra o workflow, o nó e o tipo do erro (a classe e o código, nunca a mensagem) na tabela `falhas` pela `toada.registrar_falha`; o aviso aparece **só** na área do administrador (DEC-018, DEC-106) |
 | 02 | `02 - Sistema - Limpeza` | Todo dia, às 3h30 | Chama a `toada.limpeza_diaria()`: apaga sessões vencidas, códigos usados e os dados das contas excluídas depois dos 7 dias para desfazer (DEC-030). Cada grupo de tabelas acrescenta a sua regra à função (DEC-106) |
 | 03 | `03 - Sistema - Porteiro` | Chamado por todos os webhooks do app | Chama a `toada.porteiro(token)`: devolve a pessoa ou recusa. A conferência da sessão entra com o `004_conta`; até lá, recusa tudo (DEC-106) |
-| 04 | `04 - Sistema - Publicar conhecimento` | Webhook, chamado só pela Action "Publicar no banco e no n8n" quando `conhecimento/` muda | Confere o token e a prova do GitHub, como o 00; grava `protocolos`, `trechos_protocolo` e `exercicios`; só `estado: aprovado` passa a valer para o motor e para o 24; o rascunho fica guardado para o administrador ver (DEC-051) |
+| 04 | `04 - Sistema - Publicar conhecimento` | Webhook, chamado só pela Action "Publicar no banco e no n8n" | Confere o token e a prova do GitHub, como o 00; chama a `toada.publicar_conhecimento`, que grava `protocolos`, `trechos_protocolo` e `exercicios`; só `estado: aprovado` passa a valer para o motor e para o 24 (vistas `protocolos_vigentes` e `exercicios_vigentes`); o rascunho fica guardado para o administrador ver; versão aprovada não muda (DEC-051, DEC-124) |
 | 10 | `10 - Conta - Entrar` | Webhook | Manda o código por e-mail; confere o código; cria a sessão |
 | 11 | `11 - Conta - Começo` | Webhook | Recebe as respostas do começo ([entrada.md](entrada.md)), grava perfil, corpo, objetivo, triagem e consentimento. **Muda (DEC-061):** a experiência por modalidade com o `maior_treino_recente`, o `local_treino`, a triagem própria com os dois itens a mais e o passo "Antes do déficit" (`condicoes_saude`, `medicamentos_relevantes`, `historico_ta`) |
 | 12 | `12 - Conta - Consentimentos` | Webhook | Dá ou retira um consentimento, com a versão do texto |
@@ -219,18 +220,18 @@ restrito.
 | Objetivos e metas | `objetivos`, `metas_dia`, `historico_metas` (as duas com o `protocolo_usado`) |
 | Comida | `refeicoes`, `itens_refeicao`, `alimentos` (TACO, Open Food Facts, próprios), `preferencias_comida` |
 | Água e sal | `registros_agua`, `clima_dia` |
-| Treino | `exercicios` (catálogo, gravado pelo 04, com `padrao_movimento` e `regiao_carga`), `planos` (com a `fase_treino` e o `protocolo_usado`), `planos_itens`, `sessoes_treino` (com a carga da sessão), `series`, `atividades` |
+| Treino | `planos` (com a `fase_treino` e o `protocolo_usado`), `planos_itens`, `sessoes_treino` (com a carga da sessão), `series`, `atividades` |
 | Sono | `registros_dia` (sono, disposição, dor) |
 | Relógios (DEC-082, DEC-086) | `conexoes_relogio` (fabricante, estado, datas, versão do consentimento, id da pessoa no fabricante), `tokens_relogio` (separada, cifrada, só os workflows 43, 45, 46 e 49 leem), `treinos_importados`, `amostras_treino`, `rotas_treino` (nunca vão à IA), `noites_relogio`, `recuperacao_relogio` (VFC, FC da noite, respiração, Nightly Recharge, "bateria do corpo"), `atividade_dia_relogio`, `saude_relogio` (SpO2, ECG com o traçado, temperatura, FC de 24 h, SleepWise, estresse), `padroes_risco_relogio`, `analises_sessao`, `relogio_eventos_vistos`. Tudo com `pessoa_id` e a `fonte`; apaga em cascata na exclusão da conta |
 | Personal | `mensagens`, `memoria`, `propostas` |
 | Avisos | `inscricoes_push`, `avisos_enviados`, `preferencias_avisos` |
 | Assinatura | `assinaturas` (plano, estado, datas, forma, quem paga, códigos do Asaas), `pagamentos`, `asaas_eventos_vistos` (cada aviso do Asaas tratado uma vez só) |
 | Administrador | `admin_acesso`, `admin_sessoes`, `admin_lembrancas`, `admin_registro`, `admin_chaves` (com `modo_profissional`: ligada ou não, quem ligou, quando), `uso_ia`, `precos_ia` (as falhas ficam no grupo Sistema) |
-| Base técnica | `protocolos` (id, versão, área, para quem vale, regras, fontes, estado, `aprovado_por`, `aprovado_em`), `trechos_protocolo` (os pedaços para a busca, com o índice de texto), `amostras_plano` (os planos dos cenários, nunca de pessoas) (DEC-051, DEC-067) |
+| Base técnica (`sql/003_base_tecnica.sql`, DEC-124) | `protocolos` (id, versão, área, para quem vale, regras, fontes, estado, `aprovado_por`, `aprovado_em`), `trechos_protocolo` (os pedaços para a busca, com o índice de texto), `exercicios` (o catálogo, com `padrao_movimento` e `regiao_carga`), gravados pelo 04; as vistas `protocolos_vigentes` e `exercicios_vigentes` (só o aprovado); `amostras_plano` (os planos dos cenários, nunca de pessoas) entra com o 78 (DEC-051, DEC-067) |
 | Sistema (`sql/001_sistema.sql`, DEC-106) | `estado_workflows` (o que cada workflow lembra; a última rodada de cada rotina), `falhas` (DEC-018), `textos_fixos` (as mensagens de segurança e as palavras de risco, com versão), `sql_aplicados` (o que o workflow 00 já aplicou, com o resumo de cada arquivo) |
 
 O SQL vai em arquivos numerados (`sql/001_...`), um por grupo, na Fase 3. O primeiro, `001_sistema.sql`, entrou em
-01/12/2026 (DEC-106); a ordem e o passo zero (o usuário `toada_n8n` e o esquema) estão em `sql/LEIA-ME.md`.
+01/12/2026 (DEC-106), e o `003_base_tecnica.sql` em 05/12/2026 (DEC-124); a ordem e o passo zero (o usuário `toada_n8n` e o esquema) estão em `sql/LEIA-ME.md`.
 
 ## Webhooks que o app chama (rascunho)
 

@@ -18,7 +18,7 @@ Os workflows do n8n, um arquivo por workflow (`id`, `name`, `active`, `nodes`, `
 - **Publicar:** no Merge que muda `n8n/` ou `sql/`, a Action "Publicar no banco e no n8n" publica os workflows
   que faltam ou estão diferentes no n8n, pela API: primeiro o 00 e o 01, depois os SQL novos pelo 00, depois o resto. Ela
   compara cada arquivo com o que está de fato no n8n (DEC-108), então o que ficou para trás numa publicação que falhou
-  entra na próxima. "Run workflow" com "Publicar TODOS" publica todos. Enquanto uma publicação estiver vermelha, a cópia
+  entra na próxima. Por último, manda `conhecimento/` ao 04 (também no Merge que só muda `conhecimento/`). "Run workflow" com "Publicar TODOS" publica todos. Enquanto uma publicação estiver vermelha, a cópia
   diária para e não grava por cima.
 - **Code node e o `crypto`:** o n8n do Toada tem `NODE_FUNCTION_ALLOW_BUILTIN=crypto` (DEC-108): os Code nodes podem
   usar `require('crypto')`, e nenhum outro módulo do Node. Biblioteca de fora não entra.
@@ -34,3 +34,4 @@ Os workflows do n8n, um arquivo por workflow (`id`, `name`, `active`, `nodes`, `
 | 01 - Sistema - Falhas | Erro em qualquer workflow | Grava em `toada.falhas` só o workflow, o nó e o tipo do erro (DEC-018) |
 | 02 - Sistema - Limpeza | Todo dia às 3h30 | Chama `toada.limpeza_diaria()` e marca a rodada |
 | 03 - Sistema - Porteiro | Chamado pelos webhooks do app | Chama `toada.porteiro(token)` e devolve a pessoa ou a recusa |
+| 04 - Sistema - Publicar conhecimento | Webhook `POST /conhecimento`, só a Action | Confere o token e a prova do GitHub como o 00 (o mesmo código, outro destino); grava `conhecimento/` pela `toada.publicar_conhecimento` (DEC-124) |
