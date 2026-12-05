@@ -112,7 +112,7 @@ flowchart TD
     R1["O convite do responsável<br/>(e-mail, código e confirmar o vínculo)"] --> R
     R["Área do responsável<br/>(outra conta)"]
     R --> R2["Adolescente vinculado"]
-    R2 --> R3["Configurações e consentimentos"]
+    R2 --> R3["Permissões e limites"]
     R2 --> R4["Avisos e tempo de uso"]
     R2 --> R5["Encerrar o vínculo ou excluir a conta"]
     R2 --> R6["Assinatura (o responsável paga)"]
@@ -645,19 +645,22 @@ O responsável entra pelo convite (código no e-mail) e vê só o que é dele.
 
 #### Permissões e limites (R3) — 2 toques da área do responsável (DEC-139)
 
-- **Para que serve:** o responsável deixar a conta mais protegida do que ela já começa, nunca mais aberta (DEC-012).
+- **Para que serve:** o responsável deixar a conta mais protegida do que ela já começa, nunca mais aberta (DEC-012 e
+  a área do responsável, acima). O nome de trabalho era "Configurações e consentimentos" (`design/voz.md`).
 - **Ação principal:** "Salvar" (confirmação de nível 1).
 - **O que mostra e o que muda:**
-  - as fotos das refeições à IA: o consentimento `fotos`, que o responsável dá ou retira (na confirmação ficou "pode
-    decidir depois", DEC-091), com "por responsável";
-  - os avisos no aparelho: o consentimento `avisos`, que ele retira ou dá de novo;
+  - as fotos das refeições à IA: o consentimento `fotos`, que o responsável retira, com "por responsável";
+  - os avisos no aparelho: o consentimento `avisos`, que ele retira, com "por responsável"; "Nenhum" aviso por dia
+    (R4) é o limite, e este é a permissão: com qualquer um dos dois desligado, nenhum aviso sai;
+  - se o responsável pode dar as fotos depois da confirmação, ou dar de novo o que retirou, é a Q-195: a confirmação
+    diz "Pode decidir depois", e R3 diz "nunca mais aberto";
   - a conversa com a Dani: ligada ou desligada (`vinculos.configuracoes.conversa`); o que acontece com ela desligada é
     a Q-190;
   - os dados de saúde: se o responsável pode retirar aqui é a Q-191;
   - o que vale sempre de 14 a 17, só para ler: nada sobre peso ou corpo, sem fotos do corpo e sem meta de perder peso;
     o relógio sem calorias nem peso (DEC-083).
-- **Quem aplica:** os consentimentos valem pelo `consentimentos` (DEC-135), como os do próprio adolescente; o que o
-  adolescente não pode é dar de novo o que o responsável retirou. A conversa desligada vale no workflow 20.
+- **Quem aplica:** os consentimentos valem pelo `consentimentos` (DEC-135), como os do próprio adolescente; o
+  adolescente não dá de novo o que o responsável retirou. A conversa desligada vale no workflow 20.
 - **Toques:** abrir o adolescente (1), "Permissões e limites" (2), mudar e "Salvar" (+2).
 
 #### Avisos e tempo de uso (R4) — 2 toques da área do responsável (DEC-139)
@@ -675,9 +678,13 @@ O responsável entra pelo convite (código no e-mail) e vê só o que é dele.
 #### Encerrar o vínculo ou excluir a conta (R5) — 2 toques, no fim e separado (DEC-139)
 
 - **Para que serve:** o responsável deixar de acompanhar, ou pedir que a conta do adolescente seja apagada.
-- **Ação principal:** "Encerrar o vínculo" (nível 2: diz o que acontece antes de encerrar).
+- **Ação principal:** "Encerrar o vínculo" (nível 2: diz o que acontece antes de encerrar). No protótipo, R5 já diz o
+  que acontece e encerra direto; a confirmação de nível 2 é um passo a mais, que entra com as telas (PR 11b).
   - O vínculo fica encerrado e a conta volta a esperar um responsável, com as mesmas travas de antes da confirmação: a
-    conversa, as fotos e os avisos fecham; o resto funciona. O adolescente pode convidar outro responsável em V12.
+    conversa, as fotos e os avisos fecham; o resto funciona (DEC-125, DEC-035). O adolescente pode convidar outro
+    responsável em V12.
+  - O responsável perde a entrada na área deste adolescente; sem outro adolescente vinculado, a limpeza diária apaga
+    o cadastro dele depois de 1 dia (DEC-125, DEC-137).
   - Quanto tempo a conta pode ficar sem responsável e quem é avisado é a Q-193.
 - **A outra ação, separada:** "Excluir a conta" (nível 3: escrever "EXCLUIR", como em V11). Os 7 dias para desfazer
   valem igual (DEC-030); a conta fica bloqueada na hora. Quem recebe o e-mail com o "Desfazer" e quem pode desfazer é
@@ -770,3 +777,4 @@ Em aberto, da área do responsável (R3 a R5, DEC-139), com as sugestões em [qu
 14. Q-192: o tempo de uso, de onde vem e se tem limite.
 15. Q-193: encerrar o vínculo, por quanto tempo a conta espera e quem é avisado.
 16. Q-194: excluir pelo responsável, quem recebe o "Desfazer".
+17. Q-195: o responsável dar uma permissão depois da confirmação.
