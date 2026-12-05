@@ -18,8 +18,10 @@ Os workflows do n8n, um arquivo por workflow (`id`, `name`, `active`, `nodes`, `
 - **Publicar:** no Merge que muda `n8n/` ou `sql/`, a Action "Publicar no banco e no n8n" publica os workflows
   que faltam ou estão diferentes no n8n, pela API: primeiro o 00 e o 01, depois os SQL novos pelo 00, depois o resto. Ela
   compara cada arquivo com o que está de fato no n8n (DEC-108), então o que ficou para trás numa publicação que falhou
-  entra na próxima. Por último, manda `conhecimento/` ao 04 (também no Merge que só muda `conhecimento/`). "Run workflow" com "Publicar TODOS" publica todos. Enquanto uma publicação estiver vermelha, a cópia
-  diária para e não grava por cima.
+  entra na próxima. Por último, manda `conhecimento/` ao 04 (também no Merge que só muda `conhecimento/`). "Run workflow" com "Publicar TODOS" publica todos. Enquanto a publicação mais nova estiver vermelha (ou
+  uma ainda rodando), a cópia diária para e não grava por cima; a vermelha antiga que uma verde depois cobriu não para
+  mais, menos a que tirou um parâmetro ou uma configuração de um workflow, mudou o nome dele ou renomeou o arquivo, que a
+  verde não vê (DEC-127).
 - **Code node e o `crypto`:** o n8n do Toada tem `NODE_FUNCTION_ALLOW_BUILTIN=crypto` (DEC-108): os Code nodes podem
   usar `require('crypto')`, e nenhum outro módulo do Node. Biblioteca de fora não entra.
 - **Copiar:** a Action "Cópia diária do n8n" grava os workflows do n8n aqui, num commit `[backup]` na `main`. Antes de
@@ -35,3 +37,4 @@ Os workflows do n8n, um arquivo por workflow (`id`, `name`, `active`, `nodes`, `
 | 02 - Sistema - Limpeza | Todo dia às 3h30 | Chama `toada.limpeza_diaria()` e marca a rodada |
 | 03 - Sistema - Porteiro | Chamado pelos webhooks do app | Chama `toada.porteiro(token)` e devolve a pessoa ou a recusa |
 | 04 - Sistema - Publicar conhecimento | Webhook `POST /conhecimento`, só a Action | Confere o token e a prova do GitHub como o 00 (o mesmo código, outro destino); grava `conhecimento/` pela `toada.publicar_conhecimento` (DEC-124) |
+| 10 - Conta - Entrar | Webhooks `POST /entrar/codigo`, `/entrar/confirmar` e `/sair` (no navegador, só o endereço do app; os limites ficam no banco) | Manda o código pelo Resend (credencial "Resend (Toada)"); confere o código e devolve a sessão; encerra a sessão. Não guarda execução nem quando dá erro (DEC-126) |

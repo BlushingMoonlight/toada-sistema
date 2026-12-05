@@ -3,7 +3,35 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-129**.
+Próximo número livre: **DEC-130**.
+
+## DEC-129 — O limite por IP do pedido de código, no próprio Toada
+
+05/12/2026. Pedido do Jean (pelo orquestrador). Substitui, na DEC-126, o "limite por IP com o servidor".
+
+- **Onde:** no banco do Toada, e não no Traefik, que é de todos os projetos da VPS (ADR 0011). A tabela
+  `tentativas_ip` guarda os pedidos de código por rede, e a função `toada.conferir_ip` confere e anota. O workflow 10
+  só chama a função antes da `toada.pedir_codigo` (DEC-106), no `POST /entrar/codigo`.
+- **O limite:** até **20 pedidos em 10 minutos** e **200 em 24 horas** por rede. É folga para uma academia ou uma
+  operadora com muita gente atrás do mesmo IP, e corta quem tenta mandar e-mail para muitos endereços de um lugar só.
+  Passou do limite, o app mostra "Muitos pedidos de código saíram desta rede agora…" ou, quando a espera passa de 1 hora,
+  "…desta rede hoje…" (`voz.md`, 6.5). Os limites por
+  e-mail da DEC-126 continuam por cima. O pedido conta mesmo quando o e-mail não sai: quem manda endereços ruins de
+  propósito também para.
+- **A rede:** o IPv4 inteiro (também quando vem escrito como IPv6, `::ffff:1.2.3.4`); no IPv6, os primeiros 64 bits (uma
+  casa costuma ter um bloco /64 inteiro; quem tem um bloco maior passa com mais folga, e os limites por e-mail e a cota
+  do Resend seguram). O IP vem do `X-Real-Ip`; sem ele, do último endereço do `X-Forwarded-For`. Sem IP nenhum, o pedido
+  passa sem contar, e os limites por e-mail continuam valendo; IP que veio mas não se lê conta numa rede só.
+- **A confiança no IP:** com a configuração padrão do Traefik, ele troca o `X-Real-Ip` que o aparelho manda pelo
+  endereço da conexão, e ninguém escapa do limite mudando o cabeçalho. Isso vale enquanto a entrada do Traefik não
+  confiar nos cabeçalhos de fora (`forwardedHeaders.insecure` ou `trustedIPs` largos) e não houver CDN na frente. Uma
+  vez, em produção, o orquestrador confere a entrada do Traefik do Dokploy, só lendo (é recurso compartilhado).
+- **Privacidade:** o IP nunca fica guardado. Fica só o SHA-256 da rede com um segredo aleatório do banco (`segredo_ip`,
+  que nunca sai do banco), apagado depois de 24 horas pela `toada.limpeza_diaria` (o workflow 02) e pela própria função. O resumo não diz quem pediu nem para qual
+  e-mail.
+
+Aplicada em `sql/006_limite_ip.sql`, `n8n/10 - Conta - Entrar.json`, `design/voz.md` (6.5), `fluxo/arquitetura.md`,
+`fase3/plano.md` e `sql/LEIA-ME.md`. Os números DEC-127 e DEC-128 são os do #114 e do #115.
 
 ## DEC-128 — O site do Toada publicado por uma Action, com o endereço da API num segredo
 
@@ -23,6 +51,58 @@ Próximo número livre: **DEC-129**.
 Aplicada no `toada` (a Action, o `assets/config.js`, o `verificar_design.mjs` e o `CLAUDE.md`) e aqui no
 `fase3/plano.md` (passos 1.2 e 4.3) e na cópia do `scripts/verificar_design.mjs`. Os números DEC-126 e DEC-127 são os
 do #112 e do #114.
+
+## DEC-127 — A cópia diária não para pela publicação que uma verde cobriu
+
+05/12/2026. A "Cópia diária do n8n" parava todo dia pela publicação do Merge do #92, que falhou em 01/12/2026 e foi
+resolvida pelas verdes de depois: a conferência (`scripts/conferir_publicacao.mjs`) contava toda publicação não verde
+desde a última cópia boa, e a cópia nunca tinha terminado bem. Agora, como a DEC-250 da Maria Luísa:
+
+- a publicação que **ainda não terminou** para a cópia sempre;
+- a que **falhou ou foi cancelada** para a cópia só se nenhuma publicação verde (que publicou; a pulada não conta) veio
+  depois dela. A verde de depois cobre a anterior: ela publica todo workflow que falta ou está diferente no n8n
+  (DEC-108), aplica os `sql/` que faltam (o banco anota o que já rodou) e manda o `conhecimento/` inteiro;
+- **a exceção:** a verde compara "o arquivo cabe no n8n" e não vê um parâmetro ou uma configuração **tirados** de um
+  workflow, nem o **nome** mudado (ela acha o workflow pelo id), nem um arquivo de workflow **renomeado ou apagado**;
+  só a publicação do próprio push manda isso. A ruim cujo push fez uma dessas continua parando a cópia, até o Claude
+  conferir e o Jean (ou o orquestrador) rodar a cópia com "Copiar mesmo assim". Sem resposta do GitHub, com o diff
+  grande demais para ler ou com mais de 1000 publicações para ler, a ruim também conta;
+- "depois" é pela última tentativa de cada publicação (o "Re-run jobs" de uma antiga conta como nova).
+
+Os casos ficam testados no próprio script (`--testar`), que a Action "Conferir n8n e SQL" roda em todo PR que mexe
+nele. O número DEC-126 é o do PR do workflow 10 (#112).
+
+## DEC-126 — Entrar pelo código: o workflow 10, o e-mail e os limites
+
+05/12/2026. O PR 4 da entrega 1 (DEC-123): o `sql/005_entrar.sql` e o workflow 10.
+
+- **Três webhooks** do app: `POST /entrar/codigo` (manda o código), `POST /entrar/confirmar` (confere e devolve a
+  sessão) e `POST /sair` (encerra a sessão ou todas, "Sair de todos os aparelhos"). No navegador, só o endereço do app
+  no GitHub Pages chama (CORS); isso não é autenticação, e os limites ficam no banco.
+- **O código só vai no e-mail.** O app nunca o recebe. Sai pelo Resend, com o remetente "Toada" no domínio da DEC-111,
+  assunto "Seu código do Toada" e um texto fixo, sem dado de saúde (`voz.md`, 6.9).
+- **Os limites:** até 5 códigos por e-mail por hora ("Já mandamos muitos códigos…"); 5 erros somados em 15 minutos
+  bloqueiam o e-mail por até 15 minutos ("Muitas tentativas…"); 20 erros em 24 horas bloqueiam até completar o dia,
+  contra o chute lento. Vale o último código que chegou. Se o e-mail não sai, o pedido é desfeito: não conta no limite
+  e o código anterior volta a valer. O endereço que o Resend recusa recebe "Confira o e-mail" e não vira falha. O
+  limite por IP fica no próprio Toada, no banco (DEC-129, que substitui a ideia de deixá-lo com o servidor).
+- **Conta nova e "Já tenho conta":** a conta nasce quando o código confere no fim do começo, com a data de nascimento;
+  abaixo de 14 nada é guardado, nem os códigos do e-mail (DEC-012). De 14 a 17 a conta nasce esperando o responsável
+  (DEC-035), só com o e-mail e a data de nascimento (de onde sai a faixa e o dia dos 18); o nome sobe quando ele
+  confirma (`entrada.md`). Quem já tem conta entra só com o e-mail e o código; o e-mail sem conta recebe "Não achamos
+  uma conta com esse e-mail." O código é conferido antes de dizer se a conta existe (assim ninguém descobre quem tem
+  conta sem o código), então quem toca em "Começar" depois pede outro. Quem faz o começo com um e-mail que já tem
+  conta entra na conta antiga (`nova: false`), e o app diz isso antes de seguir.
+- **O token** são 32 bytes aleatórios em base64url, entregues uma vez ao app; o banco guarda o SHA-256 (DEC-125).
+- **Nada fica no n8n:** o 10 não guarda execução nem quando dá erro (o 01 registra só o tipo); o e-mail que não saiu vira
+  falha `email_nao_saiu` na área do administrador.
+- **Os SQL seguem o próximo número livre** (DEC-123): o `005_entrar`; o do administrador fica com o seguinte (a lista
+  `003_base_tecnica`, `004_conta`, `005_admin` da DEC-123 passa a ser `003`, `004`, `005_entrar` e o do administrador
+  depois).
+
+Aplicada em `sql/005_entrar.sql`, `n8n/10 - Conta - Entrar.json`, `design/voz.md` (6.5 e 6.9),
+`fluxo/entrada.md`, `fluxo/arquitetura.md`, `fluxo/funcionalidades.md`, `fase3/plano.md`, `n8n/LEIA-ME.md` e
+`sql/LEIA-ME.md`.
 
 ## DEC-125 — A conta no banco: o código de entrada, a sessão e a limpeza
 
