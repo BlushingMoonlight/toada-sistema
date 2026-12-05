@@ -43,6 +43,36 @@ O mesmo esquema da Central da RXSync:
 - **Onde fica:** um endereço próprio dentro do site do Toada, que não aparece em lugar nenhum do app. O site é
   público, mas tudo o que a área mostra vem do servidor, só com a sessão do Jean.
 
+### A entrada, passo a passo (DEC-146)
+
+Três telas antes do Hoje do administrador. Nenhuma diz se um e-mail é ou não o do administrador: a resposta é a mesma
+para qualquer e-mail, e só o e-mail certo recebe o código.
+
+1. **Entrar:** e-mail e senha, e "Continuar".
+   - Certo, num aparelho lembrado: entra direto no Hoje (0 toques a mais). O aparelho lembrado já sabe o e-mail, e a
+     tela pede só a senha, com "Esquecer este aparelho".
+   - Certo, num aparelho novo: o código vai ao e-mail, e a tela seguinte é "O código".
+   - Errado: "E-mail ou senha não conferem", com quantas tentativas faltam antes do bloqueio.
+   - A 5ª errada do mesmo lugar em 15 minutos: a entrada fica bloqueada por 15 minutos, com a hora em que volta.
+   - Embaixo, "Primeiro acesso ou esqueci a senha".
+2. **O código:** os 6 números do e-mail (10 minutos, uma vez só), "Lembrar este aparelho" (marcado ou não) e
+   "Entrar". "Reenviar código" manda outro (vale o último), até 5 códigos por hora, como na entrada do app
+   (DEC-126). Código errado conta como tentativa errada, no mesmo bloqueio da senha.
+3. **Criar a senha** (o primeiro acesso, sem senha gravada, e o "Esqueci a senha"): o e-mail e "Mandar o código";
+   depois, na mesma tela, o código, a senha nova (no mínimo 12 caracteres) e "Criar a senha". Feito: a senha antiga
+   (se havia) deixa de valer, as sessões e os aparelhos lembrados saem, e a tela volta para "Entrar".
+
+| O que | Toques |
+| --- | --- |
+| Entrar num aparelho lembrado | 2 (a senha e "Entrar") |
+| Entrar num aparelho novo | 5 (e-mail, senha, "Continuar", o código, "Entrar") |
+| Primeiro acesso ou esqueci a senha | 6, mais a entrada (o link, o e-mail, "Mandar o código", o código, a senha nova, "Criar a senha") |
+
+**O que fica guardado** ([dados.md](dados.md), seção 14): o e-mail do administrador (vem do segredo `ADMIN_EMAIL`), a
+senha só como resumo que não se desfaz (bcrypt), os códigos só como resumo e por 1 dia, as sessões e os aparelhos
+lembrados só como resumo do token, o lugar das tentativas só como resumo com segredo, e o registro (12 meses) com cada
+entrada, tentativa errada, bloqueio, código pedido, senha criada e e-mail trocado, sem senha, código nem e-mail.
+
 ## A árvore
 
 ```mermaid
@@ -267,7 +297,9 @@ flowchart TD
 
 Detalhe em [arquitetura.md](arquitetura.md) (faixa 70–79, DEC-030):
 
-- **75 - Admin - Entrada:** senha, código, lembrança do aparelho, sessão e bloqueio.
+- **75 - Admin - Entrada:** senha, código, lembrança do aparelho, sessão e bloqueio; o primeiro acesso e o "Esqueci a
+  senha" (DEC-146).
+- **00 - Sistema - Aplicar SQL:** recebe da Action o e-mail do segredo `ADMIN_EMAIL` e o grava no banco (DEC-146).
 - **76 - Admin - Telas e ações:** lê as telas e faz as ações, com o nível de confirmação e o registro; inclui a chave
   Modo profissional (DEC-052).
 - **77 - Admin - Custo de IA:** todo dia, soma os tokens de cada chamada à IA (gravados por quem chamou) vezes o preço

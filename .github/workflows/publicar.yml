@@ -65,6 +65,11 @@ jobs:
         run: node scripts/publicar_n8n.mjs --todos --infra $([ "$PUBLICAR_TODOS" = "true" ] || echo --diferentes --alterados /tmp/alterados.txt)
       - name: 2. Aplicar os SQL novos no banco
         run: node scripts/aplicar_sql.mjs
+      # O e-mail do administrador vem do segredo ADMIN_EMAIL (DEC-146): depois dos SQL, porque a tabela é do 013.
+      - name: 2b. Gravar o e-mail do administrador (do segredo ADMIN_EMAIL)
+        env:
+          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+        run: node scripts/admin_email.mjs
       - name: 3. Publicar os outros workflows (o que falta ou está diferente)
         run: node scripts/publicar_n8n.mjs --todos --resto $([ "$PUBLICAR_TODOS" = "true" ] || echo --diferentes --alterados /tmp/alterados.txt)
       # Depois dos workflows (o 04 precisa estar no ar) e dos SQL (as tabelas da base técnica vêm do 003).

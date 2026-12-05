@@ -1,0 +1,1312 @@
+{
+  "name": "75 - Admin - Entrada",
+  "active": true,
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Admin - Entrada\n\nA entrada da área do administrador (administrador.md, \"A entrada, passo a passo\"; DEC-146, DEC-147). A regra fica no banco (sql/013_admin_entrada); aqui só se lê o pedido, chama a função, manda o e-mail e responde.\n\n1. **POST /admin/entrar** { email, senha, lembranca, aparelho }: **toada.admin_entrar**. Aparelho lembrado entra direto (a sessão); aparelho novo recebe o código no e-mail.\n2. **POST /admin/codigo** { codigo, lembrar, aparelho }: **toada.admin_conferir_codigo** (a sessão e, se pedido, a lembrança do aparelho).\n3. **POST /admin/reenviar** { aparelho }: **toada.admin_reenviar** (só depois de uma senha certa; até 5 códigos por hora).\n4. **POST /admin/senha-pedir** { email, aparelho }: **toada.admin_pedir_senha** (o primeiro acesso e \"Esqueci a senha\"; a mesma resposta para qualquer e-mail).\n5. **POST /admin/senha** { codigo, senha, aparelho }: **toada.admin_criar_senha** (a senha nova encerra as sessões e esquece os aparelhos).\n6. **POST /admin/sair** (sessão no cabeçalho Authorization) { todos, lembranca }: **toada.admin_sair**.\n\nO bloqueio (5 erros em 15 minutos por lugar) usa o IP que o Traefik grava; só o resumo fica no banco. O código e o e-mail só passam daqui para o **Resend** (credencial **Resend (Toada)**) e nunca voltam ao navegador. Nenhuma execução fica guardada.",
+        "height": 520,
+        "width": 560
+      },
+      "id": "70682e8d-297c-488f-b449-4e8529d65fcb",
+      "name": "Leia-me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -560
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "admin/entrar",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      },
+      "id": "c0940dc5-f657-4ae9-b586-de72b1b178b3",
+      "name": "Receber (entrar)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "d8c6fecb-dc87-48d4-a8ce-0383c9c242ef"
+    },
+    {
+      "parameters": {
+        "jsCode": "const w = $('Receber (entrar)').first().json;\nconst h = w.headers || {};\n// O IP de quem pediu: o Traefik grava o X-Real-Ip com o endereço da conexão. Sem ele, o último do X-Forwarded-For.\nconst xff = String(h['x-forwarded-for'] || '').split(',').map(x => x.trim()).filter(Boolean);\nconst ip = String(h['x-real-ip'] || xff[xff.length - 1] || '').slice(0, 64);\nconst b = w.body || {};\nconst txt = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');\nconst aparelho = txt(b.aparelho, 120);\nconst email = txt(b.email, 300).toLowerCase();\nconst senha = typeof b.senha === 'string' && b.senha.length <= 200 ? b.senha : '';\nconst lembranca = /^[A-Za-z0-9_-]{43}$/.test(String(b.lembranca || '')) ? b.lembranca : '';\nreturn [{ json: { ok: email.length > 0 && senha.length > 0, email, senha, lembranca, aparelho, ip } }];"
+      },
+      "id": "0cb7ded7-064b-42ce-aa74-2f1e2d96bd8a",
+      "name": "Ler o pedido (entrar)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f0beb21e-f9a1-40e2-8a0b-ac28b4e828f3",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "bc895a96-ba31-46b4-b4cb-47a58840f1b1",
+      "name": "Pedido certo? (entrar)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Confere o e-mail e a senha (bcrypt) dentro do bloqueio do lugar. Aparelho lembrado: a sessão; novo: o código.\nSELECT toada.admin_entrar($1, $2, $3, $4, $5) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.email, $json.senha, $json.lembranca, $json.aparelho, $json.ip ] }}"
+        }
+      },
+      "id": "8791ca8a-5e9d-464a-bf3f-2796185a910f",
+      "name": "Chamar o banco (entrar)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        660,
+        -80
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "4fc957c2-bd85-4fef-a314-cd9bf314a7bc",
+              "leftValue": "={{ typeof $json.r.codigo === 'string' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c10fa43b-bc14-4f54-b624-25c3094f8ab3",
+      "name": "Tem código? (entrar)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.r.ok === false || $json.r.token ? $json.r : { ok: true }) }}",
+        "options": {}
+      },
+      "id": "712466a2-561c-44a5-8fef-07918e6e488e",
+      "name": "Responder sem código (entrar)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "admin/codigo",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      },
+      "id": "14ece940-c344-45d2-85c4-3b9e2f229b6b",
+      "name": "Receber (código)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        600
+      ],
+      "webhookId": "bb8024fe-bebc-41bc-a1fa-46a06b160b69"
+    },
+    {
+      "parameters": {
+        "jsCode": "const w = $('Receber (código)').first().json;\nconst h = w.headers || {};\n// O IP de quem pediu: o Traefik grava o X-Real-Ip com o endereço da conexão. Sem ele, o último do X-Forwarded-For.\nconst xff = String(h['x-forwarded-for'] || '').split(',').map(x => x.trim()).filter(Boolean);\nconst ip = String(h['x-real-ip'] || xff[xff.length - 1] || '').slice(0, 64);\nconst b = w.body || {};\nconst txt = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');\nconst aparelho = txt(b.aparelho, 120);\nconst codigo = txt(b.codigo, 6);\nreturn [{ json: { ok: /^[0-9]{6}$/.test(codigo), codigo, lembrar: b.lembrar === true, aparelho, ip } }];"
+      },
+      "id": "41b284c6-01e1-4afe-9fe2-b819febc31f3",
+      "name": "Ler o pedido (código)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        600
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "17333bde-18c7-4ac2-b823-36c7e0a4b269",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "8deeb475-b13a-42ae-86d4-6534afaa2654",
+      "name": "Pedido certo? (código)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        600
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O código da entrada (10 minutos, uma vez só). Certo: a sessão e, se pedido, a lembrança do aparelho.\nSELECT toada.admin_conferir_codigo($1, $2::boolean, $3, $4) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.codigo, $json.lembrar, $json.aparelho, $json.ip ] }}"
+        }
+      },
+      "id": "9923125a-a22b-4d00-9942-4d39664d4972",
+      "name": "Chamar o banco (código)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        660,
+        520
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.r) }}",
+        "options": {}
+      },
+      "id": "d7c46b0b-6704-4043-8f1a-b4c4a9ae957d",
+      "name": "Responder (código)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "admin/reenviar",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      },
+      "id": "b55cd0ee-aed2-472c-b563-c4cbf68ceb02",
+      "name": "Receber (reenviar)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        900
+      ],
+      "webhookId": "1893b08c-0516-48a3-b46c-7dc622adbd02"
+    },
+    {
+      "parameters": {
+        "jsCode": "const w = $('Receber (reenviar)').first().json;\nconst h = w.headers || {};\n// O IP de quem pediu: o Traefik grava o X-Real-Ip com o endereço da conexão. Sem ele, o último do X-Forwarded-For.\nconst xff = String(h['x-forwarded-for'] || '').split(',').map(x => x.trim()).filter(Boolean);\nconst ip = String(h['x-real-ip'] || xff[xff.length - 1] || '').slice(0, 64);\nconst b = w.body || {};\nconst txt = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');\nconst aparelho = txt(b.aparelho, 120);\nreturn [{ json: { ok: true, aparelho, ip } }];"
+      },
+      "id": "9814620a-4159-4425-8f62-de67bc3c5a59",
+      "name": "Ler o pedido (reenviar)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        900
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "7cc5928c-6bd0-4f34-9506-b01ca37b5ef9",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "82e8899a-7bde-4540-9d33-4d3d54224fa9",
+      "name": "Pedido certo? (reenviar)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        900
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Outro código da entrada, só depois de uma senha certa (até 5 por hora; vale o último).\nSELECT toada.admin_reenviar($1, $2) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.aparelho, $json.ip ] }}"
+        }
+      },
+      "id": "d80ed791-1d18-4ab5-84e1-ec1f8654c321",
+      "name": "Chamar o banco (reenviar)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        660,
+        820
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "472c19a2-8ee5-4821-acc2-049c0ba7d254",
+              "leftValue": "={{ typeof $json.r.codigo === 'string' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "4b8bf1e8-da4c-4dfc-84f2-009168d5c1f5",
+      "name": "Tem código? (reenviar)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        820
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.r.ok === false || $json.r.token ? $json.r : { ok: true }) }}",
+        "options": {}
+      },
+      "id": "84680e27-41b4-4bad-9900-814982c5c1cc",
+      "name": "Responder sem código (reenviar)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        940
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "admin/senha-pedir",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      },
+      "id": "61a371ce-88a9-45b8-8588-f268fa80e7aa",
+      "name": "Receber (pedir a senha)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        1300
+      ],
+      "webhookId": "75fd69fd-639e-4a11-a25a-6173c091a177"
+    },
+    {
+      "parameters": {
+        "jsCode": "const w = $('Receber (pedir a senha)').first().json;\nconst h = w.headers || {};\n// O IP de quem pediu: o Traefik grava o X-Real-Ip com o endereço da conexão. Sem ele, o último do X-Forwarded-For.\nconst xff = String(h['x-forwarded-for'] || '').split(',').map(x => x.trim()).filter(Boolean);\nconst ip = String(h['x-real-ip'] || xff[xff.length - 1] || '').slice(0, 64);\nconst b = w.body || {};\nconst txt = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');\nconst aparelho = txt(b.aparelho, 120);\nconst email = txt(b.email, 300).toLowerCase();\nreturn [{ json: { ok: email.length > 0, email, aparelho, ip } }];"
+      },
+      "id": "8571fa8d-4094-4f73-8941-f78680909d0d",
+      "name": "Ler o pedido (pedir a senha)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        1300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "2377ce48-c940-4b5d-bb79-2f22bb4ed52f",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c90a2bdf-17d0-449b-af32-60de10eec001",
+      "name": "Pedido certo? (pedir a senha)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        1300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O primeiro acesso e \"Esqueci a senha\": só o e-mail do administrador recebe o código; a resposta é a mesma.\nSELECT toada.admin_pedir_senha($1, $2, $3) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.email, $json.aparelho, $json.ip ] }}"
+        }
+      },
+      "id": "c01e0c18-553a-4ccb-b87f-45d5ebf84e0c",
+      "name": "Chamar o banco (pedir a senha)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        660,
+        1220
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "ed49dc7e-accf-4375-a3bc-3719792b91d0",
+              "leftValue": "={{ typeof $json.r.codigo === 'string' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "5cc42162-7d90-451a-803b-b0712c248f60",
+      "name": "Tem código? (pedir a senha)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        1220
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.r.ok === false || $json.r.token ? $json.r : { ok: true }) }}",
+        "options": {}
+      },
+      "id": "0d002fe4-7b64-418f-9578-a2582a59b34d",
+      "name": "Responder sem código (pedir a senha)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        1340
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "admin/senha",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      },
+      "id": "58287498-db55-411a-8a07-89f44253d3a9",
+      "name": "Receber (senha nova)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        1700
+      ],
+      "webhookId": "57363539-0fb3-412b-8b03-c54d6de2df51"
+    },
+    {
+      "parameters": {
+        "jsCode": "const w = $('Receber (senha nova)').first().json;\nconst h = w.headers || {};\n// O IP de quem pediu: o Traefik grava o X-Real-Ip com o endereço da conexão. Sem ele, o último do X-Forwarded-For.\nconst xff = String(h['x-forwarded-for'] || '').split(',').map(x => x.trim()).filter(Boolean);\nconst ip = String(h['x-real-ip'] || xff[xff.length - 1] || '').slice(0, 64);\nconst b = w.body || {};\nconst txt = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');\nconst aparelho = txt(b.aparelho, 120);\nconst codigo = txt(b.codigo, 6);\nconst senha = typeof b.senha === 'string' && b.senha.length <= 200 ? b.senha : '';\nreturn [{ json: { ok: /^[0-9]{6}$/.test(codigo) && senha.length > 0, codigo, senha, aparelho, ip } }];"
+      },
+      "id": "c511ebf5-166d-4390-8553-79dd45ba6a16",
+      "name": "Ler o pedido (senha nova)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        1700
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "757db165-2c39-4b5f-ac16-864da953fc77",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "810b39dc-1092-4b48-8b7a-fce09071c988",
+      "name": "Pedido certo? (senha nova)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        1700
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- A senha nova (12 a 200 caracteres) com o código da senha. Encerra as sessões e esquece os aparelhos.\nSELECT toada.admin_criar_senha($1, $2, $3, $4) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.codigo, $json.senha, $json.aparelho, $json.ip ] }}"
+        }
+      },
+      "id": "f32f98ae-7c15-4117-9b57-7f088c978592",
+      "name": "Chamar o banco (senha nova)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        660,
+        1620
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.r) }}",
+        "options": {}
+      },
+      "id": "d6df1db4-77ff-4a45-a284-3039f50a3901",
+      "name": "Responder (senha nova)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        1620
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "admin/sair",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      },
+      "id": "421cb045-cfc3-42f9-b45f-78dbad803c6b",
+      "name": "Receber (sair)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        2100
+      ],
+      "webhookId": "5d26d9b4-c1f6-48e0-aff2-5ab36ebb1df1"
+    },
+    {
+      "parameters": {
+        "jsCode": "const w = $('Receber (sair)').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body || {};\nconst lembranca = /^[A-Za-z0-9_-]{43}$/.test(String(b.lembranca || '')) ? b.lembranca : '';\nreturn [{ json: { token, todos: b.todos === true, lembranca } }];"
+      },
+      "id": "1c4b6ac1-a3a8-40ca-bd0f-a7896d71206a",
+      "name": "Ler o pedido (sair)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        2100
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Encerra esta sessão, ou todas com os aparelhos (só com sessão válida); com a lembrança, esquece o aparelho.\nSELECT toada.admin_sair($1, $2::boolean, $3) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.token, $json.todos, $json.lembranca ] }}"
+        }
+      },
+      "id": "afc71270-d27c-4260-9612-b9a1efb76d72",
+      "name": "Chamar o banco (sair)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        440,
+        2100
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.r) }}",
+        "options": {}
+      },
+      "id": "1324952e-eb55-4716-aa2b-66a4b1a4037b",
+      "name": "Responder (sair)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        2100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.resend.com/emails",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  from: 'Toada <codigo@duartecavalheiro.com>',\n  to: [ $json.r.email ],\n  subject: 'Código da área do administrador do Toada',\n  text: 'Seu código para a área do administrador do Toada é ' + $json.r.codigo + '. Ele vale 10 minutos.\\n\\nSe não foi você que pediu, ignore este e-mail e troque a senha: ninguém entra sem o código.'\n}) }}",
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "89f7daa2-121b-42a1-93b8-892720ec988e",
+      "name": "Mandar o código",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        600
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Resend (Toada)"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "4724d9e0-0a07-4c16-955a-4d4fc0399f90",
+              "leftValue": "={{ Number($json.statusCode) >= 200 && Number($json.statusCode) < 300 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "261b5b52-6e53-4aa4-8574-9716de9e6f72",
+      "name": "O e-mail saiu?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1540,
+        600
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, passo: 'codigo' }) }}",
+        "options": {}
+      },
+      "id": "726beafd-03cd-469c-afc3-bbbdf96094f1",
+      "name": "Responder código mandado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1760,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O e-mail não saiu: só o tipo, nunca o endereço nem o código (DEC-018).\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '75 - Admin - Entrada', 'Mandar o código', 'email_nao_saiu' ] }}"
+        }
+      },
+      "id": "6d995e4a-164b-46ec-88aa-4d410a3c8d71",
+      "name": "Registrar falha do e-mail",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1760,
+        700
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'email_falhou' }) }}",
+        "options": {
+          "responseCode": 502
+        }
+      },
+      "id": "de5442ef-f603-43b6-8369-56f302cef3f8",
+      "name": "Responder e-mail falhou",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1980,
+        700
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'pedido_invalido' }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "b18d4756-0e2a-4ee3-9a81-d8e03070b677",
+      "name": "Responder pedido inválido",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        2400
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'erro' }) }}",
+        "options": {
+          "responseCode": 500
+        }
+      },
+      "id": "1861925e-1aeb-4ce1-86e6-87570af4961b",
+      "name": "Responder erro do servidor",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        2400
+      ]
+    }
+  ],
+  "connections": {
+    "Receber (entrar)": {
+      "main": [
+        [
+          {
+            "node": "Ler o pedido (entrar)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o pedido (entrar)": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (entrar)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (entrar)": {
+      "main": [
+        [
+          {
+            "node": "Chamar o banco (entrar)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chamar o banco (entrar)": {
+      "main": [
+        [
+          {
+            "node": "Tem código? (entrar)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tem código? (entrar)": {
+      "main": [
+        [
+          {
+            "node": "Mandar o código",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem código (entrar)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber (código)": {
+      "main": [
+        [
+          {
+            "node": "Ler o pedido (código)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o pedido (código)": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (código)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (código)": {
+      "main": [
+        [
+          {
+            "node": "Chamar o banco (código)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chamar o banco (código)": {
+      "main": [
+        [
+          {
+            "node": "Responder (código)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber (reenviar)": {
+      "main": [
+        [
+          {
+            "node": "Ler o pedido (reenviar)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o pedido (reenviar)": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (reenviar)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (reenviar)": {
+      "main": [
+        [
+          {
+            "node": "Chamar o banco (reenviar)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chamar o banco (reenviar)": {
+      "main": [
+        [
+          {
+            "node": "Tem código? (reenviar)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tem código? (reenviar)": {
+      "main": [
+        [
+          {
+            "node": "Mandar o código",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem código (reenviar)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber (pedir a senha)": {
+      "main": [
+        [
+          {
+            "node": "Ler o pedido (pedir a senha)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o pedido (pedir a senha)": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (pedir a senha)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (pedir a senha)": {
+      "main": [
+        [
+          {
+            "node": "Chamar o banco (pedir a senha)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chamar o banco (pedir a senha)": {
+      "main": [
+        [
+          {
+            "node": "Tem código? (pedir a senha)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tem código? (pedir a senha)": {
+      "main": [
+        [
+          {
+            "node": "Mandar o código",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem código (pedir a senha)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber (senha nova)": {
+      "main": [
+        [
+          {
+            "node": "Ler o pedido (senha nova)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o pedido (senha nova)": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (senha nova)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (senha nova)": {
+      "main": [
+        [
+          {
+            "node": "Chamar o banco (senha nova)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chamar o banco (senha nova)": {
+      "main": [
+        [
+          {
+            "node": "Responder (senha nova)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber (sair)": {
+      "main": [
+        [
+          {
+            "node": "Ler o pedido (sair)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o pedido (sair)": {
+      "main": [
+        [
+          {
+            "node": "Chamar o banco (sair)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chamar o banco (sair)": {
+      "main": [
+        [
+          {
+            "node": "Responder (sair)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mandar o código": {
+      "main": [
+        [
+          {
+            "node": "O e-mail saiu?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do e-mail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "O e-mail saiu?": {
+      "main": [
+        [
+          {
+            "node": "Responder código mandado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do e-mail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar falha do e-mail": {
+      "main": [
+        [
+          {
+            "node": "Responder e-mail falhou",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false,
+    "timezone": "America/Sao_Paulo",
+    "availableInMCP": false,
+    "errorWorkflow": "nome:01 - Sistema - Falhas"
+  }
+}

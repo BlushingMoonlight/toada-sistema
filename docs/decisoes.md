@@ -3,7 +3,37 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-147**.
+Próximo número livre: **DEC-148**.
+
+## DEC-147 — A entrada do administrador por dentro: o `013_admin_entrada` e o workflow 75
+
+05/12/2026. O PR 12 da entrega 1 (DEC-123): o `sql/013_admin_entrada.sql`, o workflow 75 e o ramo do e-mail no 00.
+Detalha a DEC-146 e o "Entrada e segurança" do `fluxo/administrador.md`, sem regra nova de produto.
+
+- **A senha** fica só como resumo bcrypt (o `pgcrypto`, custo 12), de 12 a 200 caracteres. Errar o e-mail, errar a
+  senha e entrar antes de existir senha dão a mesma resposta ("E-mail ou senha não conferem"): ninguém descobre qual
+  é o e-mail do administrador nem se a senha já existe.
+- **O bloqueio** é por lugar (a rede, com o segredo da DEC-129, com outro rótulo): 5 erros em 15 minutos, somando a
+  senha e o código, bloqueiam o lugar até 15 minutos depois do último erro. IP vazio ou ilegível conta como um lugar
+  só. A resposta diz quantas tentativas faltam.
+- **Os códigos** (6 números, 10 minutos, uma vez só) são os mesmos da DEC-126: até 5 por hora, somando a entrada e a
+  senha nova, e vale o último. Cada código cai no 5º erro. O "Reenviar código" da entrada só manda outro depois de uma
+  senha certa nos últimos 30 minutos; o do "Primeiro acesso ou esqueci a senha" é pedir de novo pelo e-mail, que
+  responde igual para qualquer e-mail (só o do administrador recebe).
+- **A senha nova** encerra todas as sessões e esquece todos os aparelhos lembrados.
+- **O e-mail trocado** (o segredo `ADMIN_EMAIL` com outro valor) encerra as sessões, esquece os aparelhos e
+  invalida os códigos; a senha continua, e a entrada passa a pedir o e-mail novo. O mesmo e-mail não muda nada.
+- **O caminho do e-mail:** a Action "Publicar no banco e no n8n" manda o segredo ao workflow 00, pela mesma
+  conferência de origem dos SQL (OIDC, só da `main`), e o 00 chama a `toada.admin_definir_email`. O 00 deixa de
+  guardar também as execuções com erro, para nenhuma guardar o e-mail; as falhas continuam no workflow 01.
+- **A sessão e o aparelho lembrado** são tokens que saem uma vez só (o banco guarda o SHA-256): a sessão vale 8 horas
+  e 30 minutos sem uso, e o porteiro do administrador (`toada.admin_porteiro`) renova o uso a cada pedido; o aparelho
+  lembrado vale 30 dias sem uso e 90 no máximo. "Sair", "Sair de todos" (só com a sessão válida) e "Esquecer este
+  aparelho" ficam no `POST /admin/sair`.
+- **A limpeza diária** apaga os códigos depois de 1 dia, as tentativas depois de 24 horas, as sessões e os aparelhos
+  30 dias depois de deixarem de valer e o registro depois de 12 meses.
+- **O registro** guarda cada entrada, tentativa errada, bloqueio, código pedido, senha criada, saída e e-mail
+  gravado ou trocado, com o resumo do lugar; nunca a senha, o código, o token nem o e-mail.
 
 ## DEC-146 — A entrada do administrador: o e-mail num segredo e a primeira senha por um código
 

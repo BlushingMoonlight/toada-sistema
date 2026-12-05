@@ -193,7 +193,7 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 
 | # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 13.01 | Entrada do administrador | Senha, código no e-mail, aparelho lembrado, bloqueio, registro | [administrador.md](administrador.md); workflow 75 | AE | Jean | 1 | desenhado na Fase 2 | DEC-025 |
+| 13.01 | Entrada do administrador | Senha, código no e-mail, aparelho lembrado, bloqueio, registro; o primeiro acesso e "Esqueci a senha" pelo código; o e-mail do segredo `ADMIN_EMAIL` | [administrador.md](administrador.md); workflow 75 (PR 12) | AE | Jean | 1 | no ar o workflow 75 e o `013_admin_entrada` (PR 12); as telas no PR 13 | DEC-025, DEC-146, DEC-147 |
 | 13.02 | Hoje do administrador | Falhas, atrasos, números do dia e do mês, custo de IA sobre a receita | administrador.md; workflow 76 | AH | Jean | 1 | desenhado na Fase 2 | DEC-025 |
 | 13.03 | Pessoas | Busca, ficha sem conteúdo de saúde, ações com nível de confirmação | administrador.md; workflow 76 | AP, AP2 | Jean | 1 | desenhado na Fase 2 | DEC-025 |
 | 13.04 | Assinaturas | Receita, testes convertidos, atrasos, cancelamentos | administrador.md; workflow 76 | AA, AA2 | Jean | 1 | desenhado na Fase 2 | DEC-025 |

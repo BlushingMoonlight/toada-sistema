@@ -201,7 +201,7 @@ Nome `NN - Área - Nome`, arquivo com o mesmo nome (ver o `CLAUDE.md`).
 | 66 | `66 - Evolução - Retorno do mês` | Todo mês e webhook | O retorno do mês (começo e fim do mês, o que foi difícil, o que muda), a proposta do mês e o relatório para o profissional, que a pessoa escolhe e baixa (DEC-063) |
 | 70 | `70 - Assinatura - Cobrança` | Webhook (app e Asaas) | Cria o cliente e a assinatura no Asaas (o CPF passa direto, sem ficar no banco), devolve o link de pagamento, troca de plano e de forma, cancela; recebe os avisos do Asaas (`/asaas`, com o token do webhook conferido e cada evento tratado uma vez só) e muda o estado da assinatura ([assinatura.md](assinatura.md)) |
 | 71 | `71 - Assinatura - Rotina diária` | Todo dia, de manhã | Fim do teste (avisos dos dias 5 e 7, pausa no dia 8), atraso (aviso e pausa no dia 8), aviso ao responsável de 14 a 17, e-mails 30 e 7 dias antes de apagar uma conta pausada, e a exclusão depois de 90 dias pausada |
-| 75 | `75 - Admin - Entrada` | Webhook | Senha, código no e-mail, lembrança do aparelho, sessão e bloqueio do administrador ([administrador.md](administrador.md)) |
+| 75 | `75 - Admin - Entrada` | Webhook | Senha, código no e-mail, lembrança do aparelho, sessão e bloqueio do administrador, o primeiro acesso e "Esqueci a senha" ([administrador.md](administrador.md), DEC-146, DEC-147) |
 | 76 | `76 - Admin - Telas e ações` | Webhook | Lê as telas do administrador e faz as ações, com o nível de confirmação e o registro; nunca devolve conteúdo de saúde. **Muda:** a chave Modo profissional, de nível 3, com a conta dos itens com e sem protocolo aprovado (DEC-052) |
 | 77 | `77 - Admin - Custo de IA` | Todo dia, de madrugada | Soma os tokens de cada chamada à IA (`uso_ia`, gravada pelo 20, 31, 48, 50, 61, 64, 65 e 66) vezes o preço do modelo (`precos_ia`) |
 | 78 | `78 - Admin - Protocolos` | Webhook (chamado pela Action "Rodar os cenários" e pelo 76) | O estado, as versões, quem aprovou e o histórico dos protocolos; roda os cenários de `cenarios.md` com uma versão e grava as amostras (`amostras_plano`), nunca de pessoas (DEC-067) |
@@ -226,7 +226,7 @@ restrito.
 | Personal | `mensagens`, `memoria`, `propostas` |
 | Avisos | `inscricoes_push`, `avisos_enviados`, `preferencias_avisos` |
 | Assinatura | `assinaturas` (plano, estado, datas, forma, quem paga, códigos do Asaas), `pagamentos`, `asaas_eventos_vistos` (cada aviso do Asaas tratado uma vez só) |
-| Administrador | `admin_acesso`, `admin_sessoes`, `admin_lembrancas`, `admin_registro`, `admin_chaves` (com `modo_profissional`: ligada ou não, quem ligou, quando), `uso_ia`, `precos_ia` (as falhas ficam no grupo Sistema) |
+| Administrador | `admin_acesso`, `admin_codigos`, `admin_tentativas`, `admin_sessoes`, `admin_lembrancas`, `admin_registro` (as seis no `013_admin_entrada`, DEC-147), `admin_chaves` (com `modo_profissional`: ligada ou não, quem ligou, quando), `uso_ia`, `precos_ia` (as falhas ficam no grupo Sistema) |
 | Base técnica (`sql/003_base_tecnica.sql`, DEC-124) | `protocolos` (id, versão, área, para quem vale, regras, fontes, estado, `aprovado_por`, `aprovado_em`), `trechos_protocolo` (os pedaços para a busca, com o índice de texto), `exercicios` (o catálogo, com `padrao_movimento` e `regiao_carga`), gravados pelo 04; as vistas `protocolos_vigentes` e `exercicios_vigentes` (só o aprovado); `amostras_plano` (os planos dos cenários, nunca de pessoas) entra com o 78 (DEC-051, DEC-067) |
 | Sistema (`sql/001_sistema.sql`, DEC-106) | `estado_workflows` (o que cada workflow lembra; a última rodada de cada rotina), `falhas` (DEC-018), `textos_fixos` (as mensagens de segurança e as palavras de risco, com versão), `sql_aplicados` (o que o workflow 00 já aplicou, com o resumo de cada arquivo) |
 
@@ -268,7 +268,7 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
 | `POST /responsavel/convite`, `POST /responsavel/estado` (o adolescente); `POST /responsavel/codigo`, `POST /responsavel/entrar` (o responsável, pelo e-mail); `POST /responsavel/area`, `POST /responsavel/confirmar` (o responsável, com a sessão dele); `POST /responsavel/config` (no próximo par, DEC-137) | 15 | Vínculo com o responsável (14 a 17 anos) |
 | `POST /assinatura/assinar`, `POST /assinatura/trocar`, `POST /assinatura/cancelar`, `GET /assinatura` | 70 | Assinatura (a pessoa ou o responsável) |
 | `POST /asaas` | 70 | Avisos do Asaas (não é chamado pelo app) |
-| `POST /admin/entrar`, `POST /admin/codigo`, `POST /admin/acao`, `GET /admin/tela` | 75, 76, 78 | Área do administrador (Protocolos pelo 78) |
+| `POST /admin/entrar`, `/admin/codigo`, `/admin/reenviar`, `/admin/senha-pedir`, `/admin/senha` e `/admin/sair` (75); `POST /admin/acao`, `GET /admin/tela` (76, 78) | 75, 76, 78 | Área do administrador (Protocolos pelo 78) |
 | `POST /conhecimento` | 04 | Publicação de `conhecimento/` (só a Action, não é chamado pelo app) |
 | `POST /cenarios` | 78 | Os cenários antes do Merge (só a Action, não é chamado pelo app) |
 
