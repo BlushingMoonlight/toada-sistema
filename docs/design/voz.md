@@ -536,7 +536,7 @@ antes de tudo.
 
 - **Título:** Cuidado com a glicose baixa
 - **Texto:** "Com insulina, o exercício pode baixar a glicose, até horas depois. Combine com seu médico como medir e o
-  que fazer antes e depois do treino. Por isso, o Toada não sugere déficit, jejum nem proteína alta."
+  que fazer antes do treino e depois dele. Por isso, o Toada não sugere déficit, jejum nem proteína alta."
 - **Botões:** "Entendi"
 
 ### 7.8 Pressão alta, doença renal ou do coração

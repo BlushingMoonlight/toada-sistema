@@ -3,7 +3,50 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-133**.
+Próximo número livre: **DEC-134**.
+
+## DEC-133 — As telas do Começo e a proposta calculada no aparelho
+
+05/12/2026. O PR 7 da entrega 1 (DEC-123), no `toada`, em cima da base do app (DEC-132).
+
+- **As telas:** os passos 2 a 14 de `entrada.md` ficam em `app/comeco/`, um arquivo por passo, como o protótipo
+  aprovado, e seguem fechados até o Hoje (DEC-132). A ordem, quem vê cada passo e os toques são os de `entrada.md`. Cada
+  tela só abre com os passos de antes respondidos, e o "Voltar" vai ao passo anterior que vale para a pessoa. Mudar
+  uma resposta tira o que deixou de valer (o "Antes do déficit" de quem não perde mais gordura, a gestação de quem
+  marcou masculino, a experiência da modalidade desmarcada), como o banco faz (DEC-130).
+- **Tudo no aparelho até o código** (`entrada.md`). Abaixo de 14 anos, nada fica guardado. Depois do código, de 18 anos
+  em diante, as respostas vão **uma vez** ao workflow 11 (`/comeco`) e saem do aparelho. Sem rede ou com o servidor
+  fora, ficam e vão na próxima abertura. Recusadas de vez, saem do aparelho. De 14 a 17, ficam no aparelho até o
+  responsável confirmar (PR 10 e 11).
+- **A proposta (passo 14) é calculada no aparelho** (`app/motor.js`), sem servidor e sem IA, pelos protocolos em
+  rascunho do `conhecimento/` (`necessidades`, `hidratacao-sodio`, `adolescentes`, `condicoes-especiais`,
+  `divisoes-por-dias`, `corrida`, `bike`, `concorrente`). Os números do protótipo eram ilustrativos; valem os dos
+  protocolos:
+  - a Ana: gasto ~1.715 kcal, calorias 1.429 (o piso), proteína 140 g e água 2,4 L;
+  - o Lucas: proteína 70 g (1,2 g/kg) e água 2,5 L (o começo da faixa masculina), em vez dos 90 g e 2,1 L do protótipo.
+  A musculação mostra a divisão (corpo inteiro, superior, inferior) sem os minutos, que a Dani pergunta nos próximos
+  dias. A corrida e a bike mostram o treino mais longo da semana pelo começo da faixa, + 10% (+ 5% de 14 a 17), com a
+  musculação de antes dele com a perna leve.
+  Nunca há:
+  - déficit de 14 a 17, na gestação, com doença renal, insulina, transtorno alimentar, remédio para emagrecer ou IMC
+    abaixo de 18,5;
+  - calorias à vista de 14 a 17, na gestação ou com transtorno alimentar;
+  - proteína nem água com doença renal;
+  - proposta no modo cuidado.
+- **Os pontos que o protótipo não dizia:**
+  1. **Gestação:** marcada no passo 12, pergunta qual das três vale (grávida, amamentando ou pós-parto), porque o banco
+     guarda a fase (1 toque a mais).
+  2. **Só a gestação:** a tela do cuidado mostra o texto 7.6 do `voz.md`, com "Entendi" no lugar de "Ainda não".
+  3. **Passo 13:** pergunta sem resposta vale "não".
+  4. **"Mudar um número":** mostra as respostas que mudam os números (altura e peso, objetivo, dias e rotina), para
+     corrigir. Mudar a meta direto vem com as metas do Hoje.
+  5. **"Prefiro não dizer" no passo 13:** a proposta lembra que o déficit não serve se uma das situações valer.
+  6. **O consentimento do passo 3** vai com a versão `saude-v1-rascunho`. O texto completo vem com a revisão jurídica
+     (tarefa do Jean); ela troca a versão.
+  7. **O texto 7.7:** "antes do treino e depois dele", porque "antes e depois" é palavra proibida no app (`voz.md`, 1).
+  8. **A fala do passo 14 de 14 a 17:** "força, movimento e energia para o dia", porque nem todo adolescente corre.
+- **Os textos fixos de segurança** (7.2, 7.4, 7.6, 7.7, 7.8, 7.9) entram como estão no `voz.md`, sem a marca de rascunho na
+  tela. A Q-016 (quem revisa esses textos) precisa fechar antes de o app abrir no PR 20.
 
 ## DEC-132 — A base do app real: a pasta `app/`, a sessão, a fila e o service worker
 

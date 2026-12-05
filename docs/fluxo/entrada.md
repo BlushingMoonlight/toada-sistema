@@ -42,7 +42,7 @@ novos e só aparecem em certos casos.
 | 11 (10) | Fora do treino, o dia é: mais sentado, mais em pé, trabalho braçal | Escolhe um | `rotina_trabalho` | 1 |
 | 12 (11, muda) | **Triagem:** a lista própria do Toada (DEC-061; ver "A triagem própria" abaixo). Se `sexo_calculo` for feminino ou "prefiro não dizer", também: grávida, amamentando ou no pós-parto | "Nenhuma destas" ou marca as que valem e "Continuar" | `triagem_seguranca`, `gestacao` | 1 (nenhuma) ou 3 |
 | 13 (novo) | **Antes do déficit** (DEC-061, Q-096 e Q-097), **só para quem escolheu "perder gordura"** no passo 5: três perguntas sim ou não, cada uma com "Prefiro não dizer" (ver "Antes do déficit" abaixo) | "Nenhuma destas" ou responde as três e "Continuar" | `condicoes_saude`, `medicamentos_relevantes`, `historico_ta` | 1 (nenhuma) ou 4 (0 sem "perder gordura") |
-| 14 (12) | A proposta inicial, **calculada no próprio aparelho**: quanto a pessoa gasta por dia (estimado, e de onde veio), as metas do dia (calorias, proteína, água), a primeira semana de treino (um modelo pronto, escolhido pelas modalidades, pela experiência em cada uma, pelo maior treino recente, pelo local e pelos dias, sem IA) e o que a Dani vai perguntar nos próximos dias | "Gostei, vamos" (ou mudar qualquer número) | metas e plano inicial (ver [motor.md](motor.md)) | 1 |
+| 14 (12) | A proposta inicial, **calculada no próprio aparelho**: quanto a pessoa gasta por dia (estimado, e de onde veio), as metas do dia (calorias, proteína, água), a primeira semana de treino (um modelo pronto, escolhido pelas modalidades, pela experiência em cada uma, pelo maior treino recente, pelo local e pelos dias, sem IA) e o que a Dani vai perguntar nos próximos dias | "Gostei, vamos" (ou "Mudar um número": mostra as respostas que mudam os números, para corrigir; DEC-133) | metas e plano inicial (ver [motor.md](motor.md)) | 1 |
 | 15 (13) | Para guardar: o e-mail (ou, na entrega 5, "Entrar com Apple" ou "Entrar com Google", que trocam os passos 15 e 16 por 1 toque, DEC-027) | Escreve, "Mandar código" | `email` | 2 |
 | 16 (14) | O código de 6 dígitos que chegou no e-mail. A conta é criada e **começa o teste grátis de 7 dias**, tudo liberado ([assinatura.md](assinatura.md); de 14 a 17 anos, o teste começa quando o responsável confirma) | Escreve (avança sozinho no 6º dígito) | sessão | 1 |
 | 17 (15) | Só de 14 a 17 anos (DEC-035): o e-mail do responsável legal, com o motivo (a lei pede o vínculo) | Escreve, "Mandar convite" | `responsavel` | 2 |
@@ -113,6 +113,7 @@ As situações, nesta ordem:
 8. **(novo, DEC-061)** Remédio para doença crônica.
 9. **(novo, DEC-068)** Doença renal (para a meta de proteína e de água do passo 14).
 10. Só se `sexo_calculo` for feminino ou "prefiro não dizer": grávida, amamentando ou no pós-parto (`gestacao`).
+    Marcada, pergunta qual das três vale agora, com 1 toque a mais (DEC-133).
 
 "Nenhuma destas" segue para o passo 13 (se o objetivo for "perder gordura") ou para o 14.
 
