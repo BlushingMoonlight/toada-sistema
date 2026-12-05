@@ -27,8 +27,10 @@ falha** (DEC-018): nada vai por e-mail, Telegram ou aviso no aparelho.
 
 O mesmo esquema da Central da RXSync:
 
-- **Quem entra:** só o e-mail do Jean, gravado no banco; como ele chega ao banco sem passar pelo repositório, que
-  é público, é a Q-201. Como a primeira senha é criada é a Q-202.
+- **Quem entra:** só o e-mail do Jean, que fica num segredo do GitHub (`ADMIN_EMAIL`), fora do código: a Action
+  "Publicar no banco e no n8n" grava o valor no banco, e trocar o e-mail é trocar o segredo e rodar a Action (DEC-146).
+- **A primeira senha:** sem senha gravada, a entrada com o e-mail do administrador manda um código ao e-mail e, com
+  ele, pede a senha nova; "Esqueci a senha" é o mesmo caminho (DEC-146).
 - **Dois fatores:** senha (no mínimo 12 caracteres) e um código de 6 dígitos mandado ao e-mail do Jean, que vale 10
   minutos e uma vez só.
 - **Lembrar o aparelho:** depois da primeira entrada, o aparelho é lembrado (30 dias sem uso, 90 dias no máximo).
@@ -282,7 +284,7 @@ Detalhe em [arquitetura.md](arquitetura.md) (faixa 70–79, DEC-030):
 Quem revisa os textos fixos de segurança antes de "Publicar" é a tarefa Q-016, tarefa jurídica do Jean (DEC-031,
 DEC-036); os textos novos de exame e de micronutrientes passam também pelo CRN ou pelo médico (DEC-058).
 
-- Q-201 Onde fica o e-mail do administrador, com os repositórios públicos.
-- Q-202 Como a primeira senha é criada.
+- ~~Q-201 Onde fica o e-mail do administrador~~ → num segredo do GitHub (DEC-146).
+- ~~Q-202 Como a primeira senha é criada~~ → por um código no e-mail, como na Central da RXSync (DEC-146).
 - ~~Q-174 Digitar o nome conta como toque?~~ → conta sempre (DEC-089).
 - ~~Q-162 Ao desligar o Modo profissional~~ → volta na próxima abertura, com uma mensagem da Dani (DEC-068).

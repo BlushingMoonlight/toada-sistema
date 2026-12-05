@@ -3,7 +3,43 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-145**.
+Próximo número livre: **DEC-147**.
+
+## DEC-146 — A entrada do administrador: o e-mail num segredo e a primeira senha por um código
+
+05/12/2026. Respostas do Jean às Q-201 e Q-202, com as sugestões. Aplica-se na área do administrador (PRs 12 e 13 da
+entrega 1, `fluxo/administrador.md`).
+
+- **O e-mail do administrador (Q-201):** fica num segredo `ADMIN_EMAIL` do GitHub do `toada-sistema`, fora do código
+  (o Jean criou o segredo em 05/12/2026). A Action "Publicar no banco e no n8n" manda o valor ao banco; nada do
+  e-mail fica no repositório, nos arquivos nem nos logs. Trocar o e-mail é trocar o segredo e rodar a Action.
+- **A primeira senha (Q-202), como na Central da RXSync:** sem senha gravada, a entrada com o e-mail do administrador
+  manda um código de 6 dígitos ao e-mail (10 minutos, uma vez só) e, com ele, pede a senha nova (no mínimo 12
+  caracteres); depois disso, a entrada normal (senha e código). "Esqueci a senha" é o mesmo caminho, com o código no
+  e-mail. Tudo fica no registro, nunca a senha nem o código.
+
+## DEC-145 — As respostas sobre o responsável: 14 dias, a saúde do adolescente, o responsável novo e os aparelhos
+
+05/12/2026. Respostas do Jean às Q-198, Q-199, Q-200, Q-203 e Q-204, todas com as sugestões. Aplicadas no
+`012_responsavel_respostas`, no workflow 15 e no app (PR 11c da entrega 1).
+
+- **O tempo de uso fica 14 dias (Q-198):** a limpeza diária (workflow 02) apaga o que passou de 14 dias; R4 mostra os
+  últimos 7, e o "Baixar meus dados" leva o que estiver guardado.
+- **A saúde que o adolescente retirou (Q-199):** o responsável novo nunca a dá de novo; só o adolescente libera, em
+  V10. Na confirmação, a autorização dos dados de saúde continua obrigatória (DEC-091) e fica registrada no vínculo
+  (a versão do texto e quando), mas o consentimento continua desligado. O mesmo vale para as fotos que o adolescente
+  retirou: marcadas na confirmação, continuam desligadas (DEC-140). R3 mostra "Desligada por" e o nome.
+- **As duas leituras da Q-200 ficam como estão:** o adolescente fica sabendo que o responsável retirou a saúde pela
+  própria tela (V10), e a conta que volta pelo "Desfazer" continua com a data de antes para os 90 dias. Quando os
+  avisos no aparelho existirem (o workflow 50), o adolescente recebe também um aviso.
+- **O responsável novo (Q-203):** dá de novo o que um responsável retirou, ele ou um de antes; nunca o que o
+  adolescente retirou. R3 deixa ligar o que outro responsável desligou, e o erro "desligada por outro responsável"
+  saiu.
+- **Vários aparelhos (Q-204):** cada aparelho guarda um código aleatório (nada que o identifique fora do Toada) e
+  manda o seu total do dia com ele; o servidor guarda por aparelho e soma. R4 mostra a soma, e o limite também usa a
+  soma: a resposta do envio traz os minutos de hoje nos outros aparelhos, e o app junta com os dele.
+- Substitui em parte a DEC-140 (o responsável só dava de novo o que ele mesmo retirou) e a DEC-144 (o servidor ficava
+  com o maior total do dia, e a saúde voltava na confirmação).
 
 ## DEC-144 — As telas de R3 a R5, os ajustes em V12 e o tempo de uso no app
 
@@ -34,13 +70,15 @@ Próximo número livre: **DEC-145**.
 - **V10:** a permissão retirada pelo responsável diz "Retirada pelo responsável" e a data. Nenhuma tela promete quem
   liga de novo o que foi desligado por outra pessoa. R3 diz só quem desligou. Com um responsável novo, a saúde volta
   na confirmação (é obrigatória, Q-199), e as fotos também, se ele as marca; o que um responsável anterior retirou e
-  não volta na confirmação (os avisos, e as fotos não marcadas) hoje fica desligado para sempre, e isso é a Q-203.
+  não volta na confirmação (os avisos, e as fotos não marcadas) hoje fica desligado para sempre, e isso é a Q-203
+  (substituída em parte pela DEC-145: o responsável novo dá de novo o que outro retirou, e o que o adolescente
+  retirou continua desligado).
 - **Sem vínculo, o app para de contar:** se o workflow 15 responde que não há vínculo confirmado (o responsável
   encerrou em outro aparelho), o app apaga o tempo guardado neste aparelho, a sessão volta a esperar um responsável e
   a contagem para. O tempo sai do aparelho também no "Sair" e quando a sessão acaba.
 - **Vários aparelhos:** cada aparelho soma o seu tempo e manda o total do dia; o servidor fica com o maior, não com a
   soma. Quem usa o Toada em dois aparelhos no mesmo dia aparece em R4 com menos do que usou, e o limite passa mais
-  tarde. Fica assim até a Q-204.
+  tarde. Fica assim até a Q-204 (substituída pela DEC-145: o servidor soma os aparelhos).
 - **O "Mandar o e-mail de novo" que não sai:** o pedido é de uso único; fora o "sem internet", o botão sai, o e-mail
   anterior continua valendo e, para tentar de novo, a pessoa pede outro código.
 - **A conversa desligada pelo responsável** vale quando a conversa com a Dani existir (o workflow 20): o ajuste já
@@ -59,9 +97,10 @@ Próximo número livre: **DEC-145**.
   três em V12 (o 15 devolve com o estado do vínculo), e o app compara o limite com os minutos dele (DEC-142).
 - **As permissões (R3):** o responsável retira as fotos, os avisos e os dados de saúde, e o registro fica "por
   responsável" com quem retirou; dá de novo só o que ele mesmo retirou (nunca o que o adolescente ou outro responsável
-  retirou) ou as fotos que ficaram em aberto na confirmação. Os avisos que o adolescente nunca deu também ficam com ele
+  retirou; substituída em parte pela DEC-145: também o que outro responsável retirou) ou as fotos que ficaram em aberto na confirmação. Os avisos que o adolescente nunca deu também ficam com ele
   (DEC-140). R3 recebe a lista do que este responsável pode dar de novo. Na confirmação de um responsável novo, a
-  autorização dos dados de saúde, que é obrigatória (DEC-091), volta a valer mesmo que o adolescente a tenha retirado
+  autorização dos dados de saúde, que é obrigatória (DEC-091), volta a valer (substituída pela DEC-145: fica registrada no
+  vínculo, e a saúde continua desligada) mesmo que o adolescente a tenha retirado
   antes: o choque com a DEC-140 é a Q-199, e até a resposta fica assim. Como o adolescente fica sabendo que o
   responsável retirou a saúde é a Q-200; até a resposta, é a própria tela dele (V10 mostra "por responsável", no 11b).
 - **O tempo de uso (R4):** o app manda direto, sem a fila, o total de minutos de cada dia (como, na DEC-144); o servidor guarda só de 14

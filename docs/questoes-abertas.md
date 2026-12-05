@@ -16,41 +16,7 @@ Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas qu
 
 ## Em aberto
 
-- **Q-198** Quanto tempo o tempo de uso fica guardado (DEC-140, DEC-143, `fluxo/dados.md`, `tempo_uso`). O
-  responsável vê só a semana (R4), e o servidor guarda o total de cada dia até a conta ser apagada, porque nenhum
-  documento diz outro prazo. Sugestão: guardar só os últimos 14 dias (a semana de R4 e a anterior), e a limpeza diária
-  apaga o resto; o "Baixar meus dados" leva o que estiver guardado.
-- **Q-199** O responsável novo e a saúde que o adolescente retirou (DEC-091, DEC-140, DEC-143). Na confirmação, a
-  autorização dos dados de saúde é obrigatória (DEC-091) e volta a valer. Mas, se o adolescente retirou a saúde em V10
-  e depois um responsável novo confirma (o anterior encerrou o vínculo), a saúde volta sem o adolescente fazer nada, e
-  a DEC-140 diz que o responsável nunca dá de novo o que o adolescente retirou. Hoje fica como a DEC-091. Sugestão: a
-  confirmação grava a autorização do responsável, mas, se a última palavra do adolescente foi retirar, a saúde continua
-  desligada até ele dar de novo em V10 (o responsável vê em R3 "Desligada por ele").
-- **Q-200** Duas leituras que o PR 11a fez sem decisão (DEC-143). (1) Como o adolescente fica sabendo que o
-  responsável retirou a saúde (a DEC-140 diz que ele "é avisado"): hoje, só pela própria tela (V10 mostra "Retirada
-  pelo responsável"); os avisos no aparelho chegam com o workflow 50. (2) A conta que volta pelo "Desfazer" continua
-  com a data de antes para os 90 dias sem responsável. Sugestão: as duas como estão; quando o 50 existir, um aviso no
-  aparelho também.
-- **Q-201** Onde fica o e-mail do administrador (`fluxo/administrador.md`, "Entrada e segurança"). O desenho diz
-  "gravado no banco; trocar o e-mail é só por SQL num PR", mas os repositórios estão públicos (desde 05/12/2026) e o
-  e-mail do Jean não pode ir para um SQL. Sugestão: um segredo `ADMIN_EMAIL` no GitHub do `toada-sistema`, que a
-  Action "Publicar no banco e no n8n" manda ao workflow 00 para gravar no banco; trocar o e-mail é trocar o segredo e
-  rodar a Action. Nada do e-mail fica no repositório nem nos logs.
-- **Q-202** Como o Jean cria a primeira senha do administrador (a entrada pede e-mail, senha e código, mas nenhum
-  fluxo diz de onde vem a senha). Sugestão, como na Central da RXSync: sem senha gravada, o primeiro acesso manda um
-  código ao e-mail do administrador e, com ele, pede a senha nova (no mínimo 12 caracteres); depois disso, a entrada
-  normal. Esqueceu a senha: o mesmo caminho, pelo "Esqueci a senha", com o código no e-mail e o registro.
-- **Q-203** Quem liga de novo uma permissão que um responsável retirou depois que o vínculo dele acabou (DEC-143,
-  DEC-144). A saúde volta na confirmação do responsável novo (Q-199), e as fotos também, se ele as marca; o resto (os
-  avisos, e as fotos não marcadas na confirmação) hoje ninguém liga: o adolescente não dá de novo o que o responsável
-  retirou (DEC-035), e o responsável novo só dá de novo o que ele mesmo retirou. Sugestão: o responsável novo pode dar de novo o que outro
-  responsável retirou (ele assume a palavra do responsável); o que o adolescente retirou continua só com o
-  adolescente.
-- **Q-204** O tempo de uso em mais de um aparelho no mesmo dia (DEC-144). Hoje o servidor fica com o maior total que
-  chegou para o dia, então dois aparelhos não somam. Sugestão: cada aparelho manda o seu total com um código do
-  aparelho (sem nada que o identifique fora do Toada), o servidor guarda por aparelho e R4 e o limite usam a soma.
-
-**Fora as Q-198 a Q-204, nenhuma questão de produto em aberto.** As Q-196 e Q-197 viraram a DEC-142, e as Q-189 a Q-195, as DEC-140 e
+**Nenhuma questão de produto em aberto.** As Q-198 a Q-200, a Q-203 e a Q-204 viraram a DEC-145, e as Q-201 e Q-202, a DEC-146 (05/12/2026). As Q-196 e Q-197 viraram a DEC-142, e as Q-189 a Q-195, as DEC-140 e
 DEC-141 (05/12/2026). As da trilha de design viraram decisões: a Q-186, a DEC-112 (substituída
 pela DEC-115); a Q-187 (as ações rápidas do Hoje), a DEC-113; a Q-188 (a tela acesa no treino), a DEC-114. A Q-184 (o e-mail
 dos códigos) virou a DEC-111. A última da Fase 2, a Q-174, virou a DEC-089; as do banco no Supabase (Q-175 a Q-179 e
@@ -198,3 +164,10 @@ A lista do que o Jean faz à mão é a [saas-standards#2](https://github.com/Blu
 | Q-195 O responsável dar uma permissão depois | DEC-140 |
 | Q-196 O limite diário de tempo que passa | DEC-142 |
 | Q-197 O e-mail novo do "Desfazer" pedido pelo responsável | DEC-142 |
+| Q-198 Quanto tempo o tempo de uso fica guardado | DEC-145 |
+| Q-199 O responsável novo e a saúde que o adolescente retirou | DEC-145 |
+| Q-200 O aviso da saúde retirada e a data dos 90 dias no "Desfazer" | DEC-145 |
+| Q-201 Onde fica o e-mail do administrador | DEC-146 |
+| Q-202 A primeira senha do administrador | DEC-146 |
+| Q-203 Quem liga de novo o que um responsável anterior retirou | DEC-145 |
+| Q-204 O tempo de uso em mais de um aparelho | DEC-145 |

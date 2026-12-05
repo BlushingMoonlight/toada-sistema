@@ -187,7 +187,7 @@ O título é o que aparece no topo da tela. O **botão principal** é o único `
 | V14 Aparência | Aparência | (salva ao escolher) | "Como o aparelho", "Claro", "Escuro" |
 | R Área do responsável | Área do responsável | "Confirmar o vínculo" (1º acesso) ou "Ver o Lucas" (o nome do adolescente) | — |
 | R2 Adolescente | O nome ("Lucas") | (é um índice) | "Permissões e limites" e "Avisos e tempo de uso", cada um com o resumo do que vale; no fim e separado: "Encerrar o vínculo ou excluir a conta". Conta sendo excluída: "Será excluída em 12/12 · o Desfazer está no seu e-mail", sem os ajustes |
-| R3 Configurações e consentimentos | Permissões e limites | "Salvar"; ao retirar a saúde, "Retirar os dados de saúde e salvar" | "Começa no mais protegido"; o que não pode dar: "Desligada por Lucas." ou "Desligada por outro responsável."; sem registro (os avisos): "Só Lucas liga, no aparelho."; a confirmação: "Retirar os dados de saúde?"; "Salvo." |
+| R3 Configurações e consentimentos | Permissões e limites | "Salvar"; ao retirar a saúde, "Retirar os dados de saúde e salvar" | "Começa no mais protegido"; o que não pode dar: "Desligada por Lucas." (o que o adolescente retirou, DEC-145); sem registro (os avisos): "Só Lucas liga, no aparelho."; a confirmação: "Retirar os dados de saúde?"; "Salvo." |
 | R4 Avisos e tempo de uso | Avisos e tempo de uso | "Salvar" | "Avisos por dia": "Nenhum" e "Até 1"; "Silêncio: das 21h às 8h, sempre"; "Tempo no Toada nesta semana"; "Limite por dia, em minutos (opcional)"; "Salvo." |
 | R5 Encerrar o vínculo | Encerrar o vínculo ou excluir a conta | "Encerrar o vínculo"; ao confirmar, "Encerrar agora" | "Encerrar o vínculo agora?" com "Voltar"; feito: "Vínculo encerrado", com "Sem outro adolescente, a sua área fecha."; no fim e separado: "Excluir a conta de" e o nome |
 | Excluir a conta pelo responsável (R5, nível 3) | Excluir a conta | "Excluir a conta e os dados" | "Escreva EXCLUIR para confirmar"; feito: "Pedido feito" |
@@ -340,7 +340,6 @@ Molde: **o que houve + o que fazer**, em uma ou duas frases. Sem culpa ("você d
 | O endereço do responsável recusou o convite (DEC-137) | "O e-mail do responsável não recebeu o convite. Mande para outro e-mail." | — |
 | R3 a R5, o vínculo deixou de valer (outro aparelho encerrou, a conta está sendo excluída, fez 18; DEC-144) | "O vínculo não vale mais para esta conta. Volte ao início da área." | — |
 | R3, dar de novo o que o adolescente retirou (DEC-140) | "Essa permissão foi desligada pelo adolescente e não liga por aqui." | — |
-| R3, dar de novo o que outro responsável retirou (DEC-143) | "Essa permissão foi desligada por outro responsável e não liga por aqui." | — |
 | R4, limite fora da faixa (DEC-144) | "Escreva os minutos, de 1 a 1440, ou deixe vazio para não ter limite." | — |
 | R5, o e-mail do "Desfazer" ao responsável não saiu (DEC-143) | "Não deu para mandar o e-mail com o Desfazer agora, e nada foi excluído. Tente de novo em alguns minutos." | — |
 | "Mandar o e-mail de novo" depois dos 10 minutos (DEC-141) | "Esse pedido venceu (vale 10 minutos). Peça outro código para entrar e tente de novo." | — |
