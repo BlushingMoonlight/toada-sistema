@@ -4,7 +4,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## O responsável de 14 a 17 (DEC-012, DEC-035, DEC-091, DEC-137)\n\nDo adolescente (com a sessão dele, pelo **porteiro, workflow 03**):\n1. **POST /responsavel/convite** { email, nome } (sem o e-mail, o do convite que vale: \"Reenviar convite\" em V12): a **toada.convidar_responsavel** confere a idade e o limite (5 convites por dia) e gera o código; o convite sai pelo Resend (credencial \"Resend (Toada)\") com o código e o link da área do responsável. Não saiu: a **toada.convite_nao_saiu** devolve o vínculo ao que era e apaga o código; o convite só deixa de contar quando a falha foi do envio (o endereço recusado conta).\n2. **POST /responsavel/estado**: o vínculo para V12 (**toada.meu_responsavel**), com o e-mail escondido.\n\nDo responsável (pelo e-mail):\n3. **POST /responsavel/codigo** { email }: o limite da rede (**toada.conferir_ip**, o mesmo do workflow 10) e a **toada.pedir_codigo_responsavel**, que só gera o código para um e-mail com vínculo vivo. A resposta é a mesma com ou sem vínculo, com o limite do e-mail e quando o e-mail não sai (a falha fica na área do administrador): uma resposta diferente diria que o e-mail é de um responsável.\n4. **POST /responsavel/entrar** { email, codigo, aparelho }: a **toada.entrar_responsavel** devolve a sessão da área do responsável (o token vai uma vez só).\n5. **POST /responsavel/area** (sessão do responsável): os adolescentes dele (**toada.area_responsavel**), só o que a área mostra.\n6. **POST /responsavel/confirmar** (sessão do responsável) { vinculo_id, saude, fotos, versao }: a **toada.confirmar_vinculo**; a autorização dos dados de saúde é obrigatória (DEC-091).\n\nAs permissões, os avisos, encerrar e excluir pelo responsável entram no próximo par de PRs. Nenhuma execução fica guardada (o código e o token passam por aqui).",
+        "content": "## O responsável de 14 a 17 (DEC-012, DEC-035, DEC-091, DEC-137)\n\nDo adolescente (com a sessão dele, pelo **porteiro, workflow 03**):\n1. **POST /responsavel/convite** { email, nome } (sem o e-mail, o do convite que vale: \"Reenviar convite\" em V12): o limite da rede e a **toada.convidar_responsavel**, que confere a idade e o limite (5 convites por dia) e gera o código, sem os limites do e-mail (eles diriam que o e-mail é de um responsável); o convite sai pelo Resend (credencial \"Resend (Toada)\") com o código e o link da área do responsável. Não saiu: a **toada.convite_nao_saiu** devolve o vínculo ao que era e apaga o código; o convite só deixa de contar quando a falha foi do envio (o endereço recusado conta).\n2. **POST /responsavel/estado**: o vínculo para V12 (**toada.meu_responsavel**), com o e-mail escondido.\n\nDo responsável (pelo e-mail):\n3. **POST /responsavel/codigo** { email }: o limite da rede (**toada.conferir_ip**, o mesmo do workflow 10) e a **toada.pedir_codigo_responsavel**, que só gera o código para um e-mail com vínculo vivo. A resposta é a mesma com ou sem vínculo, com o limite do e-mail e quando o e-mail não sai, e sai antes do e-mail (a falha fica na área do administrador): uma resposta diferente diria que o e-mail é de um responsável.\n4. **POST /responsavel/entrar** { email, codigo, aparelho }: o limite da rede e a **toada.entrar_responsavel**, que devolve a sessão da área do responsável (o token vai uma vez só); errado, vencido e bloqueado são uma recusa só (`codigo_invalido`).\n5. **POST /responsavel/area** (sessão do responsável): os adolescentes dele (**toada.area_responsavel**), só o que a área mostra.\n6. **POST /responsavel/confirmar** (sessão do responsável) { vinculo_id, saude, fotos, versao }: a **toada.confirmar_vinculo**; a autorização dos dados de saúde é obrigatória (DEC-091).\n\nAs permissões, os avisos, encerrar e excluir pelo responsável entram no próximo par de PRs. Nenhuma execução fica guardada (o código e o token passam por aqui).",
         "height": 700,
         "width": 560
       },
@@ -38,7 +38,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const w = $('Receber o convite').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body || {};\nconst txt = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');\n// Sem e-mail (\"Reenviar convite\" em V12): a toada.convidar_responsavel usa o do convite que vale.\nreturn [{ json: { ok: b.email === undefined || typeof b.email === 'string', token, email: txt(b.email, 300).toLowerCase(), nome: txt(b.nome, 60) } }];\n"
+        "jsCode": "const w = $('Receber o convite').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body || {};\nconst txt = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');\n// Sem e-mail (\"Reenviar convite\" em V12): a toada.convidar_responsavel usa o do convite que vale.\n// O IP de quem pediu, como no workflow 10 (o X-Real-Ip do Traefik); não vai para log.\nconst xff = String(h['x-forwarded-for'] || '').split(',').map(x => x.trim()).filter(Boolean);\nconst ip = String(h['x-real-ip'] || xff[xff.length - 1] || '').slice(0, 64);\nreturn [{ json: { ok: b.email === undefined || typeof b.email === 'string', token, ip, email: txt(b.email, 300).toLowerCase(), nome: txt(b.nome, 60) } }];\n"
       },
       "id": "e249feed-979e-43e2-b28b-9bfe129c4df4",
       "name": "Ler o convite",
@@ -162,9 +162,81 @@
     {
       "parameters": {
         "operation": "executeQuery",
+        "query": "-- O limite da rede também no convite, com a conta dele (DEC-129, DEC-137).\nSELECT toada.conferir_ip($1, 'responsavel_convite') AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $('Ler o convite').first().json.ip ] }}"
+        }
+      },
+      "id": "29a92a63-c699-485a-bb5b-454ebf9b8940",
+      "name": "Conferir o limite da rede (convite)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1100,
+        -320
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "8097e505-be1b-4a77-9a1b-89208262a9d8",
+              "leftValue": "={{ $json.r.ok === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "ee07e727-71da-4c0c-9708-6c0c0f6cb989",
+      "name": "Rede dentro do limite? (convite)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        -480
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: $json.r.motivo, espera_minutos: $json.r.espera_minutos || 0 }) }}",
+        "options": {}
+      },
+      "id": "4aa8c676-5906-4d94-8a86-0ea6415f7a02",
+      "name": "Responder limite (convite)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1320,
+        -560
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
         "query": "-- Confere a idade e os limites e gera o código do convite (DEC-035, DEC-137).\nSELECT toada.convidar_responsavel($1::uuid, $2, $3) AS r;",
         "options": {
-          "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o convite').first().json.email, $('Ler o convite').first().json.nome ] }}"
+          "queryReplacement": "={{ [ $('Conferir quem é (convite)').first().json.pessoa_id, $('Ler o convite').first().json.email, $('Ler o convite').first().json.nome ] }}"
         }
       },
       "id": "bf9db3bb-044b-4bac-928b-7b23d8b29028",
@@ -328,9 +400,9 @@
     {
       "parameters": {
         "operation": "executeQuery",
-        "query": "-- O vínculo volta ao que era e o código sai; só o endereço recusado conta no limite (DEC-129, DEC-137).\nSELECT toada.convite_nao_saiu($1::uuid, $2, $3::boolean) AS n;",
+        "query": "-- O vínculo volta ao que era e o código sai; só o endereço recusado conta no limite (DEC-129, DEC-137).\nSELECT toada.convite_nao_saiu($1::uuid, $2, $3::boolean, $4::jsonb) AS n;",
         "options": {
-          "queryReplacement": "={{ [ $('Conferir quem é (convite)').first().json.pessoa_id, $('Convidar o responsável').first().json.r.email, $('Ver a resposta do Resend (convite)').isExecuted && $('Ver a resposta do Resend (convite)').first().json.recusado === true ] }}"
+          "queryReplacement": "={{ [ $('Conferir quem é (convite)').first().json.pessoa_id, $('Convidar o responsável').first().json.r.email, $('Ver a resposta do Resend (convite)').isExecuted && $('Ver a resposta do Resend (convite)').first().json.recusado === true, JSON.stringify($('Convidar o responsável').first().json.r.antes || {}) ] }}"
         }
       },
       "id": "5696fcd3-5c98-4fb7-afda-da1b1600bd4d",
@@ -784,7 +856,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const r = $('Pedir o código').first().json.r;\nreturn [{ json: { email: $('Ler o pedido de código').first().json.email,\n  texto: 'Seu código para a Área do responsável do Toada é ' + r.codigo + '. Ele vale 10 minutos.\\n\\nSe não foi você que pediu, ignore este e-mail: ninguém entra sem o código.' } }];\n"
+        "jsCode": "// A resposta já saiu (\"Responder antes do e-mail\"); daqui em diante, só o e-mail e, se falhar, a falha anotada.\nconst r = $('Pedir o código').first().json.r;\nreturn [{ json: { email: $('Ler o pedido de código').first().json.email,\n  texto: 'Seu código para a Área do responsável do Toada é ' + r.codigo + '. Ele vale 10 minutos.\\n\\nSe não foi você que pediu, ignore este e-mail: ninguém entra sem o código.' } }];\n"
       },
       "id": "732226ce-b055-4fa3-b6b2-c5451d3b8013",
       "name": "Montar o e-mail do código",
@@ -887,8 +959,23 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        2640,
-        660
+        1760,
+        820
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true }) }}",
+        "options": {}
+      },
+      "id": "1126e333-6890-49f6-9c4a-278fc124c417",
+      "name": "Responder antes do e-mail",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1760,
+        580
       ]
     },
     {
@@ -973,7 +1060,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const b = $('Receber o entrar').first().json.body || {};\nconst txt = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');\nconst email = txt(b.email, 300).toLowerCase(), codigo = txt(b.codigo, 6);\nreturn [{ json: { ok: email.length > 0 && /^[0-9]{6}$/.test(codigo), email, codigo, aparelho: txt(b.aparelho, 120) } }];\n"
+        "jsCode": "const w = $('Receber o entrar').first().json;\nconst b = w.body || {};\n// O IP de quem pediu (o X-Real-Ip do Traefik), para o limite da rede; não vai para log.\nconst h = w.headers || {};\nconst xff = String(h['x-forwarded-for'] || '').split(',').map(x => x.trim()).filter(Boolean);\nconst ip = String(h['x-real-ip'] || xff[xff.length - 1] || '').slice(0, 64);\nconst txt = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');\nconst email = txt(b.email, 300).toLowerCase(), codigo = txt(b.codigo, 6);\nreturn [{ json: { ok: email.length > 0 && /^[0-9]{6}$/.test(codigo), email, codigo, ip, aparelho: txt(b.aparelho, 120) } }];\n"
       },
       "id": "68c0ef82-9d4f-4251-b0ca-7637b7332763",
       "name": "Ler o entrar",
@@ -1021,9 +1108,81 @@
     {
       "parameters": {
         "operation": "executeQuery",
+        "query": "-- O limite da rede também nas tentativas de código, com a conta delas (DEC-129, DEC-137).\nSELECT toada.conferir_ip($1, 'responsavel_entrar') AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $('Ler o entrar').first().json.ip ] }}"
+        }
+      },
+      "id": "d2ee6ccf-2d21-41a0-842e-ec35cdfd3e2c",
+      "name": "Conferir o limite da rede (entrar)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        660,
+        1220
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "2d7093e2-fe33-489e-b318-4a1673b8784b",
+              "leftValue": "={{ $json.r.ok === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "e3963495-c265-47a8-9499-fb01999a302f",
+      "name": "Rede dentro do limite? (entrar)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        1220
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: $json.r.motivo, espera_minutos: $json.r.espera_minutos || 0 }) }}",
+        "options": {}
+      },
+      "id": "696b0228-0e7c-40bc-9f7f-0690a36bc436",
+      "name": "Responder limite (entrar)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        1300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
         "query": "-- Confere o código e cria a sessão da área do responsável. O token vai uma vez só.\nSELECT toada.entrar_responsavel($1, $2, $3) AS r;",
         "options": {
-          "queryReplacement": "={{ [ $json.email, $json.codigo, $json.aparelho ] }}"
+          "queryReplacement": "={{ [ $('Ler o entrar').first().json.email, $('Ler o entrar').first().json.codigo, $('Ler o entrar').first().json.aparelho ] }}"
         }
       },
       "id": "23d3048f-52fd-4774-b55e-ceaef68d70d6",
@@ -1031,8 +1190,8 @@
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.6,
       "position": [
-        660,
-        1220
+        1100,
+        1140
       ],
       "credentials": {
         "postgres": {
@@ -1484,7 +1643,7 @@
       "main": [
         [
           {
-            "node": "Convidar o responsável",
+            "node": "Conferir o limite da rede (convite)",
             "type": "main",
             "index": 0
           }
@@ -1492,6 +1651,42 @@
         [
           {
             "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir o limite da rede (convite)": {
+      "main": [
+        [
+          {
+            "node": "Rede dentro do limite? (convite)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rede dentro do limite? (convite)": {
+      "main": [
+        [
+          {
+            "node": "Convidar o responsável",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder limite (convite)",
             "type": "main",
             "index": 0
           }
@@ -1838,7 +2033,7 @@
       "main": [
         [
           {
-            "node": "Montar o e-mail do código",
+            "node": "Responder antes do e-mail",
             "type": "main",
             "index": 0
           }
@@ -1846,6 +2041,17 @@
         [
           {
             "node": "Responder código mandado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Responder antes do e-mail": {
+      "main": [
+        [
+          {
+            "node": "Montar o e-mail do código",
             "type": "main",
             "index": 0
           }
@@ -1894,13 +2100,7 @@
     },
     "O código saiu?": {
       "main": [
-        [
-          {
-            "node": "Responder código mandado",
-            "type": "main",
-            "index": 0
-          }
-        ],
+        [],
         [
           {
             "node": "Desfazer o código",
@@ -1922,24 +2122,6 @@
         [
           {
             "node": "Registrar falha do código",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Registrar falha do código": {
-      "main": [
-        [
-          {
-            "node": "Responder código mandado",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Responder código mandado",
             "type": "main",
             "index": 0
           }
@@ -1972,7 +2154,7 @@
       "main": [
         [
           {
-            "node": "Entrar o responsável",
+            "node": "Conferir o limite da rede (entrar)",
             "type": "main",
             "index": 0
           }
@@ -1980,6 +2162,42 @@
         [
           {
             "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir o limite da rede (entrar)": {
+      "main": [
+        [
+          {
+            "node": "Rede dentro do limite? (entrar)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rede dentro do limite? (entrar)": {
+      "main": [
+        [
+          {
+            "node": "Entrar o responsável",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder limite (entrar)",
             "type": "main",
             "index": 0
           }

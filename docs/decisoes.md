@@ -21,17 +21,27 @@ para um par só, e foi dividido em dois pares (o plano diz quais).
   outro na própria página ("Reenviar código"), sem precisar do adolescente. "Reenviar convite" (V12) manda sem o
   e-mail: vale o do convite que está valendo, que o adolescente vê escondido. O assunto leva o nome sem artigo ("Lucas
   pediu você como responsável no Toada"): o Toada não sabe se é "o" ou "a".
-- **Limites:** até 5 convites por dia por adolescente, para o e-mail de um terceiro não receber convite sem parar. O
-  convite que não chega volta atrás (`toada.convite_nao_saiu`): o vínculo fica como era antes (o e-mail e o responsável
-  de antes; o vínculo que nasceu nele sai) e o código sai. Ele só deixa de contar no limite quando a falha foi do envio;
-  o endereço que o Resend recusa conta, para ninguém gastar os envios com endereços ruins (como na DEC-129). O pedido de código do responsável usa o
+- **Limites:** até 5 convites por dia por adolescente, para o e-mail de um terceiro não receber convite sem parar, e o
+  limite da rede da DEC-129 no convite e na entrada do responsável, cada um com a sua conta (`responsavel_convite` e
+  `responsavel_entrar`, além do `entrar_codigo` do pedido de código). O convite que não chega volta atrás
+  (`toada.convite_nao_saiu`, com o "antes" que o próprio convite devolveu): o vínculo fica como era antes dele (o e-mail
+  e o responsável de antes; o vínculo que nasceu nele sai, mesmo com o endereço recusado, e nada do e-mail ruim fica).
+  Quando o vínculo fica, o convite só deixa de contar no limite do dia se a falha foi do envio; o endereço que o Resend
+  recusa conta. Dois convites que falham fora de ordem não apagam o vínculo. O pedido de código do responsável usa o
   mesmo limite da rede do workflow 10 (`entrar_codigo`, DEC-129) e os limites do código por e-mail (DEC-126).
-- **Ninguém descobre se um e-mail é de um responsável:** o pedido de código responde igual com ou sem vínculo, quando
-  o limite ou o bloqueio do e-mail recusa e quando o e-mail não sai (a falha vai só para a área do administrador); sem
-  vínculo, nenhum código é gerado nem mandado. Só o limite da rede aparece, porque não depende do e-mail. O código de
-  um e-mail que perdeu o vínculo depois de pedido não cria nada: a entrada recusa antes de guardar o e-mail.
+- **Ninguém descobre se um e-mail é de um responsável:**
+  - o pedido de código responde igual com ou sem vínculo, com o limite ou o bloqueio do e-mail e quando o e-mail não
+    sai (a falha vai só para a área do administrador), e responde antes de mandar o e-mail, para o tempo da resposta
+    também não dizer; sem vínculo, nenhum código é gerado nem mandado;
+  - a entrada tem uma recusa só (`codigo_invalido`) para o código errado, vencido ou bloqueado: sem vínculo nunca há
+    código, e motivos diferentes diriam quem é responsável;
+  - o convite gera o código sem os limites de pedidos e de bloqueio do e-mail, que só existem para um e-mail com
+    vínculo; a entrada continua recusando enquanto o e-mail está bloqueado;
+  - só o limite da rede aparece, porque não depende do e-mail. O código de um e-mail que perdeu o vínculo depois de
+    pedido não cria nada: a entrada recusa antes de guardar o e-mail.
 - **O nome do adolescente até a confirmação:** o servidor guarda, no vínculo, o primeiro nome que ele escreveu no
-  convite (uma palavra, só letras, até 30), para o convite e a tela de confirmar dizerem de quem é o pedido. Outro texto
+  convite (`toada.primeiro_nome`: a primeira palavra, só letras, com acento, hífen e apóstrofo, até 30; o apóstrofo
+  curvo do iPhone e o acento separado também valem), para o convite e a tela de confirmar dizerem de quem é o pedido. Outro texto
   não entra: o convite vai ao e-mail de um terceiro, pelo remetente do Toada, e não pode levar link nem frase de quem
   pediu. O "Baixar meus dados" (workflow 13) passa a levar esse nome. Na confirmação, o nome passa
   para a conta. É o mínimo para o responsável reconhecer o pedido (DEC-126 dizia que até a confirmação só ficam o e-mail

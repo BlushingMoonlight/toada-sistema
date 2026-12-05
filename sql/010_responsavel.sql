@@ -21,17 +21,83 @@ SET LOCAL statement_timeout = '60s';
 -- 1. O que o vínculo guarda do convite
 -- ---------------------------------------------------------------------------------------------------------------
 ALTER TABLE toada.vinculos ADD COLUMN IF NOT EXISTS nome_convite text CHECK (nome_convite ~ '^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ''-]{0,29}$');
-ALTER TABLE toada.vinculos ADD COLUMN IF NOT EXISTS email_anterior text CHECK (length(email_anterior) <= 254);
-ALTER TABLE toada.vinculos ADD COLUMN IF NOT EXISTS responsavel_anterior uuid;
 ALTER TABLE toada.vinculos ADD COLUMN IF NOT EXISTS convites_dia date;
 ALTER TABLE toada.vinculos ADD COLUMN IF NOT EXISTS convites_no_dia smallint NOT NULL DEFAULT 0 CHECK (convites_no_dia >= 0);
 COMMENT ON COLUMN toada.vinculos.nome_convite IS 'O primeiro nome que o adolescente escreveu (uma palavra, só letras, até 30), para o convite e a tela de confirmar dizerem de quem é o pedido; outro texto não vai a e-mail de terceiro. Vai para a conta quando o responsável confirma (DEC-137).';
-COMMENT ON COLUMN toada.vinculos.email_anterior IS 'O e-mail do convite antes do último, para o convite que não saiu voltar atrás (DEC-137). Vazio quando o vínculo nasceu no último convite.';
-COMMENT ON COLUMN toada.vinculos.responsavel_anterior IS 'O responsável ligado antes do último convite, para o convite que não saiu voltar atrás (DEC-137).';
 COMMENT ON COLUMN toada.vinculos.convites_dia IS 'O dia (Brasília) dos convites contados em convites_no_dia.';
 COMMENT ON COLUMN toada.vinculos.convites_no_dia IS 'Quantos convites saíram no dia: até 5, para o e-mail de um terceiro não receber convite sem parar (DEC-137).';
 COMMENT ON TABLE  toada.responsaveis IS 'A conta do responsável legal, criada quando ele entra pelo código do convite (R2). Vê só a área do responsável; sai sozinha um dia depois de ficar sem vínculo vivo.';
 COMMENT ON COLUMN toada.responsaveis.criado_em IS 'Quando entrou pela primeira vez.';
+
+-- O primeiro nome que pode ir ao e-mail de um terceiro: a primeira palavra, só letras (com acento, hífen e apóstrofo),
+-- até 30; o resto vira NULL (DEC-137). O teclado do iPhone escreve o apóstrofo curvo, e alguns, o acento separado.
+CREATE OR REPLACE FUNCTION toada.primeiro_nome(p_texto text)
+RETURNS text
+LANGUAGE sql IMMUTABLE
+SET search_path = toada, public
+AS $fn$
+  SELECT substring(split_part(replace(normalize(trim(coalesce(p_texto, '')), NFC), '’', ''''), ' ', 1)
+                   FROM '^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ''-]{0,29}$');
+$fn$;
+COMMENT ON FUNCTION toada.primeiro_nome(text) IS 'O primeiro nome que pode ir no convite: uma palavra, só letras, até 30; senão NULL (DEC-137).';
+
+-- O limite da rede (DEC-129) vale também para o convite e para a entrada do responsável, cada um com a sua conta.
+ALTER TABLE toada.tentativas_ip DROP CONSTRAINT IF EXISTS tentativas_ip_acao_check;
+ALTER TABLE toada.tentativas_ip ADD CONSTRAINT tentativas_ip_acao_check CHECK (acao IN ('entrar_codigo', 'responsavel_convite', 'responsavel_entrar'));
+COMMENT ON COLUMN toada.tentativas_ip.acao IS 'O que foi pedido: entrar_codigo (POST /entrar/codigo e /responsavel/codigo), responsavel_convite (POST /responsavel/convite) ou responsavel_entrar (POST /responsavel/entrar).';
+CREATE OR REPLACE FUNCTION toada.conferir_ip(p_ip text, p_acao text)
+RETURNS jsonb
+LANGUAGE plpgsql
+SET search_path = toada, public
+AS $fn$
+DECLARE
+  v_rede   inet;
+  v_hash   text;
+  v_texto  text;
+  v_10min  integer;
+  v_dia    integer;
+  v_espera integer;
+BEGIN
+  IF p_acao IS NULL OR p_acao NOT IN ('entrar_codigo', 'responsavel_convite', 'responsavel_entrar') THEN RAISE EXCEPTION 'ação inválida'; END IF;
+  IF trim(coalesce(p_ip, '')) = '' THEN RETURN jsonb_build_object('ok', true, 'contou', false); END IF;
+  BEGIN
+    v_rede := trim(p_ip)::inet;
+    -- O IPv4 escrito como IPv6 (::ffff:1.2.3.4) volta a ser o IPv4: senão todos cairiam na mesma rede ::/64.
+    IF family(v_rede) = 6 AND host(v_rede)::inet <<= '::ffff:0:0/96'::inet THEN
+      v_rede := '0.0.0.0'::inet + (host(v_rede)::inet - '::ffff:0.0.0.0'::inet);
+    END IF;
+    -- O IPv6 de uma casa costuma vir com um /64 inteiro: conta a rede, não o endereço.
+    v_texto := CASE WHEN family(v_rede) = 6 THEN network(set_masklen(v_rede, 64))::text ELSE host(v_rede) END;
+  EXCEPTION WHEN others THEN
+    v_texto := 'ilegivel';
+  END;
+  v_hash := toada.hash_hex((SELECT segredo FROM toada.segredo_ip) || ':' || p_acao || ':' || v_texto);
+  -- Um pedido de cada vez por rede: dois juntos não passam do limite.
+  PERFORM pg_advisory_xact_lock(hashtext('toada.ip:' || v_hash));
+
+  DELETE FROM toada.tentativas_ip WHERE criado_em < now() - interval '24 hours';
+  SELECT count(*) FILTER (WHERE t.criado_em > now() - interval '10 minutes'), count(*)
+    INTO v_10min, v_dia
+    FROM toada.tentativas_ip t
+   WHERE t.hash_ip = v_hash AND t.acao = p_acao;
+
+  IF v_dia >= 200 THEN
+    SELECT greatest(1, ceil(extract(epoch FROM (min(t.criado_em) + interval '24 hours' - now())) / 60)::integer) INTO v_espera
+      FROM toada.tentativas_ip t WHERE t.hash_ip = v_hash AND t.acao = p_acao;
+    RETURN jsonb_build_object('ok', false, 'motivo', 'muitos_pedidos_rede', 'espera_minutos', v_espera);
+  END IF;
+  IF v_10min >= 20 THEN
+    SELECT greatest(1, ceil(extract(epoch FROM (min(t.criado_em) + interval '10 minutes' - now())) / 60)::integer) INTO v_espera
+      FROM toada.tentativas_ip t WHERE t.hash_ip = v_hash AND t.acao = p_acao AND t.criado_em > now() - interval '10 minutes';
+    RETURN jsonb_build_object('ok', false, 'motivo', 'muitos_pedidos_rede', 'espera_minutos', v_espera);
+  END IF;
+
+  INSERT INTO toada.tentativas_ip (hash_ip, acao) VALUES (v_hash, p_acao);
+  RETURN jsonb_build_object('ok', true, 'contou', true);
+END
+$fn$;
+COMMENT ON FUNCTION toada.conferir_ip(text, text) IS 'Workflows 10 e 15: confere e anota um pedido de código do endereço de rede (até 20 em 10 minutos e 200 em 24 horas; DEC-129). Guarda só o resumo da rede, por 24 horas.';
+
 
 -- A idade em anos completos, no dia de hoje em Brasília (para o convite e a área do responsável).
 CREATE OR REPLACE FUNCTION toada.idade(p_nascimento date)
@@ -66,11 +132,12 @@ AS $fn$
 DECLARE
   v_email text := lower(trim(coalesce(p_email, '')));
   -- Só o primeiro nome, só letras: o convite vai para o e-mail de um terceiro, e nenhum outro texto entra nele.
-  v_nome  text := substring(split_part(trim(coalesce(p_nome, '')), ' ', 1) FROM '^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ''-]{0,29}$');
+  v_nome  text := toada.primeiro_nome(p_nome);
   v_hoje  date := (now() AT TIME ZONE 'America/Sao_Paulo')::date;
   v_p     record;
   v_v     record;
-  v_r     jsonb;
+  v_codigo text;
+  v_antes  jsonb;
 BEGIN
   SELECT p.id, p.email, p.nome, p.data_nascimento, toada.faixa_etaria(p.data_nascimento) AS faixa INTO v_p
     FROM toada.pessoas p WHERE p.id = p_pessoa AND p.estado <> 'excluindo' FOR UPDATE;
@@ -91,56 +158,62 @@ BEGIN
     RETURN jsonb_build_object('ok', false, 'motivo', 'muitos_convites');
   END IF;
 
-  -- O código primeiro: se os limites do e-mail recusam, o convite não muda.
-  v_r := toada.pedir_codigo(v_email, 'responsavel');
-  IF NOT (v_r->>'ok')::boolean THEN RETURN v_r; END IF;
+  -- O código do convite sai sem os limites de pedidos e de bloqueio do e-mail: eles só existem para um e-mail com
+  -- vínculo, e recusar por eles diria ao adolescente que aquele e-mail é de um responsável (DEC-137). O limite do
+  -- convite é o de 5 por dia e o da rede; a entrada continua recusando enquanto o e-mail está bloqueado.
+  PERFORM pg_advisory_xact_lock(hashtext('toada.codigo:' || v_email));
+  v_codigo := lpad((('x' || toada.aleatorio_hex(4))::bit(32)::bigint % 1000000)::text, 6, '0');
+  INSERT INTO toada.codigos_entrada (email, para, hash_codigo, vale_ate)
+  VALUES (v_email, 'responsavel', toada.hash_hex(v_email || ':' || v_codigo), now() + interval '10 minutes');
+  v_antes := CASE WHEN v_v.id IS NULL THEN jsonb_build_object('novo', true)
+                  ELSE jsonb_build_object('novo', false, 'email', v_v.email_convidado, 'responsavel_id', v_v.responsavel_id) END;
 
   IF v_v.id IS NULL THEN
     INSERT INTO toada.vinculos (adolescente_id, email_convidado, nome_convite, convites_dia, convites_no_dia)
-    VALUES (p_pessoa, v_email, coalesce(v_nome, v_p.nome), v_hoje, 1) RETURNING nome_convite INTO v_nome;
+    VALUES (p_pessoa, v_email, coalesce(v_nome, toada.primeiro_nome(v_p.nome)), v_hoje, 1) RETURNING nome_convite INTO v_nome;
   ELSE
     -- E-mail novo: quem entrou pelo convite antigo deixa de ver este adolescente.
     UPDATE toada.vinculos
-       SET email_anterior = email_convidado, responsavel_anterior = responsavel_id,
-           email_convidado = v_email, nome_convite = coalesce(v_nome, nome_convite, v_p.nome), convidado_em = now(),
+       SET email_convidado = v_email, nome_convite = coalesce(v_nome, nome_convite, toada.primeiro_nome(v_p.nome)), convidado_em = now(),
            responsavel_id = CASE WHEN email_convidado = v_email THEN responsavel_id END,
            convites_no_dia = CASE WHEN convites_dia = v_hoje THEN convites_no_dia + 1 ELSE 1 END, convites_dia = v_hoje
      WHERE id = v_v.id RETURNING nome_convite INTO v_nome;
   END IF;
-  RETURN jsonb_build_object('ok', true, 'email', v_email, 'codigo', v_r->>'codigo',
+  RETURN jsonb_build_object('ok', true, 'email', v_email, 'codigo', v_codigo, 'antes', v_antes,
                             'nome', v_nome, 'idade', toada.idade(v_p.data_nascimento));
 END
 $fn$;
 COMMENT ON FUNCTION toada.convidar_responsavel(uuid, text, text) IS 'Workflow 15: o adolescente de 14 a 17 manda (ou manda de novo) o convite ao responsável, até 5 por dia; devolve o código para o e-mail do convite (DEC-035, DEC-137).';
 
--- O e-mail do convite não saiu: o vínculo volta ao que era antes do convite (o e-mail e o responsável de antes; o
--- vínculo que nasceu nele sai) e o código sai. O convite só deixa de contar no limite do dia quando a falha foi do
--- envio; o endereço que o Resend recusou conta, para ninguém gastar os envios com endereços ruins (DEC-129, DEC-137).
-CREATE OR REPLACE FUNCTION toada.convite_nao_saiu(p_pessoa uuid, p_email text, p_recusado boolean)
+-- O e-mail do convite não saiu: o vínculo volta ao que era antes deste convite (o "antes" que a
+-- toada.convidar_responsavel devolveu: o e-mail e o responsável de antes, ou o vínculo que nasceu nele sai) e o código
+-- sai. Só volta se o vínculo ainda está no e-mail deste convite (outro convite depois dele manda). Quando o vínculo
+-- fica, o convite deixa de contar no limite do dia se a falha foi do envio; o endereço recusado conta.
+CREATE OR REPLACE FUNCTION toada.convite_nao_saiu(p_pessoa uuid, p_email text, p_recusado boolean, p_antes jsonb)
 RETURNS integer
 LANGUAGE plpgsql
 SET search_path = toada, public
 AS $fn$
 DECLARE
-  v_v record;
+  v_email text := lower(trim(coalesce(p_email, '')));
+  v_id    uuid;
 BEGIN
-  SELECT v.id, v.email_anterior, v.responsavel_anterior INTO v_v
-    FROM toada.vinculos v WHERE v.adolescente_id = p_pessoa AND v.estado = 'convidado' AND v.email_convidado = lower(trim(coalesce(p_email, ''))) FOR UPDATE;
+  SELECT v.id INTO v_id FROM toada.vinculos v
+   WHERE v.adolescente_id = p_pessoa AND v.estado = 'convidado' AND v.email_convidado = v_email FOR UPDATE;
   IF FOUND THEN
-    IF v_v.email_anterior IS NULL AND NOT coalesce(p_recusado, false) THEN
-      DELETE FROM toada.vinculos WHERE id = v_v.id;
-    ELSE
+    IF coalesce((p_antes->>'novo')::boolean, false) THEN
+      DELETE FROM toada.vinculos WHERE id = v_id;
+    ELSIF p_antes ? 'email' THEN
       UPDATE toada.vinculos
-         SET email_convidado = coalesce(email_anterior, email_convidado), responsavel_id = CASE WHEN email_anterior IS NULL THEN responsavel_id ELSE responsavel_anterior END,
-             email_anterior = NULL, responsavel_anterior = NULL,
+         SET email_convidado = p_antes->>'email', responsavel_id = NULLIF(p_antes->>'responsavel_id', '')::uuid,
              convites_no_dia = CASE WHEN coalesce(p_recusado, false) THEN convites_no_dia ELSE greatest(convites_no_dia - 1, 0) END
-       WHERE id = v_v.id;
+       WHERE id = v_id;
     END IF;
   END IF;
-  RETURN toada.desfazer_codigo(p_email, 'responsavel');
+  RETURN toada.desfazer_codigo(v_email, 'responsavel');
 END
 $fn$;
-COMMENT ON FUNCTION toada.convite_nao_saiu(uuid, text, boolean) IS 'Workflow 15: quando o e-mail do convite não sai, o vínculo volta ao que era antes e o código sai; só a falha do envio deixa de contar no limite do dia (o endereço recusado conta).';
+COMMENT ON FUNCTION toada.convite_nao_saiu(uuid, text, boolean, jsonb) IS 'Workflow 15: quando o e-mail do convite não sai, o vínculo volta ao que era antes deste convite (o vínculo novo sai) e o código sai; o endereço recusado conta no limite do dia.';
 
 -- O vínculo para a tela do adolescente (V12): o estado, o e-mail escondido e as datas. Sem vínculo: estado "nenhum".
 CREATE OR REPLACE FUNCTION toada.meu_responsavel(p_pessoa uuid)
@@ -184,7 +257,7 @@ $fn$;
 COMMENT ON FUNCTION toada.pedir_codigo_responsavel(text) IS 'Workflow 15: o código para o responsável entrar, só quando o e-mail tem um vínculo vivo; sem vínculo, nada sai e a resposta é a mesma.';
 
 -- Entra pelo código: cria (ou acha) o responsável, liga a ele os convites para o seu e-mail e devolve a sessão.
--- Devolve { ok, token } ou { ok false, motivo }: codigo_errado, codigo_vencido, bloqueado, sem_vinculo.
+-- Devolve { ok, token } ou { ok false, motivo }: codigo_invalido (errado, vencido ou bloqueado), sem_vinculo.
 CREATE OR REPLACE FUNCTION toada.entrar_responsavel(p_email text, p_codigo text, p_aparelho text)
 RETURNS jsonb
 LANGUAGE plpgsql
@@ -196,12 +269,10 @@ DECLARE
   v_id    uuid;
   v_token text;
 BEGIN
+  -- Uma recusa só para errado, vencido e bloqueado: sem vínculo nunca há código, e motivos diferentes diriam quem é
+  -- responsável (DEC-137).
   v_res := toada.conferir_codigo(v_email, 'responsavel', p_codigo);
-  IF v_res = 'errado' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'codigo_errado'); END IF;
-  IF v_res = 'vencido' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'codigo_vencido'); END IF;
-  IF v_res = 'bloqueado' THEN
-    RETURN jsonb_build_object('ok', false, 'motivo', 'bloqueado', 'espera_minutos', toada.espera_bloqueio(v_email, 'responsavel'));
-  END IF;
+  IF v_res <> 'certo' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'codigo_invalido'); END IF;
 
   -- Sem vínculo vivo para o e-mail (o convite mudou depois do código), nada fica guardado dele.
   IF NOT EXISTS (SELECT 1 FROM toada.vinculos v LEFT JOIN toada.responsaveis r ON r.id = v.responsavel_id
@@ -382,6 +453,6 @@ $fn$;
 COMMENT ON FUNCTION toada.limpeza_diaria() IS 'Workflow 02: a limpeza diária. Códigos de entrada depois de 1 dia, sessões encerradas ou vencidas depois de 30 dias, as contas excluídas depois dos 7 dias, o vínculo de quem fez 18 (DEC-137), o responsável sem vínculo vivo (DEC-030, DEC-125) e as tentativas por rede depois de 24 horas (DEC-129). Devolve só contagens.';
 
 REVOKE ALL ON FUNCTION toada.idade(date), toada.email_mascarado(text), toada.convidar_responsavel(uuid, text, text), toada.meus_dados(uuid),
-  toada.convite_nao_saiu(uuid, text, boolean), toada.meu_responsavel(uuid), toada.pedir_codigo_responsavel(text),
+  toada.convite_nao_saiu(uuid, text, boolean, jsonb), toada.meu_responsavel(uuid), toada.primeiro_nome(text), toada.pedir_codigo_responsavel(text),
   toada.entrar_responsavel(text, text, text), toada.area_responsavel(uuid),
   toada.confirmar_vinculo(uuid, uuid, boolean, boolean, text), toada.limpeza_diaria() FROM PUBLIC;
