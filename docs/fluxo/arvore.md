@@ -576,7 +576,7 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 | Aparência (V14) | "Salvar" (salva ao escolher) | o tema: "Como o aparelho" (padrão), "Claro" ou "Escuro" (DEC-044) | 2 |
 | Privacidade e dados (V10) | "Baixar meus dados" | os `consentimentos` (e retirar cada um, inclusive o dos exames e o dos dados de saúde; o de saúde retirado se dá de novo ali mesmo, depois de ler o texto do passo 3, +1 toque, e, de 14 a 17, só se o próprio adolescente retirou, DEC-135, DEC-136), o que é guardado e onde; no fim e separado, "Excluir conta" | 2 |
 | Excluir conta (V11) | "Excluir conta e dados" | o que será apagado, quando, e o que não dá para desfazer; confirmação escrevendo uma palavra | 3 |
-| Desfazer a exclusão (V11a), tela de passo, fora do app: abre pelo link do e-mail do pedido (DEC-136) | "Desfazer a exclusão" | que a conta volta como estava e que a pessoa entra de novo pelo código no e-mail; feito, "A conta voltou" e "Entrar"; link usado ou vencido, o aviso e "Entrar". Só desfaz com o toque, nunca só por abrir o link. Quem perdeu o e-mail: na entrada, depois do código, a conta sendo excluída mostra "Mandar o e-mail de novo", e o código novo troca o anterior (DEC-141); na exclusão pedida pelo responsável, para quem vai é a Q-197 | 1 (do e-mail) |
+| Desfazer a exclusão (V11a), tela de passo, fora do app: abre pelo link do e-mail do pedido (DEC-136) | "Desfazer a exclusão" | que a conta volta como estava e que a pessoa entra de novo pelo código no e-mail; feito, "A conta voltou" e "Entrar"; link usado ou vencido, o aviso e "Entrar". Só desfaz com o toque, nunca só por abrir o link. Quem perdeu o e-mail: na entrada, depois do código, a conta sendo excluída mostra "Mandar o e-mail de novo", e o código novo troca o anterior (DEC-141); na exclusão pedida pelo responsável, o e-mail novo vai para ele, que pediu, e o adolescente vê isso (DEC-142) | 1 (do e-mail) |
 | Assinatura (V13) | "Assinar" (no teste ou pausada); "Trocar de plano" (ativa) | o estado, o plano, quem paga, o próximo pagamento, a forma, os pagamentos com recibo, "Trocar a forma de pagamento" e, no fim e separado, "Cancelar assinatura". De 14 a 17, só o estado e quem paga, com "Avisar o responsável" quando o teste estiver acabando ou um pagamento atrasar ([assinatura.md](assinatura.md)) | 2 |
 | Responsável (V12), só de 14 a 17 | "Reenviar convite" (enquanto não confirmado) | quem é o responsável, o estado do vínculo, o que ele vê e controla (inclusive, na entrega 4, que ele pode enviar exames, R7), e "Compartilhar com o responsável" para o que o adolescente quiser mostrar (a proposta de [dados.md](dados.md), `responsavel`; Q-065) | 2 |
 
@@ -682,7 +682,9 @@ O responsável entra pelo convite (código no e-mail) e vê só o que é dele.
   - o tempo no Toada nesta semana: o app soma os minutos com a tela aberta e manda só o total de cada dia, com a fila
     (`tempo_uso`, nada do que foi feito); R4 mostra a semana (DEC-140);
   - o limite diário, opcional (`vinculos.configuracoes.limite_minutos_dia`, vazio = sem limite), que o adolescente
-    sabe que existe (ECA Digital; o lugar em que ele vê é V12). O que acontece quando o limite passa é a Q-196.
+    sabe que existe (ECA Digital; o lugar em que ele vê é V12). Passado o limite, o app avisa o adolescente que o
+    tempo combinado com o responsável acabou por hoje e não fecha nada: os registros e os textos de segurança
+    continuam (DEC-142).
 - **Toques:** abrir o adolescente (1), "Avisos e tempo de uso" (2), mudar e "Salvar" (+2).
 
 #### Encerrar o vínculo ou excluir a conta (R5) — 2 toques, no fim e separado (DEC-139, DEC-140)
@@ -788,7 +790,5 @@ Todas respondidas:
     responsável, o tempo de uso com o limite opcional, os 90 dias sem responsável, o "Desfazer" ao responsável e dar só o
     que ele retirou ou ficou em aberto (DEC-140).
 
-Em aberto, com as sugestões em [questoes-abertas.md](../questoes-abertas.md):
-
-13. Q-196: o que acontece quando o limite diário de tempo passa.
-14. Q-197: o e-mail novo do "Desfazer" quando a exclusão foi pedida pelo responsável.
+13. ~~O limite diário que passa (Q-196) e o e-mail novo do "Desfazer" pedido pelo responsável (Q-197)~~ → como as
+    sugestões: o app avisa e não fecha nada; o e-mail novo vai para o responsável, que pediu (DEC-142).

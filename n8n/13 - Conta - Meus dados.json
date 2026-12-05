@@ -4,8 +4,8 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Meus dados (o app, \"Baixar meus dados\")\n\nUm webhook do app (arvore.md, V10; LGPD, art. 18: acesso e portabilidade). Lê o token do cabeçalho Authorization e chama o **porteiro (workflow 03)**: só a própria pessoa segue.\n\n**POST /meus-dados**: a **toada.meus_dados** junta tudo o que o Toada guarda da pessoa (a conta, o perfil com o histórico, os consentimentos com o histórico, o vínculo com o responsável e os aparelhos) num objeto só, que o app salva como arquivo. Sem hash de token nem de código. Cada grupo seguinte acrescenta as suas tabelas na função.\n\nDado sensível (LGPD, art. 11): nenhuma execução fica guardada, nem a que dá certo nem a que falha (DEC-135).",
-        "height": 460,
+        "content": "## Meus dados (o app, \"Baixar meus dados\")\n\nUm webhook do app (arvore.md, V10; LGPD, art. 18: acesso e portabilidade). Lê o token do cabeçalho Authorization e chama o **porteiro (workflow 03)**: só a própria pessoa segue.\n\n**POST /meus-dados**: a **toada.meus_dados** junta tudo o que o Toada guarda da pessoa (a conta, o perfil com o histórico, os consentimentos com o histórico, o vínculo com o responsável e os aparelhos) num objeto só, que o app salva como arquivo. Sem hash de token nem de código. Cada grupo seguinte acrescenta as suas tabelas na função.\n\nNos 7 dias da exclusão pedida pelo responsável (DEC-140; LGPD, art. 18), o porteiro recusa a conta bloqueada, e a **toada.sessao_para_baixar** devolve a pessoa da sessão só para baixar os dados. Na exclusão pedida pela própria pessoa, as sessões já terminaram.\n\nDado sensível (LGPD, art. 11): nenhuma execução fica guardada, nem a que dá certo nem a que falha (DEC-135).",
+        "height": 560,
         "width": 560
       },
       "id": "8b76f43c-3918-4184-8cfa-7594b49fdd02",
@@ -14,7 +14,7 @@
       "typeVersion": 1,
       "position": [
         -40,
-        -500
+        -600
       ]
     },
     {
@@ -150,6 +150,97 @@
     },
     {
       "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "0a02f9c9-bdfc-43aa-bcfd-18438baae18b",
+              "leftValue": "={{ $json.ok !== true && $json.motivo === 'conta_excluindo' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "9b9e89c9-07a6-4c4c-8ba4-38d3820a8b3c",
+      "name": "A conta está sendo excluída?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Só nos 7 dias da exclusão pedida pelo responsável; fora disso, vazio (DEC-140).\nSELECT toada.sessao_para_baixar($1) AS pessoa_id, 'conta_excluindo' AS motivo;",
+        "options": {
+          "queryReplacement": "={{ [ $('Ler o pedido').first().json.token ] }}"
+        }
+      },
+      "id": "10d9c6bb-053d-4a5d-809e-cca9795c5764",
+      "name": "Conferir a sessão para baixar",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1100,
+        160
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "8a1adde9-78e7-4982-8d24-73328c9835ec",
+              "leftValue": "={{ !!$json.pessoa_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "e98ce1cd-96b4-4e0e-844d-bbd5cfd81121",
+      "name": "Pode baixar?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        160
+      ]
+    },
+    {
+      "parameters": {
         "respondWith": "json",
         "responseBody": "={{ JSON.stringify($json.r) }}",
         "options": {}
@@ -240,6 +331,60 @@
       ]
     },
     "É a própria pessoa?": {
+      "main": [
+        [
+          {
+            "node": "Juntar os dados",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "A conta está sendo excluída?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "A conta está sendo excluída?": {
+      "main": [
+        [
+          {
+            "node": "Conferir a sessão para baixar",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir a sessão para baixar": {
+      "main": [
+        [
+          {
+            "node": "Pode baixar?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pode baixar?": {
       "main": [
         [
           {

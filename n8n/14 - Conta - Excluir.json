@@ -4,8 +4,8 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Excluir a conta (o app, V11, e o \"Desfazer\" do e-mail)\n\nDois webhooks (arvore.md, V11; jornadas.md, 9; DEC-030, DEC-135).\n\n1. **POST /conta/excluir** { confirmacao: \"EXCLUIR\" }: lê o token e chama o **porteiro (workflow 03)**; só a própria pessoa segue. A **toada.pedir_exclusao** bloqueia a conta na hora e devolve o código de uso único do \"Desfazer\". O e-mail sai pelo Resend (credencial \"Resend (Toada)\") com o link do \"Desfazer\" (o código vai depois do #, fora dos registros do servidor). Saiu: a **toada.encerrar_sessoes** encerra todos os aparelhos, e a limpeza (workflow 02) apaga tudo depois de 7 dias. Não saiu (ou o e-mail nem ficou pronto): o pedido é desfeito pelo próprio código, a conta continua como estava, e a falha `email_nao_saiu` vai para a área do administrador. Se nem o desfazer der certo, a falha é `desfazer_nao_saiu` (a conta ficou bloqueada sem o e-mail: o administrador desfaz à mão), e a pessoa vê o erro de sempre. Se os aparelhos não saírem, a falha é `sessoes_nao_sairam` (o porteiro já recusa a conta bloqueada). A assinatura do Asaas é cancelada junto quando ela existir (PR 27).\n2. **POST /conta/desfazer** { codigo }: sem sessão (a conta está bloqueada). A **toada.desfazer_exclusao** devolve a conta ao estado de antes, dentro dos 7 dias; a pessoa entra de novo pelo código no e-mail.\n\nNenhuma execução fica guardada (o código do desfazer passa por aqui), nem a que dá certo nem a que falha (DEC-135).",
-        "height": 600,
+        "content": "## Excluir a conta (o app, V11, e o \"Desfazer\" do e-mail)\n\nDois webhooks (arvore.md, V11; jornadas.md, 9; DEC-030, DEC-135).\n\n1. **POST /conta/excluir** { confirmacao: \"EXCLUIR\" }: lê o token e chama o **porteiro (workflow 03)**; só a própria pessoa segue. A **toada.pedir_exclusao** bloqueia a conta na hora e devolve o código de uso único do \"Desfazer\". O e-mail sai pelo Resend (credencial \"Resend (Toada)\") com o link do \"Desfazer\" (o código vai depois do #, fora dos registros do servidor). Saiu: a **toada.encerrar_sessoes** encerra todos os aparelhos, e a limpeza (workflow 02) apaga tudo depois de 7 dias. Não saiu (ou o e-mail nem ficou pronto): o pedido é desfeito pelo próprio código, a conta continua como estava, e a falha `email_nao_saiu` vai para a área do administrador. Se nem o desfazer der certo, a falha é `desfazer_nao_saiu` (a conta ficou bloqueada sem o e-mail: o administrador desfaz à mão), e a pessoa vê o erro de sempre. Se os aparelhos não saírem, a falha é `sessoes_nao_sairam` (o porteiro já recusa a conta bloqueada). A assinatura do Asaas é cancelada junto quando ela existir (PR 27).\n2. **POST /conta/desfazer** { codigo }: sem sessão (a conta está bloqueada). A **toada.desfazer_exclusao** devolve a conta ao estado de antes, dentro dos 7 dias; a pessoa entra de novo pelo código no e-mail.\n3. **POST /conta/reenviar** { reenvio }: \"Mandar o e-mail de novo\" (DEC-141), sem sessão. A entrada pelo código (workflow 10, **toada.entrar**) dá à conta sendo excluída um vale de uso único, de 10 minutos. A **toada.reenviar_desfazer** gera um código novo do \"Desfazer\" para quem pediu a exclusão: a própria pessoa ou, quando foi o responsável, ele (DEC-142). O código novo só vale depois que o e-mail sai (**toada.trocar_desfazer**); se não sai, o anterior continua valendo, e a falha `email_nao_saiu` vai para a área do administrador. A resposta diz para quem foi, com o e-mail escondido.\n\nNenhuma execução fica guardada (o código do desfazer passa por aqui), nem a que dá certo nem a que falha (DEC-135).",
+        "height": 760,
         "width": 560
       },
       "id": "5bfcffe0-0cdf-4ac3-a2cc-69401331cd23",
@@ -14,7 +14,7 @@
       "typeVersion": 1,
       "position": [
         -40,
-        -640
+        -800
       ]
     },
     {
@@ -583,6 +583,284 @@
     },
     {
       "parameters": {
+        "httpMethod": "POST",
+        "path": "conta/reenviar",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      },
+      "id": "829e3784-c961-4929-a330-17648417e7a4",
+      "name": "Receber o reenviar",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        1100
+      ],
+      "webhookId": "68646b6a-f0f1-4dbc-9a29-46fde8ab767b"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Só o vale de uso único que a entrada deu (64 letras de 0 a 9 e a a f). Sem sessão: a conta está bloqueada.\nconst b = $('Receber o reenviar').first().json.body || {};\nconst reenvio = typeof b.reenvio === 'string' && /^[0-9a-f]{64}$/.test(b.reenvio) ? b.reenvio : '';\nreturn [{ json: { ok: reenvio !== '', reenvio } }];\n"
+      },
+      "id": "08c41859-f055-45e3-9b50-1ddeeb0d3422",
+      "name": "Ler o reenviar",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        1100
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "5816c1d3-77e0-438d-b591-5a53e85398ed",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a860f862-e4af-4890-8b1a-0d99b8543732",
+      "name": "Pedido certo? (reenviar)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        1100
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Um código novo do \"Desfazer\" para quem pediu a exclusão; só vale depois que o e-mail sai (DEC-141, DEC-142).\nSELECT toada.reenviar_desfazer($1) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.reenvio ] }}"
+        }
+      },
+      "id": "08058fae-4af1-4c26-a0f4-8c37b660677a",
+      "name": "Gerar o código novo",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        660,
+        1020
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "b6a4b929-7ce6-4976-a2d8-b085b46d9183",
+              "leftValue": "={{ $json.r.ok === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "04b9f50e-b186-406a-aea2-c2953d6c2bd2",
+      "name": "Vale aceito?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        1020
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// O mesmo e-mail do pedido: o do 14 para a própria pessoa, o do 15 para o responsável que pediu (DEC-140, DEC-142).\nconst r = $('Gerar o código novo').first().json.r;\nconst data = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', timeZone: 'America/Sao_Paulo' }).format(new Date(r.apagar_em));\nconst link = 'https://blushingmoonlight.github.io/toada/app/desfazer.html#c=' + r.codigo_desfazer;\nconst quem = r.nome || 'o adolescente';\nconst texto = r.para === 'responsavel'\n  ? 'Recebemos o seu pedido para excluir a conta de ' + quem + ' no Toada. Em ' + data + ', tudo será apagado: perfil, corpo, comida, treinos, conversa, memória e fotos.\\n\\n'\n    + 'Mudou de ideia? Até lá, toque em Desfazer:\\n' + link + '\\n\\n'\n    + 'Se não foi você que pediu, toque em Desfazer pelo mesmo link: a conta volta como estava.\\n\\nEste link troca o do e-mail anterior.'\n  : 'Recebemos o pedido para excluir sua conta do Toada. Em ' + data + ', tudo será apagado: perfil, corpo, comida, treinos, conversa, memória e fotos.\\n\\n'\n    + 'Mudou de ideia? Até lá, toque em Desfazer:\\n' + link + '\\n\\n'\n    + 'Se não foi você que pediu, toque em Desfazer pelo mesmo link: a conta volta como estava, e você entra de novo pelo código no e-mail.\\n\\nEste link troca o do e-mail anterior.';\nconst assunto = r.para === 'responsavel' ? 'A conta de ' + quem + ' no Toada vai ser excluída' : 'Sua conta do Toada vai ser excluída';\nreturn [{ json: { email: r.email, assunto, texto } }];\n"
+      },
+      "id": "0527eee9-e5e9-4abd-9d83-64b37c390210",
+      "name": "Montar o e-mail novo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        940
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.resend.com/emails",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  from: 'Toada <conta@duartecavalheiro.com>',\n  to: [ $json.email ],\n  subject: $json.assunto,\n  text: $json.texto\n}) }}",
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "72a4890a-97e5-44e9-89c4-c18bb1b84219",
+      "name": "Mandar o e-mail novo",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        940
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Resend (Toada)"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 2xx: saiu. Qualquer outra resposta: o código anterior continua valendo.\nconst s = Number($input.first().json.statusCode) || 0;\nreturn [{ json: { saiu: s >= 200 && s < 300 } }];\n"
+      },
+      "id": "46d2dba1-3585-419d-b9f4-b5d5522af557",
+      "name": "Ver a resposta do Resend (novo)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        940
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "0592bcb0-6c6b-4845-8ffd-fa6663cd3e48",
+              "leftValue": "={{ $json.saiu }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "286172b6-bdcb-4022-af35-797a9a25db30",
+      "name": "O e-mail novo saiu?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1760,
+        940
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O e-mail saiu: o código novo troca o anterior (só o último vale, DEC-141).\nSELECT toada.trocar_desfazer($1::uuid) AS trocou;",
+        "options": {
+          "queryReplacement": "={{ [ $('Gerar o código novo').first().json.r.exclusao_id ] }}"
+        }
+      },
+      "id": "38198374-7417-4a48-b072-0472a6df1e71",
+      "name": "Trocar o código",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1980,
+        860
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, para: $('Gerar o código novo').first().json.r.para, email: $('Gerar o código novo').first().json.r.email_mascarado }) }}",
+        "options": {}
+      },
+      "id": "2833687d-6ac8-44d8-a82c-6b6503cef3a6",
+      "name": "Responder e-mail novo mandado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        2200,
+        860
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O e-mail novo não saiu; o código anterior continua valendo. Só o tipo, nunca o endereço nem o código (DEC-018).\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '14 - Conta - Excluir', 'Mandar o e-mail novo', 'email_nao_saiu' ] }}"
+        }
+      },
+      "id": "e3fc60db-2aa9-4eb0-ba51-c3b2d4285bb9",
+      "name": "Registrar falha do e-mail novo",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1980,
+        1020
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
         "respondWith": "json",
         "responseBody": "={{ JSON.stringify($json.r) }}",
         "options": {}
@@ -986,6 +1264,176 @@
         [
           {
             "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber o reenviar": {
+      "main": [
+        [
+          {
+            "node": "Ler o reenviar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o reenviar": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (reenviar)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (reenviar)": {
+      "main": [
+        [
+          {
+            "node": "Gerar o código novo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gerar o código novo": {
+      "main": [
+        [
+          {
+            "node": "Vale aceito?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vale aceito?": {
+      "main": [
+        [
+          {
+            "node": "Montar o e-mail novo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar o e-mail novo": {
+      "main": [
+        [
+          {
+            "node": "Mandar o e-mail novo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mandar o e-mail novo": {
+      "main": [
+        [
+          {
+            "node": "Ver a resposta do Resend (novo)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do e-mail novo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ver a resposta do Resend (novo)": {
+      "main": [
+        [
+          {
+            "node": "O e-mail novo saiu?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "O e-mail novo saiu?": {
+      "main": [
+        [
+          {
+            "node": "Trocar o código",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do e-mail novo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Trocar o código": {
+      "main": [
+        [
+          {
+            "node": "Responder e-mail novo mandado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar falha do e-mail novo": {
+      "main": [
+        [
+          {
+            "node": "Responder e-mail falhou",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder e-mail falhou",
             "type": "main",
             "index": 0
           }
