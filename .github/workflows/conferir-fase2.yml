@@ -14,6 +14,8 @@ name: Conferir a Fase 2
 #   abre uma Issue aqui.
 on:
   pull_request:
+    # ADR 0016, item 13: "edited" só para a troca de base (o Merge do topo da pilha muda a base para a main).
+    types: [opened, synchronize, reopened, ready_for_review, edited]
   workflow_dispatch:
   schedule:
     - cron: '30 9 * * *'   # 1 vez por dia: o mínimo para pegar o que o paths deixou passar nos PRs do dia
@@ -28,6 +30,8 @@ concurrency:
 
 jobs:
   leve:
+    # Editar só o título ou a descrição do PR não roda nada; trocar a base, sim.
+    if: github.event.action != 'edited' || github.event.changes.base != null
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -88,7 +92,11 @@ jobs:
 
   telas:
     needs: leve
-    if: needs.leve.outputs.telas == 'true'
+    # ADR 0016, item 13: os testes pesados só no PR que vai para a main e não é rascunho (numa pilha, só o topo,
+    # depois que o Merge muda a base dele para a main); os PRs do meio da pilha rodam só a conferência leve.
+    if: >-
+      needs.leve.outputs.telas == 'true'
+      && (github.event_name != 'pull_request' || (github.event.pull_request.base.ref == 'main' && github.event.pull_request.draft == false))
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
