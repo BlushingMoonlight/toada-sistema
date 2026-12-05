@@ -66,6 +66,7 @@ O n8n entra pela rede interna do Docker: o nome interno do serviço do Postgres,
 | [001_sistema.sql](001_sistema.sql) | `sql_aplicados`, `estado_workflows`, `falhas`, `textos_fixos` e as funções dos workflows 00 a 03 (`aplicar_sql`, `registrar_falha`, `marcar_rodada`, `limpeza_diaria`, `porteiro`) |
 | [002_falha_webcrypto_resolvida.sql](002_falha_webcrypto_resolvida.sql) | Nenhuma tabela: marca como resolvida a falha "prova_nao_conferida:sem_webcrypto" do primeiro deploy (DEC-108) |
 
-O rascunho das outras tabelas está em `docs/fluxo/arquitetura.md`. A próxima é a `003_conta.sql` (entrega 1, item 2),
-que também troca a `toada.porteiro` pela que confere a sessão e acrescenta à `toada.limpeza_diaria` as sessões vencidas
-e os códigos usados.
+O rascunho das outras tabelas está em `docs/fluxo/arquitetura.md`. A ordem dos próximos está no `docs/fase3/plano.md`
+("A entrega 1 em PRs", DEC-123): a `003_base_tecnica.sql` (o workflow 04) e depois a `004_conta.sql`, que troca a
+`toada.porteiro` pela que confere a sessão e acrescenta à `toada.limpeza_diaria` as sessões vencidas e os códigos
+usados.

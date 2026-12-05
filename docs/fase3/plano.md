@@ -57,7 +57,7 @@ anterior e de o Jean testar num iPhone e num iPad de verdade (Q-060).
 | Entrega | O que a pessoa ganha | Workflows | SQL (proposta de arquivos) |
 | --- | --- | --- | --- |
 | **1. Base** | O começo (com 14 a 17 e o responsável), o Hoje, a conversa com a Dani, a comida (foto, código, busca, repetir, texto), a água, as metas e o "Por que", a segurança, os avisos básicos, Você e privacidade, a assinatura e a área do administrador | 00 a 04; 10 a 15; 20 a 24; 30 a 36; 50 a 52; 70 e 71; 75 a 78 | `001_sistema` (os SQL aplicados, o estado dos workflows, as falhas, os textos fixos); `003_base_tecnica`; `004_conta`; `005_admin`; depois o corpo e a saúde, os objetivos e as metas, a comida e a água, o personal, os avisos e a assinatura (DEC-123) |
-| **2. Musculação** | Os planos, o treino de hoje, o treino em andamento, o fim do treino, o histórico, o exercício, o plano da semana, o ciclo e o deload, o teste de campo | 40, 41 e 44 | `012_treino` (exercícios, planos, sessões, séries) |
+| **2. Musculação** | Os planos, o treino de hoje, o treino em andamento, o fim do treino, o histórico, o exercício, o plano da semana, o ciclo e o deload, o teste de campo | 40, 41 e 44 | `012_treino` (planos, sessões, séries; o catálogo de exercícios veio no `003_base_tecnica`) |
 | **3. Corrida, caminhada e bike** | Os planos até 21 km, o preparo do dia (água, sal e comida), registrar a atividade, o clima. A Polar inteira: conectar com o consentimento, o treino importado, a regra que junta, a análise da sessão, os padrões de risco, desconectar | 42 e 63; 43, 45, 47, 48 e 49 | `013_atividades_clima`; `014_relogios` (conexões, tokens cifrados numa tabela separada, treinos importados, amostras, dados do dia) |
 | **4. Evolução** | O peso pela tendência, as medidas e a bioimpedância, a gordura estimada, a força, a corrida e a bike, o resumo e o ajuste da semana, os exames (e os do adolescente, pelo responsável), o retorno do mês e o relatório, os testes, os itens do Modo profissional | 60 a 62; 64 a 66; o Modo profissional no 35, 36 e 40 | `015_evolucao` (pesagens e medidas, se não vieram na 1); `016_exames`; `017_testes_retorno` |
 | **5. Voz** | Registrar falando; entrar com a Apple ou o Google | a voz no 30; Apple e Google no 10 | — (as tabelas da 1 bastam) |
@@ -98,27 +98,29 @@ anterior e de o Jean testar num iPhone e num iPad de verdade (Q-060).
 ## A entrega 1 em PRs (DEC-123)
 
 Com o desenho pronto (DEC-122), a entrega 1 começou em 05/12/2026, na ordem de "Entrega 1, em mais detalhe". São
-**28 PRs em 5 grupos**. Cada PR tem como base o ramo do anterior (o Merge segue a ordem da lista), passa pelo
+**28 PRs em 5 grupos**. Cada PR tem como base o ramo do anterior no mesmo repositório (o Merge segue a ordem da lista), passa pelo
 `verificar_design.mjs`, pelo `conferir_fase2.mjs`, pelo `conferir_n8n.mjs`, pelos testes do que ele muda e pelo revisor
 independente. Quando o PR tem tela, ele vem em par: o `toada-sistema` (o SQL e os workflows) primeiro, o `toada` (as
-telas reais) depois.
+telas reais) depois. É o contrário da Fase 2, em que o `toada` entrava primeiro: agora a tela real chama um webhook
+que precisa estar no ar antes dela.
 
 Os SQL seguem o próximo número livre, na ordem em que entram (a coluna "SQL" da tabela de "As entregas" é a lista dos
 assuntos, não dos números): `003_base_tecnica`, `004_conta`, `005_admin`, e depois o corpo e a saúde, os objetivos e as
-metas, a comida e a água, o personal, os avisos e a assinatura.
+metas, a comida e a água, o personal, os avisos e a assinatura. O catálogo `exercicios` entra no `003_base_tecnica`
+(vem de `conhecimento/`, como os protocolos), e a `amostras_plano` entra com o 78, no SQL do PR 16.
 
 | Grupo | PRs | O que entra |
 | --- | --- | --- |
 | **1. O sistema** (item 1) | 1 e 2 | 1: a auditoria das tarefas do Jean e este plano. 2: o workflow 04 e o `003_base_tecnica` (`protocolos`, `trechos_protocolo`, `exercicios`), com a publicação de `conhecimento/` no Merge |
 | **2. A conta** (item 2) | 3 a 11 | 3: o `004_conta` (as tabelas da conta, o porteiro de verdade e a limpeza das sessões e dos códigos). 4 e 5: o 10 (entrar pelo código no e-mail) e a base do app real (o manifesto, o service worker, a sessão, a fila sem internet) com as telas da entrada. 6 e 7: o 11 (o começo) e as telas do Começo. 8 e 9: o 12, o 13 e o 14 (consentimentos, meus dados, excluir) e as telas de privacidade de Você. 10 e 11: o 15 (o responsável) e as telas do responsável |
 | **3. O administrador** (item 3) | 12 a 16 | 12 e 13: o `005_admin` e o 75 (a entrada do administrador) e as telas da entrada. 14 e 15: o 76 e o 77 (as telas, as ações e o custo de IA) e as telas do administrador. 16: o 78 (os protocolos e os cenários) e a Action "Rodar os cenários" |
-| **4. O personal e a comida** (item 4) | 17 a 24 | Os SQL do corpo e da saúde, dos objetivos e das metas, da comida e da água e do personal; os workflows 20 a 24 e 30 a 36; as telas do Hoje, da conversa e da Comida, em quatro pares |
-| **5. Os avisos e a assinatura** (item 5) | 25 a 28 | 25 e 26: os avisos (50 a 52) e a inscrição nos avisos. 27 e 28: a assinatura (70 e 71), com o Asaas em teste, e as telas da assinatura |
+| **4. O personal e a comida** (item 4) | 17 a 24 | 17 e 18: o SQL do corpo e da saúde e o dos objetivos e das metas, com o 34 (metas e "Por que este número") e as telas das metas. 19 e 20: o SQL do personal, com o 21 (segurança), o 24 (base), o 20 (conversa), o 22 (propostas) e o 23 (Hoje), e as telas do Hoje e da conversa. 21 e 22: o SQL da comida e da água, com o 30 a 33, e as telas de registrar. 23 e 24: o 35 e o 36 (ideias e nutrientes) e as telas deles |
+| **5. Os avisos e a assinatura** (item 5) | 25 a 28 | 25 e 26: o SQL dos avisos, com o 50 a 52, e as telas dos avisos com a inscrição no aparelho (o service worker e o Web Push). 27 e 28: o SQL da assinatura, com o 70 e o 71 (o Asaas em teste), e as telas da assinatura |
 
 **O que o Jean faz à mão para a entrega 1** (o detalhe; a lista é a saas-standards#2): o fuso do n8n (passo 2.8),
 antes do primeiro workflow com horário novo; a credencial do Resend no n8n, antes do PR 4 (a chave vem pelo
-orquestrador, passo 5); a conta da OpenAI, antes do grupo 4; o Asaas em teste, antes do PR 27; e o teste no iPhone e
-no iPad no fim da entrega (Q-060). Os protocolos só valem depois do CRN e do CREF (Q-155): até lá, entram no banco em
+orquestrador, passo 5); a conta da OpenAI, antes do grupo 4; as chaves VAPID do Web Push no n8n, antes do PR 25; o
+Asaas em teste, antes do PR 27; e o teste no iPhone e no iPad no fim da entrega (Q-060). Os protocolos só valem depois do CRN e do CREF (Q-155): até lá, entram no banco em
 rascunho, e o motor e a Dani usam as fórmulas de `motor.md` e as regras fixas.
 
 ## Os testes
@@ -169,8 +171,10 @@ DEC-110, que aplicou o `001_sistema.sql` e o `002_falha_webcrypto_resolvida.sql`
 1. **Dokploy:** o projeto **toada**, do modelo "n8n with Postgres". O mesmo Postgres guarda dois bancos separados: o do
    próprio n8n (credenciais, execuções) e o `toada` (os dados do app). No Compose, o serviço do Postgres não tem
    `ports:`, só a rede interna.
-2. a 5. **O usuário, a credencial, o Merge e a conferência:** feitos em 01/12/2026 (o passo a passo ficou no histórico
-   deste arquivo, no PR #96).
+
+Os passos 2 a 5 (o usuário, a credencial, o Merge e a conferência) foram feitos em 01/12/2026; o passo a passo ficou
+no histórico deste arquivo, no PR #96.
+
 6. **A cópia (DEC-110):** o backup da VPS inteira da Hostinger, com a restauração testada, e o snapshot do dia antes de
    mudança grande. Não há plano de banco a assinar.
 7. **n8n:** a versão fixa **2.40.5**, o fuso de Brasília (`GENERIC_TIMEZONE=America/Sao_Paulo`),
@@ -247,7 +251,7 @@ DEC-110, que aplicou o `001_sistema.sql` e o `002_falha_webcrypto_resolvida.sql`
    cópia no Bitwarden).
 2. A proteção da `main`: o `toada-sistema` é privado, e o plano grátis do GitHub não deixa proteger; no `toada`
    (público) dá para ligar (Merge só por PR, com "Verificar design" passando). Ligar ou não é decisão do Jean, marcada
-   para antes da fase dos agentes autônomos (ADR 0007 e "Precisa do Jean" no `BACKLOG.md` do `saas-standards`); até lá,
+   para antes da fase dos agentes autônomos (ADR 0007; o detalhe, e a lista é a saas-standards#2); até lá,
    a regra "nunca push na `main`" do `CLAUDE.md` faz esse papel.
 3. O GitHub Pages do `toada` ligado na `main`, na raiz, sem domínio próprio, com HTTPS:
    `https://blushingmoonlight.github.io/toada/` (DEC-103).

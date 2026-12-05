@@ -70,7 +70,7 @@ A lista do que o Jean faz à mão é a [saas-standards#2](https://github.com/Blu
 - **Q-154** Pedir à USP a autorização de uso comercial da TBCA (licença NC-ND). Até lá, B12, vitamina D e folato ficam
   sem estimativa (DEC-064).
 
-**De pesquisa**
+**De pesquisa** (trabalho das sessões do Claude, não do Jean)
 - **Q-032** Segunda rodada para conferir os números marcados [não confirmado], incluindo o NASEM 2023. Uma rodada foi
   feita em 20/11/2026 (DEC-057); o NASEM 2023 e os coeficientes da Marinha seguem sem abrir. O preço da OpenAI
   não entra: o custo real é medido na prática pela área do administrador (DEC-037).
