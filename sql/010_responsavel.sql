@@ -122,8 +122,9 @@ COMMENT ON FUNCTION toada.email_mascarado(text) IS 'O e-mail com o meio escondid
 -- 2. O adolescente manda o convite (passo 17; "Reenviar convite" em V12)
 -- ---------------------------------------------------------------------------------------------------------------
 -- Devolve { ok, email, codigo, nome, idade } para o e-mail do convite (o código vai só no e-mail) ou { ok false,
--- motivo }: sem_conta, so_14_a_17, email_invalido, email_do_proprio, ja_confirmado, muitos_convites, bloqueado,
--- muitos_pedidos. Trocar o e-mail (V12) troca o convite: o código novo vai para o e-mail novo.
+-- motivo }: sem_conta, so_14_a_17, email_invalido, email_do_proprio, ja_confirmado, muitos_convites. Devolve também o
+-- "antes" (o vínculo como era, a marca deste convite e o id do código), que a toada.convite_nao_saiu usa.
+-- Trocar o e-mail (V12) troca o convite: o código novo vai para o e-mail novo.
 CREATE OR REPLACE FUNCTION toada.convidar_responsavel(p_pessoa uuid, p_email text, p_nome text)
 RETURNS jsonb
 LANGUAGE plpgsql
@@ -138,13 +139,16 @@ DECLARE
   v_v     record;
   v_codigo text;
   v_antes  jsonb;
+  v_cod_id uuid;
+  -- A marca deste convite: a toada.convite_nao_saiu só desfaz o vínculo se nenhum convite saiu depois dele.
+  v_agora  timestamptz := clock_timestamp();
 BEGIN
   SELECT p.id, p.email, p.nome, p.data_nascimento, toada.faixa_etaria(p.data_nascimento) AS faixa INTO v_p
     FROM toada.pessoas p WHERE p.id = p_pessoa AND p.estado <> 'excluindo' FOR UPDATE;
   IF NOT FOUND THEN RETURN jsonb_build_object('ok', false, 'motivo', 'sem_conta'); END IF;
   IF v_p.faixa <> '14-17' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'so_14_a_17'); END IF;
 
-  SELECT v.id, v.estado, v.email_convidado, v.responsavel_id, v.convites_dia, v.convites_no_dia INTO v_v
+  SELECT v.id, v.estado, v.email_convidado, v.responsavel_id, v.nome_convite, v.convidado_em, v.convites_dia, v.convites_no_dia INTO v_v
     FROM toada.vinculos v WHERE v.adolescente_id = p_pessoa AND v.estado IN ('convidado', 'confirmado');
   IF FOUND AND v_v.estado = 'confirmado' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'ja_confirmado'); END IF;
   -- Sem e-mail ("Reenviar convite" em V12): o mesmo do convite que vale.
@@ -164,17 +168,20 @@ BEGIN
   PERFORM pg_advisory_xact_lock(hashtext('toada.codigo:' || v_email));
   v_codigo := lpad((('x' || toada.aleatorio_hex(4))::bit(32)::bigint % 1000000)::text, 6, '0');
   INSERT INTO toada.codigos_entrada (email, para, hash_codigo, vale_ate)
-  VALUES (v_email, 'responsavel', toada.hash_hex(v_email || ':' || v_codigo), now() + interval '10 minutes');
+  VALUES (v_email, 'responsavel', toada.hash_hex(v_email || ':' || v_codigo), now() + interval '10 minutes')
+  RETURNING id INTO v_cod_id;
   v_antes := CASE WHEN v_v.id IS NULL THEN jsonb_build_object('novo', true)
-                  ELSE jsonb_build_object('novo', false, 'email', v_v.email_convidado, 'responsavel_id', v_v.responsavel_id) END;
+                  ELSE jsonb_build_object('novo', false, 'email', v_v.email_convidado, 'responsavel_id', v_v.responsavel_id,
+                                          'nome', v_v.nome_convite, 'convidado_em', v_v.convidado_em) END
+             || jsonb_build_object('este', v_agora, 'codigo_id', v_cod_id);
 
   IF v_v.id IS NULL THEN
-    INSERT INTO toada.vinculos (adolescente_id, email_convidado, nome_convite, convites_dia, convites_no_dia)
-    VALUES (p_pessoa, v_email, coalesce(v_nome, toada.primeiro_nome(v_p.nome)), v_hoje, 1) RETURNING nome_convite INTO v_nome;
+    INSERT INTO toada.vinculos (adolescente_id, email_convidado, nome_convite, convidado_em, convites_dia, convites_no_dia)
+    VALUES (p_pessoa, v_email, coalesce(v_nome, toada.primeiro_nome(v_p.nome)), v_agora, v_hoje, 1) RETURNING nome_convite INTO v_nome;
   ELSE
     -- E-mail novo: quem entrou pelo convite antigo deixa de ver este adolescente.
     UPDATE toada.vinculos
-       SET email_convidado = v_email, nome_convite = coalesce(v_nome, nome_convite, toada.primeiro_nome(v_p.nome)), convidado_em = now(),
+       SET email_convidado = v_email, nome_convite = coalesce(v_nome, nome_convite, toada.primeiro_nome(v_p.nome)), convidado_em = v_agora,
            responsavel_id = CASE WHEN email_convidado = v_email THEN responsavel_id END,
            convites_no_dia = CASE WHEN convites_dia = v_hoje THEN convites_no_dia + 1 ELSE 1 END, convites_dia = v_hoje
      WHERE id = v_v.id RETURNING nome_convite INTO v_nome;
@@ -187,8 +194,10 @@ COMMENT ON FUNCTION toada.convidar_responsavel(uuid, text, text) IS 'Workflow 15
 
 -- O e-mail do convite não saiu: o vínculo volta ao que era antes deste convite (o "antes" que a
 -- toada.convidar_responsavel devolveu: o e-mail e o responsável de antes, ou o vínculo que nasceu nele sai) e o código
--- sai. Só volta se o vínculo ainda está no e-mail deste convite (outro convite depois dele manda). Quando o vínculo
--- fica, o convite deixa de contar no limite do dia se a falha foi do envio; o endereço recusado conta.
+-- sai (o deste convite, pelo id). Só volta se o vínculo ainda tem a marca deste convite: um convite que saiu depois
+-- dele, mesmo para o mesmo e-mail, manda. O nome e a data voltam junto; o responsável de antes só volta se ainda
+-- existe (a limpeza pode tê-lo apagado durante o envio). Quando o vínculo fica, o convite deixa de contar no limite do
+-- dia se a falha foi do envio; o endereço recusado conta.
 CREATE OR REPLACE FUNCTION toada.convite_nao_saiu(p_pessoa uuid, p_email text, p_recusado boolean, p_antes jsonb)
 RETURNS integer
 LANGUAGE plpgsql
@@ -197,23 +206,32 @@ AS $fn$
 DECLARE
   v_email text := lower(trim(coalesce(p_email, '')));
   v_id    uuid;
+  v_n     integer;
 BEGIN
   SELECT v.id INTO v_id FROM toada.vinculos v
-   WHERE v.adolescente_id = p_pessoa AND v.estado = 'convidado' AND v.email_convidado = v_email FOR UPDATE;
+   WHERE v.adolescente_id = p_pessoa AND v.estado = 'convidado' AND v.email_convidado = v_email
+     AND v.convidado_em = (p_antes->>'este')::timestamptz FOR UPDATE;
   IF FOUND THEN
     IF coalesce((p_antes->>'novo')::boolean, false) THEN
       DELETE FROM toada.vinculos WHERE id = v_id;
     ELSIF p_antes ? 'email' THEN
       UPDATE toada.vinculos
-         SET email_convidado = p_antes->>'email', responsavel_id = NULLIF(p_antes->>'responsavel_id', '')::uuid,
+         SET email_convidado = p_antes->>'email',
+             responsavel_id = (SELECT r.id FROM toada.responsaveis r WHERE r.id = NULLIF(p_antes->>'responsavel_id', '')::uuid),
+             nome_convite = coalesce(p_antes->>'nome', nome_convite),
+             convidado_em = coalesce((p_antes->>'convidado_em')::timestamptz, convidado_em),
              convites_no_dia = CASE WHEN coalesce(p_recusado, false) THEN convites_no_dia ELSE greatest(convites_no_dia - 1, 0) END
        WHERE id = v_id;
     END IF;
   END IF;
-  RETURN toada.desfazer_codigo(v_email, 'responsavel');
+  -- Só o código deste convite: um código que saiu depois (de outro convite ou pedido pelo responsável) continua.
+  DELETE FROM toada.codigos_entrada
+   WHERE id = NULLIF(p_antes->>'codigo_id', '')::uuid AND email = v_email AND para = 'responsavel' AND usado_em IS NULL;
+  GET DIAGNOSTICS v_n = ROW_COUNT;
+  RETURN v_n;
 END
 $fn$;
-COMMENT ON FUNCTION toada.convite_nao_saiu(uuid, text, boolean, jsonb) IS 'Workflow 15: quando o e-mail do convite não sai, o vínculo volta ao que era antes deste convite (o vínculo novo sai) e o código sai; o endereço recusado conta no limite do dia.';
+COMMENT ON FUNCTION toada.convite_nao_saiu(uuid, text, boolean, jsonb) IS 'Workflow 15: quando o e-mail do convite não sai, o vínculo volta ao que era antes deste convite, se nenhum outro saiu depois (o vínculo novo sai), e o código dele sai; o endereço recusado conta no limite do dia.';
 
 -- O vínculo para a tela do adolescente (V12): o estado, o e-mail escondido e as datas. Sem vínculo: estado "nenhum".
 CREATE OR REPLACE FUNCTION toada.meu_responsavel(p_pessoa uuid)

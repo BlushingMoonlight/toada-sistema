@@ -24,10 +24,12 @@ para um par só, e foi dividido em dois pares (o plano diz quais).
 - **Limites:** até 5 convites por dia por adolescente, para o e-mail de um terceiro não receber convite sem parar, e o
   limite da rede da DEC-129 no convite e na entrada do responsável, cada um com a sua conta (`responsavel_convite` e
   `responsavel_entrar`, além do `entrar_codigo` do pedido de código). O convite que não chega volta atrás
-  (`toada.convite_nao_saiu`, com o "antes" que o próprio convite devolveu): o vínculo fica como era antes dele (o e-mail
-  e o responsável de antes; o vínculo que nasceu nele sai, mesmo com o endereço recusado, e nada do e-mail ruim fica).
+  (`toada.convite_nao_saiu`, com o "antes" que o próprio convite devolveu): o vínculo fica como era antes dele (o e-mail,
+  o nome, a data e o responsável de antes, se ele ainda existe; o vínculo que nasceu nele sai, mesmo com o endereço
+  recusado, e nada do e-mail ruim fica), e sai só o código dele. Se outro convite saiu depois, mesmo para o mesmo
+  e-mail, nada volta: cada convite tem a sua marca de hora.
   Quando o vínculo fica, o convite só deixa de contar no limite do dia se a falha foi do envio; o endereço que o Resend
-  recusa conta. Dois convites que falham fora de ordem não apagam o vínculo. O pedido de código do responsável usa o
+  recusa conta. O pedido de código do responsável usa o
   mesmo limite da rede do workflow 10 (`entrar_codigo`, DEC-129) e os limites do código por e-mail (DEC-126).
 - **Ninguém descobre se um e-mail é de um responsável:**
   - o pedido de código responde igual com ou sem vínculo, com o limite ou o bloqueio do e-mail e quando o e-mail não
@@ -39,6 +41,11 @@ para um par só, e foi dividido em dois pares (o plano diz quais).
     vínculo; a entrada continua recusando enquanto o e-mail está bloqueado;
   - só o limite da rede aparece, porque não depende do e-mail. O código de um e-mail que perdeu o vínculo depois de
     pedido não cria nada: a entrada recusa antes de guardar o e-mail.
+  - o preço, aceito: o convite não tem o limite de 5 códigos por hora do e-mail, e um terceiro pode receber até 5
+    convites por dia de cada conta de 14 a 17 (o freio é criar contas, cada uma com o e-mail confirmado, e o limite
+    da rede); e um convite novo para o e-mail de um responsável troca o código que ele tinha pedido (vale o mais
+    novo, DEC-126), e ele pede outro. Com vínculo, o pedido de código ainda passa pelo banco antes de responder: a
+    diferença é de milissegundos, abaixo da variação da rede.
 - **O nome do adolescente até a confirmação:** o servidor guarda, no vínculo, o primeiro nome que ele escreveu no
   convite (`toada.primeiro_nome`: a primeira palavra, só letras, com acento, hífen e apóstrofo, até 30; o apóstrofo
   curvo do iPhone e o acento separado também valem), para o convite e a tela de confirmar dizerem de quem é o pedido. Outro texto
