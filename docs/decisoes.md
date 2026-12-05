@@ -20,7 +20,8 @@ Próximo número livre: **DEC-142**.
   retirou a saúde é a própria tela dele (V10 mostra "por responsável", no 11b); os avisos no aparelho chegam com o 50.
 - **O tempo de uso (R4):** o app manda pela fila o total de minutos de cada dia; o servidor guarda só de 14 a 17, só
   os últimos 7 dias, e fica o maior total que chegou para o dia (a fila pode mandar o mesmo dia mais de uma vez). R4
-  recebe a semana, com zero nos dias sem uso. O "Baixar meus dados" passa a levar o tempo de uso. Quanto tempo ele
+  recebe a semana, com zero nos dias sem uso. A resposta do envio traz o limite diário do responsável: é por ela que o
+  app sabe quando avisar (DEC-142). O "Baixar meus dados" passa a levar o tempo de uso. Quanto tempo ele
   fica guardado é a Q-198; até a resposta, fica até a conta ser apagada.
 - **Encerrar (R5):** o vínculo fica encerrado e a conta volta a esperar um responsável; um e-mail avisa o adolescente
   na hora (se não sai, o vínculo fica encerrado e a falha vai para a área do administrador).

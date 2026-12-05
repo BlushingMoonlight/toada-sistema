@@ -118,12 +118,15 @@ BEGIN
    GROUP BY d.dia
   ON CONFLICT (pessoa_id, dia) DO UPDATE SET minutos = greatest(t.minutos, EXCLUDED.minutos);
   GET DIAGNOSTICS v_n = ROW_COUNT;
-  RETURN jsonb_build_object('ok', true, 'gravados', v_n);
+  -- Volta o limite diário que o responsável pôs (vazio = sem limite): é por ele que o app sabe quando avisar (DEC-142).
+  RETURN jsonb_build_object('ok', true, 'gravados', v_n, 'limite_minutos_dia',
+    (SELECT toada.ajustes_vinculo(v.configuracoes)->'limite_minutos_dia' FROM toada.vinculos v
+      WHERE v.adolescente_id = p_pessoa AND v.estado = 'confirmado' LIMIT 1));
 EXCEPTION WHEN invalid_datetime_format OR datetime_field_overflow THEN
   RETURN jsonb_build_object('ok', false, 'motivo', 'pedido_invalido');
 END
 $fn$;
-COMMENT ON FUNCTION toada.registrar_tempo_uso(uuid, jsonb) IS 'Workflow 15: grava o total de minutos de cada dia que o app mandou (só de 14 a 17, só os últimos 7 dias; fica o maior). DEC-140.';
+COMMENT ON FUNCTION toada.registrar_tempo_uso(uuid, jsonb) IS 'Workflow 15: grava o total de minutos de cada dia que o app mandou (só de 14 a 17, só os últimos 7 dias; fica o maior) e devolve o limite diário do responsável. DEC-140, DEC-142.';
 
 -- ---------------------------------------------------------------------------------------------------------------
 -- 4. O que o adolescente e o responsável veem (V12, R, R2 a R5)
