@@ -125,8 +125,10 @@ As situações, nesta ordem:
   alguns dias. Os dois itens novos (outra doença crônica, remédio para doença crônica) seguem o mesmo caminho.
 - **Grávida, amamentando ou no pós-parto**: nunca há meta de perder peso. Com o Modo profissional desligado, **não há
   meta de calorias** (DEC-054): a Dani oferece acompanhar e registrar, mostra os grupos de alimentos (DEC-064) e indica
-  o nutricionista e quem acompanha a gestação antes de mudar o treino. Com o Modo profissional ligado e o protocolo
-  aprovado, o acréscimo de energia sai por regra fixa (entrega 4).
+  o nutricionista e quem acompanha a gestação. O treino segue a regra da triagem (DEC-131, [regulacao.md](../pesquisa/regulacao.md),
+  6.5): a Dani pergunta se a pessoa já tem a liberação de quem acompanha a gestação; "Já tenho liberação" segue, e
+  "Ainda não" leva ao modo cuidado, até a liberação. Com o Modo profissional ligado e o protocolo aprovado, o acréscimo
+  de energia sai por regra fixa (entrega 4).
 - **Dor no peito ou desmaio agora**: a resposta é parar e procurar atendimento (SAMU 192). Ver [ia.md](ia.md).
 
 ### Antes do déficit (passo 13, DEC-061)

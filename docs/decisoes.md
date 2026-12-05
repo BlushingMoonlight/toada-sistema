@@ -3,7 +3,19 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-131**.
+Próximo número livre: **DEC-132**.
+
+## DEC-131 — Na gestação, o treino só com a liberação de quem acompanha
+
+05/12/2026. Pedido do Jean (pelo orquestrador): a gestação segue os limites de `regulacao.md`. Muda o
+`entrada.md` ("Quando a triagem pede cuidado"), que só indicava falar com quem acompanha a gestação.
+
+- **A regra:** grávida, amamentando ou no pós-parto, a Dani pergunta se a pessoa já tem a liberação de quem acompanha a
+  gestação, como na triagem marcada (passo 14). "Já tenho liberação" segue; "Ainda não" leva ao modo cuidado (sem
+  números de déficit, cargas nem intensidade) até a liberação. Fica a resposta em `liberacao_medica`.
+- **O resto não muda:** nunca déficit nem meta de perda, sem meta de calorias fora do Modo profissional (DEC-054),
+  sem sal e sem proteína alta (`motor.md`), e a indicação do obstetra e do nutricionista.
+- **No banco:** a `toada.restricoes` (DEC-130) põe a gestação sem liberação no modo cuidado.
 
 ## DEC-130 — O SQL do começo (corpo, saúde e objetivos) vem para o PR 6
 
@@ -29,8 +41,18 @@ que se grava continuam os de `dados.md` e `entrada.md`.
   nesse SQL. A `toada.restricoes` diz o que o motor nunca propõe: de 14 a 17, nunca déficit nem calorias à vista; na
   gestação, também; com doença renal, sem meta de proteína e de água; com insulina ou transtorno alimentar, sem
   déficit; com remédio para emagrecer, sem déficit extra; triagem sem resposta, ou marcada sem liberação médica, é o
-  modo cuidado. Gestação com o sexo masculino é recusada.
-- **Os testes** usam só pessoas inventadas (a Ana, adulta, e um adolescente de 15 anos).
+  modo cuidado; a gestação sem a liberação de quem acompanha também (DEC-131). Gestação com o sexo masculino é
+  recusada, e o sexo que vira masculino tira a gestação.
+- **O histórico:** o `dados.md` guarda o histórico do que "Muda" (o objetivo, as modalidades, os dias, a experiência,
+  a rotina, o corpo, a triagem, a gestação e o "Antes do déficit"). Cada mudança de verdade guarda a linha como era na
+  `historico_perfil`, com a origem (`comeco`, `correcao` ou `sistema`); a pessoa vê o histórico e ele sai junto com a
+  parte que ela apagar. As pesagens já são o histórico do peso.
+- **O que mais o motor nunca propõe:** sem sal enquanto a `condicoes_saude` inteira não for respondida (ela vem com o
+  "Antes do uso"), e nunca de 14 a 17, na gestação, com pressão sem controle, rins, coração ou insulina; sem proteína
+  alta na gestação, nos rins e com insulina; sem jejum com insulina (`motor.md`). A data de nascimento corrigida para
+  menos de 18 tira o que só existe para adultos (perder gordura vira saúde).
+- **Testado** no Postgres local só com pessoas inventadas (a Ana, adulta, e um adolescente de 15 anos), sem arquivo de
+  teste no repositório.
 
 ## DEC-129 — O limite por IP do pedido de código, no próprio Toada
 

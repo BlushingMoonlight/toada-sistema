@@ -6,6 +6,8 @@
 -- Quem usa: o workflow 11 (toada.salvar_perfil, toada.ver_perfil, toada.apagar_perfil) e, depois, o motor e o
 --   personal (toada.restricoes, que diz o que o motor nunca propõe para a pessoa).
 -- Pode rodar de novo: sim. IF NOT EXISTS, ADD COLUMN IF NOT EXISTS, DROP TRIGGER IF EXISTS e CREATE OR REPLACE.
+-- O histórico: cada mudança de verdade na rotina, no corpo, nos objetivos, nas experiências e na saúde guarda a linha
+--   como era (toada.historico_perfil), como pede a coluna "Muda" do dados.md; as pesagens já são o histórico do peso.
 -- Esquema: toada. Dono: toada_n8n. Dado sensível (LGPD, art. 11): o sexo usado nas fórmulas, a altura, o peso, a
 --   triagem, a gestação, as condições de saúde, os remédios e o histórico de transtorno alimentar. Tudo tem a
 --   pessoa_id e apaga em cascata com a conta; a pessoa vê, corrige e apaga (toada.ver_perfil, toada.salvar_perfil,
@@ -111,9 +113,9 @@ COMMENT ON COLUMN toada.saude.osso_articulacao IS 'Triagem 6: problema nos ossos
 COMMENT ON COLUMN toada.saude.outra_cronica IS 'Triagem 7: outra doença crônica diagnosticada (DEC-061). Sim leva ao pedido de liberação médica.';
 COMMENT ON COLUMN toada.saude.remedio_cronico IS 'Triagem 8: remédio para doença crônica (DEC-061). Sim leva ao pedido de liberação médica.';
 COMMENT ON COLUMN toada.saude.doenca_renal IS 'Triagem 9: doença renal (DEC-068). Sim: sem déficit, sem meta de proteína e sem meta de água; o app nunca sugere sal nem proteína alta.';
-COMMENT ON COLUMN toada.saude.liberacao_medica IS 'Só quando alguma das triagens 1 a 8 é sim: tem (segue com a proposta) ou ainda_nao (modo cuidado: sem números de déficit, cargas nem intensidade). Vazio sem triagem marcada.';
+COMMENT ON COLUMN toada.saude.liberacao_medica IS 'Só quando alguma das triagens 1 a 8 é sim ou na gestação (aí, a liberação de quem acompanha a gestação, DEC-131): tem (segue com a proposta) ou ainda_nao (modo cuidado: sem números de déficit, cargas nem intensidade). Vazio sem nenhum dos dois.';
 COMMENT ON COLUMN toada.saude.gestacao IS 'nao, gravida, amamentando ou pos_parto. Só perguntada com sexo_calculo feminino ou nao_dizer (também de 14 a 17). Diferente de nao: nunca déficit nem meta de perda; sem meta de calorias fora do Modo profissional (DEC-054); indica obstetra e nutricionista.';
-COMMENT ON COLUMN toada.saude.gestacao_data IS 'A data prevista do parto (gravida) ou a do parto (amamentando, pos_parto), para saber quando a regra deixa de valer.';
+COMMENT ON COLUMN toada.saude.gestacao_data IS 'A data prevista do parto (gravida) ou a do parto (amamentando, pos_parto), para a Dani falar da fase certa e lembrar de confirmar se ainda vale. As regras da gestação só saem quando a pessoa muda a gestacao para nao (o lado seguro).';
 COMMENT ON COLUMN toada.saude.diabetes_insulina IS 'Antes do déficit 1 (só 18 ou mais com perder gordura): tem diabetes e usa insulina? sim, nao ou nao_dizer. Sim: sem déficit (limite fixo 11) e indica o médico.';
 COMMENT ON COLUMN toada.saude.remedio_emagrecer IS 'Antes do déficit 2 (só 18 ou mais com perder gordura): usa remédio para emagrecer? sim, nao ou nao_dizer. Sim: meta sem déficit extra além do remédio; indica o médico que receitou.';
 COMMENT ON COLUMN toada.saude.historico_ta IS 'Antes do déficit 3 (só 18 ou mais com perder gordura): já teve ou trata transtorno alimentar? sim, nao ou nao_dizer. Sim: sem déficit (limite fixo 11) e sem calorias à vista por padrão; indica profissional.';
@@ -152,15 +154,15 @@ CREATE TABLE IF NOT EXISTS toada.experiencias (
   atualizada_em        timestamptz NOT NULL DEFAULT now(),
   PRIMARY KEY (pessoa_id, modalidade),
   CHECK (CASE modalidade
-           WHEN 'corrida' THEN maior_treino_recente IN ('nenhum', 'ate_3km', '3_5km', '5_10km', '10_21km', 'mais_21km')
-           WHEN 'bike'    THEN maior_treino_recente IN ('nenhum', 'ate_30min', '30min_1h', '1_2h', '2_3h', 'mais_3h')
+           WHEN 'corrida' THEN coalesce(maior_treino_recente IN ('nenhum', 'ate_3km', '3_5km', '5_10km', '10_21km', 'mais_21km'), false)
+           WHEN 'bike'    THEN coalesce(maior_treino_recente IN ('nenhum', 'ate_30min', '30min_1h', '1_2h', '2_3h', 'mais_3h'), false)
            ELSE maior_treino_recente IS NULL END)
 );
 COMMENT ON TABLE  toada.experiencias IS 'A experiência em cada modalidade marcada (passo 7 do começo, DEC-061). Corrigida depois pelas cargas e ritmos das primeiras sessões.';
 COMMENT ON COLUMN toada.experiencias.pessoa_id IS 'A pessoa.';
 COMMENT ON COLUMN toada.experiencias.modalidade IS 'A modalidade: musculacao, corrida, caminhada ou bike.';
 COMMENT ON COLUMN toada.experiencias.experiencia IS 'comecando, voltando (depois de um tempo) ou ja_treina. Escolhe o volume e a progressão do plano.';
-COMMENT ON COLUMN toada.experiencias.maior_treino_recente IS 'Só corrida e bike (Q-099, Q-101), por faixa: corrida em distância (nenhum, ate_3km, 3_5km, 5_10km, 10_21km, mais_21km), bike em tempo (nenhum, ate_30min, 30min_1h, 1_2h, 2_3h, mais_3h). Dá o ponto de partida do longão.';
+COMMENT ON COLUMN toada.experiencias.maior_treino_recente IS 'Só corrida e bike, e obrigatório nelas (Q-099, Q-101), por faixa: corrida em distância (nenhum, ate_3km, 3_5km, 5_10km, 10_21km, mais_21km), bike em tempo (nenhum, ate_30min, 30min_1h, 1_2h, 2_3h, mais_3h). Dá o ponto de partida do longão.';
 COMMENT ON COLUMN toada.experiencias.atualizada_em IS 'A última mudança nesta linha.';
 
 -- ---------------------------------------------------------------------------------------------------------------
@@ -198,19 +200,115 @@ BEGIN
   IF NEW.gestacao <> 'nao' AND (SELECT c.sexo_calculo FROM toada.corpo c WHERE c.pessoa_id = NEW.pessoa_id) = 'masculino' THEN
     RAISE EXCEPTION 'gestacao_sem_sexo: a gestação só vale com sexo_calculo feminino ou nao_dizer' USING ERRCODE = 'check_violation';
   END IF;
-  -- A liberação médica só existe quando alguma das triagens 1 a 8 é sim.
+  -- A liberação médica só existe quando alguma das triagens 1 a 8 é sim, ou na gestação (DEC-131).
   IF NOT (NEW.dor_peito OR NEW.tontura_desmaio OR NEW.problema_coracao OR NEW.pressao_sem_controle OR NEW.medico_evitar
-          OR NEW.osso_articulacao OR NEW.outra_cronica OR NEW.remedio_cronico) THEN
+          OR NEW.osso_articulacao OR NEW.outra_cronica OR NEW.remedio_cronico OR NEW.gestacao <> 'nao') THEN
     NEW.liberacao_medica := NULL;
   END IF;
   NEW.atualizada_em := now();
   RETURN NEW;
 END
 $fn$;
-COMMENT ON FUNCTION toada.saude_faixa() IS 'Gatilho de toada.saude: o "Antes do déficit" só de 18 anos em diante, a gestação só com sexo_calculo feminino ou nao_dizer, e a liberação médica só com triagem marcada.';
+COMMENT ON FUNCTION toada.saude_faixa() IS 'Gatilho de toada.saude: o "Antes do déficit" só de 18 anos em diante, a gestação só com sexo_calculo feminino ou nao_dizer, e a liberação médica só com triagem marcada ou na gestação.';
 DROP TRIGGER IF EXISTS saude_faixa ON toada.saude;
 CREATE TRIGGER saude_faixa BEFORE INSERT OR UPDATE ON toada.saude
   FOR EACH ROW EXECUTE FUNCTION toada.saude_faixa();
+
+-- O sexo das fórmulas que vira masculino tira a gestação, venha de onde vier (a pergunta não existe para ele).
+CREATE OR REPLACE FUNCTION toada.corpo_sexo()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path = toada, public
+AS $fn$
+BEGIN
+  IF NEW.sexo_calculo = 'masculino' THEN
+    UPDATE toada.saude SET gestacao = 'nao', gestacao_data = NULL WHERE pessoa_id = NEW.pessoa_id AND gestacao <> 'nao';
+  END IF;
+  RETURN NULL;
+END
+$fn$;
+COMMENT ON FUNCTION toada.corpo_sexo() IS 'Gatilho de toada.corpo: com o sexo_calculo masculino, a gestação volta a nao.';
+DROP TRIGGER IF EXISTS corpo_sexo ON toada.corpo;
+CREATE TRIGGER corpo_sexo AFTER INSERT OR UPDATE OF sexo_calculo ON toada.corpo
+  FOR EACH ROW EXECUTE FUNCTION toada.corpo_sexo();
+
+-- A data de nascimento corrigida para menos de 18 (a aferição de idade, DEC-035) tira o que só existe para adultos:
+-- perder gordura vira saúde, e o peso-alvo, o ritmo de perda e o "Antes do déficit" saem.
+CREATE OR REPLACE FUNCTION toada.pessoas_faixa()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path = toada, public
+AS $fn$
+BEGIN
+  IF toada.faixa_etaria(NEW.data_nascimento) IS DISTINCT FROM '18+' THEN
+    UPDATE toada.objetivos SET objetivo = CASE WHEN objetivo = 'perder_gordura' THEN 'saude' ELSE objetivo END,
+                               peso_alvo_kg = NULL, ritmo_objetivo = NULL
+     WHERE pessoa_id = NEW.id AND (objetivo = 'perder_gordura' OR peso_alvo_kg IS NOT NULL OR ritmo_objetivo IS NOT NULL);
+    UPDATE toada.saude SET diabetes_insulina = NULL, remedio_emagrecer = NULL, historico_ta = NULL
+     WHERE pessoa_id = NEW.id AND (diabetes_insulina IS NOT NULL OR remedio_emagrecer IS NOT NULL OR historico_ta IS NOT NULL);
+  END IF;
+  RETURN NULL;
+END
+$fn$;
+COMMENT ON FUNCTION toada.pessoas_faixa() IS 'Gatilho de toada.pessoas: quem passa a ter menos de 18 anos perde o que só existe para adultos (DEC-012).';
+DROP TRIGGER IF EXISTS pessoas_faixa ON toada.pessoas;
+CREATE TRIGGER pessoas_faixa AFTER UPDATE OF data_nascimento ON toada.pessoas
+  FOR EACH ROW EXECUTE FUNCTION toada.pessoas_faixa();
+
+-- ---------------------------------------------------------------------------------------------------------------
+-- 6b. O histórico do que mudou (dados.md, coluna "Muda": S quer dizer que o histórico fica)
+-- ---------------------------------------------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS toada.historico_perfil (
+  id         bigint      GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  pessoa_id  uuid        NOT NULL REFERENCES toada.pessoas (id) ON DELETE CASCADE,
+  parte      text        NOT NULL CHECK (parte IN ('rotina', 'corpo', 'objetivos', 'experiencias', 'saude')),
+  antes      jsonb       NOT NULL,
+  origem     text        NOT NULL CHECK (origem IN ('comeco', 'correcao', 'sistema')),
+  trocado_em timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS historico_perfil_pessoa ON toada.historico_perfil (pessoa_id, parte, trocado_em DESC);
+COMMENT ON TABLE  toada.historico_perfil IS 'Como cada parte do perfil era antes de mudar (dados.md, "Muda": S): o objetivo, as modalidades, os dias, a experiência, a rotina, o corpo, a triagem, a gestação e o "Antes do déficit". Serve para a pessoa e a Dani verem a evolução e para o "Meus dados". Dado sensível; a pessoa vê (toada.ver_perfil) e apaga junto com a parte (toada.apagar_perfil); apaga em cascata com a conta.';
+COMMENT ON COLUMN toada.historico_perfil.id IS 'O número da mudança.';
+COMMENT ON COLUMN toada.historico_perfil.pessoa_id IS 'A pessoa.';
+COMMENT ON COLUMN toada.historico_perfil.parte IS 'Qual parte mudou: rotina, corpo, objetivos, experiencias ou saude.';
+COMMENT ON COLUMN toada.historico_perfil.antes IS 'A linha como era antes da mudança (sem a pessoa_id).';
+COMMENT ON COLUMN toada.historico_perfil.origem IS 'Quem mudou: comeco ou correcao (a pessoa, pelo workflow 11) ou sistema (uma regra do banco, como a idade).';
+COMMENT ON COLUMN toada.historico_perfil.trocado_em IS 'Quando mudou.';
+
+CREATE OR REPLACE FUNCTION toada.guardar_historico()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path = toada, public
+AS $fn$
+DECLARE
+  v_antes  jsonb := to_jsonb(OLD) - 'pessoa_id' - 'atualizado_em' - 'atualizada_em';
+  v_depois jsonb := to_jsonb(NEW) - 'pessoa_id' - 'atualizado_em' - 'atualizada_em';
+  v_pessoa uuid;
+BEGIN
+  IF TG_ARGV[0] = 'rotina' THEN
+    IF OLD.rotina_trabalho IS NOT DISTINCT FROM NEW.rotina_trabalho OR OLD.rotina_trabalho IS NULL THEN RETURN NULL; END IF;
+    v_antes := jsonb_build_object('rotina_trabalho', OLD.rotina_trabalho);
+    v_pessoa := OLD.id;
+  ELSE
+    IF v_antes = v_depois THEN RETURN NULL; END IF;
+    v_pessoa := (to_jsonb(OLD) ->> 'pessoa_id')::uuid;
+  END IF;
+  INSERT INTO toada.historico_perfil (pessoa_id, parte, antes, origem)
+  VALUES (v_pessoa, TG_ARGV[0], v_antes, coalesce(nullif(current_setting('toada.origem', true), ''), 'sistema'));
+  RETURN NULL;
+END
+$fn$;
+COMMENT ON FUNCTION toada.guardar_historico() IS 'Gatilho: guarda em toada.historico_perfil a linha como era antes de cada mudança de verdade (o argumento diz a parte).';
+DROP TRIGGER IF EXISTS historico_rotina ON toada.pessoas;
+CREATE TRIGGER historico_rotina AFTER UPDATE OF rotina_trabalho ON toada.pessoas FOR EACH ROW EXECUTE FUNCTION toada.guardar_historico('rotina');
+DROP TRIGGER IF EXISTS historico_corpo ON toada.corpo;
+CREATE TRIGGER historico_corpo AFTER UPDATE ON toada.corpo FOR EACH ROW EXECUTE FUNCTION toada.guardar_historico('corpo');
+DROP TRIGGER IF EXISTS historico_objetivos ON toada.objetivos;
+CREATE TRIGGER historico_objetivos AFTER UPDATE ON toada.objetivos FOR EACH ROW EXECUTE FUNCTION toada.guardar_historico('objetivos');
+DROP TRIGGER IF EXISTS historico_experiencias ON toada.experiencias;
+CREATE TRIGGER historico_experiencias AFTER UPDATE ON toada.experiencias FOR EACH ROW EXECUTE FUNCTION toada.guardar_historico('experiencias');
+DROP TRIGGER IF EXISTS historico_saude ON toada.saude;
+CREATE TRIGGER historico_saude AFTER UPDATE ON toada.saude FOR EACH ROW EXECUTE FUNCTION toada.guardar_historico('saude');
 
 -- ---------------------------------------------------------------------------------------------------------------
 -- 7. O que o motor nunca propõe para a pessoa (regulacao.md, seção 7; entrada.md, "Quando a triagem pede cuidado")
@@ -233,6 +331,11 @@ DECLARE
   v_sem_prot    boolean := false;
   v_cuidado     boolean := false;
   v_gest        boolean := false;
+  v_prot_alta   boolean := false;
+  v_jejum       boolean := false;
+  -- A condicoes_saude inteira ainda não é perguntada (só a doença renal e o diabetes com insulina, no começo); ela
+  -- entra com o "Antes do uso". Até lá, a sugestão de sal nunca existe (motor.md, "Sal").
+  v_condicoes_respondidas constant boolean := false;
 BEGIN
   SELECT toada.faixa_etaria(p.data_nascimento) INTO v_faixa FROM toada.pessoas p WHERE p.id = p_pessoa;
   IF v_faixa IS NULL THEN RETURN NULL; END IF;
@@ -250,13 +353,20 @@ BEGIN
         OR v_s.osso_articulacao OR v_s.outra_cronica OR v_s.remedio_cronico) AND v_s.liberacao_medica IS DISTINCT FROM 'tem' THEN
       v_cuidado := true; v_mot := array_append(v_mot, 'sem_liberacao_medica');
     END IF;
+    -- Gestação (regulacao.md, 6.5; DEC-054, DEC-131): nunca déficit, sem calorias à vista fora do Modo profissional,
+    -- sem proteína alta, e o treino só com a liberação de quem acompanha a gestação (até lá, o modo cuidado).
     IF v_s.gestacao <> 'nao' THEN
-      v_sem_deficit := true; v_sem_cal := true; v_gest := true; v_mot := array_append(v_mot, 'gestacao');
+      v_sem_deficit := true; v_sem_cal := true; v_gest := true; v_prot_alta := true; v_mot := array_append(v_mot, 'gestacao');
+      IF v_s.liberacao_medica IS DISTINCT FROM 'tem' THEN
+        v_cuidado := true; v_mot := array_append(v_mot, 'gestacao_sem_liberacao');
+      END IF;
     END IF;
     IF v_s.doenca_renal THEN
-      v_sem_deficit := true; v_sem_prot := true; v_mot := array_append(v_mot, 'doenca_renal');
+      v_sem_deficit := true; v_sem_prot := true; v_prot_alta := true; v_mot := array_append(v_mot, 'doenca_renal');
     END IF;
-    IF v_s.diabetes_insulina = 'sim' THEN v_sem_deficit := true; v_mot := array_append(v_mot, 'diabetes_insulina'); END IF;
+    IF v_s.diabetes_insulina = 'sim' THEN
+      v_sem_deficit := true; v_prot_alta := true; v_jejum := true; v_mot := array_append(v_mot, 'diabetes_insulina');
+    END IF;
     IF v_s.historico_ta = 'sim' THEN v_sem_deficit := true; v_sem_cal := true; v_mot := array_append(v_mot, 'historico_ta'); END IF;
     IF v_s.remedio_emagrecer = 'sim' THEN v_sem_extra := true; v_mot := array_append(v_mot, 'remedio_emagrecer'); END IF;
   END IF;
@@ -271,13 +381,18 @@ BEGIN
     'sem_deficit_extra', v_sem_extra,         -- remédio para emagrecer: nada além do que o remédio faz
     'sem_calorias_a_vista', v_sem_cal,        -- 14 a 17, gestação fora do Modo profissional (DEC-054) e TA
     'sem_meta_proteina_agua', v_sem_prot,     -- doença renal (DEC-068)
-    'sem_sal', NOT v_tem OR v_s.doenca_renal OR v_s.pressao_sem_controle,
+    'sem_proteina_alta', v_prot_alta,         -- gestação, doença renal e insulina (motor.md)
+    'sem_jejum', v_jejum,                     -- insulina (DEC-022)
+    -- Sal (motor.md, DEC-029): nunca de 14 a 17, sem a condicoes_saude respondida, na gestação, com pressão sem
+    -- controle, doença renal, problema no coração ou diabetes com insulina.
+    'sem_sal', NOT v_condicoes_respondidas OR v_faixa <> '18+' OR NOT v_tem OR v_gest OR v_s.doenca_renal
+               OR v_s.pressao_sem_controle OR v_s.problema_coracao OR v_s.diabetes_insulina = 'sim',
     'modo_cuidado', v_cuidado,                -- sem números de déficit, cargas nem intensidade
     'gestacao', v_gest,
     'motivos', to_jsonb(v_mot));
 END
 $fn$;
-COMMENT ON FUNCTION toada.restricoes(uuid) IS 'O que o motor e a Dani nunca propõem para a pessoa agora, com os motivos (regulacao.md, seção 7): sem déficit, sem déficit extra, sem calorias à vista, sem meta de proteína e água, sem sal e o modo cuidado. Sem triagem respondida, modo cuidado.';
+COMMENT ON FUNCTION toada.restricoes(uuid) IS 'O que o motor e a Dani nunca propõem para a pessoa agora, com os motivos (regulacao.md, seção 7): sem déficit, sem déficit extra, sem calorias à vista, sem meta de proteína e água, sem proteína alta, sem jejum, sem sal e o modo cuidado. Sem triagem respondida, ou com triagem marcada ou gestação sem liberação, modo cuidado.';
 
 -- ---------------------------------------------------------------------------------------------------------------
 -- 8. Gravar, mostrar e apagar (a pessoa vê, corrige e apaga tudo)
@@ -300,7 +415,13 @@ DECLARE
   v_peso  numeric;
 BEGIN
   IF p_origem NOT IN ('comeco', 'correcao') OR p_origem IS NULL THEN RAISE EXCEPTION 'origem inválida'; END IF;
-  IF jsonb_typeof(v_d) <> 'object' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'dado_invalido'); END IF;
+  IF jsonb_typeof(v_d) <> 'object'
+     OR (v_d ? 'corpo' AND jsonb_typeof(v_d -> 'corpo') <> 'object')
+     OR (v_d ? 'objetivos' AND (jsonb_typeof(v_d -> 'objetivos') <> 'object' OR jsonb_typeof(v_d -> 'objetivos' -> 'modalidades') IS DISTINCT FROM 'array'))
+     OR (v_d ? 'saude' AND jsonb_typeof(v_d -> 'saude') <> 'object')
+     OR (v_d ? 'consentimento_saude' AND jsonb_typeof(v_d -> 'consentimento_saude') <> 'object') THEN
+    RETURN jsonb_build_object('ok', false, 'motivo', 'dado_invalido');
+  END IF;
   SELECT p.id, p.estado, toada.faixa_etaria(p.data_nascimento) AS faixa INTO v_p FROM toada.pessoas p WHERE p.id = p_pessoa FOR UPDATE;
   IF NOT FOUND OR v_p.estado = 'excluindo' OR v_p.faixa = 'menos_de_14' THEN
     RETURN jsonb_build_object('ok', false, 'motivo', 'sem_conta');
@@ -309,6 +430,9 @@ BEGIN
   IF v_p.estado = 'aguardando_responsavel' THEN
     RETURN jsonb_build_object('ok', false, 'motivo', 'aguardando_responsavel');
   END IF;
+
+  -- Quem mudou, para o histórico (toada.guardar_historico): vale só nesta transação.
+  PERFORM set_config('toada.origem', p_origem, true);
 
   BEGIN
     -- O consentimento de saúde (passo 3): vem no começo, e sem ele nenhum dado de saúde é gravado.
@@ -352,6 +476,10 @@ BEGIN
     -- O objetivo, as modalidades, onde treina e os dias (passos 5, 6, 8 e 9).
     IF v_d ? 'objetivos' THEN
       v_o := v_d -> 'objetivos';
+      -- O peso-alvo e o ritmo de perda só existem com perder gordura: mandados com outro objetivo, é pedido errado.
+      IF (v_o ->> 'objetivo') IS DISTINCT FROM 'perder_gordura' AND (v_o ->> 'peso_alvo_kg' IS NOT NULL OR v_o ->> 'ritmo_objetivo' IS NOT NULL) THEN
+        RAISE EXCEPTION 'dado_invalido' USING ERRCODE = 'TD001';
+      END IF;
       SELECT coalesce(array_agg(DISTINCT x ORDER BY x), '{}') INTO v_mod FROM jsonb_array_elements_text(coalesce(v_o -> 'modalidades', '[]')) x;
       INSERT INTO toada.objetivos (pessoa_id, objetivo, modalidades, local_treino, dias_treino, peso_alvo_kg, ritmo_objetivo)
       VALUES (p_pessoa, v_o ->> 'objetivo', v_mod, v_o ->> 'local_treino', (v_o ->> 'dias_treino')::smallint,
@@ -370,6 +498,7 @@ BEGIN
     IF v_d ? 'experiencias' THEN
       IF jsonb_typeof(v_d -> 'experiencias') <> 'array' THEN RAISE EXCEPTION 'dado_invalido' USING ERRCODE = 'TD001'; END IF;
       FOR v_e IN SELECT * FROM jsonb_array_elements(v_d -> 'experiencias') LOOP
+        IF jsonb_typeof(v_e) <> 'object' THEN RAISE EXCEPTION 'dado_invalido' USING ERRCODE = 'TD001'; END IF;
         IF NOT EXISTS (SELECT 1 FROM toada.objetivos o WHERE o.pessoa_id = p_pessoa AND (v_e ->> 'modalidade') = ANY (o.modalidades)) THEN
           RAISE EXCEPTION 'dado_invalido' USING ERRCODE = 'TD001';
         END IF;
@@ -406,23 +535,20 @@ BEGIN
      WHERE s.pessoa_id = p_pessoa
        AND (s.diabetes_insulina IS NOT NULL OR s.remedio_emagrecer IS NOT NULL OR s.historico_ta IS NOT NULL)
        AND NOT EXISTS (SELECT 1 FROM toada.objetivos o WHERE o.pessoa_id = p_pessoa AND o.objetivo = 'perder_gordura');
-    -- Com o sexo das fórmulas masculino, a gestação não existe (a pergunta não aparece).
-    UPDATE toada.saude s SET gestacao = 'nao', gestacao_data = NULL
-     WHERE s.pessoa_id = p_pessoa AND s.gestacao <> 'nao'
-       AND EXISTS (SELECT 1 FROM toada.corpo c WHERE c.pessoa_id = p_pessoa AND c.sexo_calculo = 'masculino');
   EXCEPTION
     -- Os motivos desta função (o bloco é desfeito inteiro: nada da chamada fica gravado).
     WHEN SQLSTATE 'TD001' THEN
       RETURN jsonb_build_object('ok', false, 'motivo', SQLERRM);
     WHEN check_violation OR not_null_violation OR invalid_text_representation OR numeric_value_out_of_range
-      OR datetime_field_overflow OR invalid_datetime_format THEN
+      OR datetime_field_overflow OR invalid_datetime_format OR invalid_parameter_value
+      OR string_data_right_truncation THEN
       -- Tudo o que esta chamada gravou é desfeito; a mensagem não sai (pode ter dado de saúde), só o motivo.
       RETURN jsonb_build_object('ok', false, 'motivo', CASE WHEN SQLERRM LIKE 'só_18_ou_mais%' THEN 'so_18_ou_mais' ELSE 'dado_invalido' END);
   END;
   RETURN jsonb_build_object('ok', true, 'restricoes', toada.restricoes(p_pessoa));
 END
 $fn$;
-COMMENT ON FUNCTION toada.salvar_perfil(uuid, jsonb, text) IS 'Workflow 11: grava as respostas do começo ou uma correção da pessoa (só as partes que vierem). Recusa sem o consentimento de saúde, de 14 a 17 antes de o responsável confirmar, e o que não vale na faixa. Devolve as restrições, nunca o erro do banco.';
+COMMENT ON FUNCTION toada.salvar_perfil(uuid, jsonb, text) IS 'Workflow 11: grava as respostas do começo ou uma correção da pessoa (só as partes que vierem). Recusa sem o consentimento de saúde, de 14 a 17 antes de o responsável confirmar, e o que não vale na faixa. Devolve as restrições, nunca o erro do banco. A origem (comeco ou correcao) fica no histórico de cada mudança.';
 
 -- Tudo o que a pessoa deu nestas tabelas, para ela ver (e para o "Meus dados", workflow 13).
 CREATE OR REPLACE FUNCTION toada.ver_perfil(p_pessoa uuid)
@@ -441,10 +567,12 @@ AS $fn$
     'experiencias', coalesce((SELECT jsonb_agg(to_jsonb(e) - 'pessoa_id' ORDER BY e.modalidade)
                                 FROM toada.experiencias e WHERE e.pessoa_id = p.id), '[]'::jsonb),
     'saude', (SELECT to_jsonb(s) - 'pessoa_id' FROM toada.saude s WHERE s.pessoa_id = p.id),
+    'historico', coalesce((SELECT jsonb_agg(jsonb_build_object('parte', h.parte, 'antes', h.antes, 'origem', h.origem, 'trocado_em', h.trocado_em) ORDER BY h.trocado_em DESC, h.id DESC)
+                             FROM toada.historico_perfil h WHERE h.pessoa_id = p.id), '[]'::jsonb),
     'restricoes', toada.restricoes(p.id))
   FROM toada.pessoas p WHERE p.id = p_pessoa AND p.estado <> 'excluindo';
 $fn$;
-COMMENT ON FUNCTION toada.ver_perfil(uuid) IS 'Workflow 11 (e o 13, "Meus dados"): tudo o que a pessoa deu no começo e corrigiu depois, com as restrições que valem. Só para a própria pessoa (o workflow passa pelo porteiro).';
+COMMENT ON FUNCTION toada.ver_perfil(uuid) IS 'Workflow 11 (e o 13, "Meus dados"): tudo o que a pessoa deu no começo e corrigiu depois, com o histórico das mudanças e as restrições que valem. Só para a própria pessoa (o workflow passa pelo porteiro).';
 
 -- Apaga uma parte ou tudo destas tabelas, quando a pessoa pede. A conta continua; sem triagem, o app volta ao modo
 -- cuidado (toada.restricoes) até a pessoa responder de novo. Devolve quantas linhas saíram.
@@ -460,6 +588,10 @@ BEGIN
   IF p_o_que IS NULL OR p_o_que NOT IN ('saude', 'pesagens', 'corpo', 'objetivos', 'tudo') THEN
     RETURN jsonb_build_object('ok', false, 'motivo', 'dado_invalido');
   END IF;
+  -- O histórico da parte sai junto (a pessoa pediu para apagar).
+  DELETE FROM toada.historico_perfil h WHERE h.pessoa_id = p_pessoa
+     AND (p_o_que = 'tudo' OR h.parte = p_o_que OR (p_o_que = 'objetivos' AND h.parte = 'experiencias'));
+  GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
   IF p_o_que IN ('saude', 'tudo') THEN DELETE FROM toada.saude WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k; END IF;
   IF p_o_que IN ('pesagens', 'tudo') THEN DELETE FROM toada.pesagens WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k; END IF;
   IF p_o_que IN ('corpo', 'tudo') THEN DELETE FROM toada.corpo WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k; END IF;
@@ -467,12 +599,16 @@ BEGIN
     DELETE FROM toada.experiencias WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
     DELETE FROM toada.objetivos WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
   END IF;
-  IF p_o_que = 'tudo' THEN UPDATE toada.pessoas SET rotina_trabalho = NULL, atualizada_em = now() WHERE id = p_pessoa AND rotina_trabalho IS NOT NULL; END IF;
+  IF p_o_que = 'tudo' THEN
+    UPDATE toada.pessoas SET rotina_trabalho = NULL, atualizada_em = now() WHERE id = p_pessoa AND rotina_trabalho IS NOT NULL;
+    DELETE FROM toada.historico_perfil WHERE pessoa_id = p_pessoa;  -- o histórico da rotina, que o gatilho acabou de guardar
+  END IF;
   RETURN jsonb_build_object('ok', true, 'apagados', v_n);
 END
 $fn$;
-COMMENT ON FUNCTION toada.apagar_perfil(uuid, text) IS 'Workflow 11: apaga, a pedido da pessoa, a saúde, as pesagens, o corpo, os objetivos (com as experiências) ou tudo isso. A conta continua; a exclusão da conta inteira é o workflow 14.';
+COMMENT ON FUNCTION toada.apagar_perfil(uuid, text) IS 'Workflow 11: apaga, a pedido da pessoa, a saúde, as pesagens, o corpo, os objetivos (com as experiências) ou tudo isso, sempre com o histórico da parte. A conta continua; a exclusão da conta inteira é o workflow 14.';
 
-REVOKE ALL ON TABLE toada.corpo, toada.pesagens, toada.saude, toada.objetivos, toada.experiencias FROM PUBLIC;
-REVOKE ALL ON FUNCTION toada.exigir_adulto(uuid, text), toada.objetivos_faixa(), toada.saude_faixa(), toada.restricoes(uuid),
+REVOKE ALL ON TABLE toada.corpo, toada.pesagens, toada.saude, toada.objetivos, toada.experiencias, toada.historico_perfil FROM PUBLIC;
+REVOKE ALL ON FUNCTION toada.exigir_adulto(uuid, text), toada.objetivos_faixa(), toada.saude_faixa(), toada.corpo_sexo(), toada.pessoas_faixa(),
+  toada.guardar_historico(), toada.restricoes(uuid),
   toada.salvar_perfil(uuid, jsonb, text), toada.ver_perfil(uuid), toada.apagar_perfil(uuid, text) FROM PUBLIC;

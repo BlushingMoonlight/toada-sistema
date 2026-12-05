@@ -100,6 +100,7 @@
   "settings": {
     "executionOrder": "v1",
     "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
     "saveManualExecutions": false,
     "timezone": "America/Sao_Paulo",
     "availableInMCP": false,
