@@ -16,44 +16,7 @@ Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas qu
 
 ## Em aberto
 
-**A área do responsável, R3 a R5 (DEC-139, `fluxo/arvore.md`).** Os PRs 11a e 11b (o servidor e as telas) esperam
-estas seis:
-
-- **Q-190** A conversa com a Dani desligada pelo responsável (R3). O protótipo aprovado tem a opção, mas nada diz o
-  que acontece. Sugestão: desligada, a conversa fica fechada como antes da confirmação (o adolescente vê "A conversa
-  está desligada pelo seu responsável"), e as metas, o treino e os registros continuam; a Dani não manda nada além
-  dos textos fixos de segurança (o valor crítico de exame, DEC-069, e os sinais de risco de `pesquisa/regulacao.md`),
-  que continuam. O adolescente vê que o controle está ativo (ECA Digital).
-- **Q-191** O responsável retirar os dados de saúde (R3). A DEC-135 já supõe que ele retira (o adolescente não dá de
-  novo o que o responsável retirou), mas o protótipo não tem a opção. Sugestão: entra em R3, com a confirmação de
-  nível 2, e o efeito é o da DEC-135: param o motor, a Dani, a comida, o treino e a evolução, e ficam só ver, baixar e
-  apagar; o adolescente é avisado; só o responsável dá de novo.
-- **Q-192** O tempo de uso (R4). A DEC-035 diz que o responsável "vê e muda" o tempo de uso, mas nenhum documento diz
-  de onde vem o número nem se há limite. Sugestão: o app soma os minutos com a tela aberta e manda com a fila (só o
-  total do dia, nada do que foi feito); R4 mostra a semana; e o responsável pode pôr um limite diário opcional, que
-  o adolescente sabe que existe (o "muda" da DEC-035 e as ferramentas de supervisão de `pesquisa/regulacao.md`). O
-  dado novo (os minutos por dia) entra no `fluxo/dados.md` e na Política.
-- **Q-193** Encerrar o vínculo (R5). O protótipo diz que a conta fica "pausada" e os dados ficam 90 dias, mas o banco
-  não tem esse estado para o vínculo encerrado (os 90 dias são da conta pausada por pagamento, DEC-033). Sugestão: a
-  conta volta a esperar um responsável; um e-mail avisa o adolescente na hora; sem outro responsável em 90 dias, a
-  conta é apagada, com e-mails 30 e 7 dias antes, como a pausada. Os mesmos 90 dias valeriam para a conta nova que
-  nunca teve a confirmação, para as duas não terem regras diferentes; os dados que já estão no servidor ficam
-  guardados nesse tempo, sem uso pela Dani.
-- **Q-194** Excluir pelo responsável (R5). Hoje o e-mail com o "Desfazer" vai para o e-mail da conta, que é o do
-  adolescente. Sugestão: o "Desfazer" vai ao responsável, que pediu; o adolescente recebe um aviso de que a conta será
-  apagada em 7 dias e de que pode pedir ao responsável para desfazer. Nesses 7 dias, o adolescente continua podendo
-  baixar os próprios dados (LGPD, art. 18): o aviso leva "Baixar meus dados", e o workflow 13 fica liberado para ele.
-- **Q-195** O responsável dar uma permissão depois da confirmação (R3). A confirmação diz que as fotos "podem decidir
-  depois", mas R3 diz "nunca mais aberto", e nada decide o caso em que o próprio adolescente retirou. Sugestão: o
-  responsável só dá o que ele mesmo retirou, ou o que ficou em aberto na confirmação (as fotos), e nunca o que o
-  adolescente retirou.
-
-- **Q-189** Um e-mail novo do "Desfazer" para quem perdeu o primeiro (DEC-135). Hoje, se o e-mail do pedido de
-  exclusão cai no spam ou se perde, não há como pedir outro, e a conta é apagada no 8º dia. Sugestão: na entrada, a
-  mensagem "Esta conta está sendo excluída" ganha "Mandar o e-mail de novo", depois do código do e-mail; o código novo
-  do "Desfazer" troca o anterior.
-
-**Fora a Q-189 e as Q-190 a Q-195, nenhuma questão de produto em aberto.** As da trilha de design viraram decisões: a Q-186, a DEC-112 (substituída
+**Nenhuma questão de produto em aberto.** As Q-189 a Q-195 viraram as DEC-140 e DEC-141 (05/12/2026). As da trilha de design viraram decisões: a Q-186, a DEC-112 (substituída
 pela DEC-115); a Q-187 (as ações rápidas do Hoje), a DEC-113; a Q-188 (a tela acesa no treino), a DEC-114. A Q-184 (o e-mail
 dos códigos) virou a DEC-111. A última da Fase 2, a Q-174, virou a DEC-089; as do banco no Supabase (Q-175 a Q-179 e
 Q-181) viraram as DEC-095 a DEC-099 e a DEC-101, e a Q-180 saiu com o Supabase (DEC-110); o nome do app (Q-182) virou a
@@ -191,3 +154,10 @@ A lista do que o Jean faz à mão é a [saas-standards#2](https://github.com/Blu
 | Q-186 A ferramenta do redesenho | DEC-112 (substituída pela DEC-115: o design em HTML) |
 | Q-187 As ações rápidas do Hoje | DEC-113 |
 | Q-188 A tela acesa no treino | DEC-114 (não) |
+| Q-189 Um e-mail novo do "Desfazer" | DEC-141 |
+| Q-190 A conversa desligada pelo responsável | DEC-140 |
+| Q-191 O responsável retirar os dados de saúde | DEC-140 |
+| Q-192 O tempo de uso | DEC-140 |
+| Q-193 Encerrar o vínculo | DEC-140 |
+| Q-194 Excluir pelo responsável | DEC-140 |
+| Q-195 O responsável dar uma permissão depois | DEC-140 |

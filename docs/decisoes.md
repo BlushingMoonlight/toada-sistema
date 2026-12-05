@@ -3,7 +3,43 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-140**.
+Próximo número livre: **DEC-142**.
+
+## DEC-141 — Um e-mail novo do "Desfazer" para quem perdeu o primeiro
+
+05/12/2026. Resposta do Jean à Q-189, como a sugestão. Se o e-mail do pedido de exclusão (DEC-135) cai no spam ou se
+perde, a pessoa pede outro: na entrada, depois do código do e-mail, a mensagem "Esta conta está sendo excluída" ganha
+"Mandar o e-mail de novo". O código novo do "Desfazer" troca o anterior (só o último vale), e o prazo continua o do
+pedido (os 7 dias não recomeçam). Entra no PR 11a, junto com a exclusão pelo responsável (DEC-140), que mexe no
+mesmo e-mail do "Desfazer": no servidor, os workflows 10 e 14; a tela, no 11b.
+
+## DEC-140 — A área do responsável, R3 a R5: as respostas do Jean
+
+05/12/2026. Respostas do Jean às Q-190 a Q-195, todas como as sugestões. O fluxo de R3 a R5 (DEC-139, `fluxo/arvore.md`)
+passa a decidido, e os PRs 11a e 11b seguem por ele.
+
+- **A conversa desligada (Q-190):** fica fechada como antes da confirmação, e o adolescente vê que foi o responsável;
+  as metas, o treino e os registros continuam. Os textos fixos de segurança continuam (o valor crítico de exame,
+  DEC-069, e os sinais de risco); o resto da Dani para. O workflow 20 aplica.
+- **A saúde pelo responsável (Q-191):** ele retira em R3, com a confirmação de nível 2; o efeito é o da DEC-135 (param
+  o motor, a Dani, a comida, o treino e a evolução; ficam ver, baixar e apagar); o adolescente é avisado; só o
+  responsável dá de novo.
+- **O tempo de uso (Q-192):** o app soma os minutos com a tela aberta e manda só o total do dia, com a fila
+  (`tempo_uso`, dado novo em `fluxo/dados.md`); R4 mostra a semana; o responsável pode pôr um limite diário opcional
+  (`limite_minutos_dia`), que o adolescente sabe que existe (V12). É o "muda" da DEC-035. **A Política precisa citar
+  o `tempo_uso` antes do primeiro usuário** (com a revisão da Q-006).
+- **Encerrar o vínculo (Q-193):** a conta volta a esperar um responsável, e um e-mail avisa o adolescente na hora. Sem
+  outro responsável em 90 dias, a conta é apagada, com e-mails 30 e 7 dias antes, como a pausada (DEC-033). Os mesmos
+  90 dias valem para a conta nova que nunca teve a confirmação. Nesse tempo, os dados que já estão no servidor ficam
+  guardados, sem uso pela Dani. O protótipo dizia "pausada": a tela real diz que a conta espera outro responsável.
+- **Excluir pelo responsável (Q-194):** o e-mail com o "Desfazer" vai ao responsável, que pediu. O adolescente recebe
+  um aviso de que a conta será apagada em 7 dias e de que pode pedir ao responsável para desfazer, com "Baixar meus
+  dados": nos 7 dias, o workflow 13 fica liberado para ele (LGPD, art. 18), mesmo com a conta bloqueada.
+- **Dar uma permissão depois (Q-195):** o responsável só dá o que ele mesmo retirou, ou o que ficou em aberto na
+  confirmação (as fotos); nunca o que o próprio adolescente retirou.
+- **Onde entra:** o servidor no PR 11a (o SQL novo, o resto do 15, os avisos por e-mail do encerrar e da exclusão, o
+  13 liberado na exclusão pelo responsável, os 90 dias na limpeza) e as telas no 11b (R3, R4, R5, o limite em V12 e o
+  tempo de uso contado pelo app). A conversa desligada vale quando o 20 existir (PR 20), e os avisos, com o 50.
 
 ## DEC-139 — O fluxo de R3 a R5 (permissões, avisos e tempo de uso, encerrar e excluir)
 
@@ -22,7 +58,7 @@ e os toques. O que os documentos já tinham decidido vira regra (o "só mais res
 - **O nome:** a tela de confirmar o vínculo é parte do convite (R1), e R3 é "Permissões e limites", como no protótipo
   e no `voz.md`. A DEC-137 e o comentário do `sql/010` chamam a confirmação de "R3"; o arquivo aplicado não muda.
 - **O dicionário:** o `responsavel` ganha o estado "encerrado" e as chaves `conversa` e `avisos_dia`.
-- **Espera:** os PRs 11a e 11b só começam com as Q-190 a Q-195 respondidas. Até lá, a entrega 1 segue pelo item 3 do
+- **Espera:** os PRs 11a e 11b só começavam com as Q-190 a Q-195 respondidas; o Jean respondeu em 05/12 (DEC-140). Até lá, a entrega 1 seguiu pelo item 3 do
   plano (o administrador, PRs 12 a 16), que não depende delas.
 
 ## DEC-138 — As telas reais do responsável: o passo 17, V12, a entrada, R, a confirmação e R2
@@ -193,7 +229,7 @@ workflows 12, 13 e 14 (DEC-135).
     para a área do administrador, sem o endereço nem o código. Se nem o desfazer der certo, a falha é
     `desfazer_nao_saiu` (a conta ficou bloqueada sem o e-mail, e o administrador desfaz à mão), e a pessoa vê o erro
     de sempre. Se os aparelhos não saírem, a falha é `sessoes_nao_sairam` (o porteiro já recusa a conta bloqueada).
-  - **Um e-mail novo do "Desfazer"**, para quem perdeu o primeiro, é a Q-189.
+  - **Um e-mail novo do "Desfazer"**, para quem perdeu o primeiro: a DEC-141 (a Q-189).
   - A assinatura do Asaas é cancelada junto quando ela existir (PR 27). A limpeza (o 02) apaga tudo depois dos 7 dias,
     como já fazia; da exclusão fica só o registro do pedido, sem e-mail nem o código.
 - **Textos:** os erros novos e o e-mail do pedido estão no `voz.md` (6.5 e 6.9).
