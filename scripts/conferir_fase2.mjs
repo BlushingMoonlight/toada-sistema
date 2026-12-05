@@ -72,7 +72,8 @@ const CODIGOS = codigosDaArvore();
   const pastas = ['docs', 'sql', 'n8n', 'conhecimento'].map((d) => path.join(SIS, d)).filter((d) => fs.existsSync(d));
   const andar = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? andar(path.join(d, e.name)) : [path.join(d, e.name)]));
   for (const f of pastas.flatMap(andar).filter((f) => /\.(md|sql|json)$/.test(f))) {
-    ler(f).split('\n').forEach((l, i) => { if (/^(<{7}|={7}|>{7})( |$)/.test(l)) erro('conflito', `${path.relative(SIS, f)}:${i + 1}: marcador de conflito do git`); });
+    // Só o começo e o fim do conflito (o ======= sozinho pode ser um título sublinhado do Markdown).
+    ler(f).split('\n').forEach((l, i) => { if (/^(<{7}|>{7})( |$)/.test(l)) erro('conflito', `${path.relative(SIS, f)}:${i + 1}: marcador de conflito do git`); });
   }
 }
 function conferirTelas() {
