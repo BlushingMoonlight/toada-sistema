@@ -1,7 +1,8 @@
 # As pranchetas do Toada
 
 Para o Jean e as sessões que desenham. Escrito em 02/12/2026 (DEC-115), pelo ADR 0004 do `saas-standards` ("Design:
-fluxo → pesquisa → HTML → código"), e depois pelas DEC-116 a DEC-121 (o que acontece na aprovação). O desenho mora no código: as
+fluxo → pesquisa → HTML → código"), e depois pelas DEC-116 a DEC-122 (o que acontece na aprovação). **A rodada fechou em 05/12/2026 (DEC-122):** as 7
+seções foram aprovadas e aplicadas no protótipo, e não sobra prancheta no `toada`. O desenho mora no código: as
 telas reais da Fase 3 nascem da prancheta **aprovada pelo Jean**, já aplicada nas telas do protótipo daquela seção.
 
 - **A pesquisa que manda no redesenho:** [`docs/pesquisa/design.md`](../pesquisa/design.md), seção 9 (a tabela "O que
@@ -70,7 +71,7 @@ flowchart LR
 | 4. Treino | T a T11 | Aplicada em `toada/prototipo/treino/` | Aprovada em 03/12/2026 (DEC-119) |
 | 5. Evolução | E a E9 | Aplicada em `toada/prototipo/evolucao/` | Aprovada em 04/12/2026 (DEC-120) |
 | 6. Você e o responsável | V a V14, R a R7 | Aplicada em `toada/prototipo/voce/` e `toada/prototipo/responsavel/` | Aprovada em 04/12/2026 (DEC-121) |
-| 7. Administrador | AE, AH, AP a AY | `toada/prototipo/pranchetas/secao-7/` | Pronta, esperando o Jean |
+| 7. Administrador | AE, AH, AP a AY | Aplicada em `toada/prototipo/admin/` (só as 7 telas da prancheta) | Aprovada em 04/12/2026 (DEC-122) |
 
 A seção 2 veio antes da 1 (e foi aprovada primeiro) porque fixa os padrões que as outras usam: a barra das seções, a ação fixa, a linha de meta e
 a ação rápida.
@@ -250,11 +251,16 @@ a ação rápida.
 
 ### A seção 7: o Administrador
 
-- **O endereço**, depois do Merge do `toada`:
-  `https://blushingmoonlight.github.io/toada/prototipo/pranchetas/secao-7/` (as telas: `ah.html`, `ah-servidor.html`,
-  `pessoa.html`, `assinaturas.html`, `custo.html`, `relogio-polar.html` e `seguranca.html`, cada uma no iPad em pé e no
-  celular; a entrada, Pessoas, Falhas, Textos fixos, Protocolos, Relógios e Sistema aparecem como estão).
-- **As capturas** (05/12/2026, a rodada final), em 390 e 820 px, claro e escuro:
+- **Aprovada pelo Jean em 04/12/2026** ("Aprovado"), sem ajuste (DEC-122), e aplicada em 05/12/2026. O desenho está
+  aplicado em `toada/prototipo/admin/`, só nas 7 telas da prancheta e em todos os estados delas (23 páginas), e a
+  prancheta saiu do `toada`. As outras telas do administrador (a entrada, Pessoas, Falhas, Textos fixos, Protocolos,
+  Relógios e Sistema) ficam como estão, no celular e no iPad.
+- **As telas aplicadas** (05/12/2026, 820 px, claro):
+  [Hoje do administrador](capturas/pranchetas/secao-7/aplicada-index-820-claro.png) ·
+  [Ficha da pessoa](capturas/pranchetas/secao-7/aplicada-pessoa-820-claro.png) ·
+  [Custo de IA](capturas/pranchetas/secao-7/aplicada-custo-820-claro.png) ·
+  [Polar](capturas/pranchetas/secao-7/aplicada-relogio-polar-820-claro.png).
+- **As capturas da prancheta aprovada** (o registro), em 390 e 820 px, claro e escuro:
   [Hoje do administrador](capturas/pranchetas/secao-7/ah-820-claro.png) ·
   [servidor sem resposta](capturas/pranchetas/secao-7/ah-servidor-820-claro.png) ·
   [Ficha da pessoa](capturas/pranchetas/secao-7/pessoa-820-claro.png) ·
@@ -269,11 +275,20 @@ a ação rápida.
     bloco na largura toda; no celular, uma coluna;
   - os números (os do dia no AH, o Custo de IA, as Assinaturas, o limite de uso da Polar) em linhas de meta, como no
     Hoje aprovado: o primeiro número em destaque, o resto no texto, a barra embaixo quando há uma.
-- **As variantes novas** do `componentes.css`: as duas colunas do administrador no iPad (`.tela--admin`). Só na
-  prancheta, a moldura de iPad em pé (`.prancheta__tela--ipad`, com dois tokens novos).
-- **O que fica como está:** as duas colunas são só destas 7 telas; quando a seção for aprovada, os outros estados delas
-  (o Hoje sem nada esperando e com uma rotina atrasada, a Polar religada e com desconexões pendentes) recebem o mesmo
-  desenho. As outras telas do administrador ficam como estão, no celular e no iPad.
+- **O que virou padrão** no `componentes.css` (DEC-122): as duas colunas do administrador no iPad (`.tela--admin`),
+  numa parte própria, com o botão de texto longo centrado quando quebra na coluna estreita. As linhas de meta são o
+  `.metas` de sempre. A moldura de iPad em pé (`.prancheta__tela--ipad`, com dois tokens) fica com as peças da
+  prancheta.
+
+## Depois da rodada
+
+- **Todas as seções aprovadas e aplicadas** (DEC-116 a DEC-122): o protótipo inteiro segue o desenho aprovado, e é dele
+  que nascem as telas reais da Fase 3 ([`fase3/plano.md`](../fase3/plano.md), "As telas reais").
+- **A conferência de 05/12/2026:** nenhuma prancheta sobrou no `toada`; nenhuma tela usa classe que o `componentes.css`
+  não tenha, e nenhuma ficou com uma peça que uma seção aprovada trocou. Duas sobras sem efeito na tela: o
+  `.botao--largo`, sem uso, e o `ajuste__numero` da série (T3), que só junta o número e a unidade numa linha.
+- **Mudança de layout depois daqui** passa de novo por uma prancheta da seção, no mesmo método; as peças da prancheta
+  continuam no `componentes.css` para isso.
 
 ## Questões abertas para o Jean
 

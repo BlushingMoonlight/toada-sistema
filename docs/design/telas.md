@@ -7,10 +7,10 @@ os de [voz.md](voz.md); o visual é o de [sistema.md](sistema.md).
 
 - **O ponto de partida das pranchetas (DEC-115):** estas telas ficam embaixo de cada prancheta, como o ponto de partida
   ([pranchetas.md](pranchetas.md)). Com a seção aprovada, as telas dela aqui passam a seguir o desenho aprovado, e é delas
-  que nascem as telas reais da Fase 3 (DEC-116). As seções 1 a 6 (Começo, Hoje e a conversa, Comida, Treino,
-  Evolução, e Você e o responsável) já estão assim, e as capturas delas aqui foram refeitas com o desenho aprovado
-  (DEC-119 a DEC-121; as de Você e do responsável em 05/12/2026): os mesmos nomes de arquivo, em 390 e 820 px, claro e
-  escuro.
+  que nascem as telas reais da Fase 3 (DEC-116). As 7 seções (Começo, Hoje e a conversa, Comida, Treino, Evolução,
+  Você e o responsável, e o Administrador) já estão assim, e a rodada de pranchetas fechou (DEC-122). As capturas aqui
+  foram refeitas com o desenho aprovado (DEC-119 a DEC-122; as do administrador em 05/12/2026): os mesmos nomes de
+  arquivo, em 390 e 820 px, claro e escuro.
 - **Por onde começar:** `prototipo/index.html`, o mapa, com o link de cada tela e de cada estado.
 - **O nome Toada (DEC-102):** as capturas das 55 telas onde o nome ou o logo aparecem foram refeitas em 01/12/2026,
   com a marca nova.

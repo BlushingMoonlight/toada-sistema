@@ -2,7 +2,9 @@
 
 Escrito em 21/11/2026, no fechamento da Fase 2 (DEC-092). Atualizado em 30/11/2026: o Merge é do orquestrador (DEC-094).
 Atualizado em 01/12/2026: o item 1 da entrega 1, o sistema (DEC-106); a trilha de design, com as telas reais nascendo da
-prancheta aprovada (DEC-115); e o banco no Postgres do Dokploy, com a saída do Supabase (DEC-110) e o fuso do n8n (passo 2.8). A Fase 3 põe o Toada de
+prancheta aprovada (DEC-115); e o banco no Postgres do Dokploy, com a saída do Supabase (DEC-110) e o fuso do n8n (passo 2.8).
+Atualizado em 05/12/2026: a rodada de pranchetas fechou, com as 7 seções aprovadas e aplicadas (DEC-122), e o próximo passo
+(abaixo, "O próximo passo"). A Fase 3 põe o Toada de
 pé: o servidor (o n8n e o banco no Dokploy), a IA de verdade e as telas reais, desenhadas nas pranchetas em HTML a
 partir do protótipo. **Este documento não começa o código:** diz o que entra em cada entrega, em que ordem, como se testa e o que
 o Jean precisa fazer antes da entrega 1.
@@ -14,9 +16,10 @@ o Jean precisa fazer antes da entrega 1.
 - **O desenho** (`docs/design/` e o protótipo no `toada`): 384 telas em HTML, com os estados, as versões de 14 a
   17, os tokens e os componentes. Cada tela declara o seu código da árvore (`data-tela`).
 - **A conferência** (`scripts/conferir_fase2.mjs`): continua rodando em todo PR. Na Fase 3, ela segue conferindo o
-  protótipo, que é o ponto de partida das pranchetas (DEC-115).
+  protótipo, que é a base das telas reais (DEC-115).
 - **A trilha de design** (DEC-109 e DEC-115): a pesquisa de 01/12/2026 (`docs/pesquisa/design.md`, seção 9) e as pranchetas em HTML
-  (`docs/design/pranchetas.md`), uma seção da árvore por vez, com o redesenho e o ponto de partida, para o Jean aprovar.
+  (`docs/design/pranchetas.md`), uma seção da árvore por vez. **As 7 seções foram aprovadas pelo Jean e aplicadas no
+  protótipo (DEC-116 a DEC-122, de 03 a 05/12/2026):** o desenho das telas reais está pronto.
 - **A base técnica** (`conhecimento/`): 47 protocolos em rascunho, esperando o CRN e o CREF (Q-155).
 
 ## Como cada entrega trabalha
@@ -39,7 +42,8 @@ flowchart LR
 3. **As telas reais**, no `toada`, a partir da **prancheta aprovada** da seção (DEC-115 e DEC-116), já aplicada nas telas do
    protótipo daquela seção: o desenho aprovado, a mesma tela
    da árvore (o mesmo `data-tela`), os textos de `voz.md` e os tokens, com as chamadas aos webhooks de `arquitetura.md`
-   no lugar dos dados de exemplo. Seção ainda não aprovada não ganha tela real. O `verificar_design.mjs` vale também para as telas reais.
+   no lugar dos dados de exemplo. Todas as seções estão aprovadas (DEC-122); uma mudança de layout depois daqui passa
+   de novo por uma prancheta antes da tela real. O `verificar_design.mjs` vale também para as telas reais.
 4. **Os testes**, antes do Merge (ver "Os testes", abaixo).
 5. **PR em par** (`toada` e `toada-sistema`), em português, com a ordem do Merge e os links dos PRs no fim. A sessão
    abre os PRs, roda os conferidores e o revisor e para; o orquestrador confere e dá o Merge com a CI verde (DEC-094).
@@ -90,6 +94,29 @@ anterior e de o Jean testar num iPhone e num iPad de verdade (Q-060).
 - **O caminho `/toada/` (DEC-103):** o manifesto com `start_url` e `scope` relativos (`./`), o service worker
   registrado por caminho relativo (o escopo fica no `/toada/`), e todos os links e arquivos com caminho relativo, como
   já é no protótipo. Nenhum caminho começa na raiz do domínio.
+
+## O próximo passo (05/12/2026)
+
+Com o desenho pronto (DEC-122), o trabalho volta para a **entrega 1**, na ordem de "Entrega 1, em mais detalhe":
+
+1. **O fim do item 1:** o workflow 04 (publica `conhecimento/`) junto com o `011_base_tecnica`. Só o que está
+   `aprovado` vale para o motor e para a Dani, então os 47 protocolos entram no banco ainda em rascunho.
+2. **O item 2, a conta (10 a 15)**, com o `003_conta` (as sessões que o porteiro, o 03, espera), e as telas reais do
+   Começo, de Você e do responsável.
+3. **O item 3, o administrador (75 a 78)**, com as telas reais da seção 7; depois, os itens 4 e 5.
+
+**O que o Jean faz à mão, na ordem em que cada coisa é usada:**
+
+- **Já, se ainda não fez:** o passo 2.8 (o fuso do n8n no Dokploy, de Europe/Berlin para America/Sao_Paulo; uma
+  arrumação, sem apagar dado).
+- **Antes do item 2 (a conta):** a chave do Resend do e-mail do código, que vem pelo orquestrador (passo 5,
+  DEC-111).
+- **Antes do item 4 (o personal e a comida):** a conta da OpenAI do Toada, com o pedido de retenção zero (Q-156) e as
+  cláusulas-padrão da ANPD (tarefa jurídica).
+- **Antes do item 5 (a assinatura):** a conta do Asaas do Toada, em teste.
+- **No fim da entrega, antes do Merge dela:** instalar no iPhone e no iPad e fazer as jornadas da entrega (Q-060).
+- **Para os protocolos valerem:** levar `conhecimento/` ao CRN e ao CREF (Q-155). Até lá, a Dani não usa nenhum
+  protocolo como aprovado.
 
 ## Os testes
 

@@ -3,7 +3,35 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-122**.
+Próximo número livre: **DEC-123**.
+
+## DEC-122 — O Administrador aprovado vira o padrão; a rodada de pranchetas fecha
+
+05/12/2026. O Jean aprovou a prancheta da seção 7, o Administrador, como está ("Aprovado", 04/12/2026, 22h05); o
+desenho foi aplicado em 05/12/2026. Segue o caminho da DEC-116.
+
+- **A variante vira o padrão, uma vez, no `componentes.css`:** as duas colunas do administrador no iPad (`.tela--admin`,
+  760 px ou mais; os blocos lidos na mesma ordem, o cabeçalho, os avisos e o que não é bloco na largura toda), numa
+  parte própria, "Administrador". Os números em linhas de meta usam o `.metas` de sempre (DEC-116). A moldura de iPad em
+  pé fica junto das outras peças da prancheta, para a próxima vez.
+- **A seção aprovada vai para o protótipo, só nas 7 telas:** o Hoje do administrador, a ficha da pessoa, Assinaturas,
+  Custo de IA, Polar e Segurança das pessoas (e o AH com o servidor sem resposta) seguem o desenho aprovado em todos os
+  estados: o Hoje carregando, sem nada esperando, com uma rotina atrasada e sem internet; a ficha de 14 a 17, pausada,
+  recente, depois de estender o teste, de reativar, de devolver e de mandar os dados; a Polar religada e com
+  desconexões pendentes; a Segurança sem alertas. As outras telas do administrador ficam como estão, no celular e no
+  iPad. A prancheta da seção 7 saiu do `toada`, e as capturas ficam aqui como registro.
+- **Um conserto na aplicação:** na coluna estreita do iPad, o botão "Tentar de novo as desconexões pendentes" da Polar
+  quebra em duas linhas; ele fica centrado e com folga em cima e embaixo (só nas telas do administrador). O texto e a
+  ação não mudam.
+- **As capturas do administrador na `telas.md`** foram refeitas com os mesmos nomes, com a compressão da DEC-120 (as de
+  antes ainda eram da compressão que juntava o fundo e a superfície).
+- **A rodada de pranchetas fecha:** as 7 seções da árvore foram aprovadas pelo Jean e aplicadas no protótipo (DEC-116 a
+  DEC-122), e não sobra prancheta no `toada`. A conferência de 05/12/2026 não achou tela fora do padrão: nenhuma tela
+  usa classe que o `componentes.css` não tenha, e nenhuma ficou com uma peça que uma seção aprovada trocou. Ficaram
+  duas sobras que não mudam nada na tela: o `.botao--largo`, que nenhuma tela usa, e o `ajuste__numero` da série (T3),
+  que só junta o número e a unidade numa linha.
+- **O próximo passo é a Fase 3** ([`fase3/plano.md`](fase3/plano.md)): a entrega 1, a partir do item 1 (falta o
+  workflow 04 com a base técnica), com as telas reais nascendo das telas aprovadas. O fluxo não muda.
 
 ## DEC-121 — Você e o responsável aprovados viram o padrão; a prancheta da seção 7
 
