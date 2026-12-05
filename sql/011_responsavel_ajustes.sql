@@ -92,7 +92,7 @@ COMMENT ON COLUMN toada.tempo_uso.pessoa_id IS 'O adolescente. Sai com a conta.'
 COMMENT ON COLUMN toada.tempo_uso.dia IS 'O dia, em Brasília.';
 COMMENT ON COLUMN toada.tempo_uso.minutos IS 'Os minutos com a tela do app aberta no dia, somados pelo aparelho.';
 
--- O app manda o total de cada dia pela fila, uma ou mais vezes por dia: fica o maior (o mesmo total que chega de novo
+-- O app manda o total de cada dia direto (não pela fila), a cada 5 minutos e ao sair: fica o maior (o mesmo total que chega de novo
 -- não muda nada). Só de 14 a 17 e só dos últimos 7 dias; o resto é ignorado. Um dia que não existe (31 de fevereiro)
 -- recusa o pedido inteiro: o app manda só dias de verdade.
 CREATE OR REPLACE FUNCTION toada.registrar_tempo_uso(p_pessoa uuid, p_dias jsonb)
@@ -107,6 +107,10 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM toada.pessoas p WHERE p.id = p_pessoa AND toada.faixa_etaria(p.data_nascimento) = '14-17') THEN
     RETURN jsonb_build_object('ok', true, 'gravados', 0);
   END IF;
+  -- Sem vínculo confirmado, nada é gravado: o app para de contar (o responsável saiu ou ainda não confirmou).
+  IF NOT EXISTS (SELECT 1 FROM toada.vinculos v WHERE v.adolescente_id = p_pessoa AND v.estado = 'confirmado') THEN
+    RETURN jsonb_build_object('ok', true, 'gravados', 0, 'vinculo', false);
+  END IF;
   IF jsonb_typeof(p_dias) <> 'array' OR jsonb_array_length(p_dias) > 14 THEN
     RETURN jsonb_build_object('ok', false, 'motivo', 'pedido_invalido');
   END IF;
@@ -120,14 +124,14 @@ BEGIN
   ON CONFLICT (pessoa_id, dia) DO UPDATE SET minutos = greatest(t.minutos, EXCLUDED.minutos);
   GET DIAGNOSTICS v_n = ROW_COUNT;
   -- Volta o limite diário que o responsável pôs (vazio = sem limite): é por ele que o app sabe quando avisar (DEC-142).
-  RETURN jsonb_build_object('ok', true, 'gravados', v_n, 'limite_minutos_dia',
+  RETURN jsonb_build_object('ok', true, 'gravados', v_n, 'vinculo', true, 'limite_minutos_dia',
     (SELECT toada.ajustes_vinculo(v.configuracoes)->'limite_minutos_dia' FROM toada.vinculos v
       WHERE v.adolescente_id = p_pessoa AND v.estado = 'confirmado' LIMIT 1));
 EXCEPTION WHEN invalid_datetime_format OR datetime_field_overflow THEN
   RETURN jsonb_build_object('ok', false, 'motivo', 'pedido_invalido');
 END
 $fn$;
-COMMENT ON FUNCTION toada.registrar_tempo_uso(uuid, jsonb) IS 'Workflow 15: grava o total de minutos de cada dia que o app mandou (só de 14 a 17, só os últimos 7 dias; fica o maior) e devolve o limite diário do responsável. DEC-140, DEC-142.';
+COMMENT ON FUNCTION toada.registrar_tempo_uso(uuid, jsonb) IS 'Workflow 15: grava o total de minutos de cada dia que o app mandou (só de 14 a 17, só com vínculo confirmado, só os últimos 7 dias; fica o maior) e devolve o limite diário do responsável. DEC-140, DEC-142.';
 
 -- ---------------------------------------------------------------------------------------------------------------
 -- 4. O que o adolescente e o responsável veem (V12, R, R2 a R5)

@@ -21,8 +21,9 @@ Próximo número livre: **DEC-144**.
   autorização dos dados de saúde, que é obrigatória (DEC-091), volta a valer mesmo que o adolescente a tenha retirado
   antes: o choque com a DEC-140 é a Q-199, e até a resposta fica assim. Como o adolescente fica sabendo que o
   responsável retirou a saúde é a Q-200; até a resposta, é a própria tela dele (V10 mostra "por responsável", no 11b).
-- **O tempo de uso (R4):** o app manda pela fila o total de minutos de cada dia; o servidor guarda só de 14 a 17, só
-  os últimos 7 dias, e fica o maior total que chegou para o dia (a fila pode mandar o mesmo dia mais de uma vez). R4
+- **O tempo de uso (R4):** o app manda direto, sem a fila, o total de minutos de cada dia; o servidor guarda só de 14
+  a 17, só com o vínculo confirmado (sem ele, a resposta diz que não há vínculo e o app para de contar), só os
+  últimos 7 dias, e fica o maior total que chegou para o dia (o app manda o mesmo dia mais de uma vez). R4
   recebe a semana, com zero nos dias sem uso. A resposta do envio traz o limite diário do responsável: é por ela que o
   app sabe quando avisar (DEC-142). O "Baixar meus dados" passa a levar o tempo de uso. Quanto tempo ele
   fica guardado é a Q-198; até a resposta, fica até a conta ser apagada.
@@ -78,7 +79,7 @@ passa a decidido, e os PRs 11a e 11b seguem por ele.
   o motor, a Dani, a comida, o treino e a evolução; ficam ver, baixar e apagar); o adolescente é avisado; só o
   responsável dá de novo.
 - **O tempo de uso (Q-192):** o app soma os minutos com a tela aberta e manda só o total do dia, com a fila
-  (`tempo_uso`, dado novo em `fluxo/dados.md`); R4 mostra a semana; o responsável pode pôr um limite diário opcional
+  (substituído pela DEC-143: direto, sem a fila) (`tempo_uso`, dado novo em `fluxo/dados.md`); R4 mostra a semana; o responsável pode pôr um limite diário opcional
   (`limite_minutos_dia`), que o adolescente sabe que existe (o lugar em que ele vê, V12, é encaixe, não resposta). É o
   "muda" da DEC-035. O que acontece quando o limite passa: o app avisa e não fecha nada (Q-196, DEC-142). **A Política precisa citar o `tempo_uso` antes
   do primeiro usuário.**

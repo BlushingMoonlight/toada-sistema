@@ -679,8 +679,9 @@ O responsável entra pelo convite (código no e-mail) e vê só o que é dele.
     aplica o menor entre o do responsável e o do adolescente;
   - o silêncio das 21h às 8h, só para ler (o mínimo de 14 a 17; os horários do adolescente podem aumentá-lo, nunca
     o responsável diminuir);
-  - o tempo no Toada nesta semana: o app soma os minutos com a tela aberta e manda só o total de cada dia, com a fila
-    (`tempo_uso`, nada do que foi feito); R4 mostra a semana (DEC-140);
+  - o tempo no Toada nesta semana: o app soma os minutos com a tela aberta e manda só o total de cada dia, direto,
+    sem a fila, e só com o vínculo confirmado (`tempo_uso`, nada do que foi feito); R4 mostra a semana (DEC-140,
+    DEC-143);
   - o limite diário, opcional (`vinculos.configuracoes.limite_minutos_dia`, vazio = sem limite), que o adolescente
     sabe que existe (ECA Digital; o lugar em que ele vê é V12). Passado o limite, o app avisa o adolescente que o
     tempo combinado com o responsável acabou por hoje e não fecha nada: os registros e os textos de segurança
