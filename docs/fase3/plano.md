@@ -105,7 +105,7 @@ telas reais) depois. É o contrário da Fase 2, em que o `toada` entrava primeir
 que precisa estar no ar antes dela.
 
 Os SQL seguem o próximo número livre, na ordem em que entram (a coluna "SQL" da tabela de "As entregas" é a lista dos
-assuntos, não dos números): `003_base_tecnica`, `004_conta`, `005_entrar` (DEC-126), `006_limite_ip` (DEC-129), `007_corpo_saude_objetivos` (a parte que o começo grava, no PR 6, DEC-130), o do administrador (`008`), e depois o resto do corpo e da saúde e as
+assuntos, não dos números): `003_base_tecnica`, `004_conta`, `005_entrar` (DEC-126), `006_limite_ip` (DEC-129), `007_corpo_saude_objetivos` (a parte que o começo grava, no PR 6, DEC-130), `008_restricoes_como_o_app` (a `restricoes` igual ao motor do app, DEC-134; entrou logo depois do PR 6, antes do 7), o do administrador (`009`), e depois o resto do corpo e da saúde e as
 metas, a comida e a água, o personal, os avisos e a assinatura. O catálogo `exercicios` entra no `003_base_tecnica`
 (vem de `conhecimento/`, como os protocolos), e a `amostras_plano` entra com o 78, no SQL do PR 16.
 
@@ -114,7 +114,7 @@ metas, a comida e a água, o personal, os avisos e a assinatura. O catálogo `ex
 | **1. O sistema** (item 1) | 1 e 2 | 1: a auditoria das tarefas do Jean e este plano. 2: o workflow 04 e o `003_base_tecnica` (`protocolos`, `trechos_protocolo`, `exercicios`), com a publicação de `conhecimento/` no Merge |
 | **2. A conta** (item 2) | 3 a 11 | 3: o `004_conta` (as tabelas da conta, o porteiro de verdade e a limpeza das sessões e dos códigos). 4 e 5: o 10 (entrar pelo código no e-mail) e a base do app real (o manifesto, o service worker, a sessão, a fila sem internet) com as telas da entrada. 6 e 7: o `007_corpo_saude_objetivos` (o corpo, a saúde e os objetivos que o começo grava, com o modo de 14 a 17 anos, DEC-130) e o 11 (o começo), e as telas do Começo. 8 e 9: o 12, o 13 e o 14 (consentimentos, meus dados, excluir) e as telas de privacidade de Você. 10 e 11: o 15 (o responsável) e as telas do responsável |
 | **3. O administrador** (item 3) | 12 a 16 | 12 e 13: o SQL do administrador e o 75 (a entrada do administrador) e as telas da entrada. 14 e 15: o 76 e o 77 (as telas, as ações e o custo de IA) e as telas do administrador. 16: o 78 (os protocolos e os cenários) e a Action "Rodar os cenários" |
-| **4. O personal e a comida** (item 4) | 17 a 24 | 17 e 18: o resto do SQL do corpo e da saúde (as medidas, a bioimpedância, os testes, as lesões e os alertas) e o das metas (`metas_dia` e `historico_metas`; o corpo, a saúde do começo e os objetivos já entraram no PR 6, DEC-130), com o 34 (metas e "Por que este número") e as telas das metas. 19 e 20: o SQL do personal, com o 21 (segurança), o 24 (base), o 20 (conversa), o 22 (propostas) e o 23 (Hoje), e as telas do Hoje e da conversa. 21 e 22: o SQL da comida e da água, com o 30 a 33, e as telas de registrar. 23 e 24: o 35 e o 36 (ideias e nutrientes) e as telas deles |
+| **4. O personal e a comida** (item 4) | 17 a 24 | 17 e 18: o resto do SQL do corpo e da saúde (as medidas, a bioimpedância, os testes, as lesões e os alertas) e o das metas (`metas_dia` e `historico_metas`; o corpo, a saúde do começo e os objetivos já entraram no PR 6, DEC-130), com o 34 (metas e "Por que este número") e as telas das metas. 19 e 20: o SQL do personal, com o 21 (segurança), o 24 (base), o 20 (conversa), o 22 (propostas) e o 23 (Hoje), e as telas do Hoje e da conversa (o 20 abre o app e não entra sem a Q-016 fechada). 21 e 22: o SQL da comida e da água, com o 30 a 33, e as telas de registrar. 23 e 24: o 35 e o 36 (ideias e nutrientes) e as telas deles |
 | **5. Os avisos e a assinatura** (item 5) | 25 a 28 | 25 e 26: o SQL dos avisos, com o 50 a 52, e as telas dos avisos com a inscrição no aparelho (o service worker e o Web Push). 27 e 28: o SQL da assinatura, com o 70 e o 71 (o Asaas em teste), e as telas da assinatura |
 
 **O que o Jean faz à mão para a entrega 1** (o detalhe; a lista é a saas-standards#2): o fuso do n8n (passo 2.8),
@@ -280,6 +280,9 @@ O detalhe; a lista é a saas-standards#2.
    com um advogado (DEC-110); o Resend na Política de Privacidade e, se for o caso, nas cláusulas-padrão (DEC-111);
    a aferição de idade (Q-064), o que o responsável vê (Q-065), o encarregado de dados (Q-013), os textos fixos de
    segurança (Q-016) e a licença do n8n para os tokens dos relógios (Q-173, antes da entrega 3).
+4. **A Q-016 fechada antes do PR 20.** O PR 20 (as telas do Hoje e da conversa) é o que abre o app: ele não entra
+   sem a Q-016 (quem escreve e revisa os textos fixos de segurança e a lista de palavras de risco) fechada. A questão é
+   do Jean e fica na lista dele (saas-standards#2); a descrição do PR 20 repete esta trava.
 
 ## Questões abertas para o Jean
 
