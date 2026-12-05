@@ -460,7 +460,9 @@ do Toada passa a ser feito no próprio HTML do protótipo, sem ferramenta de for
 
 - Os e-mails com o código de entrada (workflow 10) saem do domínio **duartecavalheiro.com**, que o Jean já tem
   verificado no **Resend**, até o Toada ter domínio próprio (Q-183, DEC-103).
-- A chave do Resend vem pelo orquestrador quando o fluxo da conta (entrega 1, item 2) for construído.
+- A chave do Resend vem pelo orquestrador quando o fluxo da conta (entrega 1, item 2) for construído. **Mudou em
+  05/12/2026** (o Jean, pelo orquestrador): o Jean cria a chave sozinho no Resend e a grava direto no n8n, na credencial
+  "Resend (Toada)"; ela não passa pelo orquestrador nem por chat.
 
 **As consequências (acrescentadas neste registro, não ditas pelo Jean):**
 
