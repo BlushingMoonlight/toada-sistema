@@ -16,7 +16,8 @@ Próximo número livre: **DEC-136**.
   - **Todos se retiram, inclusive o dos dados de saúde** (arvore.md, V10; regulacao.md: revogar é tão fácil quanto
     aceitar, LGPD, art. 8, § 5º). Sem ele, nada usa dado de saúde: todo workflow que lê, calcula ou manda à IA dado de
     saúde (o motor, a Dani, a comida, o treino, a evolução) pergunta antes à `toada.saude_consentida` e, se não vale,
-    para com o motivo `sem_consentimento_saude`. Os dados guardados ficam até a pessoa apagar ou excluir a conta, e o
+    para com o motivo `sem_consentimento`, o mesmo que a `salvar_perfil` do 11 já usa. A exceção é a própria pessoa
+    ver, baixar e apagar os seus dados (o `/perfil` do 11 e o 13): é o direito de acesso, e vale sem o consentimento. Os dados guardados ficam até a pessoa apagar ou excluir a conta, e o
     de saúde se dá de novo na própria V10. As telas que recebem esse motivo entram com os PRs delas.
   - **A versão do texto** vem do app, como no 11 (hoje, `saude-v1-rascunho`), e aqui só confere o formato. Conferir
     com uma lista das versões publicadas fica para a revisão jurídica dos textos (Q-006).

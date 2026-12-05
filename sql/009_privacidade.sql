@@ -82,7 +82,9 @@ $fn$;
 COMMENT ON FUNCTION toada.mudar_consentimento(uuid, text, boolean, text) IS 'Workflow 12: a pessoa dá ou retira um consentimento, com a versão do texto; um registro novo por mudança, sem apagar os anteriores. Todos se retiram, inclusive o dos dados de saúde; de 14 a 17, o que o responsável retirou só ele dá de novo (DEC-035, DEC-135).';
 
 -- O consentimento dos dados de saúde vale agora? Todo workflow que lê, calcula ou manda à IA dado de saúde (o motor, a
--- Dani, a comida, o treino, a evolução) pergunta aqui antes e, se não vale, para com o motivo sem_consentimento_saude.
+-- Dani, a comida, o treino, a evolução) pergunta aqui antes e, se não vale, para com o motivo sem_consentimento (o mesmo
+-- da salvar_perfil, sql/007). Ver, baixar e apagar os próprios dados (o /perfil do 11 e o 13) não pergunta: é o direito
+-- de acesso.
 CREATE OR REPLACE FUNCTION toada.saude_consentida(p_pessoa uuid)
 RETURNS boolean
 LANGUAGE sql STABLE
