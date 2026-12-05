@@ -3,39 +3,148 @@ name: Conferir a Fase 2
 # Confere o protótipo (no toada, público) contra os documentos daqui: as telas da árvore, as jornadas clicadas com a
 # conta de toques, as funcionalidades, o dicionário de voz.md, os dados das personas, os links e o verificador de design.
 # Ver scripts/conferir_fase2.mjs. Usa o branch do toada com o mesmo nome deste PR (o par) ou, se não houver, a main.
+#
+# Econômico (ADR 0016):
+# - "leve" (a parte estática, sem navegador) roda em todo PR: é a conferência sempre presente deste repositório;
+# - "telas" (as jornadas clicadas no Chromium, pesada) roda depois dela e só quando o PR mexe nas jornadas
+#   (docs/fluxo/jornadas.md e o conferidor, onde elas estão escritas) ou quando há um PR par no toada; o resto de docs/
+#   (capturas, árvore, voz) a parte estática já confere;
+# - uma vez por dia, às 6h30 (Brasília, logo depois da cópia do n8n), roda tudo na main se o toada-sistema ou o toada
+#   receberam Merge nas últimas 26 horas, fora as cópias [backup] (os testes completos da main, ADR 0016); se falhar,
+#   abre uma Issue aqui.
 on:
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: '30 9 * * *'   # 1 vez por dia: o mínimo para pegar o que o paths deixou passar nos PRs do dia
 
 permissions:
   contents: read
 
+# O PR que recebe um commit novo cancela a conferência velha; a rodada do dia não é cancelada.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
-  conferir:
+  leve:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read   # a lista dos arquivos do PR
+    outputs:
+      ref: ${{ steps.par.outputs.ref }}
+      telas: ${{ steps.mudou.outputs.telas }}
     steps:
-      - uses: actions/checkout@v4
+      # Sem o histórico (as capturas pesam): a lista dos arquivos do PR vem da API.
+      - uses: actions/checkout@v5
       - name: Escolher o branch do toada (o do par, ou a main)
         id: par
         run: |
           RAMO="${GITHUB_HEAD_REF:-main}"
-          if git ls-remote --exit-code --heads https://github.com/BlushingMoonlight/toada.git "$RAMO" > /dev/null; then
-            echo "ref=$RAMO" >> "$GITHUB_OUTPUT"
+          if [ "$RAMO" != "main" ] && git ls-remote --exit-code --heads https://github.com/BlushingMoonlight/toada.git "$RAMO" > /dev/null; then
+            echo "ref=$RAMO" >> "$GITHUB_OUTPUT"; echo "par=true" >> "$GITHUB_OUTPUT"
           else
-            echo "ref=main" >> "$GITHUB_OUTPUT"
+            echo "ref=main" >> "$GITHUB_OUTPUT"; echo "par=false" >> "$GITHUB_OUTPUT"
           fi
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           repository: BlushingMoonlight/toada
           ref: ${{ steps.par.outputs.ref }}
           path: toada
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - name: Instalar o Playwright e o Chromium (os do toada)
-        working-directory: toada
+      - name: Conferir a Fase 2 (parte estática)
+        run: node scripts/conferir_fase2.mjs --estatico --toada toada
+      - name: Precisa das telas?
+        id: mudou
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAR: ${{ steps.par.outputs.par }}
         run: |
-          npm install --no-audit --no-fund
-          npx playwright install --with-deps chromium
+          case "${{ github.event_name }}" in
+            workflow_dispatch) echo "telas=true" >> "$GITHUB_OUTPUT" ;;
+            schedule)
+              # 26 horas: a rodada pode atrasar, e repetir um commit custa pouco. As cópias [backup] não contam.
+              DESDE=$(date -u -d '26 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+              N=0
+              for R in "$GITHUB_REPOSITORY" BlushingMoonlight/toada; do
+                C=$(gh api "repos/$R/commits?sha=main&since=$DESDE&per_page=100" --jq '[.[] | select(.commit.message | startswith("[backup]") | not)] | length')
+                N=$((N + C))
+              done
+              echo "Commits na main nas últimas 26 horas (sem as cópias): $N"
+              [ "$N" -gt 0 ] && echo "telas=true" >> "$GITHUB_OUTPUT" || echo "telas=false" >> "$GITHUB_OUTPUT" ;;
+            *)
+              gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/${{ github.event.number }}/files?per_page=100" --jq '.[].filename' > /tmp/mudou.txt
+              cat /tmp/mudou.txt
+              if [ "$PAR" = "true" ] || grep -qE '^(docs/fluxo/jornadas\.md|scripts/conferir_fase2\.mjs|\.github/workflows/conferir-fase2\.yml)$' /tmp/mudou.txt; then
+                echo "telas=true" >> "$GITHUB_OUTPUT"
+              else
+                echo "telas=false" >> "$GITHUB_OUTPUT"
+              fi ;;
+          esac
+
+  telas:
+    needs: leve
+    if: needs.leve.outputs.telas == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          repository: BlushingMoonlight/toada
+          ref: ${{ needs.leve.outputs.ref }}
+          path: toada
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: toada/package.json
+      # O Chromium em cache: restaura antes e guarda logo depois de instalar, mesmo se a conferência falhar depois.
+      - name: Restaurar o Chromium do Playwright
+        id: chromium
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('toada/package.json') }}
+      - name: Instalar o Playwright (o do toada)
+        working-directory: toada
+        run: npm install --no-audit --no-fund
+      - name: Instalar o Chromium (sem cache)
+        if: steps.chromium.outputs.cache-hit != 'true'
+        working-directory: toada
+        run: npx playwright install --with-deps chromium
+      - name: Guardar o Chromium do Playwright
+        if: steps.chromium.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ steps.chromium.outputs.cache-primary-key }}
+      - name: Instalar só o que o Chromium precisa do sistema (com cache)
+        if: steps.chromium.outputs.cache-hit == 'true'
+        working-directory: toada
+        run: npx playwright install-deps chromium
       - name: Conferir a Fase 2
         run: node scripts/conferir_fase2.mjs --toada toada
+
+  # A rodada do dia que falha vira uma Issue aqui (o orquestrador lê), uma só enquanto a anterior estiver aberta.
+  aviso:
+    needs: [leve, telas]
+    if: ${{ !cancelled() && github.event_name == 'schedule' && (needs.leve.result == 'failure' || needs.telas.result == 'failure') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Abrir a Issue
+        run: |
+          TITULO="A conferência completa da main falhou"
+          ABERTA=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" --jq "[.[] | select(.title == \"$TITULO\")] | length")
+          if [ "$ABERTA" != "0" ]; then echo "Já há uma Issue aberta."; exit 0; fi
+          gh api "repos/$GITHUB_REPOSITORY/issues" -f title="$TITULO" \
+            -f body="A rodada do dia da \"Conferir a Fase 2\" falhou na main (ADR 0016): $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
