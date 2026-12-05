@@ -3,7 +3,31 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-126**.
+Próximo número livre: **DEC-127**.
+
+## DEC-126 — Entrar pelo código: o workflow 10, o e-mail e os limites
+
+05/12/2026. O PR 4 da entrega 1 (DEC-123): o `sql/005_entrar.sql` e o workflow 10.
+
+- **Três webhooks** do app: `POST /entrar/codigo` (manda o código), `POST /entrar/confirmar` (confere e devolve a
+  sessão) e `POST /sair` (encerra a sessão ou todas, "Sair de todos os aparelhos"). Só o endereço do app no GitHub
+  Pages pode chamar (CORS).
+- **O código só vai no e-mail.** O app nunca o recebe. Sai pelo Resend, com o remetente "Toada" no domínio da DEC-111,
+  assunto "Seu código do Toada" e um texto fixo, sem dado de saúde (`voz.md`, 6.9).
+- **Os limites:** até 5 códigos por e-mail por hora ("Já mandamos muitos códigos…"); 5 erros somados em 15 minutos
+  bloqueiam o e-mail por 15 minutos ("Muitas tentativas…"); um código novo vence os anteriores.
+- **Conta nova e "Já tenho conta":** a conta nasce quando o código confere no fim do começo, com a data de nascimento;
+  abaixo de 14 nada é guardado (DEC-012), e de 14 a 17 a conta nasce esperando o responsável (DEC-035). Quem já tem
+  conta entra só com o e-mail e o código; o e-mail sem conta recebe "Não achamos uma conta com esse e-mail."
+- **O token** são 32 bytes aleatórios em base64url, entregues uma vez ao app; o banco guarda o SHA-256 (DEC-125).
+- **Nada fica no n8n:** o 10 não guarda execução nem quando dá erro (o 01 registra só o tipo); o e-mail que não saiu vira
+  falha `email_nao_saiu` na área do administrador.
+- **Os SQL seguem o próximo número livre** (DEC-123): o `005_entrar`; o do administrador fica com o seguinte (a lista
+  `003_base_tecnica`, `004_conta`, `005_admin` da DEC-123 passa a ser `003`, `004`, `005_entrar` e o do administrador
+  depois).
+
+Aplicada em `sql/005_entrar.sql`, `n8n/10 - Conta - Entrar.json`, `design/voz.md` (6.5 e 6.9),
+`fluxo/arquitetura.md`, `fluxo/funcionalidades.md`, `fase3/plano.md`, `n8n/LEIA-ME.md` e `sql/LEIA-ME.md`.
 
 ## DEC-125 — A conta no banco: o código de entrada, a sessão e a limpeza
 

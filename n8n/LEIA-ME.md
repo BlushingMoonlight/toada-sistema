@@ -35,3 +35,4 @@ Os workflows do n8n, um arquivo por workflow (`id`, `name`, `active`, `nodes`, `
 | 02 - Sistema - Limpeza | Todo dia às 3h30 | Chama `toada.limpeza_diaria()` e marca a rodada |
 | 03 - Sistema - Porteiro | Chamado pelos webhooks do app | Chama `toada.porteiro(token)` e devolve a pessoa ou a recusa |
 | 04 - Sistema - Publicar conhecimento | Webhook `POST /conhecimento`, só a Action | Confere o token e a prova do GitHub como o 00 (o mesmo código, outro destino); grava `conhecimento/` pela `toada.publicar_conhecimento` (DEC-124) |
+| 10 - Conta - Entrar | Webhooks `POST /entrar/codigo`, `/entrar/confirmar` e `/sair`, só o app (CORS) | Manda o código pelo Resend (credencial "Resend (Toada)"); confere o código e devolve a sessão; encerra a sessão. Não guarda execução nem quando dá erro (DEC-126) |

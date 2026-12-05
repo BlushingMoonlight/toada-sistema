@@ -1,0 +1,640 @@
+{
+  "name": "10 - Conta - Entrar",
+  "active": true,
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Entrar (o app)\n\nTrês webhooks do app (entrada.md, passos 15 e 16, e \"Já tenho conta\"):\n\n1. **POST /entrar/codigo** { email }: a **toada.pedir_codigo** confere o e-mail e os limites (até 5 códigos por hora; 5 erros somados bloqueiam 15 minutos) e gera o código, que vai só no e-mail, pelo **Resend** (credencial **Resend (Toada)**, DEC-111). O app nunca recebe o código.\n2. **POST /entrar/confirmar** { email, codigo, data_nascimento, nome, aparelho }: a **toada.entrar** confere o código e devolve a sessão (o token vai uma vez só ao app; o banco guarda o SHA-256). Conta nova, no fim do começo, precisa da data de nascimento.\n3. **POST /sair** (token no cabeçalho Authorization) { todas }: a **toada.sair** encerra a sessão ou todas.\n\nSó aceita chamada do app (CORS: o endereço do GitHub Pages). As execuções que dão certo não ficam guardadas: o código e o token não ficam no n8n (DEC-125, DEC-126).",
+        "height": 520,
+        "width": 560
+      },
+      "id": "62b85494-c2c8-4f33-933b-2d1785e84617",
+      "name": "Leia-me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -620
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "entrar/codigo",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      },
+      "id": "30f9ea50-7a05-4601-bddb-97e114d83e1f",
+      "name": "Receber o pedido de código",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "f3252ac1-7be1-4f55-bc57-f575734606a2"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Só o e-mail, em texto. O banco confere o formato e os limites (toada.pedir_codigo).\nconst b = $('Receber o pedido de código').first().json.body || {};\nconst email = typeof b.email === 'string' ? b.email.trim().toLowerCase().slice(0, 300) : '';\nreturn [{ json: { ok: email.length > 0, email } }];\n"
+      },
+      "id": "0c6fbcce-46c9-4199-9ed3-c1eadf9ada51",
+      "name": "Conferir o pedido de código",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f8c4cee0-2ea9-46bf-80b2-c3acfc0d0046",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "06521af5-c1f1-4a5c-b928-bf2644e683c6",
+      "name": "Pedido de código certo?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'pedido_invalido' }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "7f0ca068-7a05-4c9c-a4e4-0d75d6aa5d1c",
+      "name": "Responder pedido inválido (código)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Gera o código dentro dos limites (DEC-125, DEC-126). O código só segue para o e-mail.\nSELECT toada.pedir_codigo($1, 'pessoa') AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $('Conferir o pedido de código').first().json.email ] }}"
+        }
+      },
+      "id": "e6550348-ea1c-4f46-a079-db616eb358fe",
+      "name": "Pedir o código",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        660,
+        -80
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f8245a36-97ba-4225-95ec-5920545c0d92",
+              "leftValue": "={{ $json.r.ok === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "8618aa3a-727c-4355-8e79-3c1bd21615ba",
+      "name": "Código gerado?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: $json.r.motivo, espera_minutos: $json.r.espera_minutos || 0 }) }}",
+        "options": {}
+      },
+      "id": "79590979-3b66-4fbf-871d-9459c4491f8e",
+      "name": "Responder limite",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        60
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.resend.com/emails",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  from: 'Toada <codigo@duartecavalheiro.com>',\n  to: [ $('Conferir o pedido de código').first().json.email ],\n  subject: 'Seu código do Toada',\n  text: 'Seu código para entrar no Toada é ' + $json.r.codigo + '. Ele vale 10 minutos.\\n\\nSe não foi você que pediu, ignore este e-mail: ninguém entra sem o código.'\n}) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "0579eb83-e999-4a61-b660-ec9be96c7f0d",
+      "name": "Mandar o e-mail",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        -180
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Resend (Toada)"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true }) }}",
+        "options": {}
+      },
+      "id": "d39268bf-a994-4a6f-8b4e-63000e21622f",
+      "name": "Responder código mandado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1320,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O e-mail não saiu: só o tipo, nunca o endereço nem o código (DEC-018).\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '10 - Conta - Entrar', 'Mandar o e-mail', 'email_nao_saiu' ] }}"
+        }
+      },
+      "id": "4315b924-d7be-431e-bb13-02855e532446",
+      "name": "Registrar falha do e-mail",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1320,
+        -100
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'email_falhou' }) }}",
+        "options": {
+          "responseCode": 502
+        }
+      },
+      "id": "2a992e56-27bc-49e9-9ce7-be380e57852d",
+      "name": "Responder e-mail falhou",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "entrar/confirmar",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      },
+      "id": "4226eb7a-1921-4c85-b94f-3ad043208adb",
+      "name": "Receber a confirmação",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        500
+      ],
+      "webhookId": "6661d9f1-f8c4-48d3-8ea7-47523dae3743"
+    },
+    {
+      "parameters": {
+        "jsCode": "// O e-mail, o código e, na conta nova, a data de nascimento, o nome e o aparelho. O banco confere tudo de novo.\nconst b = $('Receber a confirmação').first().json.body || {};\nconst txt = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');\nconst email = txt(b.email, 300).toLowerCase();\nconst codigo = txt(b.codigo, 6);\nconst dados = { data_nascimento: txt(b.data_nascimento, 10), nome: txt(b.nome, 60), aparelho: txt(b.aparelho, 120) };\nreturn [{ json: { ok: email.length > 0 && /^[0-9]{6}$/.test(codigo), email, codigo, dados: JSON.stringify(dados) } }];\n"
+      },
+      "id": "b3e2ea70-4c57-4ede-aea2-fba89d348b21",
+      "name": "Conferir a confirmação",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1f02b6b7-2e16-4a8d-a882-dd29fec13a8e",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "933958ac-ac7e-4cf2-a388-920da5e0c966",
+      "name": "Confirmação certa?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'pedido_invalido' }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "630bb065-ca0f-4313-8536-534dd2a2aec3",
+      "name": "Responder pedido inválido (confirmação)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        660
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Confere o código e cria a sessão (e a conta, no fim do começo). O token vai uma vez só ao app.\nSELECT toada.entrar($1, $2, $3::jsonb) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.email, $json.codigo, $json.dados ] }}"
+        }
+      },
+      "id": "2c7bef8c-164c-41c7-8640-7446bb364b30",
+      "name": "Entrar no banco",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        660,
+        420
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.r) }}",
+        "options": {}
+      },
+      "id": "71c12dcb-9615-41ca-a34e-567b6680c521",
+      "name": "Responder a entrada",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "sair",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      },
+      "id": "7f31cd09-5ed1-4bdc-a41a-3ce8a50e20c3",
+      "name": "Receber o sair",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        900
+      ],
+      "webhookId": "03b8fa13-623e-4c47-97bd-7c3ed085f164"
+    },
+    {
+      "parameters": {
+        "jsCode": "// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log.\nconst h = $('Receber o sair').first().json.headers || {};\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst b = $('Receber o sair').first().json.body || {};\nreturn [{ json: { token: m ? m[1] : '', todas: b.todas === true } }];\n"
+      },
+      "id": "0f4ac709-b67e-49b6-a276-9328508b32e2",
+      "name": "Ler o token",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        900
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Encerra esta sessão ou todas as da pessoa (\"Sair de todos os aparelhos\").\nSELECT toada.sair($1, $2::boolean) AS encerradas;",
+        "options": {
+          "queryReplacement": "={{ [ $json.token, $json.todas ] }}"
+        }
+      },
+      "id": "78af1a5e-db6b-4a86-8ec0-8282420deccb",
+      "name": "Encerrar a sessão",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        440,
+        900
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, encerradas: Number($json.encerradas) || 0 }) }}",
+        "options": {}
+      },
+      "id": "8294a7f1-3858-4ab4-a40a-43824d6b338b",
+      "name": "Responder o sair",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        900
+      ]
+    }
+  ],
+  "connections": {
+    "Receber o pedido de código": {
+      "main": [
+        [
+          {
+            "node": "Conferir o pedido de código",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir o pedido de código": {
+      "main": [
+        [
+          {
+            "node": "Pedido de código certo?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido de código certo?": {
+      "main": [
+        [
+          {
+            "node": "Pedir o código",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido (código)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedir o código": {
+      "main": [
+        [
+          {
+            "node": "Código gerado?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Código gerado?": {
+      "main": [
+        [
+          {
+            "node": "Mandar o e-mail",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder limite",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mandar o e-mail": {
+      "main": [
+        [
+          {
+            "node": "Responder código mandado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do e-mail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar falha do e-mail": {
+      "main": [
+        [
+          {
+            "node": "Responder e-mail falhou",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber a confirmação": {
+      "main": [
+        [
+          {
+            "node": "Conferir a confirmação",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir a confirmação": {
+      "main": [
+        [
+          {
+            "node": "Confirmação certa?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Confirmação certa?": {
+      "main": [
+        [
+          {
+            "node": "Entrar no banco",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido (confirmação)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Entrar no banco": {
+      "main": [
+        [
+          {
+            "node": "Responder a entrada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber o sair": {
+      "main": [
+        [
+          {
+            "node": "Ler o token",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o token": {
+      "main": [
+        [
+          {
+            "node": "Encerrar a sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Encerrar a sessão": {
+      "main": [
+        [
+          {
+            "node": "Responder o sair",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false,
+    "timezone": "America/Sao_Paulo",
+    "availableInMCP": false,
+    "errorWorkflow": "nome:01 - Sistema - Falhas"
+  }
+}
