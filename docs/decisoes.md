@@ -78,9 +78,8 @@ DEC-132 e DEC-133 são dos PRs da base do app (#119) e das telas do Começo (#12
       saem. As que esperam para subir, depois de entrar, ficam.
 - **Os textos fixos de segurança** (7.2, 7.4, 7.6, 7.7, 7.8, 7.9) entram como estão no `voz.md`, sem a marca de rascunho na
   tela. A Q-016 (quem revisa esses textos) precisa fechar antes de o app abrir no PR 20.
-- **No banco, o mesmo do coração:** a `toada.restricoes` do `sql/007` ainda não põe o problema no coração no "sem
-  déficit". Um SQL novo corrige (um arquivo aplicado nunca é editado), antes de o motor do
-  servidor usar as restrições (entrega 2).
+- **No banco, o mesmo:** a `toada.restricoes` do `sql/008` (DEC-134) diz o mesmo que o `motor.js`: o problema no
+  coração (mesmo com a liberação), o remédio para emagrecer e o IMC abaixo de 18,5 tiram o déficit.
 
 ## DEC-132 — A base do app real: a pasta `app/`, a sessão, a fila e o service worker
 
