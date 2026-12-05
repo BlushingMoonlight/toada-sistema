@@ -146,7 +146,7 @@ A página `prototipo/componentes/` mostra cada um em todos os estados:
 | Confirmação de nível 2 | `.veu` e `.folha` | Cancelar, mudar meta, excluir |
 | Seções | `.secoes` (barra ou trilho) | Toda tela de primeiro nível |
 | Telas de passo | `.tela--passo`, `.acao-fixa--sozinha`, `.passo` (o passo escrito em cima e a barra fina embaixo, DEC-117), `.opcao--texto`, `.opcoes--grade`, `.campo__entrada--codigo`, `.detalhe`, `.rascunho` | O começo e outras sequências, sem a barra das seções |
-| Administrador no iPad | `.tela--admin` (os blocos em duas colunas a partir de 760 px, na mesma ordem; só nas 7 telas aprovadas, DEC-122) | Hoje do administrador, ficha da pessoa, Assinaturas, Custo de IA, Polar, Segurança das pessoas |
+| Administrador no iPad | `.tela--admin` (os blocos em duas colunas a partir de 760 px, na mesma ordem; só nas 7 telas aprovadas, DEC-122) | Hoje do administrador (também com o servidor sem resposta), ficha da pessoa, Assinaturas, Custo de IA, Polar, Segurança das pessoas |
 
 ## 11. O verificador
 

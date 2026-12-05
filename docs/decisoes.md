@@ -16,8 +16,9 @@ desenho foi aplicado em 05/12/2026. Segue o caminho da DEC-116.
   pé fica junto das outras peças da prancheta, para a próxima vez.
 - **A seção aprovada vai para o protótipo, só nas 7 telas:** o Hoje do administrador, a ficha da pessoa, Assinaturas,
   Custo de IA, Polar e Segurança das pessoas (e o AH com o servidor sem resposta) seguem o desenho aprovado em todos os
-  estados: o Hoje carregando, sem nada esperando, com uma rotina atrasada e sem internet; a ficha de 14 a 17, pausada,
-  recente, depois de estender o teste, de reativar, de devolver e de mandar os dados; a Polar religada e com
+  estados: o Hoje carregando, sem nada esperando, com uma rotina atrasada e sem internet; a ficha carregando, de 14 a 17,
+  pausada, recente, depois de estender o teste, de reativar, de devolver, de reenviar o link de pagamento e de mandar
+  os dados; a Polar religada e com
   desconexões pendentes; a Segurança sem alertas. As outras telas do administrador ficam como estão, no celular e no
   iPad. A prancheta da seção 7 saiu do `toada`, e as capturas ficam aqui como registro.
 - **Um conserto na aplicação:** na coluna estreita do iPad, o botão "Tentar de novo as desconexões pendentes" da Polar
@@ -32,6 +33,10 @@ desenho foi aplicado em 05/12/2026. Segue o caminho da DEC-116.
   que só junta o número e a unidade numa linha.
 - **O próximo passo é a Fase 3** ([`fase3/plano.md`](fase3/plano.md)): a entrega 1, a partir do item 1 (falta o
   workflow 04 com a base técnica), com as telas reais nascendo das telas aprovadas. O fluxo não muda.
+
+Aplicada em `design/pranchetas.md`, `design/sistema.md`, `design/telas.md`, `fase3/plano.md` (e as capturas de
+`design/capturas/admin/` e `pranchetas/secao-7/`) e, no `toada`, em `assets/design/componentes.css`, `prototipo/admin/`
+e na saída de `prototipo/pranchetas/secao-7/`.
 
 ## DEC-121 — Você e o responsável aprovados viram o padrão; a prancheta da seção 7
 

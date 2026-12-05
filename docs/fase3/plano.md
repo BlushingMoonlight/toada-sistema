@@ -13,7 +13,7 @@ o Jean precisa fazer antes da entrega 1.
 
 - **O fluxo** (`docs/fluxo/`): a árvore, as jornadas, o dicionário de dados, o motor, a IA, a assinatura, o
   administrador, a arquitetura (os workflows de 00 a 78, as tabelas e os webhooks) e os 18 cenários de personas.
-- **O desenho** (`docs/design/` e o protótipo no `toada`): 384 telas em HTML, com os estados, as versões de 14 a
+- **O desenho** (`docs/design/` e o protótipo no `toada`): 385 telas em HTML, com os estados, as versões de 14 a
   17, os tokens e os componentes. Cada tela declara o seu código da árvore (`data-tela`).
 - **A conferência** (`scripts/conferir_fase2.mjs`): continua rodando em todo PR. Na Fase 3, ela segue conferindo o
   protótipo, que é a base das telas reais (DEC-115).
@@ -134,8 +134,8 @@ Os cenários usam só as personas inventadas; nenhum teste usa dado de pessoa re
 ## Antes da entrega 1: o que o Jean faz
 
 Um passo a passo, na ordem. Nenhum destes passos põe senha, token ou chave no GitHub fora dos segredos das Actions, nem
-em PR, Issue ou commit. Os passos 1, 3 e 4 estão feitos (01/12/2026); o 2 mudou com a DEC-110 (o banco no Postgres do Dokploy) e
-se faz junto do Merge do PR dela; falta o 5, conta a conta, com a entrega que usa cada uma, e o 6, antes do primeiro
+em PR, Issue ou commit. Os passos 1 a 4 estão feitos (01/12/2026; o 2 com a DEC-110, o banco no Postgres do Dokploy), menos a
+arrumação do fuso (2.8), se ainda não foi feita; falta o 5, conta a conta, com a entrega que usa cada uma, e o 6, antes do primeiro
 usuário de verdade.
 
 ### 1. O nome e os endereços (DEC-102, DEC-103)
