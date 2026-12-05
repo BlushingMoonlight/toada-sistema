@@ -178,8 +178,9 @@ O título é o que aparece no topo da tela. O **botão principal** é o único `
 | V9a Conectar um relógio | Conectar a Polar (ou a Zepp) | "Autorizo e conectar a Polar" | "Agora não"; os textos em 6.10 |
 | V9b Um relógio conectado | Polar (ou Zepp) | "Ver o que chega" fica como lista; a ação principal é nenhuma | No fim e separado: "Desconectar" |
 | T11 Análise da sessão | O nome da sessão ("Corrida leve, 8 km") | "Dar o esforço" (se faltar) ou "Falar com a Dani" | "Comparada com", "O que explica", "Polar" ao lado de cada número |
-| V10 Privacidade e dados | Privacidade e dados | "Baixar meus dados" | "Retirar permissão"; no fim e separado: "Excluir conta" |
+| V10 Privacidade e dados | Privacidade e dados | "Baixar meus dados" | "Retirar" em cada permissão (a tela: "Retirar a permissão"); a de saúde retirada, "Dar de novo" (a tela: "Dar a permissão"); no fim e separado: "Excluir conta" |
 | V11 Excluir conta | Excluir conta | "Excluir conta e dados" | "Escreva EXCLUIR para confirmar" |
+| V11a Desfazer a exclusão | Desfazer a exclusão | "Desfazer a exclusão"; feito ou vencido, "Entrar" | "A conta voltou" |
 | V12 Responsável | Responsável | "Reenviar convite" (enquanto não confirmado) | "Trocar e-mail", "Mostrar ao responsável" |
 | V13 Assinatura | Assinatura | "Assinar" ou "Trocar de plano" | "Trocar a forma de pagamento", "Pagamentos"; no fim e separado: "Cancelar assinatura". De 14 a 17: "Avisar o responsável" |
 | Escolher o plano e a forma (V13 e R6) | "Escolha o plano", "Como pagar" | "Continuar", visível e desligado até escolher (escolher já avança) | — |
@@ -255,6 +256,23 @@ seção Comida); V5 "Treino: local, equipamentos, dias" → "Como você treina";
 | 16 | "Mandamos um código de 6 números para ana@exemplo.com." | (avança no 6º número) | "Reenviar código" (depois de 30 s), "Trocar e-mail" |
 | 17 (14 a 17) | "Qual é o e-mail do seu responsável? A lei pede que um adulto acompanhe sua conta." | "Mandar convite" | — |
 
+**Passo 14, os textos das metas** (DEC-133; um ou mais, pelo caso, embaixo das metas):
+
+| Caso | Texto |
+| --- | --- |
+| Perder gordura, com déficit | "Para perder gordura com calma." |
+| Perder gordura sem déficit (insulina, remédio para emagrecer, doença renal ou do coração, IMC baixo) | "Sem déficit por agora: a meta fica no seu gasto do dia." |
+| Ganhar massa | "Um pouco acima do seu gasto, para ganhar massa." |
+| Sem peso | "Amanhã a Dani pergunta o seu peso. Até lá, as metas de calorias e proteína esperam." (sem calorias à vista: "Até lá, as metas esperam."; de 14 a 17: "Até lá, a meta de proteína espera.") e "Esperando o seu peso" no lugar do número |
+| 14 a 17 | "Sem conta de calorias: nessa idade, o foco é comer bem nas refeições e ter energia para a escola e o treino." |
+| Gestação | "Nesta fase, o Toada não faz meta de calorias nem de perder peso." |
+| Transtorno alimentar | "As calorias ficam fora da sua tela. Você pode pedir para ver quando quiser." |
+| Doença renal | O texto 7.8 |
+| "Prefiro não dizer" no passo 13 | "Se uma daquelas situações valer para você, o déficit não serve: fale com um profissional antes." |
+
+A fala da Dani no passo 14: "Montei esta semana pelo que você contou, Ana. Dá para mudar qualquer número." De 14 a 17:
+"Montei esta semana pelo que você contou, Lucas. Nessa idade, o foco é força, movimento e energia para o dia."
+
 **Passo 4:** o nome de trabalho, "Como quer ser chamado?", tem gênero. O definitivo, "Qual nome a Dani usa com você?",
 não tem e já apresenta a Dani.
 
@@ -294,6 +312,8 @@ Molde: **o que houve + o que fazer**, em uma ou duas frases. Sem culpa ("você d
 | --- | --- | --- |
 | Sem internet | "Sem internet agora. O que você registrou fica guardado aqui e sobe quando a conexão voltar." | — |
 | O servidor não respondeu | "Não deu para carregar agora." | "Tentar de novo" |
+| Sem internet, numa ação que não entra na fila (retirar, excluir, desfazer; DEC-136) | "Sem internet agora. Confira a conexão e tente de novo." | — (o botão da tela tenta de novo) |
+| Uma ação que o servidor não fez (DEC-136) | "Não deu para fazer isso agora. Tente de novo." (no Desfazer: "Não deu para desfazer agora. Tente de novo.") | — (o botão da tela tenta de novo) |
 | Não salvou | "Não deu para salvar. Seu texto continua aqui." | "Tentar de novo" |
 | Campo obrigatório vazio | "Falta a altura." | — |
 | Número fora do possível | "Confira a altura: escreva em centímetros, como 168." | — |
@@ -308,6 +328,19 @@ Molde: **o que houve + o que fazer**, em uma ou duas frases. Sem culpa ("você d
 | O código não saiu (DEC-126) | "Não deu para mandar o código agora." | "Tentar de novo" |
 | "Já tenho conta" com um e-mail sem conta (DEC-126) | "Não achamos uma conta com esse e-mail." | "Começar", "Trocar e-mail" |
 | Conta sendo excluída (DEC-126) | "Esta conta está sendo excluída. Para desfazer, use o 'Desfazer' do e-mail que confirmou o pedido (vale 7 dias)." | — |
+| O e-mail da exclusão não saiu (DEC-135) | "Não deu para mandar o e-mail do pedido, e a conta continua como estava. Tente de novo em alguns minutos." | — (num aviso acima de "Excluir conta e dados", que tenta de novo) |
+| "Desfazer" vencido ou já usado (DEC-135) | "Este link não vale mais: já foi usado ou passou dos 7 dias." | "Entrar" |
+| "Desfazer" aberto sem o código (a página recarregada depois de um erro; DEC-136) | "Abra de novo o link do e-mail para desfazer." | "Entrar" |
+| Área do responsável, código errado, vencido ou bloqueado (uma recusa só, DEC-137, DEC-138) | "Esse código não vale. Confira o último e-mail do Toada ou peça outro (vale 10 minutos)." | "Reenviar código" |
+| Área do responsável, o código certo de um convite trocado ou encerrado (DEC-137) | "Nenhum convite vale para este e-mail agora. Peça ao adolescente para mandar o convite de novo." | — |
+| Confirmar o vínculo sem a autorização dos dados de saúde (DEC-091) | "Para confirmar, marque a autorização dos dados de saúde." | — |
+| O 6º convite no dia (DEC-137) | "Já saíram 5 convites hoje. Tente de novo amanhã." | — |
+| O convite com o e-mail do próprio adolescente (DEC-137) | "Esse é o seu e-mail. Escreva o do seu responsável." | — |
+| O endereço do responsável recusou o convite (DEC-137) | "O e-mail do responsável não recebeu o convite. Mande para outro e-mail." | — |
+| O convite não saiu (DEC-137) | "Não deu para mandar o convite agora. Tente de novo em alguns minutos." | — (o botão da tela tenta de novo) |
+| Muitos convites da mesma rede (DEC-129, DEC-137) | "Muitos convites saíram desta rede agora. Espere alguns minutos e tente de novo." (no limite do dia: "Muitos convites saíram desta rede hoje. Tente de novo mais tarde ou de outra rede, como os dados do celular.") | — |
+| Convite ou confirmação depois dos 18 anos (DEC-137) | "Com 18 anos, a conta não precisa mais de responsável." | — |
+| De 14 a 17, dar de novo o que o responsável retirou (DEC-135) | "Quem tirou esta permissão foi o seu responsável. Só o responsável pode dar de novo." | — |
 | Sessão acabou | "Por segurança, entre de novo. Seus dados estão guardados." | "Entrar" |
 | Câmera bloqueada | "A câmera está bloqueada para o Toada. Libere em Ajustes › Safari › Câmera, ou registre de outro jeito." | "Buscar alimento" |
 | Foto não entendida | "Não consegui ver bem a comida nessa foto. Quer tirar outra ou escrever o que comeu?" | "Tirar outra", "Escrever" |
@@ -398,6 +431,9 @@ nenhum aviso sobre peso, corpo ou calorias (ia.md, seção 3).
 | Dados, 30 e 7 dias antes de apagar (e-mail) | Seus dados do Toada | "Sua conta está pausada desde 19 de novembro. Os dados serão apagados em 17 de fevereiro. Para guardar, baixe ou assine de novo." |
 | Ao responsável (fim do teste do adolescente) | O teste do Lucas acaba em 2 dias | "Para ele continuar, assine pela Área do responsável." |
 | O código de entrada (e-mail, DEC-126) | Seu código do Toada | "Seu código para entrar no Toada é 123456. Ele vale 10 minutos. Se não foi você que pediu, ignore este e-mail: ninguém entra sem o código." Remetente: Toada, no domínio do Resend (DEC-111) |
+| O pedido de exclusão (e-mail, DEC-135) | Sua conta do Toada vai ser excluída | "Recebemos o pedido para excluir sua conta do Toada. Em 12 de dezembro, tudo será apagado: perfil, corpo, comida, treinos, conversa, memória e fotos. Mudou de ideia? Até lá, toque em Desfazer: (o link). Se não foi você que pediu, toque em Desfazer pelo mesmo link: a conta volta como estava, e você entra de novo pelo código no e-mail." Remetente: Toada, no domínio do Resend (DEC-111) |
+| O convite ao responsável (e-mail, DEC-137) | Lucas pediu você como responsável no Toada (o nome sem artigo: o Toada não sabe se é "o" ou "a") | "Lucas (15 anos) pediu você como responsável no Toada. O Toada acompanha treino, comida e água, com a ajuda de uma IA, a Dani. A lei pede que um adulto acompanhe a conta de quem tem de 14 a 17 anos. O que você vê e controla: os avisos e o tempo de uso; as permissões, que você só pode deixar mais protegidas; a assinatura, que você paga depois do teste. O que você não vê: a conversa com a Dani, o que Lucas come e o peso, o que a Dani sabe. A não ser o que Lucas quiser mostrar. Seu código: 735104 (vale 10 minutos; depois, peça outro na própria página). Abrir o convite: (o link). Se você não conhece quem pediu, ignore este e-mail: nada acontece sem o código." Remetente: Toada, no domínio do Resend (DEC-111) |
+| O código do responsável (e-mail, DEC-137) | Seu código do Toada | "Seu código para a Área do responsável do Toada é 123456. Ele vale 10 minutos. Se não foi você que pediu, ignore este e-mail: ninguém entra sem o código." Remetente: Toada, no domínio do Resend (DEC-111) |
 | Treino chegou do relógio (DEC-088) | Sua corrida chegou da Polar | "8 km a 6:05/km. No mesmo ritmo, a sua FC ficou mais baixa que nas últimas corridas." |
 
 ### 6.10 Relógios: Polar e Zepp (DEC-082 a DEC-088)
@@ -469,6 +505,21 @@ como na primeira foto (DEC-072). Rascunho; o texto final é tarefa jurídica do 
 | A conexão venceu | "A conexão com a Polar venceu. Conecte de novo para os treinos voltarem a chegar." · "Conectar de novo" |
 | Os padrões de risco | Os textos fixos 9.9 a 9.11 de [ia.md](../fluxo/ia.md), sem alarme e sem aviso no aparelho (DEC-082) |
 
+### 6.11 Privacidade e dados: cada permissão (V10, DEC-136)
+
+Molde da linha: o nome, o que vai para onde e "aceito em" a data; retirada, "Retirada em" a data (ou "Retirada pelo
+responsável em", de 14 a 17). A tela "Retirar a permissão" diz o que deixa de acontecer e o que continua.
+
+| Permissão | Na linha | Ao retirar |
+| --- | --- | --- |
+| Dados de saúde (essencial) | "Corpo, comida e treino para as metas e para a Dani (OpenAI, fora do Brasil)" | "Sem esta permissão, o Toada para de usar o seu corpo, a comida e o treino: sem metas e sem a Dani. O que está guardado continua até você apagar ou excluir a conta, e dá para dar a permissão de novo aqui." Retirada, a linha ganha "Dar de novo" (de 14 a 17, só quando foi o próprio adolescente que retirou) |
+| Fotos das refeições à IA | "A foto é apagada depois da estimativa" | "Sem esta permissão, as fotos das refeições deixam de ir à IA. Você continua registrando pela busca, pelo código de barras e escrevendo." |
+| Avisos | "No aparelho" | "Sem esta permissão, o Toada deixa de mandar avisos ao aparelho. O que estava no Hoje continua lá." |
+| Exames | "Só as linhas dos resultados vão à IA" | "Sem esta permissão, os exames novos deixam de ir à IA. Você continua anotando os valores à mão." |
+| Relatório de bioimpedância à IA | "A foto do relatório é apagada depois de lida" | "Sem esta permissão, a foto do relatório deixa de ir à IA. Você continua escrevendo os valores." |
+| Integração com outros apps | "Só o que você conectou" | "Sem esta permissão, o Toada para de receber dados de outros apps. O que já chegou continua no Toada." |
+| Polar, Zepp | "Desconecte em Apps conectados" | Sem "Retirar": sai pelo "Desconectar" de V9b (DEC-086) |
+
 ## 7. As mensagens fixas de segurança
 
 > **RASCUNHO PARA O JEAN REVISAR.** Nenhum texto desta seção está pronto. Eles são **fixos**: escritos e revisados por
@@ -536,7 +587,7 @@ antes de tudo.
 
 - **Título:** Cuidado com a glicose baixa
 - **Texto:** "Com insulina, o exercício pode baixar a glicose, até horas depois. Combine com seu médico como medir e o
-  que fazer antes e depois do treino. Por isso, o Toada não sugere déficit, jejum nem proteína alta."
+  que fazer antes do treino e depois dele. Por isso, o Toada não sugere déficit, jejum nem proteína alta."
 - **Botões:** "Entendi"
 
 ### 7.8 Pressão alta, doença renal ou do coração

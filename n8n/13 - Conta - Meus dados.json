@@ -1,0 +1,288 @@
+{
+  "name": "13 - Conta - Meus dados",
+  "active": true,
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Meus dados (o app, \"Baixar meus dados\")\n\nUm webhook do app (arvore.md, V10; LGPD, art. 18: acesso e portabilidade). Lê o token do cabeçalho Authorization e chama o **porteiro (workflow 03)**: só a própria pessoa segue.\n\n**POST /meus-dados**: a **toada.meus_dados** junta tudo o que o Toada guarda da pessoa (a conta, o perfil com o histórico, os consentimentos com o histórico, o vínculo com o responsável e os aparelhos) num objeto só, que o app salva como arquivo. Sem hash de token nem de código. Cada grupo seguinte acrescenta as suas tabelas na função.\n\nDado sensível (LGPD, art. 11): nenhuma execução fica guardada, nem a que dá certo nem a que falha (DEC-135).",
+        "height": 460,
+        "width": 560
+      },
+      "id": "8b76f43c-3918-4184-8cfa-7594b49fdd02",
+      "name": "Leia-me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -500
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "meus-dados",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      },
+      "id": "1f174dac-ec8d-48c3-abb2-e43b64eb051b",
+      "name": "Receber o pedido",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "4b7bfb86-4570-4e71-8cc0-68f9056db0a5"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Só o token: os dados saem só para a própria pessoa.\nconst w = $('Receber o pedido').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nreturn [{ json: { token } }];\n"
+      },
+      "id": "9c5bd7e5-4d3b-46fc-b517-665c3916922a",
+      "name": "Ler o pedido",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "nome:03 - Sistema - Porteiro",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "5cfb6cf6-40e7-49ee-9c13-b096df3b48d4",
+      "name": "Conferir quem é",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        440,
+        0
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3fd3a6c3-b261-4771-bc23-259bd1a4f3f6",
+              "leftValue": "={{ $json.ok === true && $json.quem === 'pessoa' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "bd25e071-0e06-47a9-83ea-4c82f7a44b40",
+      "name": "É a própria pessoa?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Tudo o que o Toada guarda da pessoa (DEC-135).\nSELECT jsonb_build_object('ok', true, 'dados', toada.meus_dados($1::uuid)) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.pessoa_id ] }}"
+        }
+      },
+      "id": "0b550276-7e3e-45f8-8de8-1505d1450a30",
+      "name": "Juntar os dados",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        880,
+        -80
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.r) }}",
+        "options": {}
+      },
+      "id": "e16b7712-d04e-4cc2-826b-b687203699f6",
+      "name": "Responder o resultado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: $json.ok === true ? 'so_a_pessoa' : ($json.motivo || 'sem_sessao') }) }}",
+        "options": {
+          "responseCode": 401
+        }
+      },
+      "id": "7b60026d-96ee-495a-b6fc-b8e0b1819750",
+      "name": "Responder sem sessão",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'erro' }) }}",
+        "options": {
+          "responseCode": 500
+        }
+      },
+      "id": "8061d821-cbd7-4fa2-b50b-867641a88c9d",
+      "name": "Responder erro do servidor",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        600
+      ]
+    }
+  ],
+  "connections": {
+    "Receber o pedido": {
+      "main": [
+        [
+          {
+            "node": "Ler o pedido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o pedido": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é": {
+      "main": [
+        [
+          {
+            "node": "É a própria pessoa?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É a própria pessoa?": {
+      "main": [
+        [
+          {
+            "node": "Juntar os dados",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Juntar os dados": {
+      "main": [
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false,
+    "timezone": "America/Sao_Paulo",
+    "availableInMCP": false,
+    "errorWorkflow": "nome:01 - Sistema - Falhas"
+  }
+}

@@ -162,10 +162,10 @@ Nome `NN - Área - Nome`, arquivo com o mesmo nome (ver o `CLAUDE.md`).
 | 03 | `03 - Sistema - Porteiro` | Chamado por todos os webhooks do app | Chama a `toada.porteiro(token)`, que confere o SHA-256 do token na tabela `sessoes` (90 dias sem uso, 365 no máximo): devolve quem é (a pessoa ou o responsável, com a faixa e o estado da conta) ou a recusa (DEC-106, DEC-125) |
 | 04 | `04 - Sistema - Publicar conhecimento` | Webhook, chamado só pela Action "Publicar no banco e no n8n" | Confere o token e a prova do GitHub, como o 00; chama a `toada.publicar_conhecimento`, que grava `protocolos`, `trechos_protocolo` e `exercicios`; só `estado: aprovado` passa a valer para o motor e para o 24 (vistas `protocolos_vigentes` e `exercicios_vigentes`); o rascunho fica guardado para o administrador ver; versão aprovada não muda (DEC-051, DEC-124) |
 | 10 | `10 - Conta - Entrar` | Webhook (`/entrar/codigo`, `/entrar/confirmar`, `/sair`) | Manda o código pelo Resend (só no e-mail, até 5 por hora por e-mail e até 20 em 10 minutos e 200 em 24 horas por rede, DEC-129); confere o código (5 erros bloqueiam 15 minutos); cria a conta no fim do começo e a sessão; encerra a sessão ou todas (`sql/005_entrar.sql` e `sql/006_limite_ip.sql`, DEC-126) |
-| 11 | `11 - Conta - Começo` | Webhook | Recebe as respostas do começo ([entrada.md](entrada.md)), grava perfil, corpo, objetivo, triagem e consentimento. **Muda (DEC-061):** a experiência por modalidade com o `maior_treino_recente`, o `local_treino`, a triagem própria com os dois itens a mais e o passo "Antes do déficit" (`condicoes_saude`, `medicamentos_relevantes`, `historico_ta`) |
-| 12 | `12 - Conta - Consentimentos` | Webhook | Dá ou retira um consentimento, com a versão do texto |
-| 13 | `13 - Conta - Meus dados` | Webhook | Monta o arquivo com todos os dados da pessoa (direito de acesso e portabilidade) |
-| 14 | `14 - Conta - Excluir` | Webhook | Bloqueia a conta, agenda a exclusão, manda o e-mail |
+| 11 | `11 - Conta - Começo` | Webhook (`/comeco`, `/perfil`, `/perfil/apagar`) | Recebe as respostas do começo ([entrada.md](entrada.md)), grava perfil, corpo, objetivo, triagem e consentimento de uma vez só, mostra o que está gravado e apaga a parte que a pessoa pedir; o modo de 14 a 17 anos fica no banco (`sql/007_corpo_saude_objetivos.sql`, DEC-130). **Muda (DEC-061):** a experiência por modalidade com o `maior_treino_recente`, o `local_treino`, a triagem própria com os dois itens a mais e o passo "Antes do déficit" (`condicoes_saude`, `medicamentos_relevantes`, `historico_ta`) |
+| 12 | `12 - Conta - Consentimentos` | Webhook | Mostra os consentimentos que valem; dá ou retira um, com a versão do texto (todos se retiram, inclusive o dos dados de saúde, e sem ele nada usa dado de saúde: `toada.saude_consentida`; de 14 a 17, o que o responsável retirou só ele dá de novo; DEC-135) |
+| 13 | `13 - Conta - Meus dados` | Webhook | Monta o arquivo com todos os dados da pessoa (direito de acesso e portabilidade), sem nada que sirva para entrar; cada grupo acrescenta as suas tabelas (DEC-135) |
+| 14 | `14 - Conta - Excluir` | Webhook | Bloqueia a conta, agenda a exclusão, manda o e-mail com o "Desfazer" (um código de uso único, guardado só como SHA-256) e encerra as sessões; se o e-mail não sai, desfaz o pedido e a conta continua (se nem o desfazer dá certo, a falha vai ao administrador). O "Desfazer" do e-mail devolve a conta ao estado de antes, dentro dos 7 dias (DEC-135) |
 | 15 | `15 - Conta - Responsável` | Webhook | De 14 a 17 anos (DEC-012, DEC-035): manda o convite ao responsável, confirma o vínculo e a conferência da idade, guarda os consentimentos e as configurações que ele controla, e abre a conta do adolescente; avisa os dois aos 18 anos |
 | 20 | `20 - Personal - Conversa` | Webhook | Monta o contexto ([ia.md](ia.md)), com a "Base" do 24 (os trechos do assunto e o estado do Modo profissional, DEC-053), chama a IA, passa a resposta pela segurança, grava a mensagem, a memória e a proposta |
 | 21 | `21 - Personal - Segurança` | Chamado pelo 20, 22, 30, 34, 41, 47, 61 e 65 | A conferência de segurança de [motor.md](motor.md): limites, alertas, palavras de risco. Roda **depois** do protocolo. **Muda:** energia disponível baixa (DEC-055), suplemento acima do teto (DEC-056), valor crítico de exame (DEC-065), IMC por idade de 14 a 17 (DEC-066) e exame fora da faixa não crítico (DEC-065) |
@@ -215,9 +215,9 @@ restrito.
 | Grupo | Tabelas |
 | --- | --- |
 | Conta (`sql/004_conta.sql`, DEC-125) | `pessoas` (perfil comum; a `faixa_etaria` calculada da data de nascimento, no fuso de Brasília), `responsaveis` (a conta do responsável), `vinculos` (adolescente, responsável, estado e configurações; os consentimentos dados pelo responsável ficam em `consentimentos`), `afericoes_idade`, `sessoes`, `codigos_entrada`, `consentimentos`, `exclusoes`; o limite por rede (`sql/006_limite_ip.sql`, DEC-129): `tentativas_ip` (só o resumo da rede, por 24 horas) e `segredo_ip` |
-| Corpo e saúde | `corpo` (altura, `sexo_calculo`), `pesagens`, `medidas` (as medidas da fita, com o lado, DEC-066), `bioimpedancias` (só os números confirmados; a foto não fica), `testes_fisicos` (DEC-063), `saude` (triagem, gestação, condições, remédios, `historico_ta`, `historico_peso`, suplementos com dose), `lesoes`, `alertas_seguranca` |
+| Corpo e saúde | `corpo` (altura, `sexo_calculo`), `pesagens`, `medidas` (as medidas da fita, com o lado, DEC-066), `bioimpedancias` (só os números confirmados; a foto não fica), `testes_fisicos` (DEC-063), `saude` (triagem, gestação, condições, remédios, `historico_ta`, `historico_peso`, suplementos com dose), `lesoes`, `alertas_seguranca`. O `007_corpo_saude_objetivos` (DEC-130) cria a `corpo`, a `pesagens` e a `saude` com o que o começo pergunta; o resto entra no PR 17 |
 | Exames | `exames` (data da coleta, laboratório, quem enviou; o arquivo não fica), `resultados_exame` (marcador, valor, unidade, faixa do laudo, confirmado, crítico) (DEC-065) |
-| Objetivos e metas | `objetivos`, `metas_dia`, `historico_metas` (as duas com o `protocolo_usado`) |
+| Objetivos e metas | `objetivos`, `experiencias` (por modalidade, DEC-061), `metas_dia`, `historico_metas` (as duas com o `protocolo_usado`). O `007_corpo_saude_objetivos` (DEC-130) cria a `objetivos`, a `experiencias` e a `historico_perfil` (o histórico do que muda no perfil); as metas entram no PR 17 |
 | Comida | `refeicoes`, `itens_refeicao`, `alimentos` (TACO, Open Food Facts, próprios), `preferencias_comida` |
 | Água e sal | `registros_agua`, `clima_dia` |
 | Treino | `planos` (com a `fase_treino` e o `protocolo_usado`), `planos_itens`, `sessoes_treino` (com a carga da sessão), `series`, `atividades` |
@@ -265,7 +265,7 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
 | `POST /avisos/inscricao` | 52 | Ligar os avisos |
 | `POST /perfil` | 11 | Você (as páginas de ajuste) |
 | `POST /consentimento`, `GET /meus-dados`, `POST /excluir` | 12, 13, 14 | Privacidade |
-| `POST /responsavel/convite`, `POST /responsavel/confirmar`, `POST /responsavel/config` | 15 | Vínculo com o responsável (14 a 17 anos) |
+| `POST /responsavel/convite`, `POST /responsavel/estado` (o adolescente); `POST /responsavel/codigo`, `POST /responsavel/entrar` (o responsável, pelo e-mail); `POST /responsavel/area`, `POST /responsavel/confirmar` (o responsável, com a sessão dele); `POST /responsavel/config` (no próximo par, DEC-137) | 15 | Vínculo com o responsável (14 a 17 anos) |
 | `POST /assinatura/assinar`, `POST /assinatura/trocar`, `POST /assinatura/cancelar`, `GET /assinatura` | 70 | Assinatura (a pessoa ou o responsável) |
 | `POST /asaas` | 70 | Avisos do Asaas (não é chamado pelo app) |
 | `POST /admin/entrar`, `POST /admin/codigo`, `POST /admin/acao`, `GET /admin/tela` | 75, 76, 78 | Área do administrador (Protocolos pelo 78) |
@@ -312,7 +312,7 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
   consentimento da conexão (Q-170, tarefa jurídica). Desconectar ou excluir a conta revoga a autorização no fabricante
   e apaga o token na hora (acordo da Polar, 3.3).
 - **Base técnica:** os arquivos de `conhecimento/` não têm dado de pessoa; as amostras saem só dos cenários (DEC-067).
-- Exclusão: o 14 bloqueia na hora e cancela a assinatura no Asaas; o 02 apaga depois dos 7 dias para desfazer (DEC-030); fica só o registro do pedido, sem dado de saúde.
+- Exclusão: o 14 bloqueia na hora, manda o e-mail com o "Desfazer" e cancela a assinatura no Asaas (quando ela existir, PR 27 da entrega 1); o 02 apaga depois dos 7 dias para desfazer (DEC-030); fica só o registro do pedido, sem dado de saúde.
 
 ## Ordem de implementação (DEC-010)
 

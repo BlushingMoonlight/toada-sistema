@@ -102,6 +102,7 @@
   "settings": {
     "saveManualExecutions": false,
     "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
     "errorWorkflow": "gChPluWxeIJwqLg4",
     "timezone": "America/Sao_Paulo",
     "executionOrder": "v1",

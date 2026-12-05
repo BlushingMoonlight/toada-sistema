@@ -264,8 +264,11 @@ Pelos protocolos de necessidades, distribuição, dia de treino e hidratação, 
   proposta.
 - **Diabetes com insulina** (DEC-022): sem déficit, sem jejum, sem sal e sem proteína alta; as metas ficam no gasto
   estimado, e a IA lembra de falar com o médico.
-- **Remédio para emagrecer (DEC-062):** segue com meta, **sem déficit extra** sobre o do remédio (DEC-022), e indica o
-  médico que receitou.
+- **Remédio para emagrecer (DEC-062, DEC-134):** segue com meta, **sem déficit do app** por cima do que o remédio faz
+  (DEC-022; `condicoes-especiais.md`), e indica o médico que receitou.
+- **Problema no coração** (triagem 3, DEC-134): sem déficit e sem proteína alta, **mesmo com a liberação médica**: a
+  liberação só tira o modo cuidado; o bloqueio geral de déficit (limite 11) continua.
+- **IMC abaixo de 18,5** (adultos, DEC-134): sem déficit.
 - **Exame fora da faixa, não crítico (DEC-065, Q-126):** com TFG abaixo de 30, glicemia de 126 ou mais ou HbA1c de
   6,5% ou mais sem diabetes marcado, o motor tira o déficit e o app pergunta de novo `condicoes_saude`, até a pessoa
   dizer que falou com o médico. O resto segue.

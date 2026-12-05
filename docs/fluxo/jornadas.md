@@ -238,7 +238,7 @@ na gravidez, perder peso de 14 a 17 anos) é recusado com explicação e indica�
 | 3 | Privacidade e dados (V10) | No fim e separado: "Excluir conta". Antes dele, a opção "Baixar meus dados" | 1 |
 | 4 | Excluir conta (V11) | O que será apagado (tudo: perfil, corpo, comida, treinos, conversa, memória, fotos), que a assinatura é cancelada junto, que há **7 dias para desfazer** (DEC-030) e que um pedido pela conversa também vale | 0 |
 | 5 | V11 | Escreve a palavra pedida ("EXCLUIR") e toca "Excluir conta e dados" | 2 |
-| 6 | | Sai da conta. Chega um e-mail confirmando o pedido, com "Desfazer" válido por 7 dias; no 8º dia, a exclusão | 0 |
+| 6 | | Sai da conta. Chega um e-mail confirmando o pedido, com "Desfazer" válido por 7 dias; no 8º dia, a exclusão. O "Desfazer" abre a tela V11a: 1 toque, e a conta volta como estava (DEC-136) | 0 |
 
 **Total: 5 toques.** Pela conversa ("quero apagar minha conta"), a Dani leva direto à tela V11: 3 toques.
 

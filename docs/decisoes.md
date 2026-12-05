@@ -3,7 +3,404 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-130**.
+Próximo número livre: **DEC-142**.
+
+## DEC-141 — Um e-mail novo do "Desfazer" para quem perdeu o primeiro
+
+05/12/2026. Resposta do Jean à Q-189, como a sugestão. Se o e-mail do pedido de exclusão (DEC-135) cai no spam ou se
+perde, a pessoa pede outro: na entrada, depois do código do e-mail, a mensagem "Esta conta está sendo excluída" ganha
+"Mandar o e-mail de novo". O código novo do "Desfazer" troca o anterior (só o último vale). Na exclusão pedida pelo
+responsável (DEC-140), para quem vai o e-mail novo é a Q-197. Entra no PR 11a, junto com a exclusão pelo
+responsável (DEC-140), que mexe no mesmo e-mail do "Desfazer": no servidor, os workflows 10 e 14; a tela, no
+11b.
+
+## DEC-140 — A área do responsável, R3 a R5: as respostas do Jean
+
+05/12/2026. Respostas do Jean às Q-190 a Q-195, todas como as sugestões. O fluxo de R3 a R5 (DEC-139, `fluxo/arvore.md`)
+passa a decidido, e os PRs 11a e 11b seguem por ele.
+
+- **A conversa desligada (Q-190):** fica fechada como antes da confirmação, e o adolescente vê que foi o responsável;
+  as metas, o treino e os registros continuam. Os textos fixos de segurança continuam (o valor crítico de exame,
+  DEC-069, e os sinais de risco); o resto da Dani para. O workflow 20 aplica.
+- **A saúde pelo responsável (Q-191):** ele retira em R3, com a confirmação de nível 2; o efeito é o da DEC-135 (param
+  o motor, a Dani, a comida, o treino e a evolução; ficam ver, baixar e apagar); o adolescente é avisado; só o
+  responsável dá de novo.
+- **O tempo de uso (Q-192):** o app soma os minutos com a tela aberta e manda só o total do dia, com a fila
+  (`tempo_uso`, dado novo em `fluxo/dados.md`); R4 mostra a semana; o responsável pode pôr um limite diário opcional
+  (`limite_minutos_dia`), que o adolescente sabe que existe (o lugar em que ele vê, V12, é encaixe, não resposta). É o
+  "muda" da DEC-035. O que acontece quando o limite passa é a Q-196. **A Política precisa citar o `tempo_uso` antes
+  do primeiro usuário.**
+- **Encerrar o vínculo (Q-193):** a conta volta a esperar um responsável, e um e-mail avisa o adolescente na hora. Sem
+  outro responsável em 90 dias, a conta é apagada, com e-mails 30 e 7 dias antes, como a pausada (DEC-033). Os mesmos
+  90 dias valem para a conta nova que nunca teve a confirmação. Nesse tempo, os dados que já estão no servidor ficam
+  guardados, sem uso pela Dani. O protótipo dizia "pausada": a tela real diz que a conta espera outro responsável.
+- **Excluir pelo responsável (Q-194):** o e-mail com o "Desfazer" vai ao responsável, que pediu. O adolescente recebe
+  um aviso de que a conta será apagada em 7 dias e de que pode pedir ao responsável para desfazer, com "Baixar meus
+  dados": nos 7 dias, o workflow 13 fica liberado para ele (LGPD, art. 18), mesmo com a conta bloqueada.
+- **Dar uma permissão depois (Q-195):** o responsável só dá o que ele mesmo retirou, ou o que ficou em aberto na
+  confirmação (as fotos); nunca o que o próprio adolescente retirou.
+- **Onde entra:** o servidor no PR 11a (o SQL novo, o resto do 15, os avisos por e-mail do encerrar e da exclusão, o
+  13 liberado na exclusão pelo responsável, os 90 dias na limpeza) e as telas no 11b (R3, R4, R5, o limite em V12 e o
+  tempo de uso contado pelo app). A conversa desligada vale quando o 20 existir (PR 20), e os avisos, com o 50.
+
+## DEC-139 — O fluxo de R3 a R5 (permissões, avisos e tempo de uso, encerrar e excluir)
+
+05/12/2026. Antes do servidor e das telas de R3 a R5 (os PRs 11a e 11b, DEC-137), o fluxo delas entra em
+`fluxo/arvore.md`, como manda o método: o que cada tela mostra e muda, quem aplica, as ações, os níveis de confirmação
+e os toques. O que os documentos já tinham decidido vira regra (o "só mais restrito" da DEC-012 e da área do responsável na
+árvore, os consentimentos da DEC-135, os 7 dias da DEC-030, o vínculo encerrado da DEC-125); o que não tinham vira pergunta (Q-190 a Q-195).
+
+- **R3, Permissões e limites:** o responsável retira as fotos e os avisos, como consentimentos `por responsável`
+  (dar depois: DEC-140); a conversa com a Dani em `vinculos.configuracoes.conversa`; o que vale sempre de 14 a 17, só para ler. "Salvar", nível 1.
+- **R4, Avisos e tempo de uso:** "Nenhum" ou "Até 1" aviso por dia (`vinculos.configuracoes.avisos_dia`); o silêncio
+  das 21h às 8h, só para ler. "Salvar", nível 1.
+- **R5:** "Encerrar o vínculo", nível 2, e a conta volta a esperar um responsável, com as travas de antes; "Excluir a
+  conta", separado, nível 3 (escrever "EXCLUIR"), com os 7 dias. O encerrar de nível 2 é um passo a mais que o
+  protótipo.
+- **O nome:** a tela de confirmar o vínculo é parte do convite (R1), e R3 é "Permissões e limites", como no protótipo
+  e no `voz.md`. A DEC-137 e o comentário do `sql/010` chamam a confirmação de "R3"; o arquivo aplicado não muda.
+- **O dicionário:** o `responsavel` ganha o estado "encerrado" e as chaves `conversa` e `avisos_dia`.
+- **Espera:** os PRs 11a e 11b esperavam as Q-190 a Q-195; o Jean respondeu em 05/12 (DEC-140).
+
+## DEC-138 — As telas reais do responsável: o passo 17, V12, a entrada, R, a confirmação e R2
+
+05/12/2026. O PR 11 da entrega 1 (DEC-123), em par com o `toada`: as telas reais do convite e da área do responsável,
+sobre o `010_responsavel` e a primeira metade do workflow 15 (DEC-137).
+
+- **O passo 17 (convite):** a última tela do começo de 14 a 17, com "Mandar convite". Sem "Voltar": o começo já
+  subiu. Mandado o convite (ou se o responsável já confirmou), o app abre o Hoje; o nome que vai no convite é o
+  primeiro nome do começo. O que fica fechado até a confirmação está escrito na própria tela.
+- **V12, só de 14 a 17:** a linha "Responsável" aparece em Você só nessa faixa. Mostra o estado do vínculo e o e-mail
+  escondido, com uma ação só: "Reenviar convite" (sem e-mail: o do convite que vale) ou, sem convite, "Mandar
+  convite", que abre o passo 17. Confirmado, a ação some, e o app libera o que esperava e sobe o começo guardado no
+  aparelho. "Compartilhar com o responsável" e "Trocar e-mail" ficam para depois da Q-065.
+- **A confirmação em outro aparelho:** enquanto a conta espera o responsável, cada abertura do app pergunta o estado ao
+  workflow 15 (V12 e o passo 17 já perguntam pelo próprio caminho). Confirmado, a conta abre e o começo sobe, sem o
+  adolescente precisar abrir V12.
+- **A área do responsável é outra conta no mesmo app:** a sessão dele fica à parte da do adolescente
+  (`toada-sessao-resp`), e uma não derruba a outra. O link do convite abre direto no código, com o e-mail depois do
+  `#`, que sai do endereço na hora. A entrada tem um erro só para o código errado, vencido ou bloqueado (DEC-137).
+  Com o link de um convite, a entrada pede sempre o código, mesmo com a sessão aberta: é ela que liga o convite novo
+  (de um irmão) ao responsável. A sessão de antes no aparelho sai também no servidor. Nas páginas da área, nada do
+  adolescente sobe (nem a fila nem o começo), para uma sessão não derrubar a outra.
+- **Confirmar do e-mail em 4 toques (DEC-091):** abrir o convite, digitar o código, marcar a autorização e confirmar.
+  Com um convite só esperando, o código leva direto à confirmação; com mais de um, a R.
+- **R, a confirmação e R2:** R lista os adolescentes, com o estado e a ação de cada um ("Confirmar o vínculo" ou
+  abrir). A confirmação mostra o que já começa no mais protegido e as duas autorizações (a de saúde obrigatória, a
+  das fotos opcional, DEC-091); o botão só liga com a de saúde. R2 mostra, por enquanto, só a conta e as permissões,
+  e o que o responsável não vê; R3 a R5 entram nos PRs 11a e 11b.
+- **Textos neutros:** o app não sabe se o adolescente é "o" ou "a", e os textos evitam o artigo ("Lucas, 15 anos").
+- **Textos:** os erros novos na 6.5 do `voz.md`; os e-mails, na 6.9 (DEC-137).
+- **O protótipo** ganha o e-mail do convite como o responsável recebe e V12 sem convite.
+- **Testado** no Chromium com as respostas do servidor simuladas, em 390 e 820 px, claro e escuro, com as capturas em
+  `docs/design/capturas/app/responsavel/`.
+
+## DEC-137 — O responsável de 14 a 17 no servidor: o convite, a entrada e a confirmação
+
+05/12/2026. O PR 10 da entrega 1 (DEC-123): o `010_responsavel` e a primeira metade do workflow 15, sobre as tabelas
+do `004_conta` (DEC-125). O plano juntava o 15 inteiro e as telas do responsável nos PRs 10 e 11; ficou grande demais
+para um par só, e foi dividido em dois pares (o plano diz quais).
+
+- **O que entra agora:** o adolescente manda o convite (passo 17 do começo e "Reenviar convite" em V12) e vê o estado
+  do vínculo (V12, com o e-mail do responsável escondido); o responsável pede o código, entra pela área do responsável
+  (R2), vê os adolescentes dele (R) e confirma o vínculo com a autorização (R3). Aos 18 anos, a limpeza diária (workflow
+  02) encerra o vínculo e a conta que esperava o responsável passa a valer. As permissões, os avisos, o tempo de uso,
+  encerrar e excluir pelo responsável (R3 a R5) entram no próximo par; os avisos aos dois aos 18, com o 50.
+- **O convite leva o código:** o e-mail (voz.md, 6.9, como o protótipo R1) traz o código de 10 minutos e o link da área
+  do responsável, com o e-mail depois do `#` (fora dos registros do servidor). Se o código venceu, o responsável pede
+  outro na própria página ("Reenviar código"), sem precisar do adolescente. "Reenviar convite" (V12) manda sem o
+  e-mail: vale o do convite que está valendo, que o adolescente vê escondido. O assunto leva o nome sem artigo ("Lucas
+  pediu você como responsável no Toada"): o Toada não sabe se é "o" ou "a".
+- **Limites:** até 5 convites por dia por adolescente, para o e-mail de um terceiro não receber convite sem parar, e o
+  limite da rede da DEC-129 no convite e na entrada do responsável, cada um com a sua conta (`responsavel_convite` e
+  `responsavel_entrar`, além do `entrar_codigo` do pedido de código). O convite que não chega volta atrás
+  (`toada.convite_nao_saiu`, com o "antes" que o próprio convite devolveu): o vínculo fica como era antes dele (o e-mail,
+  o nome, a data e o responsável de antes, se ele ainda existe; o vínculo que nasceu nele sai, mesmo com o endereço
+  recusado, e nada do e-mail ruim fica), e sai só o código dele. Se outro convite saiu depois, mesmo para o mesmo
+  e-mail, nada volta: cada convite tem a sua marca de hora.
+  Quando o vínculo fica, o convite só deixa de contar no limite do dia se a falha foi do envio; o endereço que o Resend
+  recusa conta. O pedido de código do responsável usa o
+  mesmo limite da rede do workflow 10 (`entrar_codigo`, DEC-129) e os limites do código por e-mail (DEC-126).
+- **Ninguém descobre se um e-mail é de um responsável:**
+  - o pedido de código responde igual com ou sem vínculo, com o limite ou o bloqueio do e-mail e quando o e-mail não
+    sai (a falha vai só para a área do administrador), e responde antes de mandar o e-mail, para o tempo da resposta
+    também não dizer; sem vínculo, nenhum código é gerado nem mandado;
+  - a entrada tem uma recusa só (`codigo_invalido`) para o código errado, vencido ou bloqueado: sem vínculo nunca há
+    código, e motivos diferentes diriam quem é responsável;
+  - o convite gera o código sem os limites de pedidos e de bloqueio do e-mail, que só existem para um e-mail com
+    vínculo; a entrada continua recusando enquanto o e-mail está bloqueado;
+  - só o limite da rede aparece, porque não depende do e-mail. O código de um e-mail que perdeu o vínculo depois de
+    pedido não cria nada: a entrada recusa antes de guardar o e-mail.
+  - o preço, aceito: o convite não tem o limite de 5 códigos por hora do e-mail, e um terceiro pode receber até 5
+    convites por dia de cada conta de 14 a 17 (o freio é criar contas, cada uma com o e-mail confirmado, e o limite
+    da rede); e um convite novo para o e-mail de um responsável troca o código que ele tinha pedido (vale o mais
+    novo, DEC-126), e ele pede outro. Com vínculo, o pedido de código ainda passa pelo banco antes de responder: a
+    diferença é de milissegundos, abaixo da variação da rede.
+- **O nome do adolescente até a confirmação:** o servidor guarda, no vínculo, o primeiro nome que ele escreveu no
+  convite (`toada.primeiro_nome`: a primeira palavra, só letras, com acento, hífen e apóstrofo, até 30; o apóstrofo
+  curvo do iPhone e o acento separado também valem), para o convite e a tela de confirmar dizerem de quem é o pedido. Outro texto
+  não entra: o convite vai ao e-mail de um terceiro, pelo remetente do Toada, e não pode levar link nem frase de quem
+  pediu. O "Baixar meus dados" (workflow 13) passa a levar esse nome. Na confirmação, o nome passa
+  para a conta. É o mínimo para o responsável reconhecer o pedido (DEC-126 dizia que até a confirmação só ficam o e-mail
+  e a data de nascimento; esta decisão acrescenta o primeiro nome, no vínculo).
+- **Confirmar:** a autorização dos dados de saúde é obrigatória e a das fotos, opcional (DEC-091), cada uma com a versão
+  do texto e "por responsável". A confirmação anota a aferição da idade como autodeclaração pendente, até a Q-064.
+  O responsável já confirmado não é trocado por outro convite; o e-mail convidado pode mudar enquanto ninguém confirmou.
+- **O risco da autodeclaração, às claras:** a confirmação só pede o código no e-mail do convite. Um adolescente pode
+  convidar outro e-mail dele mesmo, ou de um amigo, e confirmar sozinho, abrindo a Dani e as fotos. É a Q-064 (tarefa
+  jurídica do Jean): o ECA Digital e a LGPD (art. 14, § 5º) pedem um esforço razoável de verificação, e ela fecha antes
+  do PR 20, que abre o app.
+- **A área só mostra o que a árvore diz** (R, Q-065): o nome, a idade, o estado da conta e, depois de confirmado, os
+  consentimentos e as configurações. Nada da conversa, da comida, do peso nem do que a Dani sabe. Quem fez 18 some da
+  área no mesmo dia, antes da limpeza; aos 18, a conta que esperava recebe o nome do convite.
+- **Um responsável que já entrou** vê um convite novo (de um irmão, por exemplo) depois de entrar de novo pelo código
+  do convite: o vínculo liga ao responsável na entrada.
+- **Falhas:** o convite ou o código que não sai vira `email_nao_saiu` na área do administrador, só com o tipo; o
+  endereço que o Resend recusa no convite volta como `email_invalido` ao adolescente. Na área do responsável, a sessão
+  de um adolescente recebe `so_o_responsavel`. Nenhuma execução fica guardada (o código e o token passam
+  pelo 15).
+- **Testado** no Postgres local, com o Lucas (15 anos), a Ana adulta e a mãe, todos inventados: as funções do 010 e os
+  caminhos do 15, inclusive as falhas do e-mail.
+
+## DEC-136 — As telas reais de Privacidade e dados, Excluir conta e o "Desfazer"
+
+05/12/2026. O PR 9 da entrega 1 (DEC-123), em par com o `toada`: as telas reais de Você (V), Privacidade e dados
+(V10), Retirar a permissão, Excluir conta (V11), Pedido recebido e a tela nova do "Desfazer" (V11a), sobre os
+workflows 12, 13 e 14 (DEC-135).
+
+- **A tela nova V11a, "Desfazer a exclusão":** o link do e-mail do pedido abre uma tela de passo, fora do app, com uma
+  ação só ("Desfazer a exclusão"), 1 toque do e-mail. Só desfaz com o toque, nunca por abrir o link: um programa que
+  abre os links do e-mail sozinho não desfaz nada. O código sai do endereço na hora. Feito: "A conta voltou" e
+  "Entrar". Link usado ou vencido: o aviso e "Entrar". Entra na árvore, no protótipo e na jornada 9 (passo 6).
+- **Você (V), por enquanto:** só o grupo "A conta", com "Privacidade e dados" e "Sair da conta" (o workflow 10). Os
+  outros grupos entram com os PRs deles. As seções de baixo mostram só "Você", e o atalho para a Dani fica de fora;
+  as outras seções e o atalho entram com os PRs delas, antes de o app abrir no PR 20.
+- **Privacidade e dados (V10):** as permissões vêm do workflow 12. O essencial vem primeiro, depois as que valem e
+  depois as retiradas. As que valem têm "Retirar", inclusive a dos dados de saúde (DEC-135); a dos relógios sai pelo
+  "Desconectar" de V9b. A de saúde retirada ganha "Dar de novo", que abre o texto do passo 3 do começo, com a caixa
+  "Concordo" e "Dar a permissão" (+1 toque; o registro só diz que a pessoa leu a versão que ela leu de fato). De 14 a
+  17, só se foi o próprio adolescente que retirou. As outras se dão de novo no lugar em que são usadas. A versão do
+  texto fica num lugar só do app (`T.VERSAO_SAUDE`, no `app.js`). "Baixar meus dados"
+  salva no aparelho o arquivo do workflow 13 (`toada-meus-dados-AAAA-MM-DD.json`).
+- **Excluir conta (V11):** o botão só liga com "EXCLUIR" escrito (maiúsculas ou minúsculas). Feito o pedido, a sessão
+  e o começo guardado saem do aparelho, com a fila do que esperava para subir, e a tela "Pedido recebido" mostra até
+  quando dá para desfazer. Se o e-mail não sai, um aviso acima do botão diz que a conta continua como estava (DEC-135);
+  o erro do campo fica só para a palavra.
+- **Desfazer (V11a) sem o código:** se a página é recarregada depois de um erro, o código já saiu do endereço; a tela
+  pede para abrir de novo o link do e-mail, em vez de dizer que o link venceu.
+- **Baixar meus dados no iPad:** o arquivo sai pelo navegador; no app instalado na Tela de Início do iPad, o
+  comportamento varia. Entra no teste num iPad de verdade (Q-060) antes do PR 20.
+- **Textos:** os da linha e do "Retirar" de cada permissão estão no `voz.md` (6.11), a V11a na 6.2 e os erros novos
+  na 6.5.
+- **O protótipo** ganha as variantes de V10: retirar a saúde, a saúde retirada com "Dar de novo", dar a permissão de
+  novo e a de 14 a 17, retirada pelo responsável.
+- **Testado** no Chromium com as respostas do servidor simuladas, em 390 e 820 px, claro e escuro, com as capturas em
+  `docs/design/capturas/app/voce/`.
+
+## DEC-135 — Privacidade e dados no servidor: consentimentos, meus dados e excluir com "Desfazer"
+
+05/12/2026. O PR 8 da entrega 1 (os workflows 12, 13 e 14 e o `sql/009_privacidade.sql`), pela ordem do plano
+(DEC-123). As telas (V10, V11 e a do "Desfazer") entram no PR 9.
+
+- **Consentimentos (o 12):** a pessoa vê o que vale agora (o último registro de cada tipo) e dá ou retira um, com a
+  versão do texto que leu; cada mudança é um registro novo, e os anteriores ficam. Retirar usa a versão que estava
+  valendo; dar de novo o mesmo, na mesma versão, não grava nada.
+  - **Todos se retiram, inclusive o dos dados de saúde** (arvore.md, V10; regulacao.md: revogar é tão fácil quanto
+    aceitar, LGPD, art. 8, § 5º). Sem ele, nada usa dado de saúde: todo workflow que lê, calcula ou manda à IA dado de
+    saúde (o motor, a Dani, a comida, o treino, a evolução) pergunta antes à `toada.saude_consentida` e, se não vale,
+    para com o motivo `sem_consentimento`, o mesmo que a `salvar_perfil` do 11 já usa. A exceção é a própria pessoa
+    ver, baixar e apagar os seus dados (o `/perfil` do 11 e o 13): é o direito de acesso, e vale sem o consentimento. Os dados guardados ficam até a pessoa apagar ou excluir a conta, e o
+    de saúde se dá de novo na própria V10. As telas que recebem esse motivo entram com os PRs delas.
+  - **A versão do texto** vem do app, como no 11 (hoje, `saude-v1-rascunho`), e aqui só confere o formato. Conferir
+    com uma lista das versões publicadas fica para a revisão jurídica dos textos (Q-006).
+  - A pessoa fica travada durante a mudança: o adolescente e o responsável (o 15) nunca gravam ao mesmo tempo.
+  - **De 14 a 17 (DEC-035):** o adolescente retira qualquer um, mas não dá de novo o que o responsável retirou.
+- **Meus dados (o 13):** um arquivo com tudo o que o Toada guarda da pessoa (a conta, o perfil com o histórico, os
+  consentimentos com o histórico, o vínculo com o responsável e os aparelhos), sem nada que sirva para entrar (nenhum
+  hash de token ou de código). Cada grupo seguinte acrescenta as suas tabelas na `toada.meus_dados`.
+- **Excluir (o 14; jornadas.md, 9; DEC-030):** a palavra "EXCLUIR" confere de novo no servidor. A conta fica bloqueada
+  na hora; o e-mail sai pelo Resend com o "Desfazer", e só então todos os aparelhos saem.
+  - **O "Desfazer"** é um link com um código de uso único (o banco guarda só o SHA-256), que vale até a exclusão
+    acontecer. O código vai depois do `#` do link, e o navegador não manda essa parte ao servidor das páginas. Ele
+    devolve a conta ao estado de antes (de 14 a 17, aguardando o responsável, se era o caso ou se o vínculo acabou
+    durante os 7 dias); a pessoa entra de novo
+    pelo código no e-mail. Um link vencido ou usado diz isso e oferece "Entrar".
+  - **Se o e-mail não sai**, o pedido volta atrás pelo próprio código: sem o e-mail, a pessoa não teria como desfazer.
+    A conta e os aparelhos continuam como estavam, a tela pede para tentar de novo, e a falha `email_nao_saiu` vai
+    para a área do administrador, sem o endereço nem o código. Se nem o desfazer der certo, a falha é
+    `desfazer_nao_saiu` (a conta ficou bloqueada sem o e-mail, e o administrador desfaz à mão), e a pessoa vê o erro
+    de sempre. Se os aparelhos não saírem, a falha é `sessoes_nao_sairam` (o porteiro já recusa a conta bloqueada).
+  - **Um e-mail novo do "Desfazer"**, para quem perdeu o primeiro: a DEC-141 (a Q-189).
+  - A assinatura do Asaas é cancelada junto quando ela existir (PR 27). A limpeza (o 02) apaga tudo depois dos 7 dias,
+    como já fazia; da exclusão fica só o registro do pedido, sem e-mail nem o código.
+- **Textos:** os erros novos e o e-mail do pedido estão no `voz.md` (6.5 e 6.9).
+- **Testado** no Postgres local, com o 001 ao 009 aplicados e pessoas inventadas (a Ana, adulta, e o Lucas, de 15
+  anos, em datas fixas): 43 casos no banco e 28 caminhos dos três workflows, com o Resend simulado (saiu, recusou,
+  caiu a rede) e as falhas do desfazer e das sessões.
+- **A ordem do Merge:** o link do e-mail abre a `app/desfazer.html` do `toada`, que entra no PR 9, logo depois deste.
+
+## DEC-134 — O banco nega o déficit como o app: coração, remédio para emagrecer e IMC baixo
+
+05/12/2026. Pedido do Jean (pelo orquestrador): a regra do coração no banco não fica para a entrega 2. Os números
+DEC-132 e DEC-133 são dos PRs da base do app (#119) e das telas do Começo (#120), que entram depois deste.
+
+- **O que muda:** o `sql/008_restricoes_como_o_app.sql` troca a `toada.restricoes` do `sql/007` (um arquivo aplicado
+  nunca é editado) para dizer o mesmo que o motor do app (`app/motor.js` do `toada`, DEC-133):
+  - **problema no coração** (a triagem 3): sem déficit e sem proteína alta, **mesmo com a liberação médica**. A
+    liberação só tira o modo cuidado; o limite 11 de `necessidades.md` (com `condicoes-especiais.md`) tira o déficit
+    com doença cardíaca de qualquer jeito. Motivo `problema_coracao`;
+  - **remédio para emagrecer**: além do "nada além do que o remédio faz" (`sem_deficit_extra`), o `sem_deficit`, como
+    no app: o Toada não soma déficit ao do remédio;
+  - **IMC abaixo de 18,5**: com a altura do `corpo` e a pesagem mais recente; sem uma das duas, não conta. Motivo
+    `imc_baixo`.
+- **O resto fica igual:** o modo cuidado, a gestação, a doença renal, a insulina, o transtorno alimentar, as calorias à
+  vista, o jejum e o sal. Nenhuma tabela nova e nenhum dado muda; o arquivo pode rodar de novo.
+- **A Q-016 antes do PR 20:** o PR 20 (as telas do Hoje e da conversa) é o que abre o app e não entra sem a Q-016
+  (quem escreve e revisa os textos fixos de segurança) fechada. A questão é do Jean e fica na lista dele
+  (saas-standards#2); o plano (seção 6) e a descrição do PR 20 dizem o mesmo.
+- **No fluxo:** `motor.md`, `entrada.md`, `dados.md` e o item 2.10 de `funcionalidades.md` dizem o mesmo (o remédio
+  para emagrecer: "sem déficit do app", como o protocolo de `condicoes-especiais.md`).
+- **Testado** no Postgres local, com o 001 ao 008 aplicados do zero e o 008 duas vezes, com a Ana (adulta, 12/03/1994)
+  e o Lucas (15 anos, 02/03/2011), inventados, em datas fixas: 12 casos, todos iguais ao `motor.js`; com a função
+  antiga do 007, os 5 casos novos falham.
+
+## DEC-133 — As telas do Começo e a proposta calculada no aparelho
+
+05/12/2026. O PR 7 da entrega 1 (DEC-123), no `toada`, em cima da base do app (DEC-132).
+
+- **As telas:** os passos 2 a 14 de `entrada.md` ficam em `app/comeco/`, um arquivo por passo, como o protótipo
+  aprovado, e seguem fechados até o Hoje (DEC-132). A ordem, quem vê cada passo e os toques são os de `entrada.md`. Cada
+  tela só abre com os passos de antes respondidos, e o "Voltar" vai ao passo anterior que vale para a pessoa. Mudar
+  uma resposta tira o que deixou de valer (o "Antes do déficit" de quem não perde mais gordura, a gestação de quem
+  marcou masculino, a experiência da modalidade desmarcada), como o banco faz (DEC-130).
+- **Tudo no aparelho até o código** (`entrada.md`). Abaixo de 14 anos, nada fica guardado. Depois do código, de 18 anos
+  em diante, as respostas vão **uma vez** ao workflow 11 (`/comeco`) e saem do aparelho. Sem rede ou com o servidor
+  fora, ficam e vão na próxima abertura. Recusadas de vez, saem do aparelho. De 14 a 17, ficam no aparelho até o
+  responsável confirmar (PR 10 e 11).
+- **A proposta (passo 14) é calculada no aparelho** (`app/motor.js`), sem servidor e sem IA, pelos protocolos em
+  rascunho do `conhecimento/` (`necessidades`, `hidratacao-sodio`, `adolescentes`, `condicoes-especiais`,
+  `divisoes-por-dias`, `corrida`, `bike`, `concorrente`). Os números do protótipo eram ilustrativos; valem os dos
+  protocolos:
+  - a Ana: gasto ~1.715 kcal, calorias 1.429 (o piso), proteína 140 g e água 2,4 L;
+  - o Lucas: proteína 70 g (1,2 g/kg) e água 2,5 L (o começo da faixa masculina), em vez dos 90 g e 2,1 L do protótipo.
+  A musculação mostra a divisão (corpo inteiro, superior, inferior) sem os minutos, que a Dani pergunta nos próximos
+  dias. A corrida e a bike mostram o treino mais longo da semana pelo começo da faixa, + 10% (+ 5% de 14 a 17), com a
+  musculação de antes dele com a perna leve. A corrida mais longa nunca passa de 21,1 km, e de 14 a 17, de 10 km (a
+  distância máxima de prova da faixa, `treino/adolescentes.md`).
+  Nunca há:
+  - déficit de 14 a 17, na gestação, com doença renal, problema no coração (a triagem 3, mesmo com a liberação: o
+    limite 11 de `necessidades.md` tira o déficit com doença cardíaca), insulina, transtorno alimentar, remédio para
+    emagrecer ou IMC abaixo de 18,5;
+  - calorias à vista de 14 a 17, na gestação ou com transtorno alimentar;
+  - proteína nem água com doença renal;
+  - proposta no modo cuidado.
+- **Os pontos que o protótipo não dizia:**
+  1. **Gestação:** marcada no passo 12, pergunta qual das três vale (grávida, amamentando ou pós-parto), porque o banco
+     guarda a fase (1 toque a mais).
+  2. **Só a gestação:** a tela do cuidado mostra o texto 7.6 do `voz.md`, com "Entendi" no lugar de "Ainda não".
+  3. **Passo 13:** pergunta sem resposta vale "não".
+  4. **"Mudar um número":** mostra as respostas que mudam os números (altura e peso, objetivo, dias e rotina), para
+     corrigir. Mudar a meta direto vem com as metas do Hoje.
+  5. **"Prefiro não dizer" no passo 13:** a proposta lembra que o déficit não serve se uma das situações valer.
+  6. **O consentimento do passo 3** vai com a versão `saude-v1-rascunho`. O texto completo vem com a revisão jurídica
+     (tarefa do Jean); ela troca a versão. De 14 a 17, por enquanto, é o texto de adulto mais o aviso do responsável:
+     o texto escrito para a idade (`entrada.md`) também sai da revisão jurídica.
+  7. **O texto 7.7:** "antes do treino e depois dele", porque "antes e depois" é palavra proibida no app (`voz.md`, 1).
+  8. **A fala do passo 14 de 14 a 17:** "força, movimento e energia para o dia", porque nem todo adolescente corre.
+  9. **Os textos das metas do passo 14** entram no `voz.md` (o passo 14). O do transtorno alimentar deixa de citar
+     "Metas do dia" (o Hoje ainda não existe): "Você pode pedir para ver quando quiser."
+  10. **Escolher já avança** com um toque, com Espaço ou com Enter. As setas do teclado só marcam (WCAG 3.2.2). Tocar
+      na opção já marcada também avança, para quem voltou do "Mudar um número" não ficar preso.
+  11. **O "Voltar" do e-mail** leva ao último passo do Começo que valeu para a pessoa: a proposta, ou o cuidado no modo
+      cuidado.
+  12. **Quem para no meio** não deixa as respostas no aparelho para sempre: sem mexer no Começo por 7 dias, elas
+      saem. As que esperam para subir, depois de entrar, ficam.
+- **Os textos fixos de segurança** (7.2, 7.4, 7.6, 7.7, 7.8, 7.9) entram como estão no `voz.md`, sem a marca de rascunho na
+  tela. A Q-016 (quem revisa esses textos) precisa fechar antes de o app abrir no PR 20.
+- **No banco, o mesmo:** a `toada.restricoes` do `sql/008` (DEC-134) diz o mesmo que o `motor.js`: o problema no
+  coração (mesmo com a liberação), o remédio para emagrecer e o IMC abaixo de 18,5 tiram o déficit.
+
+## DEC-132 — A base do app real: a pasta `app/`, a sessão, a fila e o service worker
+
+05/12/2026. O PR 5 da entrega 1 (DEC-123), no `toada`.
+
+- **A pasta:** o app real fica em `app/` no `toada`, servido em `https://blushingmoonlight.github.io/toada/app/`, ao
+  lado do protótipo (`prototipo/`, que continua como está). Todo caminho é relativo (DEC-103): o manifesto com
+  `start_url` e `scope` em `./`, o service worker registrado pelo caminho do `app.js` (vale também para as telas de
+  `app/comeco/`).
+- **Fechado até o Hoje:** enquanto o Hoje real não existe (PR 20), as telas de `app/` levam `noindex` e nada no site
+  aponta para elas. Quando o Hoje entrar, a raiz do site passa a abrir o app direto no começo (DEC-023) e o `noindex`
+  sai, no mesmo PR.
+- **A sessão:** o token que o workflow 10 devolve fica só no aparelho e vai no cabeçalho `Authorization`. Quando o
+  porteiro recusa (401), o token sai do aparelho e o app volta ao e-mail com "Sessão acabou" (`voz.md`, 6.5).
+- **As respostas do começo** ficam no aparelho até a conta existir (`entrada.md`: "Até aqui, nada saiu do seu
+  aparelho"). No código, sobem só a data de nascimento e o nome (o nome só de 18 anos em diante; de 14 a 17, quando o
+  responsável confirmar, DEC-126), e só para quem chegou ao e-mail pelo passo 14 (uma marca na aba). Quem entra por
+  "Já tenho conta" não leva respostas que estejam no aparelho, e elas saem dele depois de entrar: num aparelho
+  dividido, a conta nunca nasce com a idade nem o nome de outra pessoa. O resto sobe pelo workflow 11.
+- **O Voltar** existe no e-mail e no código (`voz.md`, 6.4): no e-mail, leva à proposta (passo 14) para quem veio do
+  Começo e à abertura para quem veio de "Já tenho conta".
+- **A fila sem internet:** o que a pessoa registrar sem conexão fica no aparelho e sobe na ordem, um por vez, quando a
+  conexão volta. Cada registro tem **dono** (o e-mail da sessão em que foi feito) e só sobe na sessão desse dono: num
+  aparelho dividido, nada sobe com o token de outra pessoa, e nada some. Cada registro leva um `id_local`, o mesmo em
+  toda tentativa, e os webhooks de registro (a partir do PR 21) gravam uma vez só por `id_local`. Sai da fila só quando
+  subiu ou quando o servidor recusou o dado (400, ou 409 de já gravado); sem rede, sessão recusada, servidor fora,
+  workflow desligado (404) ou conta aguardando o responsável (403), fica e tenta depois.
+- **O service worker:** guarda as telas, os scripts, o estilo, as fontes e os ícones para o app abrir sem internet.
+  Tudo vem primeiro da rede, menos as fontes e os ícones: a tela nova nunca abre com um script velho nem com o
+  endereço antigo da API. A API nunca passa por ele. O Web Push entra no PR 25.
+- **Os textos** de cada resposta do workflow 10 são os de `voz.md`, 6.5. Nenhum dado de saúde vai para o endereço da
+  página nem para o console.
+- **A conferência:** o `verificar_design.mjs` confere também as telas de `app/`.
+
+## DEC-131 — Na gestação, o treino só com a liberação de quem acompanha
+
+05/12/2026. Pedido do Jean (pelo orquestrador): a gestação segue os limites de `regulacao.md`. Muda o
+`entrada.md` ("Quando a triagem pede cuidado"), que só indicava falar com quem acompanha a gestação.
+
+- **A regra:** grávida, amamentando ou no pós-parto, a Dani pergunta se a pessoa já tem a liberação de quem acompanha a
+  gestação, como na triagem marcada (passo 14). "Já tenho liberação" segue; "Ainda não" leva ao modo cuidado (sem
+  números de déficit, cargas nem intensidade) até a liberação. Fica a resposta em `liberacao_medica`.
+- **O resto não muda:** nunca déficit nem meta de perda, sem meta de calorias fora do Modo profissional (DEC-054),
+  sem sal e sem proteína alta (`motor.md`), e a indicação do obstetra e do nutricionista.
+- **No banco:** a `toada.restricoes` (DEC-130) põe a gestação sem liberação no modo cuidado.
+
+## DEC-130 — O SQL do começo (corpo, saúde e objetivos) vem para o PR 6
+
+05/12/2026. Aprovado pelo Jean (pelo orquestrador). Muda só a **ordem** do plano da entrega 1 (DEC-123): o escopo e o
+que se grava continuam os de `dados.md` e `entrada.md`.
+
+- **Por quê:** o workflow 11 (o começo, PR 6) grava o corpo, a saúde e os objetivos, que estavam no SQL do PR 17. Sem
+  as tabelas, o 11 não tem onde gravar. Agora o `sql/007_corpo_saude_objetivos.sql` entra no PR 6 com o 11; o do
+  administrador passa a ser o `008` (virou o `009`, DEC-134).
+- **O que entra no 007:** a `corpo` (o `sexo_calculo` e a altura), a `pesagens`, a `saude` (a triagem, a gestação e o
+  "Antes do déficit"), a `objetivos`, a `experiencias` (por modalidade, DEC-061) e a coluna `rotina_trabalho` da
+  `pessoas`. Do dicionário: a `triagem_seguranca` são as 9 colunas da triagem; da `condicoes_saude`, o começo pergunta
+  só a doença renal e o diabetes com insulina, e da `medicamentos_relevantes`, só o remédio para emagrecer; o resto das
+  duas listas entra com o "Antes do uso" e com Você › Saúde e segurança. **Fica para o PR 17:** as medidas, a
+  bioimpedância, os testes, as lesões, os alertas, a `metas_dia` e a `historico_metas`, com o workflow 34.
+- **Dado sensível (LGPD, art. 11):** um comentário em cada coluna diz para que ela serve; nada grava antes do
+  consentimento de saúde (com a versão do texto) e, de 14 a 17, nada grava antes de o responsável confirmar
+  (DEC-035). A pessoa vê (`toada.ver_perfil`), corrige (`toada.salvar_perfil` com a origem `correcao`) e apaga
+  (`toada.apagar_perfil`: a saúde, as pesagens, o corpo, os objetivos ou tudo, sem fechar a conta). A gravação é tudo
+  ou nada. Tudo apaga em cascata com a conta. As execuções do 11 não ficam guardadas, nem as que falham.
+- **De 14 a 17 anos, no banco (DEC-012, `regulacao.md`):** os gatilhos recusam "perder gordura", o peso-alvo, o ritmo
+  de perda e o "Antes do déficit" (`toada.exigir_adulto`), mesmo vindo de outro caminho; foto do corpo não tem lugar
+  nesse SQL. A `toada.restricoes` diz o que o motor nunca propõe: de 14 a 17, nunca déficit nem calorias à vista; na
+  gestação, também; com doença renal, sem meta de proteína e de água; com insulina ou transtorno alimentar, sem
+  déficit; com remédio para emagrecer, sem déficit extra; triagem sem resposta, ou marcada sem liberação médica, é o
+  modo cuidado; a gestação sem a liberação de quem acompanha também (DEC-131). Gestação com o sexo masculino é
+  recusada, e o sexo que vira masculino tira a gestação.
+- **O histórico:** o `dados.md` guarda o histórico do que "Muda" (o objetivo, as modalidades, os dias, a experiência,
+  a rotina, o corpo, a triagem, a gestação e o "Antes do déficit"). Cada mudança de verdade guarda a linha como era na
+  `historico_perfil`, com a origem (`comeco`, `correcao` ou `sistema`); a pessoa vê o histórico e ele sai junto com a
+  parte que ela apagar. As pesagens já são o histórico do peso.
+- **O que mais o motor nunca propõe:** sem sal enquanto a `condicoes_saude` inteira não for respondida (ela vem com o
+  "Antes do uso"), e nunca de 14 a 17, na gestação, com pressão sem controle, rins, coração ou insulina; sem proteína
+  alta na gestação, nos rins e com insulina; sem jejum com insulina (`motor.md`). A data de nascimento corrigida para
+  menos de 18 tira o que só existe para adultos (perder gordura vira saúde).
+- **Testado** no Postgres local só com pessoas inventadas (a Ana, adulta, e um adolescente de 15 anos), sem arquivo de
+  teste no repositório.
 
 ## DEC-129 — O limite por IP do pedido de código, no próprio Toada
 
@@ -89,7 +486,7 @@ nele. O número DEC-126 é o do PR do workflow 10 (#112).
 - **Conta nova e "Já tenho conta":** a conta nasce quando o código confere no fim do começo, com a data de nascimento;
   abaixo de 14 nada é guardado, nem os códigos do e-mail (DEC-012). De 14 a 17 a conta nasce esperando o responsável
   (DEC-035), só com o e-mail e a data de nascimento (de onde sai a faixa e o dia dos 18); o nome sobe quando ele
-  confirma (`entrada.md`). Quem já tem conta entra só com o e-mail e o código; o e-mail sem conta recebe "Não achamos
+  confirma (`entrada.md`; o primeiro nome do convite fica no vínculo até lá, DEC-137). Quem já tem conta entra só com o e-mail e o código; o e-mail sem conta recebe "Não achamos
   uma conta com esse e-mail." O código é conferido antes de dizer se a conta existe (assim ninguém descobre quem tem
   conta sem o código), então quem toca em "Começar" depois pede outro. Quem faz o começo com um e-mail que já tem
   conta entra na conta antiga (`nova: false`), e o app diz isso antes de seguir.
@@ -450,7 +847,9 @@ do Toada passa a ser feito no próprio HTML do protótipo, sem ferramenta de for
 
 - Os e-mails com o código de entrada (workflow 10) saem do domínio **duartecavalheiro.com**, que o Jean já tem
   verificado no **Resend**, até o Toada ter domínio próprio (Q-183, DEC-103).
-- A chave do Resend vem pelo orquestrador quando o fluxo da conta (entrega 1, item 2) for construído.
+- A chave do Resend vem pelo orquestrador quando o fluxo da conta (entrega 1, item 2) for construído. **Mudou em
+  05/12/2026** (o Jean, pelo orquestrador): o Jean cria a chave sozinho no Resend e a grava direto no n8n, na credencial
+  "Resend (Toada)"; ela não passa pelo orquestrador nem por chat.
 
 **As consequências (acrescentadas neste registro, não ditas pelo Jean):**
 

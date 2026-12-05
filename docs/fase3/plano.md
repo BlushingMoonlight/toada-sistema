@@ -81,8 +81,8 @@ anterior e de o Jean testar num iPhone e num iPad de verdade (Q-060).
 
 ### As telas reais
 
-- **Onde:** no `toada`, numa pasta nova do app (o nome sai no primeiro PR de tela), servida pelo GitHub Pages em
-  `https://blushingmoonlight.github.io/toada/`, sem domínio próprio por enquanto (DEC-015, DEC-103). O protótipo
+- **Onde:** no `toada`, na pasta `app/` (DEC-132), servida pelo GitHub Pages em
+  `https://blushingmoonlight.github.io/toada/app/`, sem domínio próprio por enquanto (DEC-015, DEC-103). O protótipo
   continua em `prototipo/`, com `noindex`.
 - **Como:** cada tela real nasce da tela **aprovada na prancheta** (`docs/design/pranchetas.md`), com o mesmo `data-tela`
   do protótipo, os mesmos tokens e os mesmos componentes; o HTML do protótipo serve de base só no que a prancheta não
@@ -105,21 +105,21 @@ telas reais) depois. É o contrário da Fase 2, em que o `toada` entrava primeir
 que precisa estar no ar antes dela.
 
 Os SQL seguem o próximo número livre, na ordem em que entram (a coluna "SQL" da tabela de "As entregas" é a lista dos
-assuntos, não dos números): `003_base_tecnica`, `004_conta`, `005_entrar` (DEC-126), `006_limite_ip` (DEC-129), o do administrador, e depois o corpo e a saúde, os objetivos e as
+assuntos, não dos números): `003_base_tecnica`, `004_conta`, `005_entrar` (DEC-126), `006_limite_ip` (DEC-129), `007_corpo_saude_objetivos` (a parte que o começo grava, no PR 6, DEC-130), `008_restricoes_como_o_app` (a `restricoes` igual ao motor do app, DEC-134; entrou logo depois do PR 6, antes do 5 e do 7), `009_privacidade` (os consentimentos, os meus dados e a exclusão, no PR 8, DEC-135), `010_responsavel` (o convite, a entrada e a confirmação do responsável, no PR 10, DEC-137), o da segunda metade do responsável e o do administrador (com os próximos números livres), e depois o resto do corpo e da saúde e as
 metas, a comida e a água, o personal, os avisos e a assinatura. O catálogo `exercicios` entra no `003_base_tecnica`
 (vem de `conhecimento/`, como os protocolos), e a `amostras_plano` entra com o 78, no SQL do PR 16.
 
 | Grupo | PRs | O que entra |
 | --- | --- | --- |
 | **1. O sistema** (item 1) | 1 e 2 | 1: a auditoria das tarefas do Jean e este plano. 2: o workflow 04 e o `003_base_tecnica` (`protocolos`, `trechos_protocolo`, `exercicios`), com a publicação de `conhecimento/` no Merge |
-| **2. A conta** (item 2) | 3 a 11 | 3: o `004_conta` (as tabelas da conta, o porteiro de verdade e a limpeza das sessões e dos códigos). 4 e 5: o 10 (entrar pelo código no e-mail) e a base do app real (o manifesto, o service worker, a sessão, a fila sem internet) com as telas da entrada. 6 e 7: o 11 (o começo) e as telas do Começo. 8 e 9: o 12, o 13 e o 14 (consentimentos, meus dados, excluir) e as telas de privacidade de Você. 10 e 11: o 15 (o responsável) e as telas do responsável |
+| **2. A conta** (item 2) | 3 a 11 | 3: o `004_conta` (as tabelas da conta, o porteiro de verdade e a limpeza das sessões e dos códigos). 4 e 5: o 10 (entrar pelo código no e-mail) e a base do app real (o manifesto, o service worker, a sessão, a fila sem internet) com as telas da entrada. 6 e 7: o `007_corpo_saude_objetivos` (o corpo, a saúde e os objetivos que o começo grava, com o modo de 14 a 17 anos, DEC-130) e o 11 (o começo), e as telas do Começo. 8 e 9: o 12, o 13 e o 14 (consentimentos, meus dados, excluir) e as telas de privacidade de Você. 10 e 11: o `010_responsavel` e a primeira metade do 15 (o convite, a entrada do responsável, a área e a confirmação; aos 18, a limpeza encerra o vínculo) e as telas deles (o passo 17, V12, a entrada e a confirmação, R e R2). 11a e 11b: a segunda metade do 15 (as permissões, os avisos, o tempo de uso, encerrar e excluir pelo responsável) e as telas de R3 a R5; o par foi dividido em dois (DEC-137). O fluxo deles está na árvore (DEC-139, decidido pela DEC-140), com o e-mail novo do "Desfazer" (DEC-141); o 11a só começa com a Q-196 e a Q-197 respondidas |
 | **3. O administrador** (item 3) | 12 a 16 | 12 e 13: o SQL do administrador e o 75 (a entrada do administrador) e as telas da entrada. 14 e 15: o 76 e o 77 (as telas, as ações e o custo de IA) e as telas do administrador. 16: o 78 (os protocolos e os cenários) e a Action "Rodar os cenários" |
-| **4. O personal e a comida** (item 4) | 17 a 24 | 17 e 18: o SQL do corpo e da saúde e o dos objetivos e das metas, com o 34 (metas e "Por que este número") e as telas das metas. 19 e 20: o SQL do personal, com o 21 (segurança), o 24 (base), o 20 (conversa), o 22 (propostas) e o 23 (Hoje), e as telas do Hoje e da conversa. 21 e 22: o SQL da comida e da água, com o 30 a 33, e as telas de registrar. 23 e 24: o 35 e o 36 (ideias e nutrientes) e as telas deles |
+| **4. O personal e a comida** (item 4) | 17 a 24 | 17 e 18: o resto do SQL do corpo e da saúde (as medidas, a bioimpedância, os testes, as lesões e os alertas) e o das metas (`metas_dia` e `historico_metas`; o corpo, a saúde do começo e os objetivos já entraram no PR 6, DEC-130), com o 34 (metas e "Por que este número") e as telas das metas. 19 e 20: o SQL do personal, com o 21 (segurança), o 24 (base), o 20 (conversa), o 22 (propostas) e o 23 (Hoje), e as telas do Hoje e da conversa (o 20 abre o app e não entra sem a Q-016 fechada). 21 e 22: o SQL da comida e da água, com o 30 a 33, e as telas de registrar. 23 e 24: o 35 e o 36 (ideias e nutrientes) e as telas deles |
 | **5. Os avisos e a assinatura** (item 5) | 25 a 28 | 25 e 26: o SQL dos avisos, com o 50 a 52, e as telas dos avisos com a inscrição no aparelho (o service worker e o Web Push). 27 e 28: o SQL da assinatura, com o 70 e o 71 (o Asaas em teste), e as telas da assinatura |
 
 **O que o Jean faz à mão para a entrega 1** (o detalhe; a lista é a saas-standards#2): o fuso do n8n (passo 2.8),
-antes do primeiro workflow com horário novo; a credencial do Resend no n8n, antes do PR 4 (a chave vem pelo
-orquestrador, passo 5); a conta da OpenAI, antes do grupo 4; as chaves VAPID do Web Push no n8n, antes do PR 25; o
+antes do primeiro workflow com horário novo; a credencial do Resend no n8n, antes do PR 4 (feita em 05/12/2026: o
+Jean criou a chave sozinho, no Resend e no n8n, passo 5); a conta da OpenAI, antes do grupo 4; as chaves VAPID do Web Push no n8n, antes do PR 25; o
 Asaas em teste, antes do PR 27; e o teste no iPhone e no iPad no fim da entrega (Q-060). Os protocolos só valem depois do CRN e do CREF (Q-155): até lá, entram no banco em
 rascunho, e o motor e a Dani usam as fórmulas de `motor.md` e as regras fixas.
 
@@ -267,8 +267,9 @@ O detalhe; a lista é a saas-standards#2.
   ANPD (tarefa jurídica).
 - **Asaas:** a conta do Toada, primeiro em teste. A produção só depois do teste de ponta a ponta da assinatura.
 - **E-mail de envio (DEC-111):** o Resend, com o domínio **duartecavalheiro.com**, que o Jean já tem verificado, até o
-  Toada ter domínio próprio (DEC-103). O orquestrador cria a chave e passa ao Jean o caminho para pôr no n8n como a
-  credencial "Resend (Toada)", sem o valor no chat, antes do PR 4 da entrega 1 (o workflow 10).
+  Toada ter domínio próprio (DEC-103). O Jean criou a chave sozinho no Resend ("Toada n8n (envio)", só envio) e a
+  gravou direto no n8n como a credencial "Resend (Toada)" em 05/12/2026, antes do PR 4 da entrega 1 (o workflow 10); ela
+  não passou pelo orquestrador nem por chat. O workflow a cita pelo nome.
 - **Polar** (antes da entrega 3) e **Zepp** (na entrega 6): as tarefas de `questoes-abertas.md`.
 
 ### 6. Antes do primeiro usuário de verdade
@@ -283,6 +284,9 @@ O detalhe; a lista é a saas-standards#2.
    com um advogado (DEC-110); o Resend na Política de Privacidade e, se for o caso, nas cláusulas-padrão (DEC-111);
    a aferição de idade (Q-064), o que o responsável vê (Q-065), o encarregado de dados (Q-013), os textos fixos de
    segurança (Q-016) e a licença do n8n para os tokens dos relógios (Q-173, antes da entrega 3).
+4. **A Q-016 fechada antes do PR 20.** O PR 20 (as telas do Hoje e da conversa) é o que abre o app: ele não entra
+   sem a Q-016 (quem escreve e revisa os textos fixos de segurança e a lista de palavras de risco) fechada. A questão é
+   do Jean e fica na lista dele (saas-standards#2); a descrição do PR 20 repete esta trava.
 
 ## Questões abertas para o Jean
 

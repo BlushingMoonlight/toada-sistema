@@ -42,7 +42,7 @@ novos e só aparecem em certos casos.
 | 11 (10) | Fora do treino, o dia é: mais sentado, mais em pé, trabalho braçal | Escolhe um | `rotina_trabalho` | 1 |
 | 12 (11, muda) | **Triagem:** a lista própria do Toada (DEC-061; ver "A triagem própria" abaixo). Se `sexo_calculo` for feminino ou "prefiro não dizer", também: grávida, amamentando ou no pós-parto | "Nenhuma destas" ou marca as que valem e "Continuar" | `triagem_seguranca`, `gestacao` | 1 (nenhuma) ou 3 |
 | 13 (novo) | **Antes do déficit** (DEC-061, Q-096 e Q-097), **só para quem escolheu "perder gordura"** no passo 5: três perguntas sim ou não, cada uma com "Prefiro não dizer" (ver "Antes do déficit" abaixo) | "Nenhuma destas" ou responde as três e "Continuar" | `condicoes_saude`, `medicamentos_relevantes`, `historico_ta` | 1 (nenhuma) ou 4 (0 sem "perder gordura") |
-| 14 (12) | A proposta inicial, **calculada no próprio aparelho**: quanto a pessoa gasta por dia (estimado, e de onde veio), as metas do dia (calorias, proteína, água), a primeira semana de treino (um modelo pronto, escolhido pelas modalidades, pela experiência em cada uma, pelo maior treino recente, pelo local e pelos dias, sem IA) e o que a Dani vai perguntar nos próximos dias | "Gostei, vamos" (ou mudar qualquer número) | metas e plano inicial (ver [motor.md](motor.md)) | 1 |
+| 14 (12) | A proposta inicial, **calculada no próprio aparelho**: quanto a pessoa gasta por dia (estimado, e de onde veio), as metas do dia (calorias, proteína, água), a primeira semana de treino (um modelo pronto, escolhido pelas modalidades, pela experiência em cada uma, pelo maior treino recente, pelo local e pelos dias, sem IA) e o que a Dani vai perguntar nos próximos dias | "Gostei, vamos" (ou "Mudar um número": mostra as respostas que mudam os números, para corrigir; DEC-133) | metas e plano inicial (ver [motor.md](motor.md)) | 1 |
 | 15 (13) | Para guardar: o e-mail (ou, na entrega 5, "Entrar com Apple" ou "Entrar com Google", que trocam os passos 15 e 16 por 1 toque, DEC-027) | Escreve, "Mandar código" | `email` | 2 |
 | 16 (14) | O código de 6 dígitos que chegou no e-mail. A conta é criada e **começa o teste grátis de 7 dias**, tudo liberado ([assinatura.md](assinatura.md); de 14 a 17 anos, o teste começa quando o responsável confirma) | Escreve (avança sozinho no 6º dígito) | sessão | 1 |
 | 17 (15) | Só de 14 a 17 anos (DEC-035): o e-mail do responsável legal, com o motivo (a lei pede o vínculo) | Escreve, "Mandar convite" | `responsavel` | 2 |
@@ -113,6 +113,7 @@ As situações, nesta ordem:
 8. **(novo, DEC-061)** Remédio para doença crônica.
 9. **(novo, DEC-068)** Doença renal (para a meta de proteína e de água do passo 14).
 10. Só se `sexo_calculo` for feminino ou "prefiro não dizer": grávida, amamentando ou no pós-parto (`gestacao`).
+    Marcada, pergunta qual das três vale agora, com 1 toque a mais (DEC-133).
 
 "Nenhuma destas" segue para o passo 13 (se o objetivo for "perder gordura") ou para o 14.
 
@@ -125,8 +126,10 @@ As situações, nesta ordem:
   alguns dias. Os dois itens novos (outra doença crônica, remédio para doença crônica) seguem o mesmo caminho.
 - **Grávida, amamentando ou no pós-parto**: nunca há meta de perder peso. Com o Modo profissional desligado, **não há
   meta de calorias** (DEC-054): a Dani oferece acompanhar e registrar, mostra os grupos de alimentos (DEC-064) e indica
-  o nutricionista e quem acompanha a gestação antes de mudar o treino. Com o Modo profissional ligado e o protocolo
-  aprovado, o acréscimo de energia sai por regra fixa (entrega 4).
+  o nutricionista e quem acompanha a gestação. O treino segue a regra da triagem (DEC-131, [regulacao.md](../pesquisa/regulacao.md),
+  6.5): a Dani pergunta se a pessoa já tem a liberação de quem acompanha a gestação; "Já tenho liberação" segue, e
+  "Ainda não" leva ao modo cuidado, até a liberação. Com o Modo profissional ligado e o protocolo aprovado, o acréscimo
+  de energia sai por regra fixa (entrega 4).
 - **Dor no peito ou desmaio agora**: a resposta é parar e procurar atendimento (SAMU 192). Ver [ia.md](ia.md).
 
 ### Antes do déficit (passo 13, DEC-061)
@@ -144,14 +147,14 @@ cada uma com "Prefiro não dizer":
 | Resposta "sim" | Grava | O que muda na proposta (passo 14) | Mensagem e indicação |
 | --- | --- | --- | --- |
 | Diabetes com insulina | `condicoes_saude` | **Sem déficit** (limite fixo 11 de [ciencia.md](../pesquisa/ciencia.md), DEC-022): as metas ficam no gasto estimado. (A doença renal saiu desta pergunta e virou item da triagem, DEC-068: sem déficit, sem meta de proteína e sem meta de água) | Texto fixo (rascunho em [voz.md](../design/voz.md), seção 7.7). Indica o médico |
-| Remédio para emagrecer | `medicamentos_relevantes` | Segue com meta, **sem déficit extra** além do que o remédio já faz (DEC-022, DEC-062, Q-107); a Dani fala de força e proteína | Texto fixo (voz.md, seção 7.9). Indica o médico que receitou |
+| Remédio para emagrecer | `medicamentos_relevantes` | Segue com meta, **sem déficit do app** por cima do que o remédio já faz (DEC-022, DEC-062, DEC-134, Q-107); a Dani fala de força e proteína | Texto fixo (voz.md, seção 7.9). Indica o médico que receitou |
 | Já teve ou trata transtorno alimentar | `historico_ta` | **Sem déficit** (limite fixo 11 de ciencia.md) e **sem calorias à vista por padrão**: a pessoa vê proteína, refeições feitas e água, e pode pedir para ver (DEC-068) | Texto fixo (voz.md, seção 7.4, em versão para quem conta o histórico; rascunho para o Jean). Indica psicólogo, médico ou nutricionista |
 
 Em todos os casos de "sim", a mensagem fixa aparece no lugar do número de déficit, com a indicação, e a Dani registra
 quando a pessoa disser que falou com o profissional. Os limites fixos continuam por cima (DEC-051): diabetes com
 insulina, doença renal e transtorno alimentar estão no bloqueio geral de déficit (limite 11), que nem a conversa com o
-profissional nem um protocolo tiram; com remédio para emagrecer, o déficit extra fica fora enquanto a pessoa usar o
-remédio. A pessoa vê, corrige e apaga as respostas em Você › Saúde e segurança (V6).
+profissional nem um protocolo tiram; com remédio para emagrecer, o déficit do app fica fora enquanto a pessoa usar o
+remédio (DEC-134). A pessoa vê, corrige e apaga as respostas em Você › Saúde e segurança (V6).
 
 **"Prefiro não dizer"** numa das perguntas: a proposta segue com o ritmo padrão ("devagar"), a Dani não pergunta de
 novo, e a mensagem lembra que, se uma das situações valer, o déficit não serve e o profissional deve ser procurado
@@ -180,8 +183,8 @@ O começo é o mesmo, com estas diferenças:
   conferência da idade; o método para adultos com sinais de ser mais novos é a tarefa Q-064 (tarefa jurídica do Jean,
   DEC-036).
 - **Até o responsável confirmar ("aguardando o responsável"):** a conta existe, mas só com o e-mail, a data de nascimento (de
-  onde sai a faixa etária e o dia dos 18) e o e-mail do responsável no servidor; o nome sobe quando ele confirma
-  (DEC-126). O app funciona com o que é calculado no aparelho (metas, modelo de treino,
+  onde sai a faixa etária e o dia dos 18) e, no vínculo, o e-mail do responsável e o primeiro nome escrito no convite
+  (para o responsável saber de quem é o pedido); o nome passa para a conta quando ele confirma (DEC-126, DEC-137). O app funciona com o que é calculado no aparelho (metas, modelo de treino,
   registros guardados no aparelho); a conversa com a IA, as fotos e os avisos ficam fechados. Quando ele confirma, os
   registros sobem e tudo abre, já com a configuração mais protetiva. Sem confirmação em 7 dias, o app lembra o
   adolescente uma vez e oferece reenviar o convite; os registros continuam só no aparelho.

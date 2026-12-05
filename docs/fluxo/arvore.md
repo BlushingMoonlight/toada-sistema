@@ -103,6 +103,7 @@ flowchart TD
     V9 --> V9b["Um relógio conectado"]
     V --> V10["Privacidade e dados"]
     V10 --> V11["Excluir conta"]
+    V11 -.->|"o e-mail do pedido"| V11a["Desfazer a exclusão<br/>(pelo e-mail)"]
     V --> V12["Responsável<br/>(14 a 17 anos)"]
     V --> V13["Assinatura"]
     V --> V14["Aparência"]
@@ -111,7 +112,7 @@ flowchart TD
     R1["O convite do responsável<br/>(e-mail, código e confirmar o vínculo)"] --> R
     R["Área do responsável<br/>(outra conta)"]
     R --> R2["Adolescente vinculado"]
-    R2 --> R3["Configurações e consentimentos"]
+    R2 --> R3["Permissões e limites"]
     R2 --> R4["Avisos e tempo de uso"]
     R2 --> R5["Encerrar o vínculo ou excluir a conta"]
     R2 --> R6["Assinatura (o responsável paga)"]
@@ -573,8 +574,9 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 | Conectar um relógio (V9a), tela de passo | "Autorizo e conectar a Polar" | o consentimento (DEC-086): todos os dados que entram, para quê, a fonte e a OpenAI como destino; "Agora não". O botão leva à conta da Polar (fora do Toada: entrar e aceitar) e volta a V9 com "Polar conectada". De 14 a 17, o adolescente conecta sozinho (DEC-083) | 3 (+ os toques no site da Polar) |
 | Um relógio conectado (V9b) | nenhuma (é leitura) | o que chega e desde quando, a versão do consentimento, a última sincronização; no fim e separado, "Desconectar", com a escolha entre manter ou apagar os dados que vieram dele (DEC-086) | 3 (desconectar: 5; 6 para apagar os dados, com a confirmação de nível 2) |
 | Aparência (V14) | "Salvar" (salva ao escolher) | o tema: "Como o aparelho" (padrão), "Claro" ou "Escuro" (DEC-044) | 2 |
-| Privacidade e dados (V10) | "Baixar meus dados" | os `consentimentos` (e retirar cada um, inclusive o dos exames), o que é guardado e onde; no fim e separado, "Excluir conta" | 2 |
+| Privacidade e dados (V10) | "Baixar meus dados" | os `consentimentos` (e retirar cada um, inclusive o dos exames e o dos dados de saúde; o de saúde retirado se dá de novo ali mesmo, depois de ler o texto do passo 3, +1 toque, e, de 14 a 17, só se o próprio adolescente retirou, DEC-135, DEC-136), o que é guardado e onde; no fim e separado, "Excluir conta" | 2 |
 | Excluir conta (V11) | "Excluir conta e dados" | o que será apagado, quando, e o que não dá para desfazer; confirmação escrevendo uma palavra | 3 |
+| Desfazer a exclusão (V11a), tela de passo, fora do app: abre pelo link do e-mail do pedido (DEC-136) | "Desfazer a exclusão" | que a conta volta como estava e que a pessoa entra de novo pelo código no e-mail; feito, "A conta voltou" e "Entrar"; link usado ou vencido, o aviso e "Entrar". Só desfaz com o toque, nunca só por abrir o link. Quem perdeu o e-mail: na entrada, depois do código, a conta sendo excluída mostra "Mandar o e-mail de novo", e o código novo troca o anterior (DEC-141); na exclusão pedida pelo responsável, para quem vai é a Q-197 | 1 (do e-mail) |
 | Assinatura (V13) | "Assinar" (no teste ou pausada); "Trocar de plano" (ativa) | o estado, o plano, quem paga, o próximo pagamento, a forma, os pagamentos com recibo, "Trocar a forma de pagamento" e, no fim e separado, "Cancelar assinatura". De 14 a 17, só o estado e quem paga, com "Avisar o responsável" quando o teste estiver acabando ou um pagamento atrasar ([assinatura.md](assinatura.md)) | 2 |
 | Responsável (V12), só de 14 a 17 | "Reenviar convite" (enquanto não confirmado) | quem é o responsável, o estado do vínculo, o que ele vê e controla (inclusive, na entrega 4, que ele pode enviar exames, R7), e "Compartilhar com o responsável" para o que o adolescente quiser mostrar (a proposta de [dados.md](dados.md), `responsavel`; Q-065) | 2 |
 
@@ -640,6 +642,69 @@ O responsável entra pelo convite (código no e-mail) e vê só o que é dele.
   adolescente compartilhar.
 - **Toques:** confirmar o vínculo, 4 (abrir o convite, digitar o código, marcar a autorização, confirmar; DEC-091);
   qualquer tela, até 2.
+
+#### Permissões e limites (R3) — 2 toques da área do responsável (DEC-139, DEC-140)
+
+- **Para que serve:** o responsável deixar a conta mais protegida do que ela já começa, nunca mais aberta (DEC-012 e
+  a área do responsável, acima). O nome de trabalho era "Configurações e consentimentos" (`design/voz.md`).
+- **Ação principal:** "Salvar" (confirmação de nível 1).
+- **O que mostra e o que muda:**
+  - as fotos das refeições à IA: o consentimento `fotos`, que o responsável retira, com "por responsável", e dá
+    depois da confirmação se ficou em aberto nela;
+  - os avisos no aparelho: o consentimento `avisos`, que ele retira, com "por responsável"; "Nenhum" aviso por dia
+    (R4) é o limite, e este é a permissão: com qualquer um dos dois desligado, nenhum aviso sai;
+  - o responsável só dá uma permissão que ele mesmo retirou ou que ficou em aberto na confirmação (as fotos); nunca a
+    que o próprio adolescente retirou (DEC-140);
+  - a conversa com a Dani: ligada ou desligada (`vinculos.configuracoes.conversa`). Desligada, a conversa fica fechada
+    como antes da confirmação, e o adolescente vê que foi o responsável; as metas, o treino e os registros continuam.
+    A Dani não manda nada além dos textos fixos de segurança (o valor crítico de exame, DEC-069, e os sinais de risco),
+    que continuam (DEC-140);
+  - os dados de saúde: o responsável retira, com a confirmação de nível 2, e o efeito é o da DEC-135 (param o motor, a
+    Dani, a comida, o treino e a evolução; ficam ver, baixar e apagar); o adolescente é avisado, e só o responsável dá
+    de novo (DEC-140);
+  - o que vale sempre de 14 a 17, só para ler: nada sobre peso ou corpo, sem fotos do corpo e sem meta de perder peso;
+    o relógio sem calorias nem peso (DEC-083).
+- **Quem aplica:** os consentimentos valem pelo `consentimentos` (DEC-135), como os do próprio adolescente; o
+  adolescente não dá de novo o que o responsável retirou. A conversa desligada vale no workflow 20.
+- **Toques:** abrir o adolescente (1), "Permissões e limites" (2), mudar e "Salvar" (+2); retirar a saúde, +1 da
+  confirmação.
+
+#### Avisos e tempo de uso (R4) — 2 toques da área do responsável (DEC-139, DEC-140)
+
+- **Para que serve:** o responsável escolher se o adolescente recebe avisos, ver quanto tempo ele passa no Toada e,
+  se quiser, pôr um limite.
+- **Ação principal:** "Salvar" (nível 1).
+- **O que mostra e o que muda:**
+  - avisos por dia: "Nenhum" ou "Até 1" (o máximo de 14 a 17, `vinculos.configuracoes.avisos_dia`); o workflow 50
+    aplica o menor entre o do responsável e o do adolescente;
+  - o silêncio das 21h às 8h, só para ler (o mínimo de 14 a 17; os horários do adolescente podem aumentá-lo, nunca
+    o responsável diminuir);
+  - o tempo no Toada nesta semana: o app soma os minutos com a tela aberta e manda só o total de cada dia, com a fila
+    (`tempo_uso`, nada do que foi feito); R4 mostra a semana (DEC-140);
+  - o limite diário, opcional (`vinculos.configuracoes.limite_minutos_dia`, vazio = sem limite), que o adolescente
+    sabe que existe (ECA Digital; o lugar em que ele vê é V12). O que acontece quando o limite passa é a Q-196.
+- **Toques:** abrir o adolescente (1), "Avisos e tempo de uso" (2), mudar e "Salvar" (+2).
+
+#### Encerrar o vínculo ou excluir a conta (R5) — 2 toques, no fim e separado (DEC-139, DEC-140)
+
+- **Para que serve:** o responsável deixar de acompanhar, ou pedir que a conta do adolescente seja apagada.
+- **Ação principal:** "Encerrar o vínculo" (nível 2: diz o que acontece antes de encerrar). No protótipo, R5 já diz o
+  que acontece e encerra direto; a confirmação de nível 2 é um passo a mais, que entra com as telas (PR 11b).
+  - O vínculo fica encerrado e a conta volta a esperar um responsável, com as mesmas travas de antes da confirmação: a
+    conversa, as fotos e os avisos fecham; o resto funciona (DEC-125, DEC-035). O adolescente pode convidar outro
+    responsável em V12.
+  - O responsável perde a entrada na área deste adolescente; sem outro adolescente vinculado, a limpeza diária apaga
+    o cadastro dele depois de 1 dia (DEC-125, DEC-137).
+  - Na hora, um e-mail avisa o adolescente. Sem outro responsável em 90 dias, a conta é apagada, com e-mails 30 e 7
+    dias antes, como a pausada (DEC-033). Os mesmos 90 dias valem para a conta nova que nunca teve a confirmação. Nesse
+    tempo, os dados que já estão no servidor ficam guardados, sem uso pela Dani (DEC-140).
+- **A outra ação, separada:** "Excluir a conta" (nível 3: escrever "EXCLUIR", como em V11). Os 7 dias para desfazer
+  valem igual (DEC-030); a conta fica bloqueada na hora. O e-mail com o "Desfazer" vai ao responsável, que pediu; o
+  adolescente recebe um aviso de que a conta será apagada em 7 dias e de que pode pedir ao responsável para desfazer,
+  com "Baixar meus dados": nesses 7 dias, ele continua podendo baixar os próprios dados (o workflow 13, LGPD, art. 18;
+  DEC-140).
+- **Toques:** encerrar, 4 (abrir o adolescente, R5, "Encerrar o vínculo", confirmar); excluir, 5 (abrir o adolescente,
+  R5, "Excluir a conta", escrever a palavra, confirmar).
 
 #### Exames do adolescente (R7) — 2 toques da área do responsável (DEC-065, DEC-069)
 
@@ -718,3 +783,12 @@ Todas respondidas:
 9. ~~Ideias de refeição e nutrientes~~ → C9 e C10, por grupos; o resto no Modo profissional (DEC-063, DEC-064).
 10. ~~Medidas e exames~~ → E6 e E7, na entrega 4 (DEC-065, DEC-066).
 11. ~~Relógios~~ → Polar na entrega 3 e Zepp na 6, a última; T11 e V9a/V9b novas (DEC-084 a DEC-088).
+
+12. ~~A área do responsável, R3 a R5 (Q-190 a Q-195)~~ → como as sugestões: a conversa desligada, a saúde pelo
+    responsável, o tempo de uso com o limite opcional, os 90 dias sem responsável, o "Desfazer" ao responsável e dar só o
+    que ele retirou ou ficou em aberto (DEC-140).
+
+Em aberto, com as sugestões em [questoes-abertas.md](../questoes-abertas.md):
+
+13. Q-196: o que acontece quando o limite diário de tempo passa.
+14. Q-197: o e-mail novo do "Desfazer" quando a exclusão foi pedida pelo responsável.

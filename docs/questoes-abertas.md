@@ -10,13 +10,21 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-189**. (A Q-129 ficou sem uso.)
+Próximo número livre: **Q-198**. (A Q-129 ficou sem uso.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
 ## Em aberto
 
-**Nenhuma questão de produto em aberto.** As da trilha de design viraram decisões: a Q-186, a DEC-112 (substituída
+- **Q-196** O que acontece quando o limite diário de tempo passa (DEC-140, R4). O Jean aprovou o limite opcional e
+  que o adolescente sabe que ele existe, mas não o que o app faz ao passar. Sugestão: o app avisa o adolescente que o
+  tempo combinado com o responsável acabou por hoje e não fecha nada; os registros e os textos de segurança continuam.
+- **Q-197** O e-mail novo do "Desfazer" quando a exclusão foi pedida pelo responsável (DEC-140, DEC-141). O "Desfazer"
+  vai ao responsável; se o adolescente toca em "Mandar o e-mail de novo", para quem vai? Sugestão: para quem pediu a
+  exclusão (o responsável), e o adolescente vê que o e-mail foi para ele.
+
+**Fora a Q-196 e a Q-197, nenhuma questão de produto em aberto.** As Q-189 a Q-195 viraram as DEC-140 e DEC-141
+(05/12/2026). As da trilha de design viraram decisões: a Q-186, a DEC-112 (substituída
 pela DEC-115); a Q-187 (as ações rápidas do Hoje), a DEC-113; a Q-188 (a tela acesa no treino), a DEC-114. A Q-184 (o e-mail
 dos códigos) virou a DEC-111. A última da Fase 2, a Q-174, virou a DEC-089; as do banco no Supabase (Q-175 a Q-179 e
 Q-181) viraram as DEC-095 a DEC-099 e a DEC-101, e a Q-180 saiu com o Supabase (DEC-110); o nome do app (Q-182) virou a
@@ -49,13 +57,14 @@ A lista do que o Jean faz à mão é a [saas-standards#2](https://github.com/Blu
 **Tarefas jurídicas do Jean (DEC-036)**
 - **Q-006** Revisão geral de proteção de dados e saúde antes do lançamento (fortemente recomendada pelos 14 anos),
   incluindo o texto da devolução (DEC-034). Vai a um advogado (DEC-110).
-- **Q-064** Como aferir a idade além da autodeclaração (ECA Digital e Decreto 12.880/2026).
+- **Q-064** Como aferir a idade além da autodeclaração (ECA Digital e Decreto 12.880/2026). Até lá, a confirmação do responsável só pede o código no e-mail: um adolescente pode convidar outro e-mail dele mesmo, ou de um amigo, e confirmar sozinho (DEC-137). O ECA Digital e a LGPD (art. 14, § 5º) pedem um esforço razoável de verificação: tarefa jurídica do Jean, antes do PR 20.
 - **Q-065** O que o responsável pode ver. O Toada já aplica o vínculo de 14 a 17 (DEC-035), mais do que a leitura
   mínima da lei; falta confirmar o limite do que ele vê (a proposta: não vê a conversa nem os registros de comida e
   peso).
 - **Q-013** Quem é o encarregado de dados (DPO).
 - **Q-016** Quem escreve e revisa as mensagens fixas de segurança e a lista de palavras de risco. Os rascunhos para
   revisar estão em `docs/design/voz.md`, seção 7 (DEC-049). A 7.1 (dor no peito) já foi aprovada (DEC-071).
+  Fecha antes do PR 20 da entrega 1, o que abre o app (DEC-134; `docs/fase3/plano.md`, seção 6).
 - **Q-018** A vigência da Res. CFN 856/2026 e o PL 2338/2023.
 - **Q-011** O pedido da marca no INPI (pessoa física ou CNPJ; com ou sem agente), e a busca de "Dani" (o nome da IA,
   DEC-041) nas classes 9, 41 e 44.
@@ -153,3 +162,10 @@ A lista do que o Jean faz à mão é a [saas-standards#2](https://github.com/Blu
 | Q-186 A ferramenta do redesenho | DEC-112 (substituída pela DEC-115: o design em HTML) |
 | Q-187 As ações rápidas do Hoje | DEC-113 |
 | Q-188 A tela acesa no treino | DEC-114 (não) |
+| Q-189 Um e-mail novo do "Desfazer" | DEC-141 |
+| Q-190 A conversa desligada pelo responsável | DEC-140 |
+| Q-191 O responsável retirar os dados de saúde | DEC-140 |
+| Q-192 O tempo de uso | DEC-140 |
+| Q-193 Encerrar o vínculo | DEC-140 |
+| Q-194 Excluir pelo responsável | DEC-140 |
+| Q-195 O responsável dar uma permissão depois | DEC-140 |
