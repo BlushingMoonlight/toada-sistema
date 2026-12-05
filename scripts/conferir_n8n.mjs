@@ -3,7 +3,8 @@
 // Uso: node scripts/conferir_n8n.mjs
 // O que confere:
 //   n8n/: o nome "NN - Área - Nome" e o arquivo com o mesmo nome; "não guardar execuções que dão certo"
-//   (saveDataSuccessExecution: none); nunca "Available in MCP"; o 01 como workflow de erro (menos no próprio 01); nenhum
+//   (saveDataSuccessExecution: none); o fuso de Brasília no próprio workflow (timezone: America/Sao_Paulo, DEC-123: vale
+//   com ou sem o GENERIC_TIMEZONE do n8n); nunca "Available in MCP"; o 01 como workflow de erro (menos no próprio 01); nenhum
 //   nó com cara de segredo (token, senha ou chave escritos no arquivo); toda credencial com nome; nenhum nó Postgres
 //   com a consulta vinda de expressão (o n8n troca a expressão com String.replace e estraga o SQL; os valores vão nos
 //   parâmetros, DEC-107); o "Criar o aplicador" do 00 com o mesmo texto do sql/001_sistema.sql.
@@ -22,6 +23,7 @@ for (const f of fs.existsSync('n8n') ? fs.readdirSync('n8n').filter(x => x.endsW
   if (f !== String(w.name).replace(/[\/\\:*?"<>|]/g, '_') + '.json') erro(f, `o arquivo não tem o nome do workflow ("${w.name}")`);
   const s = w.settings || {};
   if (s.saveDataSuccessExecution !== 'none') erro(f, 'precisa de "não guardar execuções que dão certo" (saveDataSuccessExecution: none)');
+  if (s.timezone !== 'America/Sao_Paulo') erro(f, 'precisa do fuso de Brasília no próprio workflow (timezone: America/Sao_Paulo, DEC-123)');
   if (s.availableInMCP === true) erro(f, 'não pode ter "Available in MCP"');
   const ehErro = /^01 - /.test(w.name || '');
   if (!ehErro && !s.errorWorkflow) erro(f, `sem workflow de erro (errorWorkflow: "${ERRO_DE_TODOS}")`);

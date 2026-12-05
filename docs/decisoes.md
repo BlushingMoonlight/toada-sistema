@@ -3,7 +3,27 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-123**.
+Próximo número livre: **DEC-124**.
+
+## DEC-123 — A entrega 1 em 28 PRs; as tarefas do Jean na saas-standards#2
+
+05/12/2026. A Fase 2 e a rodada de pranchetas fecharam (DEC-122), e a entrega 1 da Fase 3 começa.
+
+- **As tarefas do Jean (ADR 0015 do `saas-standards`):** a lista única é a
+  [saas-standards#2](https://github.com/BlushingMoonlight/saas-standards/issues/2), e só o orquestrador escreve nela.
+  Aqui, o `questoes-abertas.md`, o `fase3/plano.md` e o índice #85 guardam só o detalhe de cada tarefa e apontam para
+  a lista; o que já foi feito (os passos 1 a 5 do item 2 do plano, de 01/12/2026) sai do passo a passo. Cada resultado
+  de sessão termina com "O que o Jean faz à mão", só o obrigatório.
+- **A entrega 1 em 28 PRs, em 5 grupos** (`fase3/plano.md`, "A entrega 1 em PRs"): o sistema (1 e 2), a conta (3 a 11),
+  o administrador (12 a 16), o personal e a comida (17 a 24) e os avisos e a assinatura (25 a 28). Cada PR tem como
+  base o ramo do anterior; o que tem tela vem em par, o `toada-sistema` primeiro.
+- **Os SQL pelo próximo número livre, na ordem em que entram:** a base técnica vem antes da conta (o 04 fecha o item
+  1), então os arquivos são `003_base_tecnica`, `004_conta`, `005_admin` e os seguintes. A coluna "SQL" da tabela das
+  entregas passa a ser a lista dos assuntos.
+- **O fuso:** todo workflow fixa o de Brasília no próprio `settings.timezone`, e o `conferir_n8n.mjs` cobra. O fuso do
+  n8n no Dokploy (`GENERIC_TIMEZONE` e `TZ`, passo 2.8) é uma arrumação que o Jean faz com o orquestrador.
+
+Aplicada em `fase3/plano.md`, `questoes-abertas.md`, `CLAUDE.md` e `scripts/conferir_n8n.mjs`.
 
 ## DEC-122 — O Administrador aprovado vira o padrão; a rodada de pranchetas fecha
 

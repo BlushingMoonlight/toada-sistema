@@ -26,6 +26,9 @@ DEC-102, e o artigo (Q-185), a DEC-105. Depois vêm as tarefas do Jean, separada
 
 Não mudam o fluxo; são coisas a fazer.
 
+A lista do que o Jean faz à mão é a [saas-standards#2](https://github.com/BlushingMoonlight/saas-standards/issues/2)
+(ADR 0015): toda tarefa daqui está lá, e aqui fica o detalhe de cada uma.
+
 **Do Jean**
 - **Q-183** Antes do lançamento (DEC-103): a busca e o pedido da marca "Toada" no INPI (classes 9, 41, 42 e 44), o @
   no Instagram e o domínio (o `toada.app` e o `toadaapp.com.br` estavam livres em 01/12/2026). O passo a

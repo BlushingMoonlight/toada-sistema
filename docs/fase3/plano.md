@@ -3,8 +3,8 @@
 Escrito em 21/11/2026, no fechamento da Fase 2 (DEC-092). Atualizado em 30/11/2026: o Merge é do orquestrador (DEC-094).
 Atualizado em 01/12/2026: o item 1 da entrega 1, o sistema (DEC-106); a trilha de design, com as telas reais nascendo da
 prancheta aprovada (DEC-115); e o banco no Postgres do Dokploy, com a saída do Supabase (DEC-110) e o fuso do n8n (passo 2.8).
-Atualizado em 05/12/2026: a rodada de pranchetas fechou, com as 7 seções aprovadas e aplicadas (DEC-122), e o próximo passo
-(abaixo, "O próximo passo"). A Fase 3 põe o Toada de
+Atualizado em 05/12/2026: a rodada de pranchetas fechou, com as 7 seções aprovadas e aplicadas (DEC-122), e a entrega 1
+começou, dividida em PRs (abaixo, "A entrega 1 em PRs"). A lista do que o Jean faz à mão é a [saas-standards#2](https://github.com/BlushingMoonlight/saas-standards/issues/2) (ADR 0015); aqui fica o detalhe de cada tarefa. A Fase 3 põe o Toada de
 pé: o servidor (o n8n e o banco no Dokploy), a IA de verdade e as telas reais, desenhadas nas pranchetas em HTML a
 partir do protótipo. **Este documento não começa o código:** diz o que entra em cada entrega, em que ordem, como se testa e o que
 o Jean precisa fazer antes da entrega 1.
@@ -56,7 +56,7 @@ anterior e de o Jean testar num iPhone e num iPad de verdade (Q-060).
 
 | Entrega | O que a pessoa ganha | Workflows | SQL (proposta de arquivos) |
 | --- | --- | --- | --- |
-| **1. Base** | O começo (com 14 a 17 e o responsável), o Hoje, a conversa com a Dani, a comida (foto, código, busca, repetir, texto), a água, as metas e o "Por que", a segurança, os avisos básicos, Você e privacidade, a assinatura e a área do administrador | 00 a 04; 10 a 15; 20 a 24; 30 a 36; 50 a 52; 70 e 71; 75 a 78 | `001_sistema` (os SQL aplicados, o estado dos workflows, as falhas, os textos fixos); `003_conta`; `004_corpo_saude`; `005_objetivos_metas`; `006_comida_agua`; `007_personal`; `008_avisos`; `009_assinatura`; `010_admin`; `011_base_tecnica` |
+| **1. Base** | O começo (com 14 a 17 e o responsável), o Hoje, a conversa com a Dani, a comida (foto, código, busca, repetir, texto), a água, as metas e o "Por que", a segurança, os avisos básicos, Você e privacidade, a assinatura e a área do administrador | 00 a 04; 10 a 15; 20 a 24; 30 a 36; 50 a 52; 70 e 71; 75 a 78 | `001_sistema` (os SQL aplicados, o estado dos workflows, as falhas, os textos fixos); `003_base_tecnica`; `004_conta`; `005_admin`; depois o corpo e a saúde, os objetivos e as metas, a comida e a água, o personal, os avisos e a assinatura (DEC-123) |
 | **2. Musculação** | Os planos, o treino de hoje, o treino em andamento, o fim do treino, o histórico, o exercício, o plano da semana, o ciclo e o deload, o teste de campo | 40, 41 e 44 | `012_treino` (exercícios, planos, sessões, séries) |
 | **3. Corrida, caminhada e bike** | Os planos até 21 km, o preparo do dia (água, sal e comida), registrar a atividade, o clima. A Polar inteira: conectar com o consentimento, o treino importado, a regra que junta, a análise da sessão, os padrões de risco, desconectar | 42 e 63; 43, 45, 47, 48 e 49 | `013_atividades_clima`; `014_relogios` (conexões, tokens cifrados numa tabela separada, treinos importados, amostras, dados do dia) |
 | **4. Evolução** | O peso pela tendência, as medidas e a bioimpedância, a gordura estimada, a força, a corrida e a bike, o resumo e o ajuste da semana, os exames (e os do adolescente, pelo responsável), o retorno do mês e o relatório, os testes, os itens do Modo profissional | 60 a 62; 64 a 66; o Modo profissional no 35, 36 e 40 | `015_evolucao` (pesagens e medidas, se não vieram na 1); `016_exames`; `017_testes_retorno` |
@@ -70,7 +70,7 @@ anterior e de o Jean testar num iPhone e num iPad de verdade (Q-060).
 1. **O sistema (00 a 04):** a ligação com o GitHub de pé, antes de qualquer outro workflow (DEC-005). **Feito em
    01/12/2026 (DEC-106; o primeiro deploy corrigido pela DEC-107):** o `001_sistema.sql`, os workflows 00 a 03, as Actions "Publicar no banco e no n8n" e "Cópia
    diária do n8n" e o conferidor `conferir_n8n.mjs`. A regra fica no banco; o porteiro (03) recusa tudo até o
-   `003_conta` trazer as sessões. Falta o 04, que publica `conhecimento/` (só o que está `aprovado` vale para o motor e
+   `004_conta` trazer as sessões. Falta o 04, que publica `conhecimento/` (só o que está `aprovado` vale para o motor e
    para a Dani): entra junto com as tabelas da base técnica.
 2. **A conta (10 a 15):** entrar pelo código, o começo, os consentimentos, meus dados, excluir e o responsável.
 3. **O administrador (75 a 78):** cedo, porque é o único lugar das falhas (DEC-018). A entrada com o código e o lembrar
@@ -95,28 +95,31 @@ anterior e de o Jean testar num iPhone e num iPad de verdade (Q-060).
   registrado por caminho relativo (o escopo fica no `/toada/`), e todos os links e arquivos com caminho relativo, como
   já é no protótipo. Nenhum caminho começa na raiz do domínio.
 
-## O próximo passo (05/12/2026)
+## A entrega 1 em PRs (DEC-123)
 
-Com o desenho pronto (DEC-122), o trabalho volta para a **entrega 1**, na ordem de "Entrega 1, em mais detalhe":
+Com o desenho pronto (DEC-122), a entrega 1 começou em 05/12/2026, na ordem de "Entrega 1, em mais detalhe". São
+**28 PRs em 5 grupos**. Cada PR tem como base o ramo do anterior (o Merge segue a ordem da lista), passa pelo
+`verificar_design.mjs`, pelo `conferir_fase2.mjs`, pelo `conferir_n8n.mjs`, pelos testes do que ele muda e pelo revisor
+independente. Quando o PR tem tela, ele vem em par: o `toada-sistema` (o SQL e os workflows) primeiro, o `toada` (as
+telas reais) depois.
 
-1. **O fim do item 1:** o workflow 04 (publica `conhecimento/`) junto com o `011_base_tecnica`. Só o que está
-   `aprovado` vale para o motor e para a Dani, então os 47 protocolos entram no banco ainda em rascunho.
-2. **O item 2, a conta (10 a 15)**, com o `003_conta` (as sessões que o porteiro, o 03, espera), e as telas reais do
-   Começo, de Você e do responsável.
-3. **O item 3, o administrador (75 a 78)**, com as telas reais da seção 7; depois, os itens 4 e 5.
+Os SQL seguem o próximo número livre, na ordem em que entram (a coluna "SQL" da tabela de "As entregas" é a lista dos
+assuntos, não dos números): `003_base_tecnica`, `004_conta`, `005_admin`, e depois o corpo e a saúde, os objetivos e as
+metas, a comida e a água, o personal, os avisos e a assinatura.
 
-**O que o Jean faz à mão, na ordem em que cada coisa é usada:**
+| Grupo | PRs | O que entra |
+| --- | --- | --- |
+| **1. O sistema** (item 1) | 1 e 2 | 1: a auditoria das tarefas do Jean e este plano. 2: o workflow 04 e o `003_base_tecnica` (`protocolos`, `trechos_protocolo`, `exercicios`), com a publicação de `conhecimento/` no Merge |
+| **2. A conta** (item 2) | 3 a 11 | 3: o `004_conta` (as tabelas da conta, o porteiro de verdade e a limpeza das sessões e dos códigos). 4 e 5: o 10 (entrar pelo código no e-mail) e a base do app real (o manifesto, o service worker, a sessão, a fila sem internet) com as telas da entrada. 6 e 7: o 11 (o começo) e as telas do Começo. 8 e 9: o 12, o 13 e o 14 (consentimentos, meus dados, excluir) e as telas de privacidade de Você. 10 e 11: o 15 (o responsável) e as telas do responsável |
+| **3. O administrador** (item 3) | 12 a 16 | 12 e 13: o `005_admin` e o 75 (a entrada do administrador) e as telas da entrada. 14 e 15: o 76 e o 77 (as telas, as ações e o custo de IA) e as telas do administrador. 16: o 78 (os protocolos e os cenários) e a Action "Rodar os cenários" |
+| **4. O personal e a comida** (item 4) | 17 a 24 | Os SQL do corpo e da saúde, dos objetivos e das metas, da comida e da água e do personal; os workflows 20 a 24 e 30 a 36; as telas do Hoje, da conversa e da Comida, em quatro pares |
+| **5. Os avisos e a assinatura** (item 5) | 25 a 28 | 25 e 26: os avisos (50 a 52) e a inscrição nos avisos. 27 e 28: a assinatura (70 e 71), com o Asaas em teste, e as telas da assinatura |
 
-- **Já, se ainda não fez:** o passo 2.8 (o fuso do n8n no Dokploy, de Europe/Berlin para America/Sao_Paulo; uma
-  arrumação, sem apagar dado).
-- **Antes do item 2 (a conta):** a chave do Resend do e-mail do código, que vem pelo orquestrador (passo 5,
-  DEC-111).
-- **Antes do item 4 (o personal e a comida):** a conta da OpenAI do Toada, com o pedido de retenção zero (Q-156) e as
-  cláusulas-padrão da ANPD (tarefa jurídica).
-- **Antes do item 5 (a assinatura):** a conta do Asaas do Toada, em teste.
-- **No fim da entrega, antes do Merge dela:** instalar no iPhone e no iPad e fazer as jornadas da entrega (Q-060).
-- **Para os protocolos valerem:** levar `conhecimento/` ao CRN e ao CREF (Q-155). Até lá, a Dani não usa nenhum
-  protocolo como aprovado.
+**O que o Jean faz à mão para a entrega 1** (o detalhe; a lista é a saas-standards#2): o fuso do n8n (passo 2.8),
+antes do primeiro workflow com horário novo; a credencial do Resend no n8n, antes do PR 4 (a chave vem pelo
+orquestrador, passo 5); a conta da OpenAI, antes do grupo 4; o Asaas em teste, antes do PR 27; e o teste no iPhone e
+no iPad no fim da entrega (Q-060). Os protocolos só valem depois do CRN e do CREF (Q-155): até lá, entram no banco em
+rascunho, e o motor e a Dani usam as fórmulas de `motor.md` e as regras fixas.
 
 ## Os testes
 
@@ -133,10 +136,10 @@ Os cenários usam só as personas inventadas; nenhum teste usa dado de pessoa re
 
 ## Antes da entrega 1: o que o Jean faz
 
-Um passo a passo, na ordem. Nenhum destes passos põe senha, token ou chave no GitHub fora dos segredos das Actions, nem
-em PR, Issue ou commit. Os passos 1 a 4 estão feitos (01/12/2026; o 2 com a DEC-110, o banco no Postgres do Dokploy), menos a
-arrumação do fuso (2.8), se ainda não foi feita; falta o 5, conta a conta, com a entrega que usa cada uma, e o 6, antes do primeiro
-usuário de verdade.
+O detalhe de cada passo. A lista do que o Jean faz à mão é a [saas-standards#2](https://github.com/BlushingMoonlight/saas-standards/issues/2) (ADR 0015); aqui fica o detalhe de cada tarefa. Nenhum destes passos põe senha, token ou chave no GitHub fora dos
+segredos das Actions, nem em PR, Issue ou commit. Os passos 1 a 4 estão feitos (01/12/2026; o 2 com a DEC-110, o banco
+no Postgres do Dokploy), menos o fuso do n8n (2.8); falta o 5, conta a conta, com a entrega que usa cada uma, e o 6,
+antes do primeiro usuário de verdade.
 
 ### 1. O nome e os endereços (DEC-102, DEC-103)
 
@@ -155,104 +158,19 @@ usuário de verdade.
    internacional. A VPS é compartilhada com o RXSync: o que mexe nela é recurso compartilhado (bloco do
    `saas-standards`).
 
-### 2. O banco no Postgres do Dokploy e o n8n (DEC-110)
+### 2. O banco no Postgres do Dokploy e o n8n (DEC-110) — feito em 01/12/2026, menos o 2.8
 
 O banco do app é o banco `toada` do Postgres do modelo "n8n with Postgres", no projeto **toada** do Dokploy (ADR 0012
-do `saas-standards`). O Supabase, usado de 30/11 a 01/12/2026, saiu (DEC-110); o projeto dele é apagado pelo
-orquestrador depois do item 2.5.
+do `saas-standards`), separado do banco do próprio n8n, **sem porta pública e sem Adminer**. Feito em 01/12/2026: o
+usuário `toada_n8n`, dono do banco e do esquema `toada`; a credencial "Banco do Toada" no n8n; e o Merge do PR da
+DEC-110, que aplicou o `001_sistema.sql` e o `002_falha_webcrypto_resolvida.sql` pelo workflow 00. O Supabase, usado de
+30/11 a 01/12/2026, saiu (DEC-110).
 
 1. **Dokploy:** o projeto **toada**, do modelo "n8n with Postgres". O mesmo Postgres guarda dois bancos separados: o do
-   próprio n8n (credenciais, execuções) e o `toada` (os dados do app). **Sem porta pública e sem Adminer**: no Compose,
-   o serviço do Postgres não tem `ports:`, só a rede interna.
-2. **O usuário e o banco (o Jean faz, uma vez, antes do Merge do PR da DEC-110).**
-   1. Antes de tudo, o snapshot do dia da VPS na Hostinger (ADR 0012, item 4).
-   2. A senha nova do `toada_n8n`: o Jean gera no gerenciador de senhas (Bitwarden), longa e aleatória, só com letras e
-      números, e guarda lá. Ela não vai para o GitHub, nem para PR, nem para o chat.
-   3. Dokploy › projeto **toada** › o serviço Compose (o "n8n with Postgres") › aba **Docker** › na lista dos
-      contêineres, o do **Postgres** (o nome termina com o do serviço do banco, como `postgres` ou `db`; não o do n8n) ›
-      **Terminal** › `sh` › **Connect**. Entrar no Postgres com o usuário do próprio modelo:
-
-      ```sh
-      psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"
-      ```
-
-   4. Em **três colagens**, nesta ordem, uma de cada vez, olhando o resultado de cada uma antes da próxima: nenhuma
-      linha pode mostrar `ERROR`. Se mostrar, parar e chamar o orquestrador.
-      - **Colagem A** — o usuário:
-
-        ```sql
-        \set ON_ERROR_STOP on
-        -- O usuário do n8n para os dados do app (DEC-110): sem superusuário, sem criar banco nem usuário.
-        CREATE ROLE toada_n8n LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE;
-        ```
-
-      - **Digitar** (não colar junto com mais nada) a linha abaixo e, quando pedir, a senha nova duas vezes (ela não
-        aparece na tela nem fica no histórico):
-
-        ```sql
-        \password toada_n8n
-        ```
-
-      - **Colagem B** — o banco do app:
-
-        ```sql
-        \set ON_ERROR_STOP on
-        -- O banco do app, separado do banco do n8n, com o toada_n8n como dono.
-        CREATE DATABASE toada OWNER toada_n8n;
-        REVOKE ALL ON DATABASE toada FROM PUBLIC;
-        -- O banco do n8n fica como está: o n8n pode entrar com um usuário que não é o dono, e tirar a entrada de todos
-        -- poderia derrubá-lo. O toada_n8n até conecta lá, mas não lê nem grava nada (as tabelas são do usuário do n8n).
-        -- O 001_sistema.sql foi escrito para o Supabase e tira permissões de "anon" e "authenticated": os dois existem
-        -- aqui só para ele rodar sem ser editado. Valem para o Postgres inteiro, sem entrada e sem permissão nenhuma.
-        CREATE ROLE anon NOLOGIN;
-        CREATE ROLE authenticated NOLOGIN;
-        \c toada
-        ```
-
-        Conferir que o começo da linha mudou para `toada=#`. Se não mudou, parar aqui e chamar o orquestrador.
-      - **Colagem C** — o esquema, já dentro do banco `toada`:
-
-        ```sql
-        \set ON_ERROR_STOP on
-        CREATE SCHEMA toada AUTHORIZATION toada_n8n;
-        REVOKE ALL ON SCHEMA public FROM PUBLIC;
-        ALTER ROLE toada_n8n IN DATABASE toada SET search_path = toada, public;
-        ALTER DEFAULT PRIVILEGES FOR ROLE toada_n8n IN SCHEMA toada REVOKE ALL ON TABLES FROM PUBLIC;
-        ALTER DEFAULT PRIVILEGES FOR ROLE toada_n8n IN SCHEMA toada REVOKE ALL ON SEQUENCES FROM PUBLIC;
-        ALTER DEFAULT PRIVILEGES FOR ROLE toada_n8n REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC;
-        ```
-
-   5. Conferir, ainda no `psql`, e sair:
-
-      ```sql
-      \l toada
-      \dn toada
-      \q
-      ```
-
-      O `\l` mostra o banco `toada` com o dono `toada_n8n`; o `\dn`, o esquema `toada` com o mesmo dono. Depois, no n8n
-      › **Executions**, conferir que o n8n segue abrindo (o banco dele continua com o dono de sempre).
-3. **A credencial do n8n (logo antes do Merge).** No n8n › **Credentials** › "Banco do Toada (Supabase)" › editar:
-   - **Name:** `Banco do Toada` (sem o "(Supabase)": os workflows 00 a 03 já usam o nome novo);
-   - **Host:** o mesmo valor de `DB_POSTGRESDB_HOST` que está no `environment:` do serviço `n8n` no Compose (o nome
-     interno do serviço do Postgres; o n8n já usa esse endereço para o banco dele);
-   - **Database:** `toada`; **User:** `toada_n8n`; **Password:** a senha nova; **Port:** `5432`;
-   - **SSL:** `disable` (a conexão não sai da rede interna do Docker);
-   - **Save**: o n8n testa a conexão e mostra "Connection tested successfully".
-
-   Entre este passo e o Merge, os workflows 01 a 03 apontam para um banco ainda vazio: não usar o app nessa janela, e
-   o Merge vem logo em seguida. Por isso, este passo só começa quando o orquestrador disser que está pronto para o
-   Merge (a senha antiga do Supabase fica só na credencial, então não há volta simples).
-4. **O Merge aplica o SQL.** O Jean avisa o orquestrador que os passos 2 e 3 estão feitos, e o orquestrador dá o Merge.
-   A Action "Publicar no banco e no n8n" roda sozinha (o PR muda `n8n/`): publica os workflows com o nome novo da
-   credencial e manda os `sql/` ao workflow 00. Como o banco novo começa sem `sql_aplicados`, o 00 aceita primeiro só o
-   `001_sistema.sql` (cria o aplicador e depois aplica o 001, DEC-107) e em seguida o `002`. O resumo da Action mostra
-   "001_sistema.sql aplicado" e "002_falha_webcrypto_resolvida.sql aplicado".
-   - **Se a Action não rodar ou falhar:** GitHub › `toada-sistema` › **Actions** › "Publicar no banco e no n8n" ›
-     **Run workflow** (pode deixar "Publicar TODOS" desmarcado). Ela manda de novo o que faltar.
-5. **Conferir e avisar.** No n8n › **Executions**: o 00 com sucesso nas duas chamadas; na manhã seguinte, o 02
-   (Limpeza, às 3h30) com sucesso. O Jean avisa o orquestrador que o 00 a 03 rodam no banco novo, e o orquestrador
-   apaga o projeto `toada` do Supabase e tira o conector do Supabase (DEC-110).
+   próprio n8n (credenciais, execuções) e o `toada` (os dados do app). No Compose, o serviço do Postgres não tem
+   `ports:`, só a rede interna.
+2. a 5. **O usuário, a credencial, o Merge e a conferência:** feitos em 01/12/2026 (o passo a passo ficou no histórico
+   deste arquivo, no PR #96).
 6. **A cópia (DEC-110):** o backup da VPS inteira da Hostinger, com a restauração testada, e o snapshot do dia antes de
    mudança grande. Não há plano de banco a assinar.
 7. **n8n:** a versão fixa **2.40.5**, o fuso de Brasília (`GENERIC_TIMEZONE=America/Sao_Paulo`),
@@ -267,8 +185,10 @@ orquestrador depois do item 2.5.
      `environment:`, acrescentar a linha (ex.: `- NODE_FUNCTION_ALLOW_BUILTIN=crypto`) › **Save** › **Deploy**. Conferir
      que a imagem continua fixa em `n8nio/n8n:2.40.5` (o modelo vem com `latest`). O task runner do n8n 2.x roda dentro
      do mesmo serviço, então a variável basta ali.
-8. **O fuso do n8n: arrumação (01/12/2026).** Na aba Environment do projeto **toada** no Dokploy está
-   `GENERIC_TIMEZONE=Europe/Berlin` (o padrão do modelo), e o item 7 pede `America/Sao_Paulo`.
+8. **O fuso do n8n: arrumação, com o orquestrador** (o detalhe; a lista é a saas-standards#2). Na aba Environment do
+   projeto **toada** no Dokploy está `GENERIC_TIMEZONE=Europe/Berlin` (o padrão do modelo), e o item 7 pede
+   `America/Sao_Paulo`; o `TZ` do serviço `n8n` também vai para `America/Sao_Paulo`. Todo workflow com horário fixa o
+   fuso de Brasília no próprio `settings.timezone` e é conferido pelo `conferir_n8n.mjs`, com ou sem esta arrumação.
    - **O que já está certo:** os workflows 00 a 03 fixam o fuso de Brasília em `settings.timezone`
      (`America/Sao_Paulo`), e o fuso do workflow vence o `GENERIC_TIMEZONE`. A publicação manda o `timezone` ao n8n e
      republica o workflow se ele estiver diferente lá (`scripts/n8n_api.mjs`, DEC-108). O único gatilho com hora é o do
@@ -288,6 +208,7 @@ orquestrador depois do item 2.5.
           Environment, passo 3);
         - se não há a linha, acrescentar `- GENERIC_TIMEZONE=America/Sao_Paulo` junto das outras do `environment:`
           do `n8n:` (não no do Postgres).
+        - o mesmo com a linha do `TZ`: `- TZ=America/Sao_Paulo` (trocar, ou acrescentar se não houver).
      3. Na aba **Environment** do mesmo serviço, trocar `GENERIC_TIMEZONE=Europe/Berlin` por
         `GENERIC_TIMEZONE=America/Sao_Paulo`, para as duas telas dizerem o mesmo (mesmo quando o Compose não lê esta aba).
      4. Antes de salvar, conferir que nada mais mudou no Compose: a imagem continua `n8nio/n8n:2.40.5`, e seguem lá o
@@ -333,15 +254,19 @@ orquestrador depois do item 2.5.
 
 ### 5. As contas de fora
 
+O detalhe; a lista é a saas-standards#2.
+
 - **OpenAI:** a conta do Toada, com o pedido de retenção zero para os dados de saúde (Q-156) e as cláusulas-padrão da
   ANPD (tarefa jurídica).
 - **Asaas:** a conta do Toada, primeiro em teste. A produção só depois do teste de ponta a ponta da assinatura.
 - **E-mail de envio (DEC-111):** o Resend, com o domínio **duartecavalheiro.com**, que o Jean já tem verificado, até o
-  Toada ter domínio próprio (DEC-103). A chave vem pelo orquestrador quando o fluxo da conta for
-  construído (entrega 1, item 2).
+  Toada ter domínio próprio (DEC-103). O orquestrador cria a chave e passa ao Jean o caminho para pôr no n8n como a
+  credencial "Resend (Toada)", sem o valor no chat, antes do PR 4 da entrega 1 (o workflow 10).
 - **Polar** (antes da entrega 3) e **Zepp** (na entrega 6): as tarefas de `questoes-abertas.md`.
 
 ### 6. Antes do primeiro usuário de verdade
+
+O detalhe; a lista é a saas-standards#2.
 
 1. **A restauração do backup da VPS testada** (DEC-110): o banco do app vai junto com a cópia da VPS inteira da
    Hostinger. Nenhum usuário de verdade entra antes de uma restauração de teste dar certo.

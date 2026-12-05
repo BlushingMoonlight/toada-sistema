@@ -207,7 +207,7 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 
 | # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 14.01 | Porteiro | Confere a sessão em todo pedido do app | workflow 03 | passo-15 (sessão acabou) | rotina | 1 | no ar o workflow; a conferência da sessão entra com o `003_conta` | DEC-005, DEC-106 |
+| 14.01 | Porteiro | Confere a sessão em todo pedido do app | workflow 03 | passo-15 (sessão acabou) | rotina | 1 | no ar o workflow; a conferência da sessão entra com o `004_conta` | DEC-005, DEC-106 |
 | 14.02 | Ligação com o GitHub | Cópia diária dos workflows e publicação no Merge; os SQL aplicados pelo workflow 00 | workflow 00; Actions | AY | rotina | 1 | no ar | DEC-005, DEC-106 |
 | 14.03 | Limpeza | Sessões, códigos e contas excluídas depois de 7 dias | workflow 02 | AY | rotina | 1 | no ar o workflow; as regras entram com as tabelas de cada grupo | DEC-030, DEC-106 |
 | 14.04 | Registro de falhas | Só o tipo do erro, sem dado de saúde | workflow 01 | AF | rotina | 1 | no ar | DEC-018, DEC-106 |
