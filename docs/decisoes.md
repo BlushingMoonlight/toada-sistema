@@ -9,8 +9,8 @@ Próximo número livre: **DEC-142**.
 
 05/12/2026. Resposta do Jean à Q-189, como a sugestão. Se o e-mail do pedido de exclusão (DEC-135) cai no spam ou se
 perde, a pessoa pede outro: na entrada, depois do código do e-mail, a mensagem "Esta conta está sendo excluída" ganha
-"Mandar o e-mail de novo". O código novo do "Desfazer" troca o anterior (só o último vale), e o prazo continua o do
-pedido (os 7 dias não recomeçam). Entra no PR 11a, junto com a exclusão pelo responsável (DEC-140), que mexe no
+"Mandar o e-mail de novo". O código novo do "Desfazer" troca o anterior (só o último vale). Na exclusão pedida pelo
+responsável (DEC-140), para quem vai o e-mail novo é a Q-197. Entra no PR 11a, junto com a exclusão pelo responsável (DEC-140), que mexe no
 mesmo e-mail do "Desfazer": no servidor, os workflows 10 e 14; a tela, no 11b.
 
 ## DEC-140 — A área do responsável, R3 a R5: as respostas do Jean
@@ -26,8 +26,9 @@ passa a decidido, e os PRs 11a e 11b seguem por ele.
   responsável dá de novo.
 - **O tempo de uso (Q-192):** o app soma os minutos com a tela aberta e manda só o total do dia, com a fila
   (`tempo_uso`, dado novo em `fluxo/dados.md`); R4 mostra a semana; o responsável pode pôr um limite diário opcional
-  (`limite_minutos_dia`), que o adolescente sabe que existe (V12). É o "muda" da DEC-035. **A Política precisa citar
-  o `tempo_uso` antes do primeiro usuário** (com a revisão da Q-006).
+  (`limite_minutos_dia`), que o adolescente sabe que existe (o lugar em que ele vê, V12, é encaixe, não resposta). É o
+  "muda" da DEC-035. O que acontece quando o limite passa é a Q-196. **A Política precisa citar o `tempo_uso` antes
+  do primeiro usuário.**
 - **Encerrar o vínculo (Q-193):** a conta volta a esperar um responsável, e um e-mail avisa o adolescente na hora. Sem
   outro responsável em 90 dias, a conta é apagada, com e-mails 30 e 7 dias antes, como a pausada (DEC-033). Os mesmos
   90 dias valem para a conta nova que nunca teve a confirmação. Nesse tempo, os dados que já estão no servidor ficam
@@ -49,7 +50,7 @@ e os toques. O que os documentos já tinham decidido vira regra (o "só mais res
 árvore, os consentimentos da DEC-135, os 7 dias da DEC-030, o vínculo encerrado da DEC-125); o que não tinham vira pergunta (Q-190 a Q-195).
 
 - **R3, Permissões e limites:** o responsável retira as fotos e os avisos, como consentimentos `por responsável`
-  (dar depois é a Q-195); a conversa com a Dani em `vinculos.configuracoes.conversa`; o que vale sempre de 14 a 17, só para ler. "Salvar", nível 1.
+  (dar depois: DEC-140); a conversa com a Dani em `vinculos.configuracoes.conversa`; o que vale sempre de 14 a 17, só para ler. "Salvar", nível 1.
 - **R4, Avisos e tempo de uso:** "Nenhum" ou "Até 1" aviso por dia (`vinculos.configuracoes.avisos_dia`); o silêncio
   das 21h às 8h, só para ler. "Salvar", nível 1.
 - **R5:** "Encerrar o vínculo", nível 2, e a conta volta a esperar um responsável, com as travas de antes; "Excluir a
@@ -58,8 +59,7 @@ e os toques. O que os documentos já tinham decidido vira regra (o "só mais res
 - **O nome:** a tela de confirmar o vínculo é parte do convite (R1), e R3 é "Permissões e limites", como no protótipo
   e no `voz.md`. A DEC-137 e o comentário do `sql/010` chamam a confirmação de "R3"; o arquivo aplicado não muda.
 - **O dicionário:** o `responsavel` ganha o estado "encerrado" e as chaves `conversa` e `avisos_dia`.
-- **Espera:** os PRs 11a e 11b só começavam com as Q-190 a Q-195 respondidas; o Jean respondeu em 05/12 (DEC-140). Até lá, a entrega 1 seguiu pelo item 3 do
-  plano (o administrador, PRs 12 a 16), que não depende delas.
+- **Espera:** os PRs 11a e 11b esperavam as Q-190 a Q-195; o Jean respondeu em 05/12 (DEC-140).
 
 ## DEC-138 — As telas reais do responsável: o passo 17, V12, a entrada, R, a confirmação e R2
 

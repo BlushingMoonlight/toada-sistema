@@ -50,7 +50,7 @@ protocolo do item aprovado. Eles estão marcados "Modo profissional" na coluna "
 | `faixa_etaria` | A faixa que muda as regras do app: **14 a 17** (modo adolescente, com vínculo ao responsável, DEC-035) ou **18 ou mais**. Abaixo de 14, o app não segue (DEC-012) | opção | S | Começo | Cálculo (da data) | Motor, Personal, Avisos, Telas | S | S |
 | `afericao_idade` | Como a idade foi conferida além da data digitada (método e resultado; o método é a Q-064) | registro | C (14 a 17 e casos suspeitos) | Começo | Cálculo ou integração | Sistema | N | N |
 | `responsavel` | O vínculo com o responsável legal: e-mail, o primeiro nome do adolescente escrito no convite (até a confirmação, DEC-137), estado (convidado, confirmado, recusado, encerrado), data, os consentimentos dados por ele e as configurações que ele controla (`conversa`, ligada ou desligada; `avisos_dia`, 0 ou 1; `limite_minutos_dia`, vazio ou o limite diário; DEC-139, DEC-140) | registro | C (14 a 17, DEC-035) | Começo | Pessoa e responsável | Sistema, Avisos | S | N |
-| `tempo_uso` | Os minutos com o app aberto em cada dia, só o total (nada do que foi feito), para o responsável ver a semana e o limite diário (DEC-140). **Dado novo: a Política precisa citá-lo antes do primeiro usuário** | minutos por dia | C (14 a 17) | Sempre | Aparelho | Sistema | N | N |
+| `tempo_uso` | Só de 14 a 17: os minutos com o app aberto em cada dia, só o total (nada do que foi feito), para o responsável ver a semana e o limite diário (DEC-140). **Dado novo: a Política precisa citá-lo antes do primeiro usuário** | minutos por dia | — | Nunca | Aparelho | Telas, Sistema | S | N |
 
 O Modo profissional (`modo_profissional`) não é um dado da pessoa: é uma chave do sistema, que só o Jean liga
 (seção 14, DEC-052).

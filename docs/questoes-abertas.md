@@ -10,13 +10,21 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-196**. (A Q-129 ficou sem uso.)
+Próximo número livre: **Q-198**. (A Q-129 ficou sem uso.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
 ## Em aberto
 
-**Nenhuma questão de produto em aberto.** As Q-189 a Q-195 viraram as DEC-140 e DEC-141 (05/12/2026). As da trilha de design viraram decisões: a Q-186, a DEC-112 (substituída
+- **Q-196** O que acontece quando o limite diário de tempo passa (DEC-140, R4). O Jean aprovou o limite opcional e
+  que o adolescente sabe que ele existe, mas não o que o app faz ao passar. Sugestão: o app avisa o adolescente que o
+  tempo combinado com o responsável acabou por hoje e não fecha nada; os registros e os textos de segurança continuam.
+- **Q-197** O e-mail novo do "Desfazer" quando a exclusão foi pedida pelo responsável (DEC-140, DEC-141). O "Desfazer"
+  vai ao responsável; se o adolescente toca em "Mandar o e-mail de novo", para quem vai? Sugestão: para quem pediu a
+  exclusão (o responsável), e o adolescente vê que o e-mail foi para ele.
+
+**Fora a Q-196 e a Q-197, nenhuma questão de produto em aberto.** As Q-189 a Q-195 viraram as DEC-140 e DEC-141
+(05/12/2026). As da trilha de design viraram decisões: a Q-186, a DEC-112 (substituída
 pela DEC-115); a Q-187 (as ações rápidas do Hoje), a DEC-113; a Q-188 (a tela acesa no treino), a DEC-114. A Q-184 (o e-mail
 dos códigos) virou a DEC-111. A última da Fase 2, a Q-174, virou a DEC-089; as do banco no Supabase (Q-175 a Q-179 e
 Q-181) viraram as DEC-095 a DEC-099 e a DEC-101, e a Q-180 saiu com o Supabase (DEC-110); o nome do app (Q-182) virou a
