@@ -255,6 +255,23 @@ seção Comida); V5 "Treino: local, equipamentos, dias" → "Como você treina";
 | 16 | "Mandamos um código de 6 números para ana@exemplo.com." | (avança no 6º número) | "Reenviar código" (depois de 30 s), "Trocar e-mail" |
 | 17 (14 a 17) | "Qual é o e-mail do seu responsável? A lei pede que um adulto acompanhe sua conta." | "Mandar convite" | — |
 
+**Passo 14, os textos das metas** (DEC-133; um ou mais, pelo caso, embaixo das metas):
+
+| Caso | Texto |
+| --- | --- |
+| Perder gordura, com déficit | "Para perder gordura com calma." |
+| Perder gordura sem déficit (insulina, remédio para emagrecer, doença renal ou do coração, IMC baixo) | "Sem déficit por agora: a meta fica no seu gasto do dia." |
+| Ganhar massa | "Um pouco acima do seu gasto, para ganhar massa." |
+| Sem peso | "Amanhã a Dani pergunta o seu peso. Até lá, as metas de calorias e proteína esperam." (sem calorias à vista: "Até lá, as metas esperam."; de 14 a 17: "Até lá, a meta de proteína espera.") e "Esperando o seu peso" no lugar do número |
+| 14 a 17 | "Sem conta de calorias: nessa idade, o foco é comer bem nas refeições e ter energia para a escola e o treino." |
+| Gestação | "Nesta fase, o Toada não faz meta de calorias nem de perder peso." |
+| Transtorno alimentar | "As calorias ficam fora da sua tela. Você pode pedir para ver quando quiser." |
+| Doença renal | O texto 7.8 |
+| "Prefiro não dizer" no passo 13 | "Se uma daquelas situações valer para você, o déficit não serve: fale com um profissional antes." |
+
+A fala da Dani no passo 14: "Montei esta semana pelo que você contou, Ana. Dá para mudar qualquer número." De 14 a 17:
+"Montei esta semana pelo que você contou, Lucas. Nessa idade, o foco é força, movimento e energia para o dia."
+
 **Passo 4:** o nome de trabalho, "Como quer ser chamado?", tem gênero. O definitivo, "Qual nome a Dani usa com você?",
 não tem e já apresenta a Dani.
 

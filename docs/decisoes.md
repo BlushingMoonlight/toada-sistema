@@ -26,10 +26,12 @@ Próximo número livre: **DEC-134**.
   - o Lucas: proteína 70 g (1,2 g/kg) e água 2,5 L (o começo da faixa masculina), em vez dos 90 g e 2,1 L do protótipo.
   A musculação mostra a divisão (corpo inteiro, superior, inferior) sem os minutos, que a Dani pergunta nos próximos
   dias. A corrida e a bike mostram o treino mais longo da semana pelo começo da faixa, + 10% (+ 5% de 14 a 17), com a
-  musculação de antes dele com a perna leve.
+  musculação de antes dele com a perna leve. A corrida mais longa nunca passa de 21,1 km, e de 14 a 17, de 10 km (a
+  distância máxima de prova da faixa, `treino/adolescentes.md`).
   Nunca há:
-  - déficit de 14 a 17, na gestação, com doença renal, insulina, transtorno alimentar, remédio para emagrecer ou IMC
-    abaixo de 18,5;
+  - déficit de 14 a 17, na gestação, com doença renal, problema no coração (a triagem 3, mesmo com a liberação: o
+    limite 11 de `necessidades.md` tira o déficit com doença cardíaca), insulina, transtorno alimentar, remédio para
+    emagrecer ou IMC abaixo de 18,5;
   - calorias à vista de 14 a 17, na gestação ou com transtorno alimentar;
   - proteína nem água com doença renal;
   - proposta no modo cuidado.
@@ -42,11 +44,23 @@ Próximo número livre: **DEC-134**.
      corrigir. Mudar a meta direto vem com as metas do Hoje.
   5. **"Prefiro não dizer" no passo 13:** a proposta lembra que o déficit não serve se uma das situações valer.
   6. **O consentimento do passo 3** vai com a versão `saude-v1-rascunho`. O texto completo vem com a revisão jurídica
-     (tarefa do Jean); ela troca a versão.
+     (tarefa do Jean); ela troca a versão. De 14 a 17, por enquanto, é o texto de adulto mais o aviso do responsável:
+     o texto escrito para a idade (`entrada.md`) também sai da revisão jurídica.
   7. **O texto 7.7:** "antes do treino e depois dele", porque "antes e depois" é palavra proibida no app (`voz.md`, 1).
   8. **A fala do passo 14 de 14 a 17:** "força, movimento e energia para o dia", porque nem todo adolescente corre.
+  9. **Os textos das metas do passo 14** entram no `voz.md` (o passo 14). O do transtorno alimentar deixa de citar
+     "Metas do dia" (o Hoje ainda não existe): "Você pode pedir para ver quando quiser."
+  10. **Escolher já avança** com um toque, com Espaço ou com Enter. As setas do teclado só marcam (WCAG 3.2.2). Tocar
+      na opção já marcada também avança, para quem voltou do "Mudar um número" não ficar preso.
+  11. **O "Voltar" do e-mail** leva ao último passo do Começo que valeu para a pessoa: a proposta, ou o cuidado no modo
+      cuidado.
+  12. **Quem para no meio** não deixa as respostas no aparelho para sempre: sem mexer no Começo por 7 dias, elas
+      saem. As que esperam para subir, depois de entrar, ficam.
 - **Os textos fixos de segurança** (7.2, 7.4, 7.6, 7.7, 7.8, 7.9) entram como estão no `voz.md`, sem a marca de rascunho na
   tela. A Q-016 (quem revisa esses textos) precisa fechar antes de o app abrir no PR 20.
+- **No banco, o mesmo do coração:** a `toada.restricoes` do `sql/007` ainda não põe o problema no coração no "sem
+  déficit". Um SQL novo corrige (um arquivo aplicado nunca é editado), antes de o motor do
+  servidor usar as restrições (entrega 2).
 
 ## DEC-132 — A base do app real: a pasta `app/`, a sessão, a fila e o service worker
 
