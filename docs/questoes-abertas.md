@@ -10,13 +10,24 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-205**. (A Q-129 ficou sem uso.)
+Próximo número livre: **Q-207**. (A Q-129 ficou sem uso.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
 ## Em aberto
 
-**Nenhuma questão de produto em aberto.** As Q-198 a Q-200, a Q-203 e a Q-204 viraram a DEC-145, e as Q-201 e Q-202, a DEC-146 (05/12/2026). As Q-196 e Q-197 viraram a DEC-142, e as Q-189 a Q-195, as DEC-140 e
+- **Q-205** (`fluxo/administrador.md`, DEC-147) O primeiro acesso do administrador. A DEC-146 diz que, sem senha
+  gravada, a entrada com o e-mail do administrador manda o código. Se a tela "Entrar" fizer isso, ela passa a dizer a
+  quem tentar que aquele é o e-mail do administrador e que ainda não há senha. **Sugestão:** o primeiro acesso é o
+  link "Primeiro acesso ou esqueci a senha" (o e-mail e "Mandar o código"), e "Entrar" sem senha gravada responde
+  "não confere", como qualquer erro. Até a resposta, fica assim.
+- **Q-206** (`fluxo/administrador.md`, DEC-147) Um teto do dia na senha nova. O código da senha nova pode ser pedido
+  por qualquer um com o e-mail do administrador, e o bloqueio por lugar não segura quem tenta de muitos lugares.
+  **Sugestão:** 20 códigos errados da senha nova em 24 horas, somando todos os lugares, fecham a senha nova até
+  completar o dia, como os 20 erros da DEC-126 na entrada do app (a entrada com senha e código continua). Até a
+  resposta, fica assim.
+
+**Nenhuma outra questão de produto em aberto.** As Q-198 a Q-200, a Q-203 e a Q-204 viraram a DEC-145, e as Q-201 e Q-202, a DEC-146 (05/12/2026). As Q-196 e Q-197 viraram a DEC-142, e as Q-189 a Q-195, as DEC-140 e
 DEC-141 (05/12/2026). As da trilha de design viraram decisões: a Q-186, a DEC-112 (substituída
 pela DEC-115); a Q-187 (as ações rápidas do Hoje), a DEC-113; a Q-188 (a tela acesa no treino), a DEC-114. A Q-184 (o e-mail
 dos códigos) virou a DEC-111. A última da Fase 2, a Q-174, virou a DEC-089; as do banco no Supabase (Q-175 a Q-179 e

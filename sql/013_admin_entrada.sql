@@ -35,6 +35,7 @@ COMMENT ON COLUMN toada.admin_acesso.email_em IS 'Quando o e-mail foi gravado ou
 CREATE TABLE IF NOT EXISTS toada.admin_codigos (
   id          bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   para        text NOT NULL CHECK (para IN ('entrar', 'senha')),
+  desafio_hash text NOT NULL CHECK (desafio_hash ~ '^[0-9a-f]{64}$'),
   codigo_hash text NOT NULL CHECK (codigo_hash ~ '^[0-9a-f]{64}$'),
   criado_em   timestamptz NOT NULL DEFAULT now(),
   vale_ate    timestamptz NOT NULL,
@@ -44,12 +45,14 @@ CREATE TABLE IF NOT EXISTS toada.admin_codigos (
 COMMENT ON TABLE toada.admin_codigos IS 'Os códigos de 6 números do administrador (a entrada num aparelho novo e a senha nova), só como resumo. Saem em 1 dia (DEC-147).';
 COMMENT ON COLUMN toada.admin_codigos.id IS 'Número do código.';
 COMMENT ON COLUMN toada.admin_codigos.para IS 'entrar: o segundo fator, depois da senha certa; senha: o primeiro acesso ou "Esqueci a senha".';
+COMMENT ON COLUMN toada.admin_codigos.desafio_hash IS 'SHA-256 do desafio que só quem pediu recebeu (a senha certa, na entrada; o pedido da senha nova): o código só vale com ele, e o "Reenviar código" também.';
 COMMENT ON COLUMN toada.admin_codigos.codigo_hash IS 'SHA-256 do id com o código: o código só sai uma vez, para o e-mail.';
-COMMENT ON COLUMN toada.admin_codigos.criado_em IS 'Quando o código foi gerado. Conta no limite de 5 por hora.';
+COMMENT ON COLUMN toada.admin_codigos.criado_em IS 'Quando o código foi gerado. Conta no limite de 5 por hora do seu tipo.';
 COMMENT ON COLUMN toada.admin_codigos.vale_ate IS '10 minutos depois de criado.';
-COMMENT ON COLUMN toada.admin_codigos.erros IS 'Quantas vezes erraram este código. No 5º, ele deixa de valer.';
+COMMENT ON COLUMN toada.admin_codigos.erros IS 'Quantas vezes erraram este código. No 5º, ele deixa de valer; os da senha nova somam também no teto de 20 por dia.';
 COMMENT ON COLUMN toada.admin_codigos.usado_em IS 'Quando foi usado, ou quando outro mais novo o substituiu. Usado não vale de novo.';
 CREATE INDEX IF NOT EXISTS admin_codigos_para ON toada.admin_codigos (para, criado_em);
+CREATE INDEX IF NOT EXISTS admin_codigos_desafio ON toada.admin_codigos (desafio_hash);
 
 CREATE TABLE IF NOT EXISTS toada.admin_lembrancas (
   id            bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -100,7 +103,7 @@ CREATE TABLE IF NOT EXISTS toada.admin_registro (
   id         bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   em         timestamptz NOT NULL DEFAULT now(),
   evento     text NOT NULL CHECK (evento IN ('email_gravado', 'email_trocado', 'entrou', 'senha_errada', 'codigo_errado',
-               'bloqueado', 'codigo_pedido', 'senha_criada', 'saiu', 'saiu_de_todos', 'aparelho_esquecido')),
+               'bloqueado', 'codigo_pedido', 'codigo_nao_saiu', 'senha_criada', 'saiu', 'saiu_de_todos', 'aparelho_esquecido')),
   hash_lugar text CHECK (hash_lugar IS NULL OR hash_lugar ~ '^[0-9a-f]{64}$'),
   aparelho   text NOT NULL DEFAULT '' CHECK (length(aparelho) <= 120),
   detalhe    jsonb NOT NULL DEFAULT '{}'::jsonb
@@ -177,9 +180,20 @@ END
 $fn$;
 COMMENT ON FUNCTION toada.admin_errou(text, text, text) IS 'Anota uma tentativa errada (senha ou código), com o registro, e devolve quantas faltam ou o bloqueio de 15 minutos.';
 
--- Gera um código de 6 números para o e-mail, até 5 por hora (somando entrar e senha). O anterior do mesmo tipo deixa
--- de valer (vale o último). Devolve { ok, codigo, email } ou { ok false, motivo, espera_minutos }.
-CREATE OR REPLACE FUNCTION toada.admin_novo_codigo(p_para text, p_lugar text, p_aparelho text)
+-- Um token aleatório de 32 bytes, em base64 de endereço (43 caracteres): sessão, lembrança e desafio.
+CREATE OR REPLACE FUNCTION toada.admin_token()
+RETURNS text
+LANGUAGE sql VOLATILE
+SET search_path = toada, public
+AS $fn$
+  SELECT translate(rtrim(encode(decode(toada.aleatorio_hex(32), 'hex'), 'base64'), '='), '+/', '-_');
+$fn$;
+COMMENT ON FUNCTION toada.admin_token() IS 'Um token aleatório forte de 43 caracteres (sessão, lembrança do aparelho e desafio do administrador).';
+
+-- Gera um código de 6 números para o e-mail, preso ao desafio de quem pediu. Até 5 por hora de cada tipo (a entrada e a
+-- senha nova contam à parte: pedir a senha nova não trava a entrada). O anterior do mesmo tipo deixa de valer (vale o
+-- último). Devolve { ok, codigo, email } ou { ok false, motivo: 'muitos_pedidos', espera_minutos }.
+CREATE OR REPLACE FUNCTION toada.admin_novo_codigo(p_para text, p_desafio_hash text, p_lugar text, p_aparelho text)
 RETURNS jsonb
 LANGUAGE plpgsql
 SET search_path = toada, public
@@ -189,14 +203,15 @@ DECLARE
   v_id     bigint;
   v_espera integer;
 BEGIN
-  IF (SELECT count(*) FROM toada.admin_codigos WHERE criado_em > now() - interval '1 hour') >= 5 THEN
+  IF (SELECT count(*) FROM toada.admin_codigos WHERE para = p_para AND criado_em > now() - interval '1 hour') >= 5 THEN
     SELECT greatest(1, ceil(extract(epoch FROM (min(c.criado_em) + interval '1 hour' - now())) / 60)::integer) INTO v_espera
-      FROM toada.admin_codigos c WHERE c.criado_em > now() - interval '1 hour';
+      FROM toada.admin_codigos c WHERE c.para = p_para AND c.criado_em > now() - interval '1 hour';
     RETURN jsonb_build_object('ok', false, 'motivo', 'muitos_pedidos', 'espera_minutos', v_espera);
   END IF;
   UPDATE toada.admin_codigos SET usado_em = now() WHERE para = p_para AND usado_em IS NULL;
   v_codigo := lpad((('x' || toada.aleatorio_hex(4))::bit(32)::bigint % 1000000)::text, 6, '0');
-  INSERT INTO toada.admin_codigos (para, codigo_hash, vale_ate) VALUES (p_para, repeat('0', 64), now() + interval '10 minutes')
+  INSERT INTO toada.admin_codigos (para, desafio_hash, codigo_hash, vale_ate)
+  VALUES (p_para, p_desafio_hash, repeat('0', 64), now() + interval '10 minutes')
   RETURNING id INTO v_id;
   UPDATE toada.admin_codigos SET codigo_hash = toada.hash_hex(v_id || ':' || v_codigo) WHERE id = v_id;
   INSERT INTO toada.admin_registro (evento, hash_lugar, aparelho, detalhe)
@@ -204,31 +219,38 @@ BEGIN
   RETURN jsonb_build_object('ok', true, 'codigo', v_codigo, 'email', (SELECT email FROM toada.admin_acesso));
 END
 $fn$;
-COMMENT ON FUNCTION toada.admin_novo_codigo(text, text, text) IS 'Gera o código de 6 números do administrador (10 minutos, vale o último, até 5 por hora; DEC-147). O código e o e-mail só seguem para o envio.';
+COMMENT ON FUNCTION toada.admin_novo_codigo(text, text, text, text) IS 'Gera o código de 6 números do administrador, preso a um desafio (10 minutos, vale o último, até 5 por hora de cada tipo; DEC-147). O código e o e-mail só seguem para o envio.';
 
--- Confere um código do tipo pedido: o último que vale. Errado conta no código (no 5º erro ele cai) e no lugar.
--- Devolve true quando confere, e o marca como usado.
-CREATE OR REPLACE FUNCTION toada.admin_codigo_confere(p_para text, p_codigo text)
-RETURNS boolean
+-- Confere o código do desafio: o último que vale, do tipo pedido e daquele desafio. Errado soma no código (no 5º erro
+-- ele cai). O código da senha nova tem também um teto do dia: 20 erros em 24 horas, somando todos os pedidos, fecham a
+-- senha nova até completar o dia (como os 20 erros da DEC-126), contra o chute espalhado por muitos lugares.
+-- Devolve 'certo', 'errado' ou 'fechado_dia'; o certo sai marcado como usado.
+CREATE OR REPLACE FUNCTION toada.admin_codigo_confere(p_para text, p_desafio text, p_codigo text)
+RETURNS text
 LANGUAGE plpgsql
 SET search_path = toada, public
 AS $fn$
 DECLARE
   v_c toada.admin_codigos%ROWTYPE;
 BEGIN
+  IF p_para = 'senha' AND (SELECT coalesce(sum(erros), 0) FROM toada.admin_codigos
+                            WHERE para = 'senha' AND criado_em > now() - interval '24 hours') >= 20 THEN
+    RETURN 'fechado_dia';
+  END IF;
+  IF coalesce(p_desafio, '') !~ '^[A-Za-z0-9_-]{43}$' THEN RETURN 'errado'; END IF;
   SELECT * INTO v_c FROM toada.admin_codigos
-   WHERE para = p_para AND usado_em IS NULL AND vale_ate > now() AND erros < 5
+   WHERE para = p_para AND desafio_hash = toada.hash_hex(p_desafio) AND usado_em IS NULL AND vale_ate > now() AND erros < 5
    ORDER BY id DESC LIMIT 1 FOR UPDATE;
-  IF NOT FOUND THEN RETURN false; END IF;
+  IF NOT FOUND THEN RETURN 'errado'; END IF;
   IF coalesce(p_codigo, '') ~ '^[0-9]{6}$' AND v_c.codigo_hash = toada.hash_hex(v_c.id || ':' || p_codigo) THEN
     UPDATE toada.admin_codigos SET usado_em = now() WHERE id = v_c.id;
-    RETURN true;
+    RETURN 'certo';
   END IF;
   UPDATE toada.admin_codigos SET erros = erros + 1 WHERE id = v_c.id;
-  RETURN false;
+  RETURN 'errado';
 END
 $fn$;
-COMMENT ON FUNCTION toada.admin_codigo_confere(text, text) IS 'Confere o último código que vale do tipo pedido e o marca como usado; o errado soma no código (5 erros e ele cai).';
+COMMENT ON FUNCTION toada.admin_codigo_confere(text, text, text) IS 'Confere o código de um desafio (o último que vale) e o marca como usado; o errado soma no código (5 erros e ele cai). A senha nova fecha no dia com 20 erros somados.';
 
 -- Cria a sessão (e, se pedido, a lembrança do aparelho). Os tokens saem uma vez só, para o aparelho.
 CREATE OR REPLACE FUNCTION toada.admin_nova_sessao(p_lembranca_id bigint, p_lembrar boolean, p_aparelho text, p_lugar text, p_detalhe jsonb)
@@ -237,13 +259,13 @@ LANGUAGE plpgsql
 SET search_path = toada, public
 AS $fn$
 DECLARE
-  v_token     text := translate(rtrim(encode(decode(toada.aleatorio_hex(32), 'hex'), 'base64'), '='), '+/', '-_');
+  v_token     text := toada.admin_token();
   v_lembranca text;
   v_lid       bigint := p_lembranca_id;
   v_aparelho  text := left(coalesce(p_aparelho, ''), 120);
 BEGIN
   IF v_lid IS NULL AND p_lembrar THEN
-    v_lembranca := translate(rtrim(encode(decode(toada.aleatorio_hex(32), 'hex'), 'base64'), '='), '+/', '-_');
+    v_lembranca := toada.admin_token();
     INSERT INTO toada.admin_lembrancas (token_hash, aparelho) VALUES (toada.hash_hex(v_lembranca), v_aparelho) RETURNING id INTO v_lid;
   END IF;
   INSERT INTO toada.admin_sessoes (token_hash, aparelho, lembranca_id) VALUES (toada.hash_hex(v_token), v_aparelho, v_lid);
@@ -308,31 +330,37 @@ COMMENT ON FUNCTION toada.admin_definir_email(text) IS 'Workflow 00: grava o e-m
 
 -- 4. O que o workflow 75 chama
 
--- Entrar: e-mail e senha. Num aparelho lembrado (o token da lembrança), entra direto; num aparelho novo, gera o código
--- da entrada para o e-mail. Errado (e-mail, senha ou ainda sem senha) dá a mesma resposta: "não confere".
--- Devolve { ok, token, lembranca?, vale_ate } ou { ok, passo: 'codigo', codigo, email } ou { ok false, motivo, ... }.
+-- Entrar: e-mail e senha. Num aparelho lembrado (o token da lembrança), entra direto; num aparelho novo, gera o desafio
+-- (só quem acertou a senha o recebe) e o código da entrada, preso a ele, para o e-mail. Errado (e-mail, senha ou ainda
+-- sem senha) dá a mesma resposta: "não confere". O bcrypt roda antes da trava, para uma enxurrada de pedidos não
+-- segurar os outros.
+-- Devolve { ok, token, lembranca?, vale_ate } ou { ok, passo: 'codigo', desafio, codigo, email } ou { ok false, ... }.
 CREATE OR REPLACE FUNCTION toada.admin_entrar(p_email text, p_senha text, p_lembranca text, p_aparelho text, p_ip text)
 RETURNS jsonb
 LANGUAGE plpgsql
 SET search_path = toada, public
 AS $fn$
 DECLARE
-  v_lugar  text := toada.admin_lugar(p_ip);
-  v_espera integer;
-  v_a      toada.admin_acesso%ROWTYPE;
-  v_certo  boolean;
-  v_lid    bigint;
-  v_r      jsonb;
+  v_lugar   text := toada.admin_lugar(p_ip);
+  v_espera  integer;
+  v_a       toada.admin_acesso%ROWTYPE;
+  v_certo   boolean;
+  v_lid     bigint;
+  v_desafio text;
+  v_r       jsonb;
 BEGIN
-  PERFORM pg_advisory_xact_lock(hashtext('toada.admin'));
   v_espera := toada.admin_espera(v_lugar);
   IF v_espera > 0 THEN RETURN jsonb_build_object('ok', false, 'motivo', 'bloqueado', 'espera_minutos', v_espera); END IF;
 
   SELECT * INTO v_a FROM toada.admin_acesso;
-  -- O bcrypt roda sempre (com um resumo qualquer quando não há senha): a resposta leva o mesmo tempo nos dois casos.
+  -- O bcrypt roda sempre (com um sal novo quando não há senha): a resposta leva o mesmo tempo nos dois casos.
   v_certo := coalesce(p_senha, '') <> '' AND length(p_senha) <= 200
              AND crypt(p_senha, coalesce(v_a.senha_hash, gen_salt('bf', 12))) = v_a.senha_hash
              AND v_a.email = lower(trim(coalesce(p_email, '')));
+
+  PERFORM pg_advisory_xact_lock(hashtext('toada.admin'));
+  v_espera := toada.admin_espera(v_lugar);
+  IF v_espera > 0 THEN RETURN jsonb_build_object('ok', false, 'motivo', 'bloqueado', 'espera_minutos', v_espera); END IF;
   IF NOT coalesce(v_certo, false) THEN RETURN toada.admin_errou(v_lugar, 'senha_errada', p_aparelho); END IF;
 
   -- O aparelho lembrado: até 30 dias sem uso e 90 no máximo.
@@ -346,15 +374,17 @@ BEGIN
     END IF;
   END IF;
 
-  v_r := toada.admin_novo_codigo('entrar', v_lugar, p_aparelho);
-  IF (v_r->>'ok')::boolean THEN v_r := v_r || jsonb_build_object('passo', 'codigo'); END IF;
+  v_desafio := toada.admin_token();
+  v_r := toada.admin_novo_codigo('entrar', toada.hash_hex(v_desafio), v_lugar, p_aparelho);
+  IF (v_r->>'ok')::boolean THEN v_r := v_r || jsonb_build_object('passo', 'codigo', 'desafio', v_desafio); END IF;
   RETURN v_r;
 END
 $fn$;
-COMMENT ON FUNCTION toada.admin_entrar(text, text, text, text, text) IS 'Workflow 75 (POST /admin/entrar): confere o e-mail e a senha (bcrypt) dentro do bloqueio do lugar; aparelho lembrado entra direto, aparelho novo recebe o código (DEC-146, DEC-147).';
+COMMENT ON FUNCTION toada.admin_entrar(text, text, text, text, text) IS 'Workflow 75 (POST /admin/entrar): confere o e-mail e a senha (bcrypt) dentro do bloqueio do lugar; aparelho lembrado entra direto, aparelho novo recebe o desafio e o código (DEC-146, DEC-147).';
 
--- O código da entrada (o segundo fator). Certo: a sessão e, com "Lembrar este aparelho", a lembrança.
-CREATE OR REPLACE FUNCTION toada.admin_conferir_codigo(p_codigo text, p_lembrar boolean, p_aparelho text, p_ip text)
+-- O código da entrada (o segundo fator), com o desafio que só quem acertou a senha recebeu. Certo: a sessão e, com
+-- "Lembrar este aparelho", a lembrança.
+CREATE OR REPLACE FUNCTION toada.admin_conferir_codigo(p_desafio text, p_codigo text, p_lembrar boolean, p_aparelho text, p_ip text)
 RETURNS jsonb
 LANGUAGE plpgsql
 SET search_path = toada, public
@@ -366,15 +396,15 @@ BEGIN
   PERFORM pg_advisory_xact_lock(hashtext('toada.admin'));
   v_espera := toada.admin_espera(v_lugar);
   IF v_espera > 0 THEN RETURN jsonb_build_object('ok', false, 'motivo', 'bloqueado', 'espera_minutos', v_espera); END IF;
-  IF NOT toada.admin_codigo_confere('entrar', p_codigo) THEN RETURN toada.admin_errou(v_lugar, 'codigo_errado', p_aparelho); END IF;
+  IF toada.admin_codigo_confere('entrar', p_desafio, p_codigo) <> 'certo' THEN RETURN toada.admin_errou(v_lugar, 'codigo_errado', p_aparelho); END IF;
   RETURN toada.admin_nova_sessao(NULL, coalesce(p_lembrar, false), p_aparelho, v_lugar, jsonb_build_object('por', 'codigo'));
 END
 $fn$;
-COMMENT ON FUNCTION toada.admin_conferir_codigo(text, boolean, text, text) IS 'Workflow 75 (POST /admin/codigo): confere o código da entrada (10 minutos, uma vez só); o errado conta no bloqueio do lugar. Certo: a sessão e, se pedido, a lembrança.';
+COMMENT ON FUNCTION toada.admin_conferir_codigo(text, text, boolean, text, text) IS 'Workflow 75 (POST /admin/codigo): confere o código do desafio da entrada (10 minutos, uma vez só); o errado conta no bloqueio do lugar. Certo: a sessão e, se pedido, a lembrança.';
 
--- "Reenviar código" na tela do código: só depois de uma senha certa (um código da entrada pedido nos últimos 30
--- minutos). Senão, a mesma resposta, sem código.
-CREATE OR REPLACE FUNCTION toada.admin_reenviar(p_aparelho text, p_ip text)
+-- "Reenviar código" na tela do código: só com o desafio da senha certa, até 30 minutos depois dela (o desafio não se
+-- renova). Vencido ou desconhecido: "desafio_vencido", e a tela volta para "Entrar".
+CREATE OR REPLACE FUNCTION toada.admin_reenviar(p_desafio text, p_aparelho text, p_ip text)
 RETURNS jsonb
 LANGUAGE plpgsql
 SET search_path = toada, public
@@ -382,44 +412,51 @@ AS $fn$
 DECLARE
   v_lugar  text := toada.admin_lugar(p_ip);
   v_espera integer;
+  v_hash   text;
 BEGIN
   PERFORM pg_advisory_xact_lock(hashtext('toada.admin'));
   v_espera := toada.admin_espera(v_lugar);
   IF v_espera > 0 THEN RETURN jsonb_build_object('ok', false, 'motivo', 'bloqueado', 'espera_minutos', v_espera); END IF;
-  IF NOT EXISTS (SELECT 1 FROM toada.admin_codigos WHERE para = 'entrar' AND criado_em > now() - interval '30 minutes'
-                    AND (usado_em IS NULL OR vale_ate < now() OR erros >= 5)) THEN
-    RETURN jsonb_build_object('ok', true, 'enviar', false);
+  IF coalesce(p_desafio, '') !~ '^[A-Za-z0-9_-]{43}$' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'desafio_vencido'); END IF;
+  v_hash := toada.hash_hex(p_desafio);
+  IF coalesce((SELECT min(criado_em) FROM toada.admin_codigos WHERE para = 'entrar' AND desafio_hash = v_hash), '-infinity')
+     < now() - interval '30 minutes' THEN
+    RETURN jsonb_build_object('ok', false, 'motivo', 'desafio_vencido');
   END IF;
-  RETURN toada.admin_novo_codigo('entrar', v_lugar, p_aparelho);
+  RETURN toada.admin_novo_codigo('entrar', v_hash, v_lugar, p_aparelho);
 END
 $fn$;
-COMMENT ON FUNCTION toada.admin_reenviar(text, text) IS 'Workflow 75 (POST /admin/reenviar): outro código da entrada, só depois de uma senha certa nos últimos 30 minutos, até 5 códigos por hora (DEC-147).';
+COMMENT ON FUNCTION toada.admin_reenviar(text, text, text) IS 'Workflow 75 (POST /admin/reenviar): outro código do mesmo desafio da entrada, até 30 minutos depois da senha certa, até 5 códigos por hora (DEC-147).';
 
--- "Primeiro acesso ou esqueci a senha": o e-mail. O do administrador recebe o código da senha nova; qualquer outro
--- recebe a mesma resposta, sem código. O e-mail errado não conta no bloqueio (não é tentativa de senha).
+-- "Primeiro acesso ou esqueci a senha": o e-mail. A resposta é sempre um desafio novo, para qualquer e-mail; só o do
+-- administrador, dentro do limite, ganha também o código para o e-mail (o workflow responde antes de mandar, sem dizer
+-- se mandou). O e-mail errado não conta no bloqueio (não é tentativa de senha).
 CREATE OR REPLACE FUNCTION toada.admin_pedir_senha(p_email text, p_aparelho text, p_ip text)
 RETURNS jsonb
 LANGUAGE plpgsql
 SET search_path = toada, public
 AS $fn$
 DECLARE
-  v_lugar  text := toada.admin_lugar(p_ip);
-  v_espera integer;
+  v_lugar   text := toada.admin_lugar(p_ip);
+  v_espera  integer;
+  v_desafio text := toada.admin_token();
+  v_r       jsonb;
 BEGIN
   PERFORM pg_advisory_xact_lock(hashtext('toada.admin'));
   v_espera := toada.admin_espera(v_lugar);
   IF v_espera > 0 THEN RETURN jsonb_build_object('ok', false, 'motivo', 'bloqueado', 'espera_minutos', v_espera); END IF;
-  IF NOT EXISTS (SELECT 1 FROM toada.admin_acesso WHERE email = lower(trim(coalesce(p_email, '')))) THEN
-    RETURN jsonb_build_object('ok', true, 'enviar', false);
+  IF EXISTS (SELECT 1 FROM toada.admin_acesso WHERE email = lower(trim(coalesce(p_email, '')))) THEN
+    v_r := toada.admin_novo_codigo('senha', toada.hash_hex(v_desafio), v_lugar, p_aparelho);
+    IF (v_r->>'ok')::boolean THEN RETURN v_r || jsonb_build_object('desafio', v_desafio); END IF;
   END IF;
-  RETURN toada.admin_novo_codigo('senha', v_lugar, p_aparelho);
+  RETURN jsonb_build_object('ok', true, 'desafio', v_desafio);
 END
 $fn$;
-COMMENT ON FUNCTION toada.admin_pedir_senha(text, text, text) IS 'Workflow 75 (POST /admin/senha-pedir): o código da senha nova ao e-mail do administrador (o primeiro acesso e "Esqueci a senha", DEC-146); outro e-mail recebe a mesma resposta, sem código.';
+COMMENT ON FUNCTION toada.admin_pedir_senha(text, text, text) IS 'Workflow 75 (POST /admin/senha-pedir): sempre um desafio novo; só o e-mail do administrador, dentro do limite, ganha também o código da senha nova (DEC-146, DEC-147). A resposta não diz se o código saiu.';
 
--- A senha nova, com o código da senha. Certo: grava o bcrypt, encerra as sessões e esquece os aparelhos; a tela volta
--- para "Entrar". A senha tem de 12 a 200 caracteres.
-CREATE OR REPLACE FUNCTION toada.admin_criar_senha(p_codigo text, p_senha text, p_aparelho text, p_ip text)
+-- A senha nova, com o desafio e o código da senha. Certo: grava o bcrypt, encerra as sessões e esquece os aparelhos; a
+-- tela volta para "Entrar". A senha tem de 12 a 200 caracteres.
+CREATE OR REPLACE FUNCTION toada.admin_criar_senha(p_desafio text, p_codigo text, p_senha text, p_aparelho text, p_ip text)
 RETURNS jsonb
 LANGUAGE plpgsql
 SET search_path = toada, public
@@ -428,13 +465,16 @@ DECLARE
   v_lugar  text := toada.admin_lugar(p_ip);
   v_espera integer;
   v_n      integer;
+  v_c      text;
 BEGIN
   IF char_length(coalesce(p_senha, '')) < 12 THEN RETURN jsonb_build_object('ok', false, 'motivo', 'senha_curta'); END IF;
   IF char_length(p_senha) > 200 THEN RETURN jsonb_build_object('ok', false, 'motivo', 'senha_longa'); END IF;
   PERFORM pg_advisory_xact_lock(hashtext('toada.admin'));
   v_espera := toada.admin_espera(v_lugar);
   IF v_espera > 0 THEN RETURN jsonb_build_object('ok', false, 'motivo', 'bloqueado', 'espera_minutos', v_espera); END IF;
-  IF NOT toada.admin_codigo_confere('senha', p_codigo) THEN RETURN toada.admin_errou(v_lugar, 'codigo_errado', p_aparelho); END IF;
+  v_c := toada.admin_codigo_confere('senha', p_desafio, p_codigo);
+  IF v_c = 'fechado_dia' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'senha_fechada_hoje'); END IF;
+  IF v_c <> 'certo' THEN RETURN toada.admin_errou(v_lugar, 'codigo_errado', p_aparelho); END IF;
   UPDATE toada.admin_acesso SET senha_hash = crypt(p_senha, gen_salt('bf', 12)), senha_em = now();
   v_n := toada.admin_encerrar_tudo();
   INSERT INTO toada.admin_registro (evento, hash_lugar, aparelho, detalhe)
@@ -442,7 +482,26 @@ BEGIN
   RETURN jsonb_build_object('ok', true);
 END
 $fn$;
-COMMENT ON FUNCTION toada.admin_criar_senha(text, text, text, text) IS 'Workflow 75 (POST /admin/senha): confere o código da senha e grava a senha nova (bcrypt, 12 a 200 caracteres); encerra as sessões e esquece os aparelhos (DEC-146, DEC-147).';
+COMMENT ON FUNCTION toada.admin_criar_senha(text, text, text, text, text) IS 'Workflow 75 (POST /admin/senha): confere o desafio e o código da senha e grava a senha nova (bcrypt, 12 a 200 caracteres); encerra as sessões e esquece os aparelhos (DEC-146, DEC-147). 20 erros do dia fecham a senha nova até completar o dia.';
+
+-- O e-mail com o código não saiu (o Resend recusou ou não respondeu): o código daquele desafio cai e não conta no
+-- limite da hora; a falha vai para o workflow 01 pelo próprio 75.
+CREATE OR REPLACE FUNCTION toada.admin_codigo_nao_saiu(p_desafio text)
+RETURNS integer
+LANGUAGE plpgsql
+SET search_path = toada, public
+AS $fn$
+DECLARE
+  v_n integer;
+BEGIN
+  IF coalesce(p_desafio, '') !~ '^[A-Za-z0-9_-]{43}$' THEN RETURN 0; END IF;
+  DELETE FROM toada.admin_codigos WHERE id = (SELECT max(id) FROM toada.admin_codigos WHERE desafio_hash = toada.hash_hex(p_desafio));
+  GET DIAGNOSTICS v_n = ROW_COUNT;
+  IF v_n > 0 THEN INSERT INTO toada.admin_registro (evento) VALUES ('codigo_nao_saiu'); END IF;
+  RETURN v_n;
+END
+$fn$;
+COMMENT ON FUNCTION toada.admin_codigo_nao_saiu(text) IS 'Workflow 75: o código cujo e-mail não saiu cai e não conta no limite da hora.';
 
 -- O porteiro do administrador: a sessão vale 8 horas e 30 minutos sem uso. Cada pedido renova o "sem uso".
 CREATE OR REPLACE FUNCTION toada.admin_porteiro(p_token text)
@@ -604,9 +663,10 @@ BEGIN
   GET DIAGNOSTICS v_n = ROW_COUNT; v_admin := v_admin + v_n;
 
   PERFORM toada.marcar_rodada(2::smallint);
-  RETURN jsonb_build_object('apagados', jsonb_build_object('codigos', v_codigos, 'sessoes', v_sessoes, 'contas', v_contas,
-    'responsaveis', v_resp, 'tentativas_ip', v_ip, 'vinculos_18', v_18, 'sem_responsavel_90', v_90, 'tempo_uso', v_tempo,
-    'administrador', v_admin));
+  RETURN jsonb_build_object('apagados', jsonb_build_object('codigos', v_codigos, 'sessoes', v_sessoes, 'contas', v_contas, 'responsaveis', v_resp,
+                                                           'tentativas_ip', v_ip, 'sem_responsavel', v_90, 'tempo_uso', v_tempo,
+                                                           'administrador', v_admin),
+                            'vinculos_aos_18', v_18);
 END
 $fn$;
 COMMENT ON FUNCTION toada.limpeza_diaria() IS 'Workflow 02: a limpeza diária. Códigos de entrada depois de 1 dia, sessões encerradas ou vencidas depois de 30 dias, as contas excluídas depois dos 7 dias, o vínculo de quem fez 18 (DEC-137), as contas 90 dias sem responsável (DEC-140), o responsável sem vínculo vivo (DEC-030, DEC-125), o tempo de uso depois de 14 dias (DEC-145), as tentativas por rede depois de 24 horas (DEC-129) e o que é do administrador (DEC-147). Devolve só contagens.';
@@ -614,9 +674,10 @@ COMMENT ON FUNCTION toada.limpeza_diaria() IS 'Workflow 02: a limpeza diária. C
 REVOKE ALL ON TABLE toada.admin_acesso, toada.admin_codigos, toada.admin_lembrancas, toada.admin_sessoes,
   toada.admin_tentativas, toada.admin_registro FROM PUBLIC;
 REVOKE ALL ON FUNCTION toada.admin_lugar(text), toada.admin_espera(text), toada.admin_errou(text, text, text),
-  toada.admin_novo_codigo(text, text, text), toada.admin_codigo_confere(text, text),
+  toada.admin_token(), toada.admin_novo_codigo(text, text, text, text), toada.admin_codigo_confere(text, text, text),
+  toada.admin_codigo_nao_saiu(text),
   toada.admin_nova_sessao(bigint, boolean, text, text, jsonb), toada.admin_encerrar_tudo(),
   toada.admin_definir_email(text), toada.admin_entrar(text, text, text, text, text),
-  toada.admin_conferir_codigo(text, boolean, text, text), toada.admin_reenviar(text, text),
-  toada.admin_pedir_senha(text, text, text), toada.admin_criar_senha(text, text, text, text),
+  toada.admin_conferir_codigo(text, text, boolean, text, text), toada.admin_reenviar(text, text, text),
+  toada.admin_pedir_senha(text, text, text), toada.admin_criar_senha(text, text, text, text, text),
   toada.admin_porteiro(text), toada.admin_sair(text, boolean, text), toada.limpeza_diaria() FROM PUBLIC;
