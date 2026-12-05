@@ -21,6 +21,11 @@ DEC-132 e DEC-133 são dos PRs da base do app (#119) e das telas do Começo (#12
     `imc_baixo`.
 - **O resto fica igual:** o modo cuidado, a gestação, a doença renal, a insulina, o transtorno alimentar, as calorias à
   vista, o jejum e o sal. Nenhuma tabela nova e nenhum dado muda; o arquivo pode rodar de novo.
+- **A Q-016 antes do PR 20:** o PR 20 (as telas do Hoje e da conversa) é o que abre o app e não entra sem a Q-016
+  (quem escreve e revisa os textos fixos de segurança) fechada. A questão é do Jean e fica na lista dele
+  (saas-standards#2); o plano (seção 6) e a descrição do PR 20 dizem o mesmo.
+- **No fluxo:** `motor.md`, `entrada.md`, `dados.md` e o item 2.10 de `funcionalidades.md` dizem o mesmo (o remédio
+  para emagrecer: "sem déficit do app", como o protocolo de `condicoes-especiais.md`).
 - **Testado** no Postgres local, com o 001 ao 008 aplicados do zero e o 008 duas vezes, com a Ana (adulta, 12/03/1994)
   e o Lucas (15 anos, 02/03/2011), inventados, em datas fixas: 12 casos, todos iguais ao `motor.js`; com a função
   antiga do 007, os 5 casos novos falham.
@@ -133,7 +138,7 @@ que se grava continuam os de `dados.md` e `entrada.md`.
 
 - **Por quê:** o workflow 11 (o começo, PR 6) grava o corpo, a saúde e os objetivos, que estavam no SQL do PR 17. Sem
   as tabelas, o 11 não tem onde gravar. Agora o `sql/007_corpo_saude_objetivos.sql` entra no PR 6 com o 11; o do
-  administrador passa a ser o `008`.
+  administrador passa a ser o `008` (virou o `009`, DEC-134).
 - **O que entra no 007:** a `corpo` (o `sexo_calculo` e a altura), a `pesagens`, a `saude` (a triagem, a gestação e o
   "Antes do déficit"), a `objetivos`, a `experiencias` (por modalidade, DEC-061) e a coluna `rotina_trabalho` da
   `pessoas`. Do dicionário: a `triagem_seguranca` são as 9 colunas da triagem; da `condicoes_saude`, o começo pergunta

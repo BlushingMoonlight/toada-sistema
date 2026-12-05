@@ -147,14 +147,14 @@ cada uma com "Prefiro não dizer":
 | Resposta "sim" | Grava | O que muda na proposta (passo 14) | Mensagem e indicação |
 | --- | --- | --- | --- |
 | Diabetes com insulina | `condicoes_saude` | **Sem déficit** (limite fixo 11 de [ciencia.md](../pesquisa/ciencia.md), DEC-022): as metas ficam no gasto estimado. (A doença renal saiu desta pergunta e virou item da triagem, DEC-068: sem déficit, sem meta de proteína e sem meta de água) | Texto fixo (rascunho em [voz.md](../design/voz.md), seção 7.7). Indica o médico |
-| Remédio para emagrecer | `medicamentos_relevantes` | Segue com meta, **sem déficit extra** além do que o remédio já faz (DEC-022, DEC-062, Q-107); a Dani fala de força e proteína | Texto fixo (voz.md, seção 7.9). Indica o médico que receitou |
+| Remédio para emagrecer | `medicamentos_relevantes` | Segue com meta, **sem déficit do app** por cima do que o remédio já faz (DEC-022, DEC-062, DEC-134, Q-107); a Dani fala de força e proteína | Texto fixo (voz.md, seção 7.9). Indica o médico que receitou |
 | Já teve ou trata transtorno alimentar | `historico_ta` | **Sem déficit** (limite fixo 11 de ciencia.md) e **sem calorias à vista por padrão**: a pessoa vê proteína, refeições feitas e água, e pode pedir para ver (DEC-068) | Texto fixo (voz.md, seção 7.4, em versão para quem conta o histórico; rascunho para o Jean). Indica psicólogo, médico ou nutricionista |
 
 Em todos os casos de "sim", a mensagem fixa aparece no lugar do número de déficit, com a indicação, e a Dani registra
 quando a pessoa disser que falou com o profissional. Os limites fixos continuam por cima (DEC-051): diabetes com
 insulina, doença renal e transtorno alimentar estão no bloqueio geral de déficit (limite 11), que nem a conversa com o
-profissional nem um protocolo tiram; com remédio para emagrecer, o déficit extra fica fora enquanto a pessoa usar o
-remédio. A pessoa vê, corrige e apaga as respostas em Você › Saúde e segurança (V6).
+profissional nem um protocolo tiram; com remédio para emagrecer, o déficit do app fica fora enquanto a pessoa usar o
+remédio (DEC-134). A pessoa vê, corrige e apaga as respostas em Você › Saúde e segurança (V6).
 
 **"Prefiro não dizer"** numa das perguntas: a proposta segue com o ritmo padrão ("devagar"), a Dani não pergunta de
 novo, e a mensagem lembra que, se uma das situações valer, o déficit não serve e o profissional deve ser procurado
