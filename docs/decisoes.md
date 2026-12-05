@@ -11,8 +11,8 @@ Próximo número livre: **DEC-142**.
 perde, a pessoa pede outro: na entrada, depois do código do e-mail, a mensagem "Esta conta está sendo excluída" ganha
 "Mandar o e-mail de novo". O código novo do "Desfazer" troca o anterior (só o último vale). Na exclusão pedida pelo
 responsável (DEC-140), para quem vai o e-mail novo é a Q-197. Entra no PR 11a, junto com a exclusão pelo
-responsável (DEC-140), que mexe no
-mesmo e-mail do "Desfazer": no servidor, os workflows 10 e 14; a tela, no 11b.
+responsável (DEC-140), que mexe no mesmo e-mail do "Desfazer": no servidor, os workflows 10 e 14; a tela, no
+11b.
 
 ## DEC-140 — A área do responsável, R3 a R5: as respostas do Jean
 
