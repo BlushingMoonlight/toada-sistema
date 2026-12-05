@@ -17,9 +17,17 @@ sobre o `010_responsavel` e a primeira metade do workflow 15 (DEC-137).
   escondido, com uma ação só: "Reenviar convite" (sem e-mail: o do convite que vale) ou, sem convite, "Mandar
   convite", que abre o passo 17. Confirmado, a ação some, e o app libera o que esperava e sobe o começo guardado no
   aparelho. "Compartilhar com o responsável" e "Trocar e-mail" ficam para depois da Q-065.
+- **A confirmação em outro aparelho:** enquanto a conta espera o responsável, cada abertura do app pergunta o estado ao
+  workflow 15 (V12 e o passo 17 já perguntam pelo próprio caminho). Confirmado, a conta abre e o começo sobe, sem o
+  adolescente precisar abrir V12.
 - **A área do responsável é outra conta no mesmo app:** a sessão dele fica à parte da do adolescente
   (`toada-sessao-resp`), e uma não derruba a outra. O link do convite abre direto no código, com o e-mail depois do
   `#`, que sai do endereço na hora. A entrada tem um erro só para o código errado, vencido ou bloqueado (DEC-137).
+  Com o link de um convite, a entrada pede sempre o código, mesmo com a sessão aberta: é ela que liga o convite novo
+  (de um irmão) ao responsável. A sessão de antes no aparelho sai também no servidor. Nas páginas da área, nada do
+  adolescente sobe (nem a fila nem o começo), para uma sessão não derrubar a outra.
+- **Confirmar do e-mail em 4 toques (DEC-091):** abrir o convite, digitar o código, marcar a autorização e confirmar.
+  Com um convite só esperando, o código leva direto à confirmação; com mais de um, a R.
 - **R, a confirmação e R2:** R lista os adolescentes, com o estado e a ação de cada um ("Confirmar o vínculo" ou
   abrir). A confirmação mostra o que já começa no mais protegido e as duas autorizações (a de saúde obrigatória, a
   das fotos opcional, DEC-091); o botão só liga com a de saúde. R2 mostra, por enquanto, só a conta e as permissões,

@@ -338,7 +338,8 @@ Molde: **o que houve + o que fazer**, em uma ou duas frases. Sem culpa ("você d
 | O convite com o e-mail do próprio adolescente (DEC-137) | "Esse é o seu e-mail. Escreva o do seu responsável." | — |
 | O endereço do responsável recusou o convite (DEC-137) | "O e-mail do responsável não recebeu o convite. Mande para outro e-mail." | — |
 | O convite não saiu (DEC-137) | "Não deu para mandar o convite agora. Tente de novo em alguns minutos." | — (o botão da tela tenta de novo) |
-| Muitos convites da mesma rede (DEC-129, DEC-137) | "Muitos convites saíram desta rede agora. Espere alguns minutos e tente de novo." | — |
+| Muitos convites da mesma rede (DEC-129, DEC-137) | "Muitos convites saíram desta rede agora. Espere alguns minutos e tente de novo." (no limite do dia: "Muitos convites saíram desta rede hoje. Tente de novo mais tarde ou de outra rede, como os dados do celular.") | — |
+| Convite ou confirmação depois dos 18 anos (DEC-137) | "Com 18 anos, a conta não precisa mais de responsável." | — |
 | De 14 a 17, dar de novo o que o responsável retirou (DEC-135) | "Quem tirou esta permissão foi o seu responsável. Só o responsável pode dar de novo." | — |
 | Sessão acabou | "Por segurança, entre de novo. Seus dados estão guardados." | "Entrar" |
 | Câmera bloqueada | "A câmera está bloqueada para o Toada. Libere em Ajustes › Safari › Câmera, ou registre de outro jeito." | "Buscar alimento" |
