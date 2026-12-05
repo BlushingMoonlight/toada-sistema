@@ -3,7 +3,30 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-132**.
+Próximo número livre: **DEC-133**.
+
+## DEC-132 — A base do app real: a pasta `app/`, a sessão, a fila e o service worker
+
+05/12/2026. O PR 5 da entrega 1 (DEC-123), no `toada`.
+
+- **A pasta:** o app real fica em `app/` no `toada`, servido em `https://blushingmoonlight.github.io/toada/app/`, ao
+  lado do protótipo (`prototipo/`, que continua como está). Todo caminho é relativo (DEC-103): o manifesto com
+  `start_url` e `scope` em `./`, o service worker registrado como `sw.js`.
+- **Fechado até o Hoje:** enquanto o Hoje real não existe (PR 20), as telas de `app/` levam `noindex` e nada no site
+  aponta para elas. Quando o Hoje entrar, a raiz do site passa a abrir o app direto no começo (DEC-023) e o `noindex`
+  sai, no mesmo PR.
+- **A sessão:** o token que o workflow 10 devolve fica só no aparelho e vai no cabeçalho `Authorization`. Quando o
+  porteiro recusa (401), o token sai do aparelho e o app volta ao e-mail com "Sessão acabou" (`voz.md`, 6.5).
+- **As respostas do começo** ficam no aparelho até a conta existir (`entrada.md`: "Até aqui, nada saiu do seu
+  aparelho"). No código, sobem só a data de nascimento e o nome, que o workflow 10 usa; o resto sobe pelo workflow 11.
+- **A fila sem internet:** o que a pessoa registrar sem conexão fica no aparelho e sobe na ordem, um por vez, quando a
+  conexão volta. Recusado de vez pelo servidor (4xx, fora sessão e limite), sai da fila; sem rede, sem sessão ou com o
+  servidor fora, fica.
+- **O service worker:** guarda as telas, o estilo, as fontes e os ícones para o app abrir sem internet; as telas vêm
+  primeiro da rede. A API nunca passa por ele. O Web Push entra no PR 25.
+- **Os textos** de cada resposta do workflow 10 são os de `voz.md`, 6.5. Nenhum dado de saúde vai para o endereço da
+  página nem para o console.
+- **A conferência:** o `verificar_design.mjs` confere também as telas de `app/`.
 
 ## DEC-131 — Na gestação, o treino só com a liberação de quem acompanha
 

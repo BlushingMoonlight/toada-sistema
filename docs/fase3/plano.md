@@ -81,8 +81,8 @@ anterior e de o Jean testar num iPhone e num iPad de verdade (Q-060).
 
 ### As telas reais
 
-- **Onde:** no `toada`, numa pasta nova do app (o nome sai no primeiro PR de tela), servida pelo GitHub Pages em
-  `https://blushingmoonlight.github.io/toada/`, sem domínio próprio por enquanto (DEC-015, DEC-103). O protótipo
+- **Onde:** no `toada`, na pasta `app/` (DEC-132), servida pelo GitHub Pages em
+  `https://blushingmoonlight.github.io/toada/app/`, sem domínio próprio por enquanto (DEC-015, DEC-103). O protótipo
   continua em `prototipo/`, com `noindex`.
 - **Como:** cada tela real nasce da tela **aprovada na prancheta** (`docs/design/pranchetas.md`), com o mesmo `data-tela`
   do protótipo, os mesmos tokens e os mesmos componentes; o HTML do protótipo serve de base só no que a prancheta não
