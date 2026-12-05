@@ -1,13 +1,9 @@
 {
+  "id": "D12Ei2v8sUdg56VG",
   "name": "03 - Sistema - Porteiro",
   "active": true,
   "nodes": [
     {
-      "parameters": {
-        "content": "## Porteiro\n\nTodo webhook do app começa chamando este workflow com o **token** que veio no cabeçalho. Ele devolve quem é (`ok: true`, `quem` pessoa ou responsavel, o `pessoa_id` ou o `responsavel_id`, a `faixa_etaria` e o `estado` da conta) ou a recusa (`ok: false` e o `motivo`). Nenhum workflow confia em dado do pedido para saber quem é a pessoa.\n\nA regra fica no banco (**toada.porteiro**, do 004_conta, DEC-125): confere o SHA-256 do token na tabela das sessões (90 dias sem uso, 365 no máximo).",
-        "height": 300,
-        "width": 420
-      },
       "id": "d6f40fb6-2808-5f9b-a015-e22ecdf9ac13",
       "name": "Leia-me",
       "type": "n8n-nodes-base.stickyNote",
@@ -15,9 +11,22 @@
       "position": [
         -200,
         -120
-      ]
+      ],
+      "parameters": {
+        "content": "## Porteiro\n\nTodo webhook do app começa chamando este workflow com o **token** que veio no cabeçalho. Ele devolve quem é (`ok: true`, `quem` pessoa ou responsavel, o `pessoa_id` ou o `responsavel_id`, a `faixa_etaria` e o `estado` da conta) ou a recusa (`ok: false` e o `motivo`). Nenhum workflow confia em dado do pedido para saber quem é a pessoa.\n\nA regra fica no banco (**toada.porteiro**, do 004_conta, DEC-125): confere o SHA-256 do token na tabela das sessões (90 dias sem uso, 365 no máximo).",
+        "height": 300,
+        "width": 420
+      }
     },
     {
+      "id": "26b0566f-a85e-55d2-87cb-eb877e122573",
+      "name": "Receber o token",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        200
+      ],
       "parameters": {
         "workflowInputs": {
           "values": [
@@ -27,24 +36,9 @@
             }
           ]
         }
-      },
-      "id": "26b0566f-a85e-55d2-87cb-eb877e122573",
-      "name": "Receber o token",
-      "type": "n8n-nodes-base.executeWorkflowTrigger",
-      "typeVersion": 1.1,
-      "position": [
-        0,
-        200
-      ]
+      }
     },
     {
-      "parameters": {
-        "operation": "executeQuery",
-        "query": "SELECT toada.porteiro($1) AS resultado;",
-        "options": {
-          "queryReplacement": "={{ [ String($json.token || '') ] }}"
-        }
-      },
       "id": "ff2c89d3-699c-54a6-ae91-992470fec2e7",
       "name": "Conferir o token",
       "type": "n8n-nodes-base.postgres",
@@ -53,16 +47,21 @@
         220,
         200
       ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT toada.porteiro($1) AS resultado;",
+        "options": {
+          "queryReplacement": "={{ [ String($json.token || '') ] }}"
+        }
+      },
       "credentials": {
         "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
           "name": "Banco do Toada"
         }
       }
     },
     {
-      "parameters": {
-        "jsCode": "// Devolve { ok, quem, pessoa_id, responsavel_id, faixa_etaria, estado } ou { ok: false, motivo }. O token nunca sai\n// daqui. Motivos: sem_sessao, sessao_vencida, conta_excluindo, menos_de_14, sem_vinculo (toada.porteiro, DEC-125).\nconst r = $input.first().json.resultado || {};\nif (r.ok !== true) return [{ json: { ok: false, motivo: r.motivo || 'sem_sessao' } }];\nreturn [{ json: { ok: true, quem: r.quem || '', pessoa_id: r.pessoa_id || null, responsavel_id: r.responsavel_id || null, faixa_etaria: r.faixa_etaria || null, estado: r.estado || null, motivo: '' } }];\n"
-      },
       "id": "78595581-5433-5c02-bf62-2a374b5b2112",
       "name": "Devolver a pessoa ou a recusa",
       "type": "n8n-nodes-base.code",
@@ -70,7 +69,10 @@
       "position": [
         440,
         200
-      ]
+      ],
+      "parameters": {
+        "jsCode": "// Devolve { ok, quem, pessoa_id, responsavel_id, faixa_etaria, estado } ou { ok: false, motivo }. O token nunca sai\n// daqui. Motivos: sem_sessao, sessao_vencida, conta_excluindo, menos_de_14, sem_vinculo (toada.porteiro, DEC-125).\nconst r = $input.first().json.resultado || {};\nif (r.ok !== true) return [{ json: { ok: false, motivo: r.motivo || 'sem_sessao' } }];\nreturn [{ json: { ok: true, quem: r.quem || '', pessoa_id: r.pessoa_id || null, responsavel_id: r.responsavel_id || null, faixa_etaria: r.faixa_etaria || null, estado: r.estado || null, motivo: '' } }];\n"
+      }
     }
   ],
   "connections": {
@@ -98,13 +100,13 @@
     }
   },
   "settings": {
-    "executionOrder": "v1",
+    "saveManualExecutions": false,
     "saveDataSuccessExecution": "none",
     "saveDataErrorExecution": "none",
-    "saveManualExecutions": false,
+    "errorWorkflow": "gChPluWxeIJwqLg4",
     "timezone": "America/Sao_Paulo",
-    "availableInMCP": false,
-    "errorWorkflow": "nome:01 - Sistema - Falhas",
-    "callerPolicy": "workflowsFromSameOwner"
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
   }
 }
