@@ -3,7 +3,34 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-121**.
+Próximo número livre: **DEC-122**.
+
+## DEC-121 — Você e o responsável aprovados viram o padrão; a prancheta da seção 7
+
+05/12/2026. O Jean aprovou a prancheta da seção 6, Você e o responsável, como está ("Aprovado", 04/12/2026, 21h13).
+Segue o caminho da DEC-116.
+
+- **As variantes viram o padrão, uma vez, no `componentes.css`:** o grupo com título (`.grupo`, `.grupo__titulo`), junto
+  das listas, e a lista de chaves (`.opcoes--lista`), junto das escolhas. O aviso "Começa no mais protegido", as linhas
+  com o cadeado ("Sempre, na idade dele") e o limite "Até 1 por dia é o máximo de 14 a 17." embaixo da escolha são os
+  componentes de sempre (`.aviso`, `.linha`, `.campo__ajuda`) e entram na página de componentes como padrão de 14 a 17.
+- **A seção aprovada vai para o protótipo:** as telas de `toada/prototipo/voce/` e `toada/prototipo/responsavel/`
+  seguem o desenho aprovado em todos os estados (o V em três grupos, adulto e de 14 a 17; "Quais avisos" no V8; o
+  aviso no V12, também esperando a confirmação; o R3 e o R4). Os estados de vazio, carregando e erro já usavam os
+  componentes de sempre e não mudam. A prancheta da seção 6 saiu do `toada`, e as capturas ficam aqui como registro;
+  as capturas de Você e do responsável na `telas.md` foram refeitas com os mesmos nomes, com a compressão da DEC-120.
+- **A próxima prancheta é a da seção 7 (Administrador)**, a última, no mesmo método. A pesquisa pede só o que vale
+  para todas e "denso, para o iPad":
+  - no iPad (760 px ou mais), os blocos em duas colunas, lidos na mesma ordem; no celular, uma coluna;
+  - os números em linhas de meta, como no Hoje aprovado (o primeiro número em destaque, o resto no texto, a barra
+    embaixo quando há uma), no lugar dos números grandes empilhados.
+  A prancheta mostra cada tela no iPad em pé e no celular (uma moldura nova, só na prancheta, com dois tokens). As
+  outras telas do administrador não mudam. O fluxo não muda: as mesmas coisas, na mesma ordem, com as mesmas ações e
+  os mesmos toques de `administrador.md`, e nada de saúde ou de pessoa onde não aparecia.
+
+Aplicada em `design/pranchetas.md`, `design/sistema.md`, `design/telas.md` (e as capturas de `design/capturas/voce/`,
+`responsavel/` e `pranchetas/`) e, no `toada`, em `assets/design/tokens.css`, `assets/design/componentes.css`,
+`prototipo/voce/`, `prototipo/responsavel/`, `prototipo/componentes/` e `prototipo/pranchetas/secao-7/`.
 
 ## DEC-120 — A Evolução aprovada vira o padrão; as capturas refeitas sem perder o fundo; a prancheta da seção 6
 

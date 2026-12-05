@@ -140,7 +140,8 @@ A página `prototipo/componentes/` mostra cada um em todos os estados:
 | Treino em uso | `.ajuste` (a série anterior no rótulo), `.tela--uso` com `.ajustes`, `.descanso`, `.opcoes--escala` (DEC-119) | Treino |
 | Gráficos | `.grafico` (a tendência em destaque, os pontos do dia atrás, a tabela por trás para o leitor de tela), `.grafico--barras` (DEC-120) | Evolução |
 | Listas | `.lista`, `.linha` (e `.linha--destaque`, o bloco principal da tela) | Você, Treino, Comida, Hoje |
-| Formulário | `.campo` (com erro), `.opcoes` e `.opcao`, `.interruptor` | Começo, Você |
+| Formulário | `.campo` (com erro), `.opcoes` e `.opcao` (e `.opcoes--lista`, as chaves numa lista só, DEC-121), `.interruptor` | Começo, Você, responsável |
+| Grupo com título | `.grupo`, `.grupo__titulo` (o índice de Você; o que vale sempre de 14 a 17, com o cadeado; DEC-121) | Você, responsável |
 | Vazio, carregando, erro | `.vazio`, `.esqueleto`, `.falhou` | Toda lista e tela de dados |
 | Confirmação de nível 2 | `.veu` e `.folha` | Cancelar, mudar meta, excluir |
 | Seções | `.secoes` (barra ou trilho) | Toda tela de primeiro nível |
