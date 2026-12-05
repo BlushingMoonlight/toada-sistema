@@ -1,13 +1,9 @@
 {
+  "id": "Q33YySUSAtc237Lj",
   "name": "04 - Sistema - Publicar conhecimento",
   "active": true,
   "nodes": [
     {
-      "parameters": {
-        "content": "## Publicar conhecimento (vem do GitHub)\n\nQuando **conhecimento/** muda no toada-sistema, a Action \"Publicar no banco e no n8n\" manda para cá cada protocolo e o catálogo de exercícios, e depois a lista do que está na pasta. O banco grava pela **toada.publicar_conhecimento** (DEC-051, DEC-124).\n\n**Só o aprovado vale:** tudo é gravado, com o estado; o motor e a Dani leem só as vistas **protocolos_vigentes** e **exercicios_vigentes**. Vale a versão que está na pasta: as maiores que ela ficam retiradas. Versão aprovada não muda: para mudar, sobe a versão.\n\nSó aceita o pedido com o token de publicação (credencial **Token do deploy (GitHub)**) e a prova do GitHub (OIDC) de que veio da Action na **main**, como o 00. Pedido recusado não grava nada e vira falha na área do administrador (DEC-018). Deixe sempre **ativo**.",
-        "height": 420,
-        "width": 520
-      },
       "id": "b59dfa43-9fb3-4f8d-825f-218804bf1e23",
       "name": "Leia-me",
       "type": "n8n-nodes-base.stickyNote",
@@ -15,9 +11,23 @@
       "position": [
         -40,
         -360
-      ]
+      ],
+      "parameters": {
+        "content": "## Publicar conhecimento (vem do GitHub)\n\nQuando **conhecimento/** muda no toada-sistema, a Action \"Publicar no banco e no n8n\" manda para cá cada protocolo e o catálogo de exercícios, e depois a lista do que está na pasta. O banco grava pela **toada.publicar_conhecimento** (DEC-051, DEC-124).\n\n**Só o aprovado vale:** tudo é gravado, com o estado; o motor e a Dani leem só as vistas **protocolos_vigentes** e **exercicios_vigentes**. Vale a versão que está na pasta: as maiores que ela ficam retiradas. Versão aprovada não muda: para mudar, sobe a versão.\n\nSó aceita o pedido com o token de publicação (credencial **Token do deploy (GitHub)**) e a prova do GitHub (OIDC) de que veio da Action na **main**, como o 00. Pedido recusado não grava nada e vira falha na área do administrador (DEC-018). Deixe sempre **ativo**.",
+        "height": 420,
+        "width": 520
+      }
     },
     {
+      "id": "74b6218d-1310-4558-a94d-ed36aded066c",
+      "name": "Receber do GitHub",
+      "webhookId": "150f51ac-2e87-46fd-aab5-60f8a03e0be4",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
       "parameters": {
         "httpMethod": "POST",
         "path": "conhecimento",
@@ -25,28 +35,14 @@
         "responseMode": "responseNode",
         "options": {}
       },
-      "id": "74b6218d-1310-4558-a94d-ed36aded066c",
-      "name": "Receber do GitHub",
-      "type": "n8n-nodes-base.webhook",
-      "typeVersion": 2,
-      "position": [
-        0,
-        300
-      ],
       "credentials": {
         "httpHeaderAuth": {
+          "id": "9eqJDdCyMkejzmYN",
           "name": "Token do deploy (GitHub)"
         }
-      },
-      "webhookId": "150f51ac-2e87-46fd-aab5-60f8a03e0be4"
+      }
     },
     {
-      "parameters": {
-        "url": "https://token.actions.githubusercontent.com/.well-known/jwks",
-        "options": {
-          "timeout": 15000
-        }
-      },
       "id": "855a318e-42c4-4486-b498-56dc2e4da44d",
       "name": "Buscar chaves do GitHub",
       "type": "n8n-nodes-base.httpRequest",
@@ -54,12 +50,15 @@
       "position": [
         220,
         300
-      ]
+      ],
+      "parameters": {
+        "url": "https://token.actions.githubusercontent.com/.well-known/jwks",
+        "options": {
+          "timeout": 15000
+        }
+      }
     },
     {
-      "parameters": {
-        "jsCode": "// Só a Action \"Publicar no banco e no n8n\" (publicar.yml) rodando na main do toada-sistema publica conhecimento/ (DEC-051,\n// DEC-124). A mesma conferência do 00 (DEC-106, DEC-108), com outro destino na prova.\n// A prova é o token OIDC que o próprio GitHub assina para a Action (cabeçalho X-GitHub-OIDC, pedido pelo\n// scripts/n8n_00.mjs com \"permissions: id-token: write\"). As chaves públicas do GitHub vêm do nó anterior: nada aqui é\n// segredo. A assinatura (RS256) é conferida pelo módulo crypto do Node (crypto.verify), sem biblioteca de fora. No n8n\n// 2.40.5, o Code node (task runner) não tem o globalThis.crypto e só libera o require('crypto') com a variável\n// NODE_FUNCTION_ALLOW_BUILTIN=crypto no serviço do n8n (DEC-108). Se nenhum dos dois existir: não trava a publicação;\n// vale só o token de publicação, e a falha \"prova_nao_conferida:sem_webcrypto\" fica aberta para o administrador.\n// O token de publicação (X-Deploy-Token) já foi conferido pelo próprio Webhook (credencial \"Token do deploy (GitHub)\").\nconst REPO = 'blushingmoonlight/toada-sistema';\nconst PUBLICAR = REPO + '/.github/workflows/publicar.yml@refs/heads/main';\nconst DESTINO = 'toada-publicar-conhecimento';\nconst EMISSOR = 'https://token.actions.githubusercontent.com';\nconst h = $('Receber do GitHub').first().json.headers || {};\nconst jwt = String(h['x-github-oidc'] || '').trim();\nconst b64 = s => Buffer.from(String(s).replace(/-/g, '+').replace(/_/g, '/'), 'base64');\nlet cripto = null;\ntry { cripto = require('crypto'); } catch (e) { cripto = null; }\nconst subtle = (globalThis.crypto && globalThis.crypto.subtle && typeof globalThis.crypto.subtle.verify === 'function') ? globalThis.crypto.subtle : null;\nconst temNode = !!(cripto && typeof cripto.verify === 'function' && typeof cripto.createPublicKey === 'function');\n\n// Confere a assinatura RS256 com a chave pública (JWK) do GitHub: pelo crypto do Node, ou pelo Web Crypto.\nasync function assinaturaConfere(k, dados, assinatura) {\n  const jwk = { kty: 'RSA', n: k.n, e: k.e };\n  if (temNode) return cripto.verify('RSA-SHA256', dados, cripto.createPublicKey({ key: jwk, format: 'jwk' }), assinatura);\n  const RSA = { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' };\n  const chave = await subtle.importKey('jwk', { ...jwk, alg: 'RS256', ext: true }, RSA, false, ['verify']);\n  return subtle.verify(RSA, chave, assinatura, dados);\n}\n\nasync function conferir() {\n  const partes = jwt.split('.');\n  if (partes.length !== 3 || partes.some(p => !/^[A-Za-z0-9_-]+$/.test(p))) return 'veio sem a prova do GitHub (X-GitHub-OIDC)';\n  let cab, cl;\n  try { cab = JSON.parse(b64(partes[0]).toString('utf8')); cl = JSON.parse(b64(partes[1]).toString('utf8')); }\n  catch (e) { return 'prova do GitHub ilegível'; }\n  if (!cab || cab.alg !== 'RS256') return 'prova com assinatura de tipo inesperado';\n  const jwks = $input.first().json || {};\n  const chaves = Array.isArray(jwks.keys) ? jwks.keys : [];\n  if (!chaves.length) return 'não deu para buscar as chaves públicas do GitHub';\n  const k = chaves.find(x => x && x.kty === 'RSA' && x.kid === cab.kid && x.n && x.e);\n  if (!k) return 'prova assinada com uma chave que o GitHub não publica';\n  let confere;\n  try { confere = await assinaturaConfere(k, Buffer.from(partes[0] + '.' + partes[1]), b64(partes[2])); }\n  catch (e) { return 'chave pública do GitHub ilegível'; }\n  if (!confere) return 'assinatura da prova não confere';\n  const agora = Math.floor(Date.now() / 1000);\n  if (cl.iss !== EMISSOR) return 'prova de outro emissor';\n  if (!(Array.isArray(cl.aud) ? cl.aud : [cl.aud]).includes(DESTINO)) return 'prova feita para outro destino';\n  if (!(Number(cl.exp) > agora - 60) || Number(cl.nbf || 0) > agora + 60) return 'prova vencida';\n  if (String(cl.repository || '').toLowerCase() !== REPO) return 'pedido de outro repositório';\n  if (cl.ref !== 'refs/heads/main') return 'pedido fora da main';\n  if (String(cl.workflow_ref || '').toLowerCase() !== PUBLICAR) return 'pedido de outra Action';\n  return '';\n}\n\nif (!temNode && !subtle) return [{ json: { ok: true, motivo: '', sem_webcrypto: true } }];\nlet motivo;\ntry { motivo = await conferir(); } catch (e) { motivo = 'erro ao conferir a prova do GitHub'; }\nreturn [{ json: { ok: motivo === '', motivo, sem_webcrypto: false } }];\n"
-      },
       "id": "02db42c5-8c93-407c-9ad3-29102c42a766",
       "name": "Conferir origem",
       "type": "n8n-nodes-base.code",
@@ -67,9 +66,20 @@
       "position": [
         440,
         300
-      ]
+      ],
+      "parameters": {
+        "jsCode": "// Só a Action \"Publicar no banco e no n8n\" (publicar.yml) rodando na main do toada-sistema publica conhecimento/ (DEC-051,\n// DEC-124). A mesma conferência do 00 (DEC-106, DEC-108), com outro destino na prova.\n// A prova é o token OIDC que o próprio GitHub assina para a Action (cabeçalho X-GitHub-OIDC, pedido pelo\n// scripts/n8n_00.mjs com \"permissions: id-token: write\"). As chaves públicas do GitHub vêm do nó anterior: nada aqui é\n// segredo. A assinatura (RS256) é conferida pelo módulo crypto do Node (crypto.verify), sem biblioteca de fora. No n8n\n// 2.40.5, o Code node (task runner) não tem o globalThis.crypto e só libera o require('crypto') com a variável\n// NODE_FUNCTION_ALLOW_BUILTIN=crypto no serviço do n8n (DEC-108). Se nenhum dos dois existir: não trava a publicação;\n// vale só o token de publicação, e a falha \"prova_nao_conferida:sem_webcrypto\" fica aberta para o administrador.\n// O token de publicação (X-Deploy-Token) já foi conferido pelo próprio Webhook (credencial \"Token do deploy (GitHub)\").\nconst REPO = 'blushingmoonlight/toada-sistema';\nconst PUBLICAR = REPO + '/.github/workflows/publicar.yml@refs/heads/main';\nconst DESTINO = 'toada-publicar-conhecimento';\nconst EMISSOR = 'https://token.actions.githubusercontent.com';\nconst h = $('Receber do GitHub').first().json.headers || {};\nconst jwt = String(h['x-github-oidc'] || '').trim();\nconst b64 = s => Buffer.from(String(s).replace(/-/g, '+').replace(/_/g, '/'), 'base64');\nlet cripto = null;\ntry { cripto = require('crypto'); } catch (e) { cripto = null; }\nconst subtle = (globalThis.crypto && globalThis.crypto.subtle && typeof globalThis.crypto.subtle.verify === 'function') ? globalThis.crypto.subtle : null;\nconst temNode = !!(cripto && typeof cripto.verify === 'function' && typeof cripto.createPublicKey === 'function');\n\n// Confere a assinatura RS256 com a chave pública (JWK) do GitHub: pelo crypto do Node, ou pelo Web Crypto.\nasync function assinaturaConfere(k, dados, assinatura) {\n  const jwk = { kty: 'RSA', n: k.n, e: k.e };\n  if (temNode) return cripto.verify('RSA-SHA256', dados, cripto.createPublicKey({ key: jwk, format: 'jwk' }), assinatura);\n  const RSA = { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' };\n  const chave = await subtle.importKey('jwk', { ...jwk, alg: 'RS256', ext: true }, RSA, false, ['verify']);\n  return subtle.verify(RSA, chave, assinatura, dados);\n}\n\nasync function conferir() {\n  const partes = jwt.split('.');\n  if (partes.length !== 3 || partes.some(p => !/^[A-Za-z0-9_-]+$/.test(p))) return 'veio sem a prova do GitHub (X-GitHub-OIDC)';\n  let cab, cl;\n  try { cab = JSON.parse(b64(partes[0]).toString('utf8')); cl = JSON.parse(b64(partes[1]).toString('utf8')); }\n  catch (e) { return 'prova do GitHub ilegível'; }\n  if (!cab || cab.alg !== 'RS256') return 'prova com assinatura de tipo inesperado';\n  const jwks = $input.first().json || {};\n  const chaves = Array.isArray(jwks.keys) ? jwks.keys : [];\n  if (!chaves.length) return 'não deu para buscar as chaves públicas do GitHub';\n  const k = chaves.find(x => x && x.kty === 'RSA' && x.kid === cab.kid && x.n && x.e);\n  if (!k) return 'prova assinada com uma chave que o GitHub não publica';\n  let confere;\n  try { confere = await assinaturaConfere(k, Buffer.from(partes[0] + '.' + partes[1]), b64(partes[2])); }\n  catch (e) { return 'chave pública do GitHub ilegível'; }\n  if (!confere) return 'assinatura da prova não confere';\n  const agora = Math.floor(Date.now() / 1000);\n  if (cl.iss !== EMISSOR) return 'prova de outro emissor';\n  if (!(Array.isArray(cl.aud) ? cl.aud : [cl.aud]).includes(DESTINO)) return 'prova feita para outro destino';\n  if (!(Number(cl.exp) > agora - 60) || Number(cl.nbf || 0) > agora + 60) return 'prova vencida';\n  if (String(cl.repository || '').toLowerCase() !== REPO) return 'pedido de outro repositório';\n  if (cl.ref !== 'refs/heads/main') return 'pedido fora da main';\n  if (String(cl.workflow_ref || '').toLowerCase() !== PUBLICAR) return 'pedido de outra Action';\n  return '';\n}\n\nif (!temNode && !subtle) return [{ json: { ok: true, motivo: '', sem_webcrypto: true } }];\nlet motivo;\ntry { motivo = await conferir(); } catch (e) { motivo = 'erro ao conferir a prova do GitHub'; }\nreturn [{ json: { ok: motivo === '', motivo, sem_webcrypto: false } }];\n"
+      }
     },
     {
+      "id": "57e4cd8d-32a8-47fd-a002-fb10d7bd652f",
+      "name": "Veio da main?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        200
+      ],
       "parameters": {
         "conditions": {
           "options": {
@@ -93,17 +103,17 @@
           "combinator": "and"
         },
         "options": {}
-      },
-      "id": "57e4cd8d-32a8-47fd-a002-fb10d7bd652f",
-      "name": "Veio da main?",
+      }
+    },
+    {
+      "id": "3e14607a-4a4d-43d3-9f73-ce4ffdf6280f",
+      "name": "Sem Web Crypto?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
         660,
-        200
-      ]
-    },
-    {
+        460
+      ],
       "parameters": {
         "conditions": {
           "options": {
@@ -127,17 +137,18 @@
           "combinator": "and"
         },
         "options": {}
-      },
-      "id": "3e14607a-4a4d-43d3-9f73-ce4ffdf6280f",
-      "name": "Sem Web Crypto?",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
-      "position": [
-        660,
-        460
-      ]
+      }
     },
     {
+      "id": "82d1d8b4-36d6-448b-8289-d86d7f020633",
+      "name": "Registrar aviso (sem Web Crypto)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueRegularOutput",
+      "position": [
+        880,
+        460
+      ],
       "parameters": {
         "operation": "executeQuery",
         "query": "-- A prova do GitHub não foi conferida (o n8n sem o crypto do Node e sem Web Crypto, DEC-108): o conhecimento entra só com o token. Fica como falha aberta para o administrador.\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
@@ -145,22 +156,23 @@
           "queryReplacement": "={{ [ '04 - Sistema - Publicar conhecimento', 'Conferir origem', 'prova_nao_conferida:sem_webcrypto' ] }}"
         }
       },
-      "id": "82d1d8b4-36d6-448b-8289-d86d7f020633",
-      "name": "Registrar aviso (sem Web Crypto)",
-      "type": "n8n-nodes-base.postgres",
-      "typeVersion": 2.6,
-      "position": [
-        880,
-        460
-      ],
       "credentials": {
         "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
           "name": "Banco do Toada"
         }
-      },
-      "onError": "continueRegularOutput"
+      }
     },
     {
+      "id": "8d2116d1-85fc-4026-bd74-e100a95dc504",
+      "name": "Registrar recusa",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueRegularOutput",
+      "position": [
+        880,
+        60
+      ],
       "parameters": {
         "operation": "executeQuery",
         "query": "-- Pedido recusado: nada é gravado. Só o motivo, nunca o token nem o pedido (DEC-018).\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
@@ -168,29 +180,14 @@
           "queryReplacement": "={{ [ '04 - Sistema - Publicar conhecimento', 'Conferir origem', 'pedido_recusado:' + $('Conferir origem').first().json.motivo ] }}"
         }
       },
-      "id": "8d2116d1-85fc-4026-bd74-e100a95dc504",
-      "name": "Registrar recusa",
-      "type": "n8n-nodes-base.postgres",
-      "typeVersion": 2.6,
-      "position": [
-        880,
-        60
-      ],
       "credentials": {
         "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
           "name": "Banco do Toada"
         }
-      },
-      "onError": "continueRegularOutput"
+      }
     },
     {
-      "parameters": {
-        "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({ ok: false, erro: 'Pedido recusado: ' + $('Conferir origem').first().json.motivo + '. Nada foi gravado.' }) }}",
-        "options": {
-          "responseCode": 403
-        }
-      },
       "id": "bd2e76b2-024e-444d-ace2-e199d74edbcb",
       "name": "Responder recusado",
       "type": "n8n-nodes-base.respondToWebhook",
@@ -198,12 +195,16 @@
       "position": [
         1100,
         60
-      ]
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, erro: 'Pedido recusado: ' + $('Conferir origem').first().json.motivo + '. Nada foi gravado.' }) }}",
+        "options": {
+          "responseCode": 403
+        }
+      }
     },
     {
-      "parameters": {
-        "jsCode": "// Confere o pedido antes de tocar no banco. Três tipos (scripts/publicar_conhecimento.mjs):\n//   protocolo e catalogo: { tipo, arquivo, resumo (SHA-256 do arquivo), dados (o cabeçalho, o texto e os trechos, ou o\n//   catálogo) }; lista: { tipo, ids } (o que está em conhecimento/; o resto fica marcado como retirado).\n// O banco confere de novo cada campo (toada.publicar_conhecimento e os CHECK das tabelas). Não há dado de pessoa aqui.\nconst b = $('Receber do GitHub').first().json.body || {};\nconst tipo = String(b.tipo || '');\nlet erro = '';\nlet pedido = null;\nif (tipo === 'lista') {\n  const ids = Array.isArray(b.ids) ? b.ids.map(String) : [];\n  if (!ids.length) erro = 'lista vazia';\n  else if (ids.length > 1000) erro = 'lista grande demais';\n  else if (ids.some(i => !/^[a-z]+\\.[a-z0-9-]+$/.test(i))) erro = 'id inválido na lista';\n  else pedido = { tipo, ids };\n} else if (tipo === 'protocolo' || tipo === 'catalogo') {\n  const arquivo = String(b.arquivo || '');\n  const resumo = String(b.resumo || '');\n  const d = b.dados;\n  if (!/^conhecimento\\/[a-z0-9\\/._-]+\\.(md|json)$/.test(arquivo) || arquivo.includes('..')) erro = 'arquivo inválido';\n  else if (!/^[0-9a-f]{64}$/.test(resumo)) erro = 'resumo inválido';\n  else if (!d || typeof d !== 'object' || Array.isArray(d)) erro = 'pedido sem os dados';\n  else if (!/^[a-z]+\\.[a-z0-9-]+$/.test(String(d.id || ''))) erro = 'id inválido';\n  else if (!/^[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4}$/.test(String(d.versao || ''))) erro = 'versão inválida';\n  else if (JSON.stringify(d).length > 2000000) erro = 'pedido grande demais';\n  else pedido = { tipo, arquivo, resumo, dados: d };\n} else erro = 'tipo de pedido inválido';\nreturn [{ json: { ok: erro === '', erro, tipo, id: pedido && pedido.dados ? String(pedido.dados.id) : '', pedido: JSON.stringify(pedido || {}) } }];\n"
-      },
       "id": "8eb6b601-3458-426d-b70e-298125a9bd21",
       "name": "Conferir pedido",
       "type": "n8n-nodes-base.code",
@@ -211,9 +212,20 @@
       "position": [
         880,
         220
-      ]
+      ],
+      "parameters": {
+        "jsCode": "// Confere o pedido antes de tocar no banco. Três tipos (scripts/publicar_conhecimento.mjs):\n//   protocolo e catalogo: { tipo, arquivo, resumo (SHA-256 do arquivo), dados (o cabeçalho, o texto e os trechos, ou o\n//   catálogo) }; lista: { tipo, ids } (o que está em conhecimento/; o resto fica marcado como retirado).\n// O banco confere de novo cada campo (toada.publicar_conhecimento e os CHECK das tabelas). Não há dado de pessoa aqui.\nconst b = $('Receber do GitHub').first().json.body || {};\nconst tipo = String(b.tipo || '');\nlet erro = '';\nlet pedido = null;\nif (tipo === 'lista') {\n  const ids = Array.isArray(b.ids) ? b.ids.map(String) : [];\n  if (!ids.length) erro = 'lista vazia';\n  else if (ids.length > 1000) erro = 'lista grande demais';\n  else if (ids.some(i => !/^[a-z]+\\.[a-z0-9-]+$/.test(i))) erro = 'id inválido na lista';\n  else pedido = { tipo, ids };\n} else if (tipo === 'protocolo' || tipo === 'catalogo') {\n  const arquivo = String(b.arquivo || '');\n  const resumo = String(b.resumo || '');\n  const d = b.dados;\n  if (!/^conhecimento\\/[a-z0-9\\/._-]+\\.(md|json)$/.test(arquivo) || arquivo.includes('..')) erro = 'arquivo inválido';\n  else if (!/^[0-9a-f]{64}$/.test(resumo)) erro = 'resumo inválido';\n  else if (!d || typeof d !== 'object' || Array.isArray(d)) erro = 'pedido sem os dados';\n  else if (!/^[a-z]+\\.[a-z0-9-]+$/.test(String(d.id || ''))) erro = 'id inválido';\n  else if (!/^[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4}$/.test(String(d.versao || ''))) erro = 'versão inválida';\n  else if (JSON.stringify(d).length > 2000000) erro = 'pedido grande demais';\n  else pedido = { tipo, arquivo, resumo, dados: d };\n} else erro = 'tipo de pedido inválido';\nreturn [{ json: { ok: erro === '', erro, tipo, id: pedido && pedido.dados ? String(pedido.dados.id) : '', pedido: JSON.stringify(pedido || {}) } }];\n"
+      }
     },
     {
+      "id": "01f2ace3-e906-4ebf-a1e1-6bf6c67ef6cc",
+      "name": "Pedido certo?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        220
+      ],
       "parameters": {
         "conditions": {
           "options": {
@@ -237,24 +249,9 @@
           "combinator": "and"
         },
         "options": {}
-      },
-      "id": "01f2ace3-e906-4ebf-a1e1-6bf6c67ef6cc",
-      "name": "Pedido certo?",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
-      "position": [
-        1100,
-        220
-      ]
+      }
     },
     {
-      "parameters": {
-        "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({ ok: false, erro: 'Pedido inválido: ' + $('Conferir pedido').first().json.erro + '. Nada foi gravado.' }) }}",
-        "options": {
-          "responseCode": 400
-        }
-      },
       "id": "d5076924-7330-4f72-98e5-2dd4dc7454cf",
       "name": "Responder pedido inválido",
       "type": "n8n-nodes-base.respondToWebhook",
@@ -262,9 +259,25 @@
       "position": [
         1320,
         360
-      ]
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, erro: 'Pedido inválido: ' + $('Conferir pedido').first().json.erro + '. Nada foi gravado.' }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      }
     },
     {
+      "id": "2f230103-6e27-4c32-bec6-26c699581a7e",
+      "name": "Gravar no banco",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1320,
+        200
+      ],
       "parameters": {
         "operation": "executeQuery",
         "query": "-- Grava o protocolo, o catálogo ou a lista pela toada.publicar_conhecimento (DEC-106, DEC-124): tudo ou nada, um pedido de cada vez. O limite de tempo vale também para a espera da vez.\nSET LOCAL statement_timeout = '60s';\nSELECT toada.publicar_conhecimento($1::jsonb) AS resultado;",
@@ -272,25 +285,14 @@
           "queryReplacement": "={{ [ $('Conferir pedido').first().json.pedido ] }}"
         }
       },
-      "id": "2f230103-6e27-4c32-bec6-26c699581a7e",
-      "name": "Gravar no banco",
-      "type": "n8n-nodes-base.postgres",
-      "typeVersion": 2.6,
-      "position": [
-        1320,
-        200
-      ],
       "credentials": {
         "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
           "name": "Banco do Toada"
         }
-      },
-      "onError": "continueErrorOutput"
+      }
     },
     {
-      "parameters": {
-        "jsCode": "// Monta a mensagem de erro de verdade (DEC-107): a mensagem do nó, a descrição, o código do Postgres; ou o objeto em\n// JSON. Sem o texto do SQL (\"Failed query: ...\") e até 1000 letras. O 04 só recebe conhecimento/: não há dado de pessoa.\nconst j = $input.first().json || {};\nconst e = j.error;\nconst partes = [];\nconst add = s => { s = String(s || '').replace(/\\s+/g, ' ').trim(); if (s && !partes.includes(s)) partes.push(s); };\nif (typeof e === 'string') add(e);\nadd(j.message);\nif (e && typeof e === 'object') {\n  add(e.message);\n  if (e.description && !String(e.description).startsWith('Failed query')) add(e.description);\n  const codigo = e.code || (e.cause && e.cause.code) || (e.context && e.context.code);\n  if (codigo) add('código ' + codigo);\n}\nlet texto = partes.join(' — ');\nif (!texto) { try { texto = JSON.stringify(e === undefined ? j : e); } catch (x) { texto = 'erro desconhecido'; } }\nreturn [{ json: { texto: String(texto).slice(0, 1000) } }];\n"
-      },
       "id": "9b443622-88bd-4b00-b1c1-ba1111d7af36",
       "name": "Montar o erro",
       "type": "n8n-nodes-base.code",
@@ -298,14 +300,12 @@
       "position": [
         1540,
         380
-      ]
+      ],
+      "parameters": {
+        "jsCode": "// Monta a mensagem de erro de verdade (DEC-107): a mensagem do nó, a descrição, o código do Postgres; ou o objeto em\n// JSON. Sem o texto do SQL (\"Failed query: ...\") e até 1000 letras. O 04 só recebe conhecimento/: não há dado de pessoa.\nconst j = $input.first().json || {};\nconst e = j.error;\nconst partes = [];\nconst add = s => { s = String(s || '').replace(/\\s+/g, ' ').trim(); if (s && !partes.includes(s)) partes.push(s); };\nif (typeof e === 'string') add(e);\nadd(j.message);\nif (e && typeof e === 'object') {\n  add(e.message);\n  if (e.description && !String(e.description).startsWith('Failed query')) add(e.description);\n  const codigo = e.code || (e.cause && e.cause.code) || (e.context && e.context.code);\n  if (codigo) add('código ' + codigo);\n}\nlet texto = partes.join(' — ');\nif (!texto) { try { texto = JSON.stringify(e === undefined ? j : e); } catch (x) { texto = 'erro desconhecido'; } }\nreturn [{ json: { texto: String(texto).slice(0, 1000) } }];\n"
+      }
     },
     {
-      "parameters": {
-        "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({ ok: true, tipo: $('Conferir pedido').first().json.tipo, id: $('Conferir pedido').first().json.id, resultado: $json.resultado }) }}",
-        "options": {}
-      },
       "id": "cf1ec80e-6d4e-48a3-8201-7f42fe3b95df",
       "name": "Responder ok",
       "type": "n8n-nodes-base.respondToWebhook",
@@ -313,16 +313,14 @@
       "position": [
         1540,
         120
-      ]
-    },
-    {
+      ],
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({ ok: false, tipo: $('Conferir pedido').first().json.tipo, id: $('Conferir pedido').first().json.id, erro: $json.texto }) }}",
-        "options": {
-          "responseCode": 500
-        }
-      },
+        "responseBody": "={{ JSON.stringify({ ok: true, tipo: $('Conferir pedido').first().json.tipo, id: $('Conferir pedido').first().json.id, resultado: $json.resultado }) }}",
+        "options": {}
+      }
+    },
+    {
       "id": "7a2a32e7-16ee-4f61-8b76-c867dc7344ff",
       "name": "Responder erro",
       "type": "n8n-nodes-base.respondToWebhook",
@@ -330,7 +328,14 @@
       "position": [
         1760,
         380
-      ]
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, tipo: $('Conferir pedido').first().json.tipo, id: $('Conferir pedido').first().json.id, erro: $json.texto }) }}",
+        "options": {
+          "responseCode": 500
+        }
+      }
     }
   ],
   "connections": {
@@ -472,11 +477,11 @@
     }
   },
   "settings": {
-    "executionOrder": "v1",
-    "saveDataSuccessExecution": "none",
     "saveManualExecutions": false,
+    "saveDataSuccessExecution": "none",
+    "errorWorkflow": "gChPluWxeIJwqLg4",
     "timezone": "America/Sao_Paulo",
-    "availableInMCP": false,
-    "errorWorkflow": "nome:01 - Sistema - Falhas"
+    "executionOrder": "v1",
+    "availableInMCP": false
   }
 }
