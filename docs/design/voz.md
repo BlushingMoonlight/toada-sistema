@@ -331,6 +331,14 @@ Molde: **o que houve + o que fazer**, em uma ou duas frases. Sem culpa ("você d
 | O e-mail da exclusão não saiu (DEC-135) | "Não deu para mandar o e-mail do pedido, e a conta continua como estava. Tente de novo em alguns minutos." | — (num aviso acima de "Excluir conta e dados", que tenta de novo) |
 | "Desfazer" vencido ou já usado (DEC-135) | "Este link não vale mais: já foi usado ou passou dos 7 dias." | "Entrar" |
 | "Desfazer" aberto sem o código (a página recarregada depois de um erro; DEC-136) | "Abra de novo o link do e-mail para desfazer." | "Entrar" |
+| Área do responsável, código errado, vencido ou bloqueado (uma recusa só, DEC-137, DEC-138) | "Esse código não vale. Confira o último e-mail do Toada ou peça outro (vale 10 minutos)." | "Reenviar código" |
+| Área do responsável, o código certo de um convite trocado ou encerrado (DEC-137) | "Nenhum convite vale para este e-mail agora. Peça ao adolescente para mandar o convite de novo." | — |
+| Confirmar o vínculo sem a autorização dos dados de saúde (DEC-091) | "Para confirmar, marque a autorização dos dados de saúde." | — |
+| O 6º convite no dia (DEC-137) | "Já saíram 5 convites hoje. Tente de novo amanhã." | — |
+| O convite com o e-mail do próprio adolescente (DEC-137) | "Esse é o seu e-mail. Escreva o do seu responsável." | — |
+| O endereço do responsável recusou o convite (DEC-137) | "O e-mail do responsável não recebeu o convite. Mande para outro e-mail." | — |
+| O convite não saiu (DEC-137) | "Não deu para mandar o convite agora. Tente de novo em alguns minutos." | — (o botão da tela tenta de novo) |
+| Muitos convites da mesma rede (DEC-129, DEC-137) | "Muitos convites saíram desta rede agora. Espere alguns minutos e tente de novo." | — |
 | De 14 a 17, dar de novo o que o responsável retirou (DEC-135) | "Quem tirou esta permissão foi o seu responsável. Só o responsável pode dar de novo." | — |
 | Sessão acabou | "Por segurança, entre de novo. Seus dados estão guardados." | "Entrar" |
 | Câmera bloqueada | "A câmera está bloqueada para o Toada. Libere em Ajustes › Safari › Câmera, ou registre de outro jeito." | "Buscar alimento" |

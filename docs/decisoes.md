@@ -3,7 +3,32 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-138**.
+Próximo número livre: **DEC-139**.
+
+## DEC-138 — As telas reais do responsável: o passo 17, V12, a entrada, R, a confirmação e R2
+
+05/12/2026. O PR 11 da entrega 1 (DEC-123), em par com o `toada`: as telas reais do convite e da área do responsável,
+sobre o `010_responsavel` e a primeira metade do workflow 15 (DEC-137).
+
+- **O passo 17 (convite):** a última tela do começo de 14 a 17, com "Mandar convite". Sem "Voltar": o começo já
+  subiu. Mandado o convite (ou se o responsável já confirmou), o app abre o Hoje; o nome que vai no convite é o
+  primeiro nome do começo. O que fica fechado até a confirmação está escrito na própria tela.
+- **V12, só de 14 a 17:** a linha "Responsável" aparece em Você só nessa faixa. Mostra o estado do vínculo e o e-mail
+  escondido, com uma ação só: "Reenviar convite" (sem e-mail: o do convite que vale) ou, sem convite, "Mandar
+  convite", que abre o passo 17. Confirmado, a ação some, e o app libera o que esperava e sobe o começo guardado no
+  aparelho. "Compartilhar com o responsável" e "Trocar e-mail" ficam para depois da Q-065.
+- **A área do responsável é outra conta no mesmo app:** a sessão dele fica à parte da do adolescente
+  (`toada-sessao-resp`), e uma não derruba a outra. O link do convite abre direto no código, com o e-mail depois do
+  `#`, que sai do endereço na hora. A entrada tem um erro só para o código errado, vencido ou bloqueado (DEC-137).
+- **R, a confirmação e R2:** R lista os adolescentes, com o estado e a ação de cada um ("Confirmar o vínculo" ou
+  abrir). A confirmação mostra o que já começa no mais protegido e as duas autorizações (a de saúde obrigatória, a
+  das fotos opcional, DEC-091); o botão só liga com a de saúde. R2 mostra, por enquanto, só a conta e as permissões,
+  e o que o responsável não vê; R3 a R5 entram nos PRs 11a e 11b.
+- **Textos neutros:** o app não sabe se o adolescente é "o" ou "a", e os textos evitam o artigo ("Lucas, 15 anos").
+- **Textos:** os erros novos na 6.5 do `voz.md`; os e-mails, na 6.9 (DEC-137).
+- **O protótipo** ganha o e-mail do convite como o responsável recebe e V12 sem convite.
+- **Testado** no Chromium com as respostas do servidor simuladas, em 390 e 820 px, claro e escuro, com as capturas em
+  `docs/design/capturas/app/responsavel/`.
 
 ## DEC-137 — O responsável de 14 a 17 no servidor: o convite, a entrada e a confirmação
 
