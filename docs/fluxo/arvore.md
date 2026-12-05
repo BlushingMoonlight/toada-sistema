@@ -643,6 +643,48 @@ O responsável entra pelo convite (código no e-mail) e vê só o que é dele.
 - **Toques:** confirmar o vínculo, 4 (abrir o convite, digitar o código, marcar a autorização, confirmar; DEC-091);
   qualquer tela, até 2.
 
+#### Permissões e limites (R3) — 2 toques da área do responsável (DEC-139)
+
+- **Para que serve:** o responsável deixar a conta mais protegida do que ela já começa, nunca mais aberta (DEC-012).
+- **Ação principal:** "Salvar" (confirmação de nível 1).
+- **O que mostra e o que muda:**
+  - as fotos das refeições à IA: o consentimento `fotos`, que o responsável dá ou retira (na confirmação ficou "pode
+    decidir depois", DEC-091), com "por responsável";
+  - os avisos no aparelho: o consentimento `avisos`, que ele retira ou dá de novo;
+  - a conversa com a Dani: ligada ou desligada (`vinculos.configuracoes.conversa`); o que acontece com ela desligada é
+    a Q-190;
+  - os dados de saúde: se o responsável pode retirar aqui é a Q-191;
+  - o que vale sempre de 14 a 17, só para ler: nada sobre peso ou corpo, sem fotos do corpo e sem meta de perder peso;
+    o relógio sem calorias nem peso (DEC-083).
+- **Quem aplica:** os consentimentos valem pelo `consentimentos` (DEC-135), como os do próprio adolescente; o que o
+  adolescente não pode é dar de novo o que o responsável retirou. A conversa desligada vale no workflow 20.
+- **Toques:** abrir o adolescente (1), "Permissões e limites" (2), mudar e "Salvar" (+2).
+
+#### Avisos e tempo de uso (R4) — 2 toques da área do responsável (DEC-139)
+
+- **Para que serve:** o responsável escolher se o adolescente recebe avisos e ver quanto tempo ele passa no Toada.
+- **Ação principal:** "Salvar" (nível 1).
+- **O que mostra e o que muda:**
+  - avisos por dia: "Nenhum" ou "Até 1" (o máximo de 14 a 17, `vinculos.configuracoes.avisos_dia`); o workflow 50
+    aplica o menor entre o do responsável e o do adolescente;
+  - o silêncio das 21h às 8h, só para ler (o mínimo de 14 a 17; os horários do adolescente podem aumentá-lo, nunca
+    o responsável diminuir);
+  - o tempo no Toada nesta semana: de onde vem e se há limite é a Q-192.
+- **Toques:** abrir o adolescente (1), "Avisos e tempo de uso" (2), mudar e "Salvar" (+2).
+
+#### Encerrar o vínculo ou excluir a conta (R5) — 2 toques, no fim e separado (DEC-139)
+
+- **Para que serve:** o responsável deixar de acompanhar, ou pedir que a conta do adolescente seja apagada.
+- **Ação principal:** "Encerrar o vínculo" (nível 2: diz o que acontece antes de encerrar).
+  - O vínculo fica encerrado e a conta volta a esperar um responsável, com as mesmas travas de antes da confirmação: a
+    conversa, as fotos e os avisos fecham; o resto funciona. O adolescente pode convidar outro responsável em V12.
+  - Quanto tempo a conta pode ficar sem responsável e quem é avisado é a Q-193.
+- **A outra ação, separada:** "Excluir a conta" (nível 3: escrever "EXCLUIR", como em V11). Os 7 dias para desfazer
+  valem igual (DEC-030); a conta fica bloqueada na hora. Quem recebe o e-mail com o "Desfazer" e quem pode desfazer é
+  a Q-194.
+- **Toques:** encerrar, 4 (abrir o adolescente, R5, "Encerrar o vínculo", confirmar); excluir, 5 (abrir o adolescente,
+  R5, "Excluir a conta", escrever a palavra, confirmar).
+
 #### Exames do adolescente (R7) — 2 toques da área do responsável (DEC-065, DEC-069)
 
 - **Para que serve:** o responsável guardar um exame de sangue do adolescente, quando quiser.
@@ -720,3 +762,11 @@ Todas respondidas:
 9. ~~Ideias de refeição e nutrientes~~ → C9 e C10, por grupos; o resto no Modo profissional (DEC-063, DEC-064).
 10. ~~Medidas e exames~~ → E6 e E7, na entrega 4 (DEC-065, DEC-066).
 11. ~~Relógios~~ → Polar na entrega 3 e Zepp na 6, a última; T11 e V9a/V9b novas (DEC-084 a DEC-088).
+
+Em aberto, da área do responsável (R3 a R5, DEC-139), com as sugestões em [questoes-abertas.md](../questoes-abertas.md):
+
+12. Q-190: a conversa com a Dani desligada pelo responsável.
+13. Q-191: o responsável retirar os dados de saúde.
+14. Q-192: o tempo de uso, de onde vem e se tem limite.
+15. Q-193: encerrar o vínculo, por quanto tempo a conta espera e quem é avisado.
+16. Q-194: excluir pelo responsável, quem recebe o "Desfazer".

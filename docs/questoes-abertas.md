@@ -10,18 +10,39 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-190**. (A Q-129 ficou sem uso.)
+Próximo número livre: **Q-195**. (A Q-129 ficou sem uso.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
 ## Em aberto
+
+**A área do responsável, R3 a R5 (DEC-139, `fluxo/arvore.md`).** Os PRs 11a e 11b (o servidor e as telas) esperam
+estas cinco:
+
+- **Q-190** A conversa com a Dani desligada pelo responsável (R3). O protótipo aprovado tem a opção, mas nada diz o
+  que acontece. Sugestão: desligada, a conversa fica fechada como antes da confirmação (o adolescente vê "A conversa
+  está desligada pelo seu responsável"), e as metas, o treino e os registros continuam; a Dani não manda nada.
+- **Q-191** O responsável retirar os dados de saúde (R3). A DEC-135 já supõe que ele retira (o adolescente não dá de
+  novo o que o responsável retirou), mas o protótipo não tem a opção. Sugestão: entra em R3, com a confirmação de
+  nível 2, e o efeito é o da DEC-135 (o Toada para de usar os dados de saúde; a conversa e as metas que dependem deles
+  fecham); só o responsável dá de novo.
+- **Q-192** O tempo de uso (R4). A DEC-035 diz que o responsável "vê e muda" o tempo de uso, mas nenhum documento diz
+  de onde vem o número nem se há limite. Sugestão: o app soma os minutos com a tela aberta e manda com a fila (só o
+  total do dia, nada do que foi feito); R4 mostra a semana; sem limite por enquanto, só a contagem.
+- **Q-193** Encerrar o vínculo (R5). O protótipo diz que a conta fica "pausada" e os dados ficam 90 dias, mas o banco
+  não tem esse estado para o vínculo encerrado (os 90 dias são da conta pausada por pagamento, DEC-033). Sugestão: a
+  conta volta a esperar um responsável; um e-mail avisa o adolescente na hora; sem outro responsável em 90 dias, a
+  conta é apagada, com e-mails 30 e 7 dias antes, como a pausada.
+- **Q-194** Excluir pelo responsável (R5). Hoje o e-mail com o "Desfazer" vai para o e-mail da conta, que é o do
+  adolescente. Sugestão: o "Desfazer" vai ao responsável, que pediu; o adolescente recebe um aviso de que a conta será
+  apagada em 7 dias e de que pode pedir ao responsável para desfazer.
 
 - **Q-189** Um e-mail novo do "Desfazer" para quem perdeu o primeiro (DEC-135). Hoje, se o e-mail do pedido de
   exclusão cai no spam ou se perde, não há como pedir outro, e a conta é apagada no 8º dia. Sugestão: na entrada, a
   mensagem "Esta conta está sendo excluída" ganha "Mandar o e-mail de novo", depois do código do e-mail; o código novo
   do "Desfazer" troca o anterior.
 
-**Fora a Q-189, nenhuma questão de produto em aberto.** As da trilha de design viraram decisões: a Q-186, a DEC-112 (substituída
+**Fora a Q-189 e as Q-190 a Q-194, nenhuma questão de produto em aberto.** As da trilha de design viraram decisões: a Q-186, a DEC-112 (substituída
 pela DEC-115); a Q-187 (as ações rápidas do Hoje), a DEC-113; a Q-188 (a tela acesa no treino), a DEC-114. A Q-184 (o e-mail
 dos códigos) virou a DEC-111. A última da Fase 2, a Q-174, virou a DEC-089; as do banco no Supabase (Q-175 a Q-179 e
 Q-181) viraram as DEC-095 a DEC-099 e a DEC-101, e a Q-180 saiu com o Supabase (DEC-110); o nome do app (Q-182) virou a

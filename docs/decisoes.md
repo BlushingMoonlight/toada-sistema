@@ -3,7 +3,26 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-139**.
+Próximo número livre: **DEC-140**.
+
+## DEC-139 — O fluxo de R3 a R5 (permissões, avisos e tempo de uso, encerrar e excluir)
+
+05/12/2026. Antes do servidor e das telas de R3 a R5 (os PRs 11a e 11b, DEC-137), o fluxo delas entra em
+`fluxo/arvore.md`, como manda o método: o que cada tela mostra e muda, quem aplica, as ações, os níveis de confirmação
+e os toques. O que os documentos já tinham decidido vira regra (o "só mais restrito" da DEC-012, os consentimentos da
+DEC-135, a confirmação "pode decidir depois" das fotos da DEC-091, os 7 dias da DEC-030); o que não tinham vira
+pergunta (Q-190 a Q-194).
+
+- **R3, Permissões e limites:** as fotos e os avisos como consentimentos `por responsável`; a conversa com a Dani em
+  `vinculos.configuracoes.conversa`; o que vale sempre de 14 a 17, só para ler. "Salvar", nível 1.
+- **R4, Avisos e tempo de uso:** "Nenhum" ou "Até 1" aviso por dia (`vinculos.configuracoes.avisos_dia`); o silêncio
+  das 21h às 8h, só para ler. "Salvar", nível 1.
+- **R5:** "Encerrar o vínculo", nível 2, e a conta volta a esperar um responsável, com as travas de antes; "Excluir a
+  conta", separado, nível 3 (escrever "EXCLUIR"), com os 7 dias.
+- **O nome:** a tela de confirmar o vínculo é parte do convite (R1), e R3 é "Permissões e limites", como no protótipo
+  e no `voz.md`.
+- **Espera:** os PRs 11a e 11b só começam com as Q-190 a Q-194 respondidas. Até lá, a entrega 1 segue pelo item 3 do
+  plano (o administrador, PRs 12 a 16), que não depende delas.
 
 ## DEC-138 — As telas reais do responsável: o passo 17, V12, a entrada, R, a confirmação e R2
 
