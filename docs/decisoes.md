@@ -3,7 +3,37 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-135**.
+Próximo número livre: **DEC-136**.
+
+## DEC-135 — Privacidade e dados no servidor: consentimentos, meus dados e excluir com "Desfazer"
+
+05/12/2026. O PR 8 da entrega 1 (os workflows 12, 13 e 14 e o `sql/009_privacidade.sql`), pela ordem do plano
+(DEC-123). As telas (V10, V11 e a do "Desfazer") entram no PR 9.
+
+- **Consentimentos (o 12):** a pessoa vê o que vale agora (o último registro de cada tipo) e dá ou retira um, com a
+  versão do texto que leu; cada mudança é um registro novo, e os anteriores ficam. Retirar usa a versão que estava
+  valendo; dar de novo o mesmo, na mesma versão, não grava nada.
+  - **O dos dados de saúde não se retira por aqui:** sem ele o Toada não calcula nada. Quem quer parar apaga os dados
+    (o 11) ou exclui a conta (o 14); a tela V10 mostra esse consentimento como essencial, sem "Retirar".
+  - **De 14 a 17 (DEC-035):** o adolescente retira qualquer um, mas não dá de novo o que o responsável retirou.
+- **Meus dados (o 13):** um arquivo com tudo o que o Toada guarda da pessoa (a conta, o perfil com o histórico, os
+  consentimentos com o histórico, o vínculo com o responsável e os aparelhos), sem nada que sirva para entrar (nenhum
+  hash de token ou de código). Cada grupo seguinte acrescenta as suas tabelas na `toada.meus_dados`.
+- **Excluir (o 14; jornadas.md, 9; DEC-030):** a palavra "EXCLUIR" confere de novo no servidor. A conta fica bloqueada
+  na hora; o e-mail sai pelo Resend com o "Desfazer", e só então todos os aparelhos saem.
+  - **O "Desfazer"** é um link com um código de uso único (o banco guarda só o SHA-256), que vale até a exclusão
+    acontecer. O código vai depois do `#` do link, e o navegador não manda essa parte ao servidor das páginas. Ele
+    devolve a conta ao estado de antes (de 14 a 17, aguardando o responsável, se era o caso); a pessoa entra de novo
+    pelo código no e-mail. Um link vencido ou usado diz isso e oferece "Entrar".
+  - **Se o e-mail não sai**, o pedido volta atrás pelo próprio código: sem o e-mail, a pessoa não teria como desfazer.
+    A conta e os aparelhos continuam como estavam, a tela pede para tentar de novo, e a falha `email_nao_saiu` vai
+    para a área do administrador, sem o endereço nem o código.
+  - A assinatura do Asaas é cancelada junto quando ela existir (PR 27). A limpeza (o 02) apaga tudo depois dos 7 dias,
+    como já fazia; da exclusão fica só o registro do pedido, sem e-mail nem o código.
+- **Textos:** os erros novos e o e-mail do pedido estão no `voz.md` (6.5 e 6.9).
+- **Testado** no Postgres local, com o 001 ao 009 aplicados e pessoas inventadas (a Ana, adulta, e o Lucas, de 15
+  anos, em datas fixas): 37 casos no banco e 23 caminhos dos três workflows, com o Resend simulado (saiu, recusou,
+  caiu a rede).
 
 ## DEC-134 — O banco nega o déficit como o app: coração, remédio para emagrecer e IMC baixo
 

@@ -105,7 +105,7 @@ telas reais) depois. É o contrário da Fase 2, em que o `toada` entrava primeir
 que precisa estar no ar antes dela.
 
 Os SQL seguem o próximo número livre, na ordem em que entram (a coluna "SQL" da tabela de "As entregas" é a lista dos
-assuntos, não dos números): `003_base_tecnica`, `004_conta`, `005_entrar` (DEC-126), `006_limite_ip` (DEC-129), `007_corpo_saude_objetivos` (a parte que o começo grava, no PR 6, DEC-130), `008_restricoes_como_o_app` (a `restricoes` igual ao motor do app, DEC-134; entrou logo depois do PR 6, antes do 5 e do 7), o do administrador (`009`), e depois o resto do corpo e da saúde e as
+assuntos, não dos números): `003_base_tecnica`, `004_conta`, `005_entrar` (DEC-126), `006_limite_ip` (DEC-129), `007_corpo_saude_objetivos` (a parte que o começo grava, no PR 6, DEC-130), `008_restricoes_como_o_app` (a `restricoes` igual ao motor do app, DEC-134; entrou logo depois do PR 6, antes do 5 e do 7), `009_privacidade` (os consentimentos, os meus dados e a exclusão, no PR 8, DEC-135), o do administrador (`010`), e depois o resto do corpo e da saúde e as
 metas, a comida e a água, o personal, os avisos e a assinatura. O catálogo `exercicios` entra no `003_base_tecnica`
 (vem de `conhecimento/`, como os protocolos), e a `amostras_plano` entra com o 78, no SQL do PR 16.
 
