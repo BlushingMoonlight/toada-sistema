@@ -653,8 +653,8 @@ O responsável entra pelo convite (código no e-mail) e vê só o que é dele.
     depois da confirmação se ficou em aberto nela;
   - os avisos no aparelho: o consentimento `avisos`, que ele retira, com "por responsável"; "Nenhum" aviso por dia
     (R4) é o limite, e este é a permissão: com qualquer um dos dois desligado, nenhum aviso sai;
-  - o responsável só dá uma permissão que ele mesmo retirou ou que ficou em aberto na confirmação (as fotos); nunca a
-    que o próprio adolescente retirou (DEC-140);
+  - o responsável dá de novo o que um responsável retirou (ele ou um de antes) ou as fotos em aberto na confirmação;
+    nunca o que o próprio adolescente retirou (DEC-140, DEC-145);
   - a conversa com a Dani: ligada ou desligada (`vinculos.configuracoes.conversa`). Desligada, a conversa fica fechada
     como antes da confirmação, e o adolescente vê que foi o responsável; as metas, o treino e os registros continuam.
     A Dani não manda nada além dos textos fixos de segurança (o valor crítico de exame, DEC-069, e os sinais de risco),

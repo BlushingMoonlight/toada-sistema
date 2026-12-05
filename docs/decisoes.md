@@ -38,8 +38,9 @@ entrega 1, `fluxo/administrador.md`).
 - **Vários aparelhos (Q-204):** cada aparelho guarda um código aleatório (nada que o identifique fora do Toada) e
   manda o seu total do dia com ele; o servidor guarda por aparelho e soma. R4 mostra a soma, e o limite também usa a
   soma: a resposta do envio traz os minutos de hoje nos outros aparelhos, e o app junta com os dele.
-- Substitui em parte a DEC-140 (o responsável só dava de novo o que ele mesmo retirou) e a DEC-144 (o servidor ficava
-  com o maior total do dia, e a saúde voltava na confirmação).
+- Substitui em parte a DEC-140 (o responsável só dava de novo o que ele mesmo retirou), a DEC-143 (o maior total do
+  dia, sem prazo de guarda, e a saúde de volta na confirmação) e a DEC-144 (o servidor ficava com o maior total do dia,
+  e a saúde voltava na confirmação); responde as Q-198 a Q-200 que a DEC-143 deixou abertas.
 
 ## DEC-144 — As telas de R3 a R5, os ajustes em V12 e o tempo de uso no app
 
@@ -97,22 +98,25 @@ entrega 1, `fluxo/administrador.md`).
   três em V12 (o 15 devolve com o estado do vínculo), e o app compara o limite com os minutos dele (DEC-142).
 - **As permissões (R3):** o responsável retira as fotos, os avisos e os dados de saúde, e o registro fica "por
   responsável" com quem retirou; dá de novo só o que ele mesmo retirou (nunca o que o adolescente ou outro responsável
-  retirou; substituída em parte pela DEC-145: também o que outro responsável retirou) ou as fotos que ficaram em aberto na confirmação. Os avisos que o adolescente nunca deu também ficam com ele
+  retirou; substituída em parte pela DEC-145: também o que outro responsável retirou) ou as fotos que ficaram em
+  aberto na confirmação. Os avisos que o adolescente nunca deu também ficam com ele
   (DEC-140). R3 recebe a lista do que este responsável pode dar de novo. Na confirmação de um responsável novo, a
   autorização dos dados de saúde, que é obrigatória (DEC-091), volta a valer (substituída pela DEC-145: fica registrada no
   vínculo, e a saúde continua desligada) mesmo que o adolescente a tenha retirado
-  antes: o choque com a DEC-140 é a Q-199, e até a resposta fica assim. Como o adolescente fica sabendo que o
-  responsável retirou a saúde é a Q-200; até a resposta, é a própria tela dele (V10 mostra "por responsável", no 11b).
+  antes (o choque com a DEC-140 era a Q-199, respondida na DEC-145). Como o adolescente fica sabendo que o
+  responsável retirou a saúde era a Q-200, respondida na DEC-145: a própria tela dele (V10 mostra "por responsável",
+  no 11b) e, quando existirem, os avisos.
 - **O tempo de uso (R4):** o app manda direto, sem a fila, o total de minutos de cada dia (como, na DEC-144); o servidor guarda só de 14
   a 17, só com o vínculo confirmado (sem ele, a resposta diz que não há vínculo e o app para de contar), só os
-  últimos 7 dias, e fica o maior total que chegou para o dia (o app manda o mesmo dia mais de uma vez). R4
+  últimos 7 dias, e fica o maior total que chegou para o dia (o app manda o mesmo dia mais de uma vez; substituída em
+  parte pela DEC-145: o maior total de cada aparelho, e o servidor soma os aparelhos). R4
   recebe a semana, com zero nos dias sem uso. A resposta do envio traz o limite diário do responsável: é por ela que o
   app sabe quando avisar (DEC-142). O "Baixar meus dados" passa a levar o tempo de uso. Quanto tempo ele
-  fica guardado é a Q-198; até a resposta, fica até a conta ser apagada.
+  fica guardado era a Q-198 (substituída pela DEC-145: 14 dias, e a limpeza diária apaga o resto).
 - **Encerrar (R5):** o vínculo fica encerrado e a conta volta a esperar um responsável; um e-mail avisa o adolescente
   na hora (se não sai, o vínculo fica encerrado e a falha vai para a área do administrador).
 - **Os 90 dias:** a conta guarda desde quando espera um responsável (a conta nova desde a criação; a do vínculo
-  encerrado desde o encerrar; a que volta pelo "Desfazer" continua com a data de antes, o que também está na Q-200). A
+  encerrado desde o encerrar; a que volta pelo "Desfazer" continua com a data de antes, o que também estava na Q-200, respondida na DEC-145: fica assim). A
   limpeza diária (workflow 02) manda o e-mail de 30 dias antes (aos 60) e o de 7 dias antes (aos 83, e nunca antes de
   23 dias depois do de 30), e só apaga 7 dias depois do segundo e-mail: o e-mail que atrasou empurra o dia, e os dois
   dizem a mesma data. Na hora de apagar, a limpeza confere de novo: a conta que um responsável confirmou no mesmo
@@ -173,7 +177,8 @@ passa a decidido, e os PRs 11a e 11b seguem por ele.
   um aviso de que a conta será apagada em 7 dias e de que pode pedir ao responsável para desfazer, com "Baixar meus
   dados": nos 7 dias, o workflow 13 fica liberado para ele (LGPD, art. 18), mesmo com a conta bloqueada.
 - **Dar uma permissão depois (Q-195):** o responsável só dá o que ele mesmo retirou, ou o que ficou em aberto na
-  confirmação (as fotos); nunca o que o próprio adolescente retirou.
+  confirmação (as fotos); nunca o que o próprio adolescente retirou (substituída em parte pela DEC-145: também o que
+  um responsável anterior retirou).
 - **Onde entra:** o servidor no PR 11a (o SQL novo, o resto do 15, os avisos por e-mail do encerrar e da exclusão, o
   13 liberado na exclusão pelo responsável, os 90 dias na limpeza) e as telas no 11b (R3, R4, R5, o limite em V12 e o
   tempo de uso contado pelo app). A conversa desligada vale quando o 20 existir (PR 20), e os avisos, com o 50.
