@@ -22,6 +22,7 @@ permissions:
   contents: read
   id-token: write
 
+# A publicação nunca é cancelada no meio: a seguinte espera na fila (ADR 0016).
 concurrency:
   group: publicar
   cancel-in-progress: false
@@ -32,6 +33,7 @@ jobs:
     # toada-backup) com a mensagem começando por [backup].
     if: ${{ !(github.event_name == 'push' && github.event.head_commit.author.name == 'toada-backup' && startsWith(github.event.head_commit.message, '[backup]')) }}
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     env:
       N8N_URL: ${{ secrets.N8N_URL }}
       N8N_API_KEY: ${{ secrets.N8N_API_KEY }}

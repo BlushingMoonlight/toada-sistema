@@ -6,7 +6,7 @@ name: Cópia diária do n8n
 # nenhuma verde veio depois dela (DEC-127). Base: o backup.yml do rxsync-sistema.
 on:
   schedule:
-    - cron: '0 9 * * *'   # 6h da manhã (Brasília)
+    - cron: '0 9 * * *'   # 6h da manhã (Brasília): 1 vez por dia basta para a cópia (ADR 0016)
   workflow_dispatch:
     inputs:
       ignorar_publicacao:
@@ -21,6 +21,7 @@ permissions:
   contents: write
   actions: read   # para conferir as execuções de "Publicar no banco e no n8n"
 
+# Na fila da publicação, sem cancelar (ADR 0016).
 concurrency:
   group: publicar
   cancel-in-progress: false
@@ -28,6 +29,7 @@ concurrency:
 jobs:
   copiar:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     env:
       N8N_URL: ${{ secrets.N8N_URL }}
       N8N_API_KEY: ${{ secrets.N8N_API_KEY }}
