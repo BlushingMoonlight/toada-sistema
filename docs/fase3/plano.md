@@ -118,8 +118,8 @@ metas, a comida e a água, o personal, os avisos e a assinatura. O catálogo `ex
 | **5. Os avisos e a assinatura** (item 5) | 25 a 28 | 25 e 26: o SQL dos avisos, com o 50 a 52, e as telas dos avisos com a inscrição no aparelho (o service worker e o Web Push). 27 e 28: o SQL da assinatura, com o 70 e o 71 (o Asaas em teste), e as telas da assinatura |
 
 **O que o Jean faz à mão para a entrega 1** (o detalhe; a lista é a saas-standards#2): o fuso do n8n (passo 2.8),
-antes do primeiro workflow com horário novo; a credencial do Resend no n8n, antes do PR 4 (o Jean cria a chave
-sozinho, no Resend e no n8n, passo 5); a conta da OpenAI, antes do grupo 4; as chaves VAPID do Web Push no n8n, antes do PR 25; o
+antes do primeiro workflow com horário novo; a credencial do Resend no n8n, antes do PR 4 (feita em 05/12/2026: o
+Jean criou a chave sozinho, no Resend e no n8n, passo 5); a conta da OpenAI, antes do grupo 4; as chaves VAPID do Web Push no n8n, antes do PR 25; o
 Asaas em teste, antes do PR 27; e o teste no iPhone e no iPad no fim da entrega (Q-060). Os protocolos só valem depois do CRN e do CREF (Q-155): até lá, entram no banco em
 rascunho, e o motor e a Dani usam as fórmulas de `motor.md` e as regras fixas.
 
@@ -264,8 +264,9 @@ O detalhe; a lista é a saas-standards#2.
   ANPD (tarefa jurídica).
 - **Asaas:** a conta do Toada, primeiro em teste. A produção só depois do teste de ponta a ponta da assinatura.
 - **E-mail de envio (DEC-111):** o Resend, com o domínio **duartecavalheiro.com**, que o Jean já tem verificado, até o
-  Toada ter domínio próprio (DEC-103). O Jean cria a chave sozinho no Resend e a grava direto no n8n como a
-  credencial "Resend (Toada)"; ela não passa pelo orquestrador nem por chat, antes do PR 4 da entrega 1 (o workflow 10).
+  Toada ter domínio próprio (DEC-103). O Jean criou a chave sozinho no Resend ("Toada n8n (envio)", só envio) e a
+  gravou direto no n8n como a credencial "Resend (Toada)" em 05/12/2026, antes do PR 4 da entrega 1 (o workflow 10); ela
+  não passou pelo orquestrador nem por chat. O workflow a cita pelo nome.
 - **Polar** (antes da entrega 3) e **Zepp** (na entrega 6): as tarefas de `questoes-abertas.md`.
 
 ### 6. Antes do primeiro usuário de verdade
