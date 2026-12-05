@@ -5,8 +5,9 @@
 // - a que falhou ou foi cancelada para a cópia só se nenhuma publicação verde (success; a pulada não conta) veio depois
 //   dela. A verde de depois cobre a anterior: ela publica todo workflow que falta ou está diferente no n8n (DEC-108),
 //   aplica os sql/ que faltam (o banco anota o que já rodou) e manda o conhecimento/ inteiro;
-// - a exceção: a verde compara "o arquivo cabe no n8n" e não vê um parâmetro ou uma configuração TIRADOS de um workflow
-//   (só a publicação do próprio push manda esse arquivo de novo, pela lista dos mudados). A ruim cujo push tirou isso
+// - a exceção: a verde compara "o arquivo cabe no n8n" e não vê um parâmetro ou uma configuração TIRADOS de um workflow,
+//   o nome mudado (ela acha o workflow pelo id) nem o arquivo renomeado ou apagado (só a publicação do próprio push
+//   manda isso, pela lista dos mudados). A ruim cujo push fez uma dessas
 //   continua parando a cópia, mesmo com uma verde depois, até o Claude conferir e alguém rodar "Copiar mesmo assim".
 // Se parar, a cópia NÃO roda: ela gravaria na main as versões antigas do n8n por cima do PR que não chegou lá.
 // "Copiar mesmo assim" (Run workflow, à mão) pula esta conferência.
@@ -17,12 +18,13 @@ import assert from 'node:assert/strict';
 const OK = ['success', 'skipped', 'neutral'];
 const verde = r => r.status === 'completed' && OK.includes(r.conclusion);
 const publicou = r => r.status === 'completed' && r.conclusion === 'success';
-const quando = r => new Date(r.created_at).getTime();
+// A ordem é a da última tentativa: o "Re-run jobs" mantém o created_at e muda o run_started_at.
+const quando = r => new Date(r.run_started_at || r.created_at).getTime();
 const ehWorkflow = n => /^n8n\/.+\.json$/.test(n || '');
 
 export function depois(execucoes, desde) {
   const lim = desde ? new Date(desde).getTime() : 0;
-  return execucoes.filter(r => quando(r) > lim);
+  return execucoes.filter(r => new Date(r.created_at).getTime() > lim || quando(r) > lim);
 }
 
 // As ruins (concluídas, não verdes) desde a última cópia com uma publicação verde depois delas, com o commit de antes
@@ -53,11 +55,13 @@ function caminhosSumidos(antes, dep, pre, out) {
   return out;
 }
 
-// O que saiu de um workflow entre dois commits e que a verde de depois não vê: um caminho tirado dos parâmetros de um
-// nó que existe nos dois (pelo nome) ou uma chave tirada das configurações. O nó, a ligação e a credencial que saíram a
-// verde vê (o número de nós, as ligações nos dois sentidos e as credenciais exatas).
+// O que mudou num workflow entre dois commits e que a verde de depois não vê: o nome do workflow (a verde acha o
+// workflow pelo id e não compara o nome), um caminho tirado dos parâmetros de um nó que existe nos dois (pelo nome) ou
+// uma chave tirada das configurações. O nó, a ligação e a credencial que saíram a verde vê (o número de nós, as
+// ligações nos dois sentidos e as credenciais exatas).
 export function tirouDoWorkflow(antes, dep) {
   const out = [];
+  if ((antes && antes.name) !== (dep && dep.name)) out.push('name');
   const nos = new Map(((dep && dep.nodes) || []).map(n => [n.name, n]));
   for (const n of (antes && antes.nodes) || []) {
     const d = nos.get(n.name);
@@ -80,8 +84,10 @@ export async function cobertasPorVerde(execucoes, desde, { comparar, ler, pai })
       if (!base) continue;
       const arquivos = await comparar(base, c.head);
       if (arquivos.length >= 300) continue;
-      let tirou = false;
-      for (const f of arquivos.filter(x => x.status === 'modified' && ehWorkflow(x.filename))) {
+      // Arquivo de workflow renomeado, apagado, copiado ou de outro status: a verde de depois não refaz (ela não arquiva
+      // nem renomeia no n8n), então a ruim conta.
+      let tirou = arquivos.some(x => (ehWorkflow(x.filename) || ehWorkflow(x.previous_filename)) && !['modified', 'added'].includes(x.status));
+      for (const f of tirou ? [] : arquivos.filter(x => x.status === 'modified' && ehWorkflow(x.filename))) {
         const antes = await ler(f.filename, base), dep = await ler(f.filename, c.head);
         if (!antes || !dep || tirouDoWorkflow(antes, dep).length) { tirou = true; break; }
       }
@@ -119,7 +125,15 @@ async function principal() {
   let execucoes, desde, cobertas;
   try {
     desde = ((await gh('actions/workflows/backup.yml/runs?status=success&per_page=1')).workflow_runs || [])[0]?.created_at || '';
-    execucoes = (await gh('actions/workflows/publicar.yml/runs?branch=main&per_page=50')).workflow_runs || [];
+    // Todas as páginas até passar da última cópia (no máximo 10 de 100); se ainda faltar, para por segurança.
+    execucoes = [];
+    const lim = desde ? new Date(desde).getTime() : 0;
+    for (let pag = 1; ; pag++) {
+      const lote = (await gh(`actions/workflows/publicar.yml/runs?branch=main&per_page=100&page=${pag}`)).workflow_runs || [];
+      execucoes.push(...lote);
+      if (lote.length < 100 || new Date(lote[lote.length - 1].created_at).getTime() <= lim) break;
+      if (pag === 10) throw new Error('mais de 1000 publicações desde a última cópia');
+    }
     cobertas = await cobertasPorVerde(execucoes, desde, fontes);
   } catch (e) {
     console.log(`::error title=Cópia parada::Não consegui conferir as publicações no GitHub (${e.message}). Por segurança, a cópia não gravou nada; ela tenta de novo na próxima vez.`);
@@ -135,16 +149,20 @@ async function principal() {
 
 // Os casos de teste (rodam no "Conferir n8n e SQL"), sem rede: o GitHub é simulado.
 async function testar() {
-  const ex = (id, ev, st, co, min, sha) => ({ id, event: ev, status: st, conclusion: co, created_at: `2026-12-01T10:${String(min).padStart(2, '0')}:00Z`, head_sha: sha });
+  const hora = min => `2026-12-01T10:${String(min).padStart(2, '0')}:00Z`;
+  const ex = (id, ev, st, co, min, sha, inicio) => ({ id, event: ev, status: st, conclusion: co, created_at: hora(min), run_started_at: hora(inicio ?? min), head_sha: sha });
   const wf = (params, settings = { timezone: 'America/Sao_Paulo' }) => ({ nodes: [{ name: 'Ler', parameters: params }], settings });
   const repo = {
     a: { 'n8n/x.json': wf({ q: 1, opcoes: { t: 5 } }) },
     b: { 'n8n/x.json': wf({ q: 2, opcoes: { t: 5 } }) },          // só mudou um valor
     c: { 'n8n/x.json': wf({ q: 2, opcoes: {} }) },                // tirou opcoes.t
     d: { 'n8n/x.json': wf({ q: 2, opcoes: {} }, {}) },            // tirou settings.timezone
+    e: { 'n8n/x.json': { ...wf({ q: 2, opcoes: {} }, {}), name: 'novo' } },   // mudou o nome do workflow
+    f: { 'n8n/y.json': { ...wf({ q: 2, opcoes: {} }, {}), name: 'novo' } },   // renomeou o arquivo
   };
-  const mudou = (base, head) => Object.keys(repo[head]).filter(f => JSON.stringify(repo[base]?.[f]) !== JSON.stringify(repo[head][f])).map(f => ({ filename: f, status: repo[base]?.[f] ? 'modified' : 'added' }));
-  const fontes = { comparar: async (b, h) => mudou(b, h), ler: async (f, s) => repo[s]?.[f] || null, pai: async s => ({ b: 'a', c: 'b', d: 'c' })[s] || '' };
+  const mudou = (base, head) => head === 'f' ? [{ filename: 'n8n/y.json', previous_filename: 'n8n/x.json', status: 'renamed' }]
+    : Object.keys(repo[head]).filter(f => JSON.stringify(repo[base]?.[f]) !== JSON.stringify(repo[head][f])).map(f => ({ filename: f, status: repo[base]?.[f] ? 'modified' : 'added' }));
+  const fontes = { comparar: async (b, h) => mudou(b, h), ler: async (f, s) => repo[s]?.[f] || null, pai: async s => ({ b: 'a', c: 'b', d: 'c', e: 'd', f: 'e' })[s] || '' };
   const casos = [
     // [nome, execuções, desde, quantas travam]
     ['ruim antiga (o primeiro push, base pelo pai) coberta por verde depois', [ex(1, 'push', 'completed', 'failure', 0, 'b'), ex(2, 'push', 'completed', 'success', 5, 'c')], '', 0],
@@ -155,6 +173,9 @@ async function testar() {
     ['a pulada não cobre', [ex(1, 'push', 'completed', 'success', 0, 'a'), ex(2, 'push', 'completed', 'failure', 5, 'b'), ex(3, 'push', 'completed', 'skipped', 9, 'b')], '', 1],
     ['a que não terminou trava sempre', [ex(1, 'push', 'in_progress', null, 0, 'a'), ex(2, 'push', 'completed', 'success', 5, 'b')], '', 1],
     ['Run workflow que falhou, verde depois', [ex(1, 'workflow_dispatch', 'completed', 'failure', 0, 'a'), ex(2, 'push', 'completed', 'success', 5, 'b')], '', 0],
+    ['ruim que mudou o nome do workflow, verde depois', [ex(1, 'push', 'completed', 'success', 0, 'd'), ex(2, 'push', 'completed', 'failure', 5, 'e'), ex(3, 'push', 'completed', 'success', 9, 'e')], '', 1],
+    ['ruim que renomeou o arquivo, verde depois', [ex(1, 'push', 'completed', 'success', 0, 'e'), ex(2, 'push', 'completed', 'failure', 5, 'f'), ex(3, 'push', 'completed', 'success', 9, 'f')], '', 1],
+    ['ruim refeita (Re-run) depois da verde não fica coberta', [ex(1, 'push', 'completed', 'success', 0, 'a'), ex(2, 'push', 'completed', 'failure', 5, 'b', 20), ex(3, 'push', 'completed', 'success', 9, 'b')], '', 1],
     ['ruim antes da última cópia não conta', [ex(1, 'push', 'completed', 'failure', 0, 'a')], '2026-12-01T10:03:00Z', 0],
   ];
   for (const [nome, execs, desde, esperado] of casos) {

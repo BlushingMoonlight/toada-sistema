@@ -20,7 +20,8 @@ Os workflows do n8n, um arquivo por workflow (`id`, `name`, `active`, `nodes`, `
   compara cada arquivo com o que está de fato no n8n (DEC-108), então o que ficou para trás numa publicação que falhou
   entra na próxima. Por último, manda `conhecimento/` ao 04 (também no Merge que só muda `conhecimento/`). "Run workflow" com "Publicar TODOS" publica todos. Enquanto a publicação mais nova estiver vermelha (ou
   uma ainda rodando), a cópia diária para e não grava por cima; a vermelha antiga que uma verde depois cobriu não para
-  mais, menos a que tirou um parâmetro ou uma configuração de um workflow, que a verde não vê (DEC-127).
+  mais, menos a que tirou um parâmetro ou uma configuração de um workflow, mudou o nome dele ou renomeou o arquivo, que a
+  verde não vê (DEC-127).
 - **Code node e o `crypto`:** o n8n do Toada tem `NODE_FUNCTION_ALLOW_BUILTIN=crypto` (DEC-108): os Code nodes podem
   usar `require('crypto')`, e nenhum outro módulo do Node. Biblioteca de fora não entra.
 - **Copiar:** a Action "Cópia diária do n8n" grava os workflows do n8n aqui, num commit `[backup]` na `main`. Antes de
