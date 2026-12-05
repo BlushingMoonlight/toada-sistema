@@ -4,8 +4,8 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## O responsável de 14 a 17 (DEC-012, DEC-035, DEC-091, DEC-137)\n\nDo adolescente (com a sessão dele, pelo **porteiro, workflow 03**):\n1. **POST /responsavel/convite** { email, nome } (sem o e-mail, o do convite que vale: \"Reenviar convite\" em V12): o limite da rede e a **toada.convidar_responsavel**, que confere a idade e o limite (5 convites por dia) e gera o código, sem os limites do e-mail (eles diriam que o e-mail é de um responsável); o convite sai pelo Resend (credencial \"Resend (Toada)\") com o código e o link da área do responsável. Não saiu: a **toada.convite_nao_saiu** devolve o vínculo ao que era e apaga o código; o convite só deixa de contar quando a falha foi do envio (o endereço recusado conta).\n2. **POST /responsavel/estado**: o vínculo para V12 (**toada.meu_responsavel**), com o e-mail escondido.\n\nDo responsável (pelo e-mail):\n3. **POST /responsavel/codigo** { email }: o limite da rede (**toada.conferir_ip**, o mesmo do workflow 10) e a **toada.pedir_codigo_responsavel**, que só gera o código para um e-mail com vínculo vivo. A resposta é a mesma com ou sem vínculo, com o limite do e-mail e quando o e-mail não sai, e sai antes do e-mail (a falha fica na área do administrador): uma resposta diferente diria que o e-mail é de um responsável.\n4. **POST /responsavel/entrar** { email, codigo, aparelho }: o limite da rede e a **toada.entrar_responsavel**, que devolve a sessão da área do responsável (o token vai uma vez só); errado, vencido e bloqueado são uma recusa só (`codigo_invalido`).\n5. **POST /responsavel/area** (sessão do responsável): os adolescentes dele (**toada.area_responsavel**), só o que a área mostra.\n6. **POST /responsavel/confirmar** (sessão do responsável) { vinculo_id, saude, fotos, versao }: a **toada.confirmar_vinculo**; a autorização dos dados de saúde é obrigatória (DEC-091).\n\nAs permissões, os avisos, encerrar e excluir pelo responsável entram no próximo par de PRs. Nenhuma execução fica guardada (o código e o token passam por aqui).",
-        "height": 700,
+        "content": "## O responsável de 14 a 17 (DEC-012, DEC-035, DEC-091, DEC-137)\n\nDo adolescente (com a sessão dele, pelo **porteiro, workflow 03**):\n1. **POST /responsavel/convite** { email, nome } (sem o e-mail, o do convite que vale: \"Reenviar convite\" em V12): o limite da rede e a **toada.convidar_responsavel**, que confere a idade e o limite (5 convites por dia) e gera o código, sem os limites do e-mail (eles diriam que o e-mail é de um responsável); o convite sai pelo Resend (credencial \"Resend (Toada)\") com o código e o link da área do responsável. Não saiu: a **toada.convite_nao_saiu** devolve o vínculo ao que era e apaga o código; o convite só deixa de contar quando a falha foi do envio (o endereço recusado conta).\n2. **POST /responsavel/estado**: o vínculo para V12 (**toada.meu_responsavel**), com o e-mail escondido.\n\nDo responsável (pelo e-mail):\n3. **POST /responsavel/codigo** { email }: o limite da rede (**toada.conferir_ip**, o mesmo do workflow 10) e a **toada.pedir_codigo_responsavel**, que só gera o código para um e-mail com vínculo vivo. A resposta é a mesma com ou sem vínculo, com o limite do e-mail e quando o e-mail não sai, e sai antes do e-mail (a falha fica na área do administrador): uma resposta diferente diria que o e-mail é de um responsável.\n4. **POST /responsavel/entrar** { email, codigo, aparelho }: o limite da rede e a **toada.entrar_responsavel**, que devolve a sessão da área do responsável (o token vai uma vez só); errado, vencido e bloqueado são uma recusa só (`codigo_invalido`).\n5. **POST /responsavel/area** (sessão do responsável): os adolescentes dele (**toada.area_responsavel**), só o que a área mostra.\n6. **POST /responsavel/confirmar** (sessão do responsável) { vinculo_id, saude, fotos, versao }: a **toada.confirmar_vinculo**; a autorização dos dados de saúde é obrigatória (DEC-091).\n\nR3 a R5 (sessão do responsável; DEC-139, DEC-140, DEC-142):\n7. **POST /responsavel/ajustes** { vinculo_id, ajustes }: a **toada.salvar_ajustes_responsavel** grava só as chaves que vierem: `conversa` (R3), `avisos_dia` (0 ou 1) e `limite_minutos_dia` (vazio = sem limite) (R4).\n8. **POST /responsavel/permissao** { vinculo_id, tipo, dado, versao }: a **toada.mudar_consentimento_responsavel** retira ou dá de novo as fotos, os avisos e os dados de saúde; dá de novo só o que ele mesmo retirou ou as fotos em aberto na confirmação.\n9. **POST /responsavel/encerrar** { vinculo_id }: a **toada.encerrar_vinculo**; a conta volta a esperar um responsável (os 90 dias começam), e um e-mail avisa o adolescente na hora. Se o aviso não sai, o vínculo fica encerrado e a falha vai para a área do administrador.\n10. **POST /responsavel/excluir** { vinculo_id, confirmacao: \"EXCLUIR\" }: a **toada.pedir_exclusao_responsavel** bloqueia a conta; o e-mail com o \"Desfazer\" vai ao responsável, como no workflow 14 (sem ele, o pedido é desfeito), e outro avisa o adolescente, que continua podendo baixar os dados nos 7 dias (o 13). As sessões do adolescente ficam: o porteiro já recusa a conta bloqueada.\n\nDo adolescente (sessão dele):\n11. **POST /responsavel/tempo** { dias: [{ dia, minutos }] }: o total de minutos de cada dia, que o app manda direto, sem a fila (**toada.registrar_tempo_uso**; só de 14 a 17, só com vínculo confirmado, só os últimos 7 dias; sem vínculo, a resposta traz vinculo: false e o app para de contar). A resposta traz o limite diário do responsável, para o app avisar quando o tempo combinado acabar (DEC-142).\n\nNenhuma execução fica guardada (o código e o token passam por aqui).",
+        "height": 1100,
         "width": 560
       },
       "id": "163033b5-a110-45b1-a0d8-8fd62414f661",
@@ -14,7 +14,7 @@
       "typeVersion": 1,
       "position": [
         -40,
-        -740
+        -1140
       ]
     },
     {
@@ -1498,6 +1498,1378 @@
     },
     {
       "parameters": {
+        "httpMethod": "POST",
+        "path": "responsavel/ajustes",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      },
+      "id": "04458bd7-e02a-4ec9-bc51-0c0acfdba317",
+      "name": "Receber os ajustes",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        2900
+      ],
+      "webhookId": "fab715ff-d307-4122-bf58-4780bac97636"
+    },
+    {
+      "parameters": {
+        "jsCode": "const w = $('Receber os ajustes').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body || {};\nconst txt = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');\nconst id = txt(b.vinculo_id, 36);\nconst a = b.ajustes;\n// Só as chaves de R3 e R4; o banco confere de novo os valores (toada.salvar_ajustes_responsavel).\nconst ok = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id) && a !== null && typeof a === 'object' && !Array.isArray(a);\nreturn [{ json: { ok, token, vinculo_id: id, ajustes: ok ? JSON.stringify(a) : '{}' } }];\n"
+      },
+      "id": "1b62289d-3066-4bae-86e1-38dccc88f929",
+      "name": "Ler os ajustes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        2900
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "35a857aa-50f6-446b-9dc9-15ddb836ad0b",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "fd8cef84-e51b-4d7c-bd3c-41291c4d151a",
+      "name": "Pedido certo? (ajustes)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        2900
+      ]
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "nome:03 - Sistema - Porteiro",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "7181af90-62c4-4f1f-a317-152151bb5ab6",
+      "name": "Conferir quem é (ajustes)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        660,
+        2820
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "92bfc5d0-873f-46e4-9220-538854c88a84",
+              "leftValue": "={{ $json.ok === true && $json.quem === 'responsavel' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "2f90b8cb-9ab3-4bc1-9cf1-7a463b3591fa",
+      "name": "É o responsável? (ajustes)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        2820
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- R3 (a conversa) e R4 (os avisos por dia e o limite diário), só as chaves que vierem (DEC-139, DEC-140).\nSELECT toada.salvar_ajustes_responsavel($1::uuid, $2::uuid, $3::jsonb) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.responsavel_id, $('Ler os ajustes').first().json.vinculo_id, $('Ler os ajustes').first().json.ajustes ] }}"
+        }
+      },
+      "id": "66046d98-6bc8-45c4-baf3-8028369e8c55",
+      "name": "Salvar os ajustes",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1100,
+        2740
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "responsavel/permissao",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      },
+      "id": "57dc9ecc-9c4c-4c01-851e-7bfe7c4084ba",
+      "name": "Receber a permissão",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        3200
+      ],
+      "webhookId": "8fb5a95d-d482-46d4-adc9-03fca59a7934"
+    },
+    {
+      "parameters": {
+        "jsCode": "const w = $('Receber a permissão').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body || {};\nconst txt = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');\nconst id = txt(b.vinculo_id, 36);\nconst ok = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id) && typeof b.tipo === 'string' && typeof b.dado === 'boolean';\nreturn [{ json: { ok, token, vinculo_id: id, tipo: txt(b.tipo, 20), dado: b.dado === true, versao: txt(b.versao, 40) } }];\n"
+      },
+      "id": "271085be-7576-47f7-bfd9-5a7b0d7ac2cc",
+      "name": "Ler a permissão",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        3200
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f0d002f3-b64b-45e1-ad33-5163f31e8811",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "78c5df89-0249-46bf-a55a-b2238cb1e959",
+      "name": "Pedido certo? (permissao)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        3200
+      ]
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "nome:03 - Sistema - Porteiro",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "03401310-b24b-4455-8681-b50b2ad821da",
+      "name": "Conferir quem é (permissao)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        660,
+        3120
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "53b4e06a-781c-4afb-a83e-4e0df616120f",
+              "leftValue": "={{ $json.ok === true && $json.quem === 'responsavel' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "f863b6ba-6cb2-4d45-8dd4-90163022ece2",
+      "name": "É o responsável? (permissao)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        3120
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- R3: retirar ou dar de novo as fotos, os avisos e os dados de saúde; dar só o que ele retirou ou as fotos em aberto (DEC-140).\nSELECT toada.mudar_consentimento_responsavel($1::uuid, $2::uuid, $3, $4::boolean, NULLIF($5, '')) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.responsavel_id, $('Ler a permissão').first().json.vinculo_id, $('Ler a permissão').first().json.tipo, $('Ler a permissão').first().json.dado, $('Ler a permissão').first().json.versao ] }}"
+        }
+      },
+      "id": "4c099b75-d291-4d79-9dae-a75b8ac6e107",
+      "name": "Mudar a permissão",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1100,
+        3040
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "responsavel/encerrar",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      },
+      "id": "b8ae8ead-ddbb-4b35-96ab-9c0e91566d6c",
+      "name": "Receber o encerrar",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        3500
+      ],
+      "webhookId": "d29708c6-78f8-41e0-83e7-6e4c92d9fe89"
+    },
+    {
+      "parameters": {
+        "jsCode": "const w = $('Receber o encerrar').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body || {};\nconst txt = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');\nconst id = txt(b.vinculo_id, 36);\nreturn [{ json: { ok: /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id), token, vinculo_id: id } }];\n"
+      },
+      "id": "ecee5c3d-c41d-460b-a9f2-7398c45e6a71",
+      "name": "Ler o encerrar",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        3500
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c864cc2a-b5e6-463b-8dde-738b115a3db9",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "9dd5619f-a5b2-4cae-86e5-d6e4553baa86",
+      "name": "Pedido certo? (encerrar)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        3500
+      ]
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "nome:03 - Sistema - Porteiro",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "c718632b-93a5-4b75-9027-b06ac4a1c285",
+      "name": "Conferir quem é (encerrar)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        660,
+        3420
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "32a74b8c-edbf-482f-b646-ffc4fcbde809",
+              "leftValue": "={{ $json.ok === true && $json.quem === 'responsavel' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "6942c455-53f5-4f72-be3f-02419b7b886d",
+      "name": "É o responsável? (encerrar)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        3420
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- R5: a conta volta a esperar um responsável, e os 90 dias começam (DEC-140).\nSELECT toada.encerrar_vinculo($1::uuid, $2::uuid) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.responsavel_id, $('Ler o encerrar').first().json.vinculo_id ] }}"
+        }
+      },
+      "id": "3e014ff4-41ef-409a-8866-eb5dd89fa057",
+      "name": "Encerrar o vínculo",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1100,
+        3340
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "aa34c1a7-7673-44eb-b0d0-e684c756af10",
+              "leftValue": "={{ $json.r.ok === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "cb60cd2c-e7d7-4bdc-904b-dee3cd63cdef",
+      "name": "Vínculo encerrado?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        3340
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const dataBr = d => new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', timeZone: 'America/Sao_Paulo' }).format(new Date(d));\n// O aviso ao adolescente, na hora (DEC-140; voz.md, 6.9).\nconst r = $('Encerrar o vínculo').first().json.r;\nconst texto = 'O seu responsável encerrou o acompanhamento da sua conta no Toada.\\n\\n'\n  + 'Até outro responsável confirmar, a conversa com a Dani, as fotos e os avisos ficam fechados; o resto continua funcionando, e o que você já guardou fica guardado.\\n\\n'\n  + 'Para convidar outro responsável, abra o Toada em Você > Responsável. Sem um responsável confirmado, a conta será apagada em ' + dataBr(r.apagar_em) + ', com e-mails antes.';\nreturn [{ json: { email: r.email, texto } }];\n"
+      },
+      "id": "36da79e0-46e0-4fa5-8fea-bf1e609bd22d",
+      "name": "Montar o aviso do encerrar",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        3260
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.resend.com/emails",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  from: 'Toada <conta@duartecavalheiro.com>',\n  to: [ $json.email ],\n  subject: 'O acompanhamento da sua conta no Toada foi encerrado',\n  text: $json.texto\n}) }}",
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "8ec261b2-5c04-45a8-9b00-3c786692013a",
+      "name": "Mandar o aviso do encerrar",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1760,
+        3260
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Resend (Toada)"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 2xx: saiu. 4xx: o Resend recusou o endereço (não é falha do sistema). O resto (5xx): falha.\nconst s = Number($input.first().json.statusCode) || 0;\nreturn [{ json: { saiu: s >= 200 && s < 300, recusado: s >= 400 && s < 500 } }];\n"
+      },
+      "id": "e0c58774-5d7d-45af-b7a5-52fb754b1ca7",
+      "name": "Ver a resposta do Resend (encerrar)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1980,
+        3260
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "773745e8-a7ce-43ad-8859-55e158479092",
+              "leftValue": "={{ $json.saiu }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "7158dd96-d076-4a6a-af1f-4edd4a13c533",
+      "name": "O aviso do encerrar saiu?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2200,
+        3260
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O vínculo ficou encerrado; só o aviso não saiu: só o tipo, nunca o endereço (DEC-018).\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '15 - Conta - Responsável', 'Mandar o aviso do encerrar', 'email_nao_saiu' ] }}"
+        }
+      },
+      "id": "c6770ecf-0444-489c-8847-4c4cc1caa1d8",
+      "name": "Registrar falha do aviso (encerrar)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        2420,
+        3340
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true }) }}",
+        "options": {}
+      },
+      "id": "366baae9-5f65-4a19-898d-2728dd057977",
+      "name": "Responder vínculo encerrado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        2640,
+        3260
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "responsavel/excluir",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      },
+      "id": "1543aaa4-41ae-49b5-8e30-c7552f571b9e",
+      "name": "Receber o excluir",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        3900
+      ],
+      "webhookId": "c51f0abe-301f-471c-9e47-5b5d6c422927"
+    },
+    {
+      "parameters": {
+        "jsCode": "const w = $('Receber o excluir').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body || {};\nconst txt = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');\nconst id = txt(b.vinculo_id, 36);\n// A palavra escrita na tela (R5) confere de novo aqui: sem ela, nada acontece.\nreturn [{ json: { ok: /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id) && b.confirmacao === 'EXCLUIR', token, vinculo_id: id } }];\n"
+      },
+      "id": "7d4f069d-d6b9-4f72-9363-340b15beaa2d",
+      "name": "Ler o excluir",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        3900
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c06d79e6-077e-4b0f-a855-ddf9d85b2507",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "df2a6226-f9d9-4856-8ffd-915f5b697534",
+      "name": "Pedido certo? (excluir)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        3900
+      ]
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "nome:03 - Sistema - Porteiro",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "14dab971-8e08-4d16-bd7b-c9af5ce2826f",
+      "name": "Conferir quem é (excluir)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        660,
+        3820
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "de1ce510-cf3e-4fda-9609-0fa4bb0d9e27",
+              "leftValue": "={{ $json.ok === true && $json.quem === 'responsavel' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "e24adf5a-85c9-4eeb-9246-9b022e87024e",
+      "name": "É o responsável? (excluir)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        3820
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- R5: bloqueia a conta na hora e devolve o código do \"Desfazer\" para o e-mail do responsável (DEC-030, DEC-140).\nSELECT toada.pedir_exclusao_responsavel($1::uuid, $2::uuid) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.responsavel_id, $('Ler o excluir').first().json.vinculo_id ] }}"
+        }
+      },
+      "id": "91838aa6-5939-43fc-862a-57ca7856ce65",
+      "name": "Pedir a exclusão (responsável)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1100,
+        3740
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "b247d9df-686a-4151-8d9c-ef6f64240233",
+              "leftValue": "={{ $json.r.ok === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c3960298-babe-4c80-9616-f5b3a2eaaaf9",
+      "name": "Exclusão aceita?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        3740
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const dataBr = d => new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', timeZone: 'America/Sao_Paulo' }).format(new Date(d));\n// O e-mail com o \"Desfazer\" vai ao responsável, que pediu (DEC-140); o código vai depois do #.\nconst r = $('Pedir a exclusão (responsável)').first().json.r;\nconst quem = r.nome || 'o adolescente';\nconst link = 'https://blushingmoonlight.github.io/toada/app/desfazer.html#c=' + r.codigo_desfazer;\nconst texto = 'Recebemos o seu pedido para excluir a conta de ' + quem + ' no Toada. Em ' + dataBr(r.apagar_em) + ', tudo será apagado: perfil, corpo, comida, treinos, conversa, memória e fotos.\\n\\n'\n  + 'Mudou de ideia? Até lá, toque em Desfazer:\\n' + link + '\\n\\n'\n  + 'Se não foi você que pediu, toque em Desfazer pelo mesmo link: a conta volta como estava.';\nreturn [{ json: { email: r.email, assunto: 'A conta de ' + quem + ' no Toada vai ser excluída', texto } }];\n"
+      },
+      "id": "d28b844d-c091-457c-adec-747f909ba0a7",
+      "name": "Montar o Desfazer do responsável",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        3660
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.resend.com/emails",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  from: 'Toada <conta@duartecavalheiro.com>',\n  to: [ $json.email ],\n  subject: $json.assunto,\n  text: $json.texto\n}) }}",
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "b454f96c-fd70-4211-aa03-ce65032bfc50",
+      "name": "Mandar o Desfazer do responsável",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1760,
+        3660
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Resend (Toada)"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 2xx: saiu. 4xx: o Resend recusou o endereço (não é falha do sistema). O resto (5xx): falha.\nconst s = Number($input.first().json.statusCode) || 0;\nreturn [{ json: { saiu: s >= 200 && s < 300, recusado: s >= 400 && s < 500 } }];\n"
+      },
+      "id": "3522e4dd-45d2-4d02-aa3e-b96555a4ae99",
+      "name": "Ver a resposta do Resend (Desfazer)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1980,
+        3660
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "edf21742-cb41-406a-8183-9b166b8dde05",
+              "leftValue": "={{ $json.saiu }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "dcfa699c-0f8b-41bf-8cca-15ddfd0affe8",
+      "name": "O Desfazer saiu?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2200,
+        3660
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const dataBr = d => new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', timeZone: 'America/Sao_Paulo' }).format(new Date(d));\n// O aviso ao adolescente (DEC-140): a data, quem pode desfazer e o \"Baixar meus dados\" nos 7 dias.\nconst r = $('Pedir a exclusão (responsável)').first().json.r;\nconst texto = 'O seu responsável pediu para excluir a sua conta do Toada. Em ' + dataBr(r.apagar_em) + ', tudo será apagado.\\n\\n'\n  + 'Até lá, você pode baixar os seus dados: entre no Toada pelo código no e-mail e toque em Baixar meus dados.\\n'\n  + 'https://blushingmoonlight.github.io/toada/app/\\n\\n'\n  + 'Para desfazer, fale com o seu responsável: o Desfazer foi para o e-mail dele.';\nreturn [{ json: { email: r.email_adolescente, texto } }];\n"
+      },
+      "id": "0dd10cd6-ad62-4555-ac74-0d383472a603",
+      "name": "Montar o aviso da exclusão",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2420,
+        3580
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.resend.com/emails",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  from: 'Toada <conta@duartecavalheiro.com>',\n  to: [ $json.email ],\n  subject: 'Sua conta do Toada vai ser excluída',\n  text: $json.texto\n}) }}",
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "a68b4c5d-227b-47d5-a4ec-b6f0b8d97b49",
+      "name": "Mandar o aviso da exclusão",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2640,
+        3580
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Resend (Toada)"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 2xx: saiu. 4xx: o Resend recusou o endereço (não é falha do sistema). O resto (5xx): falha.\nconst s = Number($input.first().json.statusCode) || 0;\nreturn [{ json: { saiu: s >= 200 && s < 300, recusado: s >= 400 && s < 500 } }];\n"
+      },
+      "id": "e9d77a42-e999-42bd-88ca-2961e1598b4f",
+      "name": "Ver a resposta do Resend (aviso da exclusão)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2860,
+        3580
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c462fb61-f09d-4ef0-89da-76bb0a946005",
+              "leftValue": "={{ $json.saiu }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "01ee72d0-7972-4007-9ea8-ff51912234f8",
+      "name": "O aviso da exclusão saiu?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3080,
+        3580
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O pedido e o Desfazer saíram; só o aviso ao adolescente não: só o tipo (DEC-018).\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '15 - Conta - Responsável', 'Mandar o aviso da exclusão', 'email_nao_saiu' ] }}"
+        }
+      },
+      "id": "d644c4fe-6236-41cf-a15d-5ed65794d310",
+      "name": "Registrar falha do aviso (exclusão)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        3300,
+        3660
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, apagar_em: $('Pedir a exclusão (responsável)').first().json.r.apagar_em }) }}",
+        "options": {}
+      },
+      "id": "8bf94a49-a8f3-49cf-b1e7-21f02e3cdd73",
+      "name": "Responder exclusão pedida",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        3520,
+        3580
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Sem o e-mail do Desfazer, a conta continua como estava (DEC-135, DEC-140).\nSELECT toada.desfazer_exclusao($1) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $('Pedir a exclusão (responsável)').first().json.r.codigo_desfazer ] }}"
+        }
+      },
+      "id": "7e37f43d-25a2-4bc3-b486-9db5086245af",
+      "name": "Desfazer o pedido (responsável)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        2420,
+        3820
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "b340acad-4f49-4f1f-b07b-7685c6bc43e0",
+              "leftValue": "={{ $json.r && $json.r.ok === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c109049c-7569-41e0-a23f-4eaa7b9de39c",
+      "name": "O pedido voltou? (responsável)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2640,
+        3820
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O e-mail do Desfazer não saiu: só o tipo, nunca o endereço nem o código (DEC-018).\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '15 - Conta - Responsável', 'Mandar o Desfazer do responsável', 'email_nao_saiu' ] }}"
+        }
+      },
+      "id": "8813c2af-12d4-4d6b-8e6d-933a9cbea730",
+      "name": "Registrar falha do Desfazer",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        2860,
+        3780
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Nem o e-mail nem o desfazer: a conta ficou bloqueada sem o e-mail. O administrador desfaz à mão (DEC-135).\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '15 - Conta - Responsável', 'Desfazer o pedido (responsável)', 'desfazer_nao_saiu' ] }}"
+        }
+      },
+      "id": "09632b69-a356-49ce-91a6-3e846942e8ee",
+      "name": "Registrar falha do desfazer (responsável)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        2860,
+        3940
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'email_falhou' }) }}",
+        "options": {
+          "responseCode": 502
+        }
+      },
+      "id": "0e87bb1c-8be0-4bc0-9118-4236564765c8",
+      "name": "Responder e-mail falhou",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        3080,
+        3780
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "responsavel/tempo",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      },
+      "id": "c215a245-00a2-4388-b291-cb247cc760e1",
+      "name": "Receber o tempo",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        4300
+      ],
+      "webhookId": "9bfecd21-5a36-4519-8a89-04ae387f5485"
+    },
+    {
+      "parameters": {
+        "jsCode": "const w = $('Receber o tempo').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body || {};\nconst txt = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');\n// Só o total de minutos de cada dia, nada do que foi feito (DEC-140). O banco confere de novo os dias e os minutos.\nconst ok = Array.isArray(b.dias) && b.dias.length > 0 && b.dias.length <= 14;\nconst dias = ok ? b.dias.map(d => ({ dia: txt(d && d.dia, 10), minutos: Number.isInteger(d && d.minutos) ? d.minutos : -1 })) : [];\nreturn [{ json: { ok, token, dias: JSON.stringify(dias) } }];\n"
+      },
+      "id": "9810d1cc-f866-4f68-87c8-edcfce1adec8",
+      "name": "Ler o tempo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        4300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "87a724e5-2c12-4aea-a94c-e23d7fc51248",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "caa7851f-6513-4f61-a25e-1b6a38b8990b",
+      "name": "Pedido certo? (tempo)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        4300
+      ]
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "nome:03 - Sistema - Porteiro",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "856fa9f9-179d-43a5-98c9-7a90257b7eb7",
+      "name": "Conferir quem é (tempo)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        660,
+        4220
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cc6c6c7c-8f58-4eff-8e05-982e2ad3e1d1",
+              "leftValue": "={{ $json.ok === true && $json.quem === 'pessoa' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "4d0e8f08-3584-4268-86d7-247f89011516",
+      "name": "É a própria pessoa? (tempo)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        4220
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Só de 14 a 17 e só os últimos 7 dias; fica o maior total de cada dia (DEC-140).\nSELECT toada.registrar_tempo_uso($1::uuid, $2::jsonb) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o tempo').first().json.dias ] }}"
+        }
+      },
+      "id": "675b9570-0080-42a0-ac3e-01a5c018e034",
+      "name": "Gravar o tempo de uso",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1100,
+        4140
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
         "respondWith": "json",
         "responseBody": "={{ JSON.stringify($json.r) }}",
         "options": {}
@@ -2375,6 +3747,801 @@
       ]
     },
     "Confirmar o vínculo": {
+      "main": [
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber os ajustes": {
+      "main": [
+        [
+          {
+            "node": "Ler os ajustes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler os ajustes": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (ajustes)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (ajustes)": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é (ajustes)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é (ajustes)": {
+      "main": [
+        [
+          {
+            "node": "É o responsável? (ajustes)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É o responsável? (ajustes)": {
+      "main": [
+        [
+          {
+            "node": "Salvar os ajustes",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão (responsável)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Salvar os ajustes": {
+      "main": [
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber a permissão": {
+      "main": [
+        [
+          {
+            "node": "Ler a permissão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler a permissão": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (permissao)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (permissao)": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é (permissao)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é (permissao)": {
+      "main": [
+        [
+          {
+            "node": "É o responsável? (permissao)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É o responsável? (permissao)": {
+      "main": [
+        [
+          {
+            "node": "Mudar a permissão",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão (responsável)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mudar a permissão": {
+      "main": [
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber o encerrar": {
+      "main": [
+        [
+          {
+            "node": "Ler o encerrar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o encerrar": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (encerrar)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (encerrar)": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é (encerrar)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é (encerrar)": {
+      "main": [
+        [
+          {
+            "node": "É o responsável? (encerrar)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É o responsável? (encerrar)": {
+      "main": [
+        [
+          {
+            "node": "Encerrar o vínculo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão (responsável)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Encerrar o vínculo": {
+      "main": [
+        [
+          {
+            "node": "Vínculo encerrado?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vínculo encerrado?": {
+      "main": [
+        [
+          {
+            "node": "Montar o aviso do encerrar",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar o aviso do encerrar": {
+      "main": [
+        [
+          {
+            "node": "Mandar o aviso do encerrar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mandar o aviso do encerrar": {
+      "main": [
+        [
+          {
+            "node": "Ver a resposta do Resend (encerrar)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do aviso (encerrar)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ver a resposta do Resend (encerrar)": {
+      "main": [
+        [
+          {
+            "node": "O aviso do encerrar saiu?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "O aviso do encerrar saiu?": {
+      "main": [
+        [
+          {
+            "node": "Responder vínculo encerrado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do aviso (encerrar)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar falha do aviso (encerrar)": {
+      "main": [
+        [
+          {
+            "node": "Responder vínculo encerrado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder vínculo encerrado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber o excluir": {
+      "main": [
+        [
+          {
+            "node": "Ler o excluir",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o excluir": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (excluir)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (excluir)": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é (excluir)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é (excluir)": {
+      "main": [
+        [
+          {
+            "node": "É o responsável? (excluir)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É o responsável? (excluir)": {
+      "main": [
+        [
+          {
+            "node": "Pedir a exclusão (responsável)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão (responsável)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedir a exclusão (responsável)": {
+      "main": [
+        [
+          {
+            "node": "Exclusão aceita?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Exclusão aceita?": {
+      "main": [
+        [
+          {
+            "node": "Montar o Desfazer do responsável",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar o Desfazer do responsável": {
+      "main": [
+        [
+          {
+            "node": "Mandar o Desfazer do responsável",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Desfazer o pedido (responsável)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mandar o Desfazer do responsável": {
+      "main": [
+        [
+          {
+            "node": "Ver a resposta do Resend (Desfazer)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Desfazer o pedido (responsável)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ver a resposta do Resend (Desfazer)": {
+      "main": [
+        [
+          {
+            "node": "O Desfazer saiu?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "O Desfazer saiu?": {
+      "main": [
+        [
+          {
+            "node": "Montar o aviso da exclusão",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Desfazer o pedido (responsável)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar o aviso da exclusão": {
+      "main": [
+        [
+          {
+            "node": "Mandar o aviso da exclusão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mandar o aviso da exclusão": {
+      "main": [
+        [
+          {
+            "node": "Ver a resposta do Resend (aviso da exclusão)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do aviso (exclusão)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ver a resposta do Resend (aviso da exclusão)": {
+      "main": [
+        [
+          {
+            "node": "O aviso da exclusão saiu?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "O aviso da exclusão saiu?": {
+      "main": [
+        [
+          {
+            "node": "Responder exclusão pedida",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do aviso (exclusão)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar falha do aviso (exclusão)": {
+      "main": [
+        [
+          {
+            "node": "Responder exclusão pedida",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder exclusão pedida",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Desfazer o pedido (responsável)": {
+      "main": [
+        [
+          {
+            "node": "O pedido voltou? (responsável)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do desfazer (responsável)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "O pedido voltou? (responsável)": {
+      "main": [
+        [
+          {
+            "node": "Registrar falha do Desfazer",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do desfazer (responsável)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar falha do Desfazer": {
+      "main": [
+        [
+          {
+            "node": "Responder e-mail falhou",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder e-mail falhou",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar falha do desfazer (responsável)": {
+      "main": [
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber o tempo": {
+      "main": [
+        [
+          {
+            "node": "Ler o tempo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o tempo": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (tempo)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (tempo)": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é (tempo)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é (tempo)": {
+      "main": [
+        [
+          {
+            "node": "É a própria pessoa? (tempo)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É a própria pessoa? (tempo)": {
+      "main": [
+        [
+          {
+            "node": "Gravar o tempo de uso",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gravar o tempo de uso": {
       "main": [
         [
           {

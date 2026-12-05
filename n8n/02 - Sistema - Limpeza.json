@@ -10,11 +10,11 @@
       "typeVersion": 1,
       "position": [
         -200,
-        -120
+        -320
       ],
       "parameters": {
-        "content": "## Limpeza\n\nTodo dia às 3h30 (Brasília), chama **toada.limpeza_diaria()**. As regras ficam no banco, com as tabelas de cada grupo: os códigos de entrada depois de 1 dia, as sessões encerradas ou vencidas depois de 30 dias e as contas excluídas depois dos 7 dias para desfazer (004_conta, DEC-030, DEC-125). Devolve só contagens e marca a rodada (a área do administrador destaca a rotina parada há mais de 26 horas).",
-        "height": 260,
+        "content": "## Limpeza\n\nTodo dia às 3h30 (Brasília), chama **toada.limpeza_diaria()**. As regras ficam no banco, com as tabelas de cada grupo: os códigos de entrada depois de 1 dia, as sessões encerradas ou vencidas depois de 30 dias e as contas excluídas depois dos 7 dias para desfazer (004_conta, DEC-030, DEC-125). Devolve só contagens e marca a rodada (a área do administrador destaca a rotina parada há mais de 26 horas).\n\nDepois, os e-mails dos 90 dias sem responsável (DEC-140): a **toada.avisos_sem_responsavel()** lista as contas de 14 a 17 que recebem hoje o e-mail de 30 ou de 7 dias antes de serem apagadas; cada um sai pelo Resend (credencial \"Resend (Toada)\") e, saído, é marcado (**toada.aviso_sem_responsavel_saiu**). A conta só é apagada 7 dias depois do e-mail de 7 dias. O que não sai fica para a rodada seguinte, e a falha vai para a área do administrador (só o tipo).",
+        "height": 460,
         "width": 420
       }
     },
@@ -60,6 +60,176 @@
           "name": "Banco do Toada"
         }
       }
+    },
+    {
+      "id": "c5656547-971f-4801-bd1c-1c8f3b0bb141",
+      "name": "Ler os avisos dos 90 dias",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        440,
+        200
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- As contas que esperam um responsável e recebem hoje o e-mail de 30 ou de 7 dias antes de serem apagadas (DEC-140).\nSELECT pessoa_id, email, dias, apagar_em FROM toada.avisos_sem_responsavel();",
+        "options": {}
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "a5c4aa80-c2c6-465d-af12-f3628d5d75cf",
+      "name": "Montar o aviso dos 90 dias",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        200
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// O e-mail de 30 ou de 7 dias antes de apagar a conta que espera um responsável (DEC-140; voz.md, 6.9).\nconst r = $json;\nconst data = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', timeZone: 'America/Sao_Paulo' }).format(new Date(r.apagar_em));\nconst texto = 'Sua conta do Toada espera um responsável. Sem um responsável confirmado, ela será apagada em ' + data + ', com tudo o que está nela.\\n\\n'\n  + 'Para convidar, abra o Toada em Você > Responsável e toque em Reenviar convite, ou convide outro responsável.\\n'\n  + 'https://blushingmoonlight.github.io/toada/app/';\nreturn { json: { pessoa_id: r.pessoa_id, dias: r.dias, email: r.email, assunto: r.dias === 7 ? 'Sua conta do Toada será apagada em 7 dias' : 'Sua conta do Toada espera um responsável', texto } };\n"
+      }
+    },
+    {
+      "id": "61d322b6-bfae-406c-a237-beb740a2b262",
+      "name": "Mandar o aviso dos 90 dias",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        200
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.resend.com/emails",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  from: 'Toada <conta@duartecavalheiro.com>',\n  to: [ $json.email ],\n  subject: $json.assunto,\n  text: $json.texto\n}) }}",
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          },
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 600
+            }
+          }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Resend (Toada)"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "632460c7-1beb-404c-b3f6-9b05ac6b6720",
+      "name": "Ver a resposta do Resend",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        200
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// 2xx: saiu, e o aviso é marcado. O resto: fica para a rodada seguinte.\nconst s = Number($json.statusCode) || 0;\nconst m = $('Montar o aviso dos 90 dias').itemMatching($itemIndex).json;\nreturn { json: { saiu: s >= 200 && s < 300, pessoa_id: m.pessoa_id, dias: m.dias } };\n"
+      }
+    },
+    {
+      "id": "88a615b7-d174-4717-b938-1490ad6edac5",
+      "name": "O aviso saiu?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        200
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "2e1b0d17-af24-4529-b9ed-343d9ee1c5e5",
+              "leftValue": "={{ $json.saiu }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "d1a4097f-f3f4-4e04-bc44-ac0adf412f2b",
+      "name": "Marcar o aviso",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1540,
+        120
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O e-mail saiu: não repete, e o dia de apagar conta a partir dele (DEC-140).\nSELECT toada.aviso_sem_responsavel_saiu($1::uuid, $2::smallint) AS marcado;",
+        "options": {
+          "queryReplacement": "={{ [ $json.pessoa_id, $json.dias ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "f4c370bf-e197-4961-adfb-ccb30e2898fa",
+      "name": "Registrar falha do aviso",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1540,
+        300
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O aviso não saiu: só o tipo, nunca o endereço (DEC-018). Fica para a rodada seguinte.\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '02 - Sistema - Limpeza', 'Mandar o aviso dos 90 dias', 'email_nao_saiu' ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      },
+      "executeOnce": true
     }
   ],
   "connections": {
@@ -73,6 +243,86 @@
           }
         ]
       ]
+    },
+    "Limpar o que venceu": {
+      "main": [
+        [
+          {
+            "node": "Ler os avisos dos 90 dias",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler os avisos dos 90 dias": {
+      "main": [
+        [
+          {
+            "node": "Montar o aviso dos 90 dias",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar o aviso dos 90 dias": {
+      "main": [
+        [
+          {
+            "node": "Mandar o aviso dos 90 dias",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mandar o aviso dos 90 dias": {
+      "main": [
+        [
+          {
+            "node": "Ver a resposta do Resend",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do aviso",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ver a resposta do Resend": {
+      "main": [
+        [
+          {
+            "node": "O aviso saiu?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "O aviso saiu?": {
+      "main": [
+        [
+          {
+            "node": "Marcar o aviso",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do aviso",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "settings": {
@@ -81,6 +331,7 @@
     "errorWorkflow": "gChPluWxeIJwqLg4",
     "timezone": "America/Sao_Paulo",
     "executionOrder": "v1",
-    "availableInMCP": false
+    "availableInMCP": false,
+    "saveDataErrorExecution": "none"
   }
 }

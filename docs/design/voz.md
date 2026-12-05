@@ -181,15 +181,16 @@ O título é o que aparece no topo da tela. O **botão principal** é o único `
 | V10 Privacidade e dados | Privacidade e dados | "Baixar meus dados" | "Retirar" em cada permissão (a tela: "Retirar a permissão"); a de saúde retirada, "Dar de novo" (a tela: "Dar a permissão"); no fim e separado: "Excluir conta" |
 | V11 Excluir conta | Excluir conta | "Excluir conta e dados" | "Escreva EXCLUIR para confirmar" |
 | V11a Desfazer a exclusão | Desfazer a exclusão | "Desfazer a exclusão"; feito ou vencido, "Entrar" | "A conta voltou" |
-| V12 Responsável | Responsável | "Reenviar convite" (enquanto não confirmado) | "Trocar e-mail", "Mostrar ao responsável" |
+| V12 Responsável | Responsável | "Reenviar convite" (enquanto não confirmado) | "Trocar e-mail", "Mostrar ao responsável"; confirmado, "O que o responsável ajustou": "Conversa com a Dani" ("Ligada" ou "Desligada pelo responsável"), "Avisos" ("Até 1 aviso por dia" ou "Nenhum aviso"), "Tempo de uso por dia" ("Limite combinado: 1 h 30 min · hoje, 40 min" ou "Sem limite · hoje, 40 min") (DEC-144) |
 | V13 Assinatura | Assinatura | "Assinar" ou "Trocar de plano" | "Trocar a forma de pagamento", "Pagamentos"; no fim e separado: "Cancelar assinatura". De 14 a 17: "Avisar o responsável" |
 | Escolher o plano e a forma (V13 e R6) | "Escolha o plano", "Como pagar" | "Continuar", visível e desligado até escolher (escolher já avança) | — |
 | V14 Aparência | Aparência | (salva ao escolher) | "Como o aparelho", "Claro", "Escuro" |
 | R Área do responsável | Área do responsável | "Confirmar o vínculo" (1º acesso) ou "Ver o Lucas" (o nome do adolescente) | — |
-| R2 Adolescente | O nome ("Lucas") | (é um índice) | — |
-| R3 Configurações e consentimentos | Permissões e limites | "Salvar" | "Só pode deixar mais protegido" |
-| R4 Avisos e tempo de uso | Avisos e tempo de uso | "Salvar" | — |
-| R5 Encerrar o vínculo | Encerrar o vínculo ou excluir a conta | "Encerrar o vínculo" | "Excluir a conta do Lucas" |
+| R2 Adolescente | O nome ("Lucas") | (é um índice) | "Permissões e limites" e "Avisos e tempo de uso", cada um com o resumo do que vale; no fim e separado: "Encerrar o vínculo ou excluir a conta". Conta sendo excluída: "Será excluída em 12/12 · o Desfazer está no seu e-mail", sem os ajustes |
+| R3 Configurações e consentimentos | Permissões e limites | "Salvar"; ao retirar a saúde, "Retirar os dados de saúde e salvar" | "Começa no mais protegido"; o que não pode dar: "Desligada por Lucas." ou "Desligada por outro responsável."; sem registro (os avisos): "Só Lucas liga, no aparelho."; a confirmação: "Retirar os dados de saúde?"; "Salvo." |
+| R4 Avisos e tempo de uso | Avisos e tempo de uso | "Salvar" | "Avisos por dia": "Nenhum" e "Até 1"; "Silêncio: das 21h às 8h, sempre"; "Tempo no Toada nesta semana"; "Limite por dia, em minutos (opcional)"; "Salvo." |
+| R5 Encerrar o vínculo | Encerrar o vínculo ou excluir a conta | "Encerrar o vínculo"; ao confirmar, "Encerrar agora" | "Encerrar o vínculo agora?" com "Voltar"; feito: "Vínculo encerrado", com "Sem outro adolescente, a sua área fecha."; no fim e separado: "Excluir a conta de" e o nome |
+| Excluir a conta pelo responsável (R5, nível 3) | Excluir a conta | "Excluir a conta e os dados" | "Escreva EXCLUIR para confirmar"; feito: "Pedido feito" |
 | R6 Assinatura | Assinatura do Lucas | "Assinar" | — |
 | PQ Por que este número | "Por que esta meta de calorias" (de proteína, de água), com o número uma vez só embaixo | "Entendi" | "A conta", "Os dados usados", "De onde vem a regra", "A última mudança"; "Falar com a Dani sobre este número" |
 | C10 Nutrientes da semana | Nutrientes da semana | (é leitura) | Os grupos da semana; "Com o seu exame" |
@@ -327,7 +328,7 @@ Molde: **o que houve + o que fazer**, em uma ou duas frases. Sem culpa ("você d
 | Muitos pedidos da mesma rede, no dia (DEC-129; a espera passa de 1 hora) | "Muitos pedidos de código saíram desta rede hoje. Tente de novo mais tarde ou de outra rede, como os dados do celular." | — |
 | O código não saiu (DEC-126) | "Não deu para mandar o código agora." | "Tentar de novo" |
 | "Já tenho conta" com um e-mail sem conta (DEC-126) | "Não achamos uma conta com esse e-mail." | "Começar", "Trocar e-mail" |
-| Conta sendo excluída (DEC-126) | "Esta conta está sendo excluída. Para desfazer, use o 'Desfazer' do e-mail que confirmou o pedido (vale 7 dias)." | — |
+| Conta sendo excluída (DEC-126; o código certo, DEC-141, DEC-144) | Pedida pela pessoa: "Esta conta está sendo excluída. O Desfazer está no e-mail que confirmou o pedido; se não achar, mande de novo." Pedida pelo responsável: "Esta conta está sendo excluída a pedido do seu responsável. O Desfazer está no e-mail dele; se ele não achar, mande de novo. Até lá, você pode baixar os seus dados." Mandado: "Mandamos de novo para m\*\*\*@exemplo.test. Só o link desse e-mail vale agora." (ao responsável: "Mandamos de novo ao seu responsável, em ...") | "Mandar o e-mail de novo"; pedida pelo responsável, também "Baixar meus dados" |
 | O e-mail da exclusão não saiu (DEC-135) | "Não deu para mandar o e-mail do pedido, e a conta continua como estava. Tente de novo em alguns minutos." | — (num aviso acima de "Excluir conta e dados", que tenta de novo) |
 | "Desfazer" vencido ou já usado (DEC-135) | "Este link não vale mais: já foi usado ou passou dos 7 dias." | "Entrar" |
 | "Desfazer" aberto sem o código (a página recarregada depois de um erro; DEC-136) | "Abra de novo o link do e-mail para desfazer." | "Entrar" |
@@ -337,6 +338,13 @@ Molde: **o que houve + o que fazer**, em uma ou duas frases. Sem culpa ("você d
 | O 6º convite no dia (DEC-137) | "Já saíram 5 convites hoje. Tente de novo amanhã." | — |
 | O convite com o e-mail do próprio adolescente (DEC-137) | "Esse é o seu e-mail. Escreva o do seu responsável." | — |
 | O endereço do responsável recusou o convite (DEC-137) | "O e-mail do responsável não recebeu o convite. Mande para outro e-mail." | — |
+| R3 a R5, o vínculo deixou de valer (outro aparelho encerrou, a conta está sendo excluída, fez 18; DEC-144) | "O vínculo não vale mais para esta conta. Volte ao início da área." | — |
+| R3, dar de novo o que o adolescente retirou (DEC-140) | "Essa permissão foi desligada pelo adolescente e não liga por aqui." | — |
+| R3, dar de novo o que outro responsável retirou (DEC-143) | "Essa permissão foi desligada por outro responsável e não liga por aqui." | — |
+| R4, limite fora da faixa (DEC-144) | "Escreva os minutos, de 1 a 1440, ou deixe vazio para não ter limite." | — |
+| R5, o e-mail do "Desfazer" ao responsável não saiu (DEC-143) | "Não deu para mandar o e-mail com o Desfazer agora, e nada foi excluído. Tente de novo em alguns minutos." | — |
+| "Mandar o e-mail de novo" depois dos 10 minutos (DEC-141) | "Esse pedido venceu (vale 10 minutos). Peça outro código para entrar e tente de novo." | — |
+| "Mandar o e-mail de novo" que não saiu (DEC-141, DEC-144; o botão sai) | "Não deu para mandar agora. O e-mail anterior continua valendo. Para tentar de novo, peça outro código." | — |
 | O convite não saiu (DEC-137) | "Não deu para mandar o convite agora. Tente de novo em alguns minutos." | — (o botão da tela tenta de novo) |
 | Muitos convites da mesma rede (DEC-129, DEC-137) | "Muitos convites saíram desta rede agora. Espere alguns minutos e tente de novo." (no limite do dia: "Muitos convites saíram desta rede hoje. Tente de novo mais tarde ou de outra rede, como os dados do celular.") | — |
 | Convite ou confirmação depois dos 18 anos (DEC-137) | "Com 18 anos, a conta não precisa mais de responsável." | — |
@@ -407,6 +415,7 @@ Um por vez, na prioridade da árvore. O de risco é a seção 7.
 | Proposta | A Dani sugere | O que muda, antes e depois, e o porquê em uma frase | "Aplicar", "Agora não" |
 | Pergunta do dia | Uma pergunta | O motivo e a pergunta | "Responder", "Agora não" |
 | Recado depois de um registro | — | "Almoço registrado." · "250 ml de água." | "Desfazer" |
+| O limite diário do responsável passou (14 a 17, uma vez por dia, em qualquer tela; DEC-142, DEC-144) | — | "O tempo combinado com o seu responsável acabou por hoje. O app continua aberto." | "Entendi" (só fecha o recado; nada mais fecha) |
 | Assinatura ativa | — | "Assinatura ativa. Obrigada!" (da Dani) | — |
 
 ### 6.9 Avisos fora do app (no aparelho ou no e-mail)
@@ -434,6 +443,11 @@ nenhum aviso sobre peso, corpo ou calorias (ia.md, seção 3).
 | O pedido de exclusão (e-mail, DEC-135) | Sua conta do Toada vai ser excluída | "Recebemos o pedido para excluir sua conta do Toada. Em 12 de dezembro, tudo será apagado: perfil, corpo, comida, treinos, conversa, memória e fotos. Mudou de ideia? Até lá, toque em Desfazer: (o link). Se não foi você que pediu, toque em Desfazer pelo mesmo link: a conta volta como estava, e você entra de novo pelo código no e-mail." Remetente: Toada, no domínio do Resend (DEC-111) |
 | O convite ao responsável (e-mail, DEC-137) | Lucas pediu você como responsável no Toada (o nome sem artigo: o Toada não sabe se é "o" ou "a") | "Lucas (15 anos) pediu você como responsável no Toada. O Toada acompanha treino, comida e água, com a ajuda de uma IA, a Dani. A lei pede que um adulto acompanhe a conta de quem tem de 14 a 17 anos. O que você vê e controla: os avisos e o tempo de uso; as permissões, que você só pode deixar mais protegidas; a assinatura, que você paga depois do teste. O que você não vê: a conversa com a Dani, o que Lucas come e o peso, o que a Dani sabe. A não ser o que Lucas quiser mostrar. Seu código: 735104 (vale 10 minutos; depois, peça outro na própria página). Abrir o convite: (o link). Se você não conhece quem pediu, ignore este e-mail: nada acontece sem o código." Remetente: Toada, no domínio do Resend (DEC-111) |
 | O código do responsável (e-mail, DEC-137) | Seu código do Toada | "Seu código para a Área do responsável do Toada é 123456. Ele vale 10 minutos. Se não foi você que pediu, ignore este e-mail: ninguém entra sem o código." Remetente: Toada, no domínio do Resend (DEC-111) |
+| Vínculo encerrado, ao adolescente (e-mail, DEC-140) | O acompanhamento da sua conta no Toada foi encerrado | "O seu responsável encerrou o acompanhamento da sua conta no Toada. Até outro responsável confirmar, a conversa com a Dani, as fotos e os avisos ficam fechados; o resto continua funcionando, e o que você já guardou fica guardado. Para convidar outro responsável, abra o Toada em Você > Responsável. Sem um responsável confirmado, a conta será apagada em 5 de março, com e-mails antes." |
+| A exclusão pedida pelo responsável, a ele (e-mail, DEC-140) | A conta de Lucas no Toada vai ser excluída | "Recebemos o seu pedido para excluir a conta de Lucas no Toada. Em 12 de dezembro, tudo será apagado: perfil, corpo, comida, treinos, conversa, memória e fotos. Mudou de ideia? Até lá, toque em Desfazer: (o link). Se não foi você que pediu, toque em Desfazer pelo mesmo link: a conta volta como estava." |
+| A exclusão pedida pelo responsável, ao adolescente (e-mail, DEC-140) | Sua conta do Toada vai ser excluída | "O seu responsável pediu para excluir a sua conta do Toada. Em 12 de dezembro, tudo será apagado. Até lá, você pode baixar os seus dados: entre no Toada pelo código no e-mail e toque em Baixar meus dados. (o link do app) Para desfazer, fale com o seu responsável: o Desfazer foi para o e-mail dele." |
+| O e-mail novo do "Desfazer" (e-mail, DEC-141, DEC-142) | O mesmo assunto do primeiro | O mesmo texto do primeiro (o da pessoa ou o do responsável, para quem pediu), com "Este link troca o do e-mail anterior." no fim |
+| A conta que espera um responsável, 30 e 7 dias antes de apagar (e-mail, DEC-140) | Sua conta do Toada espera um responsável (30 dias); Sua conta do Toada será apagada em 7 dias (7 dias) | "Sua conta do Toada espera um responsável. Sem um responsável confirmado, ela será apagada em 5 de março, com tudo o que está nela. Para convidar, abra o Toada em Você > Responsável e toque em Reenviar convite, ou convide outro responsável. (o link do app)" |
 | Treino chegou do relógio (DEC-088) | Sua corrida chegou da Polar | "8 km a 6:05/km. No mesmo ritmo, a sua FC ficou mais baixa que nas últimas corridas." |
 
 ### 6.10 Relógios: Polar e Zepp (DEC-082 a DEC-088)

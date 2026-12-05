@@ -3,14 +3,110 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-142**.
+Próximo número livre: **DEC-145**.
+
+## DEC-144 — As telas de R3 a R5, os ajustes em V12 e o tempo de uso no app
+
+05/12/2026. O PR 11b da entrega 1, no `toada`, sobre o servidor da DEC-143. Aplica as DEC-139 a DEC-143.
+
+- **R2:** as linhas "Permissões e limites" e "Avisos e tempo de uso", cada uma com o resumo do que vale, e no fim e
+  separado "Encerrar o vínculo ou excluir a conta". Com a conta sendo excluída, R2 mostra só a data em que ela some, e
+  as telas de R3 a R5 voltam para R2.
+- **R3:** cada permissão mostra o que vale. O que este responsável não pode dar de novo fica desligado, com o porquê
+  (o servidor manda a lista, DEC-143). Retirar a saúde pede a confirmação de nível 2 antes: o primeiro "Salvar"
+  mostra o que para, e o botão vira "Retirar os dados de saúde e salvar". A conversa com a Dani é um dos ajustes.
+- **R4:** os avisos por dia (nenhum ou até 1), o silêncio das 21h às 8h (fixo), a semana do tempo de uso (o total, as
+  barras e os dias, hoje primeiro) e o limite diário em minutos (de 1 a 1440, ou vazio).
+- **R5:** encerrar é de nível 2 (o primeiro toque só pergunta); excluir é de nível 3, numa tela própria, com a palavra
+  EXCLUIR escrita, como em V11.
+- **V12:** confirmado, o adolescente vê o que o responsável ajustou: a conversa, os avisos e o limite com os minutos
+  de hoje. Só para ver: quem muda é o responsável.
+- **O tempo de uso no app (14 a 17, conta aberta, fora da área do responsável):** conta só os segundos com o app na
+  frente; guarda neste aparelho o total de cada dia por 7 dias, só do dono da sessão; manda direto ao 15 a cada 5
+  minutos e ao sair do app (não pela fila: sem internet, o total fica no aparelho e vai na próxima vez, e o servidor
+  fica com o maior). A resposta traz o limite; passado o limite, um recado uma vez por dia, em qualquer tela: "O tempo
+  combinado com o seu responsável acabou por hoje. O app continua aberto." "Entendi" só fecha o recado (DEC-142). A
+  conta que pede a exclusão apaga o tempo deste aparelho junto com a fila.
+- **A conta sendo excluída, na entrada pelo código (DEC-141, DEC-142):** com o código certo, a tela diz que a conta
+  está sendo excluída e oferece "Mandar o e-mail de novo" (para quem pediu, com o e-mail escondido na resposta) e,
+  quando foi o responsável que pediu, "Baixar meus dados" nos 7 dias. O vale e a sessão só para baixar valem só nesta
+  tela: nada fica guardado no aparelho.
+- **V10:** a permissão retirada pelo responsável diz "Retirada pelo responsável" e a data. Nenhuma tela promete quem
+  liga de novo o que foi desligado por outra pessoa. R3 diz só quem desligou. Com um responsável novo, a saúde volta
+  na confirmação (é obrigatória, Q-199), e as fotos também, se ele as marca; o que um responsável anterior retirou e
+  não volta na confirmação (os avisos, e as fotos não marcadas) hoje fica desligado para sempre, e isso é a Q-203.
+- **Sem vínculo, o app para de contar:** se o workflow 15 responde que não há vínculo confirmado (o responsável
+  encerrou em outro aparelho), o app apaga o tempo guardado neste aparelho, a sessão volta a esperar um responsável e
+  a contagem para. O tempo sai do aparelho também no "Sair" e quando a sessão acaba.
+- **Vários aparelhos:** cada aparelho soma o seu tempo e manda o total do dia; o servidor fica com o maior, não com a
+  soma. Quem usa o Toada em dois aparelhos no mesmo dia aparece em R4 com menos do que usou, e o limite passa mais
+  tarde. Fica assim até a Q-204.
+- **O "Mandar o e-mail de novo" que não sai:** o pedido é de uso único; fora o "sem internet", o botão sai, o e-mail
+  anterior continua valendo e, para tentar de novo, a pessoa pede outro código.
+- **A conversa desligada pelo responsável** vale quando a conversa com a Dani existir (o workflow 20): o ajuste já
+  fica guardado e aparece em V12.
+- Os textos estão no `design/voz.md` (6.2, 6.5 e 6.8); as capturas, em `design/capturas/` (`r2-ajustes` a
+  `codigo-excluindo`).
+
+## DEC-143 — R3 a R5 no servidor: os ajustes, o tempo de uso, encerrar, excluir e os 90 dias
+
+05/12/2026. O PR 11a da entrega 1: o `011_responsavel_ajustes` e o resto do workflow 15, com o que muda nos workflows
+02, 10, 13 e 14. Aplica as DEC-139 a DEC-142; as telas são o 11b.
+
+- **Os ajustes (R3 e R4):** ficam em `vinculos.configuracoes`, e o "Salvar" muda só as chaves que vierem: `conversa`
+  (ligada ou desligada), `avisos_dia` (0 ou 1) e `limite_minutos_dia` (de 1 a 1440 minutos, ou vazio, sem limite).
+  Sem mexer, valem a conversa ligada, até 1 aviso por dia (o máximo de 14 a 17) e nenhum limite. O adolescente vê os
+  três em V12 (o 15 devolve com o estado do vínculo), e o app compara o limite com os minutos dele (DEC-142).
+- **As permissões (R3):** o responsável retira as fotos, os avisos e os dados de saúde, e o registro fica "por
+  responsável" com quem retirou; dá de novo só o que ele mesmo retirou (nunca o que o adolescente ou outro responsável
+  retirou) ou as fotos que ficaram em aberto na confirmação. Os avisos que o adolescente nunca deu também ficam com ele
+  (DEC-140). R3 recebe a lista do que este responsável pode dar de novo. Na confirmação de um responsável novo, a
+  autorização dos dados de saúde, que é obrigatória (DEC-091), volta a valer mesmo que o adolescente a tenha retirado
+  antes: o choque com a DEC-140 é a Q-199, e até a resposta fica assim. Como o adolescente fica sabendo que o
+  responsável retirou a saúde é a Q-200; até a resposta, é a própria tela dele (V10 mostra "por responsável", no 11b).
+- **O tempo de uso (R4):** o app manda direto, sem a fila, o total de minutos de cada dia (como, na DEC-144); o servidor guarda só de 14
+  a 17, só com o vínculo confirmado (sem ele, a resposta diz que não há vínculo e o app para de contar), só os
+  últimos 7 dias, e fica o maior total que chegou para o dia (o app manda o mesmo dia mais de uma vez). R4
+  recebe a semana, com zero nos dias sem uso. A resposta do envio traz o limite diário do responsável: é por ela que o
+  app sabe quando avisar (DEC-142). O "Baixar meus dados" passa a levar o tempo de uso. Quanto tempo ele
+  fica guardado é a Q-198; até a resposta, fica até a conta ser apagada.
+- **Encerrar (R5):** o vínculo fica encerrado e a conta volta a esperar um responsável; um e-mail avisa o adolescente
+  na hora (se não sai, o vínculo fica encerrado e a falha vai para a área do administrador).
+- **Os 90 dias:** a conta guarda desde quando espera um responsável (a conta nova desde a criação; a do vínculo
+  encerrado desde o encerrar; a que volta pelo "Desfazer" continua com a data de antes, o que também está na Q-200). A
+  limpeza diária (workflow 02) manda o e-mail de 30 dias antes (aos 60) e o de 7 dias antes (aos 83, e nunca antes de
+  23 dias depois do de 30), e só apaga 7 dias depois do segundo e-mail: o e-mail que atrasou empurra o dia, e os dois
+  dizem a mesma data. Na hora de apagar, a limpeza confere de novo: a conta que um responsável confirmou no mesmo
+  instante fica. A conta apagada fica registrada em `exclusoes`, com quem pediu "sem_responsavel". Os e-mails saem um
+  por vez, e o workflow 02 não guarda execução (nem a que falha), porque lê os e-mails dos adolescentes.
+- **Excluir pelo responsável (R5):** a mesma exclusão do workflow 14, pelo 15: o e-mail com o "Desfazer" vai ao
+  responsável (sem ele, o pedido volta atrás), e outro avisa o adolescente, sem o link do "Desfazer". As sessões do
+  adolescente não terminam: o porteiro já recusa a conta bloqueada, e só o 13 a aceita, nos 7 dias, para baixar os
+  dados.
+- **"Mandar o e-mail de novo" (DEC-141, DEC-142):** com o código certo, a entrada (workflow 10) dá à conta sendo
+  excluída um vale de uso único de 10 minutos e, quando foi o responsável que pediu, uma sessão que só serve para
+  baixar os dados (e que termina no "Desfazer"). O 14 troca o vale por um código novo do "Desfazer", que vai para quem
+  pediu; o código novo só passa a valer quando o e-mail dele sai, e então o anterior deixa de valer (com dois pedidos
+  quase juntos, vale o do último e-mail que saiu). A resposta diz para quem foi, com o e-mail escondido.
+- **Os textos dos e-mails novos** estão no `design/voz.md` (6.9).
+
+## DEC-142 — O limite diário que passa e o e-mail novo do "Desfazer" pedido pelo responsável
+
+05/12/2026. Respostas do Jean às Q-196 e Q-197, como as sugestões.
+
+- **O limite diário passou (Q-196):** quando o adolescente passa do limite que o responsável pôs (DEC-140, R4), o app
+  avisa que o tempo combinado com o responsável acabou por hoje e não fecha nada: os registros e os textos de
+  segurança continuam. Entra com as telas, no PR 11b.
+- **O e-mail novo do "Desfazer" na exclusão pedida pelo responsável (Q-197):** "Mandar o e-mail de novo" (DEC-141)
+  manda o código novo para quem pediu a exclusão, o responsável, e o adolescente vê que o e-mail foi para ele. Entra
+  no PR 11a (o servidor), e a tela, no 11b.
 
 ## DEC-141 — Um e-mail novo do "Desfazer" para quem perdeu o primeiro
 
 05/12/2026. Resposta do Jean à Q-189, como a sugestão. Se o e-mail do pedido de exclusão (DEC-135) cai no spam ou se
 perde, a pessoa pede outro: na entrada, depois do código do e-mail, a mensagem "Esta conta está sendo excluída" ganha
 "Mandar o e-mail de novo". O código novo do "Desfazer" troca o anterior (só o último vale). Na exclusão pedida pelo
-responsável (DEC-140), para quem vai o e-mail novo é a Q-197. Entra no PR 11a, junto com a exclusão pelo
+responsável (DEC-140), o e-mail novo vai para o responsável, que pediu (Q-197, DEC-142). Entra no PR 11a, junto com a exclusão pelo
 responsável (DEC-140), que mexe no mesmo e-mail do "Desfazer": no servidor, os workflows 10 e 14; a tela, no
 11b.
 
@@ -26,9 +122,9 @@ passa a decidido, e os PRs 11a e 11b seguem por ele.
   o motor, a Dani, a comida, o treino e a evolução; ficam ver, baixar e apagar); o adolescente é avisado; só o
   responsável dá de novo.
 - **O tempo de uso (Q-192):** o app soma os minutos com a tela aberta e manda só o total do dia, com a fila
-  (`tempo_uso`, dado novo em `fluxo/dados.md`); R4 mostra a semana; o responsável pode pôr um limite diário opcional
+  (substituída em parte pela DEC-143: direto, sem a fila) (`tempo_uso`, dado novo em `fluxo/dados.md`); R4 mostra a semana; o responsável pode pôr um limite diário opcional
   (`limite_minutos_dia`), que o adolescente sabe que existe (o lugar em que ele vê, V12, é encaixe, não resposta). É o
-  "muda" da DEC-035. O que acontece quando o limite passa é a Q-196. **A Política precisa citar o `tempo_uso` antes
+  "muda" da DEC-035. O que acontece quando o limite passa: o app avisa e não fecha nada (Q-196, DEC-142). **A Política precisa citar o `tempo_uso` antes
   do primeiro usuário.**
 - **Encerrar o vínculo (Q-193):** a conta volta a esperar um responsável, e um e-mail avisa o adolescente na hora. Sem
   outro responsável em 90 dias, a conta é apagada, com e-mails 30 e 7 dias antes, como a pausada (DEC-033). Os mesmos
