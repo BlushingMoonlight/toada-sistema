@@ -35,7 +35,9 @@ export function aConferir(execucoes, desde) {
   return depois(todas, desde)
     .filter(r => r.status === 'completed' && !verde(r) && todas.some(v => publicou(v) && quando(v) > quando(r)))
     .map(r => {
-      const ant = todas.filter(x => x.event === 'push' && quando(x) < quando(r)).pop();
+      // A anterior pela ordem dos pushes (created_at, que o Re-run não muda), não pela última tentativa.
+      const criado = x => new Date(x.created_at).getTime();
+      const ant = todas.filter(x => x.event === 'push' && criado(x) < criado(r)).sort((a, b) => criado(a) - criado(b)).pop();
       return { id: r.id, push: r.event === 'push', base: ant ? ant.head_sha : '', head: r.head_sha };
     });
 }
@@ -125,13 +127,16 @@ async function principal() {
   let execucoes, desde, cobertas;
   try {
     desde = ((await gh('actions/workflows/backup.yml/runs?status=success&per_page=1')).workflow_runs || [])[0]?.created_at || '';
-    // Todas as páginas até passar da última cópia (no máximo 10 de 100); se ainda faltar, para por segurança.
+    // Todas as páginas até passar da última cópia, e mais uma (uma antiga refeita depois da cópia); no máximo 10 de 100:
+    // se ainda faltar, para por segurança.
     execucoes = [];
     const lim = desde ? new Date(desde).getTime() : 0;
+    let passou = false;
     for (let pag = 1; ; pag++) {
       const lote = (await gh(`actions/workflows/publicar.yml/runs?branch=main&per_page=100&page=${pag}`)).workflow_runs || [];
       execucoes.push(...lote);
-      if (lote.length < 100 || new Date(lote[lote.length - 1].created_at).getTime() <= lim) break;
+      if (lote.length < 100 || passou) break;
+      passou = new Date(lote[lote.length - 1].created_at).getTime() <= lim;
       if (pag === 10) throw new Error('mais de 1000 publicações desde a última cópia');
     }
     cobertas = await cobertasPorVerde(execucoes, desde, fontes);
@@ -176,6 +181,7 @@ async function testar() {
     ['ruim que mudou o nome do workflow, verde depois', [ex(1, 'push', 'completed', 'success', 0, 'd'), ex(2, 'push', 'completed', 'failure', 5, 'e'), ex(3, 'push', 'completed', 'success', 9, 'e')], '', 1],
     ['ruim que renomeou o arquivo, verde depois', [ex(1, 'push', 'completed', 'success', 0, 'e'), ex(2, 'push', 'completed', 'failure', 5, 'f'), ex(3, 'push', 'completed', 'success', 9, 'f')], '', 1],
     ['ruim refeita (Re-run) depois da verde não fica coberta', [ex(1, 'push', 'completed', 'success', 0, 'a'), ex(2, 'push', 'completed', 'failure', 5, 'b', 20), ex(3, 'push', 'completed', 'success', 9, 'b')], '', 1],
+    ['ruim refeita depois de uma verde mais nova: a base é o push de antes dela', [ex(1, 'push', 'completed', 'success', 0, 'b'), ex(2, 'push', 'completed', 'failure', 5, 'c', 15), ex(3, 'push', 'completed', 'success', 9, 'd'), ex(4, 'push', 'completed', 'success', 20, 'd')], '', 1],
     ['ruim antes da última cópia não conta', [ex(1, 'push', 'completed', 'failure', 0, 'a')], '2026-12-01T10:03:00Z', 0],
   ];
   for (const [nome, execs, desde, esperado] of casos) {
