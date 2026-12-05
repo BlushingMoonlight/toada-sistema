@@ -55,7 +55,7 @@ A lista do que o Jean faz à mão é a [saas-standards#2](https://github.com/Blu
   peso).
 - **Q-013** Quem é o encarregado de dados (DPO).
 - **Q-016** Quem escreve e revisa as mensagens fixas de segurança e a lista de palavras de risco. Os rascunhos para
-  revisar estão em `docs/design/voz.md`, seção 7 (DEC-049). A 7.1 (dor no peito) já foi aprovada (DEC-071).
+  revisar estão em `docs/design/voz.md`, seção 7 (DEC-049). A 7.1 (dor no peito) já foi aprovada (DEC-071). Fecha antes do PR 20 da entrega 1, o que abre o app (`docs/fase3/plano.md`, seção 6).
 - **Q-018** A vigência da Res. CFN 856/2026 e o PL 2338/2023.
 - **Q-011** O pedido da marca no INPI (pessoa física ou CNPJ; com ou sem agente), e a busca de "Dani" (o nome da IA,
   DEC-041) nas classes 9, 41 e 44.
