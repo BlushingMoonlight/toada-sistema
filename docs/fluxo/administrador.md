@@ -314,8 +314,8 @@ Detalhe em [arquitetura.md](arquitetura.md) (faixa 70–79, DEC-030):
 - **16 - Conta - Pedir acesso:** o pedido e a confirmação do e-mail, chamados pelo site ([acesso.md](acesso.md)).
 - **77 - Admin - Custo de IA:** todo dia às 4h10, soma os tokens de cada chamada à IA (gravados por quem chamou) vezes o preço
   do modelo.
-- **78 - Admin - Protocolos:** o estado, as versões, quem aprovou e o histórico; roda os cenários e grava as Amostras
-  (DEC-067).
+- **78 - Admin - Protocolos:** o estado, as versões, quem aprovou e o histórico; grava as Amostras que a Action calcula
+  no Merge com o motor do app (DEC-067, DEC-158).
 - **04 - Sistema - Publicar conhecimento:** grava os protocolos de `conhecimento/` no banco, no Merge (DEC-051).
 - **01 - Sistema - Falhas:** grava cada falha só com o tipo do erro; a área do administrador lê dali.
 - **43, 45 a 49 - Treino - Relógios:** a conexão, o webhook da Polar, a Zepp, a regra que junta, a análise e a

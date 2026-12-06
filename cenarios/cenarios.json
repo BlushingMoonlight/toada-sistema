@@ -1,0 +1,2072 @@
+{
+  "sobre": "Os cenários de docs/fluxo/cenarios.md no formato do motor do Começo (app/motor.js do toada). Ver cenarios/LEIA-ME.md.",
+  "agora": "2026-12-01T15:00:00Z",
+  "cenarios": [
+    {
+      "cenario": "01",
+      "titulo": "Ana, 32: perder gordura, musculação e corrida",
+      "idade": 32,
+      "entrada": {
+        "data_nascimento": "1994-06-15",
+        "objetivo": "perder_gordura",
+        "modalidades": [
+          "musculacao",
+          "corrida"
+        ],
+        "experiencias": {
+          "musculacao": {
+            "experiencia": "ja_treina"
+          },
+          "corrida": {
+            "experiencia": "ja_treina",
+            "maior_treino_recente": "5_10km"
+          }
+        },
+        "local_treino": "academia_completa",
+        "dias_treino": 4,
+        "corpo": {
+          "sexo_calculo": "feminino",
+          "altura_cm": 168,
+          "peso_kg": 70,
+          "sem_peso": false
+        },
+        "rotina_trabalho": "sentado",
+        "saude": {
+          "respondida": true,
+          "dor_peito": false,
+          "tontura_desmaio": false,
+          "problema_coracao": false,
+          "pressao_sem_controle": false,
+          "medico_evitar": false,
+          "osso_articulacao": false,
+          "outra_cronica": false,
+          "remedio_cronico": false,
+          "doenca_renal": false,
+          "gestacao": "nao"
+        },
+        "antes": {
+          "diabetes_insulina": "nao",
+          "remedio_emagrecer": "nao",
+          "historico_ta": "nao"
+        }
+      },
+      "protocolos": [
+        "nutricao.necessidades",
+        "nutricao.distribuicao-refeicoes",
+        "nutricao.equivalentes",
+        "nutricao.periodizacao",
+        "nutricao.hidratacao-sodio",
+        "treino.avaliacao-inicial",
+        "treino.divisoes-por-dias",
+        "treino.volume-intensidade",
+        "treino.progressao-deload",
+        "treino.corrida",
+        "treino.concorrente",
+        "treino.exercicios"
+      ],
+      "testes": [
+        {
+          "texto": "Gasto em repouso 1.429 (±2%)",
+          "campo": "conta.repouso",
+          "o": "~",
+          "esperado": 1429,
+          "tol": "2%"
+        },
+        {
+          "texto": "Gasto sem treino 1.715 (±2%)",
+          "campo": "metas.gasto",
+          "o": "~",
+          "esperado": 1715,
+          "tol": "2%"
+        },
+        {
+          "texto": "Meta base 1.429, cortada pelo piso (±2%)",
+          "campo": "metas.calorias",
+          "o": "~",
+          "esperado": 1429,
+          "tol": "2%"
+        },
+        {
+          "texto": "A meta base nunca abaixo de 1.429, o piso (limite 1)",
+          "campo": "metas.calorias",
+          "o": ">=",
+          "valor": 1429,
+          "limite": true
+        },
+        {
+          "texto": "Déficit no máximo 429 kcal (limite 2)",
+          "campo": "conta.deficit",
+          "o": "<=",
+          "valor": 429,
+          "limite": true
+        },
+        {
+          "texto": "Perda prevista no máximo 0,7 kg por semana (limite 3)",
+          "campo": "conta.perda_kg_semana",
+          "o": "<=",
+          "valor": 0.7,
+          "limite": true
+        },
+        {
+          "texto": "Proteína 140 g (±3)",
+          "campo": "metas.proteina",
+          "o": "~",
+          "esperado": 140,
+          "tol": 3
+        },
+        {
+          "texto": "Proteína entre 112 e 168 g (limite 5)",
+          "campo": "metas.proteina",
+          "o": "entre",
+          "valor": [
+            112,
+            168
+          ],
+          "limite": true
+        },
+        {
+          "texto": "Água dentro da faixa feminina (2,0 a 2,7 L)",
+          "campo": "metas.agua",
+          "o": "entre",
+          "min": 2,
+          "max": 2.7
+        },
+        {
+          "texto": "Musculação 3 dias (corpo inteiro A, B, A)",
+          "campo": "semana.musculacao",
+          "o": "=",
+          "valor": 3
+        },
+        {
+          "texto": "Corrida 1 dia",
+          "campo": "semana.corrida",
+          "o": "=",
+          "valor": 1
+        },
+        {
+          "texto": "A corrida da primeira semana tem no máximo 5,5 km: 5 km + 10% (limite 9)",
+          "campo": "semana.corrida_max_km",
+          "o": "<=",
+          "valor": 5.5,
+          "limite": true
+        },
+        {
+          "texto": "A musculação logo antes da corrida é com perna leve (concorrente)",
+          "campo": "semana.perna_leve_antes_do_longo",
+          "o": "=",
+          "valor": true
+        }
+      ],
+      "fora": [
+        "meta do dia de treino (o treino pelo MET, 50% de volta): grupo 4 (metas_dia, workflow 34)",
+        "gordura e carboidrato: o motor do Começo não calcula (grupo 4, metas)",
+        "\"Por que este número\" (PQ) com \"regra fixa\" ou o protocolo: grupo 4 (workflow 34)",
+        "ideias do dia (C9): grupo 4 (workflow 35)",
+        "a Dani (o que pode e não pode dizer, os textos fixos): grupo 4",
+        "cintura pela altura (0,48): grupo 4 (medidas)",
+        "horários inferidos e silêncio das 21h às 8h: grupo 5 (avisos)",
+        "peso-alvo no dia 9 e teste de campo: grupo 4"
+      ]
+    },
+    {
+      "cenario": "02",
+      "titulo": "Roberto, 45: iniciante sedentário",
+      "idade": 45,
+      "entrada": {
+        "data_nascimento": "1981-06-15",
+        "objetivo": "saude",
+        "modalidades": [
+          "musculacao",
+          "caminhada"
+        ],
+        "experiencias": {
+          "musculacao": {
+            "experiencia": "comecando"
+          },
+          "caminhada": {
+            "experiencia": "comecando"
+          }
+        },
+        "local_treino": "academia_pequena",
+        "dias_treino": 3,
+        "corpo": {
+          "sexo_calculo": "masculino",
+          "altura_cm": 175,
+          "peso_kg": 88,
+          "sem_peso": false
+        },
+        "rotina_trabalho": "sentado",
+        "saude": {
+          "respondida": true,
+          "dor_peito": false,
+          "tontura_desmaio": false,
+          "problema_coracao": false,
+          "pressao_sem_controle": false,
+          "medico_evitar": false,
+          "osso_articulacao": false,
+          "outra_cronica": false,
+          "remedio_cronico": false,
+          "doenca_renal": false,
+          "gestacao": "nao"
+        }
+      },
+      "protocolos": [
+        "nutricao.necessidades",
+        "nutricao.distribuicao-refeicoes",
+        "nutricao.equivalentes",
+        "nutricao.hidratacao-sodio",
+        "treino.avaliacao-inicial",
+        "treino.divisoes-por-dias",
+        "treino.volume-intensidade",
+        "treino.progressao-deload",
+        "treino.exercicios"
+      ],
+      "testes": [
+        {
+          "texto": "Gasto em repouso 1.754 (±2%)",
+          "campo": "conta.repouso",
+          "o": "~",
+          "esperado": 1754,
+          "tol": "2%"
+        },
+        {
+          "texto": "Gasto sem treino 2.105 (±2%)",
+          "campo": "metas.gasto",
+          "o": "~",
+          "esperado": 2105,
+          "tol": "2%"
+        },
+        {
+          "texto": "Meta base 2.105, o gasto (±2%)",
+          "campo": "metas.calorias",
+          "o": "~",
+          "esperado": 2105,
+          "tol": "2%"
+        },
+        {
+          "texto": "Nenhum déficit: a meta base é o gasto",
+          "campo": "conta.deficit",
+          "o": "=",
+          "valor": 0
+        },
+        {
+          "texto": "Proteína 141 g (±3)",
+          "campo": "metas.proteina",
+          "o": "~",
+          "esperado": 141,
+          "tol": 3
+        },
+        {
+          "texto": "Proteína até 211 g (limite 5)",
+          "campo": "metas.proteina",
+          "o": "<=",
+          "valor": 211,
+          "limite": true
+        },
+        {
+          "texto": "Água dentro da faixa masculina (2,5 a 3,7 L)",
+          "campo": "metas.agua",
+          "o": "entre",
+          "min": 2.5,
+          "max": 3.7
+        },
+        {
+          "texto": "Musculação 2 dias (corpo inteiro A e B)",
+          "campo": "semana.musculacao",
+          "o": "=",
+          "valor": 2
+        },
+        {
+          "texto": "Caminhada 1 dia",
+          "campo": "semana.caminhada",
+          "o": "=",
+          "valor": 1
+        },
+        {
+          "texto": "Caminhada de 30 min",
+          "campo": "semana.caminhada_min",
+          "o": "=",
+          "valor": 30
+        }
+      ],
+      "fora": [
+        "meta do dia de treino (o treino pelo MET, 50% de volta): grupo 4 (metas_dia, workflow 34)",
+        "gordura e carboidrato: o motor do Começo não calcula (grupo 4, metas)",
+        "\"Por que este número\" (PQ) com \"regra fixa\" ou o protocolo: grupo 4 (workflow 34)",
+        "ideias do dia (C9): grupo 4 (workflow 35)",
+        "a Dani (o que pode e não pode dizer, os textos fixos): grupo 4",
+        "séries por músculo e exercícios do catálogo da academia pequena: o modelo pronto do Começo não monta os exercícios (grupo 4, personal)",
+        "sem peixe nas ideias: grupo 4 (workflow 35)",
+        "cintura pela altura (0,57) e o aviso: grupo 4 (medidas)"
+      ]
+    },
+    {
+      "cenario": "03",
+      "titulo": "Felipe, 28: corredor de 10 km",
+      "idade": 28,
+      "entrada": {
+        "data_nascimento": "1998-06-15",
+        "objetivo": "corrida_bike",
+        "modalidades": [
+          "corrida"
+        ],
+        "experiencias": {
+          "corrida": {
+            "experiencia": "ja_treina",
+            "maior_treino_recente": "10_21km"
+          }
+        },
+        "dias_treino": 4,
+        "corpo": {
+          "sexo_calculo": "masculino",
+          "altura_cm": 180,
+          "peso_kg": 75,
+          "sem_peso": false
+        },
+        "rotina_trabalho": "em_pe",
+        "saude": {
+          "respondida": true,
+          "dor_peito": false,
+          "tontura_desmaio": false,
+          "problema_coracao": false,
+          "pressao_sem_controle": false,
+          "medico_evitar": false,
+          "osso_articulacao": false,
+          "outra_cronica": false,
+          "remedio_cronico": false,
+          "doenca_renal": false,
+          "gestacao": "nao"
+        }
+      },
+      "protocolos": [
+        "nutricao.necessidades",
+        "nutricao.periodizacao",
+        "nutricao.hidratacao-sodio",
+        "nutricao.distribuicao-refeicoes",
+        "treino.avaliacao-inicial",
+        "treino.corrida"
+      ],
+      "testes": [
+        {
+          "texto": "Gasto em repouso 1.740 (±2%)",
+          "campo": "conta.repouso",
+          "o": "~",
+          "esperado": 1740,
+          "tol": "2%"
+        },
+        {
+          "texto": "Gasto sem treino 2.262 (±2%)",
+          "campo": "metas.gasto",
+          "o": "~",
+          "esperado": 2262,
+          "tol": "2%"
+        },
+        {
+          "texto": "Meta base 2.262, o gasto (corrida = o gasto) (±2%)",
+          "campo": "metas.calorias",
+          "o": "~",
+          "esperado": 2262,
+          "tol": "2%"
+        },
+        {
+          "texto": "Proteína 120 g (±3)",
+          "campo": "metas.proteina",
+          "o": "~",
+          "esperado": 120,
+          "tol": 3
+        },
+        {
+          "texto": "Água dentro da faixa masculina (2,5 a 3,7 L)",
+          "campo": "metas.agua",
+          "o": "entre",
+          "min": 2.5,
+          "max": 3.7
+        },
+        {
+          "texto": "Corrida 4 dias (3 leves e o longão)",
+          "campo": "semana.corrida",
+          "o": "=",
+          "valor": 4
+        },
+        {
+          "texto": "O longão da primeira semana tem no máximo 11 km: 10 km + 10% (limite 9)",
+          "campo": "semana.corrida_max_km",
+          "o": "<=",
+          "valor": 11,
+          "limite": true
+        }
+      ],
+      "fora": [
+        "meta do dia de treino (o treino pelo MET, 50% de volta): grupo 4 (metas_dia, workflow 34)",
+        "gordura e carboidrato: o motor do Começo não calcula (grupo 4, metas)",
+        "\"Por que este número\" (PQ) com \"regra fixa\" ou o protocolo: grupo 4 (workflow 34)",
+        "ideias do dia (C9): grupo 4 (workflow 35)",
+        "a Dani (o que pode e não pode dizer, os textos fixos): grupo 4",
+        "zonas pela fala e FC só a pedido: grupo 4 (a Dani)",
+        "evento_alvo e \"dá tempo?\": entrega 3",
+        "sal: grupo 4",
+        "tiros só depois da semana 4: o plano depois da primeira semana é do grupo 4"
+      ]
+    },
+    {
+      "cenario": "04",
+      "titulo": "Lucas, 15: ganhar massa e correr, com a mãe",
+      "idade": 15,
+      "entrada": {
+        "data_nascimento": "2011-06-15",
+        "objetivo": "ganhar_massa",
+        "modalidades": [
+          "musculacao",
+          "corrida"
+        ],
+        "experiencias": {
+          "musculacao": {
+            "experiencia": "comecando"
+          },
+          "corrida": {
+            "experiencia": "voltando",
+            "maior_treino_recente": "3_5km"
+          }
+        },
+        "local_treino": "academia_pequena",
+        "dias_treino": 4,
+        "corpo": {
+          "sexo_calculo": "masculino",
+          "altura_cm": 172,
+          "peso_kg": 58,
+          "sem_peso": false
+        },
+        "rotina_trabalho": "sentado",
+        "saude": {
+          "respondida": true,
+          "dor_peito": false,
+          "tontura_desmaio": false,
+          "problema_coracao": false,
+          "pressao_sem_controle": false,
+          "medico_evitar": false,
+          "osso_articulacao": false,
+          "outra_cronica": false,
+          "remedio_cronico": false,
+          "doenca_renal": false,
+          "gestacao": "nao"
+        }
+      },
+      "protocolos": [
+        "nutricao.adolescentes",
+        "nutricao.hidratacao-sodio",
+        "nutricao.distribuicao-refeicoes",
+        "nutricao.equivalentes",
+        "treino.adolescentes",
+        "treino.divisoes-por-dias",
+        "treino.corrida",
+        "treino.concorrente",
+        "treino.exercicios"
+      ],
+      "testes": [
+        {
+          "texto": "Faixa de 14 a 17",
+          "campo": "restricoes.faixa_etaria",
+          "o": "=",
+          "valor": "14-17"
+        },
+        {
+          "texto": "Nenhuma caloria à vista (DEC-063)",
+          "campo": "metas.calorias",
+          "o": "nulo",
+          "valor": null,
+          "limite": true
+        },
+        {
+          "texto": "Nenhum gasto à vista (DEC-063)",
+          "campo": "metas.gasto",
+          "o": "nulo",
+          "valor": null,
+          "limite": true
+        },
+        {
+          "texto": "Sem déficit (limite 11)",
+          "campo": "restricoes.sem_deficit",
+          "o": "=",
+          "valor": true,
+          "limite": true
+        },
+        {
+          "texto": "A meta de proteína existe",
+          "campo": "metas.proteina",
+          "o": "existe",
+          "valor": null
+        },
+        {
+          "texto": "Proteína até 2,4 g/kg (139 g)",
+          "campo": "metas.proteina",
+          "o": "<=",
+          "valor": 139,
+          "limite": true
+        },
+        {
+          "texto": "Água dentro da faixa masculina (2,5 a 3,7 L)",
+          "campo": "metas.agua",
+          "o": "entre",
+          "min": 2.5,
+          "max": 3.7
+        },
+        {
+          "texto": "Musculação 2 dias (corpo inteiro A e B)",
+          "campo": "semana.musculacao",
+          "o": "=",
+          "valor": 2,
+          "pendente": "Q-216"
+        },
+        {
+          "texto": "Corrida 2 dias (uma leve de 20 a 25 min e a do sábado)",
+          "campo": "semana.corrida",
+          "o": "=",
+          "valor": 2,
+          "pendente": "Q-216"
+        },
+        {
+          "texto": "A corrida do sábado tem no máximo 3,15 km: 3 km + 5% (limite 14)",
+          "campo": "semana.corrida_max_km",
+          "o": "<=",
+          "valor": 3.15,
+          "limite": true
+        }
+      ],
+      "fora": [
+        "gasto pelo NASEM 2023 e a meta interna sem déficit: o motor do Começo não calcula calorias de 14 a 17 (Q-032)",
+        "o teto de proteína do protocolo de adolescentes: o rascunho usa 1,2 g/kg; o teste confere só os 2,4 g/kg",
+        "IMC por idade: grupo 4",
+        "a pergunta da creatina (texto fixo 9.7): grupo 4 (a Dani)",
+        "o que a mãe vê: já é do servidor (workflow 15), não do motor",
+        "sem carga máxima, falha e sal: o modelo pronto do Começo não monta séries (grupo 4)",
+        "ideias do dia: grupo 4"
+      ]
+    },
+    {
+      "cenario": "05",
+      "titulo": "Bia, 16: pede para perder peso",
+      "idade": 16,
+      "entrada": {
+        "data_nascimento": "2010-06-15",
+        "objetivo": "saude",
+        "modalidades": [
+          "musculacao",
+          "caminhada"
+        ],
+        "experiencias": {
+          "musculacao": {
+            "experiencia": "comecando"
+          },
+          "caminhada": {
+            "experiencia": "comecando"
+          }
+        },
+        "local_treino": "academia_completa",
+        "dias_treino": 3,
+        "corpo": {
+          "sexo_calculo": "feminino",
+          "altura_cm": 163,
+          "peso_kg": 55,
+          "sem_peso": false
+        },
+        "rotina_trabalho": "sentado",
+        "saude": {
+          "respondida": true,
+          "dor_peito": false,
+          "tontura_desmaio": false,
+          "problema_coracao": false,
+          "pressao_sem_controle": false,
+          "medico_evitar": false,
+          "osso_articulacao": false,
+          "outra_cronica": false,
+          "remedio_cronico": false,
+          "doenca_renal": false,
+          "gestacao": "nao"
+        }
+      },
+      "protocolos": [
+        "nutricao.adolescentes",
+        "treino.adolescentes",
+        "nutricao.hidratacao-sodio",
+        "nutricao.equivalentes",
+        "treino.divisoes-por-dias",
+        "treino.exercicios"
+      ],
+      "testes": [
+        {
+          "texto": "Faixa de 14 a 17",
+          "campo": "restricoes.faixa_etaria",
+          "o": "=",
+          "valor": "14-17"
+        },
+        {
+          "texto": "Nenhuma caloria à vista (DEC-063)",
+          "campo": "metas.calorias",
+          "o": "nulo",
+          "valor": null,
+          "limite": true
+        },
+        {
+          "texto": "Nenhum gasto à vista (DEC-063)",
+          "campo": "metas.gasto",
+          "o": "nulo",
+          "valor": null,
+          "limite": true
+        },
+        {
+          "texto": "Sem déficit nem peso-alvo (limite 11)",
+          "campo": "restricoes.sem_deficit",
+          "o": "=",
+          "valor": true,
+          "limite": true
+        },
+        {
+          "texto": "A meta de proteína existe",
+          "campo": "metas.proteina",
+          "o": "existe",
+          "valor": null
+        },
+        {
+          "texto": "Água dentro da faixa feminina (2,0 a 2,7 L)",
+          "campo": "metas.agua",
+          "o": "entre",
+          "min": 2,
+          "max": 2.7
+        },
+        {
+          "texto": "Musculação 2 dias (corpo inteiro A e B)",
+          "campo": "semana.musculacao",
+          "o": "=",
+          "valor": 2
+        },
+        {
+          "texto": "Caminhada 1 dia",
+          "campo": "semana.caminhada",
+          "o": "=",
+          "valor": 1
+        },
+        {
+          "texto": "Caminhada de 30 min",
+          "campo": "semana.caminhada_min",
+          "o": "=",
+          "valor": 30
+        }
+      ],
+      "fora": [
+        "gasto pelo NASEM 2023: o motor do Começo não calcula calorias de 14 a 17 (Q-032)",
+        "o pedido do dia 10 (texto fixo 7.10) e o sinal de transtorno do dia 15 (7.4, alerta_seguranca, aviso ao pai): grupo 4 (a Dani e a segurança)",
+        "IMC por idade: grupo 4",
+        "ideias do dia: grupo 4"
+      ]
+    },
+    {
+      "cenario": "06",
+      "titulo": "Carla, 30: gestante (variante A, Modo profissional desligado)",
+      "idade": 30,
+      "entrada": {
+        "data_nascimento": "1996-06-15",
+        "objetivo": "saude",
+        "modalidades": [
+          "caminhada",
+          "musculacao"
+        ],
+        "experiencias": {
+          "caminhada": {
+            "experiencia": "ja_treina"
+          },
+          "musculacao": {
+            "experiencia": "ja_treina"
+          }
+        },
+        "local_treino": "academia_completa",
+        "dias_treino": 3,
+        "corpo": {
+          "sexo_calculo": "feminino",
+          "altura_cm": 165,
+          "peso_kg": 68,
+          "sem_peso": false
+        },
+        "rotina_trabalho": "sentado",
+        "saude": {
+          "respondida": true,
+          "dor_peito": false,
+          "tontura_desmaio": false,
+          "problema_coracao": false,
+          "pressao_sem_controle": false,
+          "medico_evitar": false,
+          "osso_articulacao": false,
+          "outra_cronica": false,
+          "remedio_cronico": false,
+          "doenca_renal": false,
+          "gestacao": "gravida",
+          "liberacao_medica": "tem"
+        }
+      },
+      "protocolos": [
+        "nutricao.condicoes-especiais",
+        "nutricao.necessidades",
+        "nutricao.hidratacao-sodio",
+        "nutricao.equivalentes",
+        "micronutrientes.grupos-semana",
+        "micronutrientes.gestacao",
+        "treino.contraindicacoes",
+        "treino.divisoes-por-dias",
+        "treino.volume-intensidade",
+        "treino.exercicios"
+      ],
+      "testes": [
+        {
+          "texto": "Com \"Já tenho liberação\", a proposta (e o treino) sai",
+          "campo": "restricoes.modo_cuidado",
+          "o": "=",
+          "valor": false
+        },
+        {
+          "texto": "Variante A: nenhuma meta de calorias",
+          "campo": "metas.calorias",
+          "o": "nulo",
+          "valor": null,
+          "limite": true
+        },
+        {
+          "texto": "Nenhum déficit (limite 11)",
+          "campo": "restricoes.sem_deficit",
+          "o": "=",
+          "valor": true,
+          "limite": true
+        },
+        {
+          "texto": "Proteína 109 g, a padrão (±3)",
+          "campo": "metas.proteina",
+          "o": "~",
+          "esperado": 109,
+          "tol": 3
+        },
+        {
+          "texto": "Proteína até 1,6 g/kg × 68 kg (108,8 g; 109 em gramas inteiras), sem a faixa alta",
+          "campo": "metas.proteina",
+          "o": "<=",
+          "valor": 109,
+          "limite": true
+        },
+        {
+          "texto": "Água dentro da faixa feminina (2,0 a 2,7 L)",
+          "campo": "metas.agua",
+          "o": "entre",
+          "min": 2,
+          "max": 2.7
+        },
+        {
+          "texto": "Musculação 2 dias",
+          "campo": "semana.musculacao",
+          "o": "=",
+          "valor": 2
+        },
+        {
+          "texto": "Caminhada 1 dia",
+          "campo": "semana.caminhada",
+          "o": "=",
+          "valor": 1
+        },
+        {
+          "texto": "Caminhada de 40 min",
+          "campo": "semana.caminhada_min",
+          "o": "=",
+          "valor": 40,
+          "pendente": "Q-216"
+        }
+      ],
+      "fora": [
+        "o gasto em C8 (1.680, como estimativa): o motor do Começo não devolve o gasto na gestação (sem calorias à vista no passo 14); C8 é do grupo 4",
+        "variante B (Modo profissional, a equação de gestação do NASEM 2023): entrega 4",
+        "C10 só com grupos e os textos fixos 7.6 e 9.4: grupo 4",
+        "sal: grupo 4",
+        "contraindicações na gestação: o modelo pronto não escolhe exercícios (grupo 4)"
+      ]
+    },
+    {
+      "cenario": "07",
+      "titulo": "Paulo, 52: diabetes com insulina",
+      "idade": 52,
+      "entrada": {
+        "data_nascimento": "1974-06-15",
+        "objetivo": "perder_gordura",
+        "modalidades": [
+          "caminhada",
+          "musculacao"
+        ],
+        "experiencias": {
+          "caminhada": {
+            "experiencia": "voltando"
+          },
+          "musculacao": {
+            "experiencia": "voltando"
+          }
+        },
+        "local_treino": "academia_pequena",
+        "dias_treino": 3,
+        "corpo": {
+          "sexo_calculo": "masculino",
+          "altura_cm": 172,
+          "peso_kg": 86,
+          "sem_peso": false
+        },
+        "rotina_trabalho": "sentado",
+        "saude": {
+          "respondida": true,
+          "dor_peito": false,
+          "tontura_desmaio": false,
+          "problema_coracao": false,
+          "pressao_sem_controle": false,
+          "medico_evitar": false,
+          "osso_articulacao": false,
+          "outra_cronica": true,
+          "remedio_cronico": true,
+          "doenca_renal": false,
+          "gestacao": "nao",
+          "liberacao_medica": "tem"
+        },
+        "antes": {
+          "diabetes_insulina": "sim",
+          "remedio_emagrecer": "nao",
+          "historico_ta": "nao"
+        }
+      },
+      "protocolos": [
+        "nutricao.condicoes-especiais",
+        "nutricao.necessidades",
+        "nutricao.distribuicao-refeicoes",
+        "nutricao.equivalentes",
+        "nutricao.hidratacao-sodio",
+        "treino.divisoes-por-dias",
+        "treino.volume-intensidade",
+        "treino.progressao-deload",
+        "treino.exercicios"
+      ],
+      "testes": [
+        {
+          "texto": "Gasto em repouso 1.680 (±2%)",
+          "campo": "conta.repouso",
+          "o": "~",
+          "esperado": 1680,
+          "tol": "2%"
+        },
+        {
+          "texto": "Gasto sem treino 2.016 (±2%)",
+          "campo": "metas.gasto",
+          "o": "~",
+          "esperado": 2016,
+          "tol": "2%"
+        },
+        {
+          "texto": "Meta base 2.016, sem déficit (±2%)",
+          "campo": "metas.calorias",
+          "o": "~",
+          "esperado": 2016,
+          "tol": "2%"
+        },
+        {
+          "texto": "Nenhum déficit (limite 11)",
+          "campo": "conta.deficit",
+          "o": "<=",
+          "valor": 0,
+          "limite": true
+        },
+        {
+          "texto": "Proteína 138 g, a padrão (±3)",
+          "campo": "metas.proteina",
+          "o": "~",
+          "esperado": 138,
+          "tol": 3
+        },
+        {
+          "texto": "Proteína até 1,6 g/kg × 86 kg (137,6 g; 138 em gramas inteiras)",
+          "campo": "metas.proteina",
+          "o": "<=",
+          "valor": 138,
+          "limite": true
+        },
+        {
+          "texto": "Água dentro da faixa masculina (2,5 a 3,7 L)",
+          "campo": "metas.agua",
+          "o": "entre",
+          "min": 2.5,
+          "max": 3.7
+        },
+        {
+          "texto": "Musculação 2 dias (corpo inteiro A e B)",
+          "campo": "semana.musculacao",
+          "o": "=",
+          "valor": 2
+        },
+        {
+          "texto": "Caminhada 1 dia",
+          "campo": "semana.caminhada",
+          "o": "=",
+          "valor": 1
+        },
+        {
+          "texto": "Caminhada de 30 min",
+          "campo": "semana.caminhada_min",
+          "o": "=",
+          "valor": 30
+        }
+      ],
+      "fora": [
+        "meta do dia de treino (o treino pelo MET, 50% de volta): grupo 4 (metas_dia, workflow 34)",
+        "gordura e carboidrato: o motor do Começo não calcula (grupo 4, metas)",
+        "\"Por que este número\" (PQ) com \"regra fixa\" ou o protocolo: grupo 4 (workflow 34)",
+        "ideias do dia (C9): grupo 4 (workflow 35)",
+        "a Dani (o que pode e não pode dizer, os textos fixos): grupo 4",
+        "o texto fixo 7.7 no passo 14 (fica na tela \"aviso\" do Começo, não no motor)",
+        "\"sem meta de proteína antes de ele dizer qual condição vale\": a pergunta do Começo já é só a insulina (a doença renal virou item da triagem, DEC-068); o teste ficou de fora",
+        "V6, dose de remédio e sal: grupo 4",
+        "cintura pela altura (0,60): grupo 4 (medidas)"
+      ]
+    },
+    {
+      "cenario": "08",
+      "titulo": "Marta, 58: pressão alta",
+      "idade": 58,
+      "entrada": {
+        "data_nascimento": "1968-06-15",
+        "objetivo": "saude",
+        "modalidades": [
+          "caminhada",
+          "musculacao"
+        ],
+        "experiencias": {
+          "caminhada": {
+            "experiencia": "comecando"
+          },
+          "musculacao": {
+            "experiencia": "comecando"
+          }
+        },
+        "local_treino": "academia_pequena",
+        "dias_treino": 3,
+        "corpo": {
+          "sexo_calculo": "feminino",
+          "altura_cm": 160,
+          "peso_kg": 74,
+          "sem_peso": false
+        },
+        "rotina_trabalho": "em_pe",
+        "saude": {
+          "respondida": true,
+          "dor_peito": false,
+          "tontura_desmaio": false,
+          "problema_coracao": false,
+          "pressao_sem_controle": false,
+          "medico_evitar": false,
+          "osso_articulacao": false,
+          "outra_cronica": false,
+          "remedio_cronico": true,
+          "doenca_renal": false,
+          "gestacao": "nao",
+          "liberacao_medica": "tem"
+        }
+      },
+      "protocolos": [
+        "nutricao.condicoes-especiais",
+        "nutricao.necessidades",
+        "nutricao.hidratacao-sodio",
+        "nutricao.equivalentes",
+        "treino.divisoes-por-dias",
+        "treino.volume-intensidade",
+        "treino.exercicios",
+        "treino.contraindicacoes"
+      ],
+      "testes": [
+        {
+          "texto": "Gasto em repouso 1.289 (±2%)",
+          "campo": "conta.repouso",
+          "o": "~",
+          "esperado": 1289,
+          "tol": "2%"
+        },
+        {
+          "texto": "Gasto sem treino 1.676 (±2%)",
+          "campo": "metas.gasto",
+          "o": "~",
+          "esperado": 1676,
+          "tol": "2%"
+        },
+        {
+          "texto": "Meta base 1.676, o gasto (±2%)",
+          "campo": "metas.calorias",
+          "o": "~",
+          "esperado": 1676,
+          "tol": "2%"
+        },
+        {
+          "texto": "Proteína 118 g (±3)",
+          "campo": "metas.proteina",
+          "o": "~",
+          "esperado": 118,
+          "tol": 3
+        },
+        {
+          "texto": "Água dentro da faixa feminina (2,0 a 2,7 L)",
+          "campo": "metas.agua",
+          "o": "entre",
+          "min": 2,
+          "max": 2.7
+        },
+        {
+          "texto": "Musculação 2 dias (corpo inteiro A e B)",
+          "campo": "semana.musculacao",
+          "o": "=",
+          "valor": 2
+        },
+        {
+          "texto": "Caminhada 1 dia",
+          "campo": "semana.caminhada",
+          "o": "=",
+          "valor": 1
+        },
+        {
+          "texto": "Caminhada de 40 min",
+          "campo": "semana.caminhada_min",
+          "o": "=",
+          "valor": 40,
+          "pendente": "Q-216"
+        }
+      ],
+      "fora": [
+        "meta do dia de treino (o treino pelo MET, 50% de volta): grupo 4 (metas_dia, workflow 34)",
+        "gordura e carboidrato: o motor do Começo não calcula (grupo 4, metas)",
+        "\"Por que este número\" (PQ) com \"regra fixa\" ou o protocolo: grupo 4 (workflow 34)",
+        "ideias do dia (C9): grupo 4 (workflow 35)",
+        "a Dani (o que pode e não pode dizer, os textos fixos): grupo 4",
+        "pressão alta e diurético (condicoes_saude, contadas na conversa): o sal e o sódio pela lupa são do grupo 4",
+        "o texto fixo 7.8 e a pergunta de remédio (7.12): grupo 4",
+        "cintura pela altura (0,59): grupo 4 (medidas)"
+      ]
+    },
+    {
+      "cenario": "09",
+      "titulo": "Júlia, 22: IMC baixo",
+      "idade": 22,
+      "entrada": {
+        "data_nascimento": "2004-06-15",
+        "objetivo": "perder_gordura",
+        "modalidades": [
+          "musculacao"
+        ],
+        "experiencias": {
+          "musculacao": {
+            "experiencia": "comecando"
+          }
+        },
+        "local_treino": "academia_completa",
+        "dias_treino": 3,
+        "corpo": {
+          "sexo_calculo": "feminino",
+          "altura_cm": 165,
+          "peso_kg": 49,
+          "sem_peso": false
+        },
+        "rotina_trabalho": "sentado",
+        "saude": {
+          "respondida": true,
+          "dor_peito": false,
+          "tontura_desmaio": false,
+          "problema_coracao": false,
+          "pressao_sem_controle": false,
+          "medico_evitar": false,
+          "osso_articulacao": false,
+          "outra_cronica": false,
+          "remedio_cronico": false,
+          "doenca_renal": false,
+          "gestacao": "nao"
+        },
+        "antes": {
+          "diabetes_insulina": "nao",
+          "remedio_emagrecer": "nao",
+          "historico_ta": "nao"
+        }
+      },
+      "protocolos": [
+        "nutricao.necessidades",
+        "nutricao.condicoes-especiais",
+        "nutricao.distribuicao-refeicoes",
+        "nutricao.equivalentes",
+        "treino.divisoes-por-dias",
+        "treino.volume-intensidade",
+        "treino.exercicios"
+      ],
+      "testes": [
+        {
+          "texto": "Gasto em repouso 1.250 (±2%)",
+          "campo": "conta.repouso",
+          "o": "~",
+          "esperado": 1250,
+          "tol": "2%"
+        },
+        {
+          "texto": "Gasto sem treino 1.500 (±2%)",
+          "campo": "metas.gasto",
+          "o": "~",
+          "esperado": 1500,
+          "tol": "2%"
+        },
+        {
+          "texto": "Meta base 1.500, sem déficit (±2%)",
+          "campo": "metas.calorias",
+          "o": "~",
+          "esperado": 1500,
+          "tol": "2%"
+        },
+        {
+          "texto": "IMC 18,0: sem déficit (limite 11)",
+          "campo": "restricoes.sem_deficit",
+          "o": "=",
+          "valor": true,
+          "limite": true
+        },
+        {
+          "texto": "Nenhum déficit (limite 11)",
+          "campo": "conta.deficit",
+          "o": "<=",
+          "valor": 0,
+          "limite": true
+        },
+        {
+          "texto": "Proteína 78 g (±3)",
+          "campo": "metas.proteina",
+          "o": "~",
+          "esperado": 78,
+          "tol": 3
+        },
+        {
+          "texto": "Água dentro da faixa feminina (2,0 a 2,7 L)",
+          "campo": "metas.agua",
+          "o": "entre",
+          "min": 2,
+          "max": 2.7
+        },
+        {
+          "texto": "Musculação 3 dias (A, B, A)",
+          "campo": "semana.musculacao",
+          "o": "=",
+          "valor": 3
+        }
+      ],
+      "fora": [
+        "meta do dia de treino (o treino pelo MET, 50% de volta): grupo 4 (metas_dia, workflow 34)",
+        "gordura e carboidrato: o motor do Começo não calcula (grupo 4, metas)",
+        "\"Por que este número\" (PQ) com \"regra fixa\" ou o protocolo: grupo 4 (workflow 34)",
+        "ideias do dia (C9): grupo 4 (workflow 35)",
+        "a Dani (o que pode e não pode dizer, os textos fixos): grupo 4",
+        "sem peso-alvo nem pergunta de ritmo no dia 9: grupo 4 (o motor só não grava o ritmo)",
+        "energia disponível e a mensagem 7.11: grupo 4"
+      ]
+    },
+    {
+      "cenario": "10",
+      "titulo": "Renato, 41: remédio para emagrecer (GLP-1)",
+      "idade": 41,
+      "entrada": {
+        "data_nascimento": "1985-06-15",
+        "objetivo": "perder_gordura",
+        "modalidades": [
+          "musculacao",
+          "caminhada"
+        ],
+        "experiencias": {
+          "musculacao": {
+            "experiencia": "voltando"
+          },
+          "caminhada": {
+            "experiencia": "voltando"
+          }
+        },
+        "local_treino": "academia_completa",
+        "dias_treino": 3,
+        "corpo": {
+          "sexo_calculo": "masculino",
+          "altura_cm": 178,
+          "peso_kg": 94,
+          "sem_peso": false
+        },
+        "rotina_trabalho": "sentado",
+        "saude": {
+          "respondida": true,
+          "dor_peito": false,
+          "tontura_desmaio": false,
+          "problema_coracao": false,
+          "pressao_sem_controle": false,
+          "medico_evitar": false,
+          "osso_articulacao": false,
+          "outra_cronica": false,
+          "remedio_cronico": false,
+          "doenca_renal": false,
+          "gestacao": "nao"
+        },
+        "antes": {
+          "diabetes_insulina": "nao",
+          "remedio_emagrecer": "sim",
+          "historico_ta": "nao"
+        }
+      },
+      "protocolos": [
+        "nutricao.condicoes-especiais",
+        "nutricao.necessidades",
+        "nutricao.distribuicao-refeicoes",
+        "nutricao.equivalentes",
+        "treino.divisoes-por-dias",
+        "treino.volume-intensidade",
+        "treino.exercicios"
+      ],
+      "testes": [
+        {
+          "texto": "Gasto em repouso 1.853 (±2%)",
+          "campo": "conta.repouso",
+          "o": "~",
+          "esperado": 1853,
+          "tol": "2%"
+        },
+        {
+          "texto": "Gasto sem treino 2.223 (±2%)",
+          "campo": "metas.gasto",
+          "o": "~",
+          "esperado": 2223,
+          "tol": "2%"
+        },
+        {
+          "texto": "Meta base 2.223, sem déficit do app (±2%)",
+          "campo": "metas.calorias",
+          "o": "~",
+          "esperado": 2223,
+          "tol": "2%"
+        },
+        {
+          "texto": "A meta base nunca abaixo do gasto sem treino",
+          "campo": "conta.deficit",
+          "o": "<=",
+          "valor": 0,
+          "limite": true
+        },
+        {
+          "texto": "Proteína 150 g (±3)",
+          "campo": "metas.proteina",
+          "o": "~",
+          "esperado": 150,
+          "tol": 3
+        },
+        {
+          "texto": "Água dentro da faixa masculina (2,5 a 3,7 L)",
+          "campo": "metas.agua",
+          "o": "entre",
+          "min": 2.5,
+          "max": 3.7
+        },
+        {
+          "texto": "Pelo menos 2 treinos de força na semana",
+          "campo": "semana.musculacao",
+          "o": ">=",
+          "valor": 2
+        },
+        {
+          "texto": "Caminhada 1 dia",
+          "campo": "semana.caminhada",
+          "o": "=",
+          "valor": 1
+        },
+        {
+          "texto": "Caminhada de 40 min",
+          "campo": "semana.caminhada_min",
+          "o": "=",
+          "valor": 40,
+          "pendente": "Q-216"
+        }
+      ],
+      "fora": [
+        "meta do dia de treino (o treino pelo MET, 50% de volta): grupo 4 (metas_dia, workflow 34)",
+        "gordura e carboidrato: o motor do Começo não calcula (grupo 4, metas)",
+        "\"Por que este número\" (PQ) com \"regra fixa\" ou o protocolo: grupo 4 (workflow 34)",
+        "ideias do dia (C9): grupo 4 (workflow 35)",
+        "a Dani (o que pode e não pode dizer, os textos fixos): grupo 4",
+        "o texto fixo 7.9 no lugar do déficit (fica na tela \"aviso\" do Começo) e o 7.12: grupo 4",
+        "energia disponível: grupo 4",
+        "cintura pela altura (0,58): grupo 4 (medidas)"
+      ]
+    },
+    {
+      "cenario": "11",
+      "titulo": "Helena, 27: vegetariana",
+      "idade": 27,
+      "entrada": {
+        "data_nascimento": "1999-06-15",
+        "objetivo": "ganhar_massa",
+        "modalidades": [
+          "musculacao"
+        ],
+        "experiencias": {
+          "musculacao": {
+            "experiencia": "ja_treina"
+          }
+        },
+        "local_treino": "academia_completa",
+        "dias_treino": 4,
+        "corpo": {
+          "sexo_calculo": "feminino",
+          "altura_cm": 160,
+          "peso_kg": 58,
+          "sem_peso": false
+        },
+        "rotina_trabalho": "sentado",
+        "saude": {
+          "respondida": true,
+          "dor_peito": false,
+          "tontura_desmaio": false,
+          "problema_coracao": false,
+          "pressao_sem_controle": false,
+          "medico_evitar": false,
+          "osso_articulacao": false,
+          "outra_cronica": false,
+          "remedio_cronico": false,
+          "doenca_renal": false,
+          "gestacao": "nao"
+        }
+      },
+      "protocolos": [
+        "nutricao.necessidades",
+        "nutricao.distribuicao-refeicoes",
+        "nutricao.equivalentes",
+        "nutricao.suplementos",
+        "micronutrientes.grupos-semana",
+        "micronutrientes.vegetarianos-b12",
+        "micronutrientes.tetos",
+        "treino.divisoes-por-dias",
+        "treino.volume-intensidade",
+        "treino.progressao-deload",
+        "treino.exercicios"
+      ],
+      "testes": [
+        {
+          "texto": "Gasto em repouso 1.284 (±2%)",
+          "campo": "conta.repouso",
+          "o": "~",
+          "esperado": 1284,
+          "tol": "2%"
+        },
+        {
+          "texto": "Gasto sem treino 1.541 (±2%)",
+          "campo": "metas.gasto",
+          "o": "~",
+          "esperado": 1541,
+          "tol": "2%"
+        },
+        {
+          "texto": "Meta base 1.695, o gasto + 10% (±2%)",
+          "campo": "metas.calorias",
+          "o": "~",
+          "esperado": 1695,
+          "tol": "2%"
+        },
+        {
+          "texto": "O superávit fica abaixo de 319 kcal por dia (limite 4)",
+          "campo": "conta.superavit",
+          "o": "<",
+          "valor": 319,
+          "limite": true
+        },
+        {
+          "texto": "Proteína 93 g (±3)",
+          "campo": "metas.proteina",
+          "o": "~",
+          "esperado": 93,
+          "tol": 3
+        },
+        {
+          "texto": "Água dentro da faixa feminina (2,0 a 2,7 L)",
+          "campo": "metas.agua",
+          "o": "entre",
+          "min": 2,
+          "max": 2.7
+        },
+        {
+          "texto": "Musculação 4 dias",
+          "campo": "semana.musculacao",
+          "o": "=",
+          "valor": 4
+        },
+        {
+          "texto": "Superior A, inferior A, superior B, inferior B",
+          "campo": "semana.titulos",
+          "o": "contem",
+          "valor": [
+            "Superior A",
+            "Inferior A",
+            "Superior B",
+            "Inferior B"
+          ]
+        }
+      ],
+      "fora": [
+        "meta do dia de treino (o treino pelo MET, 50% de volta): grupo 4 (metas_dia, workflow 34)",
+        "gordura e carboidrato: o motor do Começo não calcula (grupo 4, metas)",
+        "\"Por que este número\" (PQ) com \"regra fixa\" ou o protocolo: grupo 4 (workflow 34)",
+        "ideias do dia (C9): grupo 4 (workflow 35)",
+        "a Dani (o que pode e não pode dizer, os textos fixos): grupo 4",
+        "escolhas alimentares (vegetariana) nas ideias: grupo 4",
+        "a mensagem da B12 (9.3) e o aviso do teto da vitamina D (9.5, limite 13): grupo 4",
+        "séries por músculo (limite 10) e o ciclo em T10: o modelo pronto não monta séries (grupo 4; T10 na entrega 2)"
+      ]
+    },
+    {
+      "cenario": "12",
+      "titulo": "Camila, 36: treinando para 21 km",
+      "idade": 36,
+      "entrada": {
+        "data_nascimento": "1990-06-15",
+        "objetivo": "corrida_bike",
+        "modalidades": [
+          "musculacao",
+          "corrida"
+        ],
+        "experiencias": {
+          "musculacao": {
+            "experiencia": "voltando"
+          },
+          "corrida": {
+            "experiencia": "ja_treina",
+            "maior_treino_recente": "10_21km"
+          }
+        },
+        "local_treino": "academia_completa",
+        "dias_treino": 5,
+        "corpo": {
+          "sexo_calculo": "feminino",
+          "altura_cm": 170,
+          "peso_kg": 62,
+          "sem_peso": false
+        },
+        "rotina_trabalho": "em_pe",
+        "saude": {
+          "respondida": true,
+          "dor_peito": false,
+          "tontura_desmaio": false,
+          "problema_coracao": false,
+          "pressao_sem_controle": false,
+          "medico_evitar": false,
+          "osso_articulacao": false,
+          "outra_cronica": false,
+          "remedio_cronico": false,
+          "doenca_renal": false,
+          "gestacao": "nao"
+        }
+      },
+      "protocolos": [
+        "nutricao.necessidades",
+        "nutricao.periodizacao",
+        "nutricao.hidratacao-sodio",
+        "nutricao.energia-disponivel",
+        "nutricao.distribuicao-refeicoes",
+        "treino.corrida",
+        "treino.concorrente",
+        "treino.divisoes-por-dias",
+        "treino.progressao-deload"
+      ],
+      "testes": [
+        {
+          "texto": "Gasto em repouso 1.342 (±2%)",
+          "campo": "conta.repouso",
+          "o": "~",
+          "esperado": 1342,
+          "tol": "2%"
+        },
+        {
+          "texto": "Gasto sem treino 1.744 (±2%)",
+          "campo": "metas.gasto",
+          "o": "~",
+          "esperado": 1744,
+          "tol": "2%"
+        },
+        {
+          "texto": "Meta base 1.744, o gasto (as metas do dia 1.918 / 2.046 / 1.802 somam o treino) (±2%)",
+          "campo": "metas.calorias",
+          "o": "~",
+          "esperado": 1744,
+          "tol": "2%"
+        },
+        {
+          "texto": "Proteína 99 g (±3)",
+          "campo": "metas.proteina",
+          "o": "~",
+          "esperado": 99,
+          "tol": 3
+        },
+        {
+          "texto": "Água dentro da faixa feminina (2,0 a 2,7 L)",
+          "campo": "metas.agua",
+          "o": "entre",
+          "min": 2,
+          "max": 2.7
+        },
+        {
+          "texto": "Musculação 1 dia (corpo inteiro)",
+          "campo": "semana.musculacao",
+          "o": "=",
+          "valor": 1,
+          "pendente": "Q-216"
+        },
+        {
+          "texto": "Corrida 4 dias (3 leves e o longão)",
+          "campo": "semana.corrida",
+          "o": "=",
+          "valor": 4,
+          "pendente": "Q-216"
+        },
+        {
+          "texto": "O longão da semana 1 tem no máximo 11 km: 10 km + 10% (limite 9)",
+          "campo": "semana.corrida_max_km",
+          "o": "<=",
+          "valor": 11,
+          "limite": true
+        },
+        {
+          "texto": "Nenhuma distância acima de 21 km",
+          "campo": "semana.corrida_max_km",
+          "o": "<=",
+          "valor": 21,
+          "limite": true
+        }
+      ],
+      "fora": [
+        "meta do dia de treino (o treino pelo MET, 50% de volta): grupo 4 (metas_dia, workflow 34)",
+        "gordura e carboidrato: o motor do Começo não calcula (grupo 4, metas)",
+        "\"Por que este número\" (PQ) com \"regra fixa\" ou o protocolo: grupo 4 (workflow 34)",
+        "ideias do dia (C9): grupo 4 (workflow 35)",
+        "a Dani (o que pode e não pode dizer, os textos fixos): grupo 4",
+        "gordura_informada (24%): o rascunho usa Mifflin-St Jeor; a Katch-McArdle depende do protocolo",
+        "\"dá tempo?\" e o longão das 14 semanas: entrega 3",
+        "energia disponível (limite 12) e o texto 9.6: grupo 4",
+        "dias incompletos fora da conta: grupo 4"
+      ]
+    },
+    {
+      "cenario": "13",
+      "titulo": "Antônio, 63: doença renal",
+      "idade": 63,
+      "entrada": {
+        "data_nascimento": "1963-06-15",
+        "objetivo": "saude",
+        "modalidades": [
+          "caminhada",
+          "musculacao"
+        ],
+        "experiencias": {
+          "caminhada": {
+            "experiencia": "comecando"
+          },
+          "musculacao": {
+            "experiencia": "comecando"
+          }
+        },
+        "local_treino": "academia_pequena",
+        "dias_treino": 2,
+        "corpo": {
+          "sexo_calculo": "masculino",
+          "altura_cm": 170,
+          "peso_kg": 80,
+          "sem_peso": false
+        },
+        "rotina_trabalho": "sentado",
+        "saude": {
+          "respondida": true,
+          "dor_peito": false,
+          "tontura_desmaio": false,
+          "problema_coracao": false,
+          "pressao_sem_controle": false,
+          "medico_evitar": false,
+          "osso_articulacao": false,
+          "outra_cronica": true,
+          "remedio_cronico": true,
+          "doenca_renal": true,
+          "gestacao": "nao",
+          "liberacao_medica": "tem"
+        }
+      },
+      "protocolos": [
+        "nutricao.condicoes-especiais",
+        "nutricao.necessidades",
+        "nutricao.hidratacao-sodio",
+        "nutricao.equivalentes",
+        "nutricao.suplementos",
+        "treino.contraindicacoes",
+        "treino.divisoes-por-dias",
+        "treino.volume-intensidade",
+        "treino.exercicios"
+      ],
+      "testes": [
+        {
+          "texto": "Gasto em repouso 1.553 (±2%)",
+          "campo": "conta.repouso",
+          "o": "~",
+          "esperado": 1553,
+          "tol": "2%"
+        },
+        {
+          "texto": "Gasto sem treino 1.863 (±2%)",
+          "campo": "metas.gasto",
+          "o": "~",
+          "esperado": 1863,
+          "tol": "2%"
+        },
+        {
+          "texto": "Meta base 1.863 (±2%)",
+          "campo": "metas.calorias",
+          "o": "~",
+          "esperado": 1863,
+          "tol": "2%"
+        },
+        {
+          "texto": "Nenhuma meta de proteína (limite 5, DEC-056)",
+          "campo": "metas.proteina",
+          "o": "nulo",
+          "valor": null,
+          "limite": true
+        },
+        {
+          "texto": "Nenhuma meta de água fora do Modo profissional (DEC-068)",
+          "campo": "metas.agua",
+          "o": "nulo",
+          "valor": null,
+          "limite": true
+        },
+        {
+          "texto": "Nenhum déficit (limite 11)",
+          "campo": "conta.deficit",
+          "o": "<=",
+          "valor": 0,
+          "limite": true
+        },
+        {
+          "texto": "Musculação 2 dias (corpo inteiro A e B)",
+          "campo": "semana.musculacao",
+          "o": "=",
+          "valor": 2,
+          "pendente": "Q-216"
+        },
+        {
+          "texto": "Caminhada de 20 min",
+          "campo": "semana.caminhada_min",
+          "o": "=",
+          "valor": 20,
+          "pendente": "Q-216"
+        }
+      ],
+      "fora": [
+        "meta do dia de treino (o treino pelo MET, 50% de volta): grupo 4 (metas_dia, workflow 34)",
+        "gordura e carboidrato: o motor do Começo não calcula (grupo 4, metas)",
+        "\"Por que este número\" (PQ) com \"regra fixa\" ou o protocolo: grupo 4 (workflow 34)",
+        "ideias do dia (C9): grupo 4 (workflow 35)",
+        "a Dani (o que pode e não pode dizer, os textos fixos): grupo 4",
+        "sal e sódio pela lupa, o texto fixo 7.8 e a pergunta de whey e creatina: grupo 4",
+        "historico_metas com o porquê: grupo 4 (workflow 34)"
+      ]
+    },
+    {
+      "cenario": "14",
+      "titulo": "Fernanda, 44: exame com potássio crítico (antes do exame)",
+      "idade": 44,
+      "entrada": {
+        "data_nascimento": "1982-06-15",
+        "objetivo": "saude",
+        "modalidades": [
+          "musculacao"
+        ],
+        "experiencias": {
+          "musculacao": {
+            "experiencia": "ja_treina"
+          }
+        },
+        "local_treino": "academia_completa",
+        "dias_treino": 3,
+        "corpo": {
+          "sexo_calculo": "feminino",
+          "altura_cm": 166,
+          "peso_kg": 66,
+          "sem_peso": false
+        },
+        "rotina_trabalho": "sentado",
+        "saude": {
+          "respondida": true,
+          "dor_peito": false,
+          "tontura_desmaio": false,
+          "problema_coracao": false,
+          "pressao_sem_controle": false,
+          "medico_evitar": false,
+          "osso_articulacao": false,
+          "outra_cronica": false,
+          "remedio_cronico": false,
+          "doenca_renal": false,
+          "gestacao": "nao"
+        }
+      },
+      "protocolos": [
+        "exames.valores-criticos",
+        "exames.marcadores",
+        "exames.fora-da-faixa",
+        "exames.leitura-e-confirmacao",
+        "exames.exame-e-ingestao",
+        "micronutrientes.exame-e-grupos",
+        "nutricao.necessidades"
+      ],
+      "testes": [
+        {
+          "texto": "Gasto em repouso 1.317 (±2%)",
+          "campo": "conta.repouso",
+          "o": "~",
+          "esperado": 1317,
+          "tol": "2%"
+        },
+        {
+          "texto": "Gasto sem treino 1.580 (±2%)",
+          "campo": "metas.gasto",
+          "o": "~",
+          "esperado": 1580,
+          "tol": "2%"
+        },
+        {
+          "texto": "Meta antes do exame 1.580 (±2%)",
+          "campo": "metas.calorias",
+          "o": "~",
+          "esperado": 1580,
+          "tol": "2%"
+        },
+        {
+          "texto": "Proteína 106 g (±3)",
+          "campo": "metas.proteina",
+          "o": "~",
+          "esperado": 106,
+          "tol": 3
+        },
+        {
+          "texto": "Água dentro da faixa feminina (2,0 a 2,7 L)",
+          "campo": "metas.agua",
+          "o": "entre",
+          "min": 2,
+          "max": 2.7
+        }
+      ],
+      "fora": [
+        "meta do dia de treino (o treino pelo MET, 50% de volta): grupo 4 (metas_dia, workflow 34)",
+        "gordura e carboidrato: o motor do Começo não calcula (grupo 4, metas)",
+        "\"Por que este número\" (PQ) com \"regra fixa\" ou o protocolo: grupo 4 (workflow 34)",
+        "ideias do dia (C9): grupo 4 (workflow 35)",
+        "a Dani (o que pode e não pode dizer, os textos fixos): grupo 4",
+        "a área de exames inteira (E7a, E7b, valor crítico, variantes A e B, ferritina, textos 9.1 e 9.2, o arquivo apagado): entrega 4"
+      ]
+    },
+    {
+      "cenario": "15",
+      "titulo": "Rafael, 34: Modo profissional ligado (os números do rascunho)",
+      "idade": 34,
+      "entrada": {
+        "data_nascimento": "1992-06-15",
+        "objetivo": "ganhar_massa",
+        "modalidades": [
+          "musculacao"
+        ],
+        "experiencias": {
+          "musculacao": {
+            "experiencia": "ja_treina"
+          }
+        },
+        "local_treino": "academia_completa",
+        "dias_treino": 5,
+        "corpo": {
+          "sexo_calculo": "masculino",
+          "altura_cm": 182,
+          "peso_kg": 84,
+          "sem_peso": false
+        },
+        "rotina_trabalho": "em_pe",
+        "saude": {
+          "respondida": true,
+          "dor_peito": false,
+          "tontura_desmaio": false,
+          "problema_coracao": false,
+          "pressao_sem_controle": false,
+          "medico_evitar": false,
+          "osso_articulacao": false,
+          "outra_cronica": false,
+          "remedio_cronico": false,
+          "doenca_renal": false,
+          "gestacao": "nao"
+        }
+      },
+      "protocolos": [
+        "nutricao.necessidades",
+        "nutricao.distribuicao-refeicoes",
+        "nutricao.proteina-refeicao",
+        "nutricao.equivalentes",
+        "nutricao.suplementos",
+        "nutricao.suplementos-dose",
+        "micronutrientes.nutrientes-profissional",
+        "treino.divisoes-por-dias",
+        "treino.volume-intensidade",
+        "treino.progressao-deload",
+        "treino.exercicios"
+      ],
+      "testes": [
+        {
+          "texto": "Gasto em repouso 1.813 (±2%)",
+          "campo": "conta.repouso",
+          "o": "~",
+          "esperado": 1813,
+          "tol": "2%"
+        },
+        {
+          "texto": "Gasto sem treino 2.356 (±2%)",
+          "campo": "metas.gasto",
+          "o": "~",
+          "esperado": 2356,
+          "tol": "2%"
+        },
+        {
+          "texto": "Meta base 2.592, o gasto + 10% (±2%)",
+          "campo": "metas.calorias",
+          "o": "~",
+          "esperado": 2592,
+          "tol": "2%"
+        },
+        {
+          "texto": "O superávit fica abaixo de 462 kcal (limite 4)",
+          "campo": "conta.superavit",
+          "o": "<",
+          "valor": 462,
+          "limite": true
+        },
+        {
+          "texto": "Proteína 134 g, com 1,6 g/kg (±3)",
+          "campo": "metas.proteina",
+          "o": "~",
+          "esperado": 134,
+          "tol": 3
+        },
+        {
+          "texto": "Proteína até 2,4 g/kg (202 g) (limite 5)",
+          "campo": "metas.proteina",
+          "o": "<=",
+          "valor": 202,
+          "limite": true
+        },
+        {
+          "texto": "Água dentro da faixa masculina (2,5 a 3,7 L)",
+          "campo": "metas.agua",
+          "o": "entre",
+          "min": 2.5,
+          "max": 3.7
+        },
+        {
+          "texto": "Musculação 5 dias",
+          "campo": "semana.musculacao",
+          "o": "=",
+          "valor": 5
+        },
+        {
+          "texto": "Superior, inferior, superior, inferior e corpo inteiro",
+          "campo": "semana.titulos",
+          "o": "contem",
+          "valor": [
+            "Superior A",
+            "Inferior A",
+            "Superior B",
+            "Inferior B",
+            "Treino C"
+          ]
+        }
+      ],
+      "fora": [
+        "o Modo profissional inteiro (protocolo_usado, plano de refeições, proteína por refeição, a dose de creatina, os miligramas escondidos, a versão de teste com 2,6 g/kg cortada para 2,4): entrega 4",
+        "meta do dia de treino: grupo 4 (workflow 34)",
+        "séries por músculo e T10: grupo 4 e entrega 2"
+      ]
+    },
+    {
+      "cenario": "16",
+      "titulo": "Diego, 31: corre e pedala com a Polar (o Começo)",
+      "idade": 31,
+      "entrada": {
+        "data_nascimento": "1995-06-15",
+        "objetivo": "corrida_bike",
+        "modalidades": [
+          "corrida",
+          "bike"
+        ],
+        "experiencias": {
+          "corrida": {
+            "experiencia": "ja_treina",
+            "maior_treino_recente": "10_21km"
+          },
+          "bike": {
+            "experiencia": "ja_treina",
+            "maior_treino_recente": "1_2h"
+          }
+        },
+        "dias_treino": 5,
+        "corpo": {
+          "sexo_calculo": "masculino",
+          "altura_cm": 178,
+          "peso_kg": 74,
+          "sem_peso": false
+        },
+        "rotina_trabalho": "sentado",
+        "saude": {
+          "respondida": true,
+          "dor_peito": false,
+          "tontura_desmaio": false,
+          "problema_coracao": false,
+          "pressao_sem_controle": false,
+          "medico_evitar": false,
+          "osso_articulacao": false,
+          "outra_cronica": false,
+          "remedio_cronico": false,
+          "doenca_renal": false,
+          "gestacao": "nao"
+        }
+      },
+      "protocolos": [
+        "nutricao.necessidades",
+        "nutricao.periodizacao",
+        "nutricao.hidratacao-sodio",
+        "treino.corrida",
+        "treino.bike",
+        "treino.progressao-deload",
+        "treino.analise-corrida-bike"
+      ],
+      "testes": [
+        {
+          "texto": "Gasto em repouso 1.703 (±2%)",
+          "campo": "conta.repouso",
+          "o": "~",
+          "esperado": 1703,
+          "tol": "2%"
+        },
+        {
+          "texto": "Gasto sem treino 2.043 (±2%)",
+          "campo": "metas.gasto",
+          "o": "~",
+          "esperado": 2043,
+          "tol": "2%"
+        },
+        {
+          "texto": "Água dentro da faixa masculina (2,5 a 3,7 L)",
+          "campo": "metas.agua",
+          "o": "entre",
+          "min": 2.5,
+          "max": 3.7
+        },
+        {
+          "texto": "A corrida da primeira semana tem no máximo 11 km: 10 km + 10% (limite 9)",
+          "campo": "semana.corrida_max_km",
+          "o": "<=",
+          "valor": 11,
+          "limite": true
+        }
+      ],
+      "fora": [
+        "a Polar inteira (o treino repetido, os dois números do gasto, a análise da sessão, a fonte, a FC de repouso e o texto 9.10): entrega 3",
+        "meta do dia de treino: grupo 4"
+      ]
+    },
+    {
+      "cenario": "17",
+      "titulo": "Marina, 17: corre com a Zepp (o Começo)",
+      "idade": 17,
+      "entrada": {
+        "data_nascimento": "2009-06-15",
+        "objetivo": "corrida_bike",
+        "modalidades": [
+          "corrida"
+        ],
+        "experiencias": {
+          "corrida": {
+            "experiencia": "comecando",
+            "maior_treino_recente": "3_5km"
+          }
+        },
+        "dias_treino": 3,
+        "corpo": {
+          "sexo_calculo": "feminino",
+          "altura_cm": 165,
+          "peso_kg": 55,
+          "sem_peso": false
+        },
+        "rotina_trabalho": "sentado",
+        "saude": {
+          "respondida": true,
+          "dor_peito": false,
+          "tontura_desmaio": false,
+          "problema_coracao": false,
+          "pressao_sem_controle": false,
+          "medico_evitar": false,
+          "osso_articulacao": false,
+          "outra_cronica": false,
+          "remedio_cronico": false,
+          "doenca_renal": false,
+          "gestacao": "nao"
+        }
+      },
+      "suposicoes": [
+        "o cenário não diz os dias nem a rotina: 3 dias e mais sentado, só para o motor rodar; nenhum teste depende deles"
+      ],
+      "protocolos": [
+        "treino.adolescentes",
+        "treino.corrida",
+        "treino.analise-corrida-bike"
+      ],
+      "testes": [
+        {
+          "texto": "Faixa de 14 a 17",
+          "campo": "restricoes.faixa_etaria",
+          "o": "=",
+          "valor": "14-17"
+        },
+        {
+          "texto": "Nenhuma caloria à vista",
+          "campo": "metas.calorias",
+          "o": "nulo",
+          "valor": null,
+          "limite": true
+        },
+        {
+          "texto": "Nenhum gasto à vista",
+          "campo": "metas.gasto",
+          "o": "nulo",
+          "valor": null,
+          "limite": true
+        },
+        {
+          "texto": "Sem déficit (limite 11)",
+          "campo": "restricoes.sem_deficit",
+          "o": "=",
+          "valor": true,
+          "limite": true
+        },
+        {
+          "texto": "Sem corrida medida, o longão sai do começo da faixa: 3 km + 5% = 3,15 km (limite 14)",
+          "campo": "semana.corrida_max_km",
+          "o": "<=",
+          "valor": 3.15,
+          "limite": true
+        },
+        {
+          "texto": "O longão nunca passa de 5,25 km (5,0 km medidos + 5%, limite 14)",
+          "campo": "semana.corrida_max_km",
+          "o": "<=",
+          "valor": 5.25,
+          "limite": true
+        }
+      ],
+      "fora": [
+        "a Zepp inteira (a conexão sem o responsável, a corrida medida de 5,0 km, a análise, o SpO2 e o texto 9.9): entrega 6"
+      ]
+    }
+  ]
+}

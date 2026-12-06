@@ -1144,5 +1144,9 @@ Além do teste de cada persona, o 78 confere em todos:
 
 ## Questões abertas para o Jean
 
+- Q-216 A primeira semana de treino: o motor e este documento divergem em 6 cenários (04, 06, 08, 10, 12 e 13). Os
+  testes ficam pendentes em `cenarios/cenarios.json` até a resposta (DEC-158). Sugestão em
+  [questoes-abertas.md](../questoes-abertas.md).
+
 1. ~~Q-163 O maior treino recente por faixa~~ → o começo da faixa até o primeiro registro (DEC-068).
 2. ~~Q-164 Doença renal fora do "perder gordura"~~ → item próprio da triagem; sem meta de proteína e de água (DEC-068).

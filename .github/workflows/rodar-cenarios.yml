@@ -1,0 +1,48 @@
+name: Rodar os cenários
+
+# Roda as personas inventadas de cenarios/cenarios.json no motor do Começo (app/motor.js do toada) e confere os testes
+# de cada uma (docs/fluxo/cenarios.md, scripts/rodar_cenarios.mjs). Cenário que não passa segura o PR.
+# Usa o motor do branch do toada com o mesmo nome deste PR (o par) ou, se não houver, o da main.
+# Daqui nada é publicado: as amostras vão ao workflow 78 pela Action "Publicar no banco e no n8n", na main.
+on:
+  pull_request:
+    paths:
+      - 'conhecimento/**'
+      - 'cenarios/**'
+      - 'scripts/rodar_cenarios.mjs'
+      - '.github/workflows/rodar-cenarios.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# O PR que recebe um commit novo cancela a rodada velha (ADR 0016). É leve: sem cache de dependência (não instala nada).
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rodar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Escolher o branch do toada (o do par, ou a main)
+        id: par
+        run: |
+          RAMO="${GITHUB_HEAD_REF:-${GITHUB_REF_NAME}}"
+          if [ "$RAMO" != "main" ] && git ls-remote --exit-code --heads https://github.com/BlushingMoonlight/toada.git "$RAMO" > /dev/null; then
+            echo "ref=$RAMO" >> "$GITHUB_OUTPUT"
+          else
+            echo "ref=main" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v5
+        with:
+          repository: BlushingMoonlight/toada
+          ref: ${{ steps.par.outputs.ref }}
+          path: toada
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Rodar os cenários (motor do toada, ${{ steps.par.outputs.ref }})
+        run: node scripts/rodar_cenarios.mjs --motor toada/app/motor.js
