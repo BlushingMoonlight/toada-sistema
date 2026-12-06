@@ -265,7 +265,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// 2xx: saiu. 4xx: o Resend recusou o endereço (não é falha do sistema). O resto (5xx): falha.\nconst s = Number($input.first().json.statusCode) || 0;\nreturn [{ json: { saiu: s >= 200 && s < 300, recusado: s >= 400 && s < 500 } }];\n"
+        "jsCode": "// 2xx: saiu. Qualquer outro código não saiu e vai ao administrador com o código (DEC-018, DEC-162). 4xx: a pessoa\n// vê \"e-mail inválido\" (o Resend recusou o endereço, ou a chave ou o domínio: o código no registro diz qual).\nconst s = Number($input.first().json.statusCode) || 0;\nreturn [{ json: { saiu: s >= 200 && s < 300, recusado: s >= 400 && s < 500, status: s } }];\n"
       },
       "id": "7d4d4357-9f8d-4714-b793-930a8cbafdf8",
       "name": "Ver a resposta do Resend",
@@ -425,7 +425,7 @@
         "operation": "executeQuery",
         "query": "-- O e-mail não saiu: só o tipo, nunca o endereço nem o código (DEC-018).\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
         "options": {
-          "queryReplacement": "={{ [ '10 - Conta - Entrar', 'Mandar o e-mail', 'email_nao_saiu' ] }}"
+          "queryReplacement": "={{ [ '10 - Conta - Entrar', 'Mandar o e-mail', 'email_nao_saiu' + ($('Ver a resposta do Resend').isExecuted && $('Ver a resposta do Resend').first().json.status ? ' (HTTP ' + $('Ver a resposta do Resend').first().json.status + ')' : ' (sem resposta)') ] }}"
         }
       },
       "id": "4315b924-d7be-431e-bb13-02855e532446",
@@ -667,6 +667,29 @@
         660,
         900
       ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O Resend recusou (4xx): pode ser o endereço, a chave ou o domínio. Só o tipo com o código HTTP, nunca o\n-- endereço nem o código (DEC-018, DEC-162).\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '10 - Conta - Entrar', 'Mandar o e-mail', 'email_nao_saiu' + ($('Ver a resposta do Resend').isExecuted && $('Ver a resposta do Resend').first().json.status ? ' (HTTP ' + $('Ver a resposta do Resend').first().json.status + ')' : ' (sem resposta)') ] }}"
+        }
+      },
+      "id": "b611714f-a9a3-4d19-91a4-3177317e39ea",
+      "name": "Registrar recusa do e-mail",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        2640,
+        -280
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueRegularOutput"
     }
   ],
   "connections": {
@@ -851,7 +874,7 @@
       "main": [
         [
           {
-            "node": "Responder e-mail recusado",
+            "node": "Registrar recusa do e-mail",
             "type": "main",
             "index": 0
           }
@@ -972,6 +995,17 @@
         [
           {
             "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar recusa do e-mail": {
+      "main": [
+        [
+          {
+            "node": "Responder e-mail recusado",
             "type": "main",
             "index": 0
           }

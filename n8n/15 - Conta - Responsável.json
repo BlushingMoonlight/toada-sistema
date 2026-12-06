@@ -337,7 +337,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// 2xx: saiu. 4xx: o Resend recusou o endereço (não é falha do sistema). O resto (5xx): falha.\nconst s = Number($input.first().json.statusCode) || 0;\nreturn [{ json: { saiu: s >= 200 && s < 300, recusado: s >= 400 && s < 500 } }];\n"
+        "jsCode": "// 2xx: saiu. Qualquer outro código não saiu e vai ao administrador com o código (DEC-018, DEC-162). 4xx: a pessoa\n// vê \"e-mail inválido\" (o Resend recusou o endereço, ou a chave ou o domínio: o código no registro diz qual).\nconst s = Number($input.first().json.statusCode) || 0;\nreturn [{ json: { saiu: s >= 200 && s < 300, recusado: s >= 400 && s < 500, status: s } }];\n"
       },
       "id": "2f6b03bd-fd08-47d4-88ae-54c37c016bd8",
       "name": "Ver a resposta do Resend (convite)",
@@ -474,7 +474,7 @@
         "operation": "executeQuery",
         "query": "-- O convite não saiu: só o tipo, nunca o endereço nem o código (DEC-018).\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
         "options": {
-          "queryReplacement": "={{ [ '15 - Conta - Responsável', 'Mandar o convite', 'email_nao_saiu' ] }}"
+          "queryReplacement": "={{ [ '15 - Conta - Responsável', 'Mandar o convite', 'email_nao_saiu' + ($('Ver a resposta do Resend (convite)').isExecuted && $('Ver a resposta do Resend (convite)').first().json.status ? ' (HTTP ' + $('Ver a resposta do Resend (convite)').first().json.status + ')' : ' (sem resposta)') ] }}"
         }
       },
       "id": "e6583268-c6db-4810-ac4a-5a352b9b4d6a",
@@ -903,7 +903,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// 2xx: saiu. 4xx: o Resend recusou o endereço (não é falha do sistema). O resto (5xx): falha.\nconst s = Number($input.first().json.statusCode) || 0;\nreturn [{ json: { saiu: s >= 200 && s < 300, recusado: s >= 400 && s < 500 } }];\n"
+        "jsCode": "// 2xx: saiu. Qualquer outro código não saiu e vai ao administrador com o código (DEC-018, DEC-162). 4xx: a pessoa\n// vê \"e-mail inválido\" (o Resend recusou o endereço, ou a chave ou o domínio: o código no registro diz qual).\nconst s = Number($input.first().json.statusCode) || 0;\nreturn [{ json: { saiu: s >= 200 && s < 300, recusado: s >= 400 && s < 500, status: s } }];\n"
       },
       "id": "371c6a42-de65-4cde-9ead-74e0348c904a",
       "name": "Ver a resposta do Resend (código)",
@@ -2074,7 +2074,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// 2xx: saiu. 4xx: o Resend recusou o endereço (não é falha do sistema). O resto (5xx): falha.\nconst s = Number($input.first().json.statusCode) || 0;\nreturn [{ json: { saiu: s >= 200 && s < 300, recusado: s >= 400 && s < 500 } }];\n"
+        "jsCode": "// 2xx: saiu. Qualquer outro código não saiu e vai ao administrador com o código (DEC-018, DEC-162). 4xx: a pessoa\n// vê \"e-mail inválido\" (o Resend recusou o endereço, ou a chave ou o domínio: o código no registro diz qual).\nconst s = Number($input.first().json.statusCode) || 0;\nreturn [{ json: { saiu: s >= 200 && s < 300, recusado: s >= 400 && s < 500, status: s } }];\n"
       },
       "id": "e0c58774-5d7d-45af-b7a5-52fb754b1ca7",
       "name": "Ver a resposta do Resend (encerrar)",
@@ -2406,7 +2406,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// 2xx: saiu. 4xx: o Resend recusou o endereço (não é falha do sistema). O resto (5xx): falha.\nconst s = Number($input.first().json.statusCode) || 0;\nreturn [{ json: { saiu: s >= 200 && s < 300, recusado: s >= 400 && s < 500 } }];\n"
+        "jsCode": "// 2xx: saiu. Qualquer outro código não saiu e vai ao administrador com o código (DEC-018, DEC-162). 4xx: a pessoa\n// vê \"e-mail inválido\" (o Resend recusou o endereço, ou a chave ou o domínio: o código no registro diz qual).\nconst s = Number($input.first().json.statusCode) || 0;\nreturn [{ json: { saiu: s >= 200 && s < 300, recusado: s >= 400 && s < 500, status: s } }];\n"
       },
       "id": "3522e4dd-45d2-4d02-aa3e-b96555a4ae99",
       "name": "Ver a resposta do Resend (Desfazer)",
@@ -2500,7 +2500,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// 2xx: saiu. 4xx: o Resend recusou o endereço (não é falha do sistema). O resto (5xx): falha.\nconst s = Number($input.first().json.statusCode) || 0;\nreturn [{ json: { saiu: s >= 200 && s < 300, recusado: s >= 400 && s < 500 } }];\n"
+        "jsCode": "// 2xx: saiu. Qualquer outro código não saiu e vai ao administrador com o código (DEC-018, DEC-162). 4xx: a pessoa\n// vê \"e-mail inválido\" (o Resend recusou o endereço, ou a chave ou o domínio: o código no registro diz qual).\nconst s = Number($input.first().json.statusCode) || 0;\nreturn [{ json: { saiu: s >= 200 && s < 300, recusado: s >= 400 && s < 500, status: s } }];\n"
       },
       "id": "e9d77a42-e999-42bd-88ca-2961e1598b4f",
       "name": "Ver a resposta do Resend (aviso da exclusão)",
@@ -2950,6 +2950,29 @@
         1540,
         2560
       ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O Resend recusou (4xx): pode ser o endereço, a chave ou o domínio. Só o tipo com o código HTTP, nunca o\n-- endereço nem o código (DEC-018, DEC-162).\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '15 - Conta - Responsável', 'Mandar o convite', 'email_nao_saiu' + ($('Ver a resposta do Resend (convite)').isExecuted && $('Ver a resposta do Resend (convite)').first().json.status ? ' (HTTP ' + $('Ver a resposta do Resend (convite)').first().json.status + ')' : ' (sem resposta)') ] }}"
+        }
+      },
+      "id": "582516b3-4ba4-40fc-aa17-5b9a45639d7f",
+      "name": "Registrar recusa do convite",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        2860,
+        -260
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueRegularOutput"
     }
   ],
   "connections": {
@@ -3181,7 +3204,7 @@
       "main": [
         [
           {
-            "node": "Responder convite recusado",
+            "node": "Registrar recusa do convite",
             "type": "main",
             "index": 0
           }
@@ -4553,6 +4576,17 @@
         [
           {
             "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar recusa do convite": {
+      "main": [
+        [
+          {
+            "node": "Responder convite recusado",
             "type": "main",
             "index": 0
           }

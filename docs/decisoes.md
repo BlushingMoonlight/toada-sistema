@@ -3,7 +3,27 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-162**.
+Próximo número livre: **DEC-163**.
+
+## DEC-162 — Todo e-mail que não sai aparece na área do administrador
+
+06/12/2026. O Jean pediu para entrar pelo site depois do Merge do toada#47, e o e-mail de confirmação não chegou. O
+Resend não registrou envio nenhum, e a área do administrador ficou sem falha nenhuma. O pedido saiu do site, o CORS
+passou e o workflow 16 respondeu `{"ok":true}`. Depois, o 16 tratava a recusa do Resend com código 4xx (401 da chave,
+403 ou 422 do remetente ou do domínio) como "não é falha do sistema": voltava o pedido e não avisava ninguém. Isso
+contrariava o próprio fluxo ([acesso.md](fluxo/acesso.md): "a falha vai para o administrador") e a DEC-018.
+
+- **O 16 registra toda falha de envio**, com o código HTTP no tipo (`email_nao_saiu (HTTP 401)`, por exemplo, ou
+  `(sem resposta)`), nunca o endereço nem o código do link. O pedido continua voltando a como estava, e a resposta ao
+  visitante continua a mesma em todos os casos (não diz se o e-mail existe).
+- **O 10 (o código para entrar) e o convite do 15 escondiam o 4xx do mesmo jeito:** a pessoa via "e-mail inválido" e o
+  administrador não via nada, mesmo quando a recusa era da chave ou do domínio. Agora os dois registram a recusa com o
+  código HTTP; a pessoa continua vendo o mesmo. Os 5xx e a falta de resposta também levam o código.
+- **O `conferir_n8n.mjs` cobra o mesmo de todo workflow:** um nó que chama o Resend precisa da saída de erro, e todo
+  caminho em que o e-mail não sai (a saída de erro e o "não" do "O e-mail saiu?", direto ou depois do "Ver a resposta
+  do Resend") chega a um registro para o administrador (`registrar_falha`, `admin_aviso_nao_saiu` ou
+  `admin_aceite_nao_saiu`), sem filtro pelo código HTTP. Os outros workflows que mandam e-mail (02, 14, 75 e 76) já
+  cumpriam.
 
 ## DEC-161 — A primeira semana de treino: o objetivo de corrida e a caminhada de 30 minutos
 
