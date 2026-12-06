@@ -3,7 +3,33 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-158**.
+Próximo número livre: **DEC-159**.
+
+## DEC-158 — As Amostras dos protocolos e as telas de Protocolos no servidor
+
+06/12/2026. O workflow 78 e o `sql/017_amostras` (PR 16 da entrega 1), pelo desenho de
+[administrador.md](fluxo/administrador.md) e de [arquitetura.md](fluxo/arquitetura.md) (DEC-051, DEC-067). O que o
+desenho não dizia e ficou decidido aqui:
+
+- **Quem calcula é a Action, não o n8n.** O motor é o `app/motor.js` do `toada` (o mesmo que o app usa). O
+  `scripts/rodar_cenarios.mjs` roda o motor sobre os cenários de `cenarios/cenarios.json` (as personas inventadas de
+  [cenarios.md](fluxo/cenarios.md), com os testes que o motor já cumpre e o que ainda fica de fora) e confere cada
+  teste. Assim o n8n nunca roda código do repositório.
+- **Antes do Merge:** a Action "Rodar os cenários" roda em todo PR que mexe em `conhecimento/`, em `cenarios/` ou no
+  script, com o motor da `main` do `toada` (ou o do par, com o mesmo nome de branch). Teste que falha deixa a Action
+  vermelha e segura o Merge. Um PR que muda só o `motor.js` do `toada` não roda esta Action; ela pode ser chamada pelo
+  "Run workflow".
+- **No Merge:** a Action "Publicar no banco e no n8n", depois do 04, roda os cenários e manda as amostras ao 78
+  (`POST /amostras`, com o token de publicação e a prova do GitHub, destino `toada-amostras`, como o 04). Cada amostra
+  guarda a versão de cada protocolo publicada naquele Merge, o resultado do motor, se passou e o que falhou. Ficam as
+  dos últimos 30 Merges. A amostra que falhou também é gravada, para o profissional ver.
+- **Teste pendente:** quando o motor e `cenarios.md` divergem e a resposta depende do Jean, o teste fica marcado como
+  pendente da questão (`"pendente": "Q-NNN"`): a falha aparece na amostra e no resumo, mas não segura o Merge. Um teste
+  `[limite]` nunca fica pendente. Hoje, 9 testes da composição da semana de treino estão pendentes da Q-216.
+- **As telas Protocolos e Protocolo** são lidas pelo 78 (`POST /admin/protocolos`), com a sessão do administrador
+  conferida na mesma chamada (`toada.admin_protocolos`). Só mostram: a versão em uso (a mais nova publicada, aprovada
+  ou não), a versão que vale para o motor e a Dani (a aprovada mais nova), quem aprovou e quando, a próxima revisão (um
+  ano depois da aprovação, DEC-058), o histórico de versões e as Amostras do último Merge.
 
 ## DEC-157 — O servidor do resto da área do administrador
 

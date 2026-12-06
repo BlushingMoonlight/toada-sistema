@@ -59,6 +59,13 @@ for (const f of fs.existsSync('n8n') ? fs.readdirSync('n8n').filter(x => x.endsW
     if (!a || !b || !a.includes('const DESTINO = X;') || !b.includes('const DESTINO = X;') || a !== b)
       erro('04 - Sistema - Publicar conhecimento.json', 'o "Conferir origem" precisa ser o do 00, só com o destino toada-publicar-conhecimento');
   }
+  // O 78 (as Amostras, DEC-158) usa a mesma conferência, com o destino toada-amostras.
+  const w78 = ler('78 - Admin - Protocolos.json');
+  if (w00 && w78) {
+    const a = sem(codigo(w00), 'toada-aplicar-sql'), c = sem(codigo(w78), 'toada-amostras');
+    if (!a || !c || !c.includes('const DESTINO = X;') || a !== c)
+      erro('78 - Admin - Protocolos.json', 'o "Conferir origem" precisa ser o do 00, só com o destino toada-amostras');
+  }
 }
 
 const sqls = fs.existsSync('sql') ? fs.readdirSync('sql').filter(x => x.endsWith('.sql')).sort() : [];

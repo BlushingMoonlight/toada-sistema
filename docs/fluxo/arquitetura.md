@@ -115,8 +115,9 @@ flowchart LR
 - **Onde fica:** os arquivos de `conhecimento/` são a fonte; o banco guarda a cópia publicada. Nada se edita no banco
   nem na área do administrador. Aprovar é um PR que muda o `estado` e assina o cabeçalho.
 - **Antes do Merge (DEC-067):** toda mudança de protocolo roda os cenários de `cenarios.md`. A Action "Rodar os
-  cenários" chama o workflow 78, que gera as amostras com a versão nova e diz se cada cenário passou. Cenário que não
-  passa segura o Merge.
+  cenários" roda o motor do app sobre os cenários com a versão nova e diz se cada cenário passou. Cenário que não
+  passa segura o Merge (menos o teste pendente de uma questão do Jean, DEC-158). No Merge, as amostras vão ao workflow
+  78, que as grava.
 - **No Merge:** a Action "Publicar no banco e no n8n" manda os arquivos de `conhecimento/` ao workflow 04 (o que não
   mudou o banco reconhece pelo resumo e não regrava) e, no fim, a lista do que está na pasta: o que saiu fica retirado
   e deixa de valer. Vai com o mesmo token do workflow 00 e a prova do GitHub (OIDC) feita para o 04 (DEC-124). O 04 grava `protocolos`, `trechos_protocolo` (os
@@ -202,7 +203,7 @@ Nome `NN - Área - Nome`, arquivo com o mesmo nome (ver o `CLAUDE.md`).
 | 75 | `75 - Admin - Entrada` | Webhook | Senha, código no e-mail, lembrança do aparelho, sessão e bloqueio do administrador, o primeiro acesso e "Esqueci a senha" ([administrador.md](administrador.md), DEC-146, DEC-147) |
 | 76 | `76 - Admin - Telas e ações` | Webhook | Lê as telas do administrador e faz as ações, com o nível de confirmação e o registro; nunca devolve conteúdo de saúde. **Muda:** a chave Modo profissional, de nível 3, com a conta dos itens com e sem protocolo aprovado (DEC-052); os pedidos de acesso (a contagem no Hoje, a lista AQ, "Aceitar" e "Recusar" com o e-mail, DEC-150). Saiu no PR 14 (os pedidos) e no PR 15 (o resto, DEC-157): `POST /admin/tela` (hoje, pedidos, pessoas, pessoa, custo, custo_pessoas, falhas, falha, seguranca, textos, texto, sistema) e `POST /admin/acao` (aceitar e recusar o pedido, pausar, reativar, mandar os dados, excluir a pedido, resolver e reabrir a falha, o preço e o dólar, o texto novo e publicar, esquecer o aparelho, as chaves), com a sessão conferida pela `admin_porteiro` na mesma chamada ao banco; os Protocolos são do 78 |
 | 77 | `77 - Admin - Custo de IA` | Todo dia, às 4h10 (DEC-157) | Soma os tokens de cada chamada à IA (`uso_ia`, gravada pelo 20, 31, 48, 50, 61, 64, 65 e 66) vezes o preço do modelo (`precos_ia`) |
-| 78 | `78 - Admin - Protocolos` | Webhook (chamado pela Action "Rodar os cenários" e pelo 76) | O estado, as versões, quem aprovou e o histórico dos protocolos; roda os cenários de `cenarios.md` com uma versão e grava as amostras (`amostras_plano`), nunca de pessoas (DEC-067) |
+| 78 | `78 - Admin - Protocolos` | Webhook: `/amostras` (chamado pela Action "Publicar no banco e no n8n" no Merge) e `/admin/protocolos` (as telas do administrador) | Grava as amostras dos cenários de `cenarios.md` que a Action calcula com o motor do app (`amostras_plano`, os últimos 30 Merges), nunca de pessoas; mostra o estado, as versões, quem aprovou, o histórico e as Amostras de cada protocolo (DEC-067, DEC-158) |
 
 ## Tabelas (rascunho)
 

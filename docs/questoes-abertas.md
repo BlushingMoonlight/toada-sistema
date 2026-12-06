@@ -10,7 +10,7 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-216**. (A Q-129 ficou sem uso.)
+Próximo número livre: **Q-217**. (A Q-129 ficou sem uso.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
@@ -19,6 +19,13 @@ Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas qu
 - **Q-215** ([administrador.md](fluxo/administrador.md)): quando o administrador pausa ou reativa a conta de alguém de
   14 a 17, o responsável confirmado também recebe o e-mail? Hoje só o adolescente recebe. Sugestão: sim, o mesmo
   aviso, sem o motivo da pausa.
+- **Q-216** ([cenarios.md](fluxo/cenarios.md)): a primeira semana de treino do motor e a de `cenarios.md` divergem em
+  6 cenários (DEC-158). O motor põe sempre a musculação primeiro, até o teto do nível, e o cardio fica com o resto; e a
+  caminhada tem sempre 30 min. O documento dá mais corrida quando ela é o objetivo (Camila, 12: 1 musculação e 4
+  corridas; o motor dá 3 e 2) e de 14 a 17 (Lucas, 04: 2 e 2; o motor dá 3 e 1), e varia a caminhada (40 min para
+  Carla, Marta e Renato; 20 min e 2 musculações para o Antônio, 13). Qual vale? Sugestão: o documento vale quando a
+  corrida é o objetivo; a caminhada fica em 30 min e o documento passa a dizer isso; o resto vai ao CREF na revisão de
+  `treino/divisoes-por-dias.md`.
 
 As Q-207 a Q-214 viraram as DEC-153 a DEC-155 (06/12/2026). As Q-205 e Q-206 viraram a DEC-148 e a DEC-149 (05/12/2026). As Q-198 a Q-200, a Q-203 e a Q-204 viraram a DEC-145, e as Q-201 e Q-202, a DEC-146 (05/12/2026). As Q-196 e Q-197 viraram a DEC-142, e as Q-189 a Q-195, as DEC-140 e
 DEC-141 (05/12/2026). As da trilha de design viraram decisões: a Q-186, a DEC-112 (substituída

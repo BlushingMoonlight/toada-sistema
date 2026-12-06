@@ -1,0 +1,752 @@
+{
+  "name": "78 - Admin - Protocolos",
+  "active": true,
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Admin - Protocolos\n\nDuas rotas (administrador.md, arquitetura.md; DEC-067, DEC-158). A regra fica no banco (sql/017).\n\n1. **POST /amostras**, só da Action \"Publicar no banco e no n8n\" na **main**: o `scripts/rodar_cenarios.mjs` roda o motor do app sobre os cenários de personas inventadas de `cenarios.md` e manda o resultado de cada um; o banco grava pela **toada.gravar_amostras** (ficam as dos últimos 30 Merges). A mesma conferência do 04: o token de publicação (credencial **Token do deploy (GitHub)**) e a prova do GitHub (OIDC) com o destino `toada-amostras`. Pedido recusado não grava nada e vira falha na área do administrador. Nunca há pessoa real aqui.\n2. **POST /admin/protocolos** { tela: protocolos | protocolo, id }: as telas Protocolos e Protocolo, pela **toada.admin_protocolos**, só com a sessão do administrador (cabeçalho Authorization), conferida pela **toada.admin_porteiro** na mesma chamada ao banco. Só mostra: aprovar é um PR no GitHub (DEC-051).\n\nNenhuma execução fica guardada. Deixe sempre **ativo**.",
+        "height": 420,
+        "width": 560
+      },
+      "id": "eba5be59-417e-41c4-8efd-11afa8ef6585",
+      "name": "Leia-me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -460
+      ]
+    },
+    {
+      "id": "f4fd9436-76cc-4900-8cea-d32c3f477007",
+      "name": "Receber do GitHub",
+      "webhookId": "dbe47d6f-a860-4c58-84c5-701576c4407d",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "amostras",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "9eqJDdCyMkejzmYN",
+          "name": "Token do deploy (GitHub)"
+        }
+      }
+    },
+    {
+      "id": "872f25ff-3605-4dab-91fc-980f3e576b25",
+      "name": "Buscar chaves do GitHub",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "url": "https://token.actions.githubusercontent.com/.well-known/jwks",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "d27d4477-18bc-46b2-9be0-5bd61b670edf",
+      "name": "Conferir origem",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "jsCode": "// Só a Action \"Publicar no banco e no n8n\" (publicar.yml) rodando na main do toada-sistema grava as Amostras (DEC-067,\n// DEC-158). A mesma conferência do 00 e do 04 (DEC-106, DEC-108), com outro destino na prova.\n// A prova é o token OIDC que o próprio GitHub assina para a Action (cabeçalho X-GitHub-OIDC, pedido pelo\n// scripts/n8n_00.mjs com \"permissions: id-token: write\"). As chaves públicas do GitHub vêm do nó anterior: nada aqui é\n// segredo. A assinatura (RS256) é conferida pelo módulo crypto do Node (crypto.verify), sem biblioteca de fora. No n8n\n// 2.40.5, o Code node (task runner) não tem o globalThis.crypto e só libera o require('crypto') com a variável\n// NODE_FUNCTION_ALLOW_BUILTIN=crypto no serviço do n8n (DEC-108). Se nenhum dos dois existir: não trava a publicação;\n// vale só o token de publicação, e a falha \"prova_nao_conferida:sem_webcrypto\" fica aberta para o administrador.\n// O token de publicação (X-Deploy-Token) já foi conferido pelo próprio Webhook (credencial \"Token do deploy (GitHub)\").\nconst REPO = 'blushingmoonlight/toada-sistema';\nconst PUBLICAR = REPO + '/.github/workflows/publicar.yml@refs/heads/main';\nconst DESTINO = 'toada-amostras';\nconst EMISSOR = 'https://token.actions.githubusercontent.com';\nconst h = $('Receber do GitHub').first().json.headers || {};\nconst jwt = String(h['x-github-oidc'] || '').trim();\nconst b64 = s => Buffer.from(String(s).replace(/-/g, '+').replace(/_/g, '/'), 'base64');\nlet cripto = null;\ntry { cripto = require('crypto'); } catch (e) { cripto = null; }\nconst subtle = (globalThis.crypto && globalThis.crypto.subtle && typeof globalThis.crypto.subtle.verify === 'function') ? globalThis.crypto.subtle : null;\nconst temNode = !!(cripto && typeof cripto.verify === 'function' && typeof cripto.createPublicKey === 'function');\n\n// Confere a assinatura RS256 com a chave pública (JWK) do GitHub: pelo crypto do Node, ou pelo Web Crypto.\nasync function assinaturaConfere(k, dados, assinatura) {\n  const jwk = { kty: 'RSA', n: k.n, e: k.e };\n  if (temNode) return cripto.verify('RSA-SHA256', dados, cripto.createPublicKey({ key: jwk, format: 'jwk' }), assinatura);\n  const RSA = { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' };\n  const chave = await subtle.importKey('jwk', { ...jwk, alg: 'RS256', ext: true }, RSA, false, ['verify']);\n  return subtle.verify(RSA, chave, assinatura, dados);\n}\n\nasync function conferir() {\n  const partes = jwt.split('.');\n  if (partes.length !== 3 || partes.some(p => !/^[A-Za-z0-9_-]+$/.test(p))) return 'veio sem a prova do GitHub (X-GitHub-OIDC)';\n  let cab, cl;\n  try { cab = JSON.parse(b64(partes[0]).toString('utf8')); cl = JSON.parse(b64(partes[1]).toString('utf8')); }\n  catch (e) { return 'prova do GitHub ilegível'; }\n  if (!cab || cab.alg !== 'RS256') return 'prova com assinatura de tipo inesperado';\n  const jwks = $input.first().json || {};\n  const chaves = Array.isArray(jwks.keys) ? jwks.keys : [];\n  if (!chaves.length) return 'não deu para buscar as chaves públicas do GitHub';\n  const k = chaves.find(x => x && x.kty === 'RSA' && x.kid === cab.kid && x.n && x.e);\n  if (!k) return 'prova assinada com uma chave que o GitHub não publica';\n  let confere;\n  try { confere = await assinaturaConfere(k, Buffer.from(partes[0] + '.' + partes[1]), b64(partes[2])); }\n  catch (e) { return 'chave pública do GitHub ilegível'; }\n  if (!confere) return 'assinatura da prova não confere';\n  const agora = Math.floor(Date.now() / 1000);\n  if (cl.iss !== EMISSOR) return 'prova de outro emissor';\n  if (!(Array.isArray(cl.aud) ? cl.aud : [cl.aud]).includes(DESTINO)) return 'prova feita para outro destino';\n  if (!(Number(cl.exp) > agora - 60) || Number(cl.nbf || 0) > agora + 60) return 'prova vencida';\n  if (String(cl.repository || '').toLowerCase() !== REPO) return 'pedido de outro repositório';\n  if (cl.ref !== 'refs/heads/main') return 'pedido fora da main';\n  if (String(cl.workflow_ref || '').toLowerCase() !== PUBLICAR) return 'pedido de outra Action';\n  return '';\n}\n\nif (!temNode && !subtle) return [{ json: { ok: true, motivo: '', sem_webcrypto: true } }];\nlet motivo;\ntry { motivo = await conferir(); } catch (e) { motivo = 'erro ao conferir a prova do GitHub'; }\nreturn [{ json: { ok: motivo === '', motivo, sem_webcrypto: false } }];\n"
+      }
+    },
+    {
+      "id": "9ebffc07-5960-44ca-8b0f-00a0ed3c9a7d",
+      "name": "Veio da main?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        200
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1f4572ec-6085-5952-beed-f0d235cea0fa",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7343d851-d339-457e-8ed8-f106d5b1780a",
+      "name": "Sem Web Crypto?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        460
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "392fca33-32a9-5061-a367-e85278ae8341",
+              "leftValue": "={{ $json.sem_webcrypto }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "571f62b6-de4f-4be1-8999-1ccab1d9cc0b",
+      "name": "Registrar aviso (sem Web Crypto)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueRegularOutput",
+      "position": [
+        880,
+        460
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- A prova do GitHub não foi conferida (o n8n sem o crypto do Node e sem Web Crypto, DEC-108): as Amostras entram só com o token. Fica como falha aberta para o administrador.\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '78 - Admin - Protocolos', 'Conferir origem', 'prova_nao_conferida:sem_webcrypto' ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "ecba094a-2ec4-471c-8310-b3306144299c",
+      "name": "Registrar recusa",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueRegularOutput",
+      "position": [
+        880,
+        60
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Pedido recusado: nada é gravado. Só o motivo, nunca o token nem o pedido (DEC-018).\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '78 - Admin - Protocolos', 'Conferir origem', 'pedido_recusado:' + $('Conferir origem').first().json.motivo ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "4b39822f-aa39-419f-a017-85b658ee8f03",
+      "name": "Responder recusado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        60
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, erro: 'Pedido recusado: ' + $('Conferir origem').first().json.motivo + '. Nada foi gravado.' }) }}",
+        "options": {
+          "responseCode": 403
+        }
+      }
+    },
+    {
+      "id": "520e1d73-0d9c-4979-a1b5-90c2f40edfbb",
+      "name": "Conferir pedido",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        220
+      ],
+      "parameters": {
+        "jsCode": "// Confere o pedido antes de tocar no banco (scripts/rodar_cenarios.mjs --publicar):\n//   { versao (o commit da main, 40 letras), amostras: [{ cenario, titulo, protocolos, resultado, passou, falhas, fora }] }.\n// O banco confere de novo cada campo (toada.gravar_amostras e os CHECK da tabela). Só cenários de personas\n// inventadas (DEC-067): não há dado de pessoa aqui.\nconst b = $('Receber do GitHub').first().json.body || {};\nconst versao = String(b.versao || '');\nconst a = Array.isArray(b.amostras) ? b.amostras : null;\nlet erro = '';\nif (!/^[0-9a-f]{40}$/.test(versao)) erro = 'versão inválida';\nelse if (!a || !a.length) erro = 'sem amostras';\nelse if (a.length > 200) erro = 'amostras demais';\nelse if (a.some(x => !x || typeof x !== 'object' || !/^[0-9]{2}$/.test(String(x.cenario || '')) || typeof x.passou !== 'boolean' || !x.resultado || typeof x.resultado !== 'object')) erro = 'amostra inválida';\nelse if (JSON.stringify(b).length > 3000000) erro = 'pedido grande demais';\nreturn [{ json: { ok: erro === '', erro, pedido: erro ? '{}' : JSON.stringify({ versao, amostras: a }) } }];\n"
+      }
+    },
+    {
+      "id": "092dda10-10c4-494a-aab2-8e49a2406ad4",
+      "name": "Pedido certo?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        220
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "04936016-cd41-51b9-bd80-d71a569db34d",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "083d3a49-f047-42d8-86dc-a5fbd79e9177",
+      "name": "Responder pedido inválido",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1320,
+        360
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, erro: 'Pedido inválido: ' + $('Conferir pedido').first().json.erro + '. Nada foi gravado.' }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    },
+    {
+      "id": "8cc84060-3f17-4c5c-83c0-ff37e9de138d",
+      "name": "Gravar no banco",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1320,
+        200
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Grava as amostras do Merge pela toada.gravar_amostras (DEC-158): tudo ou nada.\nSELECT toada.gravar_amostras($1::jsonb) AS resultado;",
+        "options": {
+          "queryReplacement": "={{ [ $('Conferir pedido').first().json.pedido ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "4154be7c-05f1-4680-bc59-3751b086c85b",
+      "name": "Montar o erro",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        380
+      ],
+      "parameters": {
+        "jsCode": "// Monta a mensagem de erro de verdade (DEC-107): a mensagem do nó, a descrição, o código do Postgres; ou o objeto em\n// JSON. Sem o texto do SQL (\"Failed query: ...\") e até 1000 letras. O 78 só recebe os cenários de personas inventadas: não há dado de pessoa.\nconst j = $input.first().json || {};\nconst e = j.error;\nconst partes = [];\nconst add = s => { s = String(s || '').replace(/\\s+/g, ' ').trim(); if (s && !partes.includes(s)) partes.push(s); };\nif (typeof e === 'string') add(e);\nadd(j.message);\nif (e && typeof e === 'object') {\n  add(e.message);\n  if (e.description && !String(e.description).startsWith('Failed query')) add(e.description);\n  const codigo = e.code || (e.cause && e.cause.code) || (e.context && e.context.code);\n  if (codigo) add('código ' + codigo);\n}\nlet texto = partes.join(' — ');\nif (!texto) { try { texto = JSON.stringify(e === undefined ? j : e); } catch (x) { texto = 'erro desconhecido'; } }\nreturn [{ json: { texto: String(texto).slice(0, 1000) } }];\n"
+      }
+    },
+    {
+      "id": "5ebfd204-53e9-4577-b0e5-b4f26a21118c",
+      "name": "Responder ok",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        120
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify(Object.assign({}, $json.resultado, { ok: $json.resultado && $json.resultado.ok === true })) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "03444fad-8a75-4345-acde-e2d06125161b",
+      "name": "Responder erro",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1760,
+        380
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, erro: $json.texto }) }}",
+        "options": {
+          "responseCode": 500
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "admin/protocolos",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      },
+      "id": "8710e309-1d0a-4aba-b029-358ef26f1266",
+      "name": "Receber (tela)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        900
+      ],
+      "webhookId": "0acbd7e0-3fc2-4649-929a-48a39c50dc0f"
+    },
+    {
+      "parameters": {
+        "jsCode": "const w = $('Receber (tela)').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body || {};\nconst tela = ['protocolos', 'protocolo'].includes(b.tela) ? b.tela : '';\nconst id = typeof b.id === 'string' && /^[a-z]+\\.[a-z0-9-]+$/.test(b.id) ? b.id : '';\nconst ok = tela === 'protocolos' || (tela === 'protocolo' && id !== '');\nreturn [{ json: { ok, token, tela, param: JSON.stringify(id ? { id } : {}) } }];"
+      },
+      "id": "af663ef0-54be-483d-93f3-46c44e189b0a",
+      "name": "Ler o pedido (tela)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        900
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "83c8f8c4-0644-420b-b40a-faee5e6b5c40",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "aa867369-0f08-4ea6-9902-f88d70ab4029",
+      "name": "Pedido certo? (tela)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        900
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- A sessão e a tela na mesma chamada: sem sessão, nada é lido.\nSELECT CASE WHEN (toada.admin_porteiro($1)->>'ok')::boolean\n            THEN toada.admin_protocolos($2, $3::jsonb)\n            ELSE '{\"ok\":false,\"motivo\":\"sem_sessao\"}'::jsonb END AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.token, $json.tela, $json.param ] }}"
+        }
+      },
+      "id": "ba9f553f-1160-47cf-8176-a353e047adef",
+      "name": "Ler a tela",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        660,
+        900
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "ff817719-3744-4963-92f6-18937e1e9e43",
+              "leftValue": "={{ $json.r.ok === true || $json.r.motivo !== 'sem_sessao' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "9789e670-d76e-42cb-977f-63488f790591",
+      "name": "Com sessão? (tela)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        900
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.r) }}",
+        "options": {}
+      },
+      "id": "2b6c2a15-36cf-4016-a7ad-bbf2f5d7be03",
+      "name": "Responder a tela",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        820
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'pedido_invalido' }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "438f4584-48e2-4a38-ac09-21333e9e3508",
+      "name": "Responder pedido inválido (tela)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        1100
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'sem_sessao' }) }}",
+        "options": {
+          "responseCode": 401
+        }
+      },
+      "id": "df98d524-1072-401a-8ce9-2fd5c36a2b8c",
+      "name": "Responder sem sessão",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        980
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'erro' }) }}",
+        "options": {
+          "responseCode": 500
+        }
+      },
+      "id": "bc24f2f0-14e8-4a20-8735-902ffbba7f5a",
+      "name": "Responder erro do servidor",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        1140
+      ]
+    }
+  ],
+  "connections": {
+    "Receber do GitHub": {
+      "main": [
+        [
+          {
+            "node": "Buscar chaves do GitHub",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar chaves do GitHub": {
+      "main": [
+        [
+          {
+            "node": "Conferir origem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir origem": {
+      "main": [
+        [
+          {
+            "node": "Veio da main?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Sem Web Crypto?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sem Web Crypto?": {
+      "main": [
+        [
+          {
+            "node": "Registrar aviso (sem Web Crypto)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Veio da main?": {
+      "main": [
+        [
+          {
+            "node": "Conferir pedido",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar recusa",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar recusa": {
+      "main": [
+        [
+          {
+            "node": "Responder recusado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir pedido": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo?": {
+      "main": [
+        [
+          {
+            "node": "Gravar no banco",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gravar no banco": {
+      "main": [
+        [
+          {
+            "node": "Responder ok",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Montar o erro",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar o erro": {
+      "main": [
+        [
+          {
+            "node": "Responder erro",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber (tela)": {
+      "main": [
+        [
+          {
+            "node": "Ler o pedido (tela)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o pedido (tela)": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (tela)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (tela)": {
+      "main": [
+        [
+          {
+            "node": "Ler a tela",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido (tela)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler a tela": {
+      "main": [
+        [
+          {
+            "node": "Com sessão? (tela)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Com sessão? (tela)": {
+      "main": [
+        [
+          {
+            "node": "Responder a tela",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false,
+    "timezone": "America/Sao_Paulo",
+    "availableInMCP": false,
+    "errorWorkflow": "nome:01 - Sistema - Falhas"
+  }
+}
