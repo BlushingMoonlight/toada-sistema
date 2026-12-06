@@ -80,7 +80,7 @@ sem número de quilos (DEC-011, [regulacao.md](../pesquisa/regulacao.md)).
 | Caminho | Toques | Como |
 | --- | --- | --- |
 | Do Início ao pedido enviado | 4 | "Pedir para entrar"; o e-mail; "Tenho 14 anos ou mais"; "Pedir para entrar" |
-| Do Início ao pedido confirmado | 6 | os 4 acima; "Confirmar o pedido" no e-mail; "Confirmar o pedido" na página (jornada 11 de [jornadas.md](jornadas.md)) |
+| Do Início ao pedido confirmado | 6 | os 4 acima; o link no e-mail; "Confirmar o pedido" na página (jornada 11 de [jornadas.md](jornadas.md)) |
 | De um guia ao pedido enviado | 4 | "Pedir para entrar" no fim do guia e os 3 do pedido |
 | Do Início a um guia | 2 | "Guias" no rodapé; o guia |
 | Do Início a uma resposta frequente | 1 | abrir a pergunta |
@@ -92,7 +92,7 @@ sem número de quilos (DEC-011, [regulacao.md](../pesquisa/regulacao.md)).
 | --- | --- | --- | --- | --- |
 | SI2 Pedir para entrar | O e-mail, a caixa, o aviso do e-mail e "Pedir para entrar" | "Pedir para entrar" desligado até o e-mail e a caixa | E-mail inválido; sem a caixa: "O Toada é a partir de 14 anos." (nada é mandado); limite da rede (DEC-129) (a resposta sai antes do e-mail: se ele não sai, a falha vai ao administrador e a pessoa usa "Mandar de novo" em SI3) | O mesmo pedido; a frase do modo de 14 a 17 junto da caixa |
 | SI3 Pedido enviado | "Mandamos um e-mail para confirmar o pedido.", com o e-mail escrito | — | "Mandar de novo" no limite (até 5 por hora) | — |
-| SI4 Confirmar o pedido | O e-mail escrito (o servidor devolve só o e-mail escondido) e "Confirmar o pedido" | Sem código no endereço: "Este link não está completo. Peça para entrar de novo." | Link vencido (24 horas): "Este link venceu. Peça para entrar de novo." | — |
+| SI4 Confirmar o pedido | "Falta só um toque: confirme o seu pedido" (DEC-171), o e-mail escrito (o servidor devolve só o e-mail escondido), o porquê em uma frase e "Confirmar o pedido" | Sem código no endereço: "Este link não está completo. Peça para entrar de novo." | Link vencido (24 horas): "Este link venceu. Peça para entrar de novo." | — |
 | SI5 Pedido confirmado | "Pedido confirmado. Você recebe um e-mail quando ele for aceito." Sem prazo (DEC-155) | — | — | — |
 | SI6 Guias | A lista dos guias publicados | "Os guias chegam em breve." (sem guia publicado) | — | — |
 
@@ -137,7 +137,8 @@ No `toada`, em `prototipo/site/` (com `noindex`), com as capturas em [telas.md](
 3. Os guias (SI7), um PR por guia; os guias 5, 6 e 9 depois da leitura jurídica do Jean (DEC-036).
 4. **Feito (06/12/2026):** a Política de Privacidade com o pedido de acesso e o tempo de uso
    ([politica.md](../juridico/politica.md)), aprovada pelo Jean com a base legal do tempo de uso e o contato de
-   privacidade ajustados (DEC-152, DEC-159), na página `privacidade/` (versão 2026-12-v1).
+   privacidade ajustados (DEC-152, DEC-159), na página `privacidade/`; a versão 2026-12-v2 trouxe a seção da Dani,
+   uma IA da OpenAI (DEC-167, DEC-168).
 
 ## Questões abertas para o Jean
 

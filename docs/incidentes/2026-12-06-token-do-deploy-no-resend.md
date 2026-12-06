@@ -33,8 +33,7 @@ Sem dado de usuário: nenhum e-mail, código ou conteúdo de pessoa aparece aqui
   nenhuma conta do Resend, então provavelmente também não aparece no painel dele. **A contagem exata não se
   recupera:** Falhas mostra só uma parte, desde a tarde de 06/12.
 - **O que o token abre:** sozinho, nada. O workflow 00 (aplicar SQL), o 04 (publicar conhecimento) e o 78 (Amostras)
-  pedem o token **e** a prova do GitHub (OIDC) da Action na `main` (DEC-106, DEC-108, DEC-124). Mesmo assim, ele é
-  tratado como exposto e trocado.
+  pedem o token **e** a prova do GitHub (OIDC) da Action na `main` (DEC-106, DEC-108, DEC-124).
 
 ## O que foi feito
 
@@ -49,7 +48,11 @@ Sem dado de usuário: nenhum e-mail, código ou conteúdo de pessoa aparece aqui
    A regra pega o 16 de antes, sem o id, e também o caso do token ligado ao nó do Resend.
 3. A publicação compara a credencial pelo nome e pelo id, e por isso republica o nó que ficou com o id errado.
 4. A chave do Resend foi trocada pelo Jean em 06/12 (antes das 14h27).
-5. O `DEPLOY_TOKEN` é trocado pelo Jean depois do Merge (o passo está na DEC-163).
+5. O `DEPLOY_TOKEN` **não foi trocado**: o Jean aceitou o risco em 06/12/2026 (DEC-163). O token foi só para
+   `api.resend.com`, por HTTPS; o Resend o recusou; e, sozinho, ele não abre nada (o 00, o 04 e o 78 também exigem a
+   prova do GitHub). Se ele aparecer em outro lugar, é trocado.
+6. Depois do Merge do toada-sistema#144 e da publicação, o pedido de acesso foi testado de ponta a ponta pelo Jean
+   (06/12, à noite): o e-mail saiu, e a falha antiga do 16 (HTTP 401, 14h22 e 14h27) foi marcada como resolvida.
 
 ## O que conferir de novo
 

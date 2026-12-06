@@ -13,7 +13,7 @@ Consultado em 19/11/2026.
 - Notificação: Web Push no iPhone/iPad só funciona com o app na Tela de Início (iOS 16.4+). Como reserva: e-mail e Telegram (grátis). WhatsApp oficial custa por mensagem fora da janela.
 - Código de barras: o Safari não tem `BarcodeDetector` ativado. Recomendo o polyfill **`barcode-detector`** (ZXing em WebAssembly, MIT, atualizado em 15/11/2026).
 - Foto do prato: erro típico de **30–50%** nas calorias, só com a foto. Melhora muito quando o peso ou a porção é confirmado.
-- IA pela OpenAI (DEC-016): texto com o **`gpt-5.6-luna`** (o que a RXSync usa) e foto com o modelo que vencer o teste de 50 fotos (`gpt-5.4-mini` contra o `gpt-5.6-luna`). Custo por foto: de **US$ 0,001 a US$ 0,005**. Por usuário/mês: de **US$ 0,35 a US$ 1,74**, conforme o preço do Luna, que diverge entre as fontes. Isso dá de 10% a 48% da mensalidade de R$ 19,90, mais a tarifa do Asaas por cobrança (seção 8).
+- IA pela OpenAI (DEC-016; os modelos de agora estão na DEC-165, que substitui os desta linha): texto com o **`gpt-5.6-luna`** (o que a RXSync usa) e foto com o modelo que vencer o teste de 50 fotos (`gpt-5.4-mini` contra o `gpt-5.6-luna`). Custo por foto: de **US$ 0,001 a US$ 0,005**. Por usuário/mês: de **US$ 0,35 a US$ 1,74**, conforme o preço do Luna, que diverge entre as fontes. Isso dá de 10% a 48% da mensalidade de R$ 19,90, mais a tarifa do Asaas por cobrança (seção 8).
 - Relógios: só a Polar e a Zepp (DEC-075); a Strava, o Atalho do iPhone e o Apple Saúde saíram (DEC-076, DEC-077). Ver [integracoes-relogios.md](integracoes-relogios.md).
 
 > **Limite desta pesquisa.** Nesta sessão, o acesso direto a vários sites oficiais ficou bloqueado pela rede (webkit.org, docs.github.com, docs.n8n.io, strava.com, ai.google.dev, developers.openai.com, openfoodfacts.org). Usei buscas na web, que leem trechos dessas páginas. A cota de buscas acabou antes do fim. Onde não confirmei, escrevi **"não confirmado"**. Onde uso conhecimento anterior sem conferir hoje, escrevi **"conhecimento prévio, não reconferido"**.
@@ -252,7 +252,7 @@ Fonte: [registro npm](https://www.npmjs.com/) (metadados de cada pacote).
 ### Custo por foto: OpenAI (DEC-016, refeito em 19/11/2026)
 
 Os preços e os modelos foram conferidos de novo em 06/12/2026, com o `gpt-6-luna` e os modelos que vão desligar, em
-[ia-servidor.md](ia-servidor.md), seção 1 (Q-217).
+[ia-servidor.md](ia-servidor.md), seção 1. Os modelos escolhidos estão na DEC-165.
 
 **A referência firme:** a RXSync, que também usa a OpenAI, usa o **`gpt-5.6-luna`** nas conversas e o **`gpt-4o-mini`**
 para ler fotos e PDFs (`rxsync-sistema`, workflow 10 e `docs/mapa/atendimento.md`, consultados em 19/11/2026).

@@ -33,13 +33,14 @@ aceitar e a pessoa aceita entrar ([acesso.md](acesso.md)).
 | 7 | Hoje (H), já aberto pela Tela de Início | "Posso te lembrar do treino amanhã às 18h?" → "Sim" (é o consentimento dos avisos) → a permissão do iPhone → "Permitir" | 2 |
 | 8 | Treino | O primeiro treino (jornada 5) | ver jornada 5 |
 
-**O começo da Ana, passo a passo (27 toques, DEC-061):**
+**O começo da Ana, passo a passo (29 toques, DEC-061 e o passo 3b da DEC-167):**
 
 | Passo | O que ela faz | Toques |
 | --- | --- | --- |
 | 1. Abertura | "Começar" | 1 |
 | 2. Nascimento | Escreve a data, "Continuar" | 2 |
 | 3. Consentimento | Marca a caixa, "Continuar" | 2 |
+| 3b. A IA fora do Brasil (DEC-167) | Marca a caixa, "Continuar" | 2 |
 | 4. Nome | Escreve "Ana", "Continuar" | 2 |
 | 5. Objetivo | "Perder gordura" | 1 |
 | 6. Modalidades | Marca musculação e corrida, "Continuar" | 3 |
@@ -256,16 +257,16 @@ conta dele fica no modo adolescente, vinculada à mãe ([entrada.md](entrada.md)
 
 | # | Quem | Onde | O que acontece | Toques |
 | --- | --- | --- | --- | --- |
-| 1 | Lucas | Entrada | O começo inteiro (DEC-061), com as diferenças da idade: sem "perder gordura" (e, por isso, sem o passo antes do déficit), meta de energia sem déficit, modelo de treino para adolescentes. Marca musculação e corrida: a experiência das duas e a maior corrida recente (+2) e onde treina (+1) | 25 |
+| 1 | Lucas | Entrada | O começo inteiro (DEC-061), com as diferenças da idade: sem "perder gordura" (e, por isso, sem o passo antes do déficit), meta de energia sem déficit, modelo de treino para adolescentes. Marca musculação e corrida: a experiência das duas e a maior corrida recente (+2) e onde treina (+1); no passo 3b, marca a IA fora do Brasil (+2, DEC-167) | 27 |
 | 2 | Lucas | Entrada, passo 17 | O e-mail da mãe, com o motivo (a lei pede o vínculo); "Mandar convite" | 2 |
 | 3 | Lucas | Hoje (H) | Modo "aguardando o responsável": vê as metas e a semana de treino calculadas no aparelho e registra água e treino ali; a conversa, as fotos e os avisos ficam fechados, com o porquê. O Hoje não mostra calorias: só proteína, refeições feitas e água (DEC-063) | 0 |
 | 4 | Mãe | E-mail | O convite: quem pediu, o que é o Toada, o que ela vai ver e controlar e o que não vai ver | 1 (abrir) |
 | 5 | Mãe | Área do responsável (R) | Digita o código que chegou no e-mail | 1 |
-| 6 | Mãe | R | Confere a configuração (já no nível mais protetivo) e os consentimentos; marca a autorização e toca "Confirmar o vínculo" (DEC-091) | 2 |
-| 7 | Lucas | Hoje (H) | Tudo abre. Os registros do aparelho sobem, e a IA se apresenta pelo nome (DEC-008) e propõe ajustes à primeira semana | 0 |
+| 6 | Mãe | R | Confere a configuração (já no nível mais protetivo) e os consentimentos; marca a autorização dos dados de saúde e a da IA fora do Brasil e toca "Confirmar o vínculo" (DEC-091, DEC-167) | 3 |
+| 7 | Lucas | Hoje (H) | Tudo abre. Os registros do aparelho sobem, e, com a IA fora do Brasil autorizada pelos dois, a IA se apresenta pelo nome (DEC-008) e propõe ajustes à primeira semana | 0 |
 
-**Total: 28 toques do Lucas (antes, 25), 4 da mãe** (antes, 3: a marca da autorização é um toque, DEC-091). O começo de 14 a 17 vai de 24 a 28 toques, conforme as
-modalidades (DEC-061).
+**Total: 30 toques do Lucas (antes, 28), 5 da mãe** (antes, 4: a marca da IA fora do Brasil é mais um toque, DEC-167). O começo de 14 a 17 vai de 26 a 30 toques, conforme as
+modalidades (DEC-061), já com o passo 3b.
 
 **O que muda no dia a dia do Lucas:** no máximo 1 aviso por dia, nunca à noite; nada sobre peso ou corpo nas
 mensagens; a evolução mostra primeiro a constância, a força e a corrida; nunca há déficit nem peso-alvo. Desde a frente
@@ -306,9 +307,9 @@ profissional (20/11/2026):
 | --- | --- | --- | --- |
 | 1 | Site | Lê o que o Toada é e toca em "Pedir para entrar" | 1 |
 | 2 | Pedido | Escreve o e-mail, marca "Tenho 14 anos ou mais" e toca em "Pedir para entrar" | 3 |
-| 3 | Pedido | "Mandamos um e-mail para confirmar o pedido." | 0 |
-| 4 | E-mail | "Confirmar o pedido" (abre a página de confirmação do site) | 1 |
-| 5 | Site | A página de confirmação, com o e-mail escrito: "Confirmar o pedido" | 1 |
+| 3 | Pedido | "Mandamos um e-mail para confirmar o pedido.", com os toques que faltam: o link do e-mail e, na página, "Confirmar o pedido" (DEC-171) | 0 |
+| 4 | E-mail | O link, com o aviso de que falta um toque na página (abre a página de confirmação do site; DEC-171) | 1 |
+| 5 | Site | A página de confirmação, com "Falta só um toque: confirme o seu pedido" e o e-mail escrito: "Confirmar o pedido" | 1 |
 | 6 | Site | "Pedido confirmado. Você recebe um e-mail quando ele for aceito." | 0 |
 
 **Total: 6 toques.**
