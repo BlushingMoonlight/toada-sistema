@@ -23,7 +23,8 @@ não é pedido. Os dados de saúde seguem as regras da LGPD (DEC-065, DEC-167). 
 06/12/2026. Responde a Q-219. A seção 3.3(c) do contrato da API da OpenAI pede o consentimento do responsável quando
 quem conversa com a IA é menor de idade. A confirmação do vínculo (R1) diz que a Dani é **uma IA da OpenAI, fora do
 Brasil**, e a Política de Privacidade traz a mesma frase. Como o texto da autorização mudou, a versão gravada passa a
-`responsavel-v2-rascunho`. Decisão do Jean.
+`responsavel-v2-rascunho`. Quando a caixa própria da IA fora do Brasil entrar na confirmação (DEC-167, antes do PR
+19), o texto da autorização de saúde muda de novo, sem a Dani, e a versão sobe outra vez. Decisão do Jean.
 
 ## DEC-167 — A transferência à OpenAI pelo consentimento do art. 33, VIII, numa tela própria
 
@@ -37,8 +38,10 @@ dos outros:
 - **Sem a autorização, o Toada segue sem a Dani:** metas, treino e registros funcionam (são calculados no aparelho e no
   servidor do Toada); a conversa, a foto do prato, a leitura de exames e de bioimpedância e o que passa pela IA ficam
   fechados. A pessoa dá depois em Você › Privacidade e dados, e retira ali mesmo.
-- **De 14 a 17:** quem autoriza é o responsável, na confirmação do vínculo (R1), numa caixa própria, separada da
-  autorização dos dados de saúde (DEC-168). O adolescente vê o passo 3b com o texto da idade.
+- **De 14 a 17:** a Dani só abre com as duas autorizações: a do adolescente, no passo 3b (com o texto da idade), e a
+  do responsável (art. 14, § 1º), na confirmação do vínculo (R1), numa caixa própria, separada da autorização dos
+  dados de saúde. A caixa do responsável não estava na sugestão da Q-156: é o desdobramento dela para quem tem de 14 a
+  17 anos.
 - **Nada vai à OpenAI sem ela.** A tela entra no código antes do primeiro PR que manda algo à OpenAI (o PR 19).
 - **Em paralelo, o aditivo:** o Jean pede à OpenAI o aditivo com as cláusulas-padrão da ANPD, sem alteração. Se ele
   vier, a base pode passar a ser as cláusulas (art. 33, II, b), numa DEC nova. A região da Europa (art. 33, I) fica
@@ -2445,7 +2448,8 @@ social de mesmo nome que existia na época (`docs/pesquisa/nome-app.md`, anexo).
 
 ## DEC-016 — IA pela OpenAI, como na RXSync
 
-Completada pela DEC-165 (os modelos) e pela DEC-167 (a transferência internacional).
+Substituída em parte pela DEC-165 (os modelos e o teste das 50 fotos) e completada pela DEC-167 (a transferência
+internacional).
 
 19/11/2026. Responde a Q-055. A IA do Toada (conversa, foto do prato, resumo da semana e avisos) usa a **OpenAI**,
 como a RXSync. A escolha de modelo, a conta de custo e o teste com 50 fotos de comida brasileira entre dois modelos dela

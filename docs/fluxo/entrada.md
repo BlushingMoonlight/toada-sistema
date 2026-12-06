@@ -81,7 +81,7 @@ fechar o app antes do passo 16, nada foi enviado.
 **O passo 3b (DEC-167)** fica logo depois do 3 porque, depois do passo 16, a IA já ajusta a primeira semana: sem a
 autorização, esse ajuste não acontece e a semana fica no modelo pronto. "Agora não" segue o começo sem a Dani; metas,
 treino e registros funcionam igual. A caixa fica gravada no aparelho com as outras respostas e sobe com a conta (de 14
-a 17, quem autoriza é o responsável, na confirmação do vínculo, e a do adolescente não vale sozinha).
+a 17, a Dani só abre com as duas: a do adolescente e a do responsável, na confirmação do vínculo).
 
 **Os outros consentimentos são pedidos antes do uso**, cada um com a sua caixa desmarcada (ver a tabela "Antes do uso"):
 mandar fotos à IA, receber avisos, conectar um relógio. Recusar um deles não impede o resto do app.
@@ -97,14 +97,14 @@ mandar fotos à IA, receber avisos, conectar um relógio. Recusar um deles não 
 | **14 a 17**, o Lucas (15, ganhar massa, musculação e corrida) | 25 | **28** | +1 a segunda modalidade, +1 a maior corrida recente, +1 onde treina |
 
 **O passo 3b (DEC-167, 06/12/2026)** soma 2 toques a todo caminho (1 com "Agora não"): o caminho mais curto fica com
-**25**, a Ana com **29**, o 14 a 17 só musculação com **27** e o Lucas com **30**.
+**25**, só caminhada com **24**, a Ana com **29**, o 14 a 17 só musculação com **27** e o Lucas com **30**.
 
 **Correção de conta (20/11/2026, etapa 3):** marcar duas modalidades no passo 6 custa 2 toques, mais o "Continuar".
 A conta antiga da Ana e do Lucas contava o passo 6 como 2 toques; tocando no protótipo, são 3. Por isso a Ana fica com
 27 (antes, 23) e o Lucas com 28 (antes, 25). O fluxo não mudou.
 
-Tempo: cerca de 2 minutos no caminho mais curto e **cerca de 2 minutos e meio** no caminho da Ana. De 14 a 17, de 25 a
-28 toques, com o e-mail do responsável (24 com só caminhada).
+Tempo: cerca de 2 minutos no caminho mais curto e **cerca de 2 minutos e meio** no caminho da Ana. De 14 a 17, de 27 a
+30 toques, com o e-mail do responsável (26 com só caminhada), já com o passo 3b.
 
 ### A triagem própria (passo 12, DEC-061)
 
@@ -180,8 +180,9 @@ primeiro déficit.
 O começo é o mesmo, com estas diferenças:
 
 - **Passo 3:** o texto do consentimento é escrito para a idade e diz que um responsável vai ser avisado.
-- **Passo 3b:** o mesmo, com o texto da idade, e dizendo que quem autoriza é o responsável (DEC-167). O adolescente
-  marca ou não; a Dani só abre quando o responsável autorizar a IA fora do Brasil na confirmação do vínculo.
+- **Passo 3b:** o mesmo, com o texto da idade, e dizendo que o responsável também autoriza (DEC-167). A Dani só abre
+  com as duas autorizações: a do adolescente, aqui, e a do responsável, na confirmação do vínculo. Sem uma delas, o
+  app segue sem a Dani.
 - **Passo 5:** não há "perder gordura". Os outros objetivos ficam.
 - **Passo 7:** igual, com o maior treino recente para corrida e bike. Na corrida, o longão sobe no máximo 5% por vez
   (DEC-059).

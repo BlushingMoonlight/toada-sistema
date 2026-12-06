@@ -6,9 +6,9 @@ de acesso, DEC-150 e DEC-153) e **antes do primeiro usuário de 14 a 17 anos** (
 Quando a Política inteira for escrita, estes trechos entram nela como estão, com a versão e a data abaixo, e a
 página `privacidade/` do site mostra o texto aprovado.
 
-**Versão:** 2026-12-v1, aprovada pelo Jean em 06/12/2026, com a base legal do tempo de uso e o contato de privacidade
-ajustados (DEC-159). **Data:** 06/12/2026. **Muda:** a primeira versão com o pedido de acesso e o tempo
-de uso.
+**Versão:** 2026-12-v2. **Data:** 06/12/2026. **Muda:** entra a seção "A Dani, uma IA da OpenAI", pelas respostas do
+Jean às Q-156 e Q-219 (DEC-167, DEC-168). A 2026-12-v1, aprovada pelo Jean em 06/12/2026 com a base legal do tempo de
+uso e o contato de privacidade ajustados (DEC-159), trouxe o pedido de acesso e o tempo de uso.
 
 O texto abaixo é o que a pessoa lê, em primeira pessoa do Toada.
 
@@ -63,6 +63,23 @@ confirmado com o responsável, o Toada deixa de contar; o que já foi contado sa
 **Base legal:** a execução do serviço que o responsável pediu ao ligar a conta, o controle do tempo de uso (LGPD, art.
 7º, V), sempre no melhor interesse de quem tem de 14 a 17 anos (art. 14), como orienta o Enunciado CD/ANPD nº 1/2023, e o
 ECA Digital.
+
+## A Dani, uma IA da OpenAI
+
+A Dani, que conversa com você no Toada, é **uma inteligência artificial da OpenAI**, uma empresa dos Estados Unidos.
+Quando a conversa com a Dani abrir no app, as mensagens que você manda a ela e os dados de saúde que ela usa para
+responder vão à OpenAI, **fora do Brasil**.
+
+**Só com a sua autorização própria para isso,** pedida numa tela separada das outras (LGPD, art. 33, VIII). Sem ela, o
+Toada funciona sem a Dani: as metas, o treino e os registros continuam. Quando a conversa abrir, você autoriza ou
+retira depois em Você, na parte de privacidade.
+
+**O que nunca vai:** a foto do corpo, o nome, o e-mail e a data de nascimento.
+
+**De 14 a 17 anos:** o responsável também autoriza, ao confirmar o vínculo. A confirmação diz que a Dani é uma IA da
+OpenAI, fora do Brasil.
+
+**Hoje:** a conversa com a Dani ainda não está aberta, e nada de quem usa o Toada vai à OpenAI.
 
 ---
 

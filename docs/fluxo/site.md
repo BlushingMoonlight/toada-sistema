@@ -137,7 +137,8 @@ No `toada`, em `prototipo/site/` (com `noindex`), com as capturas em [telas.md](
 3. Os guias (SI7), um PR por guia; os guias 5, 6 e 9 depois da leitura jurídica do Jean (DEC-036).
 4. **Feito (06/12/2026):** a Política de Privacidade com o pedido de acesso e o tempo de uso
    ([politica.md](../juridico/politica.md)), aprovada pelo Jean com a base legal do tempo de uso e o contato de
-   privacidade ajustados (DEC-152, DEC-159), na página `privacidade/` (versão 2026-12-v1).
+   privacidade ajustados (DEC-152, DEC-159), na página `privacidade/`; a versão 2026-12-v2 trouxe a seção da Dani,
+   uma IA da OpenAI (DEC-167, DEC-168).
 
 ## Questões abertas para o Jean
 

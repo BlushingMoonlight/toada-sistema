@@ -62,10 +62,10 @@ flowchart LR
 
 | Caminho | Toques |
 | --- | --- |
-| A Ana (perder gordura, musculação e corrida) | **27** |
-| O Lucas (15 anos, ganhar massa, musculação e corrida) | **28** |
-| Caminho mais curto (só musculação, sem "perder gordura") | 23 |
-| O responsável (abrir, código, confirmar) | 3 |
+| A Ana (perder gordura, musculação e corrida) | **29** |
+| O Lucas (15 anos, ganhar massa, musculação e corrida) | **30** |
+| Caminho mais curto (só musculação, sem "perder gordura") | 25 |
+| O responsável (abrir, código, as duas autorizações, confirmar) | 5 |
 
 Ao conferir, a conta de `entrada.md` tinha o passo 6 a menos: marcar duas modalidades custa 2 toques, mais o
 "Continuar". A conta foi corrigida (a Ana, 26 → 27; o Lucas, 27 → 28), sem mudar o fluxo.
@@ -1118,4 +1118,4 @@ Escrito em 06/12/2026. O fluxo está em [site.md](../fluxo/site.md). No `toada`,
 - **SI4 Servidor fora do ar** (`pedir/confirmar/#código`; ação principal "Confirmar o pedido"): [390 claro](capturas/site/real/confirmar-fora-390-claro.png) · [escuro](capturas/site/real/confirmar-fora-390-escuro.png) · [820 claro](capturas/site/real/confirmar-fora-820-claro.png) · [escuro](capturas/site/real/confirmar-fora-820-escuro.png)
 - **SI5 Pedido confirmado** (`pedir/confirmar/`; sem ação principal): [390 claro](capturas/site/real/confirmado-390-claro.png) · [escuro](capturas/site/real/confirmado-390-escuro.png) · [820 claro](capturas/site/real/confirmado-820-claro.png) · [escuro](capturas/site/real/confirmado-820-escuro.png)
 - **SI6 Guias, sem guia publicado** (`guias/`; sem ação principal): [390 claro](capturas/site/real/guias-390-claro.png) · [escuro](capturas/site/real/guias-390-escuro.png) · [820 claro](capturas/site/real/guias-820-claro.png) · [escuro](capturas/site/real/guias-820-escuro.png)
-- **SI8 Política de Privacidade (2026-12-v1)** (`privacidade/`; sem ação principal): [390 claro](capturas/site/real/privacidade-390-claro.png) · [escuro](capturas/site/real/privacidade-390-escuro.png) · [820 claro](capturas/site/real/privacidade-820-claro.png) · [escuro](capturas/site/real/privacidade-820-escuro.png)
+- **SI8 Política de Privacidade (2026-12-v2)** (`privacidade/`; sem ação principal): [390 claro](capturas/site/real/privacidade-390-claro.png) · [escuro](capturas/site/real/privacidade-390-escuro.png) · [820 claro](capturas/site/real/privacidade-820-claro.png) · [escuro](capturas/site/real/privacidade-820-escuro.png)

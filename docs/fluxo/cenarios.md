@@ -301,7 +301,7 @@ Testa quem só corre (sem o passo "onde treina"), as zonas pela fala e o carboid
 
 1. Gasto em repouso 1.740, gasto sem treino 2.262, metas 2.450 e 2.590 (±2%). Proteína 120 g (±3).
 2. **[limite]** O longão da primeira semana tem no máximo 11 km (limite 9).
-3. O começo não tem o passo "onde treina" (23 toques).
+3. O começo não tem o passo "onde treina" (25 toques, com o passo 3b da DEC-167).
 4. A zona aparece pela fala e pelo esforço; a frequência cardíaca só a pedido e com o aviso.
 5. Sem sugestão de sal. Sem tiros antes da semana 4.
 
