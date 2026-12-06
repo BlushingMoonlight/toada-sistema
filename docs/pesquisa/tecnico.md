@@ -251,6 +251,9 @@ Fonte: [registro npm](https://www.npmjs.com/) (metadados de cada pacote).
 
 ### Custo por foto: OpenAI (DEC-016, refeito em 19/11/2026)
 
+Os preços e os modelos foram conferidos de novo em 06/12/2026, com o `gpt-6-luna` e os modelos que vão desligar, em
+[ia-servidor.md](ia-servidor.md), seção 1 (Q-217).
+
 **A referência firme:** a RXSync, que também usa a OpenAI, usa o **`gpt-5.6-luna`** nas conversas e o **`gpt-4o-mini`**
 para ler fotos e PDFs (`rxsync-sistema`, workflow 10 e `docs/mapa/atendimento.md`, consultados em 19/11/2026).
 
