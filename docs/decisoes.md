@@ -16,7 +16,7 @@ nada, porque o antivírus do e-mail abre links sozinho (DEC-153). O que muda é 
 - **o e-mail (workflow 16):** "Falta um toque para confirmar: abra o link e, na página que abrir, toque em 'Confirmar o
   pedido'. Só abrir o link não confirma.";
 - **a página de confirmação:** o título passa a ser "Falta só um toque: confirme o seu pedido", acima do botão, com o
-  porquê em uma frase.
+  porquê: "Só abrir o link não confirma. Assim, um programa que abre links sozinho não confirma por você."
 
 Os toques não mudam: 6 do site até o pedido confirmado.
 

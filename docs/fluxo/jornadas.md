@@ -307,9 +307,9 @@ profissional (20/11/2026):
 | --- | --- | --- | --- |
 | 1 | Site | Lê o que o Toada é e toca em "Pedir para entrar" | 1 |
 | 2 | Pedido | Escreve o e-mail, marca "Tenho 14 anos ou mais" e toca em "Pedir para entrar" | 3 |
-| 3 | Pedido | "Mandamos um e-mail para confirmar o pedido." | 0 |
-| 4 | E-mail | "Confirmar o pedido" (abre a página de confirmação do site) | 1 |
-| 5 | Site | A página de confirmação, com o e-mail escrito: "Confirmar o pedido" | 1 |
+| 3 | Pedido | "Mandamos um e-mail para confirmar o pedido.", com os toques que faltam: o link do e-mail e, na página, "Confirmar o pedido" (DEC-171) | 0 |
+| 4 | E-mail | O link, com o aviso de que falta um toque na página (abre a página de confirmação do site; DEC-171) | 1 |
+| 5 | Site | A página de confirmação, com "Falta só um toque: confirme o seu pedido" e o e-mail escrito: "Confirmar o pedido" | 1 |
 | 6 | Site | "Pedido confirmado. Você recebe um e-mail quando ele for aceito." | 0 |
 
 **Total: 6 toques.**
