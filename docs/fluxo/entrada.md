@@ -48,6 +48,9 @@ novos e só aparecem em certos casos.
 | 17 (15) | Só de 14 a 17 anos (DEC-035): o e-mail do responsável legal, com o motivo (a lei pede o vínculo) | Escreve, "Mandar convite" | `responsavel` | 2 |
 | 18 (16) | Início, já com o dia de hoje (de 14 a 17, no modo "aguardando o responsável"; ver abaixo) | — | — | 0 |
 
+Até o Hoje existir (PR 20), o passo 18 é a tela "Sua conta está pronta": a conta existe, o Hoje ainda está sendo
+feito, de 14 a 17 falta o responsável (quando falta), e Você fica a 1 toque, pela ação principal (DEC-164).
+
 A ordem, com os passos que só aparecem em certos casos:
 
 ```mermaid
