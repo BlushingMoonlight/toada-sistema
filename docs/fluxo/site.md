@@ -1,0 +1,136 @@
+# O site de apresentação: a árvore e os toques
+
+Escrito em 06/12/2026 (DEC-151). Sem visual (ver [LEIA-ME.md](LEIA-ME.md)). O site público do Toada, na raiz do
+repositório `toada`: diz o que o Toada é, para quem, como funciona e por quê, com os limites ditos, e leva a uma ação
+só, **"Pedir para entrar"** (o pedido de acesso de [acesso.md](acesso.md), DEC-150). Sem preço. A pesquisa (com as
+fontes e as datas) está em [site.md](../pesquisa/site.md); o conteúdo de cada parte da página inicial segue a seção 5
+dela, e o que o texto pode e não pode dizer, a seção 4.
+
+O site e o app convivem no mesmo repositório sem se misturar: o site fica na raiz (`index.html`, `pedir/`, `guias/`,
+`privacidade/`), o app em `app/` e o protótipo em `prototipo/`, os dois com `noindex` (o app até o PR 20, DEC-132).
+
+## Quem usa e o que precisa resolver
+
+| Quem | O que precisa | Onde é o lugar natural |
+| --- | --- | --- |
+| Quem ouviu falar do Toada (14 anos ou mais) | Entender em poucos segundos o que o Toada é, se serve para ela e o que acontece com os dados; pedir para entrar sem criar conta | A página inicial e o pedido |
+| Quem chegou por uma busca ou um assistente de IA | A resposta da pergunta que fez (um guia) e, se quiser, pedir para entrar | Um guia, com "Pedir para entrar" no fim |
+| Quem tem de 14 a 17 anos (ou o responsável) | Saber o que muda para essa idade antes de pedir | A parte "De 14 a 17 anos" da página inicial e a pergunta frequente |
+| Quem já foi aceito ou já tem conta | Abrir o app | "Entrar no app", discreto, no topo |
+| Os buscadores e os assistentes de IA | Ler o que o Toada é, as perguntas e os guias | O texto da página, os dados estruturados, o `sitemap.xml` e o `robots.txt` |
+
+## A árvore do site
+
+```mermaid
+flowchart TD
+    SI1["Início<br/>'Pedir para entrar'"] --> SI2["Pedir para entrar<br/>(o e-mail e 'Tenho 14 anos ou mais')"]
+    SI2 --> SI3["Pedido enviado<br/>'Mandamos um e-mail para confirmar o pedido'"]
+    SI3 -.->|"o e-mail, fora do site"| SI4["Confirmar o pedido<br/>(a página do link do e-mail)"]
+    SI4 --> SI5["Pedido confirmado"]
+    SI1 --> SI6["Guias"] --> SI7["Um guia<br/>'Pedir para entrar' no fim"]
+    SI7 --> SI2
+    SI1 --> SI8["Política de Privacidade"]
+    SI1 -.->|"'Entrar no app'"| APP["App (app/)"]
+```
+
+| Código | Página | Endereço | Ação principal |
+| --- | --- | --- | --- |
+| SI1 | Início | `/` | "Pedir para entrar" |
+| SI2 | Pedir para entrar | `/pedir/` | "Pedir para entrar" |
+| SI3 | Pedido enviado | `/pedir/` (a mesma página, depois de mandar) | nenhuma ("Não chegou? Mandar de novo" e "Trocar o e-mail" são secundárias) |
+| SI4 | Confirmar o pedido | `/pedir/confirmar/` (o link do e-mail traz o código depois do `#`) | "Confirmar o pedido" |
+| SI5 | Pedido confirmado | `/pedir/confirmar/` (a mesma página, depois de confirmar) | nenhuma |
+| SI6 | Guias | `/guias/` | nenhuma (a lista dos guias) |
+| SI7 | Um guia | `/guias/<assunto>/` | "Pedir para entrar" (no fim) |
+| SI8 | Política de Privacidade | `/privacidade/` | nenhuma |
+
+**Por que o pedido é uma página própria (SI2) e não um formulário no meio da página inicial:** uma ação principal por
+tela; o pedido tem o aviso do que acontece com o e-mail, que precisa de espaço; e todos os botões "Pedir para entrar"
+(no topo, no fim da página inicial e no fim de cada guia) levam ao mesmo lugar.
+
+**O código do link fica depois do `#`** (`/pedir/confirmar/#codigo`): a parte depois do `#` não vai ao servidor do
+GitHub Pages nem fica nos registros dele; só a página lê e manda ao workflow 16 quando a pessoa toca em "Confirmar o
+pedido".
+
+## A página inicial (SI1), em ordem
+
+A ordem é a da pesquisa ([site.md](../pesquisa/site.md), seção 5.1): o que é, para quem, como funciona, a Dani, o que
+o Toada não é, de 14 a 17 anos, os dados, por que só por convite, as perguntas frequentes e a chamada final.
+
+| # | Parte | O que diz | Ação |
+| --- | --- | --- | --- |
+| 1 | Topo | O nome e "Entrar no app" | "Entrar no app" (secundária) |
+| 2 | O que é | Uma frase: o app de treino, comida, água e descanso, com a Dani, uma IA que conhece você e traz o que importa hoje. Embaixo: gratuito, só por convite, a partir de 14 anos | **"Pedir para entrar"** |
+| 3 | Para quem é | Quem quer evoluir na academia: começar, voltar, ganhar massa, perder gordura ou ser mais saudável; musculação, corrida, caminhada, bike ou tudo junto | — |
+| 4 | Como funciona | Quatro passos: o começo de uns 2 minutos; o Hoje diz o que fazer; registrar sem trabalho (foto do prato, código de barras, água em um toque, o treino em poucos toques); a evolução aparece | — |
+| 5 | A Dani | O que ela faz (sugere, estima, ajusta o dia, puxa conversa quando a pessoa some, sem cobrança) e como fala (sem culpa); cada número diz de onde veio e pode ser corrigido | — |
+| 6 | O que o Toada não é | Não é nutricionista nem profissional de educação física; não promete resultado; estima e sugere; nos sinais de atenção, a Dani pausa as metas e indica um profissional; a frase fixa de [regulacao.md](../pesquisa/regulacao.md) | — |
+| 7 | De 14 a 17 anos | O modo próprio: sem meta de perder peso nem déficit, sem fotos do corpo, mais protegido, com um responsável que vê só o que é dele | — |
+| 8 | Seus dados | Dado de saúde é sensível; o Toada pede só o que usa e diz para quê; você vê, corrige, baixa e apaga; o que vai à IA; sem venda de dado nem publicidade | "Política de Privacidade" (link) |
+| 9 | Por que só por convite | O Toada está começando e cresce aos poucos, para acompanhar bem cada pessoa. Gratuito | — |
+| 10 | Perguntas frequentes | As 10 da pesquisa, cada resposta já na primeira frase; abrir uma não leva a outra página | Abrir a pergunta (1 toque cada) |
+| 11 | Chamada final | "Pedir para entrar" e o que acontece depois do pedido | **"Pedir para entrar"** (a mesma ação do topo) |
+| 12 | Rodapé | Guias, Política de Privacidade, o contato de privacidade e a frase de que o Toada não substitui profissionais | — |
+
+As telas do app mostradas no site usam os dados inventados de sempre (a Ana), sem foto de corpo, sem "antes e depois" e
+sem número de quilos (DEC-011, [regulacao.md](../pesquisa/regulacao.md)).
+
+## Os toques
+
+| Caminho | Toques | Como |
+| --- | --- | --- |
+| Do Início ao pedido enviado | 4 | "Pedir para entrar"; o e-mail; "Tenho 14 anos ou mais"; "Pedir para entrar" |
+| Do Início ao pedido confirmado | 6 | os 4 acima; "Confirmar o pedido" no e-mail; "Confirmar o pedido" na página (jornada 11 de [jornadas.md](jornadas.md)) |
+| De um guia ao pedido enviado | 4 | "Pedir para entrar" no fim do guia e os 3 do pedido |
+| Do Início a um guia | 2 | "Guias" no rodapé; o guia |
+| Do Início a uma resposta frequente | 1 | abrir a pergunta |
+| Do Início ao app (quem já tem conta) | 1 | "Entrar no app" |
+
+## Os estados
+
+| Página | Normal | Vazio | Erro | 14 a 17 |
+| --- | --- | --- | --- | --- |
+| SI2 Pedir para entrar | O e-mail, a caixa, o aviso do e-mail e "Pedir para entrar" | "Pedir para entrar" desligado até o e-mail e a caixa | E-mail inválido; sem a caixa: "O Toada é a partir de 14 anos." (nada é mandado); limite da rede (DEC-129); "Não deu para mandar o e-mail agora. Tente de novo em alguns minutos." | O mesmo pedido; a frase do modo de 14 a 17 junto da caixa |
+| SI3 Pedido enviado | "Mandamos um e-mail para confirmar o pedido.", com o e-mail escrito | — | "Mandar de novo" no limite (até 5 por hora) | — |
+| SI4 Confirmar o pedido | O e-mail escrito (o servidor devolve só o e-mail escondido) e "Confirmar o pedido" | Sem código no endereço: "Este link não está completo. Peça para entrar de novo." | Link vencido (24 horas): "Este link venceu. Peça para entrar de novo." | — |
+| SI5 Pedido confirmado | "Pedido confirmado. Você recebe um e-mail quando ele for aceito." Sem prazo (Q-212) | — | — | — |
+| SI6 Guias | A lista dos guias publicados | "Os guias chegam em breve." (sem guia publicado) | — | — |
+
+O servidor fora do ar (o workflow 16 não responde) mostra "Não deu para mandar agora. Tente de novo em alguns
+minutos." em SI2 e SI4, e o pedido fica como estava.
+
+## Sem JavaScript onde não precisa
+
+- A página inicial, os guias e a Política funcionam sem JavaScript (as perguntas abrem com o recurso do próprio
+  navegador).
+- Só o pedido (SI2 a SI5) usa JavaScript, para mandar ao workflow 16 e mostrar a resposta na mesma página. O endereço
+  do servidor não fica escrito no repositório (DEC-128): a Action "Publicar o site" grava, como no app.
+- Sem medição de visitas (Q-213) e sem nada guardado no navegador.
+
+## O que os buscadores leem
+
+- `robots.txt` com os robôs de IA nomeados (Q-211; só vale com domínio próprio, Q-210), `sitemap.xml` com o `lastmod`
+  de cada página publicada, e o JSON-LD da página inicial: `Organization`, `WebSite`, `SoftwareApplication` (sem
+  preço nem nota inventada) e `FAQPage` (as mesmas perguntas visíveis da parte 10).
+- Os guias: a fonte em Markdown, montados por script, sem JavaScript; o rascunho com `noindex` e fora do sitemap até
+  publicar; um PR por guia; cada guia com autoria, data de revisão e fontes (Q-214). A lista possível está na seção 5.2
+  da pesquisa.
+- `app/` e `prototipo/` continuam com `noindex` e fora do sitemap.
+
+## O protótipo, para o Jean aprovar
+
+No `toada`, em `prototipo/site/` (com `noindex`), com as capturas em [telas.md](../design/telas.md), na seção do site.
+
+## Ordem de implementação
+
+1. Este fluxo e o protótipo em `prototipo/site/` (com `noindex`), para o Jean aprovar.
+2. Aprovado o protótipo, o site de verdade na raiz do `toada` (SI1 a SI8, o `robots.txt`, o `sitemap.xml` e o
+   JSON-LD), com o pedido ligado ao workflow 16 (PR 14 da entrega 1).
+3. Os guias, um PR por guia; os guias 5, 6 e 9 depois da leitura jurídica do Jean (DEC-036).
+4. A Política de Privacidade com o pedido de acesso, antes de o site ir ao ar (tarefa jurídica do Jean).
+
+## Questões abertas para o Jean
+
+As do site estão na pesquisa e em [questoes-abertas.md](../questoes-abertas.md): o domínio (Q-210), os robôs de
+treino de IA (Q-211), o prazo de resposta (Q-212), a medição de visitas (Q-213) e quem assina os guias (Q-214). As do
+pedido estão em [acesso.md](acesso.md) (Q-207 a Q-209).
