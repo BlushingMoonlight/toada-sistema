@@ -466,6 +466,14 @@
       }
     },
     {
+      "id": "2cde59a9-4fc8-4deb-b383-2c0ad8ff3639",
+      "name": "É o e-mail do administrador?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        -180
+      ],
       "parameters": {
         "conditions": {
           "options": {
@@ -489,17 +497,18 @@
           "combinator": "and"
         },
         "options": {}
-      },
-      "id": "2cde59a9-4fc8-4deb-b383-2c0ad8ff3639",
-      "name": "É o e-mail do administrador?",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
-      "position": [
-        880,
-        -180
-      ]
+      }
     },
     {
+      "id": "2346575d-f2ca-4ee3-a2b4-d8a3047c4d3e",
+      "name": "Gravar o e-mail do administrador",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1100,
+        -260
+      ],
       "parameters": {
         "operation": "executeQuery",
         "query": "-- O e-mail do administrador, do segredo ADMIN_EMAIL (DEC-146, DEC-147). O banco confere o formato; a resposta diz só\n-- se mudou. Nenhuma execução deste workflow fica guardada, e o e-mail não vai para log.\nSELECT toada.admin_definir_email($1) AS r;",
@@ -507,28 +516,14 @@
           "queryReplacement": "={{ [ String(($('Receber do GitHub').first().json.body || {}).email || '').slice(0, 300) ] }}"
         }
       },
-      "id": "2346575d-f2ca-4ee3-a2b4-d8a3047c4d3e",
-      "name": "Gravar o e-mail do administrador",
-      "type": "n8n-nodes-base.postgres",
-      "typeVersion": 2.6,
-      "position": [
-        1100,
-        -260
-      ],
       "credentials": {
         "postgres": {
           "id": "LXuazMbC2K8NLMJo",
           "name": "Banco do Toada"
         }
-      },
-      "onError": "continueErrorOutput"
+      }
     },
     {
-      "parameters": {
-        "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({ ok: $json.r.ok === true, mudou: $json.r.mudou === true, motivo: $json.r.motivo || '' }) }}",
-        "options": {}
-      },
       "id": "779c497c-0873-45a5-9e9b-42ed7d77a832",
       "name": "Responder (e-mail)",
       "type": "n8n-nodes-base.respondToWebhook",
@@ -536,16 +531,14 @@
       "position": [
         1320,
         -300
-      ]
-    },
-    {
+      ],
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({ ok: false, erro: 'O banco não gravou o e-mail do administrador (o 013_admin_entrada já entrou?).' }) }}",
-        "options": {
-          "responseCode": 500
-        }
-      },
+        "responseBody": "={{ JSON.stringify({ ok: $json.r.ok === true, mudou: $json.r.mudou === true, motivo: $json.r.motivo || '' }) }}",
+        "options": {}
+      }
+    },
+    {
       "id": "2df015ac-8ae9-4e12-ba0b-65acaeebf0d5",
       "name": "Responder erro (e-mail)",
       "type": "n8n-nodes-base.respondToWebhook",
@@ -553,7 +546,14 @@
       "position": [
         1320,
         -160
-      ]
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, erro: 'O banco não gravou o e-mail do administrador (o 013_admin_entrada já entrou?).' }) }}",
+        "options": {
+          "responseCode": 500
+        }
+      }
     }
   ],
   "connections": {

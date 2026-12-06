@@ -102,11 +102,11 @@
   "settings": {
     "saveManualExecutions": false,
     "saveDataSuccessExecution": "none",
-    "saveDataErrorExecution": "none",
     "errorWorkflow": "gChPluWxeIJwqLg4",
     "timezone": "America/Sao_Paulo",
     "executionOrder": "v1",
     "callerPolicy": "workflowsFromSameOwner",
-    "availableInMCP": false
+    "availableInMCP": false,
+    "saveDataErrorExecution": "none"
   }
 }

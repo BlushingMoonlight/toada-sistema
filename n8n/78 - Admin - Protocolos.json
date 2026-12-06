@@ -1,13 +1,9 @@
 {
+  "id": "VYNHebzwL3PXVQX5",
   "name": "78 - Admin - Protocolos",
   "active": true,
   "nodes": [
     {
-      "parameters": {
-        "content": "## Admin - Protocolos\n\nDuas rotas (administrador.md, arquitetura.md; DEC-067, DEC-158). A regra fica no banco (sql/017).\n\n1. **POST /amostras**, só da Action \"Publicar no banco e no n8n\" na **main**: o `scripts/rodar_cenarios.mjs` roda o motor do app sobre os cenários de personas inventadas de `cenarios.md` e manda o resultado de cada um; o banco grava pela **toada.gravar_amostras** (ficam as dos últimos 30 Merges). A mesma conferência do 04: o token de publicação (credencial **Token do deploy (GitHub)**) e a prova do GitHub (OIDC) com o destino `toada-amostras`. Pedido recusado não grava nada e vira falha na área do administrador. Nunca há pessoa real aqui.\n2. **POST /admin/protocolos** { tela: protocolos | protocolo, id }: as telas Protocolos e Protocolo, pela **toada.admin_protocolos**, só com a sessão do administrador (cabeçalho Authorization), conferida pela **toada.admin_porteiro** na mesma chamada ao banco. Só mostra: aprovar é um PR no GitHub (DEC-051).\n\nNenhuma execução fica guardada. Deixe sempre **ativo**.",
-        "height": 420,
-        "width": 560
-      },
       "id": "eba5be59-417e-41c4-8efd-11afa8ef6585",
       "name": "Leia-me",
       "type": "n8n-nodes-base.stickyNote",
@@ -15,7 +11,12 @@
       "position": [
         -40,
         -460
-      ]
+      ],
+      "parameters": {
+        "content": "## Admin - Protocolos\n\nDuas rotas (administrador.md, arquitetura.md; DEC-067, DEC-158). A regra fica no banco (sql/017).\n\n1. **POST /amostras**, só da Action \"Publicar no banco e no n8n\" na **main**: o `scripts/rodar_cenarios.mjs` roda o motor do app sobre os cenários de personas inventadas de `cenarios.md` e manda o resultado de cada um; o banco grava pela **toada.gravar_amostras** (ficam as dos últimos 30 Merges). A mesma conferência do 04: o token de publicação (credencial **Token do deploy (GitHub)**) e a prova do GitHub (OIDC) com o destino `toada-amostras`. Pedido recusado não grava nada e vira falha na área do administrador. Nunca há pessoa real aqui.\n2. **POST /admin/protocolos** { tela: protocolos | protocolo, id }: as telas Protocolos e Protocolo, pela **toada.admin_protocolos**, só com a sessão do administrador (cabeçalho Authorization), conferida pela **toada.admin_porteiro** na mesma chamada ao banco. Só mostra: aprovar é um PR no GitHub (DEC-051).\n\nNenhuma execução fica guardada. Deixe sempre **ativo**.",
+        "height": 420,
+        "width": 560
+      }
     },
     {
       "id": "f4fd9436-76cc-4900-8cea-d32c3f477007",
@@ -337,6 +338,15 @@
       }
     },
     {
+      "id": "8710e309-1d0a-4aba-b029-358ef26f1266",
+      "name": "Receber (tela)",
+      "webhookId": "0acbd7e0-3fc2-4649-929a-48a39c50dc0f",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        900
+      ],
       "parameters": {
         "httpMethod": "POST",
         "path": "admin/protocolos",
@@ -344,21 +354,9 @@
         "options": {
           "allowedOrigins": "https://blushingmoonlight.github.io"
         }
-      },
-      "id": "8710e309-1d0a-4aba-b029-358ef26f1266",
-      "name": "Receber (tela)",
-      "type": "n8n-nodes-base.webhook",
-      "typeVersion": 2,
-      "position": [
-        0,
-        900
-      ],
-      "webhookId": "0acbd7e0-3fc2-4649-929a-48a39c50dc0f"
+      }
     },
     {
-      "parameters": {
-        "jsCode": "const w = $('Receber (tela)').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body || {};\nconst tela = ['protocolos', 'protocolo'].includes(b.tela) ? b.tela : '';\nconst id = typeof b.id === 'string' && /^[a-z]+\\.[a-z0-9-]+$/.test(b.id) ? b.id : '';\nconst ok = tela === 'protocolos' || (tela === 'protocolo' && id !== '');\nreturn [{ json: { ok, token, tela, param: JSON.stringify(id ? { id } : {}) } }];"
-      },
       "id": "af663ef0-54be-483d-93f3-46c44e189b0a",
       "name": "Ler o pedido (tela)",
       "type": "n8n-nodes-base.code",
@@ -366,9 +364,20 @@
       "position": [
         220,
         900
-      ]
+      ],
+      "parameters": {
+        "jsCode": "const w = $('Receber (tela)').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body || {};\nconst tela = ['protocolos', 'protocolo'].includes(b.tela) ? b.tela : '';\nconst id = typeof b.id === 'string' && /^[a-z]+\\.[a-z0-9-]+$/.test(b.id) ? b.id : '';\nconst ok = tela === 'protocolos' || (tela === 'protocolo' && id !== '');\nreturn [{ json: { ok, token, tela, param: JSON.stringify(id ? { id } : {}) } }];"
+      }
     },
     {
+      "id": "aa867369-0f08-4ea6-9902-f88d70ab4029",
+      "name": "Pedido certo? (tela)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        900
+      ],
       "parameters": {
         "conditions": {
           "options": {
@@ -392,17 +401,18 @@
           "combinator": "and"
         },
         "options": {}
-      },
-      "id": "aa867369-0f08-4ea6-9902-f88d70ab4029",
-      "name": "Pedido certo? (tela)",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
-      "position": [
-        440,
-        900
-      ]
+      }
     },
     {
+      "id": "ba9f553f-1160-47cf-8176-a353e047adef",
+      "name": "Ler a tela",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        660,
+        900
+      ],
       "parameters": {
         "operation": "executeQuery",
         "query": "-- A sessão e a tela na mesma chamada: sem sessão, nada é lido.\nSELECT CASE WHEN (toada.admin_porteiro($1)->>'ok')::boolean\n            THEN toada.admin_protocolos($2, $3::jsonb)\n            ELSE '{\"ok\":false,\"motivo\":\"sem_sessao\"}'::jsonb END AS r;",
@@ -410,23 +420,22 @@
           "queryReplacement": "={{ [ $json.token, $json.tela, $json.param ] }}"
         }
       },
-      "id": "ba9f553f-1160-47cf-8176-a353e047adef",
-      "name": "Ler a tela",
-      "type": "n8n-nodes-base.postgres",
-      "typeVersion": 2.6,
-      "position": [
-        660,
-        900
-      ],
       "credentials": {
         "postgres": {
           "id": "LXuazMbC2K8NLMJo",
           "name": "Banco do Toada"
         }
-      },
-      "onError": "continueErrorOutput"
+      }
     },
     {
+      "id": "9789e670-d76e-42cb-977f-63488f790591",
+      "name": "Com sessão? (tela)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        900
+      ],
       "parameters": {
         "conditions": {
           "options": {
@@ -450,22 +459,9 @@
           "combinator": "and"
         },
         "options": {}
-      },
-      "id": "9789e670-d76e-42cb-977f-63488f790591",
-      "name": "Com sessão? (tela)",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
-      "position": [
-        880,
-        900
-      ]
+      }
     },
     {
-      "parameters": {
-        "respondWith": "json",
-        "responseBody": "={{ JSON.stringify($json.r) }}",
-        "options": {}
-      },
       "id": "2b6c2a15-36cf-4016-a7ad-bbf2f5d7be03",
       "name": "Responder a tela",
       "type": "n8n-nodes-base.respondToWebhook",
@@ -473,16 +469,14 @@
       "position": [
         1100,
         820
-      ]
-    },
-    {
+      ],
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'pedido_invalido' }) }}",
-        "options": {
-          "responseCode": 400
-        }
-      },
+        "responseBody": "={{ JSON.stringify($json.r) }}",
+        "options": {}
+      }
+    },
+    {
       "id": "438f4584-48e2-4a38-ac09-21333e9e3508",
       "name": "Responder pedido inválido (tela)",
       "type": "n8n-nodes-base.respondToWebhook",
@@ -490,16 +484,16 @@
       "position": [
         660,
         1100
-      ]
-    },
-    {
+      ],
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'sem_sessao' }) }}",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'pedido_invalido' }) }}",
         "options": {
-          "responseCode": 401
+          "responseCode": 400
         }
-      },
+      }
+    },
+    {
       "id": "df98d524-1072-401a-8ce9-2fd5c36a2b8c",
       "name": "Responder sem sessão",
       "type": "n8n-nodes-base.respondToWebhook",
@@ -507,16 +501,16 @@
       "position": [
         1100,
         980
-      ]
-    },
-    {
+      ],
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'erro' }) }}",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'sem_sessao' }) }}",
         "options": {
-          "responseCode": 500
+          "responseCode": 401
         }
-      },
+      }
+    },
+    {
       "id": "bc24f2f0-14e8-4a20-8735-902ffbba7f5a",
       "name": "Responder erro do servidor",
       "type": "n8n-nodes-base.respondToWebhook",
@@ -524,7 +518,14 @@
       "position": [
         1100,
         1140
-      ]
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'erro' }) }}",
+        "options": {
+          "responseCode": 500
+        }
+      }
     }
   ],
   "connections": {
@@ -742,12 +743,12 @@
     }
   },
   "settings": {
-    "executionOrder": "v1",
-    "saveDataSuccessExecution": "none",
-    "saveDataErrorExecution": "none",
     "saveManualExecutions": false,
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "errorWorkflow": "gChPluWxeIJwqLg4",
     "timezone": "America/Sao_Paulo",
-    "availableInMCP": false,
-    "errorWorkflow": "nome:01 - Sistema - Falhas"
+    "executionOrder": "v1",
+    "availableInMCP": false
   }
 }
