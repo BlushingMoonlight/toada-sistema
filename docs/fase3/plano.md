@@ -127,7 +127,8 @@ Uma trilha à parte, que não trava a entrega 1: o fluxo do site (a árvore e os
 (`docs/pesquisa/site.md`), o protótipo em HTML para o Jean aprovar e só então o código na raiz do `toada` (o
 `robots.txt`, o `sitemap.xml`, o JSON-LD e os guias, um PR por guia). O "Pedir para entrar" do site chama o workflow 16,
 que entrou no PR 14 (com o `014_acesso`, a nota do 10 e a primeira parte do 76: o Hoje e os Pedidos de acesso); o
-protótipo do site não fala com o servidor, e o site de verdade liga no 16 quando entrar.
+protótipo do site não fala com o servidor. O site de verdade entrou na raiz do `toada` em 06/12/2026, ligado ao 16,
+com a Política de Privacidade aprovada (DEC-152, DEC-159); os guias seguem, um PR por guia.
 
 ## Os testes
 
