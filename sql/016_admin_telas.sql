@@ -225,8 +225,9 @@ BEGIN
         'falhas_abertas', (SELECT count(*) FROM toada.falhas f WHERE f.resolvida_em IS NULL),
         'pedidos_acesso', (SELECT count(*) FROM toada.pedidos_acesso a WHERE a.estado = 'esperando'),
         'textos_rascunho', (SELECT count(*) FROM toada.textos_fixos t WHERE t.estado = 'rascunho'),
-        'protocolos_revisao', (SELECT count(*) FROM toada.protocolos r WHERE r.estado = 'aprovado' AND r.retirado_em IS NULL
-                                  AND r.aprovado_em IS NOT NULL AND r.aprovado_em + interval '1 year' < now() + interval '30 days')),
+        -- Só a versão que vale de cada protocolo (a aprovada mais nova): uma aprovação antiga não conta.
+        'protocolos_revisao', (SELECT count(*) FROM toada.protocolos_vigentes r
+                                WHERE r.aprovado_em IS NOT NULL AND r.aprovado_em + interval '1 year' < now() + interval '30 days')),
       'numeros', jsonb_build_object(
         'ativas_semana', v_atv,
         'novas_semana', (SELECT count(*) FROM toada.pessoas x WHERE x.criada_em > now() - interval '7 days'),
@@ -345,10 +346,12 @@ BEGIN
       'chaves', (SELECT jsonb_object_agg(c.chave, jsonb_build_object('ligada', c.ligada, 'mudada_em', c.mudada_em)) FROM toada.admin_chaves c),
       -- O que o Modo profissional mostraria (DEC-052): os protocolos dele aprovados e os que faltam.
       'profissional', jsonb_build_object(
-        'aprovados', coalesce((SELECT jsonb_agg(r.titulo ORDER BY r.titulo) FROM toada.protocolos r
-                       WHERE r.modo_profissional AND r.retirado_em IS NULL AND r.estado = 'aprovado'), '[]'::jsonb),
-        'faltam', coalesce((SELECT jsonb_agg(r.titulo ORDER BY r.titulo) FROM toada.protocolos r
-                       WHERE r.modo_profissional AND r.retirado_em IS NULL AND r.estado <> 'aprovado'), '[]'::jsonb)));
+        -- Um título por protocolo: aprovado é o que tem versão vigente; falta é o que está em uso sem nenhuma aprovada.
+        'aprovados', coalesce((SELECT jsonb_agg(r.titulo ORDER BY r.titulo) FROM toada.protocolos_vigentes r
+                       WHERE r.modo_profissional), '[]'::jsonb),
+        'faltam', coalesce((SELECT jsonb_agg(u.titulo ORDER BY u.titulo)
+                       FROM (SELECT DISTINCT ON (id) * FROM toada.protocolos WHERE retirado_em IS NULL ORDER BY id, versao_ordem DESC) u
+                      WHERE u.modo_profissional AND NOT EXISTS (SELECT 1 FROM toada.protocolos_vigentes v WHERE v.id = u.id)), '[]'::jsonb)));
 
   ELSE
     RETURN jsonb_build_object('ok', false, 'motivo', 'tela_desconhecida');
