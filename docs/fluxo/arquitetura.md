@@ -28,7 +28,7 @@ flowchart LR
     end
 
     IA["OpenAI<br/>(texto e visão, DEC-016)"]
-    AS["Asaas<br/>(cobrança, DEC-014)"]
+    SITE["Site de apresentação<br/>(o pedido de acesso, DEC-150)"]
     ADM["Área do administrador<br/>(só o Jean)"]
     OFF["Open Food Facts"]
     EM["E-mail"]
@@ -47,8 +47,7 @@ flowchart LR
     N --> CL
     ST -- "webhook assinado (Polar)<br/>e avisos (Zepp)" --> N
     N -- "busca os dados<br/>com o token cifrado" --> ST
-    N --> AS
-    AS -- "avisos de pagamento" --> N
+    SITE -- "pedido de acesso" --> API
     ADM -- "sessão do Jean" --> API
     CP -- "lê os workflows pela API<br/>e grava em n8n/" --> N
     PB -- "no Merge: publica workflows<br/>e manda os sql/ ao 00" --> N
@@ -150,7 +149,7 @@ Nome `NN - Área - Nome`, arquivo com o mesmo nome (ver o `CLAUDE.md`).
 | 40–49 | Treino (planos, sessões, atividades, integrações, ciclo) |
 | 50–59 | Avisos (agenda, envio, resumo da semana) |
 | 60–69 | Evolução (peso, tendência, ajuste da semana, medidas, exames, retorno do mês) |
-| 70–79 | Assinatura e administrador |
+| 70–79 | Administrador (a assinatura saiu, DEC-150) |
 
 ## Workflows (rascunho)
 
@@ -158,15 +157,16 @@ Nome `NN - Área - Nome`, arquivo com o mesmo nome (ver o `CLAUDE.md`).
 | --- | --- | --- | --- |
 | 00 | `00 - Sistema - Aplicar SQL (GitHub)` | Webhook `POST /aplicar-sql`, chamado só pela Action "Publicar no banco e no n8n" | Confere o token de publicação (a credencial "Token do deploy (GitHub)" no próprio Webhook) e a prova do GitHub (OIDC) de que vem da Action na `main`; aplica o SQL numa transação pela `toada.aplicar_sql` e anota em `sql_aplicados`; antes do `001_sistema.sql`, o 00 cria só o aplicador (o mesmo texto do 001) e manda o 001 por ele; o SQL nunca vai por expressão; a assinatura da prova pelo `crypto` do Node (DEC-005, DEC-106 a DEC-108) |
 | 01 | `01 - Sistema - Falhas` | Erro em qualquer workflow (o workflow de erro de todos) | Registra o workflow, o nó e o tipo do erro (a classe e o código, nunca a mensagem) na tabela `falhas` pela `toada.registrar_falha`; o aviso aparece **só** na área do administrador (DEC-018, DEC-106) |
-| 02 | `02 - Sistema - Limpeza` | Todo dia, às 3h30 | Chama a `toada.limpeza_diaria()`: apaga os códigos de entrada depois de 1 dia, as sessões encerradas ou vencidas depois de 30 dias, os dados das contas excluídas depois dos 7 dias para desfazer e o responsável sem vínculo vivo (DEC-030, DEC-125). Cada grupo de tabelas acrescenta a sua regra à função (DEC-106) |
+| 02 | `02 - Sistema - Limpeza` | Todo dia, às 3h30 | Chama a `toada.limpeza_diaria()`: apaga os códigos de entrada depois de 1 dia, as sessões encerradas ou vencidas depois de 30 dias, os dados das contas excluídas depois dos 7 dias para desfazer e o responsável sem vínculo vivo (DEC-030, DEC-125); os pedidos de acesso pelos prazos de [acesso.md](acesso.md) (DEC-150). Cada grupo de tabelas acrescenta a sua regra à função (DEC-106) |
 | 03 | `03 - Sistema - Porteiro` | Chamado por todos os webhooks do app | Chama a `toada.porteiro(token)`, que confere o SHA-256 do token na tabela `sessoes` (90 dias sem uso, 365 no máximo): devolve quem é (a pessoa ou o responsável, com a faixa e o estado da conta) ou a recusa (DEC-106, DEC-125) |
 | 04 | `04 - Sistema - Publicar conhecimento` | Webhook, chamado só pela Action "Publicar no banco e no n8n" | Confere o token e a prova do GitHub, como o 00; chama a `toada.publicar_conhecimento`, que grava `protocolos`, `trechos_protocolo` e `exercicios`; só `estado: aprovado` passa a valer para o motor e para o 24 (vistas `protocolos_vigentes` e `exercicios_vigentes`); o rascunho fica guardado para o administrador ver; versão aprovada não muda (DEC-051, DEC-124) |
-| 10 | `10 - Conta - Entrar` | Webhook (`/entrar/codigo`, `/entrar/confirmar`, `/sair`) | Manda o código pelo Resend (só no e-mail, até 5 por hora por e-mail e até 20 em 10 minutos e 200 em 24 horas por rede, DEC-129); confere o código (5 erros bloqueiam 15 minutos); cria a conta no fim do começo e a sessão; encerra a sessão ou todas (`sql/005_entrar.sql` e `sql/006_limite_ip.sql`, DEC-126) |
+| 10 | `10 - Conta - Entrar` | Webhook (`/entrar/codigo`, `/entrar/confirmar`, `/sair`) | Manda o código pelo Resend (só no e-mail, até 5 por hora por e-mail e até 20 em 10 minutos e 200 em 24 horas por rede, DEC-129); confere o código (5 erros bloqueiam 15 minutos); cria a conta no fim do começo e a sessão; o código de conta nova só vai a um e-mail com o pedido de acesso aceito (`motivo: 'sem_acesso'`, DEC-150); encerra a sessão ou todas (`sql/005_entrar.sql` e `sql/006_limite_ip.sql`, DEC-126) |
 | 11 | `11 - Conta - Começo` | Webhook (`/comeco`, `/perfil`, `/perfil/apagar`) | Recebe as respostas do começo ([entrada.md](entrada.md)), grava perfil, corpo, objetivo, triagem e consentimento de uma vez só, mostra o que está gravado e apaga a parte que a pessoa pedir; o modo de 14 a 17 anos fica no banco (`sql/007_corpo_saude_objetivos.sql`, DEC-130). **Muda (DEC-061):** a experiência por modalidade com o `maior_treino_recente`, o `local_treino`, a triagem própria com os dois itens a mais e o passo "Antes do déficit" (`condicoes_saude`, `medicamentos_relevantes`, `historico_ta`) |
 | 12 | `12 - Conta - Consentimentos` | Webhook | Mostra os consentimentos que valem; dá ou retira um, com a versão do texto (todos se retiram, inclusive o dos dados de saúde, e sem ele nada usa dado de saúde: `toada.saude_consentida`; de 14 a 17, o que o responsável retirou só ele dá de novo; DEC-135) |
 | 13 | `13 - Conta - Meus dados` | Webhook | Monta o arquivo com todos os dados da pessoa (direito de acesso e portabilidade), sem nada que sirva para entrar; cada grupo acrescenta as suas tabelas (DEC-135) |
 | 14 | `14 - Conta - Excluir` | Webhook | Bloqueia a conta, agenda a exclusão, manda o e-mail com o "Desfazer" (um código de uso único, guardado só como SHA-256) e encerra as sessões; se o e-mail não sai, desfaz o pedido e a conta continua (se nem o desfazer dá certo, a falha vai ao administrador). O "Desfazer" do e-mail devolve a conta ao estado de antes, dentro dos 7 dias (DEC-135) |
 | 15 | `15 - Conta - Responsável` | Webhook | De 14 a 17 anos (DEC-012, DEC-035): manda o convite ao responsável, confirma o vínculo e a conferência da idade, guarda os consentimentos e as configurações que ele controla, e abre a conta do adolescente; avisa os dois aos 18 anos |
+| 16 | `16 - Conta - Pedir acesso` | Webhook (`/acesso/pedir`, `/acesso/confirmar`), chamado pelo site | O pedido de acesso (DEC-150, [acesso.md](acesso.md)): grava o pedido com o e-mail, manda o e-mail de confirmação (ou o que cabe a cada caso, sempre com a mesma resposta na tela), confirma o pedido pelo código do link; os limites da DEC-129; não guarda execução |
 | 20 | `20 - Personal - Conversa` | Webhook | Monta o contexto ([ia.md](ia.md)), com a "Base" do 24 (os trechos do assunto e o estado do Modo profissional, DEC-053), chama a IA, passa a resposta pela segurança, grava a mensagem, a memória e a proposta |
 | 21 | `21 - Personal - Segurança` | Chamado pelo 20, 22, 30, 34, 41, 47, 61 e 65 | A conferência de segurança de [motor.md](motor.md): limites, alertas, palavras de risco. Roda **depois** do protocolo. **Muda:** energia disponível baixa (DEC-055), suplemento acima do teto (DEC-056), valor crítico de exame (DEC-065), IMC por idade de 14 a 17 (DEC-066) e exame fora da faixa não crítico (DEC-065) |
 | 22 | `22 - Personal - Aplicar proposta` | Webhook | Aplica ou recusa uma proposta; grava `historico_metas` com o `protocolo_usado` |
@@ -199,10 +199,8 @@ Nome `NN - Área - Nome`, arquivo com o mesmo nome (ver o `CLAUDE.md`).
 | 64 | `64 - Evolução - Medidas` | Webhook | Grava as medidas do corpo e os testes (`teste_fisico`); lê a foto do relatório de bioimpedância pela IA, devolve os números para a pessoa conferir, grava o confirmado e apaga a foto; de 14 a 17, só a altura e o IMC por idade interno (DEC-063, DEC-066) |
 | 65 | `65 - Evolução - Exames` | Webhook | Lê o laudo (do PDF, o texto sem IA de visão, e só as linhas de resultado vão à IA; da foto, só a tabela), devolve para a pessoa conferir, grava o confirmado, apaga o arquivo e chama o 21 para os valores críticos; de 14 a 17, só o responsável envia (DEC-065) |
 | 66 | `66 - Evolução - Retorno do mês` | Todo mês e webhook | O retorno do mês (começo e fim do mês, o que foi difícil, o que muda), a proposta do mês e o relatório para o profissional, que a pessoa escolhe e baixa (DEC-063) |
-| 70 | `70 - Assinatura - Cobrança` | Webhook (app e Asaas) | Cria o cliente e a assinatura no Asaas (o CPF passa direto, sem ficar no banco), devolve o link de pagamento, troca de plano e de forma, cancela; recebe os avisos do Asaas (`/asaas`, com o token do webhook conferido e cada evento tratado uma vez só) e muda o estado da assinatura ([assinatura.md](assinatura.md)) |
-| 71 | `71 - Assinatura - Rotina diária` | Todo dia, de manhã | Fim do teste (avisos dos dias 5 e 7, pausa no dia 8), atraso (aviso e pausa no dia 8), aviso ao responsável de 14 a 17, e-mails 30 e 7 dias antes de apagar uma conta pausada, e a exclusão depois de 90 dias pausada |
 | 75 | `75 - Admin - Entrada` | Webhook | Senha, código no e-mail, lembrança do aparelho, sessão e bloqueio do administrador, o primeiro acesso e "Esqueci a senha" ([administrador.md](administrador.md), DEC-146, DEC-147) |
-| 76 | `76 - Admin - Telas e ações` | Webhook | Lê as telas do administrador e faz as ações, com o nível de confirmação e o registro; nunca devolve conteúdo de saúde. **Muda:** a chave Modo profissional, de nível 3, com a conta dos itens com e sem protocolo aprovado (DEC-052) |
+| 76 | `76 - Admin - Telas e ações` | Webhook | Lê as telas do administrador e faz as ações, com o nível de confirmação e o registro; nunca devolve conteúdo de saúde. **Muda:** a chave Modo profissional, de nível 3, com a conta dos itens com e sem protocolo aprovado (DEC-052); os pedidos de acesso (a contagem no Hoje, a lista AQ, "Aceitar" e "Recusar" com o e-mail, DEC-150) |
 | 77 | `77 - Admin - Custo de IA` | Todo dia, de madrugada | Soma os tokens de cada chamada à IA (`uso_ia`, gravada pelo 20, 31, 48, 50, 61, 64, 65 e 66) vezes o preço do modelo (`precos_ia`) |
 | 78 | `78 - Admin - Protocolos` | Webhook (chamado pela Action "Rodar os cenários" e pelo 76) | O estado, as versões, quem aprovou e o histórico dos protocolos; roda os cenários de `cenarios.md` com uma versão e grava as amostras (`amostras_plano`), nunca de pessoas (DEC-067) |
 
@@ -225,7 +223,7 @@ restrito.
 | Relógios (DEC-082, DEC-086) | `conexoes_relogio` (fabricante, estado, datas, versão do consentimento, id da pessoa no fabricante), `tokens_relogio` (separada, cifrada, só os workflows 43, 45, 46 e 49 leem), `treinos_importados`, `amostras_treino`, `rotas_treino` (nunca vão à IA), `noites_relogio`, `recuperacao_relogio` (VFC, FC da noite, respiração, Nightly Recharge, "bateria do corpo"), `atividade_dia_relogio`, `saude_relogio` (SpO2, ECG com o traçado, temperatura, FC de 24 h, SleepWise, estresse), `padroes_risco_relogio`, `analises_sessao`, `relogio_eventos_vistos`. Tudo com `pessoa_id` e a `fonte`; apaga em cascata na exclusão da conta |
 | Personal | `mensagens`, `memoria`, `propostas` |
 | Avisos | `inscricoes_push`, `avisos_enviados`, `preferencias_avisos` |
-| Assinatura | `assinaturas` (plano, estado, datas, forma, quem paga, códigos do Asaas), `pagamentos`, `asaas_eventos_vistos` (cada aviso do Asaas tratado uma vez só) |
+| Acesso (DEC-150) | `pedidos_acesso` (o e-mail, o estado, as datas, o resumo do código do link; [acesso.md](acesso.md)) |
 | Administrador | `admin_acesso`, `admin_codigos`, `admin_tentativas`, `admin_sessoes`, `admin_lembrancas`, `admin_registro` (as seis no `013_admin_entrada`, DEC-147), `admin_chaves` (com `modo_profissional`: ligada ou não, quem ligou, quando), `uso_ia`, `precos_ia` (as falhas ficam no grupo Sistema) |
 | Base técnica (`sql/003_base_tecnica.sql`, DEC-124) | `protocolos` (id, versão, área, para quem vale, regras, fontes, estado, `aprovado_por`, `aprovado_em`), `trechos_protocolo` (os pedaços para a busca, com o índice de texto), `exercicios` (o catálogo, com `padrao_movimento` e `regiao_carga`), gravados pelo 04; as vistas `protocolos_vigentes` e `exercicios_vigentes` (só o aprovado); `amostras_plano` (os planos dos cenários, nunca de pessoas) entra com o 78 (DEC-051, DEC-067) |
 | Sistema (`sql/001_sistema.sql`, DEC-106) | `estado_workflows` (o que cada workflow lembra; a última rodada de cada rotina), `falhas` (DEC-018), `textos_fixos` (as mensagens de segurança e as palavras de risco, com versão), `sql_aplicados` (o que o workflow 00 já aplicou, com o resumo de cada arquivo) |
@@ -266,8 +264,7 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
 | `POST /perfil` | 11 | Você (as páginas de ajuste) |
 | `POST /consentimento`, `GET /meus-dados`, `POST /excluir` | 12, 13, 14 | Privacidade |
 | `POST /responsavel/convite`, `POST /responsavel/estado` (o adolescente); `POST /responsavel/codigo`, `POST /responsavel/entrar` (o responsável, pelo e-mail); `POST /responsavel/area`, `POST /responsavel/confirmar` (o responsável, com a sessão dele); `POST /responsavel/config` (no próximo par, DEC-137) | 15 | Vínculo com o responsável (14 a 17 anos) |
-| `POST /assinatura/assinar`, `POST /assinatura/trocar`, `POST /assinatura/cancelar`, `GET /assinatura` | 70 | Assinatura (a pessoa ou o responsável) |
-| `POST /asaas` | 70 | Avisos do Asaas (não é chamado pelo app) |
+| `POST /acesso/pedir`, `POST /acesso/confirmar` | 16 | O pedido de acesso, pelo site (não é chamado pelo app) |
 | `POST /admin/entrar`, `/admin/codigo`, `/admin/reenviar`, `/admin/senha-pedir`, `/admin/senha` e `/admin/sair` (75); `POST /admin/acao`, `GET /admin/tela` (76, 78) | 75, 76, 78 | Área do administrador (Protocolos pelo 78) |
 | `POST /conhecimento` | 04 | Publicação de `conhecimento/` (só a Action, não é chamado pelo app) |
 | `POST /cenarios` | 78 | Os cenários antes do Merge (só a Action, não é chamado pelo app) |
@@ -292,8 +289,8 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
   em 01/12/2026): os dados de saúde ficam no Brasil. As cópias de segurança: o backup da VPS inteira, com a
   restauração testada antes do primeiro usuário (DEC-110). A IA é a OpenAI, fora do Brasil (DEC-016): é transferência internacional e pede as
   cláusulas-padrão (tarefa jurídica do Jean, DEC-036; ver [tecnico.md](../pesquisa/tecnico.md), seção 10).
-- **Pagamento:** o número do cartão e o CPF nunca passam pelo banco do Toada; vão direto ao Asaas
-  ([assinatura.md](assinatura.md)).
+- **Sem pagamento:** o Toada é gratuito e só por convite (DEC-150); não há cartão, CPF nem cobrança. O pedido de acesso
+  guarda só o e-mail, pelos prazos de [acesso.md](acesso.md).
 - **Administrador:** a área nunca devolve conteúdo de saúde; os alertas de segurança só em número
   ([administrador.md](administrador.md)).
 - **Sem Adminer e sem porta pública** (DEC-110). O banco só é alcançado de dentro do Docker: pelo n8n, com o usuário
@@ -312,7 +309,7 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
   consentimento da conexão (Q-170, tarefa jurídica). Desconectar ou excluir a conta revoga a autorização no fabricante
   e apaga o token na hora (acordo da Polar, 3.3).
 - **Base técnica:** os arquivos de `conhecimento/` não têm dado de pessoa; as amostras saem só dos cenários (DEC-067).
-- Exclusão: o 14 bloqueia na hora, manda o e-mail com o "Desfazer" e cancela a assinatura no Asaas (quando ela existir, PR 27 da entrega 1); o 02 apaga depois dos 7 dias para desfazer (DEC-030); fica só o registro do pedido, sem dado de saúde.
+- Exclusão: o 14 bloqueia na hora, manda o e-mail com o "Desfazer" e encerra as sessões; o 02 apaga depois dos 7 dias para desfazer (DEC-030); fica só o registro do pedido, sem dado de saúde.
 
 ## Ordem de implementação (DEC-010)
 
@@ -320,7 +317,7 @@ Tudo acima está desenhado. Os workflows entram na mesma ordem das entregas de [
 
 | Entrega | Workflows |
 | --- | --- |
-| 1. Base | 00 a 04 (sistema, ligação com o GitHub e a publicação do conhecimento); 10 a 15 (conta e responsável, com o começo novo); 20 a 24 (personal, com a busca da Dani); 30 a 36 (comida e água, com as ideias por grupos e os grupos da semana); 50 a 52 (avisos); 70 e 71 (assinatura); 75 a 78 (administrador, com a chave Modo profissional e os Protocolos) |
+| 1. Base | 00 a 04 (sistema, ligação com o GitHub e a publicação do conhecimento); 10 a 16 (conta, responsável e o pedido de acesso, com o começo novo); 20 a 24 (personal, com a busca da Dani); 30 a 36 (comida e água, com as ideias por grupos e os grupos da semana); 50 a 52 (avisos); 75 a 78 (administrador, com a chave Modo profissional e os Protocolos) |
 | 2. Musculação | 40, 41 e 44 (ciclo e deload) |
 | 3. Corrida, caminhada e bike | 42 e 63 (clima); no 40, as zonas e os planos até 21 km. **A Polar (DEC-084):** 43, 45, 47, 48 e 49 |
 | 4. Evolução | 60, 61 e 62; 64 (medidas e testes), 65 (exames) e 66 (retorno do mês); os itens do Modo profissional no 35, 36 e 40 |

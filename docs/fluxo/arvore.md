@@ -36,7 +36,7 @@ Testes (E9), e mudam H, C7, C8, T5, E2, E4, V5, V6 e a Área do responsável (DE
 ## A árvore
 
 Os nomes que a pessoa lê (definitivos, DEC-049) estão em [voz.md](../design/voz.md), seção 6. Aqui ficam os nomes de
-trabalho e o código de cada tela (H, C2, V13), que os outros documentos usam. Os passos do começo usam o código `passo-N` (o número da
+trabalho e o código de cada tela (H, C2, V10), que os outros documentos usam. Os passos do começo usam o código `passo-N` (o número da
 tabela de [entrada.md](entrada.md)); o convite do responsável é R1; a área do administrador usa os códigos de
 [administrador.md](administrador.md) (AE, AH, AP a AY). Cada tela do protótipo declara o seu código
 (`<html data-tela="C7">`), e o `scripts/conferir_fase2.mjs` confere que os dois lados batem. As telas novas da frente profissional
@@ -105,9 +105,9 @@ flowchart TD
     V10 --> V11["Excluir conta"]
     V11 -.->|"o e-mail do pedido"| V11a["Desfazer a exclusão<br/>(pelo e-mail)"]
     V --> V12["Responsável<br/>(14 a 17 anos)"]
-    V --> V13["Assinatura"]
     V --> V14["Aparência"]
 
+    SITE["Site e pedido de acesso<br/>(acesso.md, DEC-150 e DEC-151)"] -.->|"o e-mail de aceite"| COM
     COM["Começo<br/>(passo-1 a passo-17, entrada.md)"] --> H
     R1["O convite do responsável<br/>(e-mail, código e confirmar o vínculo)"] --> R
     R["Área do responsável<br/>(outra conta)"]
@@ -115,7 +115,6 @@ flowchart TD
     R2 --> R3["Permissões e limites"]
     R2 --> R4["Avisos e tempo de uso"]
     R2 --> R5["Encerrar o vínculo ou excluir a conta"]
-    R2 --> R6["Assinatura (o responsável paga)"]
     R2 --> R7["Exames do adolescente<br/>(o responsável envia)"]
 
     ADM["Área do administrador<br/>(só o Jean, administrador.md)"]
@@ -137,7 +136,7 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 - **O que mostra, nesta ordem:**
   1. o que espera a pessoa, uma coisa por vez, nesta prioridade: um `alerta_seguranca` (inclui, desde a frente
      profissional, a energia disponível baixa, DEC-055, e o valor crítico de exame, DEC-065, com "Já fui atendido");
-     um pagamento atrasado ou a conta pausada ([assinatura.md](assinatura.md)); o fim do teste (a partir do dia 5);
+     a conta pausada pelo administrador (DEC-090);
      uma `proposta` da Dani para confirmar; a pergunta do dia ([entrada.md](entrada.md)), que agora inclui as
      confirmações do que a Dani inferiu dos registros (horários, como come, melhores dias; DEC-062). **Com relógio
      (DEC-082, DEC-088):** um padrão de risco do relógio entra logo depois do `alerta_seguranca`, com o texto fixo e
@@ -558,7 +557,7 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 - **Ação principal:** nenhuma ação única; é um índice. Cada linha mostra o estado ("3 restrições", "Avisos: até 2 por
   dia").
 - **O que mostra, nesta ordem:** Corpo; Objetivos; Comida; Treino; Saúde e segurança; O que a Dani sabe; Avisos;
-  Apps conectados; Aparência; Assinatura; Privacidade e dados; de 14 a 17 anos, Responsável; e, por último, sair da
+  Apps conectados; Aparência; Privacidade e dados; de 14 a 17 anos, Responsável; e, por último, sair da
   conta.
 
 | Tela | Ação principal | O que tem | Toques |
@@ -577,7 +576,6 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 | Privacidade e dados (V10) | "Baixar meus dados" | os `consentimentos` (e retirar cada um, inclusive o dos exames e o dos dados de saúde; o de saúde retirado se dá de novo ali mesmo, depois de ler o texto do passo 3, +1 toque, e, de 14 a 17, só se o próprio adolescente retirou, DEC-135, DEC-136), o que é guardado e onde; no fim e separado, "Excluir conta" | 2 |
 | Excluir conta (V11) | "Excluir conta e dados" | o que será apagado, quando, e o que não dá para desfazer; confirmação escrevendo uma palavra | 3 |
 | Desfazer a exclusão (V11a), tela de passo, fora do app: abre pelo link do e-mail do pedido (DEC-136) | "Desfazer a exclusão" | que a conta volta como estava e que a pessoa entra de novo pelo código no e-mail; feito, "A conta voltou" e "Entrar"; link usado ou vencido, o aviso e "Entrar". Só desfaz com o toque, nunca só por abrir o link. Quem perdeu o e-mail: na entrada, depois do código, a conta sendo excluída mostra "Mandar o e-mail de novo", e o código novo troca o anterior (DEC-141); na exclusão pedida pelo responsável, o e-mail novo vai para ele, que pediu, e o adolescente vê isso (DEC-142) | 1 (do e-mail) |
-| Assinatura (V13) | "Assinar" (no teste ou pausada); "Trocar de plano" (ativa) | o estado, o plano, quem paga, o próximo pagamento, a forma, os pagamentos com recibo, "Trocar a forma de pagamento" e, no fim e separado, "Cancelar assinatura". De 14 a 17, só o estado e quem paga, com "Avisar o responsável" quando o teste estiver acabando ou um pagamento atrasar ([assinatura.md](assinatura.md)) | 2 |
 | Responsável (V12), só de 14 a 17 | "Reenviar convite" (enquanto não confirmado) | quem é o responsável, o estado do vínculo, o que ele vê e controla (inclusive, na entrega 4, que ele pode enviar exames, R7), e "Compartilhar com o responsável" para o que o adolescente quiser mostrar (a proposta de [dados.md](dados.md), `responsavel`; Q-065) | 2 |
 
 ### O que muda de 14 a 17 anos (modo adolescente, DEC-012)
@@ -617,11 +615,17 @@ telas e os toques são os mesmos; muda o conteúdo:
 
 Os limites fixos ([ciencia.md](../pesquisa/ciencia.md)) e as regras de 14 a 17 continuam por cima de tudo (DEC-051).
 
-### Pausada (assinatura)
+### Pausada (pelo administrador)
 
-Quando a assinatura está pausada ([assinatura.md](assinatura.md)), as telas são as mesmas, só para ver: o Hoje explica
-o que dá para fazer, com "Assinar" como ação principal; registrar, falar com a IA e os avisos ficam fechados; baixar
+Quando o administrador pausa o acesso (DEC-090; o Toada não tem assinatura, DEC-150), as telas são as mesmas, só para
+ver: o Hoje explica o que aconteceu e o que dá para fazer; registrar, falar com a IA e os avisos ficam fechados; baixar
 os dados e excluir a conta continuam.
+
+### Antes do app: o site e o pedido de acesso
+
+O Toada é gratuito e só por convite (DEC-150). Quem não tem conta chega pelo site, toca em "Pedir para entrar" e, aceito
+pelo Jean, abre o Começo pelo e-mail de aceite. O fluxo e os toques estão em [acesso.md](acesso.md); o site tem o fluxo
+dele (DEC-151).
 
 ### Área do administrador
 
@@ -635,7 +639,7 @@ O responsável entra pelo convite (código no e-mail) e vê só o que é dele.
 - **Para que serve:** acompanhar e ajustar o que a lei e a família pedem, sem ler a vida do adolescente.
 - **Ação principal:** no primeiro acesso, "Confirmar o vínculo"; depois, abrir o adolescente vinculado.
 - **O que mostra:** o adolescente vinculado (R2), com o estado da conta; as configurações e os consentimentos (R3), que
-  ele pode deixar mais restritos; os avisos e o tempo de uso (R4); a assinatura, que ele paga (R6, DEC-024); os exames
+  ele pode deixar mais restritos; os avisos e o tempo de uso (R4); os exames
   do adolescente (R7); e, no fim e separado, encerrar o vínculo ou excluir a conta do adolescente (R5). A área é a
   mesma de 14 a 17 anos (DEC-035).
 - **O que não mostra** (proposta; o alcance é tarefa do advogado, DEC-031): a conversa, os registros de comida e de peso e a memória, a não ser o que o
@@ -754,8 +758,6 @@ O responsável entra pelo convite (código no e-mail) e vê só o que é dele.
 | Ver um marcador do exame (E7b) | Raro | 3 |
 | Mudar uma meta | Raro | 3 a 4 |
 | Mudar de objetivo | Raro | 3 a 4 |
-| Assinar (no fim do teste) | Uma vez | 5, mais o pagamento no Asaas |
-| Cancelar a assinatura | Raro | 4 a 5 |
 | Excluir conta | Raro | 5 |
 
 ## Ordem de implementação (DEC-010)
@@ -765,7 +767,7 @@ estão aqui, sem redesenhar. A frente profissional (20/11/2026) acrescenta itens
 
 | Entrega | O que entra | Telas |
 | --- | --- | --- |
-| 1. Base | Começo (com o modo adolescente e o responsável), Hoje, conversa, comida (foto, código de barras, busca, repetir, texto), água, metas, segurança, avisos básicos (treino, sumiu), Você e privacidade, **assinatura** e **área do administrador** (DEC-027), a ligação do n8n com o GitHub. **Frente profissional:** a base e a busca da Dani (workflows 24 e 04), a chave do Modo profissional, "Por que este número", o gasto visível, as ideias de refeição por grupos, os grupos da semana, o sal pela lupa, o começo novo, a inferência com confirmação, a energia disponível, o teto de suplemento, a gestação sem meta, o rim sem meta de proteína, o Hoje de 14 a 17 sem calorias e a cintura no ponto médio | H, P, PQ, C, C2, C3, C4, C6, C7, C8, C9 (grupos), C10 (grupos), V a V13, R a R6, administrador |
+| 1. Base | Começo (com o modo adolescente e o responsável), Hoje, conversa, comida (foto, código de barras, busca, repetir, texto), água, metas, segurança, avisos básicos (treino, sumiu), Você e privacidade, o **pedido de acesso** (DEC-150) e a **área do administrador** (DEC-027), a ligação do n8n com o GitHub. **Frente profissional:** a base e a busca da Dani (workflows 24 e 04), a chave do Modo profissional, "Por que este número", o gasto visível, as ideias de refeição por grupos, os grupos da semana, o sal pela lupa, o começo novo, a inferência com confirmação, a energia disponível, o teto de suplemento, a gestação sem meta, o rim sem meta de proteína, o Hoje de 14 a 17 sem calorias e a cintura no ponto médio | H, P, PQ, C, C2, C3, C4, C6, C7, C8, C9 (grupos), C10 (grupos), V a V13, R a R6, administrador |
 | 2. Musculação | Planos, treino de hoje, treino em andamento, fim do treino, histórico, exercício, plano da semana. **Frente profissional:** o ciclo do treino e o deload, o catálogo com padrão de movimento e região que carrega, o teste de campo | T, T2, T3, T4, T7, T8, T9, T10 |
 | 3. Corrida, caminhada e bike | Planos, preparo do dia (água, sal e comida), registro, clima. **Frente profissional:** as zonas pela fala e pelo esforço, os planos até 21 km, o longão de 14 a 17 com no máximo 5%. **Relógios (DEC-084):** a Polar inteira: conectar com o consentimento, desconectar, o treino importado com a regra que junta, a análise da sessão, o gasto com os dois números, o sono e a recuperação, os padrões de risco e a fonte em todo dado | T5, T6, T7, T11, V9, V9a, V9b |
 | 4. Evolução | Peso pela tendência, medidas, gordura estimada, força, corrida e bike, resumo da semana, ajuste da semana, marcos. **Frente profissional:** a cintura pela altura, a carga da semana, as medidas do corpo e a bioimpedância, os exames (e os do adolescente, pelo responsável), o retorno do mês e o relatório para o profissional, os testes, e os itens do Modo profissional (plano de refeições com substituições, proteína por refeição, miligramas, dobras uma a uma, maratona e ultra, sugestão por exame, acréscimo da gestação) | E, E2, E3, E4, E5, E6, E6a, E7, E7a, E7b, E8, E9, R7; C9 e C10 no Modo profissional. Com a Polar: a evolução da corrida e da bike em E4 (DEC-088) |
@@ -781,7 +783,7 @@ Todas respondidas:
 3. ~~Foto salva sozinha~~ → "conferir e Salvar" (DEC-027).
 4. ~~GPS~~ → sem GPS; registrar depois ou importar (DEC-027).
 5. ~~Nomes das seções~~ → Hoje, Comida, Treino, Evolução, Você (nomes de trabalho, DEC-027).
-6. ~~Ordem de implementação~~ → fica, com a assinatura e o administrador na entrega 1 (DEC-027).
+6. ~~Ordem de implementação~~ → fica, com o administrador na entrega 1 (DEC-027; a assinatura saiu, DEC-150).
 7. ~~O que o responsável vê~~ → a proposta fica; o alcance é tarefa do advogado (DEC-031).
 8. ~~"Por que este número", gasto visível, retorno do mês, testes, carga, cintura pela altura, Hoje de 14 a 17~~ →
    telas PQ, C8, E8, E9, E4, E2 e H (DEC-063).
