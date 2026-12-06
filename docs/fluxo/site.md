@@ -90,7 +90,7 @@ sem número de quilos (DEC-011, [regulacao.md](../pesquisa/regulacao.md)).
 
 | Página | Normal | Vazio | Erro | 14 a 17 |
 | --- | --- | --- | --- | --- |
-| SI2 Pedir para entrar | O e-mail, a caixa, o aviso do e-mail e "Pedir para entrar" | "Pedir para entrar" desligado até o e-mail e a caixa | E-mail inválido; sem a caixa: "O Toada é a partir de 14 anos." (nada é mandado); limite da rede (DEC-129); "Não deu para mandar o e-mail agora. Tente de novo em alguns minutos." | O mesmo pedido; a frase do modo de 14 a 17 junto da caixa |
+| SI2 Pedir para entrar | O e-mail, a caixa, o aviso do e-mail e "Pedir para entrar" | "Pedir para entrar" desligado até o e-mail e a caixa | E-mail inválido; sem a caixa: "O Toada é a partir de 14 anos." (nada é mandado); limite da rede (DEC-129) (a resposta sai antes do e-mail: se ele não sai, a falha vai ao administrador e a pessoa usa "Mandar de novo" em SI3) | O mesmo pedido; a frase do modo de 14 a 17 junto da caixa |
 | SI3 Pedido enviado | "Mandamos um e-mail para confirmar o pedido.", com o e-mail escrito | — | "Mandar de novo" no limite (até 5 por hora) | — |
 | SI4 Confirmar o pedido | O e-mail escrito (o servidor devolve só o e-mail escondido) e "Confirmar o pedido" | Sem código no endereço: "Este link não está completo. Peça para entrar de novo." | Link vencido (24 horas): "Este link venceu. Peça para entrar de novo." | — |
 | SI5 Pedido confirmado | "Pedido confirmado. Você recebe um e-mail quando ele for aceito." Sem prazo (Q-212) | — | — | — |
