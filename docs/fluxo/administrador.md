@@ -326,6 +326,8 @@ Detalhe em [arquitetura.md](arquitetura.md) (faixa 70–79, DEC-030):
 Quem revisa os textos fixos de segurança antes de "Publicar" é a tarefa Q-016, tarefa jurídica do Jean (DEC-031,
 DEC-036); os textos novos de exame e de micronutrientes passam também pelo CRN ou pelo médico (DEC-058).
 
+- Q-215 Pausa e reativação de 14 a 17: o responsável confirmado também recebe o e-mail? Sugestão: sim, o mesmo aviso,
+  sem o motivo da pausa.
 - ~~Q-207 a Q-209 O pedido de acesso~~ → a confirmação, a recusa, os prazos e a idade (DEC-153).
 - ~~Q-205 O primeiro acesso~~ → pelo link "Primeiro acesso ou esqueci a senha" (DEC-148).
 - ~~Q-206 Um teto do dia na senha nova~~ → 20 códigos errados em 24 horas fecham até o dia seguinte (DEC-149).

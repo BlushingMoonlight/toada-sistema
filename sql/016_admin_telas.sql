@@ -27,6 +27,52 @@ ALTER TABLE toada.pessoas ADD COLUMN IF NOT EXISTS pausa_motivo text CHECK (leng
 COMMENT ON COLUMN toada.pessoas.pausada_em IS 'Quando o administrador pausou o acesso (estado pausada); vazio fora da pausa (DEC-157).';
 COMMENT ON COLUMN toada.pessoas.pausa_motivo IS 'O motivo da pausa, escrito pelo administrador, até 200 letras; só ele vê. Vazio fora da pausa.';
 
+-- A conta pausada também pode ser excluída (pela própria pessoa no 14, pelo responsável no 15 ou pelo administrador):
+-- o "Desfazer" a devolve pausada.
+ALTER TABLE toada.exclusoes DROP CONSTRAINT IF EXISTS exclusoes_estado_antes_check;
+ALTER TABLE toada.exclusoes ADD CONSTRAINT exclusoes_estado_antes_check
+  CHECK (estado_antes IN ('ativa', 'aguardando_responsavel', 'pausada'));
+COMMENT ON COLUMN toada.exclusoes.estado_antes IS 'O estado da conta antes do pedido, para o desfazer devolver o mesmo (ativa, pausada, ou aguardando o responsável de 14 a 17).';
+
+-- De 14 a 17, o vínculo que acaba durante a pausa termina a pausa: a conta passa a esperar um responsável e os 90 dias
+-- começam na hora, como na conta ativa (DEC-140, DEC-143). A pausa nunca segura os dados de um menor sem responsável.
+CREATE OR REPLACE FUNCTION toada.encerrar_vinculo(p_resp uuid, p_vinculo uuid)
+RETURNS jsonb
+LANGUAGE plpgsql
+SET search_path = toada, public
+AS $fn$
+DECLARE
+  v_v record;
+BEGIN
+  SELECT * INTO v_v FROM toada.vinculo_do_responsavel(p_resp, p_vinculo);
+  IF NOT FOUND THEN RETURN jsonb_build_object('ok', false, 'motivo', 'sem_vinculo'); END IF;
+  UPDATE toada.vinculos SET estado = 'encerrado', encerrado_em = now() WHERE id = v_v.vinculo_id;
+  UPDATE toada.pessoas SET estado = 'aguardando_responsavel', aguardando_desde = now(),
+         aviso_sem_responsavel = NULL, aviso_sem_responsavel_em = NULL, pausada_em = NULL, pausa_motivo = NULL,
+         atualizada_em = now()
+   WHERE id = v_v.adolescente_id AND estado IN ('ativa', 'pausada');
+  RETURN jsonb_build_object('ok', true, 'email', v_v.email, 'nome', v_v.nome, 'apagar_em', now() + interval '90 days');
+END
+$fn$;
+COMMENT ON FUNCTION toada.encerrar_vinculo(uuid, uuid) IS 'Workflow 15: R5, o responsável encerra o vínculo; a conta (ativa ou pausada) volta a esperar um responsável, e os 90 dias começam (DEC-140, DEC-157).';
+
+CREATE OR REPLACE FUNCTION toada.responsavel_saindo()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path = toada, public
+AS $fn$
+BEGIN
+  UPDATE toada.pessoas p SET estado = 'aguardando_responsavel', pausada_em = NULL, pausa_motivo = NULL, atualizada_em = now()
+    FROM toada.vinculos v
+   WHERE v.responsavel_id = OLD.id AND v.estado = 'confirmado' AND p.id = v.adolescente_id
+     AND p.estado IN ('ativa', 'pausada') AND toada.faixa_etaria(p.data_nascimento) = '14-17';
+  UPDATE toada.vinculos SET estado = 'encerrado', encerrado_em = now()
+   WHERE responsavel_id = OLD.id AND estado IN ('convidado', 'confirmado');
+  RETURN OLD;
+END
+$fn$;
+COMMENT ON FUNCTION toada.responsavel_saindo() IS 'Antes de apagar um responsável: encerra os vínculos vivos dele e devolve o adolescente de 14 a 17 (ativo ou pausado) ao estado aguardando_responsavel (DEC-035, DEC-125, DEC-157).';
+
 -- 2. As chaves do Sistema (liga e desliga, com registro). O Modo profissional começa desligado (DEC-052).
 
 CREATE TABLE IF NOT EXISTS toada.admin_chaves (
@@ -131,7 +177,7 @@ CREATE OR REPLACE FUNCTION toada.admin_pouco(p_n bigint)
 RETURNS jsonb
 LANGUAGE sql IMMUTABLE
 AS $fn$ SELECT CASE WHEN p_n > 0 AND p_n < 5 THEN to_jsonb('menos de 5'::text) ELSE to_jsonb(p_n) END; $fn$;
-COMMENT ON FUNCTION toada.admin_pouco(bigint) IS 'Números de 1 a 4 aparecem como "menos de 5" (administrador.md, Segurança das pessoas).';
+COMMENT ON FUNCTION toada.admin_pouco(bigint) IS 'Números de 1 a 4 aparecem como "menos de 5" (administrador.md, Segurança das pessoas). Sem uso até os alertas do grupo 4, que a tela Segurança passa a mostrar.';
 
 -- O custo do mês, em dólar.
 CREATE OR REPLACE FUNCTION toada.admin_custo_mes()
@@ -219,7 +265,7 @@ BEGIN
              'id', q.id, 'email', q.email, 'nome', q.nome, 'faixa', toada.admin_faixa(q.data_nascimento),
              'estado', q.estado, 'criada_em', q.criada_em, 'ultimo_uso', toada.admin_ultimo_uso(q.id),
              'aceito_em', q.aceito_em, 'pausada_em', q.pausada_em, 'pausa_motivo', q.pausa_motivo,
-             'apagar_em', (SELECT e.apagar_em FROM toada.exclusoes e WHERE e.pessoa_id = q.id ORDER BY e.apagar_em DESC LIMIT 1),
+             'apagar_em', (SELECT e.apagar_em FROM toada.exclusoes e WHERE e.pessoa_id = q.id AND e.desfeita_em IS NULL AND e.apagada_em IS NULL ORDER BY e.apagar_em DESC LIMIT 1),
              'uso', jsonb_build_object(
                'pesagens', (SELECT count(*) FROM toada.pesagens w WHERE w.pessoa_id = q.id),
                'mensagens_ia_mes', (SELECT count(*) FROM toada.uso_ia u WHERE u.pessoa_id = q.id AND u.funcao = 'conversa' AND u.em >= v_mes)),
@@ -307,6 +353,9 @@ BEGIN
   ELSE
     RETURN jsonb_build_object('ok', false, 'motivo', 'tela_desconhecida');
   END CASE;
+EXCEPTION WHEN invalid_text_representation OR numeric_value_out_of_range THEN
+  -- Um id que não é número nem uuid: o mesmo que não achar.
+  RETURN jsonb_build_object('ok', false, 'motivo', 'pedido_invalido');
 END
 $fn$;
 COMMENT ON FUNCTION toada.admin_tela(text, jsonb) IS 'Workflow 76 (POST /admin/tela): o que cada tela do administrador mostra. Nunca saúde, conversa nem alerta de uma pessoa (administrador.md, DEC-157). Só depois da toada.admin_porteiro.';
@@ -350,7 +399,10 @@ BEGIN
              pausada_em = NULL, pausa_motivo = NULL, atualizada_em = now()
        WHERE id = v_q.id;
       INSERT INTO toada.admin_registro (evento) VALUES ('pessoa_reativada');
-      RETURN jsonb_build_object('ok', true, 'aviso', jsonb_build_object('tipo', 'reativacao', 'para', v_q.email));
+      SELECT estado INTO v_q.estado FROM toada.pessoas WHERE id = v_q.id;
+      -- O estado novo vai ao 76 (o texto do e-mail muda quando a conta volta a esperar o responsável) e à tela.
+      RETURN jsonb_build_object('ok', true, 'estado', v_q.estado,
+               'aviso', jsonb_build_object('tipo', 'reativacao', 'para', v_q.email, 'estado', v_q.estado));
     ELSIF p_acao = 'mandar_dados' THEN
       IF v_q.estado = 'excluindo' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'estado_nao_permite'); END IF;
       INSERT INTO toada.admin_registro (evento) VALUES ('dados_enviados');

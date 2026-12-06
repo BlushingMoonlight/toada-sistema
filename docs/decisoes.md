@@ -16,7 +16,11 @@ Próximo número livre: **DEC-158**.
 - **A pausa (DEC-090):** só a conta ativa pausa (a de 14 a 17 que espera o responsável segue o relógio dos 90 dias,
   DEC-143). Reativar devolve "ativa"; de 14 a 17 sem vínculo confirmado, volta a esperar o responsável, nunca fica
   ativa sem ele. O estado `pausada` chega aos workflows pelo porteiro; os de registrar, conversar e avisar (grupos 4
-  e 5) param com ele.
+  e 5) param com ele. Até lá, a pausa não trava nada no app, e o e-mail da pausa só promete o que já vale: nada foi
+  apagado, e ver, baixar os dados e excluir a conta continuam. A conta pausada pode ser excluída pela pessoa, pelo
+  responsável e pelo administrador (o "Desfazer" a devolve pausada). De 14 a 17, o vínculo que acaba durante a pausa
+  termina a pausa: a conta passa a esperar um responsável e os 90 dias começam na hora (DEC-140), para a pausa nunca
+  segurar os dados de um menor sem responsável.
 - **A exclusão pelo administrador** é a mesma do workflow 14: o e-mail com o "Desfazer" sai antes de encerrar as
   sessões; se o e-mail não sai, o pedido é desfeito (DEC-135).
 - **O e-mail que não sai:** o aceite volta à lista; a exclusão é desfeita; a pausa, a reativação e os dados ficam
