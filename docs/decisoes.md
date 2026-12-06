@@ -3,7 +3,22 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-171**.
+Próximo número livre: **DEC-172**.
+
+## DEC-171 — O último toque da confirmação do pedido fica óbvio
+
+06/12/2026. Achado no teste de ponta a ponta do Jean: ele abriu o link do e-mail, achou que tinha confirmado, e o
+pedido ficou "não confirmado", porque faltava tocar no botão da página. A proteção continua: abrir o link não confirma
+nada, porque o antivírus do e-mail abre links sozinho (DEC-153). O que muda é o texto, nos três lugares do caminho
+([acesso.md](fluxo/acesso.md)):
+
+- **o site, depois do pedido:** diz os dois toques que faltam, o link do e-mail e, na página, "Confirmar o pedido";
+- **o e-mail (workflow 16):** "Falta um toque para confirmar: abra o link e, na página que abrir, toque em 'Confirmar o
+  pedido'. Só abrir o link não confirma.";
+- **a página de confirmação:** o título passa a ser "Falta só um toque: confirme o seu pedido", acima do botão, com o
+  porquê em uma frase.
+
+Os toques não mudam: 6 do site até o pedido confirmado.
 
 ## DEC-170 — Sem limite diário de mensagens e de fotos no grupo convidado
 

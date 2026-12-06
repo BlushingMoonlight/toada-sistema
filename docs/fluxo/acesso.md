@@ -38,9 +38,9 @@ flowchart TD
 | --- | --- | --- | --- | --- |
 | 1 | O site (o que o Toada é, para quem, como funciona) | "Pedir para entrar" | — | 1 |
 | 2 | O pedido: o e-mail; a caixa "Tenho 14 anos ou mais" (DEC-153); em poucas linhas, para que o e-mail é usado (só para responder o pedido e, aceito, para entrar), por quanto tempo fica guardado, e o link da Política | Escreve o e-mail, marca a caixa, "Pedir para entrar" | `pedido_acesso` | 3 |
-| 3 | "Mandamos um e-mail para confirmar o pedido." Com o e-mail escrito, "Não chegou? Mandar de novo" e "Trocar o e-mail" | Abre o e-mail (fora do site) | — | 0 |
-| 4 | O e-mail: quem pediu (o próprio e-mail), o que é o Toada em uma frase e "Confirmar o pedido" (vale 24 horas). Se não foi a pessoa, é só ignorar | "Confirmar o pedido" (abre a página de confirmação do site) | — | 1 |
-| 5 | A página de confirmação, com o e-mail escrito e "Confirmar o pedido". **Abrir o link não confirma nada:** o antivírus do e-mail abre links sozinho, e só o toque no botão confirma ([site.md](../pesquisa/site.md), seção 2) | "Confirmar o pedido" | — | 1 |
+| 3 | "Mandamos um e-mail para confirmar o pedido." Com o e-mail escrito, os dois toques que faltam (o link do e-mail e, na página, "Confirmar o pedido"; DEC-171), "Não chegou? Mandar de novo" e "Trocar o e-mail" | Abre o e-mail (fora do site) | — | 0 |
+| 4 | O e-mail: quem pediu (o próprio e-mail), o que é o Toada em uma frase, que **falta um toque na página** e que só abrir o link não confirma (DEC-171), e o link (vale 24 horas). Se não foi a pessoa, é só ignorar | O link (abre a página de confirmação do site) | — | 1 |
+| 5 | A página de confirmação, que diz primeiro, em destaque, **"Falta só um toque: confirme o seu pedido"** (DEC-171), com o e-mail escrito, o porquê em uma frase e "Confirmar o pedido". **Abrir o link não confirma nada:** o antivírus do e-mail abre links sozinho, e só o toque no botão confirma ([site.md](../pesquisa/site.md), seção 2) | "Confirmar o pedido" | — | 1 |
 | 6 | "Pedido confirmado. Você recebe um e-mail quando ele for aceito." Nenhuma promessa de prazo | — | — | 0 |
 
 **6 toques** do site até o pedido confirmado (1 no site, 3 no pedido, 1 no e-mail, 1 na página de confirmação).
