@@ -1066,7 +1066,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const w = $('Receber (sair)').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body || {};\nconst lembranca = /^[A-Za-z0-9_-]{43}$/.test(String(b.lembranca || '')) ? b.lembranca : '';\nreturn [{ json: { token, todos: b.todos === true, lembranca } }];"
+        "jsCode": "const w = $('Receber (sair)').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro do administrador (toada.admin_porteiro), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body || {};\nconst lembranca = /^[A-Za-z0-9_-]{43}$/.test(String(b.lembranca || '')) ? b.lembranca : '';\nreturn [{ json: { token, todos: b.todos === true, lembranca } }];"
       },
       "id": "75ef2714-2fd7-44f5-b482-ada2ae211ab7",
       "name": "Ler o pedido (sair)",

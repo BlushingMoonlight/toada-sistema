@@ -19,7 +19,8 @@ vê ficam como sugestão até a resposta dele (Q-205 e Q-206).
   nova só valem com o desafio deles; o da entrada vale 30 minutos depois da senha certa. Assim ninguém chuta o código
   sem ter acertado a senha.
 - **O bloqueio** é por lugar (a rede, com o segredo da DEC-129, com outro rótulo): 5 erros em 15 minutos, somando a
-  senha e o código, bloqueiam o lugar até 15 minutos depois do último erro. IP vazio ou ilegível conta como um lugar
+  senha e o código, bloqueiam o lugar até 15 minutos depois do último erro (o 5º), contados do bloqueio gravado no
+  registro, e não do primeiro erro. IP vazio ou ilegível conta como um lugar
   só. A resposta diz quantas tentativas faltam.
 - **Os códigos** (6 números, 10 minutos, uma vez só, vale o último; cada um cai no 5º erro) têm o limite da DEC-126:
   até 5 por hora, contados à parte na entrada e na senha nova, para quem pede a senha nova não travar a entrada. O
@@ -29,7 +30,8 @@ vê ficam como sugestão até a resposta dele (Q-205 e Q-206).
   (OWASP, `pesquisa/design.md`, seção 10). Só o e-mail do administrador recebe o código.
 - **"Lembrar este aparelho"** é o interruptor da tela do código, que já vinha marcado no protótipo aprovado (AE) e no
   `design/voz.md`: marcado, o aparelho é lembrado depois da primeira entrada, como diz o `fluxo/administrador.md`.
-- **A senha nova** encerra todas as sessões e esquece todos os aparelhos lembrados.
+- **A senha nova** encerra todas as sessões, esquece todos os aparelhos lembrados e derruba os códigos pendentes e os
+  desafios de antes dela.
 - **O e-mail trocado** (o segredo `ADMIN_EMAIL` com outro valor) encerra as sessões, esquece os aparelhos e
   invalida os códigos; a senha continua, e a entrada passa a pedir o e-mail novo. O mesmo e-mail não muda nada.
 - **O caminho do e-mail:** a Action "Publicar no banco e no n8n" manda o segredo ao workflow 00, pela mesma
@@ -47,7 +49,8 @@ vê ficam como sugestão até a resposta dele (Q-205 e Q-206).
   e e-mail gravado ou trocado, com o resumo do lugar; nunca a senha, o código, o token nem o e-mail.
 - **Até a resposta da Q-205**, o primeiro acesso é pelo "Primeiro acesso ou esqueci a senha", e a tela "Entrar" sem
   senha gravada responde "não confere", como qualquer erro. **Até a resposta da Q-206**, 20 códigos errados da senha
-  nova em 24 horas, somando todos os lugares, fecham a senha nova até completar o dia (como os 20 erros da DEC-126).
+  nova em 24 horas, somando todos os lugares e qualquer e-mail (contados no registro, para o teto não revelar o e-mail
+  do administrador), fecham a senha nova até completar o dia (como os 20 erros da DEC-126).
 
 ## DEC-146 — A entrada do administrador: o e-mail num segredo e a primeira senha por um código
 

@@ -324,8 +324,9 @@ DEC-036); os textos novos de exame e de micronutrientes passam também pelo CRN 
 
 - **Q-205** O primeiro acesso: o link "Primeiro acesso ou esqueci a senha" (sugestão; "Entrar" não revela o
   e-mail) ou o código mandado pela própria "Entrar", como diz a DEC-146.
-- **Q-206** Um teto do dia na senha nova: 20 códigos errados em 24 horas, de todos os lugares, fecham a senha nova até
-  completar o dia (sugestão, como os 20 erros da DEC-126).
+- **Q-206** Um teto do dia na senha nova: 20 códigos errados em 24 horas, de todos os lugares e qualquer e-mail,
+  fecham a senha nova até completar o dia (sugestão, como os 20 erros da DEC-126; o custo: qualquer pessoa pode
+  fechá-la por um dia).
 - ~~Q-201 Onde fica o e-mail do administrador~~ → num segredo do GitHub (DEC-146).
 - ~~Q-202 Como a primeira senha é criada~~ → por um código no e-mail, como na Central da RXSync (DEC-146).
 - ~~Q-174 Digitar o nome conta como toque?~~ → conta sempre (DEC-089).

@@ -103,6 +103,7 @@ CREATE TABLE IF NOT EXISTS toada.admin_registro (
   id         bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   em         timestamptz NOT NULL DEFAULT now(),
   evento     text NOT NULL CHECK (evento IN ('email_gravado', 'email_trocado', 'entrou', 'senha_errada', 'codigo_errado',
+               'codigo_senha_errado',
                'bloqueado', 'codigo_pedido', 'codigo_nao_saiu', 'senha_criada', 'saiu', 'saiu_de_todos', 'aparelho_esquecido')),
   hash_lugar text CHECK (hash_lugar IS NULL OR hash_lugar ~ '^[0-9a-f]{64}$'),
   aparelho   text NOT NULL DEFAULT '' CHECK (length(aparelho) <= 120),
@@ -116,6 +117,8 @@ COMMENT ON COLUMN toada.admin_registro.hash_lugar IS 'O resumo do lugar do pedid
 COMMENT ON COLUMN toada.admin_registro.aparelho IS 'O nome do aparelho que o navegador informa, quando há.';
 COMMENT ON COLUMN toada.admin_registro.detalhe IS 'O detalhe sem segredo: para quê (entrar ou senha), se lembrou o aparelho, quantas sessões encerrou.';
 CREATE INDEX IF NOT EXISTS admin_registro_em ON toada.admin_registro (em);
+CREATE INDEX IF NOT EXISTS admin_registro_bloqueio ON toada.admin_registro (hash_lugar, em) WHERE evento = 'bloqueado';
+CREATE INDEX IF NOT EXISTS admin_registro_senha_errada ON toada.admin_registro (em) WHERE evento = 'codigo_senha_errado';
 
 -- 2. As peças
 
@@ -144,17 +147,17 @@ END
 $fn$;
 COMMENT ON FUNCTION toada.admin_lugar(text) IS 'O resumo do lugar de um pedido ao administrador (a rede com o segredo da DEC-129). Sem o IP.';
 
--- Quantos minutos falta o bloqueio do lugar (0: livre). 5 erros em 15 minutos bloqueiam até 15 minutos depois do último.
+-- Quantos minutos falta o bloqueio do lugar (0: livre). O 5º erro em 15 minutos grava o bloqueio no registro, e o
+-- lugar fica bloqueado até 15 minutos depois dele (o último erro), sem depender de quando foi o primeiro.
 CREATE OR REPLACE FUNCTION toada.admin_espera(p_lugar text)
 RETURNS integer
 LANGUAGE sql STABLE
 SET search_path = toada, public
 AS $fn$
-  SELECT CASE WHEN count(*) >= 5
-              THEN greatest(1, ceil(extract(epoch FROM (max(t.criado_em) + interval '15 minutes' - now())) / 60)::integer)
-              ELSE 0 END
-    FROM toada.admin_tentativas t
-   WHERE t.hash_lugar = p_lugar AND t.criado_em > now() - interval '15 minutes';
+  SELECT CASE WHEN max(r.em) IS NULL THEN 0
+              ELSE greatest(1, ceil(extract(epoch FROM (max(r.em) + interval '15 minutes' - now())) / 60)::integer) END
+    FROM toada.admin_registro r
+   WHERE r.evento = 'bloqueado' AND r.hash_lugar = p_lugar AND r.em > now() - interval '15 minutes';
 $fn$;
 COMMENT ON FUNCTION toada.admin_espera(text) IS 'Os minutos que faltam do bloqueio do lugar (5 erros em 15 minutos; DEC-147). 0: livre.';
 
@@ -174,7 +177,7 @@ BEGIN
     INSERT INTO toada.admin_registro (evento, hash_lugar, aparelho) VALUES ('bloqueado', p_lugar, left(coalesce(p_aparelho, ''), 120));
     RETURN jsonb_build_object('ok', false, 'motivo', 'bloqueado', 'espera_minutos', 15);
   END IF;
-  RETURN jsonb_build_object('ok', false, 'motivo', CASE p_evento WHEN 'codigo_errado' THEN 'codigo_nao_confere' ELSE 'nao_confere' END,
+  RETURN jsonb_build_object('ok', false, 'motivo', CASE WHEN p_evento IN ('codigo_errado', 'codigo_senha_errado') THEN 'codigo_nao_confere' ELSE 'nao_confere' END,
                             'restam', 5 - v_erros);
 END
 $fn$;
@@ -222,8 +225,9 @@ $fn$;
 COMMENT ON FUNCTION toada.admin_novo_codigo(text, text, text, text) IS 'Gera o código de 6 números do administrador, preso a um desafio (10 minutos, vale o último, até 5 por hora de cada tipo; DEC-147). O código e o e-mail só seguem para o envio.';
 
 -- Confere o código do desafio: o último que vale, do tipo pedido e daquele desafio. Errado soma no código (no 5º erro
--- ele cai). O código da senha nova tem também um teto do dia: 20 erros em 24 horas, somando todos os pedidos, fecham a
--- senha nova até completar o dia (como os 20 erros da DEC-126), contra o chute espalhado por muitos lugares.
+-- ele cai). O código da senha nova tem também um teto do dia (Q-206): 20 códigos errados da senha nova em 24 horas,
+-- contados no registro para qualquer e-mail (o teto não diz se o e-mail é o do administrador), fecham a senha nova até
+-- completar o dia (como os 20 erros da DEC-126), contra o chute espalhado por muitos lugares.
 -- Devolve 'certo', 'errado' ou 'fechado_dia'; o certo sai marcado como usado.
 CREATE OR REPLACE FUNCTION toada.admin_codigo_confere(p_para text, p_desafio text, p_codigo text)
 RETURNS text
@@ -233,8 +237,8 @@ AS $fn$
 DECLARE
   v_c toada.admin_codigos%ROWTYPE;
 BEGIN
-  IF p_para = 'senha' AND (SELECT coalesce(sum(erros), 0) FROM toada.admin_codigos
-                            WHERE para = 'senha' AND criado_em > now() - interval '24 hours') >= 20 THEN
+  IF p_para = 'senha' AND (SELECT count(*) FROM toada.admin_registro
+                            WHERE evento = 'codigo_senha_errado' AND em > now() - interval '24 hours') >= 20 THEN
     RETURN 'fechado_dia';
   END IF;
   IF coalesce(p_desafio, '') !~ '^[A-Za-z0-9_-]{43}$' THEN RETURN 'errado'; END IF;
@@ -403,7 +407,7 @@ $fn$;
 COMMENT ON FUNCTION toada.admin_conferir_codigo(text, text, boolean, text, text) IS 'Workflow 75 (POST /admin/codigo): confere o código do desafio da entrada (10 minutos, uma vez só); o errado conta no bloqueio do lugar. Certo: a sessão e, se pedido, a lembrança.';
 
 -- "Reenviar código" na tela do código: só com o desafio da senha certa, até 30 minutos depois dela (o desafio não se
--- renova). Vencido ou desconhecido: "desafio_vencido", e a tela volta para "Entrar".
+-- renova) e nunca de antes de uma senha nova. Vencido ou desconhecido: "desafio_vencido", e a tela volta para "Entrar".
 CREATE OR REPLACE FUNCTION toada.admin_reenviar(p_desafio text, p_aparelho text, p_ip text)
 RETURNS jsonb
 LANGUAGE plpgsql
@@ -420,7 +424,7 @@ BEGIN
   IF coalesce(p_desafio, '') !~ '^[A-Za-z0-9_-]{43}$' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'desafio_vencido'); END IF;
   v_hash := toada.hash_hex(p_desafio);
   IF coalesce((SELECT min(criado_em) FROM toada.admin_codigos WHERE para = 'entrar' AND desafio_hash = v_hash), '-infinity')
-     < now() - interval '30 minutes' THEN
+     < greatest(now() - interval '30 minutes', coalesce((SELECT senha_em FROM toada.admin_acesso), '-infinity')) THEN
     RETURN jsonb_build_object('ok', false, 'motivo', 'desafio_vencido');
   END IF;
   RETURN toada.admin_novo_codigo('entrar', v_hash, v_lugar, p_aparelho);
@@ -474,7 +478,9 @@ BEGIN
   IF v_espera > 0 THEN RETURN jsonb_build_object('ok', false, 'motivo', 'bloqueado', 'espera_minutos', v_espera); END IF;
   v_c := toada.admin_codigo_confere('senha', p_desafio, p_codigo);
   IF v_c = 'fechado_dia' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'senha_fechada_hoje'); END IF;
-  IF v_c <> 'certo' THEN RETURN toada.admin_errou(v_lugar, 'codigo_errado', p_aparelho); END IF;
+  IF v_c <> 'certo' THEN RETURN toada.admin_errou(v_lugar, 'codigo_senha_errado', p_aparelho); END IF;
+  -- A senha nova derruba o que a antiga abriu: os códigos pendentes e (pelo senha_em) os desafios da entrada.
+  UPDATE toada.admin_codigos SET usado_em = now() WHERE usado_em IS NULL;
   UPDATE toada.admin_acesso SET senha_hash = crypt(p_senha, gen_salt('bf', 12)), senha_em = now();
   v_n := toada.admin_encerrar_tudo();
   INSERT INTO toada.admin_registro (evento, hash_lugar, aparelho, detalhe)

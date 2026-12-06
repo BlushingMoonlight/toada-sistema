@@ -23,9 +23,11 @@ Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas qu
   "não confere", como qualquer erro. Até a resposta, fica assim.
 - **Q-206** (`fluxo/administrador.md`, DEC-147) Um teto do dia na senha nova. O código da senha nova pode ser pedido
   por qualquer um com o e-mail do administrador, e o bloqueio por lugar não segura quem tenta de muitos lugares.
-  **Sugestão:** 20 códigos errados da senha nova em 24 horas, somando todos os lugares, fecham a senha nova até
-  completar o dia, como os 20 erros da DEC-126 na entrada do app (a entrada com senha e código continua). Até a
-  resposta, fica assim.
+  **Sugestão:** 20 códigos errados da senha nova em 24 horas, somando todos os lugares e qualquer e-mail, fecham a
+  senha nova até completar o dia, como os 20 erros da DEC-126 na entrada do app (a entrada com senha e código
+  continua). O custo: qualquer pessoa, mesmo sem saber o e-mail, pode fechar a senha nova por um dia; e quem sabe o
+  e-mail pode gastar os 5 códigos da hora. Sem o teto, o código da senha nova fica só com o bloqueio por lugar. Até a
+  resposta, fica com o teto.
 
 **Nenhuma outra questão de produto em aberto.** As Q-198 a Q-200, a Q-203 e a Q-204 viraram a DEC-145, e as Q-201 e Q-202, a DEC-146 (05/12/2026). As Q-196 e Q-197 viraram a DEC-142, e as Q-189 a Q-195, as DEC-140 e
 DEC-141 (05/12/2026). As da trilha de design viraram decisões: a Q-186, a DEC-112 (substituída
