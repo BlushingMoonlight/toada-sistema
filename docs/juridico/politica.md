@@ -6,7 +6,9 @@ de acesso, DEC-150 e DEC-153) e **antes do primeiro usuário de 14 a 17 anos** (
 Quando a Política inteira for escrita, estes trechos entram nela como estão, com a versão e a data abaixo, e a
 página `privacidade/` do site mostra o texto aprovado.
 
-**Versão:** 2026-12-v2. **Data:** 06/12/2026. **Muda:** entra a seção "A Dani, uma IA da OpenAI", pelas respostas do
+**Versão:** 2026-12-v3. **Data:** 06/12/2026. **Muda:** a seção "A Dani, uma IA da OpenAI" diz por quanto tempo a
+OpenAI guarda os dados e se ela os usa para treino, pela documentação dela, sem prometer retenção zero, e que a
+autorização própria é a única base da transferência (DEC-172). A 2026-12-v2 trouxe essa seção, pelas respostas do
 Jean às Q-156 e Q-219 (DEC-167, DEC-168). A 2026-12-v1, aprovada pelo Jean em 06/12/2026 com a base legal do tempo de
 uso e o contato de privacidade ajustados (DEC-159), trouxe o pedido de acesso e o tempo de uso.
 
@@ -70,9 +72,16 @@ A Dani, que conversa com você no Toada, é **uma inteligência artificial da Op
 Quando a conversa com a Dani abrir no app, as mensagens que você manda a ela e os dados de saúde que ela usa para
 responder vão à OpenAI, **fora do Brasil**.
 
-**Só com a sua autorização própria para isso,** pedida numa tela separada das outras (LGPD, art. 33, VIII). Sem ela, o
-Toada funciona sem a Dani: as metas, o treino e os registros continuam. Quando a conversa abrir, você autoriza ou
-retira depois em Você, na parte de privacidade.
+**Só com a sua autorização própria para isso,** pedida numa tela separada das outras (LGPD, art. 33, VIII). Ela é a
+base dessa transferência: sem ela, nada vai à OpenAI, e o Toada funciona sem a Dani (as metas, o treino e os
+registros continuam). Quando a conversa abrir, você autoriza ou retira depois em Você, na parte de privacidade.
+
+**O que a OpenAI faz com esses dados:** guarda o que recebe por até 30 dias, para prestar o serviço e identificar uso
+abusivo, ou por mais tempo quando a lei exigir; e, por padrão, não usa o que recebe para treinar os modelos dela. É o
+que a OpenAI diz na documentação dela, consultada em 06/12/2026
+([seus dados na API](https://developers.openai.com/api/docs/guides/your-data) e
+[privacidade para empresas](https://openai.com/enterprise-privacy/)). O Toada não tem com a OpenAI um acordo de prazo
+menor. Se você retirar a autorização, nada mais vai; o que já foi segue esse prazo da OpenAI.
 
 **O que nunca vai:** a foto do corpo, o nome, o e-mail e a data de nascimento.
 

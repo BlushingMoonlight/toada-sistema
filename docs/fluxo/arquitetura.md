@@ -288,8 +288,10 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
 
 - O n8n e o banco na VPS da Hostinger (DEC-003, DEC-110). A VPS é a mesma do RXSync, em São Paulo (Q-061, respondida
   em 01/12/2026): os dados de saúde ficam no Brasil. As cópias de segurança: o backup da VPS inteira, com a
-  restauração testada antes do primeiro usuário (DEC-110). A IA é a OpenAI, fora do Brasil (DEC-016): é transferência internacional e pede as
-  cláusulas-padrão (tarefa jurídica do Jean, DEC-036; ver [tecnico.md](../pesquisa/tecnico.md), seção 10).
+  restauração testada antes do primeiro usuário (DEC-110). A IA é a OpenAI, fora do Brasil (DEC-016): é transferência
+  internacional, que vale só pelo consentimento do art. 33, VIII (o passo 3b do [começo](entrada.md), DEC-167, DEC-172).
+  Nada vai à OpenAI sem ele: o workflow passa antes pela `toada.exigir_ia` (`sql/019`), e o `conferir_n8n.mjs` recusa
+  o nó da OpenAI sem esse portão.
 - **Sem pagamento:** o Toada é gratuito e só por convite (DEC-150); não há cartão, CPF nem cobrança. O pedido de acesso
   guarda só o e-mail, pelos prazos de [acesso.md](acesso.md).
 - **Administrador:** a área nunca devolve conteúdo de saúde; os alertas de segurança só em número
@@ -301,8 +303,8 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
 - Criptografia no caminho (HTTPS) e no disco. As execuções do n8n não guardam o conteúdo das chamadas com sucesso.
 - Registro de acesso aos dados sensíveis.
 - **Exames e bioimpedância (DEC-065, DEC-066):** o arquivo do laudo e a foto do relatório são apagados logo depois da
-  confirmação; do PDF, só as linhas de resultado vão à IA; da foto, só a tabela; pedir à OpenAI a retenção zero (DEC-166). A
-  transferência internacional vale pelo consentimento do art. 33, VIII, numa tela própria (DEC-167).
+  confirmação; do PDF, só as linhas de resultado vão à IA; da foto, só a tabela. A OpenAI guarda o que recebe por até 30 dias (DEC-172). A
+  transferência internacional vale pelo consentimento do art. 33, VIII, numa tela própria (DEC-167, DEC-172).
 - **Foto do corpo** nunca vai à IA (DEC-066).
 - **Relógios (DEC-082, DEC-085, DEC-086):** os tokens ficam cifrados numa tabela separada, nunca em log, tela ou IA;
   o webhook da Polar só vale com a assinatura certa; a rota e o traçado do ECG nunca vão à IA; todo dado guarda a

@@ -271,9 +271,9 @@ no histórico deste arquivo, no PR #96.
 
 O detalhe; a lista é a saas-standards#2.
 
-- **OpenAI:** a conta do Toada, com dois pedidos do Jean antes do primeiro usuário de verdade: a retenção zero, pelo
-  formulário de vendas (DEC-166), e o aditivo com as cláusulas-padrão da ANPD (DEC-167). Enquanto o aditivo não vem, a
-  transferência vale pelo consentimento do art. 33, VIII (o passo 3b do começo), que entra no código antes do PR 19.
+- **OpenAI:** a conta do Toada, usada como é, sem pedido à OpenAI (DEC-172). A transferência vale só pelo
+  consentimento do art. 33, VIII (o passo 3b do começo), que entra no código antes do PR 19; a trava do `sql/019` e do
+  `conferir_n8n.mjs` não deixa nada ir à OpenAI sem ele.
 - **E-mail de envio (DEC-111):** o Resend, com o domínio **duartecavalheiro.com**, que o Jean já tem verificado, até o
   Toada ter domínio próprio (DEC-103). O Jean criou a chave sozinho no Resend ("Toada n8n (envio)", só envio) e a
   gravou direto no n8n como a credencial "Resend (Toada)" em 05/12/2026, antes do PR 4 da entrega 1 (o workflow 10); ela

@@ -442,7 +442,8 @@ Os preços da Anthropic que estavam aqui (Claude Haiku 5.5 e Sonnet 5.5) saíram
 ### Opinião
 
 - **Tarefa jurídica do Jean (DEC-031, DEC-036):** pedir à OpenAI o DPA vigente e conferir se há as cláusulas-padrão da ANPD ou outro
-  instrumento aceito. Sem isso, a transferência fica sem base.
+  instrumento aceito. Sem isso, a transferência fica sem base. (Depois: o DPA não traz as cláusulas, e a base é o
+  consentimento do art. 33, VIII, sem pedido à OpenAI, DEC-167 e DEC-172.)
 - Mandar à OpenAI só o que a tarefa precisa: para a foto, a foto reduzida e as restrições; para a conversa, o contexto
   de `docs/fluxo/ia.md`, sem nome completo, e-mail nem telefone.
 

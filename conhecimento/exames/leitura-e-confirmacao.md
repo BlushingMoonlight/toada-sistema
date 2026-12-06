@@ -93,9 +93,9 @@ flowchart TD
   fica de fora (DEC-065, Q-122). É o caminho preferido: erra menos e não manda imagem para fora do Brasil.
 - **Foto**: só a **tabela de resultados**. A pessoa enquadra só a tabela, ou recorta no aparelho antes de enviar.
 - **PDF sem texto (escaneado)**: segue o caminho da foto (proposta; ver "Para o revisor").
-- O pedido de **retenção zero** à OpenAI e o instrumento da transferência internacional são tarefas jurídicas do Jean
-  (Q-156). A API guarda registros de abuso por até 30 dias [confirmado, documentação via busca; a página não abriu na
-  conferência].
+- Sem pedido de **retenção zero** à OpenAI (DEC-172): a API guarda o que recebe por até 30 dias, para identificar
+  abuso, e não usa para treino por padrão [confirmado na documentação da OpenAI em 06/12/2026]. A transferência vale só
+  pelo consentimento do art. 33, VIII (DEC-167, DEC-172); sem ele, nada vai à IA.
 
 ### 3. O que a IA devolve
 

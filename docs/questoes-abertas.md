@@ -182,7 +182,7 @@ A lista do que o Jean faz à mão é a [saas-standards#2](https://github.com/Blu
 | Q-216 A primeira semana de treino | DEC-161 |
 | Q-156 A transferência internacional para a OpenAI | DEC-167 |
 | Q-217 Os modelos da OpenAI | DEC-165 |
-| Q-218 A retenção zero na OpenAI | DEC-166 |
+| Q-218 A retenção zero na OpenAI | DEC-166 (substituída pela DEC-172) |
 | Q-219 O responsável e a IA da OpenAI | DEC-168 |
 | Q-220 O "Healthcare Addendum" | DEC-169 |
 | Q-221 O limite diário de mensagens e fotos | DEC-170 |
