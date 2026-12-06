@@ -1071,3 +1071,23 @@ corrigido para as trocas fecharem a proteína da refeição (DEC-074).
 
 Das seções anteriores: o texto completo do consentimento (passo 3) e o das autorizações do responsável (R1c) são tarefa
 jurídica do Jean (Q-006, Q-065); o protótipo usa o resumo da `entrada.md`.
+
+## O site de apresentação (DEC-151)
+
+Escrito em 06/12/2026. O fluxo está em [site.md](../fluxo/site.md). No `toada`, em `prototipo/site/` (com `noindex`, só com os tokens de `assets/design/tokens.css` e o
+`assets/design/site.css`), com o mapa em `prototipo/index.html`. As capturas, em 390 e 820 px, claro e escuro:
+
+- **SI1 Início** (`prototipo/site/index.html`): [390 claro](capturas/site/index-390-claro.png) · [escuro](capturas/site/index-390-escuro.png) · [820 claro](capturas/site/index-820-claro.png) · [escuro](capturas/site/index-820-escuro.png)
+- **SI2 Pedir para entrar** (`prototipo/site/pedir.html`): [390 claro](capturas/site/pedir-390-claro.png) · [escuro](capturas/site/pedir-390-escuro.png) · [820 claro](capturas/site/pedir-820-claro.png) · [escuro](capturas/site/pedir-820-escuro.png)
+- **SI2 Vazio** (`prototipo/site/pedir-vazio.html`): [390 claro](capturas/site/pedir-vazio-390-claro.png) · [escuro](capturas/site/pedir-vazio-390-escuro.png) · [820 claro](capturas/site/pedir-vazio-820-claro.png) · [escuro](capturas/site/pedir-vazio-820-escuro.png)
+- **SI2 Erro** (`prototipo/site/pedir-erro.html`): [390 claro](capturas/site/pedir-erro-390-claro.png) · [escuro](capturas/site/pedir-erro-390-escuro.png) · [820 claro](capturas/site/pedir-erro-820-claro.png) · [escuro](capturas/site/pedir-erro-820-escuro.png)
+- **SI2 Limite da rede** (`prototipo/site/pedir-limite.html`): [390 claro](capturas/site/pedir-limite-390-claro.png) · [escuro](capturas/site/pedir-limite-390-escuro.png) · [820 claro](capturas/site/pedir-limite-820-claro.png) · [escuro](capturas/site/pedir-limite-820-escuro.png)
+- **SI3 Pedido enviado** (`prototipo/site/pedir-enviado.html`): [390 claro](capturas/site/pedir-enviado-390-claro.png) · [escuro](capturas/site/pedir-enviado-390-escuro.png) · [820 claro](capturas/site/pedir-enviado-820-claro.png) · [escuro](capturas/site/pedir-enviado-820-escuro.png)
+- **SI4 Confirmar o pedido** (`prototipo/site/confirmar.html`): [390 claro](capturas/site/confirmar-390-claro.png) · [escuro](capturas/site/confirmar-390-escuro.png) · [820 claro](capturas/site/confirmar-820-claro.png) · [escuro](capturas/site/confirmar-820-escuro.png)
+- **SI4 Link vencido** (`prototipo/site/confirmar-vencido.html`): [390 claro](capturas/site/confirmar-vencido-390-claro.png) · [escuro](capturas/site/confirmar-vencido-390-escuro.png) · [820 claro](capturas/site/confirmar-vencido-820-claro.png) · [escuro](capturas/site/confirmar-vencido-820-escuro.png)
+- **SI4 Link incompleto** (`prototipo/site/confirmar-incompleto.html`): [390 claro](capturas/site/confirmar-incompleto-390-claro.png) · [escuro](capturas/site/confirmar-incompleto-390-escuro.png) · [820 claro](capturas/site/confirmar-incompleto-820-claro.png) · [escuro](capturas/site/confirmar-incompleto-820-escuro.png)
+- **SI5 Pedido confirmado** (`prototipo/site/confirmado.html`): [390 claro](capturas/site/confirmado-390-claro.png) · [escuro](capturas/site/confirmado-390-escuro.png) · [820 claro](capturas/site/confirmado-820-claro.png) · [escuro](capturas/site/confirmado-820-escuro.png)
+- **SI6 Guias** (`prototipo/site/guias.html`): [390 claro](capturas/site/guias-390-claro.png) · [escuro](capturas/site/guias-390-escuro.png) · [820 claro](capturas/site/guias-820-claro.png) · [escuro](capturas/site/guias-820-escuro.png)
+- **SI6 Sem guia** (`prototipo/site/guias-vazio.html`): [390 claro](capturas/site/guias-vazio-390-claro.png) · [escuro](capturas/site/guias-vazio-390-escuro.png) · [820 claro](capturas/site/guias-vazio-820-claro.png) · [escuro](capturas/site/guias-vazio-820-escuro.png)
+- **SI7 Um guia (o molde)** (`prototipo/site/guia.html`): [390 claro](capturas/site/guia-390-claro.png) · [escuro](capturas/site/guia-390-escuro.png) · [820 claro](capturas/site/guia-820-claro.png) · [escuro](capturas/site/guia-820-escuro.png)
+- **SI8 Política de Privacidade** (`prototipo/site/privacidade.html`): [390 claro](capturas/site/privacidade-390-claro.png) · [escuro](capturas/site/privacidade-390-escuro.png) · [820 claro](capturas/site/privacidade-820-claro.png) · [escuro](capturas/site/privacidade-820-escuro.png)
