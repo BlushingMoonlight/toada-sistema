@@ -4,8 +4,8 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Admin - Telas e ações\n\nAs telas e as ações da área do administrador (administrador.md). **Nesta primeira parte** (PR 14): o \"Espera por você\" do Hoje e os Pedidos de acesso (AQ; acesso.md, DEC-150). As outras telas e ações entram nos PRs seguintes, nas mesmas duas rotas.\n\n1. **POST /admin/tela** { tela: 'hoje' | 'pedidos' }: **toada.admin_hoje** (as contagens) ou **toada.admin_pedidos** (os confirmados, do mais antigo para o mais novo, só o e-mail e a data).\n2. **POST /admin/acao** { acao: 'aceitar_pedido' | 'recusar_pedido', id }: **toada.admin_decidir_pedido** e o e-mail de aceite ou de recusa. A confirmação da recusa (nível 2) é da tela. Se o aceite não sai, o pedido volta a esperar (**toada.admin_aceite_nao_saiu**) e a resposta diz; se a recusa não sai, o pedido fica recusado (o e-mail já foi apagado) e a falha vai para o administrador.\n\nAs duas rotas só andam com a sessão do administrador (cabeçalho Authorization), conferida pela **toada.admin_porteiro** na mesma chamada ao banco. O e-mail da pessoa só passa daqui para o **Resend** (credencial **Resend (Toada)**). Nenhuma execução fica guardada.",
-        "height": 480,
+        "content": "## Admin - Telas e ações\n\nAs telas e as ações da área do administrador (administrador.md, DEC-150, DEC-157). A regra fica no banco (sql/014 e sql/016); aqui só se lê o pedido, chama o banco, responde e manda o e-mail.\n\n1. **POST /admin/tela** { tela, ...param }: **toada.admin_tela** (hoje, pedidos, pessoas, pessoa, custo, custo_pessoas, falhas, falha, seguranca, textos, texto, sistema). Os Protocolos são do 78.\n2. **POST /admin/acao** { acao, ...param }: **toada.admin_acao** (aceitar ou recusar o pedido, pausar, reativar, mandar os dados, excluir a pedido, resolver ou reabrir a falha, o preço da IA e o dólar, o texto fixo novo e publicar, esquecer o aparelho, as chaves). A confirmação de nível 2 é da tela; o nível 3 é conferido também no banco.\n3. Quando a ação tem e-mail (o aceite, a recusa, a pausa, a reativação, os dados e a exclusão), ele sai pelo **Resend** (credencial **Resend (Toada)**) depois do banco. Se não sai: o aceite volta à lista (**toada.admin_aceite_nao_saiu**); a exclusão é desfeita (**toada.desfazer_exclusao**, como no 14); os outros ficam feitos e o registro diz que o aviso não saiu. A exclusão que saiu encerra as sessões da pessoa (**toada.encerrar_sessoes**).\n\nAs duas rotas só andam com a sessão do administrador (cabeçalho Authorization), conferida pela **toada.admin_porteiro** na mesma chamada ao banco. Nada de saúde passa por aqui, menos o arquivo dos dados, que vai só ao e-mail da própria pessoa. Nenhuma execução fica guardada.",
+        "height": 520,
         "width": 560
       },
       "id": "5241d851-7ed2-42eb-8b26-81c4acb00427",
@@ -14,7 +14,7 @@
       "typeVersion": 1,
       "position": [
         -40,
-        -520
+        -560
       ]
     },
     {
@@ -38,7 +38,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const w = $('Receber (tela)').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro do administrador (toada.admin_porteiro), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body || {};\nconst tela = ['hoje', 'pedidos'].includes(b.tela) ? b.tela : '';\nreturn [{ json: { ok: tela !== '', token, tela } }];"
+        "jsCode": "const w = $('Receber (tela)').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro do administrador (toada.admin_porteiro), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body || {};\nconst TELAS = ['hoje', 'pedidos', 'pessoas', 'pessoa', 'custo', 'custo_pessoas', 'falhas', 'falha', 'seguranca', 'textos', 'texto', 'sistema'];\nconst tela = TELAS.includes(b.tela) ? b.tela : '';\n// Só os parâmetros que as telas usam, curtos.\nconst param = {};\nfor (const k of ['busca', 'filtro', 'id', 'chave']) if (typeof b[k] === 'string' || Number.isSafeInteger(b[k])) param[k] = String(b[k]).slice(0, 120);\nreturn [{ json: { ok: tela !== '', token, tela, param: JSON.stringify(param) } }];"
       },
       "id": "caca666f-7923-418d-bf64-b24e713c3cda",
       "name": "Ler o pedido (tela)",
@@ -86,9 +86,9 @@
     {
       "parameters": {
         "operation": "executeQuery",
-        "query": "-- A sessão e a tela na mesma chamada: sem sessão, nada é lido.\nSELECT CASE WHEN (toada.admin_porteiro($1)->>'ok')::boolean\n            THEN jsonb_build_object('ok', true) || CASE $2 WHEN 'hoje' THEN toada.admin_hoje() ELSE toada.admin_pedidos() END\n            ELSE '{\"ok\":false,\"motivo\":\"sem_sessao\"}'::jsonb END AS r;",
+        "query": "-- A sessão e a tela na mesma chamada: sem sessão, nada é lido.\nSELECT CASE WHEN (toada.admin_porteiro($1)->>'ok')::boolean\n            THEN toada.admin_tela($2, $3::jsonb)\n            ELSE '{\"ok\":false,\"motivo\":\"sem_sessao\"}'::jsonb END AS r;",
         "options": {
-          "queryReplacement": "={{ [ $json.token, $json.tela ] }}"
+          "queryReplacement": "={{ [ $json.token, $json.tela, $json.param ] }}"
         }
       },
       "id": "130c1855-38fd-4699-93ea-9a3448ac6f38",
@@ -176,7 +176,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const w = $('Receber (ação)').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro do administrador (toada.admin_porteiro), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body || {};\nconst acao = ['aceitar_pedido', 'recusar_pedido'].includes(b.acao) ? b.acao : '';\nconst id = Number.isSafeInteger(b.id) && b.id > 0 ? b.id : 0;\nreturn [{ json: { ok: acao !== '' && id > 0, token, acao, id } }];"
+        "jsCode": "const w = $('Receber (ação)').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro do administrador (toada.admin_porteiro), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body || {};\nconst ACOES = ['aceitar_pedido', 'recusar_pedido', 'pausar', 'reativar', 'mandar_dados', 'excluir_pessoa', 'resolver_falha',\n  'reabrir_falha', 'mudar_preco', 'mudar_dolar', 'novo_texto', 'publicar_texto', 'esquecer_aparelho', 'mudar_chave'];\nconst acao = ACOES.includes(b.acao) ? b.acao : '';\nconst param = {};\nfor (const k of ['id', 'motivo', 'confirmacao', 'modelo', 'entrada', 'saida', 'cache', 'em_real', 'chave', 'faixa']) {\n  if (typeof b[k] === 'string') param[k] = b[k].slice(0, 200);\n  else if (Number.isSafeInteger(b[k])) param[k] = b[k];\n}\nif (typeof b.texto === 'string') param.texto = b.texto.slice(0, 20000);\nif (typeof b.ligar === 'boolean') param.ligar = b.ligar;\nreturn [{ json: { ok: acao !== '', token, acao, param: JSON.stringify(param) } }];"
       },
       "id": "bedf2a01-9eb6-46b5-b3e3-71e0a33841f2",
       "name": "Ler o pedido (ação)",
@@ -224,13 +224,13 @@
     {
       "parameters": {
         "operation": "executeQuery",
-        "query": "-- A sessão e a decisão na mesma chamada. O registro guarda a decisão, nunca o e-mail (DEC-147).\nSELECT CASE WHEN (toada.admin_porteiro($1)->>'ok')::boolean\n            THEN toada.admin_decidir_pedido($2::bigint, $3 = 'aceitar_pedido')\n            ELSE '{\"ok\":false,\"motivo\":\"sem_sessao\"}'::jsonb END AS r;",
+        "query": "-- A sessão e a ação na mesma chamada. O registro guarda só o evento, nunca o e-mail (DEC-147).\nSELECT CASE WHEN (toada.admin_porteiro($1)->>'ok')::boolean\n            THEN toada.admin_acao($2, $3::jsonb)\n            ELSE '{\"ok\":false,\"motivo\":\"sem_sessao\"}'::jsonb END AS r;",
         "options": {
-          "queryReplacement": "={{ [ $json.token, $json.id, $json.acao ] }}"
+          "queryReplacement": "={{ [ $json.token, $json.acao, $json.param ] }}"
         }
       },
-      "id": "2f705981-5cc8-4171-a5d0-d5314241b476",
-      "name": "Decidir o pedido",
+      "id": "b86861d5-3eb7-46e2-afef-d2845549eca5",
+      "name": "Fazer a ação",
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.6,
       "position": [
@@ -289,8 +289,8 @@
           },
           "conditions": [
             {
-              "id": "81e5bdf1-cc54-4f0c-ad4e-be298c43e098",
-              "leftValue": "={{ $json.r.ok === true }}",
+              "id": "15350f1b-e006-4395-b96f-34bd3d0af557",
+              "leftValue": "={{ $json.r.ok === true && (typeof $json.r.enviar === 'string' || typeof $json.r.aviso === 'object') }}",
               "rightValue": "",
               "operator": {
                 "type": "boolean",
@@ -303,8 +303,8 @@
         },
         "options": {}
       },
-      "id": "84e2e977-c0fe-44d5-af88-b50aeb7ad21c",
-      "name": "Decidido?",
+      "id": "97ead7b1-244e-4ead-92e1-104e5d481ea2",
+      "name": "Tem e-mail?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
@@ -318,8 +318,8 @@
         "responseBody": "={{ JSON.stringify($json.r) }}",
         "options": {}
       },
-      "id": "d858aa8a-0fa1-4a29-b4c5-083defacc9e6",
-      "name": "Responder a recusa da ação",
+      "id": "8ada1239-cd68-4692-a24b-d68f6b12d21f",
+      "name": "Responder a ação",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
@@ -329,7 +329,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// O aceite (acesso.md, \"A pessoa aceita\") e a recusa: curta, sem motivo (Q-208).\nconst r = $('Decidir o pedido').first().json.r;\nconst SITE = 'https://blushingmoonlight.github.io/toada';\nconst m = r.enviar === 'aceite'\n  ? { subject: 'Seu acesso ao Toada foi liberado',\n      text: 'Seu pedido para entrar no Toada foi aceito.\\n\\nPara começar, abra o link e toque em \"Começar\". O começo leva uns 2 minutos e, no fim, você recebe um código neste e-mail para guardar a conta. O acesso vale 90 dias:\\n' + SITE + '/app/#aceito' }\n  : { subject: 'Seu pedido para entrar no Toada',\n      text: 'Obrigado pelo interesse no Toada. Por enquanto, não conseguimos aceitar o seu pedido.\\n\\nSe quiser, você pode pedir de novo daqui a 30 dias pelo site:\\n' + SITE + '/' };\nreturn [{ json: { email: r.email, enviar: r.enviar, subject: m.subject, text: m.text } }];"
+        "jsCode": "// Os e-mails das ações (acesso.md; administrador.md, Pessoas): o aceite, a recusa curta e sem motivo (DEC-153), a\n// pausa e a reativação (o que mudou), os dados (o mesmo arquivo de \"Baixar meus dados\") e a exclusão (o mesmo do 14).\nconst r = $('Fazer a ação').first().json.r;\nconst SITE = 'https://blushingmoonlight.github.io/toada';\nconst tipo = r.enviar || r.aviso.tipo;\nconst para = r.email || r.aviso.para;\nlet m;\nif (tipo === 'aceite') m = { subject: 'Seu acesso ao Toada foi liberado',\n  text: 'Seu pedido para entrar no Toada foi aceito.\\n\\nPara começar, abra o link e toque em \"Começar\". O começo leva uns 2 minutos e, no fim, você recebe um código neste e-mail para guardar a conta. O acesso vale 90 dias:\\n' + SITE + '/app/#aceito' };\nelse if (tipo === 'recusa') m = { subject: 'Seu pedido para entrar no Toada',\n  text: 'Obrigado pelo interesse no Toada. Por enquanto, não conseguimos aceitar o seu pedido.\\n\\nSe quiser, você pode pedir de novo daqui a 30 dias pelo site:\\n' + SITE + '/' };\nelse if (tipo === 'pausa') m = { subject: 'Seu acesso ao Toada foi pausado',\n  text: 'Seu acesso ao Toada foi pausado. Nada foi apagado.\\n\\nVocê continua podendo abrir o app para ver tudo, baixar os seus dados e excluir a conta. Registrar, conversar com a Dani e os avisos ficam parados até o acesso ser reativado.\\n\\n' + SITE + '/app/' };\nelse if (tipo === 'reativacao') m = { subject: 'Seu acesso ao Toada foi reativado',\n  text: 'Seu acesso ao Toada foi reativado: tudo volta a funcionar como antes.\\n\\n' + SITE + '/app/' };\nelse if (tipo === 'dados') m = { subject: 'Seus dados do Toada',\n  text: 'Junto deste e-mail vai o arquivo com tudo o que o Toada guarda sobre você, o mesmo de Você › Privacidade › \"Baixar meus dados\". Guarde-o num lugar seguro: ele tem dados de saúde.',\n  attachments: [{ filename: 'toada-meus-dados.json', content: Buffer.from(JSON.stringify(r.aviso.dados, null, 2), 'utf8').toString('base64') }] };\nelse {\n  const data = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', timeZone: 'America/Sao_Paulo' }).format(new Date(r.aviso.apagar_em));\n  const link = SITE + '/app/desfazer.html#c=' + r.aviso.codigo_desfazer;\n  m = { subject: 'Sua conta do Toada vai ser excluída',\n    text: 'Recebemos o pedido para excluir sua conta do Toada. Em ' + data + ', tudo será apagado: perfil, corpo, comida, treinos, conversa, memória e fotos.\\n\\n'\n      + 'Mudou de ideia? Até lá, toque em Desfazer:\\n' + link + '\\n\\n'\n      + 'Se não foi você que pediu, toque em Desfazer pelo mesmo link: a conta volta como estava, e você entra de novo pelo código no e-mail.' };\n}\nreturn [{ json: { email: para, tipo, subject: m.subject, text: m.text, attachments: m.attachments || null } }];"
       },
       "id": "a961e541-4e50-405c-8075-3cdfcadc8382",
       "name": "Montar o e-mail (ação)",
@@ -348,9 +348,9 @@
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ from: 'Toada <codigo@duartecavalheiro.com>', to: [ $json.email ], subject: $json.subject, text: $json.text }) }}",
+        "jsonBody": "={{ JSON.stringify(Object.assign({ from: 'Toada <conta@duartecavalheiro.com>', to: [ $json.email ], subject: $json.subject, text: $json.text }, $json.attachments ? { attachments: $json.attachments } : {})) }}",
         "options": {
-          "timeout": 15000,
+          "timeout": 30000,
           "response": {
             "response": {
               "fullResponse": true,
@@ -411,7 +411,7 @@
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({ ok: true, enviar: $('Montar o e-mail (ação)').first().json.enviar }) }}",
+        "responseBody": "={{ JSON.stringify({ ok: true, aviso: $('Montar o e-mail (ação)').first().json.tipo }) }}",
         "options": {}
       },
       "id": "7f7ae7ef-a9c1-4966-92e5-3aa88dbf0bc3",
@@ -434,8 +434,8 @@
           },
           "conditions": [
             {
-              "id": "6fec3928-bce9-4aad-a7dd-8ce6dfda27c1",
-              "leftValue": "={{ $('Montar o e-mail (ação)').first().json.enviar === 'aceite' }}",
+              "id": "61bb8065-74f7-4fe8-bd63-6ea15027f0dc",
+              "leftValue": "={{ $('Montar o e-mail (ação)').first().json.tipo === 'exclusao' }}",
               "rightValue": "",
               "operator": {
                 "type": "boolean",
@@ -448,25 +448,48 @@
         },
         "options": {}
       },
-      "id": "4e15745f-3bf7-441e-be41-0b8154c87383",
-      "name": "Era o aceite?",
+      "id": "280570cd-89f1-4373-9403-f51e57634403",
+      "name": "Era a exclusão? (saiu)",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
         1980,
-        540
+        260
       ]
     },
     {
       "parameters": {
         "operation": "executeQuery",
-        "query": "-- O aceite não saiu: o pedido volta a esperar, para o Jean tentar de novo.\nSELECT toada.admin_aceite_nao_saiu($1::bigint) AS n;",
+        "query": "-- O e-mail com o Desfazer saiu: só agora todos os aparelhos da pessoa saem (como no 14).\nSELECT toada.encerrar_sessoes($1::uuid) AS n;",
         "options": {
-          "queryReplacement": "={{ [ $('Ler o pedido (ação)').first().json.id ] }}"
+          "queryReplacement": "={{ [ $('Fazer a ação').first().json.r.aviso.pessoa_id ] }}"
         }
       },
-      "id": "488d7026-6bb5-4d73-9e55-3d73a908e120",
-      "name": "Voltar o pedido",
+      "id": "29a52860-ef77-4b1e-b4d0-0af051bee37c",
+      "name": "Encerrar as sessões",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        2200,
+        200
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O e-mail não saiu. O aceite volta à lista; a exclusão é desfeita (sem o Desfazer, a conta continua como estava, DEC-135);\n-- os outros ficam feitos, e o registro diz que o aviso não saiu.\nSELECT CASE $1\n  WHEN 'aceite' THEN to_jsonb(toada.admin_aceite_nao_saiu($2::bigint))\n  WHEN 'exclusao' THEN toada.desfazer_exclusao($3)\n  ELSE (SELECT to_jsonb(true) FROM toada.admin_aviso_nao_saiu($1)) END AS n;",
+        "options": {
+          "queryReplacement": "={{ [ $('Montar o e-mail (ação)').first().json.tipo, String(JSON.parse($('Ler o pedido (ação)').first().json.param).id || 0), ($('Fazer a ação').first().json.r.aviso || {}).codigo_desfazer || '' ] }}"
+        }
+      },
+      "id": "32e819f2-5d7e-4a61-8e59-4b8efc7e4573",
+      "name": "Voltar a ação",
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.6,
       "position": [
@@ -494,7 +517,7 @@
       "typeVersion": 2.6,
       "position": [
         2420,
-        540
+        480
       ],
       "credentials": {
         "postgres": {
@@ -506,7 +529,7 @@
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'email_falhou', enviar: $('Montar o e-mail (ação)').first().json.enviar }) }}",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'email_falhou', aviso: $('Montar o e-mail (ação)').first().json.tipo }) }}",
         "options": {
           "responseCode": 502
         }
@@ -675,7 +698,7 @@
       "main": [
         [
           {
-            "node": "Decidir o pedido",
+            "node": "Fazer a ação",
             "type": "main",
             "index": 0
           }
@@ -689,7 +712,7 @@
         ]
       ]
     },
-    "Decidir o pedido": {
+    "Fazer a ação": {
       "main": [
         [
           {
@@ -711,7 +734,7 @@
       "main": [
         [
           {
-            "node": "Decidido?",
+            "node": "Tem e-mail?",
             "type": "main",
             "index": 0
           }
@@ -725,7 +748,7 @@
         ]
       ]
     },
-    "Decidido?": {
+    "Tem e-mail?": {
       "main": [
         [
           {
@@ -736,7 +759,7 @@
         ],
         [
           {
-            "node": "Responder a recusa da ação",
+            "node": "Responder a ação",
             "type": "main",
             "index": 0
           }
@@ -765,7 +788,7 @@
         ],
         [
           {
-            "node": "Era o aceite?",
+            "node": "Voltar a ação",
             "type": "main",
             "index": 0
           }
@@ -776,39 +799,50 @@
       "main": [
         [
           {
+            "node": "Era a exclusão? (saiu)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Voltar a ação",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Era a exclusão? (saiu)": {
+      "main": [
+        [
+          {
+            "node": "Encerrar as sessões",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
             "node": "Responder decidido",
             "type": "main",
             "index": 0
           }
-        ],
-        [
-          {
-            "node": "Era o aceite?",
-            "type": "main",
-            "index": 0
-          }
         ]
       ]
     },
-    "Era o aceite?": {
+    "Encerrar as sessões": {
       "main": [
         [
           {
-            "node": "Voltar o pedido",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Registrar falha do e-mail (ação)",
+            "node": "Responder decidido",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Voltar o pedido": {
+    "Voltar a ação": {
       "main": [
         [
           {

@@ -149,7 +149,8 @@ flowchart TD
     (nível 3).
   - **pausar (DEC-090, sem a cobrança, DEC-150):** a conta fica só para ver: ver tudo, baixar os dados e excluir a
     conta continuam; registrar, conversar e os avisos param. A pessoa recebe um e-mail que diz o que mudou;
-    "Reativar o acesso" devolve a conta ao estado de antes. A pausa não apaga nada.
+    "Reativar o acesso" devolve a conta ao estado de antes. A pausa não apaga nada. Só a conta ativa pausa; de 14 a 17
+    sem vínculo confirmado, reativar volta a esperar o responsável (DEC-157).
 - A ficha **não** mostra nada de saúde, nem a conversa, nem os alertas de segurança da pessoa.
 
 ### Pedidos de acesso (AQ) — 1 toque
@@ -173,8 +174,9 @@ flowchart TD
   resumo da semana, avisos e, na entrega 4, a leitura de laudos de exame e de relatórios de bioimpedância e o retorno
   do mês, DEC-065 e DEC-066); por modelo; a média por pessoa ativa; a evolução por semana.
 - **Por pessoa (2 toques):** as que mais gastaram no mês, com o número de fotos e de mensagens (só a contagem).
-- **Preço por milhão de tokens** de cada modelo: um ajuste que o Jean muda quando a OpenAI muda o preço (nível 2). A
-  conta usa os tokens que a OpenAI devolve em cada resposta.
+- **Preço por milhão de tokens** de cada modelo (entrada, em cache e saída): um ajuste que o Jean muda quando a OpenAI
+  muda o preço (nível 2). A conta usa os tokens que a OpenAI devolve em cada resposta, com o preço do dia (DEC-157).
+- **O dólar em real:** outro ajuste do Jean (nível 2); sem ele, o custo aparece só em dólar.
 
 ### Falhas — 1 toque
 
@@ -310,7 +312,7 @@ Detalhe em [arquitetura.md](arquitetura.md) (faixa 70–79, DEC-030):
 - **76 - Admin - Telas e ações:** lê as telas e faz as ações, com o nível de confirmação e o registro; inclui a chave
   Modo profissional (DEC-052) e os pedidos de acesso ("Aceitar" e "Recusar", com o e-mail, DEC-150).
 - **16 - Conta - Pedir acesso:** o pedido e a confirmação do e-mail, chamados pelo site ([acesso.md](acesso.md)).
-- **77 - Admin - Custo de IA:** todo dia, soma os tokens de cada chamada à IA (gravados por quem chamou) vezes o preço
+- **77 - Admin - Custo de IA:** todo dia às 4h10, soma os tokens de cada chamada à IA (gravados por quem chamou) vezes o preço
   do modelo.
 - **78 - Admin - Protocolos:** o estado, as versões, quem aprovou e o histórico; roda os cenários e grava as Amostras
   (DEC-067).
