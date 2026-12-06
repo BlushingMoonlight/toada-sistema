@@ -10,13 +10,21 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-217**. (A Q-129 ficou sem uso.)
+Próximo número livre: **Q-222**. (A Q-129 ficou sem uso.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
 ## Em aberto
 
-Nenhuma.
+- **Q-217** ([ia-servidor.md](pesquisa/ia-servidor.md)): os modelos da OpenAI. A DEC-016 fala no `gpt-5.6-luna` e
+  no teste das 50 fotos contra o `gpt-5.4-mini`, com o `gpt-4o-mini` de reserva, que desliga em 14/01/2027. Sugestão:
+  a conversa e as tarefas curtas no `gpt-6-luna` (metade do preço), com o `gpt-5.6-luna` de alternativo, comparados
+  pelos cenários; e o teste das 50 fotos entre o `gpt-6-luna` e o `gpt-6.1-terra`. O nome do modelo fica no banco,
+  não no workflow.
+- **Q-221** ([ia-servidor.md](pesquisa/ia-servidor.md)): um limite diário de mensagens e de fotos do prato por
+  pessoa, contra o uso sem limite (OWASP LLM06). Sugestão: começar sem limite no grupo convidado e decidir o número
+  pelo custo real da área do administrador. Se o Jean aceitar o limite, ele entra primeiro no fluxo (`docs/fluxo/ia.md`
+  e a árvore), com o texto que a pessoa vê ao chegar nele.
 
 A Q-215 virou a DEC-160, e a Q-216, a DEC-161 (06/12/2026). As Q-207 a Q-214 viraram as DEC-153 a DEC-155 (06/12/2026). As Q-205 e Q-206 viraram a DEC-148 e a DEC-149 (05/12/2026). As Q-198 a Q-200, a Q-203 e a Q-204 viraram a DEC-145, e as Q-201 e Q-202, a DEC-146 (05/12/2026). As Q-196 e Q-197 viraram a DEC-142, e as Q-189 a Q-195, as DEC-140 e
 DEC-141 (05/12/2026). As da trilha de design viraram decisões: a Q-186, a DEC-112 (substituída
@@ -68,9 +76,18 @@ A lista do que o Jean faz à mão é a [saas-standards#2](https://github.com/Blu
   cortar o acesso a qualquer momento).
 - **Q-173** A licença do n8n: guardar os tokens OAuth das pessoas pode exigir a licença Embed. Perguntar a
   `license@n8n.io` antes da entrega 3.
-- As cláusulas-padrão da ANPD com a OpenAI (DEC-016) e com o Asaas, se for o caso.
-- **Q-156** O instrumento para mandar as linhas do exame de sangue à OpenAI (fora do Brasil) e o pedido de retenção
-  zero (DEC-065).
+- **Q-156** O instrumento da transferência internacional para a OpenAI (fora do Brasil), da conversa às linhas do exame
+  de sangue (DEC-065). O DPA da OpenAI não traz as cláusulas-padrão da ANPD ([ia-servidor.md](pesquisa/ia-servidor.md),
+  seção 2). Sugestão: o consentimento específico e em destaque do art. 33, VIII, numa tela própria, já na entrega 1, e,
+  em paralelo, pedir à OpenAI o aditivo com as cláusulas da ANPD; a região da Europa (adequação da UE) é a terceira via. A tela própria de consentimento, se aceita, entra primeiro em
+  `docs/fluxo/`.
+- **Q-218** Pedir à OpenAI a retenção zero (ZDR) ou o monitoramento de abuso reduzido (MAM), pelo formulário de
+  vendas, antes do primeiro usuário de verdade. Sugestão: o ZDR ([ia-servidor.md](pesquisa/ia-servidor.md), seção 2).
+- **Q-219** O consentimento do responsável (DEC-035) dizer que o adolescente conversa com uma IA da OpenAI, como pede a
+  seção 3.3(c) do contrato da API. Sugestão: uma frase no passo do vínculo e na Política. Tarefa jurídica.
+- **Q-220** Conferir se o "Healthcare Addendum" do contrato da OpenAI (seção 5.4, sobre dados de saúde da lei
+  americana) se aplica ao Toada. Sugestão: não se aplica, porque o Toada não é prestador de saúde nos EUA. Tarefa
+  jurídica.
 - **Q-154** Pedir à USP a autorização de uso comercial da TBCA (licença NC-ND). Até lá, B12, vitamina D e folato ficam
   sem estimativa (DEC-064).
 

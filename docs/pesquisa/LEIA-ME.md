@@ -31,6 +31,7 @@ prepara os protocolos de `conhecimento/`. Ela informa as decisões; não decide 
 | [exames-laboratoriais.md](exames-laboratoriais.md) | Frente profissional (1B): a área do exame de sangue (marcadores, leitura pela IA com confirmação, valores críticos, guarda dos dados, 14 a 17) |
 | [medidas-corporais.md](medidas-corporais.md) | Frente profissional (1B): as medidas completas do corpo (perimetria e como medir sozinho, bioimpedância, dobras, foto do corpo) |
 | [micronutrientes.md](micronutrientes.md) | Frente profissional (1B): o que as bases e a foto cobrem, as referências, os que importam para quem treina e a ligação com os exames |
+| [ia-servidor.md](ia-servidor.md) | Grupo 4 da entrega 1: a Dani de verdade pela OpenAI (os modelos e os preços, a retenção, os menores de idade, a injeção de instruções, o n8n e o custo por pessoa) |
 | [integracoes-relogios.md](integracoes-relogios.md) | Frente das integrações: a Polar (AccessLink) e a Zepp, campo por campo, os termos, a ciência de cada dado e o uso no Toada |
 
 ## Atualização
