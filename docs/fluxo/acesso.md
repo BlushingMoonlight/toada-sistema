@@ -57,8 +57,9 @@ já foi aceito ou já tem conta (como a DEC-147 no administrador). O que muda é
 - **Recusado há menos de 30 dias:** nenhum e-mail (Q-208); a resposta da tela é a mesma.
 
 **Limites** (os mesmos da entrada do app, DEC-126 e DEC-129): até 5 e-mails por hora para o mesmo endereço e o limite
-da rede da DEC-129 ("Muitos pedidos desta rede agora. Espere alguns minutos e tente de novo."). O e-mail que não sai
-mostra "Não deu para mandar o e-mail agora. Tente de novo em alguns minutos.", e o pedido fica como estava.
+da rede da DEC-129 ("Muitos pedidos desta rede agora. Espere alguns minutos e tente de novo."). A resposta sai **antes** do e-mail
+(como no "Esqueci a senha" do administrador, DEC-147): o e-mail que não sai volta o pedido a como estava, a falha vai
+para o administrador (DEC-018), e a pessoa usa "Não chegou? Mandar de novo".
 
 **Menos de 14 anos:** sem a caixa marcada, o pedido não segue e diz que o Toada é a partir de 14 anos; nada é guardado
 (como o passo 2 do Começo, DEC-012). De 14 a 17, o pedido é igual ao de qualquer pessoa: o modo de 14 a 17 e o
@@ -72,7 +73,9 @@ responsável continuam no Começo, depois do aceite (DEC-035).
 | 2 | Pedidos de acesso (AQ): cada pedido com o e-mail e quando foi confirmado, do mais antigo para o mais novo, e as duas ações rápidas do item | "Aceitar" ou "Recusar" | 1 |
 | 3 | "Recusar" pede confirmação, nível 2 (uma janela que diz o que acontece: o e-mail curto e os 30 dias, Q-208). "Aceitar" é nível 1: a ação diz o que faz ("manda o e-mail de aceite") | "Recusar" de novo, na janela | 0 a 1 |
 
-**2 toques para aceitar** (3 para recusar) a partir do Hoje. O pedido aceito ou recusado sai da lista e entra no
+**2 toques para aceitar** (3 para recusar) a partir do Hoje. Se o e-mail do aceite não sai, o pedido volta à lista e
+os Pedidos de acesso dizem "Não deu para mandar o e-mail de aceite. Tente de novo em alguns minutos."; se o da recusa
+não sai, o pedido fica recusado (o e-mail já saiu do banco) e a falha vai para o Hoje. O pedido aceito ou recusado sai da lista e entra no
 registro do administrador (quem, quando, aceito ou recusado; o e-mail só como resumo, DEC-147). Sem filtro, busca nem
 paginação na primeira versão: a lista é curta, e o Hoje já diz quantos são.
 
@@ -111,7 +114,7 @@ por quanto tempo antes do site ir ao ar (tarefa do Jean, como a dos outros texto
 ## Os workflows e os dados
 
 - **16 - Conta - Pedir acesso** (novo, faixa 10 da DEC-030): `POST /acesso/pedir` { email, tem_14 } e
-  `POST /acesso/confirmar` { codigo }, chamados pelo site; o limite da rede da DEC-129; não guarda execução.
+  `POST /acesso/confirmar` { codigo, confirmar }, chamados pelo site; o limite da rede da DEC-129; não guarda execução.
 - **10 - Conta - Entrar:** o código de conta nova só vai a um e-mail aceito (`motivo: 'sem_acesso'`); a conta nasce
   com a data do aceite, e o pedido sai.
 - **76 - Admin - Telas e ações:** a contagem no Hoje, a lista AQ, "Aceitar" e "Recusar" (com o e-mail pelo Resend,

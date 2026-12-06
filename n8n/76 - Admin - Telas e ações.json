@@ -1,0 +1,843 @@
+{
+  "name": "76 - Admin - Telas e ações",
+  "active": true,
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Admin - Telas e ações\n\nAs telas e as ações da área do administrador (administrador.md). **Nesta primeira parte** (PR 14): o \"Espera por você\" do Hoje e os Pedidos de acesso (AQ; acesso.md, DEC-150). As outras telas e ações entram nos PRs seguintes, nas mesmas duas rotas.\n\n1. **POST /admin/tela** { tela: 'hoje' | 'pedidos' }: **toada.admin_hoje** (as contagens) ou **toada.admin_pedidos** (os confirmados, do mais antigo para o mais novo, só o e-mail e a data).\n2. **POST /admin/acao** { acao: 'aceitar_pedido' | 'recusar_pedido', id }: **toada.admin_decidir_pedido** e o e-mail de aceite ou de recusa. A confirmação da recusa (nível 2) é da tela. Se o aceite não sai, o pedido volta a esperar (**toada.admin_aceite_nao_saiu**) e a resposta diz; se a recusa não sai, o pedido fica recusado (o e-mail já foi apagado) e a falha vai para o administrador.\n\nAs duas rotas só andam com a sessão do administrador (cabeçalho Authorization), conferida pela **toada.admin_porteiro** na mesma chamada ao banco. O e-mail da pessoa só passa daqui para o **Resend** (credencial **Resend (Toada)**). Nenhuma execução fica guardada.",
+        "height": 480,
+        "width": 560
+      },
+      "id": "5241d851-7ed2-42eb-8b26-81c4acb00427",
+      "name": "Leia-me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -520
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "admin/tela",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      },
+      "id": "83535113-871d-4873-8e48-131b8fcace63",
+      "name": "Receber (tela)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "b8515ae2-7f9f-46dc-9e64-89d64f3d108e"
+    },
+    {
+      "parameters": {
+        "jsCode": "const w = $('Receber (tela)').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro do administrador (toada.admin_porteiro), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body || {};\nconst tela = ['hoje', 'pedidos'].includes(b.tela) ? b.tela : '';\nreturn [{ json: { ok: tela !== '', token, tela } }];"
+      },
+      "id": "caca666f-7923-418d-bf64-b24e713c3cda",
+      "name": "Ler o pedido (tela)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a07c2a6f-f034-4014-94f1-7e9615a011ef",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "009c0f3b-6392-4010-b434-ab53893ed5c8",
+      "name": "Pedido certo? (tela)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- A sessão e a tela na mesma chamada: sem sessão, nada é lido.\nSELECT CASE WHEN (toada.admin_porteiro($1)->>'ok')::boolean\n            THEN jsonb_build_object('ok', true) || CASE $2 WHEN 'hoje' THEN toada.admin_hoje() ELSE toada.admin_pedidos() END\n            ELSE '{\"ok\":false,\"motivo\":\"sem_sessao\"}'::jsonb END AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.token, $json.tela ] }}"
+        }
+      },
+      "id": "130c1855-38fd-4699-93ea-9a3448ac6f38",
+      "name": "Ler a tela",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        660,
+        0
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c9896da2-39a3-41e9-a2f5-65cdd6b3a535",
+              "leftValue": "={{ $json.r.ok === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "fe419097-da63-41b1-8238-164ec230d415",
+      "name": "Com sessão? (tela)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.r) }}",
+        "options": {}
+      },
+      "id": "70d0224c-a5ea-4a40-a531-5d9dcd732603",
+      "name": "Responder a tela",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "admin/acao",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      },
+      "id": "5161ef73-995c-44ba-87b9-3a699a8a5754",
+      "name": "Receber (ação)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        600
+      ],
+      "webhookId": "834486c4-a12b-4d89-b4fb-09f6553c0d29"
+    },
+    {
+      "parameters": {
+        "jsCode": "const w = $('Receber (ação)').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro do administrador (toada.admin_porteiro), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body || {};\nconst acao = ['aceitar_pedido', 'recusar_pedido'].includes(b.acao) ? b.acao : '';\nconst id = Number.isSafeInteger(b.id) && b.id > 0 ? b.id : 0;\nreturn [{ json: { ok: acao !== '' && id > 0, token, acao, id } }];"
+      },
+      "id": "bedf2a01-9eb6-46b5-b3e3-71e0a33841f2",
+      "name": "Ler o pedido (ação)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        600
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "ccad9ddf-ea18-4679-b83b-fe4d999e7782",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "29c1f12c-cb1e-4801-b71b-8fc9d747704e",
+      "name": "Pedido certo? (ação)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        600
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- A sessão e a decisão na mesma chamada. O registro guarda a decisão, nunca o e-mail (DEC-147).\nSELECT CASE WHEN (toada.admin_porteiro($1)->>'ok')::boolean\n            THEN toada.admin_decidir_pedido($2::bigint, $3 = 'aceitar_pedido')\n            ELSE '{\"ok\":false,\"motivo\":\"sem_sessao\"}'::jsonb END AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.token, $json.id, $json.acao ] }}"
+        }
+      },
+      "id": "2f705981-5cc8-4171-a5d0-d5314241b476",
+      "name": "Decidir o pedido",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        660,
+        600
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "12a03430-8a24-4af9-8215-260487082d22",
+              "leftValue": "={{ $json.r.ok === true || $json.r.motivo !== 'sem_sessao' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "7f1f84ef-01de-4eaa-b011-0e7ef9db01c8",
+      "name": "Com sessão? (ação)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        600
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "81e5bdf1-cc54-4f0c-ad4e-be298c43e098",
+              "leftValue": "={{ $json.r.ok === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "84e2e977-c0fe-44d5-af88-b50aeb7ad21c",
+      "name": "Decidido?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.r) }}",
+        "options": {}
+      },
+      "id": "d858aa8a-0fa1-4a29-b4c5-083defacc9e6",
+      "name": "Responder a recusa da ação",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1320,
+        640
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// O aceite (acesso.md, \"A pessoa aceita\") e a recusa: curta, sem motivo (Q-208).\nconst r = $('Decidir o pedido').first().json.r;\nconst SITE = 'https://blushingmoonlight.github.io/toada';\nconst m = r.enviar === 'aceite'\n  ? { subject: 'Seu acesso ao Toada foi liberado',\n      text: 'Seu pedido para entrar no Toada foi aceito.\\n\\nPara começar, abra o link e toque em \"Começar\". O começo leva uns 2 minutos e, no fim, você recebe um código neste e-mail para guardar a conta. O acesso vale 90 dias:\\n' + SITE + '/app/#aceito' }\n  : { subject: 'Seu pedido para entrar no Toada',\n      text: 'Obrigado pelo interesse no Toada. Por enquanto, não conseguimos aceitar o seu pedido.\\n\\nSe quiser, você pode pedir de novo daqui a 30 dias pelo site:\\n' + SITE + '/' };\nreturn [{ json: { email: r.email, enviar: r.enviar, subject: m.subject, text: m.text } }];"
+      },
+      "id": "a961e541-4e50-405c-8075-3cdfcadc8382",
+      "name": "Montar o e-mail (ação)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1320,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.resend.com/emails",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ from: 'Toada <codigo@duartecavalheiro.com>', to: [ $json.email ], subject: $json.subject, text: $json.text }) }}",
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "58e9bbca-36a9-4497-b2c3-b1578cb2028b",
+      "name": "Mandar o e-mail (ação)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1540,
+        440
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Resend (Toada)"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d69a22bc-28ef-4dab-bb35-4360ce2d7ea1",
+              "leftValue": "={{ Number($json.statusCode) >= 200 && Number($json.statusCode) < 300 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "44e878b4-e050-4620-9238-bca6ac59c4dd",
+      "name": "O e-mail saiu? (ação)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1760,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, enviar: $('Montar o e-mail (ação)').first().json.enviar }) }}",
+        "options": {}
+      },
+      "id": "7f7ae7ef-a9c1-4966-92e5-3aa88dbf0bc3",
+      "name": "Responder decidido",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1980,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6fec3928-bce9-4aad-a7dd-8ce6dfda27c1",
+              "leftValue": "={{ $('Montar o e-mail (ação)').first().json.enviar === 'aceite' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "4e15745f-3bf7-441e-be41-0b8154c87383",
+      "name": "Era o aceite?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1980,
+        540
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O aceite não saiu: o pedido volta a esperar, para o Jean tentar de novo.\nSELECT toada.admin_aceite_nao_saiu($1::bigint) AS n;",
+        "options": {
+          "queryReplacement": "={{ [ $('Ler o pedido (ação)').first().json.id ] }}"
+        }
+      },
+      "id": "488d7026-6bb5-4d73-9e55-3d73a908e120",
+      "name": "Voltar o pedido",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        2200,
+        480
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Só o tipo, nunca o endereço (DEC-018).\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '76 - Admin - Telas e ações', 'Mandar o e-mail (ação)', 'email_nao_saiu' ] }}"
+        }
+      },
+      "id": "79616b5c-0699-493e-a61a-6d7b4bff36f0",
+      "name": "Registrar falha do e-mail (ação)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        2420,
+        540
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'email_falhou', enviar: $('Montar o e-mail (ação)').first().json.enviar }) }}",
+        "options": {
+          "responseCode": 502
+        }
+      },
+      "id": "82432535-e403-4cfc-83c0-33aa989b6740",
+      "name": "Responder e-mail falhou",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        2640,
+        540
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'pedido_invalido' }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "c3245b4e-4886-4911-acfc-044f63f0d897",
+      "name": "Responder pedido inválido",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        900
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'sem_sessao' }) }}",
+        "options": {
+          "responseCode": 401
+        }
+      },
+      "id": "c2bed301-4607-4a73-bcee-8e1faefe8931",
+      "name": "Responder sem sessão",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        900
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'erro' }) }}",
+        "options": {
+          "responseCode": 500
+        }
+      },
+      "id": "f8ed3162-b41b-4c15-a8ed-bef87c0734cf",
+      "name": "Responder erro do servidor",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        900
+      ]
+    }
+  ],
+  "connections": {
+    "Receber (tela)": {
+      "main": [
+        [
+          {
+            "node": "Ler o pedido (tela)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o pedido (tela)": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (tela)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (tela)": {
+      "main": [
+        [
+          {
+            "node": "Ler a tela",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler a tela": {
+      "main": [
+        [
+          {
+            "node": "Com sessão? (tela)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Com sessão? (tela)": {
+      "main": [
+        [
+          {
+            "node": "Responder a tela",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber (ação)": {
+      "main": [
+        [
+          {
+            "node": "Ler o pedido (ação)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o pedido (ação)": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (ação)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (ação)": {
+      "main": [
+        [
+          {
+            "node": "Decidir o pedido",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Decidir o pedido": {
+      "main": [
+        [
+          {
+            "node": "Com sessão? (ação)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Com sessão? (ação)": {
+      "main": [
+        [
+          {
+            "node": "Decidido?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Decidido?": {
+      "main": [
+        [
+          {
+            "node": "Montar o e-mail (ação)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder a recusa da ação",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar o e-mail (ação)": {
+      "main": [
+        [
+          {
+            "node": "Mandar o e-mail (ação)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mandar o e-mail (ação)": {
+      "main": [
+        [
+          {
+            "node": "O e-mail saiu? (ação)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Era o aceite?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "O e-mail saiu? (ação)": {
+      "main": [
+        [
+          {
+            "node": "Responder decidido",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Era o aceite?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Era o aceite?": {
+      "main": [
+        [
+          {
+            "node": "Voltar o pedido",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do e-mail (ação)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Voltar o pedido": {
+      "main": [
+        [
+          {
+            "node": "Registrar falha do e-mail (ação)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar falha do e-mail (ação)": {
+      "main": [
+        [
+          {
+            "node": "Responder e-mail falhou",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false,
+    "timezone": "America/Sao_Paulo",
+    "availableInMCP": false,
+    "errorWorkflow": "nome:01 - Sistema - Falhas"
+  }
+}
