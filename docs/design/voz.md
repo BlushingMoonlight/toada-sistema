@@ -205,7 +205,6 @@ O título é o que aparece no topo da tela. O **botão principal** é o único `
 | R1 O convite do responsável | O nome do adolescente no assunto do e-mail: "O Lucas pediu você como responsável no Toada" | "Abrir o convite" | "Digite o código"; "Confirmar o vínculo" |
 | R7 Exames do adolescente | Exames do Lucas | "Enviar exame" | — |
 | AE Entrada do administrador | Administrador | "Continuar" (num aparelho lembrado, "Entrar"); no código, nenhuma (entra sozinho com os 6 números); na senha, "Mandar o código" e depois "Criar a senha" | "Mostrar a senha"; "Primeiro acesso ou esqueci a senha"; "Esquecer este aparelho"; "Lembrar este aparelho"; "Reenviar código" |
-| AH Hoje do administrador (a primeira versão, PR 13) | Hoje | "Sair" | "Sair de todos os aparelhos" |
 | AH Hoje do administrador | Administrador | O que espera primeiro ("Abrir a falha do workflow 31"); com o servidor fora, "Tentar de novo" | "As rotinas", "Espera por você", "As áreas" |
 | AP Pessoas | Pessoas | "Buscar" | "Buscar pelo e-mail", "Filtrar" |
 | AP2 Ficha da pessoa | Ficha | "Reenviar o link de pagamento"; com o acesso pausado, "Reativar o acesso" | "Estender o teste", "Mandar os dados ao e-mail", "Mais"; em "Mais": "Cancelar a assinatura", "Devolver um pagamento", "Pausar o acesso" e, no fim e separado, "Excluir a conta, a pedido da pessoa" |
