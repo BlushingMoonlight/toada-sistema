@@ -346,7 +346,7 @@ profissional (20/11/2026):
 **O que pode dar errado:**
 - **Ela usa outro e-mail no passo 15:** "Este e-mail ainda não tem acesso ao Toada. Peça para entrar pelo site."; ela
   volta e usa o e-mail aceito.
-- **Ela demora mais de 90 dias:** o aceite vence (Q-208), e ela pede de novo.
+- **Ela demora mais de 90 dias:** o aceite vence (DEC-153), e ela pede de novo.
 - **De 14 a 17:** o Começo segue no modo adolescente, com o convite ao responsável (jornada 10).
 
 ## 14. Enviar um exame de sangue (valor dentro da faixa)
@@ -694,4 +694,4 @@ Todas respondidas:
 5. ~~Prazo da exclusão~~ → 7 dias para desfazer (DEC-030).
 6. ~~Calorias do exercício~~ → 50% (DEC-029).
 
-A assinatura saiu (DEC-150). As questões do acesso (Q-207 a Q-209) estão em [acesso.md](acesso.md), com a sugestão valendo até a resposta.
+A assinatura saiu (DEC-150). As questões do acesso (Q-207 a Q-209) viraram a DEC-153.

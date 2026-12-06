@@ -319,22 +319,9 @@ Os guias 5, 6 e 9 tocam em regra e saúde: passam pela leitura jurídica do Jean
 
 ## Questões abertas para o Jean
 
-As do formulário já estão em [acesso.md](../fluxo/acesso.md): o que o pedido pede além do e-mail (Q-209), a
-confirmação do e-mail (Q-207, por uma página com botão, seção 2) e a recusa (Q-208).
-
-- **Q-210** Domínio próprio antes do site? Sem domínio, o `robots.txt` não vale e o endereço `github.io/toada/` muda
-  um dia (e a troca muda a origem do app, DEC-103). **Sugestão:** registrar o `toada.app` (livre em 01/12/2026,
-  [marca.md](marca.md)) e publicar o site já nele, antes de ter usuário de verdade.
-- **Q-211** Os robôs de treino de IA (GPTBot, ClaudeBot, Google-Extended, CCBot e outros): liberar ou barrar? Os de
-  busca e os de pedido da pessoa ficam liberados de qualquer jeito. **Sugestão:** liberar, como o RXSync (DEC-210 de
-  lá); barrar só o Bytespider.
-- **Q-212** Prazo de resposta no site? **Sugestão:** não escrever prazo até saber quanto tempo leva de verdade; "não
-  há prazo fixo".
-- **Q-213** Medição de visitas? **Sugestão:** nenhuma na primeira versão (sem aviso de cookies e sem dado a mais); só
-  o Search Console.
-- **Q-214** Quem assina os guias de saúde? O Google pede autoria e revisão em assunto de saúde. **Sugestão:** "Equipe
-  Toada", com fontes e a data de revisão; os guias 5, 6 e 9 só depois da leitura jurídica do Jean; e, quando houver um
-  profissional com registro (DEC-011), a revisão com o nome dele.
+Respondidas em 06/12/2026: a confirmação, a recusa e a idade do pedido (Q-207 a Q-209) viraram a DEC-153; o domínio
+(Q-210) virou a DEC-154 (sem domínio por enquanto, diferente da sugestão); os robôs de IA, o prazo, a medição e os
+guias (Q-211 a Q-214) viraram a DEC-155, com as sugestões.
 
 ## Fontes
 

@@ -240,7 +240,7 @@ cancelamento. O fluxo do pedido está em [acesso.md](acesso.md).
 
 | Nome | O que é | Unidade | Obr. | Quando | Origem | Usa | Muda | Sens. |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `pedido_acesso` | O pedido de quem quer entrar: o e-mail, o estado (não confirmado, esperando, aceito, recusado), as datas (pedido, confirmado, aceito ou recusado), o resumo (SHA-256) do código do link (o limite da rede da DEC-129 fica na conta das tentativas, não no pedido). Sem nome, idade nem objetivo | registro | S | Antes do uso (no site) | Pessoa | Administrador, Conta | S | N |
+| `pedido_acesso` | O pedido de quem quer entrar: o e-mail, o estado (não confirmado, esperando, aceito, recusado), as datas (pedido, confirmado, aceito ou recusado), o resumo (SHA-256) do código do link (o limite da rede da DEC-129 fica na conta das tentativas, não no pedido); o e-mail é achado pelo resumo com chave secreta (HMAC, DEC-156), e o recusado guarda só o resumo. Sem nome, idade nem objetivo | registro | S | Antes do uso (no site) | Pessoa | Administrador, Conta | S | N |
 | `aceito_em` | Na conta, a data em que o pedido foi aceito (o pedido sai quando a conta é criada) | data | — | Nunca | Cálculo | Administrador | N | N |
 
 ## 14. Sistema e administrador
