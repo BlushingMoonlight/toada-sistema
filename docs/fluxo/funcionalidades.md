@@ -92,7 +92,7 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 
 | # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 5.01 | Plano de musculação | Divisão, exercícios, séries, cargas; a IA monta dentro de regras fixas, pelos protocolos aprovados e pelo lugar onde a pessoa treina | T, T9; workflow 40 | T, T9 | pessoa, adolescente | 2 | desenhado na Fase 2 | DEC-053, DEC-061 |
+| 5.01 | Plano de musculação | Divisão, exercícios, séries, cargas; a IA monta dentro de regras fixas, pelos protocolos aprovados e pelo lugar onde a pessoa treina | T, T9; workflow 40 | T, T9 | pessoa, adolescente | 2 | desenhado na Fase 2 | DEC-053, DEC-061, DEC-161 |
 | 5.02 | Treino de hoje | A lista e "como você está?"; versão mais leve se preciso | T2 | T2 | pessoa, adolescente | 2 | desenhado na Fase 2 | — |
 | 5.03 | Treino em andamento | "Feita" com a carga sugerida; descanso; trocar exercício; "Senti dor" | T3; workflow 41 | T3 | pessoa, adolescente | 2 | desenhado na Fase 2 | — |
 | 5.04 | Fim do treino | Resumo, recordes, "como foi?" | T4 | T4 | pessoa, adolescente | 2 | desenhado na Fase 2 | — |
@@ -201,7 +201,7 @@ protótipos deles continuam em `prototipo/`, fora do caminho). O fluxo do acesso
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 13.01 | Entrada do administrador | Senha, código no e-mail, aparelho lembrado, bloqueio, registro; o primeiro acesso e "Esqueci a senha" pelo código; o e-mail do segredo `ADMIN_EMAIL` | [administrador.md](administrador.md); workflow 75 (PR 12) | AE | Jean | 1 | no ar o workflow 75, o `013_admin_entrada` e as telas AE e AH (`app/admin/`; o Hoje, por enquanto, só com "Sair"), PRs 12 e 13 | DEC-025, DEC-146, DEC-147 |
 | 13.02 | Hoje do administrador | Falhas, os pedidos de acesso que esperam, números do dia e do mês, custo de IA | administrador.md; workflow 76 | AH | Jean | 1 | desenhado na Fase 2 | DEC-025 |
-| 13.03 | Pessoas | Busca, ficha sem conteúdo de saúde, ações com nível de confirmação | administrador.md; workflow 76 | AP, AP2 | Jean | 1 | desenhado na Fase 2 | DEC-025 |
+| 13.03 | Pessoas | Busca, ficha sem conteúdo de saúde, ações com nível de confirmação; a pausa e a volta de quem tem de 14 a 17 avisam também o responsável confirmado, sem o motivo | administrador.md; workflow 76 | AP, AP2 | Jean | 1 | desenhado na Fase 2 | DEC-025, DEC-160 |
 | ~~13.04~~ | ~~Assinaturas~~ | Receita, testes convertidos, atrasos, cancelamentos | administrador.md; workflow 76 | AA, AA2 | Jean | 1 | desenhado na Fase 2 (fora do caminho, DEC-150) | DEC-025 |
 | 13.05 | Custo de IA | Por função, modelo e pessoa; preço por milhão ajustável | administrador.md; workflow 77 | AI, AI2 | Jean | 1 | desenhado na Fase 2 | DEC-025 |
 | 13.06 | Falhas | O único lugar dos avisos de falha | administrador.md; workflow 01 | AF, AF2 | Jean | 1 | desenhado na Fase 2 | DEC-018 |

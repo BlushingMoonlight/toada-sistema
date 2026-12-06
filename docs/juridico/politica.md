@@ -1,12 +1,13 @@
 # Política de Privacidade: os trechos do pedido de acesso e do tempo de uso
 
-Para o Jean ler e aprovar (tarefa jurídica, DEC-036). Escrito em 06/12/2026 (DEC-152). A Política inteira do Toada
+Aprovado pelo Jean em 06/12/2026 (tarefa jurídica, DEC-036; DEC-152 e DEC-159). A Política inteira do Toada
 ainda não existe: este arquivo guarda os dois trechos que precisam estar nela **antes de o site ir ao ar** (o pedido
 de acesso, DEC-150 e DEC-153) e **antes do primeiro usuário de 14 a 17 anos** (o tempo de uso por aparelho, DEC-145).
 Quando a Política inteira for escrita, estes trechos entram nela como estão, com a versão e a data abaixo, e a
 página `privacidade/` do site mostra o texto aprovado.
 
-**Versão:** 2026-12-v1 (rascunho). **Data:** 06/12/2026. **Muda:** a primeira versão com o pedido de acesso e o tempo
+**Versão:** 2026-12-v1, aprovada pelo Jean em 06/12/2026, com a base legal do tempo de uso e o contato de privacidade
+ajustados (DEC-159). **Data:** 06/12/2026. **Muda:** a primeira versão com o pedido de acesso e o tempo
 de uso.
 
 O texto abaixo é o que a pessoa lê, em primeira pessoa do Toada.
@@ -42,7 +43,7 @@ o endereço.
 registro do que ele decidiu guarda só a decisão e a data, nunca o e-mail, por 12 meses.
 
 **Base legal:** o seu pedido (procedimentos preliminares a pedido do titular, LGPD, art. 7º, V). Você pode pedir para
-apagar o pedido pelo contato de privacidade; atendemos em até 15 dias.
+apagar o pedido pelo contato de privacidade, privacidade@duartecavalheiro.com; atendemos em até 15 dias.
 
 ## O tempo de uso, de 14 a 17 anos
 
@@ -59,15 +60,17 @@ confirmado com o responsável, o Toada deixa de contar; o que já foi contado sa
 
 **Quem vê:** o responsável, na área dele, e a própria pessoa, que também o encontra na cópia dos seus dados.
 
-**Base legal:** a proteção de quem tem de 14 a 17 anos, no seu melhor interesse (LGPD, art. 14) e o ECA Digital, com o
-responsável ligado à conta.
+**Base legal:** a execução do serviço que o responsável pediu ao ligar a conta, o controle do tempo de uso (LGPD, art.
+7º, V), sempre no melhor interesse de quem tem de 14 a 17 anos (art. 14), como orienta o Enunciado CD/ANPD nº 1/2023, e o
+ECA Digital.
 
 ---
 
-## O que o Jean confere
+## O que o Jean conferiu (06/12/2026, DEC-159)
 
-1. Se as bases legais (art. 7º, V, e art. 14) são as que ele quer citar.
-2. Se o contato de privacidade (o endereço que o site mostra) já existe; no protótipo ele é um exemplo inventado.
-3. Se a versão e a data entram assim na Política inteira.
-4. O prazo de 15 dias para atender o pedido de apagar (hoje é feito à mão, no banco; uma ação no administrador entra
-   se os pedidos aparecerem).
+1. As bases legais: o pedido de acesso pelo art. 7º, V; o tempo de uso de 14 a 17 pelo art. 7º, V, com o melhor
+   interesse do art. 14 e o Enunciado CD/ANPD nº 1/2023 (não o art. 14 sozinho).
+2. O contato de privacidade: privacidade@duartecavalheiro.com, recebido pelo Resend.
+3. A versão e a data entram assim na Política inteira.
+4. O prazo de 15 dias para atender o pedido de apagar (hoje feito à mão, no banco; uma ação no administrador entra se
+   os pedidos aparecerem).

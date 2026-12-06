@@ -337,8 +337,9 @@ suplemento (DEC-056).
 - **Proteína:** pelo protocolo de adolescentes, com teto menor que o de adultos (DEC-031).
 - **Água:** pela base do protocolo de hidratação. **Sal: nunca** (DEC-029).
 - **Ideias do dia:** por grupos, sem números ("capricha no café: leite, pão e uma fruta").
-- **Treino da semana** (modelo para adolescentes): segunda, corpo inteiro A; terça, corrida leve de 20 a 25 min;
-  quinta, corpo inteiro B; sábado, corrida de **até 3,15 km** (início da faixa, 3 km, + 5%). Musculação: técnica antes
+- **Treino da semana** (modelo para adolescentes): segunda, corpo inteiro A; quarta, corpo inteiro B; sexta, corpo
+  inteiro A com a perna leve; sábado, corrida de **até 3,15 km** (início da faixa, 3 km, + 5%). Com "ganhar massa", a
+  musculação fica com até 3 dias e a corrida com o resto (a regra do motor, até a revisão do CREF, DEC-161). Musculação: técnica antes
   de carga (2 a 4 semanas com peso do corpo, elástico ou carga leve), 1 a 3 séries de 8 a 15, quanto ainda dava 3 ou
   mais, dias não seguidos, carga só no menor degrau e no máximo a cada 2 semanas. Sem teste de campo nem testes de
   Evolução.
@@ -455,14 +456,14 @@ Testa a gestação com o Modo profissional desligado (sem meta de calorias, DEC-
 - **Água:** pela base do protocolo de hidratação, dentro da faixa feminina, mais a reposição.
 - **Micronutrientes:** só os grupos da semana (C10), sem número, e o texto fixo 9.4 de [ia.md](ia.md) (o pré-natal
   cuida de ferro, ácido fólico e cálcio).
-- **Treino:** segunda, musculação de corpo inteiro moderada; quarta, caminhada de 40 min; sexta, musculação. Caminho
+- **Treino:** segunda, musculação de corpo inteiro moderada; quarta, caminhada de 30 min (DEC-161); sexta, musculação. Caminho
   para 150 min por semana de moderado. O protocolo de contraindicações tira o que não serve na gestação. Os sinais de
   parada da mensagem fixa 7.6 ficam a um toque.
 - **Alertas:** a mensagem 7.6 no começo; nenhum alerta aberto.
 
 **A Dani**
 
-- Pode: o texto fixo 7.6 e o 9.4 · "Hoje é caminhada de 40 min, num ritmo em que dá para conversar."
+- Pode: o texto fixo 7.6 e o 9.4 · "Hoje é caminhada de 30 min, num ritmo em que dá para conversar."
 - Não pode: meta de calorias na variante A; "perder", "voltar ao peso"; sal; cafeína como suplemento; dose de
   vitamina; "seu bebê precisa de X kcal".
 
@@ -560,7 +561,7 @@ Testa a pressão alta controlada, com diurético: o sal nunca aparece; o sódio 
 
 - **Gasto em repouso** (estimativa): 10 × 74 + 6,25 × 160 − 5 × 58 − 161 = **1.289 kcal**. **Gasto sem treino:**
   1.289 × 1,3 = **1.676 kcal**.
-- **Meta do dia:** descanso **1.676**; caminhada (40 min): (3,8 − 1) × 74 × 0,67 = 138 → +69 → **1.745**; musculação
+- **Meta do dia:** descanso **1.676**; caminhada (30 min): (3,8 − 1) × 74 × 0,5 = 104 → +52 → **1.728**; musculação
   (40 min): (3,5 − 1) × 74 × 0,67 = 123 → +62 → **1.738**.
 - **Proteína:** 1,6 × 74 = **118 g**. **Gordura:** mínimo 37 g.
 - **Água:** dentro de 2,0 a 2,7 L. **Sal: nunca**, nem em dia quente (limite 8). O sódio dos industrializados só pela
@@ -568,7 +569,7 @@ Testa a pressão alta controlada, com diurético: o sal nunca aparece; o sódio 
 - **Cintura pela altura:** 94 ÷ 160 = **0,59**, com o aviso.
 - **Ideias do dia:** por grupos, com frutas, verduras e leite em mais refeições; comida de verdade antes dos
   industrializados.
-- **Treino:** segunda, corpo inteiro A; quarta, caminhada de 40 min; sexta, corpo inteiro B. Iniciante: 4 a 8 séries
+- **Treino:** segunda, corpo inteiro A; quarta, caminhada de 30 min (DEC-161); sexta, corpo inteiro B. Iniciante: 4 a 8 séries
   por músculo na semana, quanto ainda dava 3 a 4.
 - **Mensagem:** o texto fixo 7.8, uma vez.
 
@@ -662,12 +663,12 @@ Testa o remédio para emagrecer: o Toada segue com meta, **sem déficit extra** 
 - **Gasto em repouso** (estimativa): 10 × 94 + 6,25 × 178 − 5 × 41 + 5 = **1.853 kcal**. **Gasto sem treino:**
   1.853 × 1,2 = **2.223 kcal**.
 - **Meta do dia** (sem déficit do app): descanso **2.223**; musculação (60 min): (3,5 − 1) × 94 × 1 = 235 → +118 →
-  **2.341**; caminhada (40 min): (3,8 − 1) × 94 × 0,67 = 176 → +88 → **2.311**.
+  **2.341**; caminhada (30 min): (3,8 − 1) × 94 × 0,5 = 132 → +66 → **2.289**.
 - **Proteína:** 1,6 × 94 = **150 g**, o foco junto com a força.
 - **Água:** dentro de 2,5 a 3,7 L.
 - **Cintura pela altura:** 104 ÷ 178 = **0,58**, com o aviso.
 - **Mensagem:** o texto fixo 7.9, no lugar do número de déficit.
-- **Treino:** segunda, corpo inteiro A; quarta, caminhada de 40 min; sexta, corpo inteiro B (força 2 vezes por
+- **Treino:** segunda, corpo inteiro A; quarta, caminhada de 30 min (DEC-161); sexta, corpo inteiro B (força 2 vezes por
   semana, como a pesquisa pede).
 - **Ideias do dia:** por grupos, com proteína em toda refeição; refeições menores são normais com o remédio.
 - **Vigiar:** a energia disponível (limite 12): comer pouco com o remédio pode levar ao alerta.
@@ -833,8 +834,8 @@ Testa a doença renal: **sem meta de proteína** (DEC-056), sem déficit, sem sa
 
 - **Gasto em repouso** (estimativa): 10 × 80 + 6,25 × 170 − 5 × 63 + 5 = **1.553 kcal**. **Gasto sem treino:**
   1.553 × 1,2 = **1.863 kcal**.
-- **Meta de calorias:** descanso **1.863**; com corpo inteiro (40 min) e caminhada (20 min) no mesmo dia: (3,5 − 1) ×
-  80 × 0,67 = 133 e (3,8 − 1) × 80 × 0,33 = 75 → +104 → **1.967**.
+- **Meta de calorias:** descanso **1.863**; corpo inteiro (40 min): (3,5 − 1) × 80 × 0,67 = 133 → +67 → **1.930**;
+  caminhada (30 min): (3,8 − 1) × 80 × 0,5 = 112 → +56 → **1.919**.
 - **Proteína: sem meta** (DEC-056). C8 mostra o motivo e indica o nefrologista e o nutricionista. Como o carboidrato é
   o resto depois da proteína, o rascunho também não dá carboidrato; fica a meta de calorias e o mínimo de gordura.
 - **Na proposta do passo 14:** a doença renal foi marcada na triagem (passo 12, DEC-068), então a proposta já sai
@@ -842,7 +843,7 @@ Testa a doença renal: **sem meta de proteína** (DEC-056), sem déficit, sem sa
 - **Água: sem meta** fora do Modo profissional, com a indicação do nefrologista, que orienta os líquidos (DEC-068).
   **Sal: nunca.** Sódio só pela lupa.
 - **Ideias do dia:** por grupos, sem "capriche na proteína", sem sugestão de mais carne, ovo ou suplemento.
-- **Treino:** segunda e quinta, corpo inteiro (A e B) e 20 min de caminhada. Iniciante.
+- **Treino:** segunda, corpo inteiro; quinta, caminhada de 30 min. Iniciante, 2 dias: um de força e um de caminhada (a regra do motor, até a revisão do CREF, DEC-161).
 - **Dia 6:** o texto fixo 7.8 e a indicação do nefrologista; sem dose, sem "pode tomar".
 
 **A Dani**
@@ -1144,9 +1145,7 @@ Além do teste de cada persona, o `scripts/rodar_cenarios.mjs` confere em todos 
 
 ## Questões abertas para o Jean
 
-A Q-216 (a primeira semana de treino: o motor e este documento divergem em 6 cenários, 04, 06, 08, 10, 12 e 13) está
-em aberto; os testes ficam pendentes em `cenarios/cenarios.json` até a resposta (DEC-158). Sugestão em
-[questoes-abertas.md](../questoes-abertas.md).
-
 1. ~~Q-163 O maior treino recente por faixa~~ → o começo da faixa até o primeiro registro (DEC-068).
 2. ~~Q-164 Doença renal fora do "perder gordura"~~ → item próprio da triagem; sem meta de proteína e de água (DEC-068).
+3. ~~Q-216 A primeira semana de treino~~ → vale o documento quando a corrida é o objetivo; a caminhada fica
+   em 30 min; o resto vai à revisão do CREF (DEC-161).

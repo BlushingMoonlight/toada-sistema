@@ -4,7 +4,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Admin - Telas e ações\n\nAs telas e as ações da área do administrador (administrador.md, DEC-150, DEC-157). A regra fica no banco (sql/014 e sql/016); aqui só se lê o pedido, chama o banco, responde e manda o e-mail.\n\n1. **POST /admin/tela** { tela, ...param }: **toada.admin_tela** (hoje, pedidos, pessoas, pessoa, custo, custo_pessoas, falhas, falha, seguranca, textos, texto, sistema). Os Protocolos são do 78.\n2. **POST /admin/acao** { acao, ...param }: **toada.admin_acao** (aceitar ou recusar o pedido, pausar, reativar, mandar os dados, excluir a pedido, resolver ou reabrir a falha, o preço da IA e o dólar, o texto fixo novo e publicar, esquecer o aparelho, as chaves). A confirmação de nível 2 é da tela; o nível 3 é conferido também no banco.\n3. Quando a ação tem e-mail (o aceite, a recusa, a pausa, a reativação, os dados e a exclusão), ele sai pelo **Resend** (credencial **Resend (Toada)**) depois do banco. Se não sai: o aceite volta à lista (**toada.admin_aceite_nao_saiu**); a exclusão é desfeita (**toada.desfazer_exclusao**, como no 14); os outros ficam feitos e o registro diz que o aviso não saiu. A exclusão que saiu encerra as sessões da pessoa (**toada.encerrar_sessoes**).\n\nAs duas rotas só andam com a sessão do administrador (cabeçalho Authorization), conferida pela **toada.admin_porteiro** na mesma chamada ao banco. Nada de saúde passa por aqui, menos o arquivo dos dados, que vai só ao e-mail da própria pessoa. Nenhuma execução fica guardada.",
+        "content": "## Admin - Telas e ações\n\nAs telas e as ações da área do administrador (administrador.md, DEC-150, DEC-157). A regra fica no banco (sql/014 e sql/016); aqui só se lê o pedido, chama o banco, responde e manda o e-mail.\n\n1. **POST /admin/tela** { tela, ...param }: **toada.admin_tela** (hoje, pedidos, pessoas, pessoa, custo, custo_pessoas, falhas, falha, seguranca, textos, texto, sistema). Os Protocolos são do 78.\n2. **POST /admin/acao** { acao, ...param }: **toada.admin_acao** (aceitar ou recusar o pedido, pausar, reativar, mandar os dados, excluir a pedido, resolver ou reabrir a falha, o preço da IA e o dólar, o texto fixo novo e publicar, esquecer o aparelho, as chaves). A confirmação de nível 2 é da tela; o nível 3 é conferido também no banco.\n3. Quando a ação tem e-mail (o aceite, a recusa, a pausa, a reativação, os dados e a exclusão), ele sai pelo **Resend** (credencial **Resend (Toada)**) depois do banco. Se não sai: o aceite volta à lista (**toada.admin_aceite_nao_saiu**); a exclusão é desfeita (**toada.desfazer_exclusao**, como no 14); os outros ficam feitos e o registro diz que o aviso não saiu. A exclusão que saiu encerra as sessões da pessoa (**toada.encerrar_sessoes**).\n4. Na pausa e na reativação de quem tem de 14 a 17, o responsável com o vínculo confirmado (**toada.admin_aviso_responsavel**, sql/018) recebe depois o mesmo aviso, sem o motivo da pausa (DEC-160), tenha saído ou não o da própria pessoa. Se não sai, a ação fica feita e o registro diz que o aviso ao responsável não saiu.\n\nAs duas rotas só andam com a sessão do administrador (cabeçalho Authorization), conferida pela **toada.admin_porteiro** na mesma chamada ao banco. Nada de saúde passa por aqui, menos o arquivo dos dados, que vai só ao e-mail da própria pessoa. Nenhuma execução fica guardada.",
         "height": 520,
         "width": 560
       },
@@ -545,6 +545,281 @@
     },
     {
       "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "ed579497-5d45-4828-988f-1bd674ca1f53",
+              "leftValue": "={{ !$('Voltar a ação').isExecuted }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "d8caecb5-252f-4884-99fd-c6c7447ec47e",
+      "name": "O da pessoa saiu?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3960,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Só o tipo (DEC-018).\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '76 - Admin - Telas e ações', 'Ler o responsável', 'banco_responsavel' ] }}"
+        }
+      },
+      "id": "3b60b927-561a-4791-9b08-90a6f26e27c5",
+      "name": "Registrar falha ao ler o responsável",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        2640,
+        460
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "73f6f3e2-ed65-4cf4-adcd-1dbff923752b",
+              "leftValue": "={{ ['pausa', 'reativacao'].includes($('Montar o e-mail (ação)').first().json.tipo) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "5c2b124e-3879-437c-9d61-5cf86d41496b",
+      "name": "É pausa ou volta?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2200,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Só os responsáveis com o vínculo confirmado, só de 14 a 17 (sql/018).\nSELECT toada.admin_aviso_responsavel($1::uuid) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ String(JSON.parse($('Ler o pedido (ação)').first().json.param).id || '') ] }}"
+        }
+      },
+      "id": "4806adf2-2a37-45e2-af41-c825115f526f",
+      "name": "Ler o responsável",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        2420,
+        300
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "aa1b958d-674b-4b39-9d6b-b51b5fc3c3e9",
+              "leftValue": "={{ Array.isArray($json.r && $json.r.emails) && $json.r.emails.length > 0 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "67df2b28-43fc-4ef0-a9af-82d9fc5084ff",
+      "name": "Tem responsável?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2640,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// O aviso ao responsável: o que mudou, nunca o motivo da pausa (DEC-160).\nconst r = $('Ler o responsável').first().json.r;\nconst tipo = $('Montar o e-mail (ação)').first().json.tipo;\nconst SITE = 'https://blushingmoonlight.github.io/toada';\nconst quem = r.nome || 'quem você acompanha';\nconst fim = '\\n\\nVocê recebe este aviso por ser o responsável confirmado nessa conta do Toada.\\n\\n' + SITE + '/';\nconst m = tipo === 'pausa'\n  ? { subject: 'O acesso ao Toada foi pausado', text: 'O acesso de ' + quem + ' ao Toada foi pausado. Nada foi apagado: ' + quem + ' continua podendo abrir o app, ver tudo, baixar os dados e excluir a conta.' + fim }\n  : { subject: 'O acesso ao Toada foi reativado', text: 'O acesso de ' + quem + ' ao Toada foi reativado: tudo volta a funcionar como antes.' + fim };\nreturn [{ json: { emails: r.emails, tipo: tipo === 'pausa' ? 'pausa_resp' : 'reativacao_resp', subject: m.subject, text: m.text } }];"
+      },
+      "id": "c3d34348-c66d-4e31-bdb4-b54868d79f38",
+      "name": "Montar o e-mail (responsável)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2860,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.resend.com/emails",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ from: 'Toada <conta@duartecavalheiro.com>', to: $json.emails, subject: $json.subject, text: $json.text }) }}",
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "246f2cf2-4f0f-4099-9a4f-ee9839632220",
+      "name": "Mandar o e-mail (responsável)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3080,
+        220
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Resend (Toada)"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "4cd33153-77b9-45c9-93b7-67a04ba58c92",
+              "leftValue": "={{ Number($json.statusCode) >= 200 && Number($json.statusCode) < 300 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "6962af99-1135-4ee7-80e8-2c0a63fac058",
+      "name": "O e-mail saiu? (responsável)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3300,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- A ação fica feita; o registro guarda só o tipo, sem o endereço (DEC-160).\nSELECT toada.admin_aviso_nao_saiu($1) AS n;",
+        "options": {
+          "queryReplacement": "={{ [ $('Montar o e-mail (ação)').first().json.tipo === 'pausa' ? 'pausa_resp' : 'reativacao_resp' ] }}"
+        }
+      },
+      "id": "720e48e2-dcf7-4791-882b-34df2af7674a",
+      "name": "Registrar o aviso que não saiu (responsável)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        3520,
+        380
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Só o tipo, nunca o endereço (DEC-018).\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '76 - Admin - Telas e ações', 'Mandar o e-mail (responsável)', 'email_nao_saiu' ] }}"
+        }
+      },
+      "id": "0b6ead15-1b1c-410f-97da-859b0401f179",
+      "name": "Registrar falha do e-mail (responsável)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        3740,
+        380
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
         "respondWith": "json",
         "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'pedido_invalido' }) }}",
         "options": {
@@ -824,7 +1099,159 @@
         ],
         [
           {
+            "node": "É pausa ou volta?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É pausa ou volta?": {
+      "main": [
+        [
+          {
+            "node": "Ler o responsável",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "O da pessoa saiu?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o responsável": {
+      "main": [
+        [
+          {
+            "node": "Tem responsável?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha ao ler o responsável",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar falha ao ler o responsável": {
+      "main": [
+        [
+          {
+            "node": "O da pessoa saiu?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tem responsável?": {
+      "main": [
+        [
+          {
+            "node": "Montar o e-mail (responsável)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "O da pessoa saiu?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar o e-mail (responsável)": {
+      "main": [
+        [
+          {
+            "node": "Mandar o e-mail (responsável)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mandar o e-mail (responsável)": {
+      "main": [
+        [
+          {
+            "node": "O e-mail saiu? (responsável)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar o aviso que não saiu (responsável)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "O e-mail saiu? (responsável)": {
+      "main": [
+        [
+          {
+            "node": "O da pessoa saiu?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar o aviso que não saiu (responsável)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar o aviso que não saiu (responsável)": {
+      "main": [
+        [
+          {
+            "node": "Registrar falha do e-mail (responsável)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar falha do e-mail (responsável)": {
+      "main": [
+        [
+          {
+            "node": "O da pessoa saiu?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "O da pessoa saiu?": {
+      "main": [
+        [
+          {
             "node": "Responder decidido",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder e-mail falhou",
             "type": "main",
             "index": 0
           }
@@ -857,7 +1284,7 @@
       "main": [
         [
           {
-            "node": "Responder e-mail falhou",
+            "node": "É pausa ou volta?",
             "type": "main",
             "index": 0
           }

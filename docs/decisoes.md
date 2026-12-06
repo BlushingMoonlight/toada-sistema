@@ -3,7 +3,39 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-159**.
+Próximo número livre: **DEC-162**.
+
+## DEC-161 — A primeira semana de treino: o objetivo de corrida e a caminhada de 30 minutos
+
+06/12/2026. Resposta do Jean à Q-216 (a sugestão). O motor e [cenarios.md](fluxo/cenarios.md) passam a dizer o mesmo:
+
+- **Com a corrida ou a bike como objetivo** (`corrida_bike`), o cardio é o centro da semana: a musculação fica com 1
+  dia e o cardio com o resto (Camila, 12: 1 musculação e 4 corridas). Vale o documento; o motor do app mudou.
+- **A caminhada da primeira semana tem 30 minutos** (Carla, Marta, Renato e Antônio). Vale o motor; o documento mudou,
+  com as metas do dia refeitas.
+- **O resto vai à revisão do CREF** de `treino/divisoes-por-dias.md`: até lá, vale a regra do motor (a musculação
+  primeiro, até o teto do nível, e o cardio com o resto). Lucas, 04 (ganhar massa, 4 dias): 3 de musculação, em dias
+  não seguidos, e a corrida do sábado; Antônio, 13 (2 dias): um de força e um de caminhada.
+- Os 9 testes pendentes da Q-216 deixam de ser pendentes; os 17 cenários passam por inteiro (DEC-158).
+
+## DEC-160 — O responsável recebe o aviso de pausa e de volta
+
+06/12/2026. Resposta do Jean à Q-215 (a sugestão). Quando o administrador pausa ou reativa a conta de alguém de 14 a
+17, cada responsável com o vínculo confirmado recebe o mesmo aviso, **sem o motivo da pausa** (o motivo é só do
+administrador, DEC-157). O e-mail ao responsável sai depois do da própria pessoa, tenha esse saído ou não; se ele não sai, a ação continua feita
+e o registro diz que o aviso não saiu, como nos outros (`sql/018`, workflow 76).
+
+## DEC-159 — A Política: a base legal do tempo de uso e o contato de privacidade
+
+06/12/2026. O Jean leu e aprovou os trechos de [politica.md](juridico/politica.md) (DEC-152), com dois ajustes:
+
+- **A base legal do tempo de uso de 14 a 17 anos** não é o art. 14 sozinho. Pelo Enunciado CD/ANPD nº 1/2023, o
+  tratamento de dados de crianças e adolescentes usa uma das hipóteses do art. 7º ou do art. 11, observado o melhor
+  interesse (art. 14). Fica: **art. 7º, V** (o controle que o responsável pediu ao ligar a conta), com o melhor
+  interesse do art. 14 e o Enunciado CD/ANPD nº 1/2023. O pedido de acesso (art. 7º, V) e o prazo de 15 dias para
+  apagar ficam como estavam.
+- **O contato de privacidade** é `privacidade@duartecavalheiro.com`, recebido pelo Resend, que já recebe todo o
+  domínio (testado em 06/12/2026). Ele troca o exemplo inventado na Política, no site e nos protótipos.
 
 ## DEC-158 — As Amostras dos protocolos e as telas de Protocolos no servidor
 
