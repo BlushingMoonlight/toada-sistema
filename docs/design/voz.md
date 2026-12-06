@@ -204,7 +204,8 @@ O título é o que aparece no topo da tela. O **botão principal** é o único `
 | E9 Testes | Testes | "Fazer um teste" | Os testes, cada um com a data |
 | R1 O convite do responsável | O nome do adolescente no assunto do e-mail: "O Lucas pediu você como responsável no Toada" | "Abrir o convite" | "Digite o código"; "Confirmar o vínculo" |
 | R7 Exames do adolescente | Exames do Lucas | "Enviar exame" | — |
-| AE Entrada do administrador | Administrador | "Continuar" | "Entrar"; "Lembrar este aparelho"; "Reenviar código" |
+| AE Entrada do administrador | Administrador | "Continuar" (num aparelho lembrado, "Entrar"); no código, nenhuma (entra sozinho com os 6 números); na senha, "Mandar o código" e depois "Criar a senha" | "Mostrar a senha"; "Primeiro acesso ou esqueci a senha"; "Esquecer este aparelho"; "Lembrar este aparelho"; "Reenviar código" |
+| AH Hoje do administrador (a primeira versão, PR 13) | Hoje | "Sair" | "Sair de todos os aparelhos" |
 | AH Hoje do administrador | Administrador | O que espera primeiro ("Abrir a falha do workflow 31"); com o servidor fora, "Tentar de novo" | "As rotinas", "Espera por você", "As áreas" |
 | AP Pessoas | Pessoas | "Buscar" | "Buscar pelo e-mail", "Filtrar" |
 | AP2 Ficha da pessoa | Ficha | "Reenviar o link de pagamento"; com o acesso pausado, "Reativar o acesso" | "Estender o teste", "Mandar os dados ao e-mail", "Mais"; em "Mais": "Cancelar a assinatura", "Devolver um pagamento", "Pausar o acesso" e, no fim e separado, "Excluir a conta, a pedido da pessoa" |
@@ -348,6 +349,12 @@ Molde: **o que houve + o que fazer**, em uma ou duas frases. Sem culpa ("você d
 | Muitos convites da mesma rede (DEC-129, DEC-137) | "Muitos convites saíram desta rede agora. Espere alguns minutos e tente de novo." (no limite do dia: "Muitos convites saíram desta rede hoje. Tente de novo mais tarde ou de outra rede, como os dados do celular.") | — |
 | Convite ou confirmação depois dos 18 anos (DEC-137) | "Com 18 anos, a conta não precisa mais de responsável." | — |
 | De 14 a 17, dar de novo o que o responsável retirou (DEC-135) | "Quem tirou esta permissão foi o seu responsável. Só o responsável pode dar de novo." | — |
+| Administrador, e-mail ou senha errados, ou sem senha gravada (uma recusa só, DEC-147) | "E-mail ou senha não conferem. Faltam 2 tentativas antes do bloqueio de 15 minutos." | — |
+| Administrador, código errado (DEC-147) | "Esse código não vale: confira o último e-mail do Toada ou peça outro (vale 10 minutos). Faltam 4 tentativas antes do bloqueio de 15 minutos." | "Reenviar código" |
+| Administrador, a 5ª tentativa errada do lugar (DEC-147) | "Foram 5 tentativas erradas deste lugar. Dá para tentar de novo às 14h35. Cada tentativa fica no registro." | — |
+| Administrador, o código pedido depois dos 30 minutos da senha certa (DEC-147) | "Passou o tempo deste código. Entre de novo com a senha para receber outro." | "Continuar" |
+| Administrador, "Mandar o código" da senha nova (a mesma resposta para qualquer e-mail, DEC-147) | "Se este for o e-mail do administrador, o código chegou. Ele vale 10 minutos." | "Criar a senha" |
+| Administrador, a senha nova fechada no dia (Q-206, DEC-147) | "Muitos códigos errados hoje. A senha nova volta a funcionar amanhã; a entrada com a senha continua." | — |
 | Sessão acabou | "Por segurança, entre de novo. Seus dados estão guardados." | "Entrar" |
 | Câmera bloqueada | "A câmera está bloqueada para o Toada. Libere em Ajustes › Safari › Câmera, ou registre de outro jeito." | "Buscar alimento" |
 | Foto não entendida | "Não consegui ver bem a comida nessa foto. Quer tirar outra ou escrever o que comeu?" | "Tirar outra", "Escrever" |
