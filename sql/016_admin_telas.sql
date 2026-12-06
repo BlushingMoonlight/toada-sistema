@@ -361,7 +361,8 @@ $fn$;
 COMMENT ON FUNCTION toada.admin_tela(text, jsonb) IS 'Workflow 76 (POST /admin/tela): o que cada tela do administrador mostra. Nunca saúde, conversa nem alerta de uma pessoa (administrador.md, DEC-157). Só depois da toada.admin_porteiro.';
 
 -- 7. As ações (workflow 76, POST /admin/acao). Devolve, quando há, o e-mail que o 76 manda (para quem e qual).
---    O nível de confirmação é da tela; o nível 3 confere aqui também a palavra digitada.
+--    O nível de confirmação é da tela; no nível 3, a tela confere a palavra digitada e o banco recusa a ação sem a
+--    confirmação certa (EXCLUIR, a chave do texto, "Modo profissional"), uma segunda trava.
 
 CREATE OR REPLACE FUNCTION toada.admin_acao(p_acao text, p_param jsonb)
 RETURNS jsonb

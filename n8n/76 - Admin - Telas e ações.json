@@ -529,7 +529,7 @@
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'email_falhou', aviso: $('Montar o e-mail (ação)').first().json.tipo }) }}",
+        "responseBody": "={{ JSON.stringify(Object.assign({ ok: false, motivo: 'email_falhou', aviso: $('Montar o e-mail (ação)').first().json.tipo }, $('Fazer a ação').first().json.r.estado ? { estado: $('Fazer a ação').first().json.r.estado } : {})) }}",
         "options": {
           "responseCode": 502
         }
