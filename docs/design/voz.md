@@ -210,7 +210,7 @@ O título é o que aparece no topo da tela. O **botão principal** é o único `
 | AE Entrada do administrador | Administrador | "Continuar" (num aparelho lembrado, "Entrar"); no código, nenhuma (entra sozinho com os 6 números); na senha, "Mandar o código" e depois "Criar a senha" | "Mostrar a senha"; "Primeiro acesso ou esqueci a senha"; "Esquecer este aparelho"; "Lembrar este aparelho"; "Reenviar código" |
 | AH Hoje do administrador | Administrador | O que espera primeiro ("Abrir a falha do workflow 31"); com o servidor fora, "Tentar de novo" | "As rotinas", "Espera por você", "As áreas" |
 | AP Pessoas | Pessoas | "Buscar" | "Buscar pelo e-mail", "Filtrar" |
-| AP2 Ficha da pessoa | Ficha | "Reenviar o link de pagamento"; com o acesso pausado, "Reativar o acesso" | "Estender o teste", "Mandar os dados ao e-mail", "Mais"; em "Mais": "Cancelar a assinatura", "Devolver um pagamento", "Pausar o acesso" e, no fim e separado, "Excluir a conta, a pedido da pessoa". **Muda no PR 15 (DEC-150):** sem o pagamento, o teste e a assinatura; à vista, "Mandar os dados ao e-mail" e "Pausar o acesso" ([administrador.md](../fluxo/administrador.md)) |
+| AP2 Ficha da pessoa | Ficha | "Mandar os dados ao e-mail"; com o acesso pausado, "Reativar o acesso" | "Pausar o acesso" (com o motivo), "Mais"; em "Mais", no fim e separado, "Excluir a conta, a pedido da pessoa" (nível 3, digitando EXCLUIR), também na conta pausada. Sem pagamento, teste nem assinatura (DEC-150, DEC-157). Não encontrada: "‹ Voltar" |
 | AA Assinaturas (saiu, DEC-150) | Assinaturas | "Abrir os atrasos" | — |
 | AQ Pedidos de acesso (DEC-150) | Pedidos de acesso | — (cada pedido tem "Aceitar" e "Recusar") | Vazio: "Nenhum pedido esperando." |
 | AA2 Pagamentos e atrasos (saiu, DEC-150) | Pagamentos e atrasos | (é uma lista) | "Reenviar o link" em cada atraso |
@@ -226,7 +226,7 @@ O título é o que aparece no topo da tela. O **botão principal** é o único `
 | AG Relógios | Relógios | "Abrir a Polar" (o fabricante com problema) | — |
 | AG2 Um fabricante | Polar (ou Zepp) | "Religar o webhook" (quando a Polar desligou) | "Tentar de novo as desconexões pendentes" |
 | AY Sistema | Sistema | (é um índice) | "Entrada e aparelhos", "Chaves" |
-| AY2 Entrada e aparelhos | Entrada e aparelhos | (no fim e separado) "Sair de todos" | "Encerrar" em cada aparelho |
+| AY2 Entrada e aparelhos | Entrada e aparelhos | (no fim e separado) "Sair de todos" | "Esquecer" em cada aparelho lembrado (ele volta a pedir o código do e-mail) |
 | AY3 Chaves | Chaves | (é um índice) | Na chave do Modo profissional: "Ligar o Modo profissional", com "Para confirmar, digite: Modo profissional" |
 
 **O que mudou dos nomes de trabalho** (DEC-049): C3 "O que foi entendido" → "Confira a refeição"; T3 "Treino em
