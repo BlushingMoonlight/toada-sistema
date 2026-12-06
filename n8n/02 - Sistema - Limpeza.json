@@ -101,6 +101,7 @@
       "name": "Mandar o aviso dos 90 dias",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
+      "onError": "continueErrorOutput",
       "position": [
         880,
         200
@@ -131,10 +132,10 @@
       },
       "credentials": {
         "httpHeaderAuth": {
-          "name": "Resend (Toada)"
+          "id": "9eqJDdCyMkejzmYN",
+          "name": "Token do deploy (GitHub)"
         }
-      },
-      "onError": "continueErrorOutput"
+      }
     },
     {
       "id": "632460c7-1beb-404c-b3f6-9b05ac6b6720",
@@ -212,6 +213,7 @@
       "name": "Registrar falha do aviso",
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.6,
+      "executeOnce": true,
       "position": [
         1540,
         300
@@ -228,8 +230,7 @@
           "id": "LXuazMbC2K8NLMJo",
           "name": "Banco do Toada"
         }
-      },
-      "executeOnce": true
+      }
     }
   ],
   "connections": {

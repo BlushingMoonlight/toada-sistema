@@ -1,13 +1,9 @@
 {
+  "id": "1UaP7rhta2MNDjSc",
   "name": "12 - Conta - Consentimentos",
   "active": true,
   "nodes": [
     {
-      "parameters": {
-        "content": "## Consentimentos (o app, Privacidade e dados)\n\nDois webhooks do app (arvore.md, V10; dados.md, `consentimentos`). Os dois leem o token do cabeçalho Authorization e chamam o **porteiro (workflow 03)**: só a própria pessoa (`quem` = pessoa) segue.\n\n1. **POST /consentimentos**: a **toada.meus_consentimentos** devolve o que vale agora (o último registro de cada tipo).\n2. **POST /consentimentos/mudar** { tipo, dado, versao }: a **toada.mudar_consentimento** grava um registro novo, sem apagar os anteriores. O dos dados de saúde não se retira aqui (o caminho é apagar os dados ou excluir a conta); de 14 a 17, o que o responsável retirou só ele dá de novo (DEC-035, DEC-135). O 43 (relógios) também chama a função.\n\nNenhuma execução fica guardada (DEC-135).",
-        "height": 520,
-        "width": 560
-      },
       "id": "3dd24a83-06d8-4b95-86c4-2b96fff4a1c4",
       "name": "Leia-me",
       "type": "n8n-nodes-base.stickyNote",
@@ -15,9 +11,23 @@
       "position": [
         -40,
         -560
-      ]
+      ],
+      "parameters": {
+        "content": "## Consentimentos (o app, Privacidade e dados)\n\nDois webhooks do app (arvore.md, V10; dados.md, `consentimentos`). Os dois leem o token do cabeçalho Authorization e chamam o **porteiro (workflow 03)**: só a própria pessoa (`quem` = pessoa) segue.\n\n1. **POST /consentimentos**: a **toada.meus_consentimentos** devolve o que vale agora (o último registro de cada tipo).\n2. **POST /consentimentos/mudar** { tipo, dado, versao }: a **toada.mudar_consentimento** grava um registro novo, sem apagar os anteriores. O dos dados de saúde não se retira aqui (o caminho é apagar os dados ou excluir a conta); de 14 a 17, o que o responsável retirou só ele dá de novo (DEC-035, DEC-135). O 43 (relógios) também chama a função.\n\nNenhuma execução fica guardada (DEC-135).",
+        "height": 520,
+        "width": 560
+      }
     },
     {
+      "id": "b919ab6e-6883-4243-b6d3-e85271f1ac33",
+      "name": "Receber o ver consentimentos",
+      "webhookId": "013aae9e-8492-4f4e-b0bb-396848d020d5",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
       "parameters": {
         "httpMethod": "POST",
         "path": "consentimentos",
@@ -25,21 +35,9 @@
         "options": {
           "allowedOrigins": "https://blushingmoonlight.github.io"
         }
-      },
-      "id": "b919ab6e-6883-4243-b6d3-e85271f1ac33",
-      "name": "Receber o ver consentimentos",
-      "type": "n8n-nodes-base.webhook",
-      "typeVersion": 2,
-      "position": [
-        0,
-        0
-      ],
-      "webhookId": "013aae9e-8492-4f4e-b0bb-396848d020d5"
+      }
     },
     {
-      "parameters": {
-        "jsCode": "// Só o token: a pessoa vê os consentimentos dela.\nconst w = $('Receber o ver consentimentos').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nreturn [{ json: { token } }];\n"
-      },
       "id": "5b009609-7a46-4aea-a9a2-de07951f8db6",
       "name": "Ler o ver consentimentos",
       "type": "n8n-nodes-base.code",
@@ -47,15 +45,28 @@
       "position": [
         220,
         0
-      ]
+      ],
+      "parameters": {
+        "jsCode": "// Só o token: a pessoa vê os consentimentos dela.\nconst w = $('Receber o ver consentimentos').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nreturn [{ json: { token } }];\n"
+      }
     },
     {
+      "id": "4046fc46-e69b-4aca-8dda-abf46eacdb1d",
+      "name": "Conferir quem é (ver)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        440,
+        0
+      ],
       "parameters": {
         "source": "database",
         "workflowId": {
           "__rl": true,
-          "value": "nome:03 - Sistema - Porteiro",
-          "mode": "id"
+          "value": "D12Ei2v8sUdg56VG",
+          "mode": "id",
+          "cachedResultName": "03 - Sistema - Porteiro"
         },
         "workflowInputs": {
           "mappingMode": "defineBelow",
@@ -80,18 +91,17 @@
         "options": {
           "waitForSubWorkflow": true
         }
-      },
-      "id": "4046fc46-e69b-4aca-8dda-abf46eacdb1d",
-      "name": "Conferir quem é (ver)",
-      "type": "n8n-nodes-base.executeWorkflow",
-      "typeVersion": 1.2,
-      "position": [
-        440,
-        0
-      ],
-      "onError": "continueErrorOutput"
+      }
     },
     {
+      "id": "c24045c2-8daa-428c-b1d6-096564112172",
+      "name": "É a própria pessoa? (ver)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        0
+      ],
       "parameters": {
         "conditions": {
           "options": {
@@ -115,17 +125,18 @@
           "combinator": "and"
         },
         "options": {}
-      },
-      "id": "c24045c2-8daa-428c-b1d6-096564112172",
-      "name": "É a própria pessoa? (ver)",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
-      "position": [
-        660,
-        0
-      ]
+      }
     },
     {
+      "id": "11ea695a-3059-42ff-abec-b3631f2c92f4",
+      "name": "Ler os consentimentos",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        880,
+        -80
+      ],
       "parameters": {
         "operation": "executeQuery",
         "query": "-- O que vale agora, um por tipo.\nSELECT jsonb_build_object('ok', true, 'consentimentos', toada.meus_consentimentos($1::uuid)) AS r;",
@@ -133,22 +144,23 @@
           "queryReplacement": "={{ [ $json.pessoa_id ] }}"
         }
       },
-      "id": "11ea695a-3059-42ff-abec-b3631f2c92f4",
-      "name": "Ler os consentimentos",
-      "type": "n8n-nodes-base.postgres",
-      "typeVersion": 2.6,
-      "position": [
-        880,
-        -80
-      ],
       "credentials": {
         "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
           "name": "Banco do Toada"
         }
-      },
-      "onError": "continueErrorOutput"
+      }
     },
     {
+      "id": "5a18efbf-1ad8-4ceb-9942-9d96287a7f40",
+      "name": "Receber o mudar",
+      "webhookId": "afbe5678-f1f5-49d6-9990-f2237959fbb8",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        500
+      ],
       "parameters": {
         "httpMethod": "POST",
         "path": "consentimentos/mudar",
@@ -156,21 +168,9 @@
         "options": {
           "allowedOrigins": "https://blushingmoonlight.github.io"
         }
-      },
-      "id": "5a18efbf-1ad8-4ceb-9942-9d96287a7f40",
-      "name": "Receber o mudar",
-      "type": "n8n-nodes-base.webhook",
-      "typeVersion": 2,
-      "position": [
-        0,
-        500
-      ],
-      "webhookId": "afbe5678-f1f5-49d6-9990-f2237959fbb8"
+      }
     },
     {
-      "parameters": {
-        "jsCode": "// Qual consentimento, dar (true) ou retirar (false) e a versão do texto lido. O banco confere o resto.\nconst w = $('Receber o mudar').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body || {};\nconst tipo = typeof b.tipo === 'string' ? b.tipo.slice(0, 30) : '';\nconst dado = b.dado === true ? true : b.dado === false ? false : null;\nconst versao = typeof b.versao === 'string' ? b.versao.slice(0, 40) : null;\nreturn [{ json: { ok: tipo !== '' && dado !== null, token, tipo, dado, versao } }];\n"
-      },
       "id": "e1b22110-5d9f-4a19-b38e-8150ee0f608a",
       "name": "Ler o mudar",
       "type": "n8n-nodes-base.code",
@@ -178,9 +178,20 @@
       "position": [
         220,
         500
-      ]
+      ],
+      "parameters": {
+        "jsCode": "// Qual consentimento, dar (true) ou retirar (false) e a versão do texto lido. O banco confere o resto.\nconst w = $('Receber o mudar').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body || {};\nconst tipo = typeof b.tipo === 'string' ? b.tipo.slice(0, 30) : '';\nconst dado = b.dado === true ? true : b.dado === false ? false : null;\nconst versao = typeof b.versao === 'string' ? b.versao.slice(0, 40) : null;\nreturn [{ json: { ok: tipo !== '' && dado !== null, token, tipo, dado, versao } }];\n"
+      }
     },
     {
+      "id": "252d5f90-bea2-416b-b090-988d1c9a5f16",
+      "name": "Pedido certo? (mudar)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        500
+      ],
       "parameters": {
         "conditions": {
           "options": {
@@ -204,23 +215,25 @@
           "combinator": "and"
         },
         "options": {}
-      },
-      "id": "252d5f90-bea2-416b-b090-988d1c9a5f16",
-      "name": "Pedido certo? (mudar)",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
-      "position": [
-        440,
-        500
-      ]
+      }
     },
     {
+      "id": "4b921846-206e-4464-898f-5ffe57634eca",
+      "name": "Conferir quem é (mudar)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        660,
+        420
+      ],
       "parameters": {
         "source": "database",
         "workflowId": {
           "__rl": true,
-          "value": "nome:03 - Sistema - Porteiro",
-          "mode": "id"
+          "value": "D12Ei2v8sUdg56VG",
+          "mode": "id",
+          "cachedResultName": "03 - Sistema - Porteiro"
         },
         "workflowInputs": {
           "mappingMode": "defineBelow",
@@ -245,18 +258,17 @@
         "options": {
           "waitForSubWorkflow": true
         }
-      },
-      "id": "4b921846-206e-4464-898f-5ffe57634eca",
-      "name": "Conferir quem é (mudar)",
-      "type": "n8n-nodes-base.executeWorkflow",
-      "typeVersion": 1.2,
-      "position": [
-        660,
-        420
-      ],
-      "onError": "continueErrorOutput"
+      }
     },
     {
+      "id": "3e61c56f-2b01-48a6-954c-3df400bc391a",
+      "name": "É a própria pessoa? (mudar)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        420
+      ],
       "parameters": {
         "conditions": {
           "options": {
@@ -280,17 +292,18 @@
           "combinator": "and"
         },
         "options": {}
-      },
-      "id": "3e61c56f-2b01-48a6-954c-3df400bc391a",
-      "name": "É a própria pessoa? (mudar)",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
-      "position": [
-        880,
-        420
-      ]
+      }
     },
     {
+      "id": "d8814a20-8d34-4a07-b2a2-8a92af407fd5",
+      "name": "Gravar o consentimento",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1100,
+        340
+      ],
       "parameters": {
         "operation": "executeQuery",
         "query": "-- Um registro novo por mudança; as recusas ficam no banco (DEC-035, DEC-135).\nSELECT toada.mudar_consentimento($1::uuid, $2, $3::boolean, $4) AS r;",
@@ -298,27 +311,14 @@
           "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o mudar').first().json.tipo, $('Ler o mudar').first().json.dado, $('Ler o mudar').first().json.versao ] }}"
         }
       },
-      "id": "d8814a20-8d34-4a07-b2a2-8a92af407fd5",
-      "name": "Gravar o consentimento",
-      "type": "n8n-nodes-base.postgres",
-      "typeVersion": 2.6,
-      "position": [
-        1100,
-        340
-      ],
       "credentials": {
         "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
           "name": "Banco do Toada"
         }
-      },
-      "onError": "continueErrorOutput"
+      }
     },
     {
-      "parameters": {
-        "respondWith": "json",
-        "responseBody": "={{ JSON.stringify($json.r) }}",
-        "options": {}
-      },
       "id": "f500a059-7e54-40a0-aa8f-cfc40732c0dd",
       "name": "Responder o resultado",
       "type": "n8n-nodes-base.respondToWebhook",
@@ -326,16 +326,14 @@
       "position": [
         1540,
         300
-      ]
-    },
-    {
+      ],
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'pedido_invalido' }) }}",
-        "options": {
-          "responseCode": 400
-        }
-      },
+        "responseBody": "={{ JSON.stringify($json.r) }}",
+        "options": {}
+      }
+    },
+    {
       "id": "0b3aa532-aa81-4451-b5c6-816752a41e98",
       "name": "Responder pedido inválido",
       "type": "n8n-nodes-base.respondToWebhook",
@@ -343,16 +341,16 @@
       "position": [
         660,
         560
-      ]
-    },
-    {
+      ],
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({ ok: false, motivo: $json.ok === true ? 'so_a_pessoa' : ($json.motivo || 'sem_sessao') }) }}",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'pedido_invalido' }) }}",
         "options": {
-          "responseCode": 401
+          "responseCode": 400
         }
-      },
+      }
+    },
+    {
       "id": "c64c05e2-9d9d-44ac-b595-09184cf75dd1",
       "name": "Responder sem sessão",
       "type": "n8n-nodes-base.respondToWebhook",
@@ -360,16 +358,16 @@
       "position": [
         1540,
         540
-      ]
-    },
-    {
+      ],
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'erro' }) }}",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: $json.ok === true ? 'so_a_pessoa' : ($json.motivo || 'sem_sessao') }) }}",
         "options": {
-          "responseCode": 500
+          "responseCode": 401
         }
-      },
+      }
+    },
+    {
       "id": "a14c74fa-3db2-4c48-b1c7-e5b92a3356da",
       "name": "Responder erro do servidor",
       "type": "n8n-nodes-base.respondToWebhook",
@@ -377,7 +375,14 @@
       "position": [
         1540,
         900
-      ]
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'erro' }) }}",
+        "options": {
+          "responseCode": 500
+        }
+      }
     }
   ],
   "connections": {
@@ -553,12 +558,12 @@
     }
   },
   "settings": {
-    "executionOrder": "v1",
-    "saveDataSuccessExecution": "none",
-    "saveDataErrorExecution": "none",
     "saveManualExecutions": false,
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "errorWorkflow": "gChPluWxeIJwqLg4",
     "timezone": "America/Sao_Paulo",
-    "availableInMCP": false,
-    "errorWorkflow": "nome:01 - Sistema - Falhas"
+    "executionOrder": "v1",
+    "availableInMCP": false
   }
 }

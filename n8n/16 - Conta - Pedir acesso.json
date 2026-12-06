@@ -1,13 +1,9 @@
 {
+  "id": "cdHD3GhzuLN20npX",
   "name": "16 - Conta - Pedir acesso",
   "active": true,
   "nodes": [
     {
-      "parameters": {
-        "content": "## Conta - Pedir acesso\n\nO pedido de acesso pelo site (acesso.md, DEC-150). A regra fica no banco (sql/014_acesso); aqui só se lê o pedido, chama a função, responde e manda o e-mail.\n\n1. **POST /acesso/pedir** { email, tem_14 }: o limite da rede (**toada.conferir_ip**, 'acesso_pedir', DEC-129) e a **toada.acesso_pedir**, que grava ou refaz o pedido e diz o que mandar: o link de confirmação, o aceite de novo, \"a conta já existe\" ou nada (o recusado há menos de 30 dias). **A resposta é a mesma em todos os casos e sai antes do e-mail**: nem ela nem o tempo dizem se o e-mail já pediu, foi aceito ou tem conta. O e-mail que não sai volta o pedido a como estava (**toada.acesso_envio_falhou**) e a falha vai sempre para o administrador, com o código HTTP do Resend (401 é a chave; 403 ou 422, o remetente ou o domínio), sem o endereço.\n2. **POST /acesso/confirmar** { codigo, confirmar }: o limite da rede ('acesso_confirmar') e a **toada.acesso_ver** (a página abre e mostra o e-mail escondido) ou a **toada.acesso_confirmar** (o toque em \"Confirmar o pedido\"). Abrir o link não confirma nada: o antivírus do e-mail abre links sozinho.\n\nO código do link e o e-mail só passam daqui para o **Resend** (credencial **Resend (Toada)**) e nunca voltam ao navegador. Nenhuma execução fica guardada.",
-        "height": 520,
-        "width": 560
-      },
       "id": "cb6c921a-334d-46f5-8238-da04bdee71e0",
       "name": "Leia-me",
       "type": "n8n-nodes-base.stickyNote",
@@ -15,9 +11,23 @@
       "position": [
         -40,
         -560
-      ]
+      ],
+      "parameters": {
+        "content": "## Conta - Pedir acesso\n\nO pedido de acesso pelo site (acesso.md, DEC-150). A regra fica no banco (sql/014_acesso); aqui só se lê o pedido, chama a função, responde e manda o e-mail.\n\n1. **POST /acesso/pedir** { email, tem_14 }: o limite da rede (**toada.conferir_ip**, 'acesso_pedir', DEC-129) e a **toada.acesso_pedir**, que grava ou refaz o pedido e diz o que mandar: o link de confirmação, o aceite de novo, \"a conta já existe\" ou nada (o recusado há menos de 30 dias). **A resposta é a mesma em todos os casos e sai antes do e-mail**: nem ela nem o tempo dizem se o e-mail já pediu, foi aceito ou tem conta. O e-mail que não sai volta o pedido a como estava (**toada.acesso_envio_falhou**) e a falha vai sempre para o administrador, com o código HTTP do Resend (401 é a chave; 403 ou 422, o remetente ou o domínio), sem o endereço.\n2. **POST /acesso/confirmar** { codigo, confirmar }: o limite da rede ('acesso_confirmar') e a **toada.acesso_ver** (a página abre e mostra o e-mail escondido) ou a **toada.acesso_confirmar** (o toque em \"Confirmar o pedido\"). Abrir o link não confirma nada: o antivírus do e-mail abre links sozinho.\n\nO código do link e o e-mail só passam daqui para o **Resend** (credencial **Resend (Toada)**) e nunca voltam ao navegador. Nenhuma execução fica guardada.",
+        "height": 520,
+        "width": 560
+      }
     },
     {
+      "id": "65de5f80-e45e-44ce-b05d-b9af94275dc1",
+      "name": "Receber o pedido",
+      "webhookId": "03db7317-2979-43dd-bcb8-ccc91aaf4358",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
       "parameters": {
         "httpMethod": "POST",
         "path": "acesso/pedir",
@@ -25,21 +35,9 @@
         "options": {
           "allowedOrigins": "https://blushingmoonlight.github.io"
         }
-      },
-      "id": "65de5f80-e45e-44ce-b05d-b9af94275dc1",
-      "name": "Receber o pedido",
-      "type": "n8n-nodes-base.webhook",
-      "typeVersion": 2,
-      "position": [
-        0,
-        0
-      ],
-      "webhookId": "03db7317-2979-43dd-bcb8-ccc91aaf4358"
+      }
     },
     {
-      "parameters": {
-        "jsCode": "const w = $('Receber o pedido').first().json;\nconst h = w.headers || {};\n// O IP de quem pediu: o Traefik grava o X-Real-Ip com o endereço da conexão. Sem ele, o último do X-Forwarded-For.\nconst xff = String(h['x-forwarded-for'] || '').split(',').map(x => x.trim()).filter(Boolean);\nconst ip = String(h['x-real-ip'] || xff[xff.length - 1] || '').slice(0, 64);\nconst b = w.body || {};\nconst email = typeof b.email === 'string' ? b.email.trim().toLowerCase().slice(0, 300) : '';\nreturn [{ json: { ok: email.length > 0 && typeof b.tem_14 === 'boolean', email, tem_14: b.tem_14 === true, ip } }];"
-      },
       "id": "e7396590-f8d4-4e56-956d-c2598abba976",
       "name": "Ler o pedido",
       "type": "n8n-nodes-base.code",
@@ -47,9 +45,20 @@
       "position": [
         220,
         0
-      ]
+      ],
+      "parameters": {
+        "jsCode": "const w = $('Receber o pedido').first().json;\nconst h = w.headers || {};\n// O IP de quem pediu: o Traefik grava o X-Real-Ip com o endereço da conexão. Sem ele, o último do X-Forwarded-For.\nconst xff = String(h['x-forwarded-for'] || '').split(',').map(x => x.trim()).filter(Boolean);\nconst ip = String(h['x-real-ip'] || xff[xff.length - 1] || '').slice(0, 64);\nconst b = w.body || {};\nconst email = typeof b.email === 'string' ? b.email.trim().toLowerCase().slice(0, 300) : '';\nreturn [{ json: { ok: email.length > 0 && typeof b.tem_14 === 'boolean', email, tem_14: b.tem_14 === true, ip } }];"
+      }
     },
     {
+      "id": "77768fc9-13f0-4a76-bab7-3d44e1da7561",
+      "name": "Pedido certo?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        0
+      ],
       "parameters": {
         "conditions": {
           "options": {
@@ -73,17 +82,18 @@
           "combinator": "and"
         },
         "options": {}
-      },
-      "id": "77768fc9-13f0-4a76-bab7-3d44e1da7561",
-      "name": "Pedido certo?",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
-      "position": [
-        440,
-        0
-      ]
+      }
     },
     {
+      "id": "24f6bb5b-5c68-436e-b8dc-9048961b00b1",
+      "name": "Conferir o limite da rede",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        660,
+        -80
+      ],
       "parameters": {
         "operation": "executeQuery",
         "query": "-- Até 20 pedidos em 10 minutos e 200 em 24 horas por rede (DEC-129); só o resumo da rede fica no banco.\nSELECT toada.conferir_ip($1, 'acesso_pedir') AS r;",
@@ -91,22 +101,22 @@
           "queryReplacement": "={{ [ $('Ler o pedido').first().json.ip ] }}"
         }
       },
-      "id": "24f6bb5b-5c68-436e-b8dc-9048961b00b1",
-      "name": "Conferir o limite da rede",
-      "type": "n8n-nodes-base.postgres",
-      "typeVersion": 2.6,
-      "position": [
-        660,
-        -80
-      ],
       "credentials": {
         "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
           "name": "Banco do Toada"
         }
-      },
-      "onError": "continueErrorOutput"
+      }
     },
     {
+      "id": "5c392598-0927-466c-9907-6ced53ffcef9",
+      "name": "Rede dentro do limite?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        -80
+      ],
       "parameters": {
         "conditions": {
           "options": {
@@ -130,17 +140,18 @@
           "combinator": "and"
         },
         "options": {}
-      },
-      "id": "5c392598-0927-466c-9907-6ced53ffcef9",
-      "name": "Rede dentro do limite?",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
-      "position": [
-        880,
-        -80
-      ]
+      }
     },
     {
+      "id": "bd480f8f-6fd0-476a-8c17-e928f491601f",
+      "name": "Gravar o pedido",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1100,
+        -160
+      ],
       "parameters": {
         "operation": "executeQuery",
         "query": "-- Grava ou refaz o pedido e diz o que mandar ao e-mail (confirmar, aceite, conta ou nada). O código do link só segue para o e-mail.\nSELECT toada.acesso_pedir($1, $2::boolean) AS r;",
@@ -148,22 +159,22 @@
           "queryReplacement": "={{ [ $('Ler o pedido').first().json.email, $('Ler o pedido').first().json.tem_14 ] }}"
         }
       },
-      "id": "bd480f8f-6fd0-476a-8c17-e928f491601f",
-      "name": "Gravar o pedido",
-      "type": "n8n-nodes-base.postgres",
-      "typeVersion": 2.6,
-      "position": [
-        1100,
-        -160
-      ],
       "credentials": {
         "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
           "name": "Banco do Toada"
         }
-      },
-      "onError": "continueErrorOutput"
+      }
     },
     {
+      "id": "9ae39600-0550-44eb-a022-70b068430d08",
+      "name": "Pedido gravado?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        -160
+      ],
       "parameters": {
         "conditions": {
           "options": {
@@ -187,22 +198,9 @@
           "combinator": "and"
         },
         "options": {}
-      },
-      "id": "9ae39600-0550-44eb-a022-70b068430d08",
-      "name": "Pedido gravado?",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
-      "position": [
-        1320,
-        -160
-      ]
+      }
     },
     {
-      "parameters": {
-        "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({ ok: true }) }}",
-        "options": {}
-      },
       "id": "94c28137-d8e0-4630-9d7f-134684ba9f7d",
       "name": "Responder pedido recebido",
       "type": "n8n-nodes-base.respondToWebhook",
@@ -210,14 +208,14 @@
       "position": [
         1540,
         -240
-      ]
-    },
-    {
+      ],
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({ ok: false, motivo: $json.r.motivo, espera_minutos: $json.r.espera_minutos || 0 }) }}",
+        "responseBody": "={{ JSON.stringify({ ok: true }) }}",
         "options": {}
-      },
+      }
+    },
+    {
       "id": "df7ca005-f2d0-42a2-b6c5-934049116ebd",
       "name": "Responder recusa",
       "type": "n8n-nodes-base.respondToWebhook",
@@ -225,9 +223,22 @@
       "position": [
         1540,
         -40
-      ]
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: $json.r.motivo, espera_minutos: $json.r.espera_minutos || 0 }) }}",
+        "options": {}
+      }
     },
     {
+      "id": "e3f74320-b04b-494f-b418-037fa9041c18",
+      "name": "Tem e-mail para mandar?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1760,
+        -240
+      ],
       "parameters": {
         "conditions": {
           "options": {
@@ -251,20 +262,9 @@
           "combinator": "and"
         },
         "options": {}
-      },
-      "id": "e3f74320-b04b-494f-b418-037fa9041c18",
-      "name": "Tem e-mail para mandar?",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
-      "position": [
-        1760,
-        -240
-      ]
+      }
     },
     {
-      "parameters": {
-        "jsCode": "// Os três e-mails do pedido (acesso.md). O link de confirmação leva o código depois do #, que não vai ao servidor do site.\nconst r = $('Gravar o pedido').first().json.r;\nconst SITE = 'https://blushingmoonlight.github.io/toada';\nconst fim = '\\n\\nSe não foi você, ignore este e-mail.';\nconst m = {\n  confirmar: { subject: 'Confirme o seu pedido para entrar no Toada',\n    text: 'Alguém, talvez você, pediu para entrar no Toada com este e-mail. O Toada é um app de treino, comida e água, com a Dani, uma IA.\\n\\nPara confirmar o pedido, abra o link e toque em \"Confirmar o pedido\". O link vale 24 horas:\\n' + SITE + '/pedir/confirmar/#' + r.codigo + '\\n\\nSem a confirmação, o pedido é apagado em 24 horas.' + fim },\n  aceite: { subject: 'Seu acesso ao Toada foi liberado',\n    text: 'Seu pedido para entrar no Toada foi aceito.\\n\\nPara começar, abra o link e toque em \"Começar\". O começo leva uns 2 minutos e, no fim, você recebe um código neste e-mail para guardar a conta. O acesso vale 90 dias:\\n' + SITE + '/app/#aceito' + fim },\n  conta: { subject: 'Você já tem uma conta no Toada',\n    text: 'Alguém, talvez você, pediu para entrar no Toada com este e-mail, mas ele já tem uma conta. Para entrar, abra o app e toque em \"Já tenho conta\":\\n' + SITE + '/app/' + fim },\n}[r.enviar];\nreturn [{ json: { email: r.email, subject: m.subject, text: m.text } }];"
-      },
       "id": "c74a5828-e9e3-472a-8e2a-302d98e9c423",
       "name": "Montar o e-mail",
       "type": "n8n-nodes-base.code",
@@ -272,9 +272,21 @@
       "position": [
         1980,
         -320
-      ]
+      ],
+      "parameters": {
+        "jsCode": "// Os três e-mails do pedido (acesso.md). O link de confirmação leva o código depois do #, que não vai ao servidor do site.\nconst r = $('Gravar o pedido').first().json.r;\nconst SITE = 'https://blushingmoonlight.github.io/toada';\nconst fim = '\\n\\nSe não foi você, ignore este e-mail.';\nconst m = {\n  confirmar: { subject: 'Confirme o seu pedido para entrar no Toada',\n    text: 'Alguém, talvez você, pediu para entrar no Toada com este e-mail. O Toada é um app de treino, comida e água, com a Dani, uma IA.\\n\\nPara confirmar o pedido, abra o link e toque em \"Confirmar o pedido\". O link vale 24 horas:\\n' + SITE + '/pedir/confirmar/#' + r.codigo + '\\n\\nSem a confirmação, o pedido é apagado em 24 horas.' + fim },\n  aceite: { subject: 'Seu acesso ao Toada foi liberado',\n    text: 'Seu pedido para entrar no Toada foi aceito.\\n\\nPara começar, abra o link e toque em \"Começar\". O começo leva uns 2 minutos e, no fim, você recebe um código neste e-mail para guardar a conta. O acesso vale 90 dias:\\n' + SITE + '/app/#aceito' + fim },\n  conta: { subject: 'Você já tem uma conta no Toada',\n    text: 'Alguém, talvez você, pediu para entrar no Toada com este e-mail, mas ele já tem uma conta. Para entrar, abra o app e toque em \"Já tenho conta\":\\n' + SITE + '/app/' + fim },\n}[r.enviar];\nreturn [{ json: { email: r.email, subject: m.subject, text: m.text } }];"
+      }
     },
     {
+      "id": "914ecf69-e95c-45a4-b88d-e2d99cde885a",
+      "name": "Mandar o e-mail",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        2200,
+        -320
+      ],
       "parameters": {
         "method": "POST",
         "url": "https://api.resend.com/emails",
@@ -293,22 +305,22 @@
           }
         }
       },
-      "id": "914ecf69-e95c-45a4-b88d-e2d99cde885a",
-      "name": "Mandar o e-mail",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        2200,
-        -320
-      ],
       "credentials": {
         "httpHeaderAuth": {
-          "name": "Resend (Toada)"
+          "id": "9eqJDdCyMkejzmYN",
+          "name": "Token do deploy (GitHub)"
         }
-      },
-      "onError": "continueErrorOutput"
+      }
     },
     {
+      "id": "74208796-7650-492c-8f78-0555f973e165",
+      "name": "O e-mail saiu?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2420,
+        -320
+      ],
       "parameters": {
         "conditions": {
           "options": {
@@ -332,17 +344,18 @@
           "combinator": "and"
         },
         "options": {}
-      },
-      "id": "74208796-7650-492c-8f78-0555f973e165",
-      "name": "O e-mail saiu?",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
-      "position": [
-        2420,
-        -320
-      ]
+      }
     },
     {
+      "id": "8019855e-1f63-4b79-a105-8640ef2ed7f7",
+      "name": "Voltar o pedido",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueRegularOutput",
+      "position": [
+        2640,
+        -220
+      ],
       "parameters": {
         "operation": "executeQuery",
         "query": "-- O e-mail não saiu: aquele envio não conta no limite e o pedido que ele criou ou recomeçou é apagado.\nSELECT toada.acesso_envio_falhou($1, $2::bigint) AS n;",
@@ -350,22 +363,23 @@
           "queryReplacement": "={{ [ $('Gravar o pedido').first().json.r.email, $('Gravar o pedido').first().json.r.envio ] }}"
         }
       },
-      "id": "8019855e-1f63-4b79-a105-8640ef2ed7f7",
-      "name": "Voltar o pedido",
-      "type": "n8n-nodes-base.postgres",
-      "typeVersion": 2.6,
-      "position": [
-        2640,
-        -220
-      ],
       "credentials": {
         "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
           "name": "Banco do Toada"
         }
-      },
-      "onError": "continueRegularOutput"
+      }
     },
     {
+      "id": "d3af9b12-4e85-42a3-95a7-70f06998f559",
+      "name": "Registrar falha do e-mail",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueRegularOutput",
+      "position": [
+        3080,
+        -220
+      ],
       "parameters": {
         "operation": "executeQuery",
         "query": "-- Toda recusa do Resend vai ao administrador, com o código HTTP (401: a chave; 403 ou 422: o remetente ou o\n-- domínio), nunca o endereço nem o código do link (DEC-018). A pessoa vê a mesma resposta de sempre.\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
@@ -373,27 +387,14 @@
           "queryReplacement": "={{ [ '16 - Conta - Pedir acesso', 'Mandar o e-mail', 'email_nao_saiu' + ($('O e-mail saiu?').isExecuted && $('O e-mail saiu?').first().json.statusCode ? ' (HTTP ' + $('O e-mail saiu?').first().json.statusCode + ')' : ' (sem resposta)') ] }}"
         }
       },
-      "id": "d3af9b12-4e85-42a3-95a7-70f06998f559",
-      "name": "Registrar falha do e-mail",
-      "type": "n8n-nodes-base.postgres",
-      "typeVersion": 2.6,
-      "position": [
-        3080,
-        -220
-      ],
       "credentials": {
         "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
           "name": "Banco do Toada"
         }
-      },
-      "onError": "continueRegularOutput"
+      }
     },
     {
-      "parameters": {
-        "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({ ok: false, motivo: $json.r.motivo, espera_minutos: $json.r.espera_minutos || 0 }) }}",
-        "options": {}
-      },
       "id": "9e38ce56-936e-46b6-87c8-a84316a7e5e8",
       "name": "Responder limite da rede",
       "type": "n8n-nodes-base.respondToWebhook",
@@ -401,9 +402,23 @@
       "position": [
         1100,
         40
-      ]
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: $json.r.motivo, espera_minutos: $json.r.espera_minutos || 0 }) }}",
+        "options": {}
+      }
     },
     {
+      "id": "f016d97b-01ce-4873-b2a3-89b5da792c9d",
+      "name": "Receber a confirmação",
+      "webhookId": "a00f033e-cdd1-4f81-8010-1da6e8cbd41f",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        600
+      ],
       "parameters": {
         "httpMethod": "POST",
         "path": "acesso/confirmar",
@@ -411,21 +426,9 @@
         "options": {
           "allowedOrigins": "https://blushingmoonlight.github.io"
         }
-      },
-      "id": "f016d97b-01ce-4873-b2a3-89b5da792c9d",
-      "name": "Receber a confirmação",
-      "type": "n8n-nodes-base.webhook",
-      "typeVersion": 2,
-      "position": [
-        0,
-        600
-      ],
-      "webhookId": "a00f033e-cdd1-4f81-8010-1da6e8cbd41f"
+      }
     },
     {
-      "parameters": {
-        "jsCode": "const w = $('Receber a confirmação').first().json;\nconst h = w.headers || {};\n// O IP de quem pediu: o Traefik grava o X-Real-Ip com o endereço da conexão. Sem ele, o último do X-Forwarded-For.\nconst xff = String(h['x-forwarded-for'] || '').split(',').map(x => x.trim()).filter(Boolean);\nconst ip = String(h['x-real-ip'] || xff[xff.length - 1] || '').slice(0, 64);\nconst b = w.body || {};\nconst codigo = /^[A-Za-z0-9_-]{43}$/.test(String(b.codigo || '')) ? String(b.codigo) : '';\nreturn [{ json: { ok: typeof b.confirmar === 'boolean', codigo, confirmar: b.confirmar === true, ip } }];"
-      },
       "id": "af1263ea-e34d-45b4-9108-a480f8541e07",
       "name": "Ler a confirmação",
       "type": "n8n-nodes-base.code",
@@ -433,9 +436,20 @@
       "position": [
         220,
         600
-      ]
+      ],
+      "parameters": {
+        "jsCode": "const w = $('Receber a confirmação').first().json;\nconst h = w.headers || {};\n// O IP de quem pediu: o Traefik grava o X-Real-Ip com o endereço da conexão. Sem ele, o último do X-Forwarded-For.\nconst xff = String(h['x-forwarded-for'] || '').split(',').map(x => x.trim()).filter(Boolean);\nconst ip = String(h['x-real-ip'] || xff[xff.length - 1] || '').slice(0, 64);\nconst b = w.body || {};\nconst codigo = /^[A-Za-z0-9_-]{43}$/.test(String(b.codigo || '')) ? String(b.codigo) : '';\nreturn [{ json: { ok: typeof b.confirmar === 'boolean', codigo, confirmar: b.confirmar === true, ip } }];"
+      }
     },
     {
+      "id": "db50461d-78f0-410b-9d40-9a6ef7ff97a7",
+      "name": "Confirmação certa?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        600
+      ],
       "parameters": {
         "conditions": {
           "options": {
@@ -459,17 +473,18 @@
           "combinator": "and"
         },
         "options": {}
-      },
-      "id": "db50461d-78f0-410b-9d40-9a6ef7ff97a7",
-      "name": "Confirmação certa?",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
-      "position": [
-        440,
-        600
-      ]
+      }
     },
     {
+      "id": "b94975ce-b9c2-4a34-9f85-5bc270ea2f71",
+      "name": "Conferir o limite da rede (confirmação)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        660,
+        520
+      ],
       "parameters": {
         "operation": "executeQuery",
         "query": "-- O mesmo limite da rede, com a conta da confirmação (DEC-129): ninguém chuta códigos em série.\nSELECT toada.conferir_ip($1, 'acesso_confirmar') AS r;",
@@ -477,22 +492,22 @@
           "queryReplacement": "={{ [ $('Ler a confirmação').first().json.ip ] }}"
         }
       },
-      "id": "b94975ce-b9c2-4a34-9f85-5bc270ea2f71",
-      "name": "Conferir o limite da rede (confirmação)",
-      "type": "n8n-nodes-base.postgres",
-      "typeVersion": 2.6,
-      "position": [
-        660,
-        520
-      ],
       "credentials": {
         "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
           "name": "Banco do Toada"
         }
-      },
-      "onError": "continueErrorOutput"
+      }
     },
     {
+      "id": "c2cd9347-913d-4e1f-9338-06bc3ba61e49",
+      "name": "Rede dentro do limite? (confirmação)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        520
+      ],
       "parameters": {
         "conditions": {
           "options": {
@@ -516,17 +531,18 @@
           "combinator": "and"
         },
         "options": {}
-      },
-      "id": "c2cd9347-913d-4e1f-9338-06bc3ba61e49",
-      "name": "Rede dentro do limite? (confirmação)",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
-      "position": [
-        880,
-        520
-      ]
+      }
     },
     {
+      "id": "38d4b56a-8685-40f5-a0da-4b61e6a2d8e1",
+      "name": "Ver ou confirmar",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1100,
+        440
+      ],
       "parameters": {
         "operation": "executeQuery",
         "query": "-- Abrir a página só mostra o e-mail escondido; só o toque no botão confirma (o antivírus do e-mail abre links sozinho).\nSELECT CASE WHEN $2::boolean THEN toada.acesso_confirmar($1) ELSE toada.acesso_ver($1) END AS r;",
@@ -534,27 +550,14 @@
           "queryReplacement": "={{ [ $('Ler a confirmação').first().json.codigo, $('Ler a confirmação').first().json.confirmar ] }}"
         }
       },
-      "id": "38d4b56a-8685-40f5-a0da-4b61e6a2d8e1",
-      "name": "Ver ou confirmar",
-      "type": "n8n-nodes-base.postgres",
-      "typeVersion": 2.6,
-      "position": [
-        1100,
-        440
-      ],
       "credentials": {
         "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
           "name": "Banco do Toada"
         }
-      },
-      "onError": "continueErrorOutput"
+      }
     },
     {
-      "parameters": {
-        "respondWith": "json",
-        "responseBody": "={{ JSON.stringify($json.r) }}",
-        "options": {}
-      },
       "id": "472b2958-e55c-483f-bea6-16cbf3856ddc",
       "name": "Responder a confirmação",
       "type": "n8n-nodes-base.respondToWebhook",
@@ -562,16 +565,14 @@
       "position": [
         1320,
         440
-      ]
-    },
-    {
+      ],
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'pedido_invalido' }) }}",
-        "options": {
-          "responseCode": 400
-        }
-      },
+        "responseBody": "={{ JSON.stringify($json.r) }}",
+        "options": {}
+      }
+    },
+    {
       "id": "363f5cad-b754-4514-84f5-2ab293626592",
       "name": "Responder pedido inválido",
       "type": "n8n-nodes-base.respondToWebhook",
@@ -579,16 +580,16 @@
       "position": [
         660,
         900
-      ]
-    },
-    {
+      ],
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'erro' }) }}",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'pedido_invalido' }) }}",
         "options": {
-          "responseCode": 500
+          "responseCode": 400
         }
-      },
+      }
+    },
+    {
       "id": "32e05613-6be2-4974-b583-3a8a48301c4f",
       "name": "Responder erro do servidor",
       "type": "n8n-nodes-base.respondToWebhook",
@@ -596,7 +597,14 @@
       "position": [
         880,
         900
-      ]
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'erro' }) }}",
+        "options": {
+          "responseCode": 500
+        }
+      }
     }
   ],
   "connections": {
@@ -882,12 +890,12 @@
     }
   },
   "settings": {
-    "executionOrder": "v1",
-    "saveDataSuccessExecution": "none",
-    "saveDataErrorExecution": "none",
     "saveManualExecutions": false,
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "errorWorkflow": "gChPluWxeIJwqLg4",
     "timezone": "America/Sao_Paulo",
-    "availableInMCP": false,
-    "errorWorkflow": "nome:01 - Sistema - Falhas"
+    "executionOrder": "v1",
+    "availableInMCP": false
   }
 }
