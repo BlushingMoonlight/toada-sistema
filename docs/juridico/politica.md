@@ -1,0 +1,73 @@
+# Política de Privacidade: os trechos do pedido de acesso e do tempo de uso
+
+Para o Jean ler e aprovar (tarefa jurídica, DEC-036). Escrito em 06/12/2026 (DEC-152). A Política inteira do Toada
+ainda não existe: este arquivo guarda os dois trechos que precisam estar nela **antes de o site ir ao ar** (o pedido
+de acesso, DEC-150 e DEC-153) e **antes do primeiro usuário de 14 a 17 anos** (o tempo de uso por aparelho, DEC-145).
+Quando a Política inteira for escrita, estes trechos entram nela como estão, com a versão e a data abaixo, e a
+página `privacidade/` do site mostra o texto aprovado.
+
+**Versão:** 2026-12-v1 (rascunho). **Data:** 06/12/2026. **Muda:** a primeira versão com o pedido de acesso e o tempo
+de uso.
+
+O texto abaixo é o que a pessoa lê, em primeira pessoa do Toada.
+
+---
+
+## O pedido de acesso
+
+O Toada é gratuito e só por convite. Para pedir para entrar, você nos dá **só o seu e-mail** e marca que tem 14 anos ou
+mais. Não pedimos nome, idade, objetivo nem nada mais nesse momento.
+
+**Para que usamos o e-mail:** para mandar o link de confirmação do pedido, para avisar se ele foi aceito ou não e,
+se foi aceito, para você criar a conta com ele. Não usamos o e-mail do pedido para propaganda nem o passamos a
+ninguém, a não ser ao serviço que manda os e-mails por nós (o Resend), só para entregar a mensagem; ele guarda o
+registro do envio pelo prazo dele.
+
+**Por quanto tempo fica guardado** (a limpeza roda uma vez por dia, de madrugada; por isso, cada prazo pode passar em até um dia):
+
+| Situação | O que guardamos | Por quanto tempo |
+| --- | --- | --- |
+| Você pediu e ainda não confirmou pelo e-mail | O e-mail | 24 horas; sem confirmação, o pedido é apagado |
+| Você confirmou e o pedido espera a resposta | O e-mail e as datas do pedido | Até a resposta |
+| O pedido foi aceito e você ainda não criou a conta | O e-mail e a data do aceite | 90 dias; depois, o pedido é apagado e você pode pedir de novo |
+| O pedido foi aceito e você criou a conta | Na conta, só a data do aceite | Enquanto a conta existir (o pedido é apagado na hora) |
+| O pedido foi recusado | Não guardamos mais o e-mail. Fica só um resumo dele, feito com uma chave secreta que não sai do nosso banco, que não permite descobrir o e-mail | 30 dias, para o mesmo pedido não voltar na hora; depois, você pode pedir de novo |
+
+**O resumo do e-mail:** para não receber o mesmo pedido várias vezes e para limitar quantos e-mails mandamos (até 5
+por hora para o mesmo endereço), guardamos por até 24 horas um resumo do e-mail, feito com a mesma chave secreta, e,
+por até 24 horas, um resumo do endereço de rede de onde veio o pedido. Nenhum dos dois permite descobrir o e-mail nem
+o endereço.
+
+**Quem vê o pedido:** só o administrador do Toada, que vê o e-mail e a data da confirmação para aceitar ou recusar. O
+registro do que ele decidiu guarda só a decisão e a data, nunca o e-mail, por 12 meses.
+
+**Base legal:** o seu pedido (procedimentos preliminares a pedido do titular, LGPD, art. 7º, V). Você pode pedir para
+apagar o pedido pelo contato de privacidade; atendemos em até 15 dias.
+
+## O tempo de uso, de 14 a 17 anos
+
+Para quem tem de 14 a 17 anos e tem um responsável ligado à conta, o Toada conta **quantos minutos o app ficou aberto
+em cada dia**, para o responsável ver a semana e, se ele quiser, pôr um limite diário. Contamos **só o total de
+minutos**: nada do que foi feito, visto ou escrito nesse tempo.
+
+**Em mais de um aparelho:** cada aparelho guarda um código aleatório, criado pelo próprio Toada, que não identifica o
+aparelho fora do Toada (não é o número, o modelo nem nada do fabricante). O app manda o total do dia com esse código,
+e o servidor soma os aparelhos. O código fica só no aparelho e no total daquele dia.
+
+**Por quanto tempo fica guardado:** 14 dias; depois, o total daquele dia é apagado. Ao fazer 18 anos, ou sem um vínculo
+confirmado com o responsável, o Toada deixa de contar; o que já foi contado sai em até 14 dias.
+
+**Quem vê:** o responsável, na área dele, e a própria pessoa, que também o encontra na cópia dos seus dados.
+
+**Base legal:** a proteção de quem tem de 14 a 17 anos, no seu melhor interesse (LGPD, art. 14) e o ECA Digital, com o
+responsável ligado à conta.
+
+---
+
+## O que o Jean confere
+
+1. Se as bases legais (art. 7º, V, e art. 14) são as que ele quer citar.
+2. Se o contato de privacidade (o endereço que o site mostra) já existe; no protótipo ele é um exemplo inventado.
+3. Se a versão e a data entram assim na Política inteira.
+4. O prazo de 15 dias para atender o pedido de apagar (hoje é feito à mão, no banco; uma ação no administrador entra
+   se os pedidos aparecerem).

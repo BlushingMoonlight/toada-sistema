@@ -3,7 +3,77 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-152**.
+Próximo número livre: **DEC-157**.
+
+## DEC-156 — O resumo do e-mail do pedido de acesso com chave secreta (HMAC)
+
+06/12/2026. Pedido do Jean (a sugestão que o revisor do PR 14 deixou para depois). O resumo do e-mail do pedido de
+acesso (`email_hash` dos pedidos e dos envios, e o que fica do recusado por 30 dias) deixa de ser um SHA-256 simples e
+passa a ser um **HMAC-SHA-256 com uma chave secreta guardada só no banco** (`sql/015_acesso_chave`). Com o SHA-256
+simples, quem tivesse uma lista de e-mails e um pedaço vazado do banco (uma tabela exportada, o resultado de uma
+consulta, um log) descobriria quem pediu e quem foi recusado; com o HMAC, sem a chave, não descobre. A cópia inteira
+do banco (o backup da VPS) leva a chave junto: contra ela o HMAC não protege, e a proteção é a do próprio backup.
+
+- **A chave nasce dentro do banco**, 32 bytes aleatórios, criada uma vez pelo próprio `015` (como o segredo do limite
+  da rede, DEC-129). Ela nunca existe fora do banco: nem no repositório, nem no GitHub, nem no terminal, nem no
+  n8n. Por isso o Jean não precisa colar nada (colar uma chave a deixaria no histórico do terminal e na área de
+  transferência).
+- **O resumo novo é o HMAC do resumo antigo.** Assim os resumos de antes são trocados de uma vez, em todas as linhas
+  (inclusive o recusado e os envios, que não têm mais o e-mail), e continuam batendo: os 30 dias do recusado e os 5
+  e-mails por hora seguem valendo. Nada é apagado.
+- A chave nunca é trocada sem um plano: trocar a chave faz o recusado poder pedir de novo antes dos 30 dias.
+
+## DEC-155 — O site: os robôs de IA, o prazo, a medição e os guias
+
+06/12/2026. Respostas do Jean às Q-211 a Q-214, com as sugestões:
+
+- **Os robôs de IA (Q-211):** liberados, como no RXSync; só o Bytespider fica barrado. Os de busca e os de pedido da
+  pessoa ficam liberados de qualquer jeito. Enquanto o site não tiver domínio próprio (DEC-154), o `robots.txt` não
+  vale, e isso fica só escrito para o dia do domínio.
+- **O prazo de resposta (Q-212):** nenhum prazo escrito no site; "não há prazo fixo".
+- **A medição de visitas (Q-213):** nenhuma na primeira versão, sem aviso de cookies nem dado a mais; só o Search
+  Console.
+- **Os guias (Q-214):** assinados por "Equipe Toada", com fontes e a data de revisão; os guias 5, 6 e 9 só são
+  publicados depois da leitura jurídica do Jean (DEC-036); quando houver um profissional com registro (DEC-011), a
+  revisão leva o nome dele.
+
+## DEC-154 — Sem domínio próprio por enquanto
+
+06/12/2026. Resposta do Jean à Q-210, **diferente da sugestão**: o site e o app ficam no endereço do GitHub Pages
+(`blushingmoonlight.github.io/toada/`) até ele decidir outra coisa, e o `toada.app` não é registrado agora (DEC-103
+continua). O que isso implica:
+
+- **O `robots.txt` da raiz não vale.** Os robôs só leem o `robots.txt` da raiz do endereço
+  (`blushingmoonlight.github.io/robots.txt`), que não é deste repositório. O `robots.txt` do `toada` fica pronto para o
+  dia do domínio, mas hoje não barra nem libera nada.
+- **O que vale no lugar dele:** a meta `robots` em cada página (`noindex, nofollow` no app e nos protótipos; o
+  rascunho de guia com `noindex`), o `sitemap.xml` entregue pelo Search Console (uma propriedade de prefixo de
+  endereço, `…github.io/toada/`, confirmada por uma meta na página inicial), e o `lastmod` de cada página.
+- **O Bytespider (DEC-155) não é barrado** sem domínio: fica no `robots.txt` para depois. A outra saída seria o Jean
+  criar o repositório `blushingmoonlight.github.io` com um `robots.txt` na raiz, mas ele valeria para todos os sites
+  desse endereço (o RXSync e a AVX têm domínio próprio, então só o Toada seria afetado); fica como opção.
+- **A troca de endereço um dia** muda a origem do app (DEC-103): as sessões e o que o navegador guarda não passam
+  para o endereço novo, e os links já indexados precisam de redirecionamento. Quanto mais tarde, mais gente afetada.
+
+## DEC-153 — O pedido de acesso: confirmação, recusa, prazos e idade
+
+06/12/2026. Respostas do Jean às Q-207, Q-208 e Q-209, com as sugestões, que já valiam desde a DEC-150:
+
+- **A confirmação (Q-207):** o pedido manda um e-mail com "Confirmar o pedido", que vale 24 horas e abre a página do
+  site com o botão "Confirmar o pedido"; abrir o link não confirma (o antivírus do e-mail abre links sozinho). Só o
+  pedido confirmado aparece ao Jean; o não confirmado é apagado em 24 horas.
+- **A recusa e o aceite (Q-208):** a recusa manda um e-mail curto, sem motivo; o e-mail sai do banco na hora, e só o
+  resumo fica 30 dias (DEC-156), para a pessoa poder pedir de novo depois. O aceite vale 90 dias para criar a conta;
+  sem conta, o pedido é apagado, e a pessoa pede de novo.
+- **A idade (Q-209):** o pedido pede só o e-mail e a caixa "Tenho 14 anos ou mais"; a data de nascimento, o modo de
+  14 a 17 e o responsável continuam no Começo. Sem a caixa, nada é guardado.
+
+## DEC-152 — O protótipo do site aprovado
+
+06/12/2026. O Jean aprovou o protótipo do site (`prototipo/site/` do `toada`, as capturas em
+[telas.md](design/telas.md)) como está. O site de verdade nasce dele, na raiz do `toada` (DEC-151), com o pedido ligado
+ao workflow 16. Ele só vai ao ar com a Política de Privacidade que já tem o pedido de acesso e o tempo de uso
+([politica.md](juridico/politica.md)), lida e aprovada pelo Jean.
 
 ## DEC-151 — O site de apresentação do Toada, com "Pedir para entrar"
 

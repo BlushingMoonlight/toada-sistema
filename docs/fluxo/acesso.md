@@ -21,13 +21,13 @@ telas em [arvore.md](arvore.md) e [administrador.md](administrador.md), e os wor
 flowchart TD
     S["Site<br/>'Pedir para entrar'"] --> P["Pedido<br/>(o e-mail e 'Tenho 14 anos ou mais')"]
     P -->|"'Pedir para entrar'"| M["'Mandamos um e-mail para confirmar o pedido'"]
-    M --> E1["E-mail: 'Confirmar o pedido'<br/>(vale 24 horas, Q-207)"]
+    M --> E1["E-mail: 'Confirmar o pedido'<br/>(vale 24 horas, DEC-153)"]
     E1 --> PC["Site: a página de confirmação<br/>'Confirmar o pedido'"]
     PC --> C["'Pedido confirmado. Você recebe um e-mail quando ele for aceito.'"]
     C --> AH["Administrador: Hoje<br/>'Espera por você': N pedidos de acesso"]
     AH --> AQ["Pedidos de acesso (AQ)<br/>do mais antigo para o mais novo"]
     AQ -->|"'Aceitar'"| OK["E-mail de aceite<br/>'Começar' abre o app"]
-    AQ -->|"'Recusar'"| NO["E-mail curto, sem motivo<br/>(Q-208)"]
+    AQ -->|"'Recusar'"| NO["E-mail curto, sem motivo<br/>(DEC-153)"]
     OK --> A1["App, passo 1: 'Começar'"]
     A1 --> CO["Começo (entrada.md)<br/>passo 15: o e-mail aceito recebe o código"]
 ```
@@ -37,7 +37,7 @@ flowchart TD
 | # | O que a pessoa vê | O que ela faz | Dado | Toques |
 | --- | --- | --- | --- | --- |
 | 1 | O site (o que o Toada é, para quem, como funciona) | "Pedir para entrar" | — | 1 |
-| 2 | O pedido: o e-mail; a caixa "Tenho 14 anos ou mais" (Q-209); em poucas linhas, para que o e-mail é usado (só para responder o pedido e, aceito, para entrar), por quanto tempo fica guardado, e o link da Política | Escreve o e-mail, marca a caixa, "Pedir para entrar" | `pedido_acesso` | 3 |
+| 2 | O pedido: o e-mail; a caixa "Tenho 14 anos ou mais" (DEC-153); em poucas linhas, para que o e-mail é usado (só para responder o pedido e, aceito, para entrar), por quanto tempo fica guardado, e o link da Política | Escreve o e-mail, marca a caixa, "Pedir para entrar" | `pedido_acesso` | 3 |
 | 3 | "Mandamos um e-mail para confirmar o pedido." Com o e-mail escrito, "Não chegou? Mandar de novo" e "Trocar o e-mail" | Abre o e-mail (fora do site) | — | 0 |
 | 4 | O e-mail: quem pediu (o próprio e-mail), o que é o Toada em uma frase e "Confirmar o pedido" (vale 24 horas). Se não foi a pessoa, é só ignorar | "Confirmar o pedido" (abre a página de confirmação do site) | — | 1 |
 | 5 | A página de confirmação, com o e-mail escrito e "Confirmar o pedido". **Abrir o link não confirma nada:** o antivírus do e-mail abre links sozinho, e só o toque no botão confirma ([site.md](../pesquisa/site.md), seção 2) | "Confirmar o pedido" | — | 1 |
@@ -54,7 +54,7 @@ já foi aceito ou já tem conta (como a DEC-147 no administrador). O que muda é
 - **Já pediu e ainda espera:** o mesmo e-mail de confirmação; confirmar de novo não cria outro pedido.
 - **Já aceito, sem conta:** o e-mail de aceite de novo ("Começar").
 - **Já tem conta:** um e-mail que diz que a conta existe e leva a "Já tenho conta".
-- **Recusado há menos de 30 dias:** nenhum e-mail (Q-208); a resposta da tela é a mesma.
+- **Recusado há menos de 30 dias:** nenhum e-mail (DEC-153); a resposta da tela é a mesma.
 
 **Limites** (os mesmos da entrada do app, DEC-126 e DEC-129): até 5 e-mails por hora para o mesmo endereço e o limite
 da rede da DEC-129 ("Muitos pedidos desta rede agora. Espere alguns minutos e tente de novo."). A resposta sai **antes** do e-mail
@@ -71,7 +71,7 @@ responsável continuam no Começo, depois do aceite (DEC-035).
 | --- | --- | --- | --- |
 | 1 | Hoje do administrador, em "Espera por você": "N pedidos de acesso" (só os confirmados) | Toca no item | 1 |
 | 2 | Pedidos de acesso (AQ): cada pedido com o e-mail e quando foi confirmado, do mais antigo para o mais novo, e as duas ações rápidas do item | "Aceitar" ou "Recusar" | 1 |
-| 3 | "Recusar" pede confirmação, nível 2 (uma janela que diz o que acontece: o e-mail curto e os 30 dias, Q-208). "Aceitar" é nível 1: a ação diz o que faz ("manda o e-mail de aceite") | "Recusar" de novo, na janela | 0 a 1 |
+| 3 | "Recusar" pede confirmação, nível 2 (uma janela que diz o que acontece: o e-mail curto e os 30 dias, DEC-153). "Aceitar" é nível 1: a ação diz o que faz ("manda o e-mail de aceite") | "Recusar" de novo, na janela | 0 a 1 |
 
 **2 toques para aceitar** (3 para recusar) a partir do Hoje. Se o e-mail do aceite não sai, o pedido volta à lista e
 os Pedidos de acesso dizem "Não deu para mandar o e-mail de aceite. Tente de novo em alguns minutos."; se o da recusa
@@ -85,7 +85,7 @@ paginação na primeira versão: a lista é curta, e o Hoje já diz quantos são
 
 | # | O que a pessoa vê | O que ela faz | Toques |
 | --- | --- | --- | --- |
-| 1 | O e-mail de aceite: "Seu acesso ao Toada foi liberado", o que fazer agora (o Começo leva uns 2 minutos) e "Começar" (vale 90 dias, Q-208) | "Começar" | 1 |
+| 1 | O e-mail de aceite: "Seu acesso ao Toada foi liberado", o que fazer agora (o Começo leva uns 2 minutos) e "Começar" (vale 90 dias, DEC-153) | "Começar" | 1 |
 | 2 | O passo 1 do app, com "Começar" | "Começar" | 1 |
 | 3 | O Começo inteiro ([entrada.md](entrada.md)); no passo 15, o mesmo e-mail do pedido recebe o código | — | os do Começo |
 
@@ -101,11 +101,11 @@ pedido no site), com "Já fui aceito" (segue para o passo 2, como "Começar") e 
 
 | O quê | Quanto tempo | Por quê |
 | --- | --- | --- |
-| O pedido não confirmado (o e-mail e o resumo do link) | 24 horas | Só para confirmar (Q-207) |
+| O pedido não confirmado (o e-mail e o resumo do link) | 24 horas | Só para confirmar (DEC-153) |
 | O pedido confirmado, esperando o Jean | Até a resposta | O Jean precisa ver |
-| O pedido aceito, sem conta | 90 dias depois do aceite (Q-208) | Para entrar sem pedir de novo |
+| O pedido aceito, sem conta | 90 dias depois do aceite (DEC-153) | Para entrar sem pedir de novo |
 | O pedido aceito, com conta | Sai quando a conta é criada (a conta guarda só "aceita em" a data) | A conta já é o registro |
-| O pedido recusado | 30 dias, só como resumo do e-mail (Q-208) | Para não receber o mesmo pedido de novo na hora |
+| O pedido recusado | 30 dias, só como resumo do e-mail (HMAC com chave secreta, DEC-153, DEC-156) | Para não receber o mesmo pedido de novo na hora |
 | O registro do administrador (aceito, recusado) | 12 meses, sem o e-mail | Como o resto do registro (DEC-147) |
 
 O pedido coleta um dado pessoal (o e-mail), por isso a **Política de Privacidade** diz o que é guardado, para quê e
@@ -124,9 +124,4 @@ por quanto tempo antes do site ir ao ar (tarefa do Jean, como a dos outros texto
 
 ## Questões abertas para o Jean
 
-- **Q-207** Confirmar o e-mail do pedido. **Sugestão:** sim, um link que vale 24 horas e abre a página com o botão
-  "Confirmar o pedido"; só o confirmado aparece ao Jean. Até a resposta, fica assim.
-- **Q-208** A recusa e o prazo do aceite. **Sugestão:** a recusa manda um e-mail curto, sem motivo, e a pessoa pode
-  pedir de novo depois de 30 dias; o aceite vale 90 dias para criar a conta. Até a resposta, fica assim.
-- **Q-209** A idade no pedido. **Sugestão:** só a caixa "Tenho 14 anos ou mais"; a data de nascimento fica no Começo.
-  Até a resposta, fica assim.
+Nenhuma. As Q-207 a Q-209 viraram a DEC-153 (06/12/2026), com as sugestões.

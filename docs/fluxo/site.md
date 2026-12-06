@@ -93,7 +93,7 @@ sem número de quilos (DEC-011, [regulacao.md](../pesquisa/regulacao.md)).
 | SI2 Pedir para entrar | O e-mail, a caixa, o aviso do e-mail e "Pedir para entrar" | "Pedir para entrar" desligado até o e-mail e a caixa | E-mail inválido; sem a caixa: "O Toada é a partir de 14 anos." (nada é mandado); limite da rede (DEC-129) (a resposta sai antes do e-mail: se ele não sai, a falha vai ao administrador e a pessoa usa "Mandar de novo" em SI3) | O mesmo pedido; a frase do modo de 14 a 17 junto da caixa |
 | SI3 Pedido enviado | "Mandamos um e-mail para confirmar o pedido.", com o e-mail escrito | — | "Mandar de novo" no limite (até 5 por hora) | — |
 | SI4 Confirmar o pedido | O e-mail escrito (o servidor devolve só o e-mail escondido) e "Confirmar o pedido" | Sem código no endereço: "Este link não está completo. Peça para entrar de novo." | Link vencido (24 horas): "Este link venceu. Peça para entrar de novo." | — |
-| SI5 Pedido confirmado | "Pedido confirmado. Você recebe um e-mail quando ele for aceito." Sem prazo (Q-212) | — | — | — |
+| SI5 Pedido confirmado | "Pedido confirmado. Você recebe um e-mail quando ele for aceito." Sem prazo (DEC-155) | — | — | — |
 | SI6 Guias | A lista dos guias publicados | "Os guias chegam em breve." (sem guia publicado) | — | — |
 
 O servidor fora do ar (o workflow 16 não responde) mostra "Não deu para mandar agora. Tente de novo em alguns
@@ -105,15 +105,19 @@ minutos." em SI2 e SI4, e o pedido fica como estava.
   navegador).
 - Só o pedido (SI2 a SI5) usa JavaScript, para mandar ao workflow 16 e mostrar a resposta na mesma página. O endereço
   do servidor não fica escrito no repositório (DEC-128): a Action "Publicar o site" grava, como no app.
-- Sem medição de visitas (Q-213) e sem nada guardado no navegador.
+- Sem medição de visitas (DEC-155) e sem nada guardado no navegador.
 
 ## O que os buscadores leem
 
-- `robots.txt` com os robôs de IA nomeados (Q-211; só vale com domínio próprio, Q-210), `sitemap.xml` com o `lastmod`
+- **Sem domínio próprio por enquanto (DEC-154):** o site fica em `blushingmoonlight.github.io/toada/`, onde o
+  `robots.txt` do repositório não vale (os robôs só leem o da raiz do endereço). Valem a meta `robots` de cada página
+  e o `sitemap.xml` entregue pelo Search Console (propriedade de prefixo de endereço). O `robots.txt`, com os robôs de
+  IA liberados e só o Bytespider barrado (DEC-155), fica pronto para o dia do domínio.
+- `sitemap.xml` com o `lastmod`
   de cada página publicada, e o JSON-LD da página inicial: `Organization`, `WebSite`, `SoftwareApplication` (sem
   preço nem nota inventada) e `FAQPage` (as mesmas perguntas visíveis da parte 10).
 - Os guias: a fonte em Markdown, montados por script, sem JavaScript; o rascunho com `noindex` e fora do sitemap até
-  publicar; um PR por guia; cada guia com autoria, data de revisão e fontes (Q-214). A lista possível está na seção 5.2
+  publicar; um PR por guia; cada guia com autoria, data de revisão e fontes, assinado por "Equipe Toada" (DEC-155). A lista possível está na seção 5.2
   da pesquisa.
 - `app/` e `prototipo/` continuam com `noindex` e fora do sitemap.
 
@@ -123,14 +127,13 @@ No `toada`, em `prototipo/site/` (com `noindex`), com as capturas em [telas.md](
 
 ## Ordem de implementação
 
-1. Este fluxo e o protótipo em `prototipo/site/` (com `noindex`), para o Jean aprovar.
+1. Este fluxo e o protótipo em `prototipo/site/` (com `noindex`), aprovado pelo Jean em 06/12/2026 (DEC-152).
 2. Aprovado o protótipo, o site de verdade na raiz do `toada` (SI1 a SI8, o `robots.txt`, o `sitemap.xml` e o
    JSON-LD), com o pedido ligado ao workflow 16 (PR 14 da entrega 1).
 3. Os guias, um PR por guia; os guias 5, 6 e 9 depois da leitura jurídica do Jean (DEC-036).
-4. A Política de Privacidade com o pedido de acesso, antes de o site ir ao ar (tarefa jurídica do Jean).
+4. A Política de Privacidade com o pedido de acesso e o tempo de uso ([politica.md](../juridico/politica.md)),
+   lida e aprovada pelo Jean antes de o site ir ao ar (DEC-152).
 
 ## Questões abertas para o Jean
 
-As do site estão na pesquisa e em [questoes-abertas.md](../questoes-abertas.md): o domínio (Q-210), os robôs de
-treino de IA (Q-211), o prazo de resposta (Q-212), a medição de visitas (Q-213) e quem assina os guias (Q-214). As do
-pedido estão em [acesso.md](acesso.md) (Q-207 a Q-209).
+Nenhuma. As do site viraram as DEC-154 e DEC-155, e as do pedido, a DEC-153 (06/12/2026).
