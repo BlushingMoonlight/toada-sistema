@@ -221,8 +221,8 @@ O título é o que aparece no topo da tela. O **botão principal** é o único `
 | AS Segurança das pessoas | Segurança das pessoas | (é leitura) | "menos de 5" abaixo de 5 |
 | AT Textos fixos | Textos fixos | (é uma lista) | — |
 | AT2 Texto e versões | O nome do texto ("Dor no peito") | "Nova versão"; na versão nova, "Publicar" | "Guardar rascunho"; "Para publicar, digite o nome do texto" |
-| AR Protocolos | Protocolos | (é uma lista) | — |
-| AR2 Protocolo | Protocolo | (é leitura) | "O texto em uso", "Versões", "Amostras" |
+| AR Protocolos | Protocolos | (é uma lista); na tela real, quando há: "Abrir a revisão que vence" ou "Abrir o protocolo em revisão" | "Somados", "Amostras" (o resumo do último Merge), uma lista por área; os rascunhos em "Mais N em rascunho" (DEC-158) |
+| AR2 Protocolo | Protocolo | (é leitura) | "O texto em uso", "Os números que o motor usa", "Fontes", "Versões", "Amostras" (personas inventadas; em cada uma, "Ver o plano" e "O que o motor ainda não faz"); aprovar é no GitHub, sem botão (DEC-051, DEC-158) |
 | AG Relógios | Relógios | "Abrir a Polar" (o fabricante com problema) | — |
 | AG2 Um fabricante | Polar (ou Zepp) | "Religar o webhook" (quando a Polar desligou) | "Tentar de novo as desconexões pendentes" |
 | AY Sistema | Sistema | (é um índice) | "Entrada e aparelhos", "Chaves" |

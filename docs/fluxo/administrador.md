@@ -231,7 +231,7 @@ flowchart TD
   nutrição).
 - **Ação principal:** abrir um protocolo.
 - **O que mostra, nesta ordem:**
-  1. a lista por área (nutrição, treino, catálogo);
+  1. a lista por área (nutrição, treino, com o catálogo de exercícios, micronutrientes, medidas e exames);
   2. em cada protocolo: o estado (rascunho, em revisão, aprovado), a versão em uso, quem aprovou (nome, CRN ou CREF)
      e quando, e a data da próxima revisão anual (DEC-058);
   3. quantos itens do Modo profissional o protocolo libera, quando aprovado (DEC-052).
