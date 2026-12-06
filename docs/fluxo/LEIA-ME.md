@@ -26,8 +26,9 @@ O jeito de mostrar é a Fase 2.
 | [ia.md](ia.md) | A Dani: o que sabe, o que faz sozinho, quando fala, o tom e o que nunca faz |
 | [motor.md](motor.md) | Como os dados viram metas, planos e ajustes (fórmula fixa ou IA) |
 | [arquitetura.md](arquitetura.md) | Rascunho dos workflows do n8n, tabelas, webhooks e avisos |
-| [assinatura.md](assinatura.md) | O teste de 7 dias, os planos, o Asaas, o atraso, o cancelamento e o responsável que paga de 14 a 17 |
-| [administrador.md](administrador.md) | A área só do Jean: pessoas, assinaturas, custo de IA, falhas, segurança em número e textos fixos |
+| [acesso.md](acesso.md) | Gratuito e só por convite: o pedido de acesso pelo site, a aceitação pelo Jean e a entrada de quem foi aceito (DEC-150) |
+| [assinatura.md](assinatura.md) | Saiu pela DEC-150 (o Toada é gratuito); fica só como registro do desenho antigo |
+| [administrador.md](administrador.md) | A área só do Jean: pessoas, pedidos de acesso, custo de IA, falhas, segurança em número e textos fixos |
 | [funcionalidades.md](funcionalidades.md) | A lista única de tudo o que o Toada faz, com a entrega de cada item (DEC-026) |
 | [cenarios.md](cenarios.md) | 15 personas com o resultado esperado; rodam antes do Merge de toda mudança de protocolo (DEC-067) |
 

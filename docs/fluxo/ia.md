@@ -104,8 +104,6 @@ chega outra, a não ser que a primeira seja de segurança.
 | Padrão de risco do relógio (DEC-082) | O texto fixo 9.9, 9.10 ou 9.11 | Na próxima abertura do app, sem aviso no aparelho (sem alarme), no máximo uma vez a cada 14 dias |
 | Pergunta do dia ([entrada.md](entrada.md)) | Uma pergunta que falta | Num horário em que a pessoa costuma abrir o app |
 | Sumiu ([jornadas.md](jornadas.md), jornada 6) | Como estão as coisas, sem culpa | 2 e 5 dias sem uso; silêncio depois de 7 (DEC-028). Sem avisos no aparelho, por e-mail, se a pessoa permitiu; nunca WhatsApp |
-| Fim do teste ([assinatura.md](assinatura.md)) | Dia 5: o que a pessoa fez na semana e os dois planos; dia 7: o teste acaba hoje. Sem pressão, sem desconto | Dias 5 e 7 do teste. De 14 a 17, vai ao responsável |
-| Pagamento atrasado ([assinatura.md](assinatura.md)) | O pagamento não passou e como resolver, sem culpa | No dia do atraso e no dia 5. De 14 a 17, vai ao responsável |
 | Resumo da semana | O resumo está pronto | Domingo à noite |
 | Sinal de segurança | Ver a seção 7 | Na hora (dentro do app) |
 
@@ -142,8 +140,7 @@ fica mais duro do que o parceiro sem a pessoa pedir.
   [concorrentes.md](../pesquisa/concorrentes.md), a precisão da foto).
 - **Curto.** Na maioria das vezes, até 3 frases. Mais só quando a pessoa pergunta.
 - **Comemora o que importa:** constância, recordes, primeira corrida de 5 km. Não comemora perda de peso rápida.
-- **Assinatura sem pressão:** a IA fala da assinatura só nos gatilhos da seção 3. Nunca condiciona ajuda ao pagamento,
-  não oferece desconto e, se a pessoa cancelar, pergunta o motivo uma vez e só ([assinatura.md](assinatura.md)).
+- **Sem venda:** o Toada é gratuito e só por convite (DEC-150); a IA nunca fala de preço, plano nem pagamento.
 - **Ciclo menstrual (DEC-021):** se a pessoa registra, a IA usa para explicar um dia de menos disposição ou o peso que
   subiu sem motivo aparente. De 14 a 17, nunca liga o ciclo a meta de peso.
 - **Ajustado pela `experiencia` (DEC-009):** para quem está começando, explica mais e usa menos números; para quem está

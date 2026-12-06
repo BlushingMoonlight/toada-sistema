@@ -41,11 +41,17 @@ const erro = (parte, msg) => erros.push(`[${parte}] ${msg}`);
 if (!fs.existsSync(PROTO)) { console.error(`Não achei o protótipo em ${PROTO}. Use --toada <pasta do toada>.`); process.exit(2); }
 
 // ---------- As telas do protótipo ----------
+// V13 e R6 (a assinatura) e AA e AA2 (Assinaturas do administrador) saíram pela DEC-150 (gratuito e só por convite).
+const FORA_DO_CAMINHO = new Set(['V13', 'R6', 'AA', 'AA2']);
+// AQ (Pedidos de acesso, DEC-150) está desenhada no fluxo e ganha o protótipo no PR 15 da Fase 3; até lá, não cobra.
+const SEM_PROTOTIPO = new Set(['AQ']);
 const TELAS = [];
 for (const s of SECOES) for (const f of fs.readdirSync(path.join(PROTO, s)).filter((f) => f.endsWith('.html')).sort()) {
   const rel = `${s}/${f}`; const h = ler(path.join(PROTO, rel));
   const html = (h.match(/<html[^>]*>/) || [''])[0];
   const at = (n) => (html.match(new RegExp(`\\s${n}="([^"]*)"`)) || [])[1];
+  // As telas da assinatura saíram do caminho (DEC-150): os protótipos ficam em prototipo/, sem conferência.
+  if (FORA_DO_CAMINHO.has(at('data-tela'))) continue;
   TELAS.push({ rel, h, tela: at('data-tela'), estado: at('data-estado'), hoje: at('data-hoje') });
 }
 const porCodigo = {};
@@ -61,7 +67,7 @@ function codigosDaArvore() {
     for (const bloco of doc(p).match(/```mermaid[\s\S]*?```/g) || [])
       for (const m of bloco.matchAll(/(?:^|\s|>)([A-Z][A-Z0-9a-z]*)\s*[\[(]/gm)) cods.add(m[1]);
   }
-  for (const x of ['COM', 'ADM']) cods.delete(x); // o começo e a área do administrador são grupos, não telas
+  for (const x of ['COM', 'ADM', 'SITE']) cods.delete(x); // o começo, a área do administrador e o site (DEC-151) são grupos, não telas
   for (const m of doc('docs/fluxo/entrada.md').matchAll(/^\| (\d+) \(/gm)) if (Number(m[1]) <= 17) cods.add('passo-' + m[1]);
   return cods;
 }
@@ -84,6 +90,7 @@ function conferirTelas() {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(t.hoje || '')) erro('telas', `${t.rel}: sem o "hoje" da tela (data-hoje)`);
   }
   for (const c of CODIGOS) {
+    if (SEM_PROTOTIPO.has(c) && !porCodigo[c]) continue;
     if (!porCodigo[c]) erro('telas', `a tela ${c} da árvore não existe no protótipo`);
     else if (!normal(c)) erro('telas', `a tela ${c} não tem a versão normal (data-estado="normal")`);
   }
@@ -98,7 +105,8 @@ function conferirFuncionalidades() {
     const col = linha.split('|').map((c) => c.trim());
     const [id, nome, , , tela, , , situacao] = col.slice(1);
     // Na Fase 3, o item que entrou no ar passa a "no ar" (DEC-106): continua com a tela da árvore conferida abaixo.
-    if (!/^(desenhado na Fase 2|no ar)/.test(situacao)) erro('funcionalidades', `${id} ${nome}: a situação é "${situacao}", não "desenhado na Fase 2" nem "no ar"`);
+    // Na Fase 3, o item novo nasce "desenhado em" a data (o fluxo), até a tela entrar no protótipo (DEC-150).
+    if (!/^(desenhado na Fase 2|desenhado em \d{2}\/\d{2}\/\d{4}|no ar)/.test(situacao)) erro('funcionalidades', `${id} ${nome}: a situação é "${situacao}", não "desenhado na Fase 2", "desenhado em" nem "no ar"`);
     const cods = (tela.replace(/\([^)]*\)/g, '').match(/\b(passo-\d+|[A-Z][A-Z0-9a-z]{0,3})\b/g) || []);
     for (const c of cods) if (!CODIGOS.has(c)) erro('funcionalidades', `${id} ${nome}: "${c}" não é uma tela da árvore`);
     if (!cods.length) erro('funcionalidades', `${id} ${nome}: a coluna "Tela" está vazia`);
@@ -181,12 +189,9 @@ const FATOS = [
   { persona: 'Ana (cenário 1)', doc: /mais sentado/, deve: /69,6/, telas: [/^voce\/corpo\.html$/, /^evolucao\/index\.html$/] },
   { persona: 'Ana (cenário 1)', doc: /musculação \(60 min\)/, deve: /60/, telas: [/^voce\/treino\.html$/, /^treino\/hoje\.html$/] },
   { persona: 'Ana (a linha do tempo)', doc: null, deve: /12\/10\/2026/, telas: [/^admin\/pessoa\.html$/] },
-  { persona: 'Ana (a linha do tempo)', doc: null, deve: /19\/10 e 19\/11/, telas: [/^voce\/assinatura-ativa\.html$/] },
-  { persona: 'Ana (a linha do tempo)', doc: null, nunca: /Teste: dia \d de 7/, telas: [/^voce\/index\.html$/] },
   { persona: 'Lucas (cenário 4)', doc: /## 4\. Lucas, 15/, deve: /172/, telas: [/^voce\/corpo-adolescente\.html$/] },
   { persona: 'Rafael (cenário 15)', doc: /\*\*3 g por dia\*\*/, deve: /<span class="num">3<\/span> g por dia/, telas: [/^hoje\/conversa-profissional\.html$/] },
   { persona: 'Lucas (cenário 4)', doc: /Lucas, 15/, nunca: /kcal/, telas: [/adolescente/, /^responsavel\//] },
-  { persona: 'Planos (assinatura.md)', doc: null, deve: /19,90/, telas: [/^voce\/assinatura-plano\.html$/, /^responsavel\/assinatura-plano\.html$/] },
 ];
 function conferirPersonas() {
   const cen = doc('docs/fluxo/cenarios.md');
@@ -254,7 +259,6 @@ const JORNADAS = [
   [6, 'Esqueceu de abrir: abrir o aviso', 'hoje/index-voltou.html', [{ aviso: 1 }], 'hoje/index-voltou.html', 1],
   [10, 'O começo do Lucas (14 a 17)', 'comeco/index.html?perfil=adolescente', COMECO_LUCAS, null, 28],
   [10, 'A mãe confirma o vínculo', 'comeco/r1-convite.html', ['Abrir o convite', { fill: '#rcodigo', v: '615204' }, { css: '#autorizo' }, 'Confirmar o vínculo'], 'responsavel/index.html', 4],
-  [12, 'Pagamento atrasado', 'hoje/index-atrasada.html', [{ aviso: 1 }, 'Trocar a forma de pagamento'], 'voce/assinatura-forma.html', 2],
   [14, 'Enviar o primeiro exame (5 valores)', 'hoje/index.html', [EV, 'Exames', { goto: 'evolucao/exames-vazio.html' }, 'Enviar exame', 'Autorizo e enviar o exame', { label: 'PDF' },
     { conta: 1, porque: 'tocar no arquivo, no seletor do aparelho' }, 'Confere', 'Confere', 'Confere', 'Confere', 'Confere', 'Confere', 'Salvar'], 'evolucao/exames.html', 13],
   [15, 'Exame com valor crítico (4 valores)', 'hoje/index.html', [EV, 'Exames', 'Enviar exame', { label: 'PDF' }, { conta: 1, porque: 'tocar no arquivo' },
@@ -272,8 +276,6 @@ const JORNADAS = [
   [7, 'Mudar de objetivo pelo perfil', 'hoje/index.html', [VC, 'Objetivos', 'Mudar objetivo', { label: 'Ganhar massa' }, 'Aplicar'], 'voce/objetivos.html', 5],
   [8, 'Evolução da semana', 'hoje/index.html', [EV], 'evolucao/index.html', 1],
   [9, 'Excluir conta', 'hoje/index.html', [VC, 'Privacidade e dados', 'Excluir conta', { fill: '#palavra', v: 'EXCLUIR' }, 'Excluir conta e dados'], null, 5],
-  [11, 'Fim do teste e assinar', 'hoje/index-pausada.html', ['Assinar', { label: 'Anual' }, { label: 'Pix' }, { fill: '#cpf', v: '00000000000' }, 'Ir para o pagamento'], null, 5],
-  [13, 'O responsável assina', 'responsavel/index.html', [{ css: '.acao-fixa a' }, 'Assinatura', 'Assinar', { label: 'Mensal' }, { label: 'Pix' }, 'Ir para o pagamento'], null, 6],
   [16, 'Medidas (cintura e quadril)', 'hoje/index.html', [EV, 'Medidas do corpo', 'Registrar medidas', { fill: '#cint', v: '79,5' }, { fill: '#quad', v: '100' }, 'Salvar'], 'evolucao/medidas.html', 6],
   [16, 'Bioimpedância, depois da primeira vez', 'hoje/index.html', [EV, 'Medidas do corpo', 'Importar relatório', 'Tirar foto', 'Confere', 'Confere', 'Confere', 'Confere', 'Salvar'], 'evolucao/medidas.html', 9],
   [17, 'Por que este número, do Hoje', 'hoje/index.html', [{ css: 'a.meta' }], 'hoje/pq.html', 1],

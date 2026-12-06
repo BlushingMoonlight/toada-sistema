@@ -10,9 +10,10 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
   protótipo, com os códigos de [arvore.md](arvore.md) (H, C2, V13, `passo-N` do começo, AE a AY do administrador); entre
   parênteses, o estado da tela. Os workflows (pelo número) são os de [arquitetura.md](arquitetura.md). O
   `scripts/conferir_fase2.mjs` confere que toda tela citada existe.
-- **Entrega** (DEC-027): **1** base (com assinatura e administrador) · **2** musculação · **3** corrida, caminhada e bike
+- **Entrega** (DEC-027): **1** base (com o pedido de acesso e o administrador; a assinatura saiu, DEC-150) · **2** musculação · **3** corrida, caminhada e bike
   · **4** evolução · **5** voz · **6** Zepp, por último (DEC-084). A Polar entra na entrega 3.
-- **Situação:** **desenhado** (o fluxo) → **desenhado na Fase 2** (as telas no protótipo, `docs/design/telas.md`) →
+- **Situação:** **desenhado** (o fluxo; na Fase 3, "desenhado em" a data, até a tela entrar no protótipo) →
+  **desenhado na Fase 2** (as telas no protótipo, `docs/design/telas.md`) →
   "no ar", quando cada item for implementado. Os primeiros "no ar" são os do sistema (14.01 a 14.04, entrega 1, item 1,
   em 01/12/2026, DEC-106).
 - **Modo profissional (DEC-052):** os itens 15.07 a 15.15 só existem com a chave ligada **e** o protocolo do item
@@ -24,7 +25,7 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 
 | # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1.01 | Abrir direto no começo | O site abre no começo do app; sem página de venda | [entrada.md](entrada.md), passo 1 | passo-1 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-023 |
+| ~~1.01~~ | ~~Abrir direto no começo~~ | Saiu: o site de apresentação é a porta (DEC-151), e o passo 1 do app abre pelo e-mail de aceite (12.10) | [entrada.md](entrada.md), passo 1 | passo-1 | pessoa, adolescente | 1 | desenhado na Fase 2 (fora do caminho) | DEC-023, DEC-151 |
 | 1.02 | Idade mínima | Abaixo de 14, não segue e não guarda nada; de 14 a 17, modo adolescente | entrada, passo 2 | passo-2 | pessoa, adolescente | 1 | no ar a tela real (`app/comeco/`, PR 7), fechada até o Hoje (PR 20) | DEC-012, DEC-133 |
 | 1.03 | Consentimento por finalidade | O essencial no começo (saúde, com a OpenAI citada); fotos, avisos e integrações antes do uso | entrada, passo 3 | passo-3 | pessoa, adolescente | 1 | no ar o workflow 11 (o consentimento de saúde, com a versão) e a tela real (PR 7); os outros nas seções 2 a 6 | DEC-012, DEC-016, DEC-130, DEC-133 |
 | 1.04 | Perguntas do começo | Nome, objetivo, modalidades, experiência por modalidade (com o maior treino recente na corrida e na bike), onde treina (só musculação), dias, corpo, rotina, em uns 2 minutos e meio | entrada, passos 4 a 11 | passo-4 a passo-11 | pessoa, adolescente | 1 | no ar o workflow 11 e as telas reais (PR 7) | DEC-027, DEC-061, DEC-130, DEC-133 |
@@ -160,7 +161,7 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 | 10.04 | Avisos | Canal, limite, horários de silêncio, tipos | V8 | V8 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-028 |
 | 10.05 | Apps conectados | Conectar e desconectar a Polar e a Zepp; ver a seção 17 | V9, V9a, V9b; workflow 43 | V9, V9a, V9b | pessoa, adolescente | 3 (Zepp, 6) | desenhado na Fase 2 | DEC-075, DEC-083, DEC-084, DEC-086 |
 | 10.06 | Consentimentos e meus dados | Retirar cada consentimento, inclusive o dos dados de saúde, que se dá de novo na própria V10 (de 14 a 17, só se o próprio adolescente retirou); baixar todos os dados | V10; workflows 12 e 13 | V10 | pessoa, adolescente | 1 | no ar os workflows 12 e 13 (PR 8) e as telas reais (`app/voce/`, PR 9), fechadas até o Hoje (PR 20) | DEC-135, DEC-136 |
-| 10.07 | Excluir a conta | 7 dias para desfazer pelo "Desfazer" do e-mail; cancela a assinatura | V11, V11a; workflow 14 | V11, V11a | pessoa, adolescente | 1 | no ar o workflow 14 (PR 8) e as telas reais (`app/voce/` e `app/desfazer.html`, PR 9), fechadas até o Hoje (PR 20); "Mandar o e-mail de novo" no banco e no workflow 14 (PR 11a), a tela na entrada pelo código (PR 11b, DEC-141, DEC-142, DEC-144); a exclusão pedida pelo responsável no workflow 15, com o "Baixar meus dados" nos 7 dias pelo 13 (PR 11a) e na entrada (PR 11b); o cancelamento da assinatura entra no PR 27 | DEC-030, DEC-135, DEC-136, DEC-141, DEC-142, DEC-143, DEC-144 |
+| 10.07 | Excluir a conta | 7 dias para desfazer pelo "Desfazer" do e-mail | V11, V11a; workflow 14 | V11, V11a | pessoa, adolescente | 1 | no ar o workflow 14 (PR 8) e as telas reais (`app/voce/` e `app/desfazer.html`, PR 9), fechadas até o Hoje (PR 20); "Mandar o e-mail de novo" no banco e no workflow 14 (PR 11a), a tela na entrada pelo código (PR 11b, DEC-141, DEC-142, DEC-144); a exclusão pedida pelo responsável no workflow 15, com o "Baixar meus dados" nos 7 dias pelo 13 (PR 11a) e na entrada (PR 11b) | DEC-030, DEC-135, DEC-136, DEC-141, DEC-142, DEC-143, DEC-144 |
 | 10.08 | Foto do corpo | Só para 18 ou mais, por iniciativa da pessoa; nunca vai à IA; cifrada, sem lembrete; lado a lado só quando a pessoa pede | V2, E6 | V2, E6 | pessoa | 4 | desenhado na Fase 2 | DEC-029, DEC-066 |
 | 10.09 | Aparência | O tema segue o aparelho; a pessoa pode fixar claro ou escuro | V14 | V14 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-044 |
 
@@ -171,37 +172,43 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 | 11.01 | Modo adolescente | Sem perda de peso, déficit, peso-alvo, foto do corpo nem sal; configuração mais protetiva; sem calorias no Hoje; nas medidas, só a altura; sem testes; suplementos com resposta fixa | entrada; motor.md; ia.md | passo-2, H | adolescente | 1 | desenhado na Fase 2 (o começo; o resto em cada seção); no banco, as regras do começo (workflow 11); nas telas reais do começo (PR 7) | DEC-012, DEC-056, DEC-063, DEC-066, DEC-130, DEC-133 |
 | 11.02 | Equações de energia para adolescentes | NASEM 2023, sem Mifflin-St Jeor | motor.md, peças 1 e 2 | PQ (14 a 17) | rotina | 1 | desenhado na Fase 2 | DEC-012 |
 | 11.03 | Convite ao responsável | De 14 a 17; até confirmar, a IA, as fotos e os avisos ficam fechados | entrada, passo 15; workflow 15 | passo-17, R1 | adolescente, responsável | 1 | desenhado na Fase 2; no banco e no workflow 15 (PR 10); nas telas reais, o passo 17 e o e-mail com o código (PR 11), fechadas até o Hoje (PR 20) | DEC-012, DEC-035, DEC-137, DEC-138 |
-| 11.04 | Área do responsável | A mesma de 14 a 17: vínculo, configurações, consentimentos, avisos, tempo de uso, assinatura, encerrar; enviar exame (16.07, entrega 4) | R a R7 | R, R2, R3, R4, R5, R6, R7 | responsável | 1 | desenhado na Fase 2; no banco e no workflow 15, a entrada, a área e a confirmação (PR 10); nas telas reais (`app/responsavel/`), a entrada, R, a confirmação e R2 só com a conta e as permissões (PR 11); o fluxo de R3 a R5 na árvore; no banco e nos workflows 15, 13, 14 e 02, as permissões, os ajustes, o tempo de uso, encerrar, excluir e os 90 dias sem responsável (PR 11a); nas telas reais, R2 com os ajustes, R3, R4 e R5 (encerrar e excluir), V12 com os ajustes e a contagem do tempo de uso com o aviso do limite no app (PR 11b); as respostas das Q-198 a Q-204: o tempo de uso por aparelho e por 14 dias, a saúde que o adolescente retirou fica com ele, o responsável novo dá de novo o que outro retirou (PR 11c); a assinatura (R6) entra no PR 27 e os exames (R7) na entrega 4 | DEC-012, DEC-035, DEC-065, DEC-137, DEC-138, DEC-139, DEC-140, DEC-142, DEC-143, DEC-144, DEC-145 |
+| 11.04 | Área do responsável | A mesma de 14 a 17: vínculo, configurações, consentimentos, avisos, tempo de uso, encerrar; enviar exame (16.07, entrega 4) | R a R7 | R, R2, R3, R4, R5, R7 | responsável | 1 | desenhado na Fase 2; no banco e no workflow 15, a entrada, a área e a confirmação (PR 10); nas telas reais (`app/responsavel/`), a entrada, R, a confirmação e R2 só com a conta e as permissões (PR 11); o fluxo de R3 a R5 na árvore; no banco e nos workflows 15, 13, 14 e 02, as permissões, os ajustes, o tempo de uso, encerrar, excluir e os 90 dias sem responsável (PR 11a); nas telas reais, R2 com os ajustes, R3, R4 e R5 (encerrar e excluir), V12 com os ajustes e a contagem do tempo de uso com o aviso do limite no app (PR 11b); as respostas das Q-198 a Q-204: o tempo de uso por aparelho e por 14 dias, a saúde que o adolescente retirou fica com ele, o responsável novo dá de novo o que outro retirou (PR 11c); os exames (R7) na entrega 4; a assinatura (R6) saiu (DEC-150) | DEC-012, DEC-035, DEC-065, DEC-137, DEC-138, DEC-139, DEC-140, DEC-142, DEC-143, DEC-144, DEC-145 |
 | 11.05 | Responsável na conta | Quem é, o estado do vínculo, "Compartilhar com o responsável" | V12 | V12 | adolescente | 1 | desenhado na Fase 2; no banco e no workflow 15, o estado do vínculo (PR 10); na tela real V12, o estado e "Reenviar convite" (PR 11); "Compartilhar com o responsável" espera a Q-065 | DEC-012, DEC-137, DEC-138 |
-| 11.06 | Aos 18 anos | Avisa os dois, encerra o vínculo, oferece rever os objetivos e assumir a assinatura | entrada; [assinatura.md](assinatura.md) | H (18 anos) | adolescente, responsável | 1 | desenhado na Fase 2; no banco, o fim do vínculo pela limpeza (PR 10); os avisos com o 50 | DEC-012, DEC-024, DEC-137 |
+| 11.06 | Aos 18 anos | Avisa os dois, encerra o vínculo e oferece rever os objetivos | entrada | H (18 anos) | adolescente, responsável | 1 | desenhado na Fase 2; no banco, o fim do vínculo pela limpeza (PR 10); os avisos com o 50 | DEC-012, DEC-024, DEC-137 |
 | 11.07 | IMC por idade, só para segurança | Calculado pela OMS e nunca mostrado; abaixo de −2 desvios, pausa e indica o pediatra | motor.md; workflows 21 e 64 | H (14 a 17) | rotina | 1 | desenhado na Fase 2 | DEC-066 |
 
-## 12. Assinatura
+## 12. Acesso por convite
+
+O Toada é gratuito e só por convite (DEC-150): a assinatura saiu, e os itens 12.01 a 12.08 ficam riscados (os
+protótipos deles continuam em `prototipo/`, fora do caminho). O fluxo do acesso está em [acesso.md](acesso.md).
 
 | # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 12.01 | Teste de 7 dias | Sem cartão, tudo liberado; avisos nos dias 5 e 7 | assinatura.md; workflow 71 | V13, H | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-013, DEC-032 |
-| 12.02 | Assinar | Mensal (R$ 19,90) ou anual (R$ 149,90); Pix ou cartão, pagos no Asaas | V13; workflow 70 | V13 | pessoa | 1 | desenhado na Fase 2 | DEC-013, DEC-014 |
-| 12.03 | O responsável paga | De 14 a 17; o adolescente nunca vê o pagamento | R6; workflow 70 | R6 | responsável | 1 | desenhado na Fase 2 | DEC-024 |
-| 12.04 | Atraso | 7 dias funcionando, avisos, depois pausa; volta ao pagar | assinatura.md; workflows 70 e 71 | V13, H | pessoa, responsável | 1 | desenhado na Fase 2 | DEC-014 |
-| 12.05 | Cancelar | Vale até o fim do período pago; sem pressão para ficar; devolução inteira só nos 7 dias de arrependimento | V13; workflow 70 | V13 | pessoa, responsável | 1 | desenhado na Fase 2 | DEC-013, DEC-034 |
-| 12.06 | Trocar de plano ou de forma | Plano no próximo ciclo; forma pela página do Asaas | V13; workflow 70 | V13 | pessoa, responsável | 1 | desenhado na Fase 2 | DEC-014 |
-| 12.07 | Pagamentos e recibos | A lista com o recibo do Asaas | V13 | V13 | pessoa, responsável | 1 | desenhado na Fase 2 | DEC-014 |
-| 12.08 | Conta pausada | Só para ver, baixar e excluir; os dados ficam 90 dias, com e-mails 30 e 7 dias antes | assinatura.md; workflow 71 | H (pausada), V13 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-033 |
+| ~~12.01~~ | ~~Teste de 7 dias~~ | Sem cartão, tudo liberado; avisos nos dias 5 e 7 | assinatura.md; workflow 71 | V13, H | pessoa, adolescente | 1 | desenhado na Fase 2 (fora do caminho, DEC-150) | DEC-013, DEC-032 |
+| ~~12.02~~ | ~~Assinar~~ | Mensal (R$ 19,90) ou anual (R$ 149,90); Pix ou cartão, pagos no Asaas | V13; workflow 70 | V13 | pessoa | 1 | desenhado na Fase 2 (fora do caminho, DEC-150) | DEC-013, DEC-014 |
+| ~~12.03~~ | ~~O responsável paga~~ | De 14 a 17; o adolescente nunca vê o pagamento | R6; workflow 70 | R6 | responsável | 1 | desenhado na Fase 2 (fora do caminho, DEC-150) | DEC-024 |
+| ~~12.04~~ | ~~Atraso~~ | 7 dias funcionando, avisos, depois pausa; volta ao pagar | assinatura.md; workflows 70 e 71 | V13, H | pessoa, responsável | 1 | desenhado na Fase 2 (fora do caminho, DEC-150) | DEC-014 |
+| ~~12.05~~ | ~~Cancelar~~ | Vale até o fim do período pago; sem pressão para ficar; devolução inteira só nos 7 dias de arrependimento | V13; workflow 70 | V13 | pessoa, responsável | 1 | desenhado na Fase 2 (fora do caminho, DEC-150) | DEC-013, DEC-034 |
+| ~~12.06~~ | ~~Trocar de plano ou de forma~~ | Plano no próximo ciclo; forma pela página do Asaas | V13; workflow 70 | V13 | pessoa, responsável | 1 | desenhado na Fase 2 (fora do caminho, DEC-150) | DEC-014 |
+| ~~12.07~~ | ~~Pagamentos e recibos~~ | A lista com o recibo do Asaas | V13 | V13 | pessoa, responsável | 1 | desenhado na Fase 2 (fora do caminho, DEC-150) | DEC-014 |
+| ~~12.08~~ | ~~Conta pausada~~ | Só para ver, baixar e excluir; os dados ficam 90 dias, com e-mails 30 e 7 dias antes | assinatura.md; workflow 71 | H (pausada), V13 | pessoa, adolescente | 1 | desenhado na Fase 2 (fora do caminho, DEC-150) | DEC-033 |
+| 12.09 | Pedir para entrar | No site, o e-mail e "Tenho 14 anos ou mais"; a mesma resposta para qualquer e-mail; o e-mail de confirmação (24 horas) | [acesso.md](acesso.md); workflow 16 | passo-1 (o pedido no site ganha tela no protótipo do site, DEC-151) | pessoa, adolescente | 1 | desenhado em 05/12/2026 (o fluxo); o servidor no PR 14 | DEC-150 |
+| 12.10 | Entrar depois do aceite | O e-mail de aceite abre o passo 1 com "Começar"; só o e-mail aceito recebe o código de conta nova; sem o link, o passo 1 tem "Pedir para entrar" | [acesso.md](acesso.md); [entrada.md](entrada.md); workflow 10 | passo-1, passo-15 | pessoa, adolescente | 1 | desenhado em 05/12/2026 (o fluxo); o servidor no PR 14 e a tela no PR 15 | DEC-150 |
 
 ## 13. Administrador
 
 | # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 13.01 | Entrada do administrador | Senha, código no e-mail, aparelho lembrado, bloqueio, registro; o primeiro acesso e "Esqueci a senha" pelo código; o e-mail do segredo `ADMIN_EMAIL` | [administrador.md](administrador.md); workflow 75 (PR 12) | AE | Jean | 1 | no ar o workflow 75, o `013_admin_entrada` e as telas AE e AH (`app/admin/`; o Hoje, por enquanto, só com "Sair"), PRs 12 e 13 | DEC-025, DEC-146, DEC-147 |
-| 13.02 | Hoje do administrador | Falhas, atrasos, números do dia e do mês, custo de IA sobre a receita | administrador.md; workflow 76 | AH | Jean | 1 | desenhado na Fase 2 | DEC-025 |
+| 13.02 | Hoje do administrador | Falhas, os pedidos de acesso que esperam, números do dia e do mês, custo de IA | administrador.md; workflow 76 | AH | Jean | 1 | desenhado na Fase 2 | DEC-025 |
 | 13.03 | Pessoas | Busca, ficha sem conteúdo de saúde, ações com nível de confirmação | administrador.md; workflow 76 | AP, AP2 | Jean | 1 | desenhado na Fase 2 | DEC-025 |
-| 13.04 | Assinaturas | Receita, testes convertidos, atrasos, cancelamentos | administrador.md; workflow 76 | AA, AA2 | Jean | 1 | desenhado na Fase 2 | DEC-025 |
+| ~~13.04~~ | ~~Assinaturas~~ | Receita, testes convertidos, atrasos, cancelamentos | administrador.md; workflow 76 | AA, AA2 | Jean | 1 | desenhado na Fase 2 (fora do caminho, DEC-150) | DEC-025 |
 | 13.05 | Custo de IA | Por função, modelo e pessoa; preço por milhão ajustável | administrador.md; workflow 77 | AI, AI2 | Jean | 1 | desenhado na Fase 2 | DEC-025 |
 | 13.06 | Falhas | O único lugar dos avisos de falha | administrador.md; workflow 01 | AF, AF2 | Jean | 1 | desenhado na Fase 2 | DEC-018 |
 | 13.07 | Segurança em número | Alertas por tipo e semana, sem pessoa; menos de 5 aparece como "menos de 5"; com energia baixa, valor crítico de exame, teto de suplemento e IMC por idade | administrador.md | AS | Jean | 1 | desenhado na Fase 2 | DEC-025, DEC-055, DEC-056, DEC-065, DEC-066 |
 | 13.08 | Textos fixos | Versões das mensagens de segurança e das palavras de risco; rascunho e "Publicar"; com os textos novos: exames por marcador, valor crítico, B12, gestação, teto de suplemento, energia baixa | administrador.md | AT, AT2 | Jean | 1 | desenhado na Fase 2 | DEC-011, DEC-025, DEC-054, DEC-055, DEC-056, DEC-064, DEC-065 |
-| 13.09 | Chaves | Cobrança em teste ou produção; desligar a foto numa emergência de custo; a chave Modo profissional (15.04) | administrador.md; workflow 76 | AY3 | Jean | 1 | desenhado na Fase 2 | DEC-025, DEC-052 |
+| 13.09 | Chaves | Desligar a foto numa emergência de custo; a chave Modo profissional (15.04) | administrador.md; workflow 76 | AY3 | Jean | 1 | desenhado na Fase 2 | DEC-025, DEC-052 |
+| 13.10 | Pedidos de acesso | Os pedidos confirmados, do mais antigo para o mais novo, só com o e-mail e a data; "Aceitar" (nível 1) e "Recusar" (nível 2); o número em "Espera por você" | [administrador.md](administrador.md); [acesso.md](acesso.md); workflow 76 | AH (o número; a lista AQ ganha tela no PR 15) | Jean | 1 | desenhado em 05/12/2026 (o fluxo); o servidor no PR 14 e a tela no PR 15 | DEC-150 |
 
 ## 14. Sistema
 
@@ -273,7 +280,7 @@ Zepp, desenhada igual, entra na 6, a última (DEC-084).
 
 ## O que o Toada não faz (decidido)
 
-- Página de venda (DEC-023).
+- Preço, assinatura ou plano pago (DEC-150).
 - Recurso social: treinar junto, encontros, ranking (DEC-017).
 - Gravar a corrida com GPS (DEC-027).
 - WhatsApp ou Telegram para avisos; avisos de falha fora da área do administrador (DEC-018, DEC-028).
@@ -281,7 +288,6 @@ Zepp, desenhada igual, entra na 6, a última (DEC-084).
 - Estimar gordura por foto (DEC-029).
 - Foto do corpo de 14 a 17 anos; meta de perda de peso, déficit ou sal de 14 a 17 (DEC-012, DEC-029).
 - Contar dias seguidos (DEC-027).
-- Guardar o número do cartão ou o CPF ([assinatura.md](assinatura.md)).
 - Pedir exame; guardar o arquivo do laudo ou a foto do relatório de bioimpedância; dizer "você tem" sobre um exame
   (DEC-065, DEC-066).
 - Mandar a foto do corpo à IA (DEC-066).

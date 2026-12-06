@@ -14,6 +14,10 @@ aos sábados. Os números das jornadas são exemplos, marcados como estimativa; 
 entraram as jornadas 14 a 20: exames (DEC-065), medidas e bioimpedância (DEC-066), "Por que este número", ideias de
 refeição e retorno do mês (DEC-063) e o Modo profissional (DEC-052).
 
+**Gratuito e só por convite (05/12/2026, DEC-150):** as jornadas 11 a 13 (o fim do teste, o pagamento atrasado e o
+responsável que assina) saíram com a assinatura, e no lugar delas entraram as do acesso: pedir para entrar, o Jean
+aceitar e a pessoa aceita entrar ([acesso.md](acesso.md)).
+
 ## 1. O primeiro dia
 
 **Situação:** a Ana abre o link do Toada pela primeira vez, no iPhone.
@@ -236,14 +240,13 @@ na gravidez, perder peso de 14 a 17 anos) é recusado com explicação e indica�
 | 1 | Hoje (H) | "Você" | 1 |
 | 2 | Você (V) | "Privacidade e dados" | 1 |
 | 3 | Privacidade e dados (V10) | No fim e separado: "Excluir conta". Antes dele, a opção "Baixar meus dados" | 1 |
-| 4 | Excluir conta (V11) | O que será apagado (tudo: perfil, corpo, comida, treinos, conversa, memória, fotos), que a assinatura é cancelada junto, que há **7 dias para desfazer** (DEC-030) e que um pedido pela conversa também vale | 0 |
+| 4 | Excluir conta (V11) | O que será apagado (tudo: perfil, corpo, comida, treinos, conversa, memória, fotos), que há **7 dias para desfazer** (DEC-030) e que um pedido pela conversa também vale | 0 |
 | 5 | V11 | Escreve a palavra pedida ("EXCLUIR") e toca "Excluir conta e dados" | 2 |
 | 6 | | Sai da conta. Chega um e-mail confirmando o pedido, com "Desfazer" válido por 7 dias; no 8º dia, a exclusão. O "Desfazer" abre a tela V11a: 1 toque, e a conta volta como estava (DEC-136) | 0 |
 
 **Total: 5 toques.** Pela conversa ("quero apagar minha conta"), a Dani leva direto à tela V11: 3 toques.
 
-**O que acontece por trás** (detalhe em [arquitetura.md](arquitetura.md)): a conta é bloqueada na hora e a assinatura é
-cancelada no Asaas; os dados são apagados do banco depois dos 7 dias para desfazer (DEC-030); as cópias de segurança expiram no ciclo delas; o que a lei obriga a guardar (o registro
+**O que acontece por trás** (detalhe em [arquitetura.md](arquitetura.md)): a conta é bloqueada na hora; os dados são apagados do banco depois dos 7 dias para desfazer (DEC-030); as cópias de segurança expiram no ciclo delas; o que a lei obriga a guardar (o registro
 de que houve consentimento e exclusão) fica sem dados de saúde. Ver [regulacao.md](../pesquisa/regulacao.md).
 
 ## 10. Um adolescente de 15 anos começa (com o responsável)
@@ -295,57 +298,56 @@ profissional (20/11/2026):
   aferição de idade (Q-064).
 - **O Lucas faz 18 anos:** o app avisa os dois, o vínculo termina e ele pode rever os objetivos.
 
-## 11. O fim do teste e assinar
+## 11. Pedir para entrar pelo site
 
-**Situação:** a Ana está no 5º dia do teste ([assinatura.md](assinatura.md)).
+**Situação:** a Ana ouviu falar do Toada e abre o site no celular ([acesso.md](acesso.md)).
 
-| # | Quando | Onde | O que acontece | Toques |
-| --- | --- | --- | --- | --- |
-| 1 | Dia 5 | Hoje (H) | Primeiro na tela, depois de qualquer alerta: o teste acaba em 2 dias, o que ela fez na semana e os dois planos | 0 |
-| 2 | Dia 6 | Hoje (H) | "Assinar" | 1 |
-| 3 | | Assinatura (V13) | Escolhe o anual (R$ 149,90) | 1 |
-| 4 | | V13 | Escolhe Pix | 1 |
-| 5 | | V13 | Nome e CPF; "Ir para o pagamento" | 2 |
-| 6 | | Página do Asaas | Copia o código Pix e paga no app do banco (fora do Toada), autorizando o Pix Automático | fora do app |
-| 7 | | Hoje (H) | O Asaas confirma; a assinatura fica ativa e a IA agradece em uma frase | 0 |
+| # | Onde | O que acontece | Toques |
+| --- | --- | --- | --- |
+| 1 | Site | Lê o que o Toada é e toca em "Pedir para entrar" | 1 |
+| 2 | Pedido | Escreve o e-mail, marca "Tenho 14 anos ou mais" e toca em "Pedir para entrar" | 3 |
+| 3 | Pedido | "Mandamos um e-mail para confirmar o pedido." | 0 |
+| 4 | E-mail | "Confirmar o pedido" (abre a página de confirmação do site) | 1 |
+| 5 | Site | A página de confirmação, com o e-mail escrito: "Confirmar o pedido" | 1 |
+| 6 | Site | "Pedido confirmado. Você recebe um e-mail quando ele for aceito." | 0 |
 
-**Total: 5 toques no Toada**, mais o pagamento no banco.
+**Total: 6 toques.**
 
 **O que pode dar errado:**
-- **Ela não assina:** no dia 7, o último aviso; no dia 8, a conta fica pausada, com tudo visível e "Assinar" como ação
-  principal do Hoje.
-- **O Pix não chega:** o pagamento fica pendente; o Hoje mostra "Pagar agora" com o mesmo código, até o Asaas confirmar.
-- **Ela pagou, mas o aviso do Asaas atrasou:** o estado só muda com o aviso do Asaas, nunca pela resposta imediata; a
-  rotina diária (workflow 71) confere as pendentes.
+- **O e-mail não chega:** "Não chegou? Mandar de novo", até 5 por hora; ou "Trocar o e-mail".
+- **Ela já tinha pedido, ou já tem conta:** a tela responde igual; o e-mail que chega diz o que fazer (confirmar,
+  "Começar" ou "Já tenho conta").
+- **Ela não confirma em 24 horas:** o pedido não confirmado é apagado, e ela pode pedir de novo.
 
-## 12. Pagamento atrasado
+## 12. O Jean aceita um pedido
 
-**Situação:** o cartão do Bruno (assinatura mensal) foi recusado no vencimento.
-
-| # | Quando | Onde | O que acontece | Toques |
-| --- | --- | --- | --- | --- |
-| 1 | Dia do atraso | Aviso no aparelho | "O pagamento do Toada não passou. Dá para resolver em um minuto." | 1 (abrir) |
-| 2 | | Hoje (H) | Primeiro: o pagamento não passou, com "Pagar agora" e "Trocar a forma de pagamento". Tudo continua funcionando | 0 |
-| 3 | | Hoje (H) | "Trocar a forma de pagamento" | 1 |
-| 4 | | Página do Asaas | Outro cartão (fora do Toada) | fora do app |
-| 5 | | Hoje (H) | O Asaas confirma; tudo volta ao normal, sem mensagem de culpa | 0 |
-
-**Total: 2 toques no Toada.** Sem resolver: um aviso no dia 5 e, no dia 8, a conta pausada. Pagou depois: volta na hora.
-
-## 13. O responsável assina para um adolescente de 15 anos
-
-**Situação:** o Lucas (jornada 10) está no 5º dia do teste. Quem paga é a mãe (DEC-024).
+**Situação:** a Ana confirmou o pedido ontem.
 
 | # | Quem | Onde | O que acontece | Toques |
 | --- | --- | --- | --- | --- |
-| 1 | Lucas | Hoje (H) | O teste acaba em 2 dias, e o pagamento é com a responsável; ele vê só isso, sem valores de pagamento | 0 |
-| 2 | Mãe | E-mail | O teste do Lucas acaba em 2 dias, com os planos e o link para a área do responsável | 1 (abrir) |
-| 3 | Mãe | Área do responsável (R6) | "Assinar"; escolhe o plano e a forma | 3 |
-| 4 | Mãe | R6 | Nome e CPF **dela**; "Ir para o pagamento" | 2 |
-| 5 | Mãe | Página do Asaas | Paga (fora do Toada) | fora do app |
-| 6 | Lucas | Hoje (H) | A conta segue ativa; ele vê "assinatura paga pela responsável" em Você › Assinatura | 0 |
+| 1 | Jean | Hoje do administrador (AH) | "Espera por você": "1 pedido de acesso" | 1 |
+| 2 | Jean | Pedidos de acesso (AQ) | O e-mail da Ana e quando ela confirmou; "Aceitar" | 1 |
+| 3 | Ana | E-mail | "Seu acesso ao Toada foi liberado", com "Começar" | 0 |
 
-**Total: 6 toques da mãe, 0 do Lucas.** Aos 17 é igual: o vínculo e a área do responsável valem de 14 a 17 (DEC-035).
+**Total: 2 toques do Jean** (3 para recusar, com a confirmação de nível 2).
+
+## 13. A pessoa aceita entra
+
+**Situação:** a Ana recebeu o e-mail de aceite (jornada 12).
+
+| # | Onde | O que acontece | Toques |
+| --- | --- | --- | --- |
+| 1 | E-mail | "Começar" | 1 |
+| 2 | App, passo 1 | "Começar" | 1 |
+| 3 | Começo | O Começo inteiro (jornada 1); no passo 15, o mesmo e-mail recebe o código | os do Começo |
+
+**Total: 1 toque a mais que a jornada 1** (o do e-mail).
+
+**O que pode dar errado:**
+- **Ela usa outro e-mail no passo 15:** "Este e-mail ainda não tem acesso ao Toada. Peça para entrar pelo site."; ela
+  volta e usa o e-mail aceito.
+- **Ela demora mais de 90 dias:** o aceite vence (Q-208), e ela pede de novo.
+- **De 14 a 17:** o Começo segue no modo adolescente, com o convite ao responsável (jornada 10).
 
 ## 14. Enviar um exame de sangue (valor dentro da faixa)
 
@@ -666,9 +668,9 @@ parecidas. Dormiu bem. Entrega 3 (DEC-088).
 | 8. Evolução da semana | 1 a 3 |
 | 9. Excluir conta | 5 (3 pela conversa) |
 | 10. Adolescente de 15 anos começa | 28 do adolescente (antes, 25) e 4 do responsável (DEC-091) |
-| 11. Fim do teste e assinar | 5, mais o pagamento no banco |
-| 12. Pagamento atrasado | 2, mais o novo cartão no Asaas |
-| 13. O responsável assina (15 anos) | 6 do responsável, 0 do adolescente |
+| 11. Pedir para entrar pelo site | 6 |
+| 12. O Jean aceita um pedido | 2 do Jean (3 para recusar) |
+| 13. A pessoa aceita entra | 1 a mais que a jornada 1 |
 | 14. Enviar um exame (dentro da faixa) | 13 na primeira vez (12 depois; 7 + 1 por valor) |
 | 15. Exame com valor crítico | 12 para enviar (+1 da conferência a mais), +1 para "Já fui atendido" |
 | 16. Medidas e bioimpedância | 6 (cintura e quadril); bioimpedância 10 na primeira vez, 9 depois |
@@ -692,4 +694,4 @@ Todas respondidas:
 5. ~~Prazo da exclusão~~ → 7 dias para desfazer (DEC-030).
 6. ~~Calorias do exercício~~ → 50% (DEC-029).
 
-As questões da assinatura foram respondidas (DEC-032 a DEC-035; ver [assinatura.md](assinatura.md)).
+A assinatura saiu (DEC-150). As questões do acesso (Q-207 a Q-209) estão em [acesso.md](acesso.md), com a sugestão valendo até a resposta.

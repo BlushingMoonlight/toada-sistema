@@ -59,7 +59,7 @@ desenhado; o que não entra na primeira entrega é marcado com a ordem de implem
   (`10 - Conta - Entrar.json`). Nós em português, começando pelo que fazem ("Ler perfil"). Nos textos, cite o workflow
   pelo número ("o workflow 20"). Faixas de número em
   [`docs/fluxo/arquitetura.md`](docs/fluxo/arquitetura.md) (DEC-030): 00 Sistema, 10 Conta, 20 Personal, 30 Comida,
-  40 Treino, 50 Avisos, 60 Evolução, 70 Assinatura e administrador. Falha de workflow avisa **só** na área do
+  40 Treino, 50 Avisos, 60 Evolução, 70 Administrador. Falha de workflow avisa **só** na área do
   administrador (DEC-018).
 - `sql/`: numerado `NNN_assunto.sql` (`001_perfil.sql`), sempre o próximo número livre. **Um arquivo aplicado nunca é
   editado**: para corrigir, crie outro. Cada arquivo começa com um cabeçalho (o que é, quem usa, se pode rodar de novo)

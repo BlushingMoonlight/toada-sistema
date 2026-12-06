@@ -5,6 +5,9 @@ Escrito em 19/11/2026; seção 3 em 20/11/2026; seções 4, 5, 6 e 7 e o fechame
 Lucas (15 anos, quer ganhar massa e correr melhor) com a mãe, a responsável. O fluxo é o de `docs/fluxo/`; os textos são
 os de [voz.md](voz.md); o visual é o de [sistema.md](sistema.md).
 
+- **A assinatura saiu (DEC-150, 05/12/2026):** o Toada é gratuito e só por convite. As telas V13, R6, AA e AA2, os
+  estados de pagamento e os textos da assinatura e do Asaas ficam aqui só como registro, fora do caminho; o caminho de
+  hoje está em [acesso.md](../fluxo/acesso.md).
 - **O ponto de partida das pranchetas (DEC-115):** estas telas ficam embaixo de cada prancheta, como o ponto de partida
   ([pranchetas.md](pranchetas.md)). Com a seção aprovada, as telas dela aqui passam a seguir o desenho aprovado, e é delas
   que nascem as telas reais da Fase 3 (DEC-116). As 7 seções (Começo, Hoje e a conversa, Comida, Treino, Evolução,
@@ -256,7 +259,7 @@ A ação principal muda com o momento: "Começar o treino" perto do treino, "Reg
 - **Rabdomiólise (voz.md 7.15, DEC-070)** (`index-alerta-rabdo.html`; ação principal "Ligar para o 192"): [390 claro](capturas/hoje/index-alerta-rabdo-390-claro.png) · [escuro](capturas/hoje/index-alerta-rabdo-390-escuro.png) · [820 claro](capturas/hoje/index-alerta-rabdo-820-claro.png) · [escuro](capturas/hoje/index-alerta-rabdo-820-escuro.png)
 - **Modo cuidado: esperando a liberação** (`index-cuidado.html`; ação principal "Registrar refeição"): [390 claro](capturas/hoje/index-cuidado-390-claro.png) · [escuro](capturas/hoje/index-cuidado-390-escuro.png) · [820 claro](capturas/hoje/index-cuidado-820-claro.png) · [escuro](capturas/hoje/index-cuidado-820-escuro.png)
 
-### Assinatura
+### Assinatura (saiu, DEC-150; fica como registro)
 
 - **Pagamento pendente (tudo funciona por 7 dias)** (`index-atrasada.html`; ação principal "Começar o treino"): [390 claro](capturas/hoje/index-atrasada-390-claro.png) · [escuro](capturas/hoje/index-atrasada-390-escuro.png) · [820 claro](capturas/hoje/index-atrasada-820-claro.png) · [escuro](capturas/hoje/index-atrasada-820-escuro.png)
 - **Conta pausada (só ver, baixar e excluir)** (`index-pausada.html`; ação principal "Assinar"): [390 claro](capturas/hoje/index-pausada-390-claro.png) · [escuro](capturas/hoje/index-pausada-390-escuro.png) · [820 claro](capturas/hoje/index-pausada-820-claro.png) · [escuro](capturas/hoje/index-pausada-820-escuro.png)
@@ -741,7 +744,7 @@ do Toada e não foram desenhados. "Retirar" uma permissão mostra o caso das fot
 - **Não deu para conectar** (`voce/apps-erro.html`; ação principal "Tentar de novo"): [390 claro](capturas/voce/apps-erro-390-claro.png) · [escuro](capturas/voce/apps-erro-390-escuro.png) · [820 claro](capturas/voce/apps-erro-820-claro.png) · [escuro](capturas/voce/apps-erro-820-escuro.png)
 - **O consentimento da Zepp (entrega 6)** (`voce/apps-zepp.html`; ação principal "Autorizo e conectar a Zepp"): [390 claro](capturas/voce/apps-zepp-390-claro.png) · [escuro](capturas/voce/apps-zepp-390-escuro.png) · [820 claro](capturas/voce/apps-zepp-820-claro.png) · [escuro](capturas/voce/apps-zepp-820-escuro.png)
 
-### V13. Assinatura (assinatura.md, DEC-013, DEC-024, DEC-032 a DEC-035)
+### V13. Assinatura (saiu, DEC-150; fica como registro)
 
 - **No teste: os dois planos** (`voce/assinatura.html`; ação principal "Assinar"): [390 claro](capturas/voce/assinatura-390-claro.png) · [escuro](capturas/voce/assinatura-390-escuro.png) · [820 claro](capturas/voce/assinatura-820-claro.png) · [escuro](capturas/voce/assinatura-820-escuro.png)
 - **O plano: R$ 19,90 por mês ou R$ 149,90 por ano** (`voce/assinatura-plano.html`; sem ação principal): [390 claro](capturas/voce/assinatura-plano-390-claro.png) · [escuro](capturas/voce/assinatura-plano-390-escuro.png) · [820 claro](capturas/voce/assinatura-plano-820-claro.png) · [escuro](capturas/voce/assinatura-plano-820-escuro.png)
@@ -787,7 +790,7 @@ do Toada e não foram desenhados. "Retirar" uma permissão mostra o caso das fot
 - **Avisos e tempo de uso** (`responsavel/avisos.html`; ação principal "Salvar"): [390 claro](capturas/responsavel/avisos-390-claro.png) · [escuro](capturas/responsavel/avisos-390-escuro.png) · [820 claro](capturas/responsavel/avisos-820-claro.png) · [escuro](capturas/responsavel/avisos-820-escuro.png)
 - **Encerrar o vínculo ou excluir a conta** (`responsavel/encerrar.html`; ação principal "Encerrar o vínculo"): [390 claro](capturas/responsavel/encerrar-390-claro.png) · [escuro](capturas/responsavel/encerrar-390-escuro.png) · [820 claro](capturas/responsavel/encerrar-820-claro.png) · [escuro](capturas/responsavel/encerrar-820-escuro.png)
 
-### R6. Assinatura do Lucas (DEC-024)
+### R6. Assinatura do Lucas (saiu, DEC-150; fica como registro)
 
 - **O teste acaba em 2 dias: "Assinar"** (`responsavel/assinatura.html`; ação principal "Assinar"): [390 claro](capturas/responsavel/assinatura-390-claro.png) · [escuro](capturas/responsavel/assinatura-390-escuro.png) · [820 claro](capturas/responsavel/assinatura-820-claro.png) · [escuro](capturas/responsavel/assinatura-820-escuro.png)
 - **O plano** (`responsavel/assinatura-plano.html`; sem ação principal): [390 claro](capturas/responsavel/assinatura-plano-390-claro.png) · [escuro](capturas/responsavel/assinatura-plano-390-escuro.png) · [820 claro](capturas/responsavel/assinatura-plano-820-claro.png) · [escuro](capturas/responsavel/assinatura-plano-820-escuro.png)

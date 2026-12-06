@@ -10,26 +10,36 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-207**. (A Q-129 ficou sem uso.)
+Próximo número livre: **Q-215**. (A Q-129 ficou sem uso.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
 ## Em aberto
 
-- **Q-205** (`fluxo/administrador.md`, DEC-147) O primeiro acesso do administrador. A DEC-146 diz que, sem senha
-  gravada, a entrada com o e-mail do administrador manda o código. Se a tela "Entrar" fizer isso, ela passa a dizer a
-  quem tentar que aquele é o e-mail do administrador e que ainda não há senha. **Sugestão:** o primeiro acesso é o
-  link "Primeiro acesso ou esqueci a senha" (o e-mail e "Mandar o código"), e "Entrar" sem senha gravada responde
-  "não confere", como qualquer erro. Até a resposta, fica assim.
-- **Q-206** (`fluxo/administrador.md`, DEC-147) Um teto do dia na senha nova. O código da senha nova pode ser pedido
-  por qualquer um com o e-mail do administrador, e o bloqueio por lugar não segura quem tenta de muitos lugares.
-  **Sugestão:** 20 códigos errados da senha nova em 24 horas, somando todos os lugares e qualquer e-mail, fecham a
-  senha nova até completar o dia, como os 20 erros da DEC-126 na entrada do app (a entrada com senha e código
-  continua). O custo: qualquer pessoa, mesmo sem saber o e-mail, pode fechar a senha nova por um dia; e quem sabe o
-  e-mail pode gastar os 5 códigos da hora. Sem o teto, o código da senha nova fica só com o bloqueio por lugar. Até a
-  resposta, fica com o teto.
+- **Q-207** (`fluxo/acesso.md`, DEC-150) Confirmar o e-mail do pedido de acesso. Sem confirmar, qualquer um pede
+  acesso em nome de outro e-mail, e o painel enche de pedidos que ninguém fez. **Sugestão:** o pedido manda um e-mail
+  com "Confirmar o pedido" (vale 24 horas), que abre uma página do site com o botão "Confirmar o pedido" (abrir o link
+  não confirma: o antivírus do e-mail abre links sozinho); só o pedido confirmado aparece ao Jean. Até a resposta, fica assim.
+- **Q-208** (`fluxo/acesso.md`, DEC-150) O que a recusa faz e quanto o aceite vale. **Sugestão:** a recusa manda um
+  e-mail curto, sem motivo, e a pessoa pode pedir de novo depois de 30 dias (até lá, o e-mail fica guardado só como
+  resumo); o aceite vale 90 dias para criar a conta e, sem conta, o pedido é apagado (a pessoa pede de novo). Até a
+  resposta, fica assim.
+- **Q-209** (`fluxo/acesso.md`, DEC-150) A idade no pedido. **Sugestão:** o pedido pede só o e-mail e a caixa "Tenho
+  14 anos ou mais" (a data de nascimento continua no Começo, com o modo de 14 a 17 e o responsável); menos de 14 não
+  pede. Até a resposta, fica assim.
+- **Q-210** (`pesquisa/site.md`, DEC-151) Domínio próprio antes do site? Sem domínio, o `robots.txt` não vale e o
+  endereço `github.io/toada/` muda um dia. **Sugestão:** registrar o `toada.app` e publicar o site já nele, antes de
+  ter usuário de verdade.
+- **Q-211** (`pesquisa/site.md`, DEC-151) Os robôs de treino de IA: liberar ou barrar? **Sugestão:** liberar, como o
+  RXSync; barrar só o Bytespider. Os de busca e os de pedido da pessoa ficam liberados de qualquer jeito.
+- **Q-212** (`pesquisa/site.md`, DEC-151) Prazo de resposta ao pedido no site? **Sugestão:** nenhum prazo escrito até
+  saber quanto leva de verdade ("não há prazo fixo").
+- **Q-213** (`pesquisa/site.md`, DEC-151) Medição de visitas? **Sugestão:** nenhuma na primeira versão; só o Search
+  Console.
+- **Q-214** (`pesquisa/site.md`, DEC-151) Quem assina os guias de saúde? **Sugestão:** "Equipe Toada", com fontes e a
+  data de revisão; os guias 5, 6 e 9 só depois da leitura jurídica do Jean.
 
-**Nenhuma outra questão de produto em aberto.** As Q-198 a Q-200, a Q-203 e a Q-204 viraram a DEC-145, e as Q-201 e Q-202, a DEC-146 (05/12/2026). As Q-196 e Q-197 viraram a DEC-142, e as Q-189 a Q-195, as DEC-140 e
+**Nenhuma outra questão de produto em aberto.** As Q-205 e Q-206 viraram a DEC-148 e a DEC-149 (05/12/2026). As Q-198 a Q-200, a Q-203 e a Q-204 viraram a DEC-145, e as Q-201 e Q-202, a DEC-146 (05/12/2026). As Q-196 e Q-197 viraram a DEC-142, e as Q-189 a Q-195, as DEC-140 e
 DEC-141 (05/12/2026). As da trilha de design viraram decisões: a Q-186, a DEC-112 (substituída
 pela DEC-115); a Q-187 (as ações rápidas do Hoje), a DEC-113; a Q-188 (a tela acesa no treino), a DEC-114. A Q-184 (o e-mail
 dos códigos) virou a DEC-111. A última da Fase 2, a Q-174, virou a DEC-089; as do banco no Supabase (Q-175 a Q-179 e
@@ -184,3 +194,5 @@ A lista do que o Jean faz à mão é a [saas-standards#2](https://github.com/Blu
 | Q-202 A primeira senha do administrador | DEC-146 |
 | Q-203 Quem liga de novo o que um responsável anterior retirou | DEC-145 |
 | Q-204 O tempo de uso em mais de um aparelho | DEC-145 |
+| Q-205 O primeiro acesso do administrador | DEC-148 |
+| Q-206 O teto do dia na senha nova do administrador | DEC-149 |

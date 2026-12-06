@@ -233,16 +233,15 @@ Grupo a mais, que não estava no pedido, mas a Dani e a exclusão de dados preci
 | `ultimo_uso` | Última vez que a pessoa abriu o app ou registrou algo | data e hora | — | Nunca | Aparelho | Avisos, Personal | S | N |
 | `pedido_exclusao` | Pedido de exclusão da conta: data, prazo (7 dias para desfazer, DEC-030), estado | registro | — | Nunca | Pessoa | Sistema | N | N |
 
-## 13. Assinatura
+## 13. Pedido de acesso
 
-O desenho está em [assinatura.md](assinatura.md). **O Toada não guarda** o número do cartão nem o CPF: os dois vão
-direto ao Asaas.
+O Toada é gratuito e só por convite (DEC-150): a assinatura saiu, e com ela o plano, o pagamento e o motivo do
+cancelamento. O fluxo do pedido está em [acesso.md](acesso.md).
 
 | Nome | O que é | Unidade | Obr. | Quando | Origem | Usa | Muda | Sens. |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `assinatura` | Plano (mensal ou anual), estado (teste, ativa, atrasada, cancelada, pausada), início e fim do teste, próximo vencimento, forma (Pix ou cartão, sem número), quem paga (a pessoa ou o responsável) e os códigos do cliente e da assinatura no Asaas | registro | S | Começo (o teste) e Antes do uso (assinar) | Pessoa, Integração (Asaas) e Cálculo | Telas, Avisos, Administrador | S | N |
-| `pagamento` | Cada cobrança: data, valor, estado (pendente, paga, vencida, devolvida) e o link do recibo do Asaas | registro | — | Nunca | Integração (Asaas) | Telas, Administrador | S | N |
-| `motivo_cancelamento` | Por que a pessoa cancelou, se quiser dizer (uma escolha) | opção | N | A cada vez (ao cancelar) | Pessoa | Administrador (só a contagem) | N | N |
+| `pedido_acesso` | O pedido de quem quer entrar: o e-mail, o estado (não confirmado, esperando, aceito, recusado), as datas (pedido, confirmado, aceito ou recusado), o resumo (SHA-256) do código do link e o resumo da rede (para o limite da DEC-129). Sem nome, idade nem objetivo | registro | S | Antes do uso (no site) | Pessoa | Administrador, Conta | S | N |
+| `aceito_em` | Na conta, a data em que o pedido foi aceito (o pedido sai quando a conta é criada) | data | — | Nunca | Cálculo | Administrador | N | N |
 
 ## 14. Sistema e administrador
 
@@ -307,8 +306,7 @@ dados importados (DEC-086). "Origem: Integração" quer dizer Polar ou Zepp.
 
 ## O que nunca é pedido
 
-- Documento de identidade, endereço completo, telefone. O CPF só de quem paga, na hora de assinar, e ele vai direto ao
-  Asaas sem ficar no Toada ([assinatura.md](assinatura.md)).
+- Documento de identidade, endereço completo, telefone, CPF e cartão (o Toada é gratuito, DEC-150).
 - Exames médicos: **nunca pedidos pela Dani**; a pessoa pode enviar por iniciativa própria, na área de exames (seção 11,
   DEC-065). Se a pessoa quiser informar a gordura de um exame, só o número, a data e o tipo.
 

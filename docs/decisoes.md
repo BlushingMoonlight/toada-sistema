@@ -3,7 +3,73 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-148**.
+Próximo número livre: **DEC-152**.
+
+## DEC-151 — O site de apresentação do Toada, com "Pedir para entrar"
+
+05/12/2026. Pedido do Jean. **Substitui a DEC-023** ("sem página de venda") e, **em parte, a DEC-132** (a raiz do site
+não passa a abrir o app quando o Hoje entrar: a raiz é o site; o app continua em `app/`, e no PR 20 só o `noindex` do
+app sai). O Toada ganha um **site público de
+apresentação** na raiz do repositório `toada` (GitHub Pages, por enquanto só o endereço do GitHub, sem domínio,
+DEC-103), no mesmo padrão dos sites do RXSync e da AVX:
+
+- diz tudo o que o Toada faz, para quem, como funciona e por quê, **sem preço** (DEC-150), com os limites ditos (o
+  dado de saúde, de 14 a 17 anos, a Dani não é nutricionista nem profissional de educação física e não promete
+  resultado; `pesquisa/regulacao.md`);
+- a ação principal é **"Pedir para entrar"** (o pedido de acesso, [acesso.md](fluxo/acesso.md));
+- SEO e GEO: o `robots.txt` com os robôs de IA nomeados e liberados, o JSON-LD (FAQPage e Organization ou
+  SoftwareApplication, sem preço), o `sitemap.xml` com `lastmod`, e guias práticos em páginas próprias (fonte em
+  Markdown, montados por script, sem JavaScript, rascunho com `noindex` e fora do sitemap até publicar, um PR por
+  guia);
+- segue o método inteiro: o fluxo do site primeiro, a pesquisa de design (com fontes e datas, ADR 0004), o protótipo
+  em HTML para o Jean aprovar e só então o código; os tokens de `assets/design/tokens.css` como única fonte; o
+  `verificar_design.mjs`; uma ação principal por tela; capturas em 390 e 820 px, claro e escuro;
+- o app (`app/`, fechado até o PR 20) e os protótipos (`prototipo/`) continuam fora do índice; o site e o app
+  convivem no mesmo repositório sem se misturar.
+
+O passo 1 do app deixa de ser "o site": o site é a porta, e o app abre pelo e-mail de aceite ou por "Já tenho conta"
+([entrada.md](fluxo/entrada.md), DEC-150).
+
+## DEC-150 — O Toada é gratuito e só por convite: sem assinatura, Asaas, preço nem plano pago
+
+05/12/2026. Decisão do Jean. **Muda o plano da Fase 3.** O Toada **não tem** assinatura, Asaas, preço nem plano pago.
+É **gratuito e só por convite**:
+
+1. quem chega pelo site toca em **"Pedir para entrar"** e deixa o e-mail;
+2. o pedido aparece no painel do administrador ("Pedidos de acesso"), e o Jean **aceita ou recusa**;
+3. aceita, a pessoa recebe um e-mail e entra pelo caminho que já existe: o e-mail e o código e o Começo (de 14 a 17,
+   com o responsável, como hoje).
+
+O desenho está em [acesso.md](fluxo/acesso.md) (o fluxo, sem visual). O que muda junto:
+
+- **Saem do caminho:** a assinatura (`fluxo/assinatura.md` fica só como registro do desenho antigo), os planos, o
+  teste de 7 dias, o atraso, a conta pausada por falta de pagamento, a devolução, a cobrança pelo responsável, as
+  telas V13 e R6, a área "Assinaturas" (AA e AA2) do administrador, os workflows 70 e 71, as tabelas da assinatura,
+  os PRs 27 e 28 da entrega 1 e as tarefas do Asaas. O que já foi construído para isso (os protótipos da Fase 2) fica
+  em `prototipo/`, fora do caminho, sem link nas telas reais.
+- **Ficam:** "Pausar o acesso" e "Reativar o acesso" na ficha da pessoa, sem cobrança (a conta só para ver, DEC-090);
+  o custo de IA (77), agora sem a porcentagem sobre a receita.
+- **Entram:** o pedido de acesso (o workflow 16, `POST /acesso/pedir` e `POST /acesso/confirmar`), o e-mail aceito
+  como condição para criar a conta (o 10) e os "Pedidos de acesso" (AQ) no administrador (o 76), no grupo 3 da
+  entrega 1 ([fase3/plano.md](fase3/plano.md)).
+- **O que fica em aberto** com sugestão (valendo até a resposta): a confirmação do e-mail do pedido (Q-207), o que a
+  recusa faz e quanto tempo o aceite vale (Q-208) e a idade no pedido (Q-209).
+
+Substitui a DEC-013, a DEC-014, a DEC-032, a DEC-033 e a DEC-034; a DEC-024 e a DEC-035 na parte de quem paga; a
+DEC-090 na parte do pagamento; a DEC-027 na parte da assinatura na entrega 1.
+
+## DEC-149 — O teto do dia na senha nova do administrador
+
+05/12/2026. Responde a Q-206, com a sugestão (DEC-147): **20 códigos errados da senha nova em 24 horas**, somando
+todos os lugares e qualquer e-mail, **fecham a senha nova até o dia seguinte**; a entrada com a senha e o código
+continua. É o que o `013_admin_entrada` já faz. Decisão do Jean.
+
+## DEC-148 — O primeiro acesso do administrador pelo link
+
+05/12/2026. Responde a Q-205, com a sugestão (DEC-147): o primeiro acesso é pelo link **"Primeiro acesso ou esqueci a
+senha"** (o e-mail e "Mandar o código"), e "Entrar" sem senha gravada responde "não confere", como qualquer erro.
+Muda a DEC-146 na parte "a entrada com o e-mail do administrador manda o código". É o que o workflow 75 já faz.
+Decisão do Jean.
 
 ## DEC-147 — A entrada do administrador por dentro: o `013_admin_entrada` e o workflow 75
 
@@ -508,6 +574,8 @@ DEC-132 e DEC-133 são dos PRs da base do app (#119) e das telas do Começo (#12
   coração (mesmo com a liberação), o remédio para emagrecer e o IMC abaixo de 18,5 tiram o déficit.
 
 ## DEC-132 — A base do app real: a pasta `app/`, a sessão, a fila e o service worker
+
+**Em parte substituída pela DEC-151** (a raiz do site é o site de apresentação, não o app).
 
 05/12/2026. O PR 5 da entrega 1 (DEC-123), no `toada`.
 
@@ -1400,6 +1468,8 @@ sem regra nova:
   ao estado de antes. A pausa feita pelo administrador não conta os 90 dias da DEC-033: os dados só são apagados a
   pedido da pessoa ou se ela cancelar.
 
+(Substituída em parte pela DEC-150: "Devolver um pagamento" sai, e "Pausar o acesso" fica, sem a cobrança.)
+
 ## DEC-089 — "Digitar o nome" conta como toque (Q-174)
 
 21/11/2026. Resposta do Jean à Q-174 (revisão do #82). Nas confirmações de nível 3, digitar o nome conta **sempre** como
@@ -1948,23 +2018,24 @@ os consentimentos, os avisos e o tempo de uso, e pode excluir a conta) e paga a 
 responsável confirmar, aos 17 valem as mesmas travas de 14 a 16: a conversa com a IA, as fotos e os avisos ficam
 fechados, e os dados não sobem ao servidor. Muda a DEC-012 na parte do vínculo ("contas de até 16 anos"), que passa a
 ser de 14 a 17. Decisão do Jean.
+(Substituída em parte pela DEC-150: o responsável não paga, porque não há assinatura.)
 
 ## DEC-034 — Devolução só nos 7 dias de arrependimento
 
 19/11/2026. Responde a Q-070. O valor pago é devolvido por inteiro se a pessoa desistir **dentro dos 7 dias** da
 primeira cobrança (CDC, art. 49). Depois disso, o plano anual vale até o fim do ano pago, **sem devolução
-proporcional**. Confirmar o texto com o advogado (tarefa Q-006). Decisão do Jean.
+proporcional**. Confirmar o texto com o advogado (tarefa Q-006). Decisão do Jean. **Substituída pela DEC-150.**
 
 ## DEC-033 — Conta pausada guarda os dados por 90 dias
 
 19/11/2026. Responde a Q-069. Quem não paga depois do teste, ou cancela, fica com a conta **pausada**: vê tudo, baixa
 e apaga os dados, mas não registra nada nem conversa com a IA. Os dados ficam **90 dias** e depois são apagados, com
-um e-mail **30 dias** e outro **7 dias** antes. Decisão do Jean.
+um e-mail **30 dias** e outro **7 dias** antes. Decisão do Jean. **Substituída pela DEC-150** (sem assinatura, não há conta pausada por falta de pagamento; a pausa do administrador fica, DEC-090).
 
 ## DEC-032 — Teste sem cartão
 
 19/11/2026. Responde a Q-068. O teste de 7 dias começa **sem cartão**; a pessoa escolhe o plano e paga no fim do
-teste. Decisão do Jean.
+teste. Decisão do Jean. **Substituída pela DEC-150.**
 
 ## DEC-031 — O que não é decisão de produto vira tarefa, fora do esqueleto
 
@@ -2056,11 +2127,12 @@ alertas de segurança em número (sem conteúdo de saúde) e os textos fixos de 
 19/11/2026. Pedido do Jean (registrado pelo revisor). O esqueleto ganha a assinatura: o teste de 7 dias, os planos
 mensal e anual pelo Asaas, o que acontece no fim do teste, no atraso e no cancelamento, e onde a pessoa vê e muda a
 assinatura (em Você). **De 14 a 17 anos, quem paga é o responsável** (contrato com menor), pela área do responsável
-da DEC-012. Desenho em `docs/fluxo/assinatura.md`. Entra na entrega 1 (DEC-027).
+da DEC-012. Desenho em `docs/fluxo/assinatura.md`. Entra na entrega 1 (DEC-027). **Substituída pela DEC-150** (sem assinatura nem quem paga).
 
 ## DEC-023 — Sem página de venda
 
 19/11/2026. Decisão do Jean. O site abre direto no começo do app (`docs/fluxo/entrada.md`). Não há página de venda.
+**Substituída pela DEC-151** (o site de apresentação, com "Pedir para entrar").
 
 ## DEC-022 — Gravidez, doença renal e insulina: aceita, com funções limitadas
 
@@ -2112,12 +2184,12 @@ dia for preciso. Decisão do Jean.
 ## DEC-014 — Cobrança pelo Asaas
 
 19/11/2026. Responde a Q-004. A cobrança é pelo **Asaas**, como na RXSync: Pix e cartão recorrente. O desenho está em
-`docs/fluxo/assinatura.md`. Decisão do Jean.
+`docs/fluxo/assinatura.md`. Decisão do Jean. **Substituída pela DEC-150.**
 
 ## DEC-013 — Assinatura com teste de 7 dias: R$ 19,90 por mês ou R$ 149,90 por ano
 
 19/11/2026. Responde a Q-003. O Toada é por assinatura, com **teste grátis de 7 dias** e tudo liberado no teste.
-Planos: **R$ 19,90 por mês** ou **R$ 149,90 por ano**. Decisão do Jean.
+Planos: **R$ 19,90 por mês** ou **R$ 149,90 por ano**. Decisão do Jean. **Substituída pela DEC-150** (gratuito e só por convite).
 
 ## DEC-012 — Idade mínima: 14 anos, com regras próprias de 14 a 17
 

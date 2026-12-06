@@ -6,7 +6,8 @@ entram em [dados.md](dados.md) e os workflows em [arquitetura.md](arquitetura.md
 
 ## Para que serve
 
-Cuidar do Toada sem ver a vida de ninguém: as pessoas e as assinaturas, quanto a IA custa, o que falhou nos
+Cuidar do Toada sem ver a vida de ninguém: as pessoas e os pedidos de acesso (o Toada é gratuito e só por convite,
+DEC-150), quanto a IA custa, o que falhou nos
 workflows, quantos alertas de segurança aconteceram, os textos fixos de segurança, os protocolos da base técnica
 (DEC-051) e a chave do Modo profissional (DEC-052). É o **único lugar dos avisos de
 falha** (DEC-018): nada vai por e-mail, Telegram ou aviso no aparelho.
@@ -19,8 +20,7 @@ falha** (DEC-018): nada vai por e-mail, Telegram ou aviso no aparelho.
 - **Nenhum plano de pessoa real nas Amostras dos protocolos:** as amostras saem só dos cenários de personas
   inventadas de `cenarios.md` (DEC-067).
 - **Alertas de segurança só em número, somados** (por tipo e por semana), nunca ligados a uma pessoa.
-- **Nenhum dado de pagamento** além do que o Asaas mostra no painel dele: nada de cartão nem CPF (o Toada não guarda,
-  [assinatura.md](assinatura.md)).
+- **Nenhum dado de pagamento:** o Toada não cobra (DEC-150).
 - Nada de SQL livre, credenciais, conteúdo das execuções do n8n, ligar ou desligar workflow.
 
 ## Entrada e segurança
@@ -30,9 +30,8 @@ O mesmo esquema da Central da RXSync:
 - **Quem entra:** só o e-mail do Jean, que fica num segredo do GitHub (`ADMIN_EMAIL`), fora do código: a Action
   "Publicar no banco e no n8n" grava o valor no banco, e trocar o e-mail é trocar o segredo e rodar a Action (DEC-146).
 - **A primeira senha:** sem senha gravada, um código vai ao e-mail do administrador e, com ele, a tela pede a senha
-  nova; "Esqueci a senha" é o mesmo caminho (DEC-146). Até a resposta da Q-205, o primeiro acesso é pelo link
-  "Primeiro acesso ou esqueci a senha", e "Entrar" sem senha gravada responde "não confere", como qualquer erro
-  (DEC-147).
+  nova; "Esqueci a senha" é o mesmo caminho (DEC-146). O primeiro acesso é pelo link "Primeiro acesso ou esqueci a
+  senha", e "Entrar" sem senha gravada responde "não confere", como qualquer erro (DEC-148).
 - **Dois fatores:** senha (no mínimo 12 caracteres) e um código de 6 dígitos mandado ao e-mail do Jean, que vale 10
   minutos e uma vez só.
 - **Lembrar o aparelho:** depois da primeira entrada, o aparelho é lembrado (30 dias sem uso, 90 dias no máximo).
@@ -65,8 +64,8 @@ para qualquer e-mail, e só o e-mail certo recebe o código.
 3. **Criar a senha** (o primeiro acesso, sem senha gravada, e o "Esqueci a senha"): o e-mail e "Mandar o código";
    depois, na mesma tela, o código, a senha nova (no mínimo 12 caracteres) e "Criar a senha". "Mandar o código"
    responde igual para qualquer e-mail, antes de mandar, e só o e-mail certo recebe o código. Feito: a senha antiga
-   (se havia) deixa de valer, as sessões e os aparelhos lembrados saem, e a tela volta para "Entrar". Até a resposta
-   da Q-206, 20 códigos errados da senha nova em 24 horas fecham a senha nova até completar o dia (DEC-147).
+   (se havia) deixa de valer, as sessões e os aparelhos lembrados saem, e a tela volta para "Entrar". 20 códigos
+   errados da senha nova em 24 horas fecham a senha nova até o dia seguinte (DEC-149).
 
 | O que | Toques |
 | --- | --- |
@@ -86,7 +85,7 @@ flowchart TD
     AE["Entrada<br/>(senha, código, lembrar o aparelho)"] --> AH
     AH["Hoje do administrador"]
     AP["Pessoas"]
-    AA["Assinaturas"]
+    AQ["Pedidos de acesso<br/>(DEC-150)"]
     AI["Custo de IA"]
     AF["Falhas"]
     AS["Segurança das pessoas<br/>(só números)"]
@@ -96,7 +95,7 @@ flowchart TD
     AY["Sistema"]
 
     AH --- AP
-    AH --- AA
+    AH --- AQ
     AH --- AI
     AH --- AF
     AH --- AS
@@ -106,7 +105,6 @@ flowchart TD
     AH --- AY
 
     AP --> AP2["Ficha da pessoa"]
-    AA --> AA2["Pagamentos e atrasos"]
     AI --> AI2["Por pessoa"]
     AF --> AF2["Falha"]
     AT --> AT2["Texto e versões"]
@@ -123,14 +121,14 @@ flowchart TD
 - **O que mostra, nesta ordem:**
   1. **se o servidor não respondeu**, isso vem antes de tudo: "O servidor não respondeu às HH:MM", com a última vez que
      respondeu (ver "Falhas", abaixo);
-  2. **as rotinas:** a última cópia diária do n8n e a última rodada de cada rotina (assinatura, avisos, ajuste da semana,
+  2. **as rotinas:** a última cópia diária do n8n e a última rodada de cada rotina (avisos, ajuste da semana,
      custo de IA, limpeza), com destaque quando uma atrasa **mais de 26 horas**;
-  3. o que espera o Jean: falhas abertas (DEC-018), atrasos de pagamento de hoje, versão de texto fixo esperando
+  3. o que espera o Jean: falhas abertas (DEC-018), os pedidos de acesso confirmados ("N pedidos de acesso",
+     [acesso.md](acesso.md)), versão de texto fixo esperando
      publicação, protocolo com a revisão anual vencendo nos próximos 30 dias (DEC-058), um relógio com problema (o
      webhook da Polar desligado, entregas falhando, o limite de uso perto do fim; seção "Relógios");
-  4. os números do dia: pessoas ativas na semana, em teste, assinantes (mensal e anual), pausadas;
-  5. o mês: receita, testes que viraram assinatura, cancelamentos, **custo de IA e a porcentagem dele sobre a
-     receita**;
+  4. os números do dia: pessoas ativas na semana, contas novas na semana, pausadas;
+  5. o mês: pedidos de acesso aceitos e recusados, contas criadas, **custo de IA** (o total e a média por pessoa ativa);
   6. alertas de segurança da semana, em número (sem pessoa);
   7. o Modo profissional: ligado ou desligado (DEC-052).
 
@@ -138,37 +136,40 @@ flowchart TD
 
 - **Para que serve:** achar uma pessoa e cuidar da conta dela.
 - **Ação principal:** buscar pelo e-mail.
-- **Filtros:** em teste, ativas, atrasadas, pausadas, canceladas, sendo excluídas, de 14 a 17 anos.
+- **Filtros:** ativas, pausadas, sendo excluídas, de 14 a 17 anos.
 - **Ficha da pessoa (2 toques):**
   - **conta:** e-mail, nome, faixa etária (não a data), data da conta, último uso, se o app está instalado e os avisos
     ligados;
-  - **assinatura:** estado, plano, quem paga (a pessoa ou o responsável), próxima cobrança, os pagamentos (data, valor,
-    estado), o link para a cobrança no Asaas;
+  - **acesso:** quando o pedido foi aceito (DEC-150);
   - **uso:** dias com uso na semana e no mês, quantos registros por tipo (só a contagem: refeições, água, treinos,
     pesagens), quantas mensagens com a IA;
   - **custo de IA da pessoa no mês;**
-  - **ações (até 3 à vista, o resto em "Mais"):** reenviar o link de pagamento (nível 1); estender o teste (nível 2,
-    com o motivo); mandar os dados da pessoa ao e-mail dela (nível 1); em "Mais": cancelar a assinatura (nível 2),
-    devolver um pagamento (nível 3), pausar ou reativar o acesso (nível 2) e, no fim e separado, excluir a conta a
-    pedido da pessoa (nível 3).
-  - **devolver e pausar (DEC-090):** devolver só nos 7 dias da primeira cobrança, e a conta fica pausada; pausar leva a
-    conta ao estado pausada de [assinatura.md](assinatura.md), com a cobrança suspensa e sem contar os 90 dias.
+  - **ações (até 3 à vista, o resto em "Mais"):** mandar os dados da pessoa ao e-mail dela (nível 1); pausar ou
+    reativar o acesso (nível 2, com o motivo); e, em "Mais", no fim e separado, excluir a conta a pedido da pessoa
+    (nível 3).
+  - **pausar (DEC-090, sem a cobrança, DEC-150):** a conta fica só para ver: ver tudo, baixar os dados e excluir a
+    conta continuam; registrar, conversar e os avisos param. A pessoa recebe um e-mail que diz o que mudou;
+    "Reativar o acesso" devolve a conta ao estado de antes. A pausa não apaga nada.
 - A ficha **não** mostra nada de saúde, nem a conversa, nem os alertas de segurança da pessoa.
 
-### Assinaturas — 1 toque
+### Pedidos de acesso (AQ) — 1 toque
 
-- **Para que serve:** saber como está o dinheiro.
-- **Ação principal:** abrir os atrasos.
-- **O que mostra:** receita do mês (o anual dividido por 12), assinantes mensais e anuais, testes começados e
-  convertidos (nos últimos 30 dias), atrasos abertos, cancelamentos e os motivos escolhidos (contagem), pausadas e quantas
-  serão apagadas nos próximos 30 dias, as assinaturas pagas por um responsável (contagem).
-- **Pagamentos e atrasos (2 toques):** a lista dos atrasos, cada um com a pessoa e "Reenviar o link".
+- **Para que serve:** aceitar ou recusar quem pediu para entrar (DEC-150; o fluxo inteiro em [acesso.md](acesso.md)).
+- **Ação principal:** nenhuma única; cada pedido tem as duas ações rápidas, "Aceitar" e "Recusar".
+- **O que mostra:** os pedidos confirmados, do mais antigo para o mais novo, cada um só com o e-mail e quando foi
+  confirmado. Sem nome, idade nem objetivo (o pedido não pede).
+- **Aceitar** (nível 1): a ação diz o que faz ("manda o e-mail de aceite"); o pedido sai da lista.
+- **Recusar** (nível 2): uma janela diz o que acontece (o e-mail curto, sem motivo, e os 30 dias para pedir de novo,
+  Q-208); o pedido sai da lista.
+- Os dois entram no registro (quem, quando, aceito ou recusado; o e-mail só como resumo).
+- **Vazio:** "Nenhum pedido esperando."
 
 ### Custo de IA — 1 toque
 
-- **Para que serve:** ver se a IA cabe na mensalidade ([tecnico.md](../pesquisa/tecnico.md), seção 8).
+- **Para que serve:** ver quanto a IA custa, por função e por pessoa ([tecnico.md](../pesquisa/tecnico.md), seção 8),
+  agora que o Toada é gratuito (DEC-150).
 - **Ação principal:** abrir as pessoas que mais gastam.
-- **O que mostra:** o total do mês em dólar e em real; a porcentagem sobre a receita; por função (conversa, fotos,
+- **O que mostra:** o total do mês em dólar e em real; por função (conversa, fotos,
   resumo da semana, avisos e, na entrega 4, a leitura de laudos de exame e de relatórios de bioimpedância e o retorno
   do mês, DEC-065 e DEC-066); por modelo; a média por pessoa ativa; a evolução por semana.
 - **Por pessoa (2 toques):** as que mais gastaram no mês, com o número de fotos e de mensagens (só a contagem).
@@ -249,8 +250,8 @@ flowchart TD
 - **O que mostra, por fabricante** (a Polar desde a entrega 3; a Zepp só na entrega 6):
   1. **o estado da ligação:** o cliente da API ativo; na Polar, o webhook ativo ou desligado (ela desliga sozinha
      depois de 7 dias de falha) e a última entrega recebida;
-  2. **as entregas:** quantas chegaram nas últimas 24 horas e na semana, quantas falharam e por quê (assinatura
-     errada, token vencido, erro do fabricante), quantas a conferência diária (49) achou que o webhook perdeu;
+  2. **as entregas:** quantas chegaram nas últimas 24 horas e na semana, quantas falharam e por quê (assinatura do
+     webhook errada, token vencido, erro do fabricante), quantas a conferência diária (49) achou que o webhook perdeu;
   3. **o limite de uso:** o uso e o limite da Polar nos últimos 15 minutos e 24 horas, que crescem com o número de
      pessoas conectadas (500 + 20 por pessoa a cada 15 minutos; 5.000 + 100 por pessoa a cada 24 horas);
   4. **as conexões, em número:** pessoas conectadas, novas na semana, desconectadas na semana (e quantas escolheram
@@ -267,8 +268,7 @@ flowchart TD
 ### Sistema — 1 toque
 
 - **Entrada e aparelhos (2 toques):** os aparelhos lembrados, as sessões, "Sair de todos" e o registro.
-- **Chaves (2 toques):** liga e desliga, com nível 2 e registro. Por exemplo: a cobrança em teste ou em produção no
-  Asaas; desligar a foto do prato numa emergência de custo (o app explica que a foto está indisponível e oferece a
+- **Chaves (2 toques):** liga e desliga, com nível 2 e registro. Por exemplo: desligar a foto do prato numa emergência de custo (o app explica que a foto está indisponível e oferece a
   busca e o código de barras).
 - **A chave Modo profissional (DEC-052):** começa desligada e só o Jean liga. Ligar e desligar são de **nível 3**
   (digitar "Modo profissional"), com registro (quem e quando, `modo_profissional`).
@@ -279,7 +279,7 @@ flowchart TD
     regras de 14 a 17 continuam por cima (DEC-051).
   - Desligar devolve todos às regras de fora do Modo profissional (ideias por grupos, sem dose, sem miligramas), na
     próxima vez que o app abrir, com uma mensagem da Dani explicando a troca (DEC-068).
-- O estado dos workflows (o resumo também está no Hoje): a última execução de cada rotina (cópia do n8n, rotina da assinatura, avisos, ajuste da
+- O estado dos workflows (o resumo também está no Hoje): a última execução de cada rotina (cópia do n8n, avisos, ajuste da
   semana).
 
 ## Toques
@@ -290,7 +290,8 @@ flowchart TD
 | Ver se o servidor caiu | 0 (é a primeira coisa do Hoje quando não responde) |
 | Ver se uma rotina parou (mais de 26 horas) | 0 (está no Hoje) |
 | Abrir uma falha e marcar como resolvida | 2 |
-| Achar uma pessoa e reenviar o link de pagamento | 3 (Pessoas, buscar, a ação) |
+| Aceitar um pedido de acesso | 2 (o item em "Espera por você", "Aceitar"; 3 para recusar) |
+| Achar uma pessoa e pausar o acesso | 4 (Pessoas, buscar, "Pausar o acesso", confirmar) |
 | Ver o custo de IA do mês | 1 |
 | Publicar uma versão nova de um texto fixo | 5 (Textos fixos, o texto, "Nova versão", digitar o nome e "Publicar"; DEC-089) |
 | Ver em que estado está um protocolo | 1 (Protocolos) |
@@ -307,7 +308,8 @@ Detalhe em [arquitetura.md](arquitetura.md) (faixa 70–79, DEC-030):
   senha" (DEC-146).
 - **00 - Sistema - Aplicar SQL:** recebe da Action o e-mail do segredo `ADMIN_EMAIL` e o grava no banco (DEC-146).
 - **76 - Admin - Telas e ações:** lê as telas e faz as ações, com o nível de confirmação e o registro; inclui a chave
-  Modo profissional (DEC-052).
+  Modo profissional (DEC-052) e os pedidos de acesso ("Aceitar" e "Recusar", com o e-mail, DEC-150).
+- **16 - Conta - Pedir acesso:** o pedido e a confirmação do e-mail, chamados pelo site ([acesso.md](acesso.md)).
 - **77 - Admin - Custo de IA:** todo dia, soma os tokens de cada chamada à IA (gravados por quem chamou) vezes o preço
   do modelo.
 - **78 - Admin - Protocolos:** o estado, as versões, quem aprovou e o histórico; roda os cenários e grava as Amostras
@@ -322,11 +324,9 @@ Detalhe em [arquitetura.md](arquitetura.md) (faixa 70–79, DEC-030):
 Quem revisa os textos fixos de segurança antes de "Publicar" é a tarefa Q-016, tarefa jurídica do Jean (DEC-031,
 DEC-036); os textos novos de exame e de micronutrientes passam também pelo CRN ou pelo médico (DEC-058).
 
-- **Q-205** O primeiro acesso: o link "Primeiro acesso ou esqueci a senha" (sugestão; "Entrar" não revela o
-  e-mail) ou o código mandado pela própria "Entrar", como diz a DEC-146.
-- **Q-206** Um teto do dia na senha nova: 20 códigos errados em 24 horas, de todos os lugares e qualquer e-mail,
-  fecham a senha nova até completar o dia (sugestão, como os 20 erros da DEC-126; o custo: qualquer pessoa pode
-  fechá-la por um dia).
+- As questões dos pedidos de acesso (Q-207 a Q-209) estão em [acesso.md](acesso.md).
+- ~~Q-205 O primeiro acesso~~ → pelo link "Primeiro acesso ou esqueci a senha" (DEC-148).
+- ~~Q-206 Um teto do dia na senha nova~~ → 20 códigos errados em 24 horas fecham até o dia seguinte (DEC-149).
 - ~~Q-201 Onde fica o e-mail do administrador~~ → num segredo do GitHub (DEC-146).
 - ~~Q-202 Como a primeira senha é criada~~ → por um código no e-mail, como na Central da RXSync (DEC-146).
 - ~~Q-174 Digitar o nome conta como toque?~~ → conta sempre (DEC-089).

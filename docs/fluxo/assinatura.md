@@ -1,5 +1,8 @@
 # Assinatura e pagamento
 
+> **Saiu pela DEC-150 (05/12/2026):** o Toada é gratuito e só por convite. Este documento fica só como registro do
+> desenho antigo; o caminho de hoje está em [acesso.md](acesso.md). As telas V13, R6, AA e AA2 ficam no protótipo, fora do caminho.
+
 Escrito em 19/11/2026. Sem visual (ver [LEIA-ME.md](LEIA-ME.md)). Os nomes dos dados entram em [dados.md](dados.md),
 as telas em [arvore.md](arvore.md) e os workflows em [arquitetura.md](arquitetura.md). Entra na **entrega 1**
 (DEC-027).
