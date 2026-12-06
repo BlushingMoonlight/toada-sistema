@@ -115,7 +115,7 @@ export function ordenarPorDependencias(itens) {
 // Pega o que ficou para trás (não publicado, desligado, mudado na tela do n8n). Os parâmetros são comparados como
 // "o arquivo cabe no n8n", porque o n8n acrescenta valores padrão; por isso, um parâmetro TIRADO do arquivo não aparece
 // aqui: quem garante essa mudança é a Action, que publica também todo arquivo mudado no push (--alterados).
-// Compara: os nós pelo nome (tipo, versão, parâmetros, credenciais pelo nome e os campos de comportamento), as
+// Compara: os nós pelo nome (tipo, versão, parâmetros, credenciais pelo nome e pelo id, DEC-163, e os campos de comportamento), as
 // ligações nos dois sentidos, as configurações que o arquivo traz e se está ativo. O id e a posição não contam.
 function contem(vivo, arq) {
   if (arq === null || typeof arq !== 'object') return vivo === arq || (vivo !== undefined && JSON.stringify(vivo) === JSON.stringify(arq));
@@ -123,7 +123,7 @@ function contem(vivo, arq) {
   if (!vivo || typeof vivo !== 'object' || Array.isArray(vivo)) return false;
   return Object.keys(arq).every(k => contem(vivo[k], arq[k]));
 }
-const credenciais = n => Object.fromEntries(Object.entries(n.credentials || {}).map(([t, c]) => [t, c && c.name]));
+const credenciais = n => Object.fromEntries(Object.entries(n.credentials || {}).map(([t, c]) => [t, c && [c.name, c.id || '']]));
 // Os campos do nó (fora os parâmetros) que mudam o que ele faz. Falso, vazio e ausente valem o mesmo.
 const CAMPOS_DO_NO = ['disabled', 'onError', 'retryOnFail', 'maxTries', 'waitBetweenTries', 'alwaysOutputData', 'executeOnce', 'webhookId'];
 const campo = v => (v === false || v === '' || v === undefined || v === null ? null : v);

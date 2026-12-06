@@ -245,7 +245,8 @@ no histórico deste arquivo, no PR #96.
 2. A **chave da API** (Configurações › n8n API), no segredo `N8N_API_KEY` (passo 4).
 3. O conector **"n8n Toada"** no Claude, só para ler: o orquestrador confere os workflows por ele. Nenhum workflow fica
    com "Available in MCP" (DEC-106).
-4. As credenciais (ficam só no n8n, nunca no repositório; os workflows as usam pelo nome):
+4. As credenciais (o valor fica só no n8n, nunca no repositório; os workflows as citam pelo nome e pelo id de
+   `scripts/credenciais.json`, DEC-163):
    - **"Banco do Toada"** (Postgres): o nome interno do serviço do Postgres no Compose (o mesmo `DB_POSTGRESDB_HOST`
      do n8n), porta 5432, banco `toada`, usuário `toada_n8n`, SSL `disable` (DEC-110, passo 2.3);
    - **"Token do deploy (GitHub)"** (Header Auth, cabeçalho `X-Deploy-Token`, o valor do `DEPLOY_TOKEN`): a que o

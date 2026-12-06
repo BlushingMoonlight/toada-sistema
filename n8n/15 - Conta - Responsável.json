@@ -335,8 +335,8 @@
       },
       "credentials": {
         "httpHeaderAuth": {
-          "id": "9eqJDdCyMkejzmYN",
-          "name": "Token do deploy (GitHub)"
+          "id": "GMMoU9NsTpoZBeSf",
+          "name": "Resend (Toada)"
         }
       }
     },
@@ -908,8 +908,8 @@
       },
       "credentials": {
         "httpHeaderAuth": {
-          "id": "9eqJDdCyMkejzmYN",
-          "name": "Token do deploy (GitHub)"
+          "id": "GMMoU9NsTpoZBeSf",
+          "name": "Resend (Toada)"
         }
       }
     },
@@ -2094,8 +2094,8 @@
       },
       "credentials": {
         "httpHeaderAuth": {
-          "id": "9eqJDdCyMkejzmYN",
-          "name": "Token do deploy (GitHub)"
+          "id": "GMMoU9NsTpoZBeSf",
+          "name": "Resend (Toada)"
         }
       }
     },
@@ -2430,8 +2430,8 @@
       },
       "credentials": {
         "httpHeaderAuth": {
-          "id": "9eqJDdCyMkejzmYN",
-          "name": "Token do deploy (GitHub)"
+          "id": "GMMoU9NsTpoZBeSf",
+          "name": "Resend (Toada)"
         }
       }
     },
@@ -2525,8 +2525,8 @@
       },
       "credentials": {
         "httpHeaderAuth": {
-          "id": "9eqJDdCyMkejzmYN",
-          "name": "Token do deploy (GitHub)"
+          "id": "GMMoU9NsTpoZBeSf",
+          "name": "Resend (Toada)"
         }
       }
     },

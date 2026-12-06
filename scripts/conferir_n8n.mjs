@@ -5,7 +5,8 @@
 //   n8n/: o nome "NN - Área - Nome" e o arquivo com o mesmo nome; "não guardar execuções que dão certo"
 //   (saveDataSuccessExecution: none); o fuso de Brasília no próprio workflow (timezone: America/Sao_Paulo, DEC-123: vale
 //   com ou sem o GENERIC_TIMEZONE do n8n); nunca "Available in MCP"; o 01 como workflow de erro (menos no próprio 01); nenhum
-//   nó com cara de segredo (token, senha ou chave escritos no arquivo); toda credencial com nome; nenhum nó Postgres
+//   nó com cara de segredo (token, senha ou chave escritos no arquivo); toda credencial com o nome e o id de
+//   scripts/credenciais.json e só no serviço dela (DEC-163); nenhum nó Postgres
 //   com a consulta vinda de expressão (o n8n troca a expressão com String.replace e estraga o SQL; os valores vão nos
 //   parâmetros, DEC-107); o "Criar o aplicador" do 00 com o mesmo texto do sql/001_sistema.sql; o "Conferir origem"
 //   do 04 igual ao do 00, menos o destino da prova e o comentário do começo (DEC-124); todo e-mail pelo Resend que não
@@ -18,6 +19,28 @@ import fs from 'node:fs'; import path from 'node:path';
 const erros = [];
 const erro = (onde, msg) => erros.push(`${onde}: ${msg}`);
 const ERRO_DE_TODOS = 'nome:01 - Sistema - Falhas';
+
+// Toda credencial pelo nome E pelo id de scripts/credenciais.json, e só no serviço dela (DEC-163). Sem o id, o n8n liga
+// o nó à primeira credencial do mesmo tipo: o 16 mandou o "Token do deploy (GitHub)" ao Resend assim.
+const CREDENCIAIS = JSON.parse(fs.readFileSync('scripts/credenciais.json', 'utf8')).credenciais;
+function credencialCerta(f, n, tipo, c) {
+  if (!c || !c.name) return erro(f, `o nó "${n.name}" usa uma credencial ${tipo} sem nome`);
+  const conhecida = CREDENCIAIS.find(x => x.nome === c.name);
+  if (!conhecida) return erro(f, `o nó "${n.name}" usa a credencial "${c.name}", que não está em scripts/credenciais.json`);
+  if (conhecida.tipo !== tipo) return erro(f, `o nó "${n.name}" usa "${c.name}" como ${tipo}, mas ela é ${conhecida.tipo}`);
+  if (!c.id) return erro(f, `o nó "${n.name}" cita "${c.name}" sem o id: o n8n pode ligar outra credencial do mesmo tipo (DEC-163)`);
+  if (c.id !== conhecida.id) return erro(f, `o nó "${n.name}" cita "${c.name}" com um id que não é o da lista (scripts/credenciais.json)`);
+  const t = String(n.type || '');
+  let onde = '';
+  if (t === 'n8n-nodes-base.webhook') onde = 'webhook';
+  else if (t === 'n8n-nodes-base.postgres') onde = 'postgres';
+  else if (t === 'n8n-nodes-base.httpRequest') {
+    const url = String(n.parameters?.url || '');
+    const m = url.match(/^=?https:\/\/([a-z0-9.-]+)(\/|$)/i);
+    onde = m ? 'http:' + m[1].toLowerCase() : 'http:(endereço por expressão)';
+  } else onde = t;
+  if (!(conhecida.onde || []).includes(onde)) erro(f, `o nó "${n.name}" usa "${c.name}" em ${onde}; ela só vale em ${(conhecida.onde || []).join(', ')} (DEC-163)`);
+}
 
 // Todo envio pelo Resend avisa o administrador quando não sai (DEC-018): o nó segue pela saída de erro, e todo caminho
 // de falha (a saída de erro e o "não" do "O e-mail saiu?") chega a um registro, sem filtro pelo código HTTP. Um 401 da
@@ -62,7 +85,7 @@ for (const f of fs.existsSync('n8n') ? fs.readdirSync('n8n').filter(x => x.endsW
   if (!ehErro && !s.errorWorkflow) erro(f, `sem workflow de erro (errorWorkflow: "${ERRO_DE_TODOS}")`);
   if (ehErro && s.errorWorkflow) erro(f, 'o 01 não aponta para si mesmo como workflow de erro');
   for (const n of w.nodes || []) {
-    for (const [tipo, c] of Object.entries(n.credentials || {})) if (!c || !c.name) erro(f, `o nó "${n.name}" usa uma credencial ${tipo} sem nome`);
+    for (const [tipo, c] of Object.entries(n.credentials || {})) credencialCerta(f, n, tipo, c);
     if (n.type === 'n8n-nodes-base.postgres' && /^=/.test(String(n.parameters?.query || '')))
       erro(f, `o nó "${n.name}" monta a consulta por expressão: passe os valores em "Query Parameters" (DEC-107)`);
     if (n.type === 'n8n-nodes-base.postgres' && /\{\{/.test(String(n.parameters?.query || '')))
@@ -77,7 +100,7 @@ for (const f of fs.existsSync('n8n') ? fs.readdirSync('n8n').filter(x => x.endsW
     }
     const txt = JSON.stringify(n.parameters || {});
     if (/api\.resend\.com/.test(JSON.stringify(n.parameters || {}))) emailNaoSaiu(f, w, n);
-    if (/(sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}|password["']?\s*[:=]\s*["'][^"']{6,})/i.test(txt)) erro(f, `o nó "${n.name}" parece ter um segredo escrito`);
+    if (/(sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|re_[A-Za-z0-9_]{20,}|eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}|password["']?\s*[:=]\s*["'][^"']{6,})/i.test(txt)) erro(f, `o nó "${n.name}" parece ter um segredo escrito`);
   }
 }
 
