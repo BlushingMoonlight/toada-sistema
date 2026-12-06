@@ -177,6 +177,7 @@
       ],
       "credentials": {
         "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
           "name": "Banco do Toada"
         }
       },
@@ -308,6 +309,7 @@
       ],
       "credentials": {
         "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
           "name": "Banco do Toada"
         }
       },
@@ -439,6 +441,7 @@
       ],
       "credentials": {
         "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
           "name": "Banco do Toada"
         }
       },

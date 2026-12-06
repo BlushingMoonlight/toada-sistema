@@ -1,0 +1,8 @@
+{
+  "_leia": "As credenciais do n8n do Toada: o nome, o tipo, o id e onde cada uma pode ser usada (o id não é segredo; o valor nunca entra aqui). Os workflows de n8n/ citam cada credencial pelo nome e pelo id desta lista, para o n8n ligar o nó à credencial certa mesmo com várias do mesmo tipo (DEC-163). 'onde': os nós que podem usá-la ('webhook' para receber; 'postgres'; ou 'http:<host>' para mandar a um serviço). Credencial nova entra aqui no mesmo PR que a usa, com o id lido no n8n (conector 'n8n Toada' ou a tela de credenciais).",
+  "credenciais": [
+    { "nome": "Banco do Toada", "tipo": "postgres", "id": "LXuazMbC2K8NLMJo", "onde": ["postgres"] },
+    { "nome": "Token do deploy (GitHub)", "tipo": "httpHeaderAuth", "id": "9eqJDdCyMkejzmYN", "onde": ["webhook"] },
+    { "nome": "Resend (Toada)", "tipo": "httpHeaderAuth", "id": "GMMoU9NsTpoZBeSf", "onde": ["http:api.resend.com"] }
+  ]
+}

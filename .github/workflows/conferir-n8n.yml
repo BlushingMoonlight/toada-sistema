@@ -8,6 +8,7 @@ on:
       - 'n8n/**'
       - 'sql/**'
       - 'scripts/conferir_n8n.mjs'
+      - 'scripts/credenciais.json'
       - 'scripts/publicar_n8n.mjs'
       - 'scripts/aplicar_sql.mjs'
       - 'scripts/n8n_api.mjs'

@@ -3,7 +3,36 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-163**.
+Próximo número livre: **DEC-164**.
+
+## DEC-163 — Toda credencial pelo nome e pelo id, e só no serviço dela
+
+06/12/2026. Incidente: os nós do Resend citavam a credencial só pelo nome, e o n8n os ligou ao "Token do deploy
+(GitHub)". O valor do token foi ao Resend a cada tentativa de e-mail
+([registro do incidente](incidentes/2026-12-06-token-do-deploy-no-resend.md)). Como na Maria Luísa:
+
+- **`scripts/credenciais.json`** guarda o nome, o tipo, o id e onde cada credencial pode ser usada. O valor nunca entra
+  ali. Os ids são lidos no n8n, pela tela de credenciais ou pelo conector "n8n Toada", só de leitura. Credencial nova
+  entra na lista no mesmo PR que a usa.
+- **Todo nó cita a credencial pelo nome e pelo id da lista.** O `conferir_n8n.mjs` barra:
+  - a credencial sem id;
+  - o id fora da lista;
+  - o tipo errado;
+  - a credencial fora do serviço dela: Webhook, Postgres ou o host do HTTP Request.
+
+  A publicação passa a comparar também o id.
+- **Depois do Merge e da publicação**, na tela do n8n, o "Mandar o e-mail" do 16 (e os outros nós do Resend) aparece
+  com "Resend (Toada)", e um pedido de teste pelo site manda o e-mail.
+- **O "Token do deploy (GitHub)" é trocado** pelo Jean depois disso:
+  1. Gerar um valor novo, longo e aleatório (o gerador de senhas do iPad ou do Bitwarden, com 40 caracteres ou mais) e
+     guardar só lá.
+  2. No n8n do Toada, em Credentials › "Token do deploy (GitHub)", trocar o **Value** pelo novo. O **Name** continua
+     `X-Deploy-Token`. Salvar.
+  3. Logo em seguida, no GitHub, em `toada-sistema` › Settings › Secrets and variables › Actions › `DEPLOY_TOKEN` ›
+     Update, colar o mesmo valor. Entre o passo 2 e o 3, a publicação falha.
+  4. Em Actions › "Publicar no banco e no n8n" › Run workflow, na `main`: a Action fica verde.
+  5. Apagar o valor antigo do Bitwarden.
+
 
 ## DEC-162 — Todo e-mail que não sai aparece na área do administrador
 

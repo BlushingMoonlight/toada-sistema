@@ -6,7 +6,7 @@ Os workflows do n8n, um arquivo por workflow (`id`, `name`, `active`, `nodes`, `
 - Nós em português, começando pelo que fazem ("Ler perfil", "Calcular metas").
 - Nos textos, cite o workflow pelo número ("o workflow 20").
 - As faixas de número por área estão em `docs/fluxo/arquitetura.md` (DEC-030).
-- Nenhum token, senha ou dado de usuário nos arquivos. As credenciais entram pelo nome (o n8n guarda só a referência).
+- Nenhum token, senha ou dado de usuário nos arquivos. As credenciais entram pelo nome e pelo id de `scripts/credenciais.json`, nunca o valor, e só no serviço de cada uma (DEC-163).
 - **Em todo workflow:** "não guardar execuções que dão certo" (`saveDataSuccessExecution: none`), o fuso de Brasília,
   o 01 como workflow de erro (menos no próprio 01) e nunca "Available in MCP" (`availableInMCP: false`).
 - **A regra fica no banco** (DEC-106): o workflow chama uma função do esquema `toada` e devolve o resultado.
