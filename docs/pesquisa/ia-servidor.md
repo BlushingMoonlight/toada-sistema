@@ -211,7 +211,7 @@ Fonte principal: [seus dados na API](https://developers.openai.com/api/docs/guid
    basta. É tarefa do Jean pelo formulário de vendas, sem garantia de aprovação para uma conta pequena.
 4. **Mandar o mínimo:** nada de nome, e-mail, telefone nem data de nascimento; a idade em anos e a faixa; o
    `safety_identifier` com um hash do id da pessoa (seção 3).
-5. **A transferência internacional, três caminhos** (escolha jurídica do Jean, Q-156):
+5. **A transferência internacional, três caminhos** (o Jean escolheu o (b), com o (a) pedido em paralelo, DEC-167):
    - **(a)** pedir à OpenAI um aditivo com as cláusulas-padrão da ANPD, sem alteração;
    - **(b)** o consentimento específico e em destaque do art. 33, VIII, numa tela própria, separada dos outros
      consentimentos (a [regulação](regulacao.md), seção 1, já propõe uma caixa por finalidade);
@@ -403,8 +403,8 @@ hash do id da pessoa que vai no `safety_identifier`.
   mensagem de origem, e a pessoa vê e apaga (como [ia.md](../fluxo/ia.md), seção 5, já diz). Um fato de memória nunca
   vira regra nem muda limite.
 - Limitar o tamanho da mensagem de entrada (por exemplo, 2.000 caracteres), como a OpenAI recomenda. Um limite de
-  chamadas por pessoa por dia (OWASP LLM06, consumo sem limite) muda o comportamento do app: é a Q-221, e só entra
-  depois de passar primeiro pelo fluxo, se o Jean aceitar.
+  chamadas por pessoa por dia (OWASP LLM06, consumo sem limite) muda o comportamento do app: a DEC-170 começa sem
+  limite no grupo convidado; se um dia entrar, passa primeiro pelo fluxo.
 
 ---
 
@@ -510,33 +510,23 @@ Os preços são os da seção 1 (oficiais, 06/12/2026). Cenário pedido, 30 dias
   custa 2,5 vezes na escrita; só vale se a pessoa conversa várias vezes ao longo do dia. Começar com o padrão (30
   minutos) e olhar o `cached_tokens` real antes de mudar.
 - Um limite diário de mensagens e de fotos do prato por pessoa protegeria contra o uso sem limite (OWASP LLM06),
-  mesmo com o custo baixo. É mudança de comportamento: fica como a Q-221 e, se o Jean aceitar, entra primeiro no fluxo
-  ([ia.md](../fluxo/ia.md) e a árvore), antes de qualquer workflow.
+  mesmo com o custo baixo. É mudança de comportamento: a DEC-170 começa sem limite, e um limite futuro entra primeiro
+  no fluxo ([ia.md](../fluxo/ia.md) e a árvore), antes de qualquer workflow.
 
 ---
 
 ## Questões abertas para o Jean
 
-1. **Os modelos (Q-217).** A DEC-016 fala no `gpt-5.6-luna` e no teste das 50 fotos entre ele e o `gpt-5.4-mini`, com o
-   `gpt-4o-mini` de reserva, que desliga em 14/01/2027. Sugestão: a conversa e as tarefas curtas no `gpt-6-luna` (metade
-   do preço do `gpt-5.6-luna`), com o `gpt-5.6-luna` de alternativo, comparados pelos cenários do workflow 78; e o
-   teste das 50 fotos entre o `gpt-6-luna` e o `gpt-6.1-terra`. Vira uma DEC nova, que muda a DEC-016.
-2. **Pedir a retenção zero (ZDR) ou o MAM à OpenAI (Q-218)** pelo formulário de vendas, antes do primeiro usuário de verdade.
-   Sugestão: pedir o ZDR (cobre também a regra da OpenAI para menores). Tarefa do Jean.
-3. **A transferência internacional** (Q-156): o DPA da OpenAI não tem as cláusulas-padrão da ANPD. Sugestão: o
-   consentimento específico e em destaque do art. 33, VIII, numa tela própria, já na entrega 1; e, em paralelo, pedir
-   à OpenAI o aditivo com as cláusulas da ANPD. A região da Europa (art. 33, I, pela adequação da UE) é a terceira
-   via, com 10% a mais e sujeita à aprovação da OpenAI. A tela própria de consentimento, se aceita, entra primeiro em
-   `docs/fluxo/`. Tarefa jurídica do Jean.
-4. **O consentimento do responsável** (DEC-035, Q-219) precisa dizer que o adolescente vai conversar com uma IA da OpenAI,
-   para cumprir a seção 3.3(c) do contrato da API. Sugestão: uma frase no passo do vínculo e na Política. Tarefa
-   jurídica do Jean.
-5. **O "Healthcare Addendum"** (Q-220; seção 5.4 do contrato, sobre "PHI", da lei americana): conferir se se aplica ao
-   Toada. Sugestão: na minha leitura, não, porque o Toada não é prestador de saúde nos EUA, mas é tarefa jurídica.
-6. **Um limite diário de mensagens e de fotos do prato por pessoa (Q-221).** Protege contra o uso sem limite (OWASP
-   LLM06) e contra um custo fora do previsto. Sugestão: começar sem limite no grupo convidado (o custo medido é baixo,
-   seção 6) e decidir o número pelo custo real da área do administrador; se o Jean aceitar o limite, ele entra
-   primeiro no fluxo ([ia.md](../fluxo/ia.md) e a árvore), com o texto que a pessoa vê ao chegar nele.
+As seis questões desta pesquisa foram respondidas pelo Jean em 06/12/2026, todas pela sugestão:
+
+1. ~~Os modelos (Q-217)~~ → o `gpt-6-luna` na conversa, com o `gpt-5.6-luna` de alternativo, e o teste das 50 fotos
+   entre o `gpt-6-luna` e o `gpt-6.1-terra` (DEC-165).
+2. ~~A retenção zero (Q-218)~~ → o Jean pede o ZDR antes do primeiro usuário de verdade (DEC-166).
+3. ~~A transferência internacional (Q-156)~~ → o consentimento do art. 33, VIII, numa tela própria, e o aditivo da
+   ANPD pedido em paralelo (DEC-167).
+4. ~~O consentimento do responsável (Q-219)~~ → a frase na confirmação do vínculo e na Política (DEC-168).
+5. ~~O "Healthcare Addendum" (Q-220)~~ → não se aplica (DEC-169).
+6. ~~O limite diário (Q-221)~~ → sem limite no grupo convidado (DEC-170).
 
 ## Fontes
 

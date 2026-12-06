@@ -32,6 +32,7 @@ novos e só aparecem em certos casos.
 | 1 (1) | O que é o Toada, em uma frase, e que leva uns 2 minutos. **Pelo e-mail de aceite** (DEC-150, [acesso.md](acesso.md)), a ação principal é "Começar". **Sem o link do aceite** (quem abre o app direto), a ação principal é "Pedir para entrar" (abre o pedido no site de apresentação, DEC-151), com "Já fui aceito" (segue como "Começar") e "Já tenho conta" | "Começar" | — | 1 |
 | 2 (2) | Data de nascimento. **Menos de 14 anos:** o Toada é a partir de 14, e o app não segue (não guarda nada). **De 14 a 17:** segue no modo adolescente (DEC-012; ver abaixo) | Escreve a data, "Continuar" | `data_nascimento`, `faixa_etaria` | 2 |
 | 3 (3) | O consentimento essencial, em poucas linhas: o Toada usa dados de saúde (corpo, comida, treino) para calcular metas e para a IA conversar; quem recebe os dados (o servidor do Toada e o provedor de IA, a OpenAI, fora do Brasil; DEC-016); a pessoa vê, corrige e apaga tudo; o texto completo a um toque. Uma caixa, **desmarcada**, para essa finalidade só | Marca a caixa, "Continuar" | `consentimentos` (saúde) | 2 |
+| 3b (novo, DEC-167) | **A IA fora do Brasil**, numa tela só para isso (LGPD, art. 33, VIII): a Dani é uma IA da OpenAI, nos Estados Unidos; o que vai para lá (as mensagens à Dani e os dados de saúde que ela usa para responder; nunca a foto do corpo, o nome, o e-mail nem a data de nascimento); o que fica fechado sem a autorização (a conversa, a foto do prato, a leitura de exames e de bioimpedância); que dá para autorizar ou retirar depois, em Você › Privacidade e dados. Uma caixa, **desmarcada**. No número do passo, conta junto com o passo 3 | Marca a caixa, "Continuar"; ou "Agora não" | `consentimentos` (IA fora do Brasil) | 2 (1 com "Agora não") |
 | 4 (4) | Como quer ser chamado. O nome fica aqui (DEC-061, Q-104): custa pouco e faz a Dani soar pessoal desde a proposta | Escreve, "Continuar" | `nome` | 2 |
 | 5 (5) | O que quer agora: ser mais saudável, perder gordura (só para 18 ou mais), ganhar massa, melhorar na corrida ou na bike, manter | Escolhe um | `objetivo` | 1 |
 | 6 (6) | O que faz ou quer fazer: musculação, corrida, caminhada, bike (mais de um) | Marca, "Continuar" | `modalidades` | 1 por modalidade marcada, +1 ("Continuar") |
@@ -57,7 +58,7 @@ A ordem, com os passos que só aparecem em certos casos:
 flowchart TD
     P1[1 Abertura] --> P2[2 Nascimento]
     P2 -->|menos de 14| FIM[O app não segue]
-    P2 --> P3[3 Consentimento] --> P4[4 Nome] --> P5[5 Objetivo] --> P6[6 Modalidades]
+    P2 --> P3[3 Consentimento] --> P3b[3b A IA fora do Brasil] --> P4[4 Nome] --> P5[5 Objetivo] --> P6[6 Modalidades]
     P6 --> P7[7 Experiência por modalidade e maior treino recente]
     P7 -->|marcou musculação| P8[8 Onde treina]
     P7 -->|sem musculação| P9
@@ -77,6 +78,11 @@ pronto, sem IA. Só depois do passo 16 as respostas vão para o servidor (de 14 
 confirmar); aí a IA ajusta a primeira semana ao que a pessoa disse, e o que mudar chega como `proposta`. Se a pessoa
 fechar o app antes do passo 16, nada foi enviado.
 
+**O passo 3b (DEC-167)** fica logo depois do 3 porque, depois do passo 16, a IA já ajusta a primeira semana: sem a
+autorização, esse ajuste não acontece e a semana fica no modelo pronto. "Agora não" segue o começo sem a Dani; metas,
+treino e registros funcionam igual. A caixa fica gravada no aparelho com as outras respostas e sobe com a conta (de 14
+a 17, quem autoriza é o responsável, na confirmação do vínculo, e a do adolescente não vale sozinha).
+
 **Os outros consentimentos são pedidos antes do uso**, cada um com a sua caixa desmarcada (ver a tabela "Antes do uso"):
 mandar fotos à IA, receber avisos, conectar um relógio. Recusar um deles não impede o resto do app.
 
@@ -89,6 +95,9 @@ mandar fotos à IA, receber avisos, conectar um relógio. Recusar um deles não 
 | **A Ana** (32 anos, perder gordura, musculação e corrida; [jornadas.md](jornadas.md)) | 23 | **27** | +1 a segunda modalidade na experiência, +1 a maior corrida recente, +1 onde treina, +1 antes do déficit ("Nenhuma destas") |
 | **14 a 17**, só musculação | 24 | **25** | +1 onde treina (o passo 13 não existe nessa faixa) |
 | **14 a 17**, o Lucas (15, ganhar massa, musculação e corrida) | 25 | **28** | +1 a segunda modalidade, +1 a maior corrida recente, +1 onde treina |
+
+**O passo 3b (DEC-167, 06/12/2026)** soma 2 toques a todo caminho (1 com "Agora não"): o caminho mais curto fica com
+**25**, a Ana com **29**, o 14 a 17 só musculação com **27** e o Lucas com **30**.
 
 **Correção de conta (20/11/2026, etapa 3):** marcar duas modalidades no passo 6 custa 2 toques, mais o "Continuar".
 A conta antiga da Ana e do Lucas contava o passo 6 como 2 toques; tocando no protótipo, são 3. Por isso a Ana fica com
@@ -171,6 +180,8 @@ primeiro déficit.
 O começo é o mesmo, com estas diferenças:
 
 - **Passo 3:** o texto do consentimento é escrito para a idade e diz que um responsável vai ser avisado.
+- **Passo 3b:** o mesmo, com o texto da idade, e dizendo que quem autoriza é o responsável (DEC-167). O adolescente
+  marca ou não; a Dani só abre quando o responsável autorizar a IA fora do Brasil na confirmação do vínculo.
 - **Passo 5:** não há "perder gordura". Os outros objetivos ficam.
 - **Passo 7:** igual, com o maior treino recente para corrida e bike. Na corrida, o longão sobe no máximo 5% por vez
   (DEC-059).

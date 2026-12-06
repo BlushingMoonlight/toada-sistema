@@ -10,6 +10,12 @@ de "Dani" no INPI (classes 9, 41 e 44) é tarefa jurídica do Jean.
 O Toada vai ter profissionais por trás, mas o desenho não depende deles (DEC-011): a IA faz tudo, **dentro** dos limites
 e das mensagens de segurança, que são regra e texto fixos conferidos pelo servidor (seção 7 e [motor.md](motor.md)).
 
+**Só com a IA fora do Brasil autorizada (DEC-167).** A Dani é uma IA da OpenAI, nos Estados Unidos. Nada vai a ela sem
+o consentimento próprio da transferência (passo 3b do [começo](entrada.md); de 14 a 17, o do responsável, na
+confirmação do vínculo). Sem ele, a conversa, a foto do prato, a leitura de exames e de bioimpedância e o ajuste da
+primeira semana ficam fechados, e o resto do app funciona. Os modelos estão na DEC-165; não há limite diário de
+mensagens nem de fotos no grupo convidado (DEC-170).
+
 **A Dani consulta a base (DEC-053).** O que ela explica sobre comida e treino vem dos **protocolos aprovados** da
 pasta `conhecimento/`, assinados por CRN e CREF (DEC-051). Ela não tem opinião própria fora deles: busca, explica,
 cita e adapta dentro. Os limites fixos e as mensagens fixas continuam por cima.

@@ -301,8 +301,8 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
 - Criptografia no caminho (HTTPS) e no disco. As execuções do n8n não guardam o conteúdo das chamadas com sucesso.
 - Registro de acesso aos dados sensíveis.
 - **Exames e bioimpedância (DEC-065, DEC-066):** o arquivo do laudo e a foto do relatório são apagados logo depois da
-  confirmação; do PDF, só as linhas de resultado vão à IA; da foto, só a tabela; pedir à OpenAI a retenção zero. O
-  instrumento da transferência internacional é tarefa jurídica do Jean (Q-156).
+  confirmação; do PDF, só as linhas de resultado vão à IA; da foto, só a tabela; pedir à OpenAI a retenção zero (DEC-166). A
+  transferência internacional vale pelo consentimento do art. 33, VIII, numa tela própria (DEC-167).
 - **Foto do corpo** nunca vai à IA (DEC-066).
 - **Relógios (DEC-082, DEC-085, DEC-086):** os tokens ficam cifrados numa tabela separada, nunca em log, tela ou IA;
   o webhook da Polar só vale com a assinatura certa; a rota e o traçado do ECG nunca vão à IA; todo dado guarda a

@@ -644,8 +644,12 @@ O responsável entra pelo convite (código no e-mail) e vê só o que é dele.
   mesma de 14 a 17 anos (DEC-035).
 - **O que não mostra** (proposta; o alcance é tarefa do advogado, DEC-031): a conversa, os registros de comida e de peso e a memória, a não ser o que o
   adolescente compartilhar.
-- **Toques:** confirmar o vínculo, 4 (abrir o convite, digitar o código, marcar a autorização, confirmar; DEC-091);
-  qualquer tela, até 2.
+- **A confirmação do vínculo (R1)** tem duas autorizações separadas, cada uma com a sua caixa desmarcada: a dos dados
+  de saúde, obrigatória para confirmar (DEC-091), e a da IA fora do Brasil (DEC-167, DEC-168), que diz que a Dani é uma
+  IA da OpenAI, nos Estados Unidos, e o que vai para lá. Sem a segunda, o vínculo é confirmado e a Dani fica fechada
+  para o adolescente; o responsável dá depois em Permissões e limites (R3), e retira ali.
+- **Toques:** confirmar o vínculo, 4 (abrir o convite, digitar o código, marcar a autorização, confirmar; DEC-091),
+  5 com a IA fora do Brasil (DEC-167); qualquer tela, até 2.
 
 #### Permissões e limites (R3) — 2 toques da área do responsável (DEC-139, DEC-140)
 

@@ -3,7 +3,67 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-165**.
+Próximo número livre: **DEC-171**.
+
+## DEC-170 — Sem limite diário de mensagens e de fotos no grupo convidado
+
+06/12/2026. Responde a Q-221 ([ia-servidor.md](pesquisa/ia-servidor.md), seção 6). O Toada começa **sem limite
+diário** de mensagens à Dani e de fotos do prato por pessoa, no grupo convidado. O número é decidido depois, pelo custo
+real que a área do administrador mostra. Se um limite vier, ele entra primeiro no fluxo ([ia.md](fluxo/ia.md) e a
+árvore), com o texto que a pessoa vê ao chegar nele, numa DEC nova. Decisão do Jean.
+
+## DEC-169 — O "Healthcare Addendum" da OpenAI não se aplica ao Toada
+
+06/12/2026. Responde a Q-220. O aditivo da seção 5.4 do contrato da OpenAI trata de "PHI", um conceito da lei americana
+(HIPAA) para prestadores de saúde nos Estados Unidos. O Toada não é prestador de saúde nos EUA, e por isso o aditivo
+não é pedido. Os dados de saúde seguem as regras da LGPD (DEC-065, DEC-167). Decisão do Jean (tarefa jurídica).
+
+## DEC-168 — O responsável autoriza sabendo que a Dani é uma IA da OpenAI
+
+06/12/2026. Responde a Q-219. A seção 3.3(c) do contrato da API da OpenAI pede o consentimento do responsável quando
+quem conversa com a IA é menor de idade. A confirmação do vínculo (R1) diz que a Dani é **uma IA da OpenAI, fora do
+Brasil**, e a Política de Privacidade traz a mesma frase. Como o texto da autorização mudou, a versão gravada passa a
+`responsavel-v2-rascunho`. Decisão do Jean.
+
+## DEC-167 — A transferência à OpenAI pelo consentimento do art. 33, VIII, numa tela própria
+
+06/12/2026. Responde a Q-156 ([ia-servidor.md](pesquisa/ia-servidor.md), seção 2). O DPA da OpenAI não traz as
+cláusulas-padrão da ANPD. O Toada usa o **consentimento específico e em destaque** da LGPD (art. 33, VIII), separado
+dos outros:
+
+- **A tela:** o passo 3b do começo ([entrada.md](fluxo/entrada.md)), logo depois do consentimento de saúde. Diz o que
+  vai à OpenAI (as mensagens à Dani e os dados de saúde que ela usa para responder), que a OpenAI fica nos Estados
+  Unidos e o que muda sem a autorização. Tem a sua caixa, desmarcada, e "Agora não".
+- **Sem a autorização, o Toada segue sem a Dani:** metas, treino e registros funcionam (são calculados no aparelho e no
+  servidor do Toada); a conversa, a foto do prato, a leitura de exames e de bioimpedância e o que passa pela IA ficam
+  fechados. A pessoa dá depois em Você › Privacidade e dados, e retira ali mesmo.
+- **De 14 a 17:** quem autoriza é o responsável, na confirmação do vínculo (R1), numa caixa própria, separada da
+  autorização dos dados de saúde (DEC-168). O adolescente vê o passo 3b com o texto da idade.
+- **Nada vai à OpenAI sem ela.** A tela entra no código antes do primeiro PR que manda algo à OpenAI (o PR 19).
+- **Em paralelo, o aditivo:** o Jean pede à OpenAI o aditivo com as cláusulas-padrão da ANPD, sem alteração. Se ele
+  vier, a base pode passar a ser as cláusulas (art. 33, II, b), numa DEC nova. A região da Europa (art. 33, I) fica
+  como a terceira via, não adotada agora.
+
+Decisão do Jean.
+
+## DEC-166 — Pedir à OpenAI a retenção zero antes do primeiro usuário de verdade
+
+06/12/2026. Responde a Q-218. O Jean pede à OpenAI a **retenção zero (ZDR)**, pelo formulário de vendas, antes do
+primeiro usuário de verdade. O ZDR cobre também a regra da OpenAI para menores. Sem garantia de aprovação para uma
+conta pequena: se a OpenAI recusar, o pedido seguinte é o monitoramento de abuso reduzido (MAM). O Toada já não usa o
+Batch para dado de saúde ([ia-servidor.md](pesquisa/ia-servidor.md), seção 2). Tarefa do Jean.
+
+## DEC-165 — Os modelos da OpenAI: o `gpt-6-luna` na conversa, comparado pelos cenários
+
+06/12/2026. Responde a Q-217 ([ia-servidor.md](pesquisa/ia-servidor.md), seção 1). Completa a DEC-016.
+
+- **A conversa e as tarefas curtas:** o `gpt-6-luna` (metade do preço do `gpt-5.6-luna`), com o `gpt-5.6-luna` de
+  alternativo, comparados pelos cenários do workflow 78 antes da troca.
+- **O teste das 50 fotos de comida brasileira:** entre o `gpt-6-luna` e o `gpt-6.1-terra`. O `gpt-4o-mini` sai da
+  conta, porque desliga em 14/01/2027.
+- **O nome do modelo fica no banco**, não no workflow: trocar de modelo é mudar um valor, sem republicar.
+
+Decisão do Jean.
 
 ## DEC-164 — Enquanto o Hoje não existe, o Início é "Sua conta foi criada"
 
@@ -41,15 +101,9 @@ criar a conta, o app mandava para `app/hoje.html`, que não existe (404 no Pages
   A publicação passa a comparar também o id.
 - **Depois do Merge e da publicação**, na tela do n8n, o "Mandar o e-mail" do 16 (e os outros nós do Resend) aparece
   com "Resend (Toada)", e um pedido de teste pelo site manda o e-mail.
-- **O "Token do deploy (GitHub)" é trocado** pelo Jean depois disso:
-  1. Gerar um valor novo, longo e aleatório (o gerador de senhas do iPad ou do Bitwarden, com 40 caracteres ou mais) e
-     guardar só lá.
-  2. No n8n do Toada, em Credentials › "Token do deploy (GitHub)", trocar o **Value** pelo novo. O **Name** continua
-     `X-Deploy-Token`. Salvar.
-  3. Logo em seguida, no GitHub, em `toada-sistema` › Settings › Secrets and variables › Actions › `DEPLOY_TOKEN` ›
-     Update, colar o mesmo valor. Entre o passo 2 e o 3, a publicação falha.
-  4. Em Actions › "Publicar no banco e no n8n" › Run workflow, na `main`: a Action fica verde.
-  5. Apagar o valor antigo do Bitwarden.
+- **O "Token do deploy (GitHub)" não é trocado:** o Jean aceitou o risco em 06/12/2026. O token foi só para
+  `api.resend.com`, por HTTPS; o Resend o recusou; e, sozinho, ele não abre nada, porque o 00, o 04 e o 78 também
+  exigem a prova do GitHub (OIDC) da Action na `main`. Se um dia ele aparecer em outro lugar, é trocado.
 
 
 ## DEC-162 — Todo e-mail que não sai aparece na área do administrador
@@ -2391,9 +2445,11 @@ social de mesmo nome que existia na época (`docs/pesquisa/nome-app.md`, anexo).
 
 ## DEC-016 — IA pela OpenAI, como na RXSync
 
+Completada pela DEC-165 (os modelos) e pela DEC-167 (a transferência internacional).
+
 19/11/2026. Responde a Q-055. A IA do Toada (conversa, foto do prato, resumo da semana e avisos) usa a **OpenAI**,
 como a RXSync. A escolha de modelo, a conta de custo e o teste com 50 fotos de comida brasileira entre dois modelos dela
-estão em `docs/pesquisa/tecnico.md` (seções 6 e 8). A OpenAI fica fora do Brasil: é transferência internacional, e
+estão em `docs/pesquisa/tecnico.md` (seções 6 e 8); os modelos de agora estão na DEC-165. A OpenAI fica fora do Brasil: é transferência internacional, e
 falta conferir com ela as cláusulas-padrão da ANPD (tarefa do advogado, DEC-031). Substitui a recomendação anterior da
 pesquisa (Claude). Decisão do Jean.
 
