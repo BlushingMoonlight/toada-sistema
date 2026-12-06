@@ -250,7 +250,7 @@ são a base técnica de `conhecimento/` (DEC-051), publicada pelo workflow 04.
 
 | Nome | O que é | Unidade | Obr. | Quando | Origem | Usa | Muda | Sens. |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `uso_ia` | Cada chamada à IA: a pessoa, a função (conversa, foto, resumo, aviso), o modelo, os tokens (entrada, em cache, saída) e o custo. Nunca o texto | registro | — | Nunca | Sistema | Administrador | S | N |
+| `uso_ia` | Cada chamada à IA: a pessoa, a função (conversa, foto, resumo, aviso), o modelo, os tokens (entrada, em cache, saída) e o custo (calculado pelo 77 com o preço do dia). Nunca o texto. Fica 13 meses (DEC-157) | registro | — | Nunca | Sistema | Administrador | S | N |
 | `preco_ia` | O preço por milhão de tokens de cada modelo, mudado pelo Jean quando a OpenAI muda | registro | — | Nunca | Administrador | Sistema | S | — |
 | `falha` | Cada falha de workflow: o número do workflow, o tipo do erro, quando, quantas vezes, se foi resolvida (DEC-018). Nunca o conteúdo | registro | — | Nunca | Sistema | Administrador | S | — |
 | `texto_fixo` | As mensagens de segurança e a lista de palavras de risco, com cada versão (rascunho, publicada, data) | registro | — | Nunca | Administrador | Personal, Motor | S | — |

@@ -1,0 +1,85 @@
+{
+  "name": "77 - Admin - Custo de IA",
+  "active": true,
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Admin - Custo de IA\n\nTodo dia às 4h10 (Brasília), chama **toada.calcular_custo_ia()** (sql/016, DEC-157): o custo de cada chamada à IA ainda sem custo, com o preço do modelo naquele dia (`precos_ia`, que o Jean muda em Custo de IA), apaga o uso de mais de 13 meses e marca a rodada (o Hoje do administrador destaca se passar de 26 horas). As chamadas são anotadas por quem chama a IA (**toada.anotar_uso_ia**, a partir do grupo 4): só a função, o modelo e os tokens, nunca o texto. Nenhuma execução fica guardada; a falha vai para o 01.",
+        "height": 260,
+        "width": 560
+      },
+      "id": "6eedf808-379a-4a41-9a55-49775ada8a59",
+      "name": "Leia-me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -300
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 4,
+              "triggerAtMinute": 10
+            }
+          ]
+        }
+      },
+      "id": "dc35101a-4b17-4067-804d-883051d80575",
+      "name": "Todo dia de madrugada",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O custo das chamadas do dia, com o preço de cada modelo; o uso de mais de 13 meses sai.\nSELECT toada.calcular_custo_ia() AS resultado;",
+        "options": {}
+      },
+      "id": "93e7f488-594f-4ccb-8925-4222edb268b5",
+      "name": "Calcular o custo",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        220,
+        0
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Todo dia de madrugada": {
+      "main": [
+        [
+          {
+            "node": "Calcular o custo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false,
+    "timezone": "America/Sao_Paulo",
+    "availableInMCP": false,
+    "errorWorkflow": "nome:01 - Sistema - Falhas"
+  }
+}

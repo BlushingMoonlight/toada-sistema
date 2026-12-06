@@ -3,7 +3,36 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-157**.
+Próximo número livre: **DEC-158**.
+
+## DEC-157 — O servidor do resto da área do administrador
+
+06/12/2026. O resto do workflow 76 e o 77 (PR 15 da entrega 1, `sql/016_admin_telas`), pelo desenho de
+[administrador.md](fluxo/administrador.md). O que o desenho não dizia e ficou decidido aqui:
+
+- **Duas portas só:** `toada.admin_tela` e `toada.admin_acao`, sempre depois da `admin_porteiro` na mesma chamada ao
+  banco. Nenhuma tela devolve saúde, conversa ou alerta de uma pessoa; o único dado de saúde que passa é o arquivo de
+  "Mandar os dados", que vai só ao e-mail da própria pessoa.
+- **A pausa (DEC-090):** só a conta ativa pausa (a de 14 a 17 que espera o responsável segue o relógio dos 90 dias,
+  DEC-143). Reativar devolve "ativa"; de 14 a 17 sem vínculo confirmado, volta a esperar o responsável, nunca fica
+  ativa sem ele. O estado `pausada` chega aos workflows pelo porteiro; os de registrar, conversar e avisar (grupos 4
+  e 5) param com ele. Até lá, a pausa não trava nada no app, e o e-mail da pausa só promete o que já vale: nada foi
+  apagado, e ver, baixar os dados e excluir a conta continuam. A conta pausada pode ser excluída pela pessoa, pelo
+  responsável e pelo administrador (o "Desfazer" a devolve pausada). De 14 a 17, o vínculo que acaba durante a pausa
+  termina a pausa: a conta passa a esperar um responsável e os 90 dias começam na hora (DEC-140), para a pausa nunca
+  segurar os dados de um menor sem responsável.
+- **A exclusão pelo administrador** é a mesma do workflow 14: o e-mail com o "Desfazer" sai antes de encerrar as
+  sessões; se o e-mail não sai, o pedido é desfeito (DEC-135).
+- **O e-mail que não sai:** o aceite volta à lista; a exclusão é desfeita; a pausa, a reativação e os dados ficam
+  feitos, e o registro diz que o aviso não saiu (o Jean manda de novo pela ficha).
+- **O custo de IA:** cada chamada anota só a função, o modelo e os tokens (entrada, em cache e saída), nunca o texto
+  (`uso_ia`, 13 meses); o 77 calcula o custo todo dia às 4h10 com o preço do modelo daquele dia (`precos_ia`, o Jean
+  muda, nível 2). O real usa uma cotação do dólar que o Jean também muda (nível 2); sem ela, só em dólar.
+- **Os textos fixos:** um rascunho por texto e faixa (o novo troca o anterior); publicar é nível 3, digitando o nome
+  do texto (DEC-089); a versão em uso é a maior publicada.
+- **O que ainda não tem dado:** Segurança das pessoas (os alertas entram com o workflow 21, grupo 4) e Relógios
+  (entrega 3) mostram que ainda não há; a ficha mostra as pesagens e as mensagens com a IA, e as outras contagens
+  entram com as tabelas delas. O Hoje mostra as rotinas que já marcam a rodada (hoje, o 02 e o 77).
 
 ## DEC-156 — O resumo do e-mail do pedido de acesso com chave secreta (HMAC)
 
