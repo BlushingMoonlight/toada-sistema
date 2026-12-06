@@ -150,7 +150,8 @@ flowchart TD
   - **pausar (DEC-090, sem a cobrança, DEC-150):** a conta fica só para ver: ver tudo, baixar os dados e excluir a
     conta continuam; registrar, conversar e os avisos param. A pessoa recebe um e-mail que diz o que mudou;
     "Reativar o acesso" devolve a conta ao estado de antes. A pausa não apaga nada. Só a conta ativa pausa; de 14 a 17
-    sem vínculo confirmado, reativar volta a esperar o responsável (DEC-157).
+    sem vínculo confirmado, reativar volta a esperar o responsável (DEC-157). De 14 a 17, cada responsável com o
+    vínculo confirmado também recebe o aviso da pausa e da volta, sem o motivo (DEC-160).
 - A ficha **não** mostra nada de saúde, nem a conversa, nem os alertas de segurança da pessoa.
 
 ### Pedidos de acesso (AQ) — 1 toque
@@ -326,8 +327,7 @@ Detalhe em [arquitetura.md](arquitetura.md) (faixa 70–79, DEC-030):
 Quem revisa os textos fixos de segurança antes de "Publicar" é a tarefa Q-016, tarefa jurídica do Jean (DEC-031,
 DEC-036); os textos novos de exame e de micronutrientes passam também pelo CRN ou pelo médico (DEC-058).
 
-- Q-215 Pausa e reativação de 14 a 17: o responsável confirmado também recebe o e-mail? Sugestão: sim, o mesmo aviso,
-  sem o motivo da pausa.
+- ~~Q-215 Pausa e reativação de 14 a 17~~ → o responsável confirmado recebe o mesmo aviso, sem o motivo (DEC-160).
 - ~~Q-207 a Q-209 O pedido de acesso~~ → a confirmação, a recusa, os prazos e a idade (DEC-153).
 - ~~Q-205 O primeiro acesso~~ → pelo link "Primeiro acesso ou esqueci a senha" (DEC-148).
 - ~~Q-206 Um teto do dia na senha nova~~ → 20 códigos errados em 24 horas fecham até o dia seguinte (DEC-149).

@@ -80,8 +80,9 @@ O n8n entra pela rede interna do Docker: o nome interno do serviço do Postgres,
 | [015_acesso_chave.sql](015_acesso_chave.sql) | A chave secreta do resumo do e-mail do pedido de acesso (`chave_acesso`, criada dentro do banco e que nunca sai dele) e a `acesso_resumo` com HMAC-SHA-256; troca uma vez os resumos antigos, sem apagar nada (DEC-156) |
 | [016_admin_telas.sql](016_admin_telas.sql) | O resto da área do administrador (DEC-157): o estado `pausada` da conta, as tabelas `admin_chaves`, `uso_ia`, `precos_ia` e `dolar`, as duas portas do workflow 76 (`admin_tela` e `admin_acao`: o Hoje, Pessoas e a ficha, Custo de IA, Falhas, Segurança, Textos fixos e Sistema), a `anotar_uso_ia` (para os workflows que chamam a IA) e a `calcular_custo_ia` do workflow 77 |
 | [017_amostras.sql](017_amostras.sql) | As Amostras dos protocolos (DEC-158): a tabela `amostras_plano` (os cenários de personas inventadas, os últimos 30 Merges), a `gravar_amostras` do workflow 78 e a `admin_protocolos` (as telas Protocolos e Protocolo) |
+| [018_responsavel_aviso.sql](018_responsavel_aviso.sql) | O aviso ao responsável (DEC-160): a `admin_aviso_responsavel`, que dá ao workflow 76 os e-mails dos responsáveis com o vínculo confirmado de quem tem de 14 a 17, para o aviso da pausa e da volta, sem o motivo |
 
 O rascunho das outras tabelas está em `docs/fluxo/arquitetura.md`. A ordem dos próximos está no `docs/fase3/plano.md`
-("A entrega 1 em PRs", DEC-123): depois do `017_amostras` (o 78, os protocolos), o grupo 4, com o próximo número livre. A `004_conta.sql` trocou a
+("A entrega 1 em PRs", DEC-123): depois do `018_responsavel_aviso` (o aviso ao responsável, DEC-160), o grupo 4, com o próximo número livre. A `004_conta.sql` trocou a
 `toada.porteiro` pela que confere a sessão e acrescentou à `toada.limpeza_diaria` os códigos, as sessões e as contas
 excluídas; cada grupo seguinte acrescenta a sua regra com um `CREATE OR REPLACE` que mantém as anteriores.

@@ -70,7 +70,7 @@ o Toada não é, de 14 a 17 anos, os dados, por que só por convite, as pergunta
 | 9 | Por que só por convite | O Toada está começando e cresce aos poucos, para acompanhar bem cada pessoa. Gratuito | — |
 | 10 | Perguntas frequentes | As 10 da pesquisa, cada resposta já na primeira frase; abrir uma não leva a outra página | Abrir a pergunta (1 toque cada) |
 | 11 | Chamada final | "Pedir para entrar" e o que acontece depois do pedido | **"Pedir para entrar"** (a mesma ação do topo) |
-| 12 | Rodapé | Guias, Política de Privacidade, o contato de privacidade e a frase de que o Toada não substitui profissionais | — |
+| 12 | Rodapé | Guias, Política de Privacidade, o contato de privacidade (`privacidade@duartecavalheiro.com`, DEC-159) e a frase de que o Toada não substitui profissionais | — |
 
 As telas do app mostradas no site usam os dados inventados de sempre (a Ana), sem foto de corpo, sem "antes e depois" e
 sem número de quilos (DEC-011, [regulacao.md](../pesquisa/regulacao.md)).
@@ -132,7 +132,8 @@ No `toada`, em `prototipo/site/` (com `noindex`), com as capturas em [telas.md](
    JSON-LD), com o pedido ligado ao workflow 16 (PR 14 da entrega 1).
 3. Os guias, um PR por guia; os guias 5, 6 e 9 depois da leitura jurídica do Jean (DEC-036).
 4. A Política de Privacidade com o pedido de acesso e o tempo de uso ([politica.md](../juridico/politica.md)),
-   lida e aprovada pelo Jean antes de o site ir ao ar (DEC-152).
+   aprovada pelo Jean em 06/12/2026, com a base legal do tempo de uso e o contato de privacidade ajustados (DEC-152,
+   DEC-159).
 
 ## Questões abertas para o Jean
 

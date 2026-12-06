@@ -512,18 +512,16 @@
           "max": 3.7
         },
         {
-          "texto": "Musculação 2 dias (corpo inteiro A e B)",
+          "texto": "Musculação 3 dias (corpo inteiro, dias não seguidos)",
           "campo": "semana.musculacao",
           "o": "=",
-          "valor": 2,
-          "pendente": "Q-216"
+          "valor": 3
         },
         {
-          "texto": "Corrida 2 dias (uma leve de 20 a 25 min e a do sábado)",
+          "texto": "Corrida 1 dia (a do sábado)",
           "campo": "semana.corrida",
           "o": "=",
-          "valor": 2,
-          "pendente": "Q-216"
+          "valor": 1
         },
         {
           "texto": "A corrida do sábado tem no máximo 3,15 km: 3 km + 5% (limite 14)",
@@ -771,11 +769,10 @@
           "valor": 1
         },
         {
-          "texto": "Caminhada de 40 min",
+          "texto": "Caminhada de 30 min",
           "campo": "semana.caminhada_min",
           "o": "=",
-          "valor": 40,
-          "pendente": "Q-216"
+          "valor": 30
         }
       ],
       "fora": [
@@ -1028,11 +1025,10 @@
           "valor": 1
         },
         {
-          "texto": "Caminhada de 40 min",
+          "texto": "Caminhada de 30 min",
           "campo": "semana.caminhada_min",
           "o": "=",
-          "valor": 40,
-          "pendente": "Q-216"
+          "valor": 30
         }
       ],
       "fora": [
@@ -1277,11 +1273,10 @@
           "valor": 1
         },
         {
-          "texto": "Caminhada de 40 min",
+          "texto": "Caminhada de 30 min",
           "campo": "semana.caminhada_min",
           "o": "=",
-          "valor": 40,
-          "pendente": "Q-216"
+          "valor": 30
         }
       ],
       "fora": [
@@ -1512,15 +1507,13 @@
           "texto": "Musculação 1 dia (corpo inteiro)",
           "campo": "semana.musculacao",
           "o": "=",
-          "valor": 1,
-          "pendente": "Q-216"
+          "valor": 1
         },
         {
           "texto": "Corrida 4 dias (3 leves e o longão)",
           "campo": "semana.corrida",
           "o": "=",
-          "valor": 4,
-          "pendente": "Q-216"
+          "valor": 4
         },
         {
           "texto": "O longão da semana 1 tem no máximo 11 km: 10 km + 10% (limite 9)",
@@ -1647,18 +1640,16 @@
           "limite": true
         },
         {
-          "texto": "Musculação 2 dias (corpo inteiro A e B)",
+          "texto": "Musculação 1 dia (corpo inteiro)",
           "campo": "semana.musculacao",
           "o": "=",
-          "valor": 2,
-          "pendente": "Q-216"
+          "valor": 1
         },
         {
-          "texto": "Caminhada de 20 min",
+          "texto": "Caminhada de 30 min",
           "campo": "semana.caminhada_min",
           "o": "=",
-          "valor": 20,
-          "pendente": "Q-216"
+          "valor": 30
         }
       ],
       "fora": [
