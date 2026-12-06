@@ -3,7 +3,25 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-164**.
+Próximo número livre: **DEC-165**.
+
+## DEC-164 — Enquanto o Hoje não existe, o Início é "Sua conta foi criada"
+
+06/12/2026. Defeito achado pelo Jean no teste de ponta a ponta: o pedido de acesso funcionou inteiro, mas, depois de
+criar a conta, o app mandava para `app/hoje.html`, que não existe (404 no Pages). O Hoje real entra no PR 20.
+
+- **O destino depois de entrar** (e de todo redirecionamento do `app/` que ia ao Hoje: o passo 16 e o passo 17) é a
+  tela "Sua conta foi criada" (`app/pronta.html`), uma tela real e honesta: a conta existe; o Hoje, com o treino, a
+  comida e a água, ainda está sendo feito e, quando ficar pronto, o app abre direto nele; de 14 a 17, enquanto o
+  responsável não confirma, diz que falta ele; e o que já dá para fazer: Você (privacidade, dados, sair). Uma ação
+  principal, "Abrir Você". Sem sessão, volta ao e-mail com "Sessão acabou", como as outras telas.
+- **Um lugar só:** o app guarda o Início numa constante (`T.INICIO` do `app.js`). O PR 20 troca a constante pelo Hoje
+  e tira a tela, no mesmo PR; não é uma funcionalidade nova, e por isso não entra em `fluxo/funcionalidades.md`.
+- **O teste:** o `verificar_design.mjs` do `toada` (regra 13, na parte estática, em todo PR) falha se um `href`, um
+  `src`, o manifesto ou um caminho escrito num script do `app/`, do protótipo ou do site levar a um arquivo que o Pages
+  não publica, ou a um caminho a partir da raiz do domínio; confere também os caminhos montados (`RAIZ + 'x.html'` a partir da
+  pasta do script, `'comeco/' + (x || 'y.html')` como `comeco/y.html`). Ele achou também o compositor da página de componentes,
+  que levava a `conversa.html` na pasta errada.
 
 ## DEC-163 — Toda credencial pelo nome e pelo id, e só no serviço dela
 
