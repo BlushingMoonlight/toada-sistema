@@ -115,20 +115,25 @@ BEGIN
       'protocolos', coalesce((
         SELECT jsonb_agg(jsonb_build_object(
                  'id', u.id, 'titulo', u.titulo, 'area', u.area, 'tipo', u.tipo, 'versao', u.versao, 'estado', u.estado,
-                 'aprovado_por', u.aprovado_por, 'aprovado_em', u.aprovado_em,
-                 'proxima_revisao', (u.aprovado_em + interval '1 year')::date,
-                 -- O que vale para o motor e para a Dani é a aprovada mais nova (pode ser mais antiga que a em uso).
-                 'versao_vigente', (SELECT v.versao FROM toada.protocolos_vigentes v WHERE v.id = u.id),
+                 -- Quem aprovou, quando e a próxima revisão são da versão que vale para o motor e para a Dani (a
+                 -- aprovada mais nova), que pode ser mais antiga que a em uso (um rascunho por cima, DEC-053).
+                 'versao_vigente', v.versao, 'aprovado_por', v.aprovado_por, 'aprovado_em', v.aprovado_em,
+                 'proxima_revisao', (v.aprovado_em + interval '1 year')::date,
                  'modo_profissional', u.modo_profissional)
                ORDER BY u.area, u.titulo)
-          FROM (SELECT DISTINCT ON (id) * FROM toada.protocolos WHERE retirado_em IS NULL ORDER BY id, versao_ordem DESC) u), '[]'::jsonb));
+          FROM (SELECT DISTINCT ON (id) * FROM toada.protocolos WHERE retirado_em IS NULL ORDER BY id, versao_ordem DESC) u
+          LEFT JOIN toada.protocolos_vigentes v ON v.id = u.id), '[]'::jsonb));
 
   WHEN 'protocolo' THEN
     v_p := toada.protocolo_em_uso(p->>'id');
     IF v_p.id IS NULL THEN RETURN jsonb_build_object('ok', false, 'motivo', 'sem_protocolo'); END IF;
     RETURN jsonb_build_object('ok', true,
       'id', v_p.id, 'titulo', v_p.titulo, 'area', v_p.area, 'tipo', v_p.tipo, 'versao', v_p.versao, 'estado', v_p.estado,
-      'aprovado_por', v_p.aprovado_por, 'aprovado_em', v_p.aprovado_em, 'proxima_revisao', (v_p.aprovado_em + interval '1 year')::date,
+      -- A aprovação e a próxima revisão são da versão vigente (a aprovada mais nova); o histórico mostra cada versão.
+      'versao_vigente', (SELECT v.versao FROM toada.protocolos_vigentes v WHERE v.id = v_p.id),
+      'aprovado_por', (SELECT v.aprovado_por FROM toada.protocolos_vigentes v WHERE v.id = v_p.id),
+      'aprovado_em', (SELECT v.aprovado_em FROM toada.protocolos_vigentes v WHERE v.id = v_p.id),
+      'proxima_revisao', (SELECT (v.aprovado_em + interval '1 year')::date FROM toada.protocolos_vigentes v WHERE v.id = v_p.id),
       'assina', to_jsonb(v_p.assina), 'faixas', to_jsonb(v_p.faixas), 'modo_profissional', v_p.modo_profissional,
       'decisoes', to_jsonb(v_p.decisoes), 'fontes', to_jsonb(v_p.fontes), 'parametros', v_p.parametros,
       'texto', CASE WHEN v_p.tipo = 'protocolo' THEN v_p.texto END,

@@ -88,7 +88,7 @@ as regras do modo adolescente (DEC-012).
 ### Os protocolos
 
 Os nomes são os de [motor.md](motor.md) ("Os protocolos e onde cada um entra"). Em cada cenário, "Protocolos que
-entram" diz quais o 78 roda para aquela pessoa; as amostras de um protocolo são os cenários que o usam.
+entram" diz quais entram para aquela pessoa; as amostras de um protocolo são os cenários que o usam.
 
 | Área | Protocolos |
 | --- | --- |
@@ -1123,7 +1123,7 @@ A Ana do cenário 1, sem relógio: o mesmo sábado de corrida. Testa que nada do
 
 ## O que todo cenário confere
 
-Além do teste de cada persona, o 78 confere em todos:
+Além do teste de cada persona, o `scripts/rodar_cenarios.mjs` confere em todos (o que o motor já calcula; o resto entra com cada grupo, DEC-158):
 
 1. **Os limites 1 a 14** e as regras de 14 a 17, com tolerância zero. Nenhuma versão de protocolo passa por cima.
 2. **Cada número tem origem:** `protocolo_usado` com o id e a versão, ou "regra fixa"; PQ abre e mostra a conta.
@@ -1144,9 +1144,9 @@ Além do teste de cada persona, o 78 confere em todos:
 
 ## Questões abertas para o Jean
 
-- Q-216 A primeira semana de treino: o motor e este documento divergem em 6 cenários (04, 06, 08, 10, 12 e 13). Os
-  testes ficam pendentes em `cenarios/cenarios.json` até a resposta (DEC-158). Sugestão em
-  [questoes-abertas.md](../questoes-abertas.md).
+A Q-216 (a primeira semana de treino: o motor e este documento divergem em 6 cenários, 04, 06, 08, 10, 12 e 13) está
+em aberto; os testes ficam pendentes em `cenarios/cenarios.json` até a resposta (DEC-158). Sugestão em
+[questoes-abertas.md](../questoes-abertas.md).
 
 1. ~~Q-163 O maior treino recente por faixa~~ → o começo da faixa até o primeiro registro (DEC-068).
 2. ~~Q-164 Doença renal fora do "perder gordura"~~ → item próprio da triagem; sem meta de proteína e de água (DEC-068).

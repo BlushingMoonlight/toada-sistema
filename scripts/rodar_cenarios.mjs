@@ -13,8 +13,8 @@
 //                                                            só na main, pela Action, com N8N_URL, DEPLOY_TOKEN e a prova OIDC)
 //
 // Saída: um resumo por cenário (teste, esperado, obtido, ok). Sem --publicar, sai com 1 se algum teste falhar.
-// Com --publicar, o código de saída só diz se a publicação deu certo: as amostras que falharam ("passou": false) também
-// vão para o banco, para o profissional ver.
+// Com --publicar, as amostras que falharam ("passou": false) também vão para o banco, para o profissional ver; depois
+// de publicar, sai com 1 se um teste que não é pendente falhou (ou se a publicação falhou).
 //
 // O formato dos testes (cenarios/LEIA-ME.md): { texto, campo, o, ... , limite }. O campo é um caminho no resultado:
 //   metas.<gasto|calorias|proteina|agua|refeicoes>, restricoes.<...> (o que o motor devolve), semana.<...> e conta.<...>
@@ -134,6 +134,14 @@ console.log(`Agora (fixo): ${dados.agora}\n`);
 
 const amostras = [];
 let falhasTotal = 0, testesTotal = 0, pendentesTotal = 0;
+// As questões em aberto (a seção "Em aberto" de docs/questoes-abertas.md).
+const abertas = new Set((() => {
+  try {
+    const q = fs.readFileSync(path.join(RAIZ, 'docs/questoes-abertas.md'), 'utf8');
+    const ini = q.indexOf('## Em aberto'); const fim = q.indexOf('\n## ', ini + 1);
+    return ini < 0 ? [] : (q.slice(ini, fim < 0 ? undefined : fim).match(/\*\*Q-\d+\*\*/g) || []).map(x => x.replace(/\*/g, ''));
+  } catch { return []; }
+})());
 const avisos = [];
 for (const cen of dados.cenarios) {
   const c = cen.entrada;
@@ -146,10 +154,14 @@ for (const cen of dados.cenarios) {
   const semana = M.semana(c, agora);
   const extra = contar(c, metas, semana);
   const alvo = { metas, restricoes: metas.restricoes, semana: extra.semana, conta: extra.conta };
-  for (const t of cen.testes) {
+  for (let t of cen.testes) {
     testesTotal++;
     const r = conferir(t, alvo);
     if (t.pendente && t.limite) { r.ok = false; r.esperado += ' (um [limite] não pode ficar pendente)'; }
+    // O pendente só vale com uma questão ainda aberta em docs/questoes-abertas.md.
+    if (t.pendente && !t.limite && !(/^Q-\d+$/.test(t.pendente) && abertas.has(t.pendente))) {
+      r.ok = false; r.esperado += ` (o pendente "${t.pendente}" não é uma questão aberta)`; t = { ...t, pendente: '' };
+    }
     const pend = t.pendente && !t.limite ? ` (pendente, ${t.pendente})` : '';
     if (!r.ok) {
       falhas.push(`${t.limite ? '[limite] ' : ''}${t.texto}: esperado ${r.esperado}, obtido ${fmt(r.obtido)}${pend}`);
@@ -190,11 +202,13 @@ if (args.includes('--publicar')) {
   let r;
   try { r = await pedirWebhook('amostras', 'toada-amostras', corpo); } catch (e) { console.log('::error::' + e.message); process.exit(1); }
   if (!r.ok) {
-    const txt = typeof r.j.erro === 'string' ? r.j.erro : JSON.stringify(r.j.erro || r.j.message || ('HTTP ' + r.status));
+    const txt = typeof r.j.erro === 'string' ? r.j.erro : JSON.stringify(r.j.erro || r.j.motivo || r.j.message || ('HTTP ' + r.status));
     console.log(`::error title=Amostras::${String(txt).replace(/\n/g, ' ')}`); process.exit(1);
   }
   console.log(`::notice title=Amostras::${amostras.length} amostra(s) da versão ${corpo.versao.slice(0, 7)} publicadas (${passaram} passaram).`);
-  process.exit(0);
+  // Publicada, a falha que não é pendente (um motor do toada que mudou sem passar por esta Action) deixa o passo
+  // vermelho, para ninguém deixar de ver.
+  process.exit(falhasTotal ? 1 : 0);
 }
 
 process.exit(falhasTotal ? 1 : 0);

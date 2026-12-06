@@ -154,7 +154,8 @@
           "texto": "A musculação logo antes da corrida é com perna leve (concorrente)",
           "campo": "semana.perna_leve_antes_do_longo",
           "o": "=",
-          "valor": true
+          "valor": true,
+          "limite": true
         }
       ],
       "fora": [
@@ -539,7 +540,8 @@
         "a pergunta da creatina (texto fixo 9.7): grupo 4 (a Dani)",
         "o que a mãe vê: já é do servidor (workflow 15), não do motor",
         "sem carga máxima, falha e sal: o modelo pronto do Começo não monta séries (grupo 4)",
-        "ideias do dia: grupo 4"
+        "ideias do dia: grupo 4",
+        "os dias da semana (musculação em dias não seguidos de 14 a 17, treino/adolescentes.md): a semana do motor ainda não tem os dias"
       ]
     },
     {
