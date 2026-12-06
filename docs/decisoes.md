@@ -3,7 +3,91 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-145**.
+Próximo número livre: **DEC-148**.
+
+## DEC-147 — A entrada do administrador por dentro: o `013_admin_entrada` e o workflow 75
+
+05/12/2026. O PR 12 da entrega 1 (DEC-123): o `sql/013_admin_entrada.sql`, o workflow 75 e o ramo do e-mail no 00.
+Detalha a DEC-146 e o "Entrada e segurança" do `fluxo/administrador.md`. As duas escolhas que mudam o que o Jean
+vê ficam como sugestão até a resposta dele (Q-205 e Q-206).
+
+- **A senha** fica só como resumo bcrypt (o `pgcrypto`, custo 12), de 12 a 200 caracteres, sem regra de composição
+  (NIST SP 800-63B-4, `pesquisa/design.md`, seção 10). Errar o e-mail, errar a senha e entrar antes de existir senha
+  dão a mesma resposta ("E-mail ou senha não conferem"), no mesmo tempo (o bcrypt roda sempre).
+- **O desafio:** a senha certa num aparelho novo devolve um desafio (um token aleatório que só quem acertou a senha
+  recebe; o banco guarda o SHA-256) e manda o código ao e-mail, preso a ele. O código, o "Reenviar código" e a senha
+  nova só valem com o desafio deles; o da entrada vale 30 minutos depois da senha certa. Assim ninguém chuta o código
+  sem ter acertado a senha.
+- **O bloqueio** é por lugar (a rede, com o segredo da DEC-129, com outro rótulo): 5 erros em 15 minutos, somando a
+  senha e o código, bloqueiam o lugar até 15 minutos depois do último erro (o 5º), contados do bloqueio gravado no
+  registro, e não do primeiro erro. IP vazio ou ilegível conta como um lugar
+  só. A resposta diz quantas tentativas faltam.
+- **Os códigos** (6 números, 10 minutos, uma vez só, vale o último; cada um cai no 5º erro) têm o limite da DEC-126:
+  até 5 por hora, contados à parte na entrada e na senha nova, para quem pede a senha nova não travar a entrada. O
+  e-mail que não sai derruba o código, que não conta no limite, e a falha vai para o administrador.
+- **"Primeiro acesso ou esqueci a senha"** responde sempre igual, com um desafio, e responde antes de mandar o
+  e-mail: nem a resposta, nem o tempo, nem o limite, nem a falha do envio dizem se o e-mail é o do administrador
+  (OWASP, `pesquisa/design.md`, seção 10). Só o e-mail do administrador recebe o código.
+- **"Lembrar este aparelho"** é o interruptor da tela do código, que já vinha marcado no protótipo aprovado (AE) e no
+  `design/voz.md`: marcado, o aparelho é lembrado depois da primeira entrada, como diz o `fluxo/administrador.md`.
+- **A senha nova** encerra todas as sessões, esquece todos os aparelhos lembrados e derruba os códigos pendentes e os
+  desafios de antes dela.
+- **O e-mail trocado** (o segredo `ADMIN_EMAIL` com outro valor) encerra as sessões, esquece os aparelhos e
+  invalida os códigos; a senha continua, e a entrada passa a pedir o e-mail novo. O mesmo e-mail não muda nada.
+- **O caminho do e-mail:** a Action "Publicar no banco e no n8n" manda o segredo ao workflow 00, pela mesma
+  conferência de origem dos SQL (o token de publicação e o OIDC, só da `main`), e o 00 chama a
+  `toada.admin_definir_email`. O 00 deixa de guardar também as execuções com erro, para nenhuma guardar o e-mail; as
+  falhas continuam no workflow 01.
+- **A sessão e o aparelho lembrado** são tokens que saem uma vez só (o banco guarda o SHA-256): a sessão vale 8 horas
+  no máximo e 30 minutos sem uso, e o porteiro do administrador (`toada.admin_porteiro`) renova o uso a cada pedido; o aparelho
+  lembrado vale 30 dias sem uso e 90 no máximo. "Sair", "Sair de todos" (só com a sessão válida) e "Esquecer este
+  aparelho" ficam no `POST /admin/sair`.
+- **A limpeza diária** apaga os códigos depois de 1 dia, as tentativas depois de 24 horas, as sessões e os aparelhos
+  30 dias depois de deixarem de valer e o registro depois de 12 meses; a resposta dela mantém as chaves de antes e
+  ganha `administrador`.
+- **O registro** guarda cada entrada, tentativa errada, bloqueio, código pedido ou que não saiu, senha criada, saída
+  e e-mail gravado ou trocado, com o resumo do lugar; nunca a senha, o código, o token nem o e-mail.
+- **Até a resposta da Q-205**, o primeiro acesso é pelo "Primeiro acesso ou esqueci a senha", e a tela "Entrar" sem
+  senha gravada responde "não confere", como qualquer erro. **Até a resposta da Q-206**, 20 códigos errados da senha
+  nova em 24 horas, somando todos os lugares e qualquer e-mail (contados no registro, para o teto não revelar o e-mail
+  do administrador), fecham a senha nova até completar o dia (como os 20 erros da DEC-126).
+
+## DEC-146 — A entrada do administrador: o e-mail num segredo e a primeira senha por um código
+
+05/12/2026. Respostas do Jean às Q-201 e Q-202, com as sugestões. Aplica-se na área do administrador (PRs 12 e 13 da
+entrega 1, `fluxo/administrador.md`).
+
+- **O e-mail do administrador (Q-201):** fica num segredo `ADMIN_EMAIL` do GitHub do `toada-sistema`, fora do código
+  (o Jean criou o segredo em 05/12/2026). A Action "Publicar no banco e no n8n" manda o valor ao banco; nada do
+  e-mail fica no repositório, nos arquivos nem nos logs. Trocar o e-mail é trocar o segredo e rodar a Action.
+- **A primeira senha (Q-202), como na Central da RXSync:** sem senha gravada, a entrada com o e-mail do administrador
+  manda um código de 6 dígitos ao e-mail (10 minutos, uma vez só) e, com ele, pede a senha nova (no mínimo 12
+  caracteres); depois disso, a entrada normal (senha e código). "Esqueci a senha" é o mesmo caminho, com o código no
+  e-mail. Tudo fica no registro, nunca a senha nem o código.
+
+## DEC-145 — As respostas sobre o responsável: 14 dias, a saúde do adolescente, o responsável novo e os aparelhos
+
+05/12/2026. Respostas do Jean às Q-198, Q-199, Q-200, Q-203 e Q-204, todas com as sugestões. Aplicadas no
+`012_responsavel_respostas`, no workflow 15 e no app (PR 11c da entrega 1).
+
+- **O tempo de uso fica 14 dias (Q-198):** a limpeza diária (workflow 02) apaga o que passou de 14 dias; R4 mostra os
+  últimos 7, e o "Baixar meus dados" leva o que estiver guardado.
+- **A saúde que o adolescente retirou (Q-199):** o responsável novo nunca a dá de novo; só o adolescente libera, em
+  V10. Na confirmação, a autorização dos dados de saúde continua obrigatória (DEC-091) e fica registrada no vínculo
+  (a versão do texto e quando), mas o consentimento continua desligado. O mesmo vale para as fotos que o adolescente
+  retirou: marcadas na confirmação, continuam desligadas (DEC-140). R3 mostra "Desligada por" e o nome.
+- **As duas leituras da Q-200 ficam como estão:** o adolescente fica sabendo que o responsável retirou a saúde pela
+  própria tela (V10), e a conta que volta pelo "Desfazer" continua com a data de antes para os 90 dias. Quando os
+  avisos no aparelho existirem (o workflow 50), o adolescente recebe também um aviso.
+- **O responsável novo (Q-203):** dá de novo o que um responsável retirou, ele ou um de antes; nunca o que o
+  adolescente retirou. R3 deixa ligar o que outro responsável desligou, e o erro "desligada por outro responsável"
+  saiu.
+- **Vários aparelhos (Q-204):** cada aparelho guarda um código aleatório (nada que o identifique fora do Toada) e
+  manda o seu total do dia com ele; o servidor guarda por aparelho e soma. R4 mostra a soma, e o limite também usa a
+  soma: a resposta do envio traz os minutos de hoje nos outros aparelhos, e o app junta com os dele.
+- Substitui em parte a DEC-140 (o responsável só dava de novo o que ele mesmo retirou), a DEC-143 (o maior total do
+  dia, sem prazo de guarda, e a saúde de volta na confirmação) e a DEC-144 (o servidor ficava com o maior total do dia,
+  e a saúde voltava na confirmação); responde as Q-198 a Q-200 que a DEC-143 deixou abertas.
 
 ## DEC-144 — As telas de R3 a R5, os ajustes em V12 e o tempo de uso no app
 
@@ -34,13 +118,15 @@ Próximo número livre: **DEC-145**.
 - **V10:** a permissão retirada pelo responsável diz "Retirada pelo responsável" e a data. Nenhuma tela promete quem
   liga de novo o que foi desligado por outra pessoa. R3 diz só quem desligou. Com um responsável novo, a saúde volta
   na confirmação (é obrigatória, Q-199), e as fotos também, se ele as marca; o que um responsável anterior retirou e
-  não volta na confirmação (os avisos, e as fotos não marcadas) hoje fica desligado para sempre, e isso é a Q-203.
+  não volta na confirmação (os avisos, e as fotos não marcadas) hoje fica desligado para sempre, e isso é a Q-203
+  (substituída em parte pela DEC-145: o responsável novo dá de novo o que outro retirou, e o que o adolescente
+  retirou continua desligado).
 - **Sem vínculo, o app para de contar:** se o workflow 15 responde que não há vínculo confirmado (o responsável
   encerrou em outro aparelho), o app apaga o tempo guardado neste aparelho, a sessão volta a esperar um responsável e
   a contagem para. O tempo sai do aparelho também no "Sair" e quando a sessão acaba.
 - **Vários aparelhos:** cada aparelho soma o seu tempo e manda o total do dia; o servidor fica com o maior, não com a
   soma. Quem usa o Toada em dois aparelhos no mesmo dia aparece em R4 com menos do que usou, e o limite passa mais
-  tarde. Fica assim até a Q-204.
+  tarde. Fica assim até a Q-204 (substituída pela DEC-145: o servidor soma os aparelhos).
 - **O "Mandar o e-mail de novo" que não sai:** o pedido é de uso único; fora o "sem internet", o botão sai, o e-mail
   anterior continua valendo e, para tentar de novo, a pessoa pede outro código.
 - **A conversa desligada pelo responsável** vale quando a conversa com a Dani existir (o workflow 20): o ajuste já
@@ -59,21 +145,25 @@ Próximo número livre: **DEC-145**.
   três em V12 (o 15 devolve com o estado do vínculo), e o app compara o limite com os minutos dele (DEC-142).
 - **As permissões (R3):** o responsável retira as fotos, os avisos e os dados de saúde, e o registro fica "por
   responsável" com quem retirou; dá de novo só o que ele mesmo retirou (nunca o que o adolescente ou outro responsável
-  retirou) ou as fotos que ficaram em aberto na confirmação. Os avisos que o adolescente nunca deu também ficam com ele
+  retirou; substituída em parte pela DEC-145: também o que outro responsável retirou) ou as fotos que ficaram em
+  aberto na confirmação. Os avisos que o adolescente nunca deu também ficam com ele
   (DEC-140). R3 recebe a lista do que este responsável pode dar de novo. Na confirmação de um responsável novo, a
-  autorização dos dados de saúde, que é obrigatória (DEC-091), volta a valer mesmo que o adolescente a tenha retirado
-  antes: o choque com a DEC-140 é a Q-199, e até a resposta fica assim. Como o adolescente fica sabendo que o
-  responsável retirou a saúde é a Q-200; até a resposta, é a própria tela dele (V10 mostra "por responsável", no 11b).
+  autorização dos dados de saúde, que é obrigatória (DEC-091), volta a valer (substituída pela DEC-145: fica registrada no
+  vínculo, e a saúde continua desligada) mesmo que o adolescente a tenha retirado
+  antes (o choque com a DEC-140 era a Q-199, respondida na DEC-145). Como o adolescente fica sabendo que o
+  responsável retirou a saúde era a Q-200, respondida na DEC-145: a própria tela dele (V10 mostra "por responsável",
+  no 11b) e, quando existirem, os avisos.
 - **O tempo de uso (R4):** o app manda direto, sem a fila, o total de minutos de cada dia (como, na DEC-144); o servidor guarda só de 14
   a 17, só com o vínculo confirmado (sem ele, a resposta diz que não há vínculo e o app para de contar), só os
-  últimos 7 dias, e fica o maior total que chegou para o dia (o app manda o mesmo dia mais de uma vez). R4
+  últimos 7 dias, e fica o maior total que chegou para o dia (o app manda o mesmo dia mais de uma vez; substituída em
+  parte pela DEC-145: o maior total de cada aparelho, e o servidor soma os aparelhos). R4
   recebe a semana, com zero nos dias sem uso. A resposta do envio traz o limite diário do responsável: é por ela que o
   app sabe quando avisar (DEC-142). O "Baixar meus dados" passa a levar o tempo de uso. Quanto tempo ele
-  fica guardado é a Q-198; até a resposta, fica até a conta ser apagada.
+  fica guardado era a Q-198 (substituída pela DEC-145: 14 dias, e a limpeza diária apaga o resto).
 - **Encerrar (R5):** o vínculo fica encerrado e a conta volta a esperar um responsável; um e-mail avisa o adolescente
   na hora (se não sai, o vínculo fica encerrado e a falha vai para a área do administrador).
 - **Os 90 dias:** a conta guarda desde quando espera um responsável (a conta nova desde a criação; a do vínculo
-  encerrado desde o encerrar; a que volta pelo "Desfazer" continua com a data de antes, o que também está na Q-200). A
+  encerrado desde o encerrar; a que volta pelo "Desfazer" continua com a data de antes, o que também estava na Q-200, respondida na DEC-145: fica assim). A
   limpeza diária (workflow 02) manda o e-mail de 30 dias antes (aos 60) e o de 7 dias antes (aos 83, e nunca antes de
   23 dias depois do de 30), e só apaga 7 dias depois do segundo e-mail: o e-mail que atrasou empurra o dia, e os dois
   dizem a mesma data. Na hora de apagar, a limpeza confere de novo: a conta que um responsável confirmou no mesmo
@@ -134,7 +224,8 @@ passa a decidido, e os PRs 11a e 11b seguem por ele.
   um aviso de que a conta será apagada em 7 dias e de que pode pedir ao responsável para desfazer, com "Baixar meus
   dados": nos 7 dias, o workflow 13 fica liberado para ele (LGPD, art. 18), mesmo com a conta bloqueada.
 - **Dar uma permissão depois (Q-195):** o responsável só dá o que ele mesmo retirou, ou o que ficou em aberto na
-  confirmação (as fotos); nunca o que o próprio adolescente retirou.
+  confirmação (as fotos); nunca o que o próprio adolescente retirou (substituída em parte pela DEC-145: também o que
+  um responsável anterior retirou).
 - **Onde entra:** o servidor no PR 11a (o SQL novo, o resto do 15, os avisos por e-mail do encerrar e da exclusão, o
   13 liberado na exclusão pelo responsável, os 90 dias na limpeza) e as telas no 11b (R3, R4, R5, o limite em V12 e o
   tempo de uso contado pelo app). A conversa desligada vale quando o 20 existir (PR 20), e os avisos, com o 50.

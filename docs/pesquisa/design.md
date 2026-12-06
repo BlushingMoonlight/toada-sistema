@@ -468,6 +468,45 @@ Observação: as páginas foram lidas pelos resultados de busca; o texto inteiro
 foram lidos (a lista exata do que começa ligado em cada faixa de idade está lá). As comparações de apps são, na maior
 parte, de empresas que vendem um deles.
 
+## 10. A entrada do administrador (PR 13, antes das telas reais; ADR 0004)
+
+Pesquisa feita em 05/12/2026 para as três telas da entrada (AE: entrar, o código e criar a senha; DEC-146, DEC-147).
+
+### Fato
+
+- **A senha (NIST SP 800-63B-4, julho de 2025):** a senha que é só uma parte da entrada com dois fatores pode ter no
+  mínimo 8 caracteres; sozinha, 15. O guia pede aceitar pelo menos 64 caracteres, contar cada caractere Unicode como
+  um e não impor regra de composição (letra maiúscula, número, símbolo). A senha do administrador, com o código no
+  e-mail, fica com 12 a 200 caracteres e sem regra de composição: dentro do guia.
+- **A mesma resposta para tudo (OWASP, a folha de autenticação e o guia de testes):** a entrada, o "esqueci a senha"
+  e a recuperação respondem igual quando o e-mail não existe, a senha está errada ou a conta está bloqueada; e
+  igual também no tempo e no tamanho da resposta, não só no texto. O preço é a pessoa certa não saber o que errou.
+- **O formulário (web.dev, "Sign-in form best practices"):** o e-mail com `autocomplete="username"` e a senha com
+  `current-password` (na senha nova, `new-password`), no mesmo formulário, para o gerenciador de senhas do iPad
+  preencher; um "Mostrar senha"; cuidado com o teclado do celular cobrindo o botão. O código de 6 números com
+  `autocomplete="one-time-code"` (o Safari sugere o código; o do e-mail aparece no iOS recente) e `inputmode="numeric"`.
+
+### Opinião (o que entra nas telas)
+
+- Três telas, como no protótipo (AE), com a "Criar a senha" nova (DEC-146): e-mail e senha num formulário só;
+  "Continuar"; o código com "Lembrar este aparelho" e "Reenviar código"; "Primeiro acesso ou esqueci a senha"
+  embaixo da entrada.
+- O erro da entrada é um só ("E-mail ou senha não conferem"), com quantas tentativas faltam; o "Mandar o código" da
+  senha nova diz sempre "Se este for o e-mail do administrador, o código chegou", sem confirmar o e-mail.
+- "Mostrar" na senha, como no web.dev; a senha nova diz "No mínimo 12 caracteres" e não pede composição.
+- O aparelho lembrado já sabe o e-mail e pede só a senha, com "Esquecer este aparelho".
+- O código entra sozinho quando completa os 6 números, como na entrada do app e na do responsável.
+
+### Fontes da seção 10
+
+Consultadas em 05/12/2026, pelos resultados de busca.
+
+- https://pages.nist.gov/800-63-4/sp800-63b/passwords e https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63B-4.pdf (07/2025)
+- https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html (consulta); https://owasp.org/www-project-web-security-testing-guide/stable/4-Web_Application_Security_Testing/03-Identity_Management_Testing/04-Testing_for_Account_Enumeration_and_Guessable_User_Account.html (consulta)
+- https://web.dev/articles/sign-in-form-best-practices (consulta); https://web.dev/learn/forms/autofill (consulta)
+
+Observação: o texto inteiro do NIST não foi lido; o mínimo de 8 caracteres com dois fatores vem de uma citação do texto final.
+
 ---
 
 ## O que este documento não cobre

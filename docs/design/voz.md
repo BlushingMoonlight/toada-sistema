@@ -187,7 +187,7 @@ O título é o que aparece no topo da tela. O **botão principal** é o único `
 | V14 Aparência | Aparência | (salva ao escolher) | "Como o aparelho", "Claro", "Escuro" |
 | R Área do responsável | Área do responsável | "Confirmar o vínculo" (1º acesso) ou "Ver o Lucas" (o nome do adolescente) | — |
 | R2 Adolescente | O nome ("Lucas") | (é um índice) | "Permissões e limites" e "Avisos e tempo de uso", cada um com o resumo do que vale; no fim e separado: "Encerrar o vínculo ou excluir a conta". Conta sendo excluída: "Será excluída em 12/12 · o Desfazer está no seu e-mail", sem os ajustes |
-| R3 Configurações e consentimentos | Permissões e limites | "Salvar"; ao retirar a saúde, "Retirar os dados de saúde e salvar" | "Começa no mais protegido"; o que não pode dar: "Desligada por Lucas." ou "Desligada por outro responsável."; sem registro (os avisos): "Só Lucas liga, no aparelho."; a confirmação: "Retirar os dados de saúde?"; "Salvo." |
+| R3 Configurações e consentimentos | Permissões e limites | "Salvar"; ao retirar a saúde, "Retirar os dados de saúde e salvar" | "Começa no mais protegido"; o que não pode dar: "Desligada por Lucas." (o que o adolescente retirou, DEC-145); sem registro (os avisos): "Só Lucas liga, no aparelho."; a confirmação: "Retirar os dados de saúde?"; "Salvo." |
 | R4 Avisos e tempo de uso | Avisos e tempo de uso | "Salvar" | "Avisos por dia": "Nenhum" e "Até 1"; "Silêncio: das 21h às 8h, sempre"; "Tempo no Toada nesta semana"; "Limite por dia, em minutos (opcional)"; "Salvo." |
 | R5 Encerrar o vínculo | Encerrar o vínculo ou excluir a conta | "Encerrar o vínculo"; ao confirmar, "Encerrar agora" | "Encerrar o vínculo agora?" com "Voltar"; feito: "Vínculo encerrado", com "Sem outro adolescente, a sua área fecha."; no fim e separado: "Excluir a conta de" e o nome |
 | Excluir a conta pelo responsável (R5, nível 3) | Excluir a conta | "Excluir a conta e os dados" | "Escreva EXCLUIR para confirmar"; feito: "Pedido feito" |
@@ -204,7 +204,7 @@ O título é o que aparece no topo da tela. O **botão principal** é o único `
 | E9 Testes | Testes | "Fazer um teste" | Os testes, cada um com a data |
 | R1 O convite do responsável | O nome do adolescente no assunto do e-mail: "O Lucas pediu você como responsável no Toada" | "Abrir o convite" | "Digite o código"; "Confirmar o vínculo" |
 | R7 Exames do adolescente | Exames do Lucas | "Enviar exame" | — |
-| AE Entrada do administrador | Administrador | "Continuar" | "Entrar"; "Lembrar este aparelho"; "Reenviar código" |
+| AE Entrada do administrador | Administrador | "Continuar" (num aparelho lembrado, "Entrar"); no código, nenhuma (entra sozinho com os 6 números); na senha, "Mandar o código" e depois "Criar a senha" | "Mostrar a senha"; "Primeiro acesso ou esqueci a senha"; "Esquecer este aparelho"; "Lembrar este aparelho"; "Reenviar código" |
 | AH Hoje do administrador | Administrador | O que espera primeiro ("Abrir a falha do workflow 31"); com o servidor fora, "Tentar de novo" | "As rotinas", "Espera por você", "As áreas" |
 | AP Pessoas | Pessoas | "Buscar" | "Buscar pelo e-mail", "Filtrar" |
 | AP2 Ficha da pessoa | Ficha | "Reenviar o link de pagamento"; com o acesso pausado, "Reativar o acesso" | "Estender o teste", "Mandar os dados ao e-mail", "Mais"; em "Mais": "Cancelar a assinatura", "Devolver um pagamento", "Pausar o acesso" e, no fim e separado, "Excluir a conta, a pedido da pessoa" |
@@ -340,7 +340,6 @@ Molde: **o que houve + o que fazer**, em uma ou duas frases. Sem culpa ("você d
 | O endereço do responsável recusou o convite (DEC-137) | "O e-mail do responsável não recebeu o convite. Mande para outro e-mail." | — |
 | R3 a R5, o vínculo deixou de valer (outro aparelho encerrou, a conta está sendo excluída, fez 18; DEC-144) | "O vínculo não vale mais para esta conta. Volte ao início da área." | — |
 | R3, dar de novo o que o adolescente retirou (DEC-140) | "Essa permissão foi desligada pelo adolescente e não liga por aqui." | — |
-| R3, dar de novo o que outro responsável retirou (DEC-143) | "Essa permissão foi desligada por outro responsável e não liga por aqui." | — |
 | R4, limite fora da faixa (DEC-144) | "Escreva os minutos, de 1 a 1440, ou deixe vazio para não ter limite." | — |
 | R5, o e-mail do "Desfazer" ao responsável não saiu (DEC-143) | "Não deu para mandar o e-mail com o Desfazer agora, e nada foi excluído. Tente de novo em alguns minutos." | — |
 | "Mandar o e-mail de novo" depois dos 10 minutos (DEC-141) | "Esse pedido venceu (vale 10 minutos). Peça outro código para entrar e tente de novo." | — |
@@ -349,6 +348,12 @@ Molde: **o que houve + o que fazer**, em uma ou duas frases. Sem culpa ("você d
 | Muitos convites da mesma rede (DEC-129, DEC-137) | "Muitos convites saíram desta rede agora. Espere alguns minutos e tente de novo." (no limite do dia: "Muitos convites saíram desta rede hoje. Tente de novo mais tarde ou de outra rede, como os dados do celular.") | — |
 | Convite ou confirmação depois dos 18 anos (DEC-137) | "Com 18 anos, a conta não precisa mais de responsável." | — |
 | De 14 a 17, dar de novo o que o responsável retirou (DEC-135) | "Quem tirou esta permissão foi o seu responsável. Só o responsável pode dar de novo." | — |
+| Administrador, e-mail ou senha errados, ou sem senha gravada (uma recusa só, DEC-147) | "E-mail ou senha não conferem. Faltam 2 tentativas antes do bloqueio de 15 minutos." | — |
+| Administrador, código errado (DEC-147) | "Esse código não vale: confira o último e-mail do Toada ou peça outro (vale 10 minutos). Faltam 4 tentativas antes do bloqueio de 15 minutos." | "Reenviar código" |
+| Administrador, a 5ª tentativa errada do lugar (DEC-147) | "Foram 5 tentativas erradas deste lugar. Dá para tentar de novo às 14h35. Cada tentativa fica no registro." | — |
+| Administrador, o código pedido depois dos 30 minutos da senha certa (DEC-147) | "Passou o tempo deste código. Entre de novo com a senha para receber outro." | "Continuar" |
+| Administrador, "Mandar o código" da senha nova (a mesma resposta para qualquer e-mail, DEC-147) | "Se este for o e-mail do administrador, o código chegou. Ele vale 10 minutos." | "Criar a senha" |
+| Administrador, a senha nova fechada no dia (Q-206, DEC-147) | "Muitos códigos errados hoje. A senha nova volta a funcionar amanhã; a entrada com a senha continua." | — |
 | Sessão acabou | "Por segurança, entre de novo. Seus dados estão guardados." | "Entrar" |
 | Câmera bloqueada | "A câmera está bloqueada para o Toada. Libere em Ajustes › Safari › Câmera, ou registre de outro jeito." | "Buscar alimento" |
 | Foto não entendida | "Não consegui ver bem a comida nessa foto. Quer tirar outra ou escrever o que comeu?" | "Tirar outra", "Escrever" |

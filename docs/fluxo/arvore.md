@@ -653,19 +653,21 @@ O responsável entra pelo convite (código no e-mail) e vê só o que é dele.
     depois da confirmação se ficou em aberto nela;
   - os avisos no aparelho: o consentimento `avisos`, que ele retira, com "por responsável"; "Nenhum" aviso por dia
     (R4) é o limite, e este é a permissão: com qualquer um dos dois desligado, nenhum aviso sai;
-  - o responsável só dá uma permissão que ele mesmo retirou ou que ficou em aberto na confirmação (as fotos); nunca a
-    que o próprio adolescente retirou (DEC-140);
+  - o responsável dá de novo o que um responsável retirou (ele ou um de antes) ou as fotos em aberto na confirmação;
+    nunca o que o próprio adolescente retirou (DEC-140, DEC-145);
   - a conversa com a Dani: ligada ou desligada (`vinculos.configuracoes.conversa`). Desligada, a conversa fica fechada
     como antes da confirmação, e o adolescente vê que foi o responsável; as metas, o treino e os registros continuam.
     A Dani não manda nada além dos textos fixos de segurança (o valor crítico de exame, DEC-069, e os sinais de risco),
     que continuam (DEC-140);
   - os dados de saúde: o responsável retira, com a confirmação de nível 2, e o efeito é o da DEC-135 (param o motor, a
-    Dani, a comida, o treino e a evolução; ficam ver, baixar e apagar); o adolescente é avisado, e só o responsável dá
-    de novo (DEC-140);
+    Dani, a comida, o treino e a evolução; ficam ver, baixar e apagar); o adolescente é avisado, e só um responsável dá
+    de novo (ele ou o responsável novo, DEC-145); a saúde que o próprio adolescente retirou, só o adolescente libera,
+    nem na confirmação de um responsável novo (DEC-145);
   - o que vale sempre de 14 a 17, só para ler: nada sobre peso ou corpo, sem fotos do corpo e sem meta de perder peso;
     o relógio sem calorias nem peso (DEC-083).
 - **Quem aplica:** os consentimentos valem pelo `consentimentos` (DEC-135), como os do próprio adolescente; o
-  adolescente não dá de novo o que o responsável retirou. A conversa desligada vale no workflow 20.
+  adolescente não dá de novo o que o responsável retirou, e o responsável (este ou um novo) dá de novo o que um
+  responsável retirou, nunca o que o adolescente retirou (DEC-145). A conversa desligada vale no workflow 20.
 - **Toques:** abrir o adolescente (1), "Permissões e limites" (2), mudar e "Salvar" (+2); retirar a saúde, +1 da
   confirmação.
 
@@ -680,8 +682,8 @@ O responsável entra pelo convite (código no e-mail) e vê só o que é dele.
   - o silêncio das 21h às 8h, só para ler (o mínimo de 14 a 17; os horários do adolescente podem aumentá-lo, nunca
     o responsável diminuir);
   - o tempo no Toada nesta semana: o app soma os minutos com a tela aberta e manda só o total de cada dia, direto,
-    sem a fila, e só com o vínculo confirmado (`tempo_uso`, nada do que foi feito); R4 mostra a semana (DEC-140,
-    DEC-143);
+    sem a fila, e só com o vínculo confirmado (`tempo_uso`, nada do que foi feito); cada aparelho manda o seu, e R4
+    mostra a semana somando os aparelhos; o servidor guarda 14 dias (DEC-140, DEC-143, DEC-145);
   - o limite diário, opcional (`vinculos.configuracoes.limite_minutos_dia`, vazio = sem limite), que o adolescente
     sabe que existe (ECA Digital; o lugar em que ele vê é V12). Passado o limite, o app avisa o adolescente que o
     tempo combinado com o responsável acabou por hoje e não fecha nada: os registros e os textos de segurança

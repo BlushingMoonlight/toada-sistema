@@ -13,7 +13,7 @@
         -120
       ],
       "parameters": {
-        "content": "## Aplicar SQL (vem do GitHub)\n\nQuando um arquivo novo entra na pasta **sql/** do toada-sistema, a Action \"Publicar no banco e no n8n\" manda para cá e ele roda no banco **uma única vez**, inteiro ou nada (toada.aplicar_sql).\n\nSó aceita o pedido com:\n1. o token de publicação no cabeçalho X-Deploy-Token (a credencial **Token do deploy (GitHub)**, igual ao segredo DEPLOY_TOKEN);\n2. a prova do GitHub (OIDC) de que veio da Action na **main**.\n\nAntes do primeiro arquivo, o 00 cria só a toada.sql_aplicados e a toada.aplicar_sql (o mesmo texto do 001_sistema.sql) e manda o 001 por ela (DEC-107). Pedido recusado não roda nada e vira falha na área do administrador (DEC-018). Deixe sempre **ativo**.",
+        "content": "## Aplicar SQL (vem do GitHub)\n\nQuando um arquivo novo entra na pasta **sql/** do toada-sistema, a Action \"Publicar no banco e no n8n\" manda para cá e ele roda no banco **uma única vez**, inteiro ou nada (toada.aplicar_sql).\n\nSó aceita o pedido com:\n1. o token de publicação no cabeçalho X-Deploy-Token (a credencial **Token do deploy (GitHub)**, igual ao segredo DEPLOY_TOKEN);\n2. a prova do GitHub (OIDC) de que veio da Action na **main**.\n\nAntes do primeiro arquivo, o 00 cria só a toada.sql_aplicados e a toada.aplicar_sql (o mesmo texto do 001_sistema.sql) e manda o 001 por ela (DEC-107). Pedido recusado não roda nada e vira falha na área do administrador (DEC-018). O mesmo caminho grava o **e-mail do administrador** (o segredo ADMIN_EMAIL, DEC-146): o pedido { tipo: \"admin_email\", email } vai à toada.admin_definir_email, que responde só se mudou (DEC-147). Por isso o 00 não guarda nenhuma execução, nem as com erro: as falhas continuam no 01.\n\nDeixe sempre **ativo**.",
         "height": 380,
         "width": 460
       }
@@ -464,6 +464,95 @@
           "responseCode": 409
         }
       }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "2d1c5710-f598-409a-b179-a83c78257311",
+              "leftValue": "={{ ($('Receber do GitHub').first().json.body || {}).tipo === 'admin_email' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "2cde59a9-4fc8-4deb-b383-2c0ad8ff3639",
+      "name": "É o e-mail do administrador?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O e-mail do administrador, do segredo ADMIN_EMAIL (DEC-146, DEC-147). O banco confere o formato; a resposta diz só\n-- se mudou. Nenhuma execução deste workflow fica guardada, e o e-mail não vai para log.\nSELECT toada.admin_definir_email($1) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ String(($('Receber do GitHub').first().json.body || {}).email || '').slice(0, 300) ] }}"
+        }
+      },
+      "id": "2346575d-f2ca-4ee3-a2b4-d8a3047c4d3e",
+      "name": "Gravar o e-mail do administrador",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1100,
+        -260
+      ],
+      "credentials": {
+        "postgres": {
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: $json.r.ok === true, mudou: $json.r.mudou === true, motivo: $json.r.motivo || '' }) }}",
+        "options": {}
+      },
+      "id": "779c497c-0873-45a5-9e9b-42ed7d77a832",
+      "name": "Responder (e-mail)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1320,
+        -300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, erro: 'O banco não gravou o e-mail do administrador (o 013_admin_entrada já entrou?).' }) }}",
+        "options": {
+          "responseCode": 500
+        }
+      },
+      "id": "2df015ac-8ae9-4e12-ba0b-65acaeebf0d5",
+      "name": "Responder erro (e-mail)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1320,
+        -160
+      ]
     }
   ],
   "connections": {
@@ -520,7 +609,7 @@
       "main": [
         [
           {
-            "node": "Conferir pedido",
+            "node": "É o e-mail do administrador?",
             "type": "main",
             "index": 0
           }
@@ -667,6 +756,42 @@
           }
         ]
       ]
+    },
+    "É o e-mail do administrador?": {
+      "main": [
+        [
+          {
+            "node": "Gravar o e-mail do administrador",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Conferir pedido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gravar o e-mail do administrador": {
+      "main": [
+        [
+          {
+            "node": "Responder (e-mail)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro (e-mail)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "settings": {
@@ -675,6 +800,7 @@
     "errorWorkflow": "gChPluWxeIJwqLg4",
     "timezone": "America/Sao_Paulo",
     "executionOrder": "v1",
-    "availableInMCP": false
+    "availableInMCP": false,
+    "saveDataErrorExecution": "none"
   }
 }

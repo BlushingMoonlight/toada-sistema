@@ -27,8 +27,12 @@ falha** (DEC-018): nada vai por e-mail, Telegram ou aviso no aparelho.
 
 O mesmo esquema da Central da RXSync:
 
-- **Quem entra:** só o e-mail do Jean, gravado no banco; como ele chega ao banco sem passar pelo repositório, que
-  é público, é a Q-201. Como a primeira senha é criada é a Q-202.
+- **Quem entra:** só o e-mail do Jean, que fica num segredo do GitHub (`ADMIN_EMAIL`), fora do código: a Action
+  "Publicar no banco e no n8n" grava o valor no banco, e trocar o e-mail é trocar o segredo e rodar a Action (DEC-146).
+- **A primeira senha:** sem senha gravada, um código vai ao e-mail do administrador e, com ele, a tela pede a senha
+  nova; "Esqueci a senha" é o mesmo caminho (DEC-146). Até a resposta da Q-205, o primeiro acesso é pelo link
+  "Primeiro acesso ou esqueci a senha", e "Entrar" sem senha gravada responde "não confere", como qualquer erro
+  (DEC-147).
 - **Dois fatores:** senha (no mínimo 12 caracteres) e um código de 6 dígitos mandado ao e-mail do Jean, que vale 10
   minutos e uma vez só.
 - **Lembrar o aparelho:** depois da primeira entrada, o aparelho é lembrado (30 dias sem uso, 90 dias no máximo).
@@ -40,6 +44,40 @@ O mesmo esquema da Central da RXSync:
   3 digitar o nome da pessoa ou da coisa.
 - **Onde fica:** um endereço próprio dentro do site do Toada, que não aparece em lugar nenhum do app. O site é
   público, mas tudo o que a área mostra vem do servidor, só com a sessão do Jean.
+
+### A entrada, passo a passo (DEC-146)
+
+Três telas antes do Hoje do administrador. Nenhuma diz se um e-mail é ou não o do administrador: a resposta é a mesma
+para qualquer e-mail, e só o e-mail certo recebe o código.
+
+1. **Entrar:** e-mail e senha, e "Continuar" (num aparelho novo) ou "Entrar" (num aparelho lembrado).
+   - Certo, num aparelho lembrado: entra direto no Hoje (0 toques a mais). O aparelho lembrado já sabe o e-mail, e a
+     tela pede só a senha, com "Entrar" e "Esquecer este aparelho".
+   - Certo, num aparelho novo: o código vai ao e-mail, preso a esta entrada (só vale para quem acertou a senha, por
+     30 minutos), e a tela seguinte é "O código" (DEC-147).
+   - Errado: "E-mail ou senha não conferem", com quantas tentativas faltam antes do bloqueio.
+   - A 5ª errada do mesmo lugar em 15 minutos: a entrada fica bloqueada por 15 minutos, com a hora em que volta.
+   - Embaixo, "Primeiro acesso ou esqueci a senha".
+2. **O código:** os 6 números do e-mail (10 minutos, uma vez só), "Lembrar este aparelho" (marcado ou não) e
+   "Entrar". "Reenviar código" manda outro (vale o último), até 5 códigos por hora, como na entrada do app
+   (DEC-126); a senha nova tem a sua própria conta. Código errado conta como tentativa errada, no mesmo bloqueio da
+   senha. "Lembrar este aparelho" vem marcado, como no protótipo aprovado (DEC-147).
+3. **Criar a senha** (o primeiro acesso, sem senha gravada, e o "Esqueci a senha"): o e-mail e "Mandar o código";
+   depois, na mesma tela, o código, a senha nova (no mínimo 12 caracteres) e "Criar a senha". "Mandar o código"
+   responde igual para qualquer e-mail, antes de mandar, e só o e-mail certo recebe o código. Feito: a senha antiga
+   (se havia) deixa de valer, as sessões e os aparelhos lembrados saem, e a tela volta para "Entrar". Até a resposta
+   da Q-206, 20 códigos errados da senha nova em 24 horas fecham a senha nova até completar o dia (DEC-147).
+
+| O que | Toques |
+| --- | --- |
+| Entrar num aparelho lembrado | 2 (a senha e "Entrar") |
+| Entrar num aparelho novo | 5 (e-mail, senha, "Continuar", o código, "Entrar") |
+| Primeiro acesso ou esqueci a senha | 6, mais a entrada (o link, o e-mail, "Mandar o código", o código, a senha nova, "Criar a senha") |
+
+**O que fica guardado** ([dados.md](dados.md), seção 14): o e-mail do administrador (vem do segredo `ADMIN_EMAIL`), a
+senha só como resumo que não se desfaz (bcrypt), os códigos só como resumo e por 1 dia, as sessões e os aparelhos
+lembrados só como resumo do token, o lugar das tentativas só como resumo com segredo, e o registro (12 meses) com cada
+entrada, tentativa errada, bloqueio, código pedido, senha criada e e-mail trocado, sem senha, código nem e-mail.
 
 ## A árvore
 
@@ -265,7 +303,9 @@ flowchart TD
 
 Detalhe em [arquitetura.md](arquitetura.md) (faixa 70–79, DEC-030):
 
-- **75 - Admin - Entrada:** senha, código, lembrança do aparelho, sessão e bloqueio.
+- **75 - Admin - Entrada:** senha, código, lembrança do aparelho, sessão e bloqueio; o primeiro acesso e o "Esqueci a
+  senha" (DEC-146).
+- **00 - Sistema - Aplicar SQL:** recebe da Action o e-mail do segredo `ADMIN_EMAIL` e o grava no banco (DEC-146).
 - **76 - Admin - Telas e ações:** lê as telas e faz as ações, com o nível de confirmação e o registro; inclui a chave
   Modo profissional (DEC-052).
 - **77 - Admin - Custo de IA:** todo dia, soma os tokens de cada chamada à IA (gravados por quem chamou) vezes o preço
@@ -282,7 +322,12 @@ Detalhe em [arquitetura.md](arquitetura.md) (faixa 70–79, DEC-030):
 Quem revisa os textos fixos de segurança antes de "Publicar" é a tarefa Q-016, tarefa jurídica do Jean (DEC-031,
 DEC-036); os textos novos de exame e de micronutrientes passam também pelo CRN ou pelo médico (DEC-058).
 
-- Q-201 Onde fica o e-mail do administrador, com os repositórios públicos.
-- Q-202 Como a primeira senha é criada.
+- **Q-205** O primeiro acesso: o link "Primeiro acesso ou esqueci a senha" (sugestão; "Entrar" não revela o
+  e-mail) ou o código mandado pela própria "Entrar", como diz a DEC-146.
+- **Q-206** Um teto do dia na senha nova: 20 códigos errados em 24 horas, de todos os lugares e qualquer e-mail,
+  fecham a senha nova até completar o dia (sugestão, como os 20 erros da DEC-126; o custo: qualquer pessoa pode
+  fechá-la por um dia).
+- ~~Q-201 Onde fica o e-mail do administrador~~ → num segredo do GitHub (DEC-146).
+- ~~Q-202 Como a primeira senha é criada~~ → por um código no e-mail, como na Central da RXSync (DEC-146).
 - ~~Q-174 Digitar o nome conta como toque?~~ → conta sempre (DEC-089).
 - ~~Q-162 Ao desligar o Modo profissional~~ → volta na próxima abertura, com uma mensagem da Dani (DEC-068).
