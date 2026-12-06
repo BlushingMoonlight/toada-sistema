@@ -119,7 +119,8 @@ minutos." em SI2 e SI4, e o pedido fica como estava.
 - Os guias: a fonte em Markdown, montados por script, sem JavaScript; o rascunho com `noindex` e fora do sitemap até
   publicar; um PR por guia; cada guia com autoria, data de revisão e fontes, assinado por "Equipe Toada" (DEC-155). A lista possível está na seção 5.2
   da pesquisa.
-- `app/` e `prototipo/` continuam com `noindex` e fora do sitemap.
+- `app/` e `prototipo/` continuam com `noindex` e fora do sitemap. A página do link do e-mail
+  (`/pedir/confirmar/`) também: ela só serve a quem chega pelo e-mail.
 
 ## O protótipo, para o Jean aprovar
 
@@ -128,12 +129,15 @@ No `toada`, em `prototipo/site/` (com `noindex`), com as capturas em [telas.md](
 ## Ordem de implementação
 
 1. Este fluxo e o protótipo em `prototipo/site/` (com `noindex`), aprovado pelo Jean em 06/12/2026 (DEC-152).
-2. Aprovado o protótipo, o site de verdade na raiz do `toada` (SI1 a SI8, o `robots.txt`, o `sitemap.xml` e o
-   JSON-LD), com o pedido ligado ao workflow 16 (PR 14 da entrega 1).
-3. Os guias, um PR por guia; os guias 5, 6 e 9 depois da leitura jurídica do Jean (DEC-036).
-4. A Política de Privacidade com o pedido de acesso e o tempo de uso ([politica.md](../juridico/politica.md)),
-   aprovada pelo Jean em 06/12/2026, com a base legal do tempo de uso e o contato de privacidade ajustados (DEC-152,
-   DEC-159).
+2. **Feito (06/12/2026):** o site de verdade na raiz do `toada` (SI1 a SI6 e SI8, o `robots.txt`, o `sitemap.xml` e o
+   JSON-LD), com o pedido ligado ao workflow 16 (`assets/site/pedido.js`, com o endereço do `assets/config.js` que a
+   Action "Publicar o site" grava). Os Guias (SI6) saíram no estado vazio. O `verificar_design.mjs` passou a conferir
+   as páginas do site (as mesmas regras das telas) e a regra 12: o `noindex` do app e do protótipo, o `sitemap.xml` e o
+   `lastmod` de cada página, o `FAQPage` igual às perguntas visíveis e o `robots.txt`.
+3. Os guias (SI7), um PR por guia; os guias 5, 6 e 9 depois da leitura jurídica do Jean (DEC-036).
+4. **Feito (06/12/2026):** a Política de Privacidade com o pedido de acesso e o tempo de uso
+   ([politica.md](../juridico/politica.md)), aprovada pelo Jean com a base legal do tempo de uso e o contato de
+   privacidade ajustados (DEC-152, DEC-159), na página `privacidade/` (versão 2026-12-v1).
 
 ## Questões abertas para o Jean
 
