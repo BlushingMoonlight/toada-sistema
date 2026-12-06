@@ -8,7 +8,8 @@
 //   nó com cara de segredo (token, senha ou chave escritos no arquivo); toda credencial com nome; nenhum nó Postgres
 //   com a consulta vinda de expressão (o n8n troca a expressão com String.replace e estraga o SQL; os valores vão nos
 //   parâmetros, DEC-107); o "Criar o aplicador" do 00 com o mesmo texto do sql/001_sistema.sql; o "Conferir origem"
-//   do 04 igual ao do 00, menos o destino da prova e o comentário do começo (DEC-124).
+//   do 04 igual ao do 00, menos o destino da prova e o comentário do começo (DEC-124); todo e-mail pelo Resend que não
+//   sai chega a um registro para o administrador, sem filtro pelo código HTTP (DEC-018, DEC-162).
 //   sql/: o nome NNN_assunto.sql, sem número repetido nem pulado; o cabeçalho (o que é, quem usa, pode rodar de novo);
 //   os dois SET LOCAL do começo; nenhum BEGIN/COMMIT; nenhum $1, $2... (o arquivo roda pelo EXECUTE da toada.aplicar_sql,
 //   sem parâmetros).
@@ -17,6 +18,37 @@ import fs from 'node:fs'; import path from 'node:path';
 const erros = [];
 const erro = (onde, msg) => erros.push(`${onde}: ${msg}`);
 const ERRO_DE_TODOS = 'nome:01 - Sistema - Falhas';
+
+// Todo envio pelo Resend avisa o administrador quando não sai (DEC-018): o nó segue pela saída de erro, e todo caminho
+// de falha (a saída de erro e o "não" do "O e-mail saiu?") chega a um registro, sem filtro pelo código HTTP. Um 401 da
+// chave ou um 403 do domínio é uma recusa e precisa aparecer (o 16 escondia a recusa 4xx, DEC-162).
+const REGISTRA = /registrar_falha|admin_aviso_nao_saiu|admin_aceite_nao_saiu/;
+function emailNaoSaiu(f, w, n) {
+  const by = Object.fromEntries((w.nodes || []).map(x => [x.name, x]));
+  const saidas = (nome, i) => (((w.connections || {})[nome]?.main || [])[i] || []).map(c => c.node).filter(x => by[x]);
+  const chega = (nome, vistos) => {
+    if (REGISTRA.test(JSON.stringify(by[nome].parameters || {}))) return true;
+    if (vistos.has(nome)) return true;
+    vistos.add(nome);
+    const qtas = by[nome].type === 'n8n-nodes-base.if' ? 2 : Math.max(((w.connections || {})[nome]?.main || []).length, 1);
+    for (let i = 0; i < qtas; i++) {
+      const d = saidas(nome, i);
+      if (!d.length || !d.every(x => chega(x, new Set(vistos)))) return false;
+    }
+    return true;
+  };
+  if (n.onError !== 'continueErrorOutput') { erro(f, `o nó "${n.name}" manda e-mail sem a saída de erro (onError: continueErrorOutput)`); return; }
+  // O "O e-mail saiu?" pode vir direto ou depois de nós de código ("Ver a resposta do Resend"): o "não" dele é falha.
+  const ifs = []; const fila = [...saidas(n.name, 0)]; const vistos = new Set();
+  while (fila.length) {
+    const x = fila.shift(); if (vistos.has(x)) continue; vistos.add(x);
+    if (by[x].type === 'n8n-nodes-base.if') ifs.push(x);
+    else if (by[x].type === 'n8n-nodes-base.code') fila.push(...saidas(x, 0));
+  }
+  const inicio = [...saidas(n.name, 1), ...ifs.flatMap(x => saidas(x, 1))];
+  if (!inicio.length || !inicio.every(x => chega(x, new Set())))
+    erro(f, `o nó "${n.name}" tem um caminho em que o e-mail não sai e nada vai ao administrador (DEC-018)`);
+}
 
 for (const f of fs.existsSync('n8n') ? fs.readdirSync('n8n').filter(x => x.endsWith('.json')).sort() : []) {
   let w; try { w = JSON.parse(fs.readFileSync(path.join('n8n', f), 'utf8')); } catch (e) { erro(f, 'JSON inválido'); continue; }
@@ -44,6 +76,7 @@ for (const f of fs.existsSync('n8n') ? fs.readdirSync('n8n').filter(x => x.endsW
       }
     }
     const txt = JSON.stringify(n.parameters || {});
+    if (/api\.resend\.com/.test(JSON.stringify(n.parameters || {}))) emailNaoSaiu(f, w, n);
     if (/(sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}|password["']?\s*[:=]\s*["'][^"']{6,})/i.test(txt)) erro(f, `o nó "${n.name}" parece ter um segredo escrito`);
   }
 }

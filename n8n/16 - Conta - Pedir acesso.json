@@ -4,7 +4,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Conta - Pedir acesso\n\nO pedido de acesso pelo site (acesso.md, DEC-150). A regra fica no banco (sql/014_acesso); aqui só se lê o pedido, chama a função, responde e manda o e-mail.\n\n1. **POST /acesso/pedir** { email, tem_14 }: o limite da rede (**toada.conferir_ip**, 'acesso_pedir', DEC-129) e a **toada.acesso_pedir**, que grava ou refaz o pedido e diz o que mandar: o link de confirmação, o aceite de novo, \"a conta já existe\" ou nada (o recusado há menos de 30 dias). **A resposta é a mesma em todos os casos e sai antes do e-mail**: nem ela nem o tempo dizem se o e-mail já pediu, foi aceito ou tem conta. O e-mail que não sai volta o pedido a como estava (**toada.acesso_envio_falhou**) e a falha vai para o administrador.\n2. **POST /acesso/confirmar** { codigo, confirmar }: o limite da rede ('acesso_confirmar') e a **toada.acesso_ver** (a página abre e mostra o e-mail escondido) ou a **toada.acesso_confirmar** (o toque em \"Confirmar o pedido\"). Abrir o link não confirma nada: o antivírus do e-mail abre links sozinho.\n\nO código do link e o e-mail só passam daqui para o **Resend** (credencial **Resend (Toada)**) e nunca voltam ao navegador. Nenhuma execução fica guardada.",
+        "content": "## Conta - Pedir acesso\n\nO pedido de acesso pelo site (acesso.md, DEC-150). A regra fica no banco (sql/014_acesso); aqui só se lê o pedido, chama a função, responde e manda o e-mail.\n\n1. **POST /acesso/pedir** { email, tem_14 }: o limite da rede (**toada.conferir_ip**, 'acesso_pedir', DEC-129) e a **toada.acesso_pedir**, que grava ou refaz o pedido e diz o que mandar: o link de confirmação, o aceite de novo, \"a conta já existe\" ou nada (o recusado há menos de 30 dias). **A resposta é a mesma em todos os casos e sai antes do e-mail**: nem ela nem o tempo dizem se o e-mail já pediu, foi aceito ou tem conta. O e-mail que não sai volta o pedido a como estava (**toada.acesso_envio_falhou**) e a falha vai sempre para o administrador, com o código HTTP do Resend (401 é a chave; 403 ou 422, o remetente ou o domínio), sem o endereço.\n2. **POST /acesso/confirmar** { codigo, confirmar }: o limite da rede ('acesso_confirmar') e a **toada.acesso_ver** (a página abre e mostra o e-mail escondido) ou a **toada.acesso_confirmar** (o toque em \"Confirmar o pedido\"). Abrir o link não confirma nada: o antivírus do e-mail abre links sozinho.\n\nO código do link e o e-mail só passam daqui para o **Resend** (credencial **Resend (Toada)**) e nunca voltam ao navegador. Nenhuma execução fica guardada.",
         "height": 520,
         "width": 560
       },
@@ -368,9 +368,9 @@
     {
       "parameters": {
         "operation": "executeQuery",
-        "query": "-- Só o tipo, nunca o endereço nem o código (DEC-018).\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "query": "-- Toda recusa do Resend vai ao administrador, com o código HTTP (401: a chave; 403 ou 422: o remetente ou o\n-- domínio), nunca o endereço nem o código do link (DEC-018). A pessoa vê a mesma resposta de sempre.\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
         "options": {
-          "queryReplacement": "={{ [ '16 - Conta - Pedir acesso', 'Mandar o e-mail', 'email_nao_saiu' ] }}"
+          "queryReplacement": "={{ [ '16 - Conta - Pedir acesso', 'Mandar o e-mail', 'email_nao_saiu' + ($('O e-mail saiu?').isExecuted && $('O e-mail saiu?').first().json.statusCode ? ' (HTTP ' + $('O e-mail saiu?').first().json.statusCode + ')' : ' (sem resposta)') ] }}"
         }
       },
       "id": "d3af9b12-4e85-42a3-95a7-70f06998f559",
@@ -387,40 +387,6 @@
         }
       },
       "onError": "continueRegularOutput"
-    },
-    {
-      "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "loose",
-            "version": 2
-          },
-          "conditions": [
-            {
-              "id": "978e124e-3bd7-437e-8d41-eb9f41778f75",
-              "leftValue": "={{ !(Number($('Mandar o e-mail').first().json.statusCode) >= 400 && Number($('Mandar o e-mail').first().json.statusCode) < 500) }}",
-              "rightValue": "",
-              "operator": {
-                "type": "boolean",
-                "operation": "true",
-                "singleValue": true
-              }
-            }
-          ],
-          "combinator": "and"
-        },
-        "options": {}
-      },
-      "id": "1e5e65bf-6c59-4c65-b4c5-7fc16a49a286",
-      "name": "Falha do sistema?",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
-      "position": [
-        2860,
-        -220
-      ]
     },
     {
       "parameters": {
@@ -810,17 +776,6 @@
       ]
     },
     "Voltar o pedido": {
-      "main": [
-        [
-          {
-            "node": "Falha do sistema?",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Falha do sistema?": {
       "main": [
         [
           {

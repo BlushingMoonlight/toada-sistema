@@ -59,7 +59,7 @@ já foi aceito ou já tem conta (como a DEC-147 no administrador). O que muda é
 **Limites** (os mesmos da entrada do app, DEC-126 e DEC-129): até 5 e-mails por hora para o mesmo endereço e o limite
 da rede da DEC-129 ("Muitos pedidos desta rede agora. Espere alguns minutos e tente de novo."). A resposta sai **antes** do e-mail
 (como no "Esqueci a senha" do administrador, DEC-147): o e-mail que não sai volta o pedido a como estava, a falha vai
-para o administrador (DEC-018), e a pessoa usa "Não chegou? Mandar de novo".
+para o administrador sempre, com o código HTTP do envio (DEC-018, DEC-162), e a pessoa usa "Não chegou? Mandar de novo".
 
 **Menos de 14 anos:** sem a caixa marcada, o pedido não segue e diz que o Toada é a partir de 14 anos; nada é guardado
 (como o passo 2 do Começo, DEC-012). De 14 a 17, o pedido é igual ao de qualquer pessoa: o modo de 14 a 17 e o
