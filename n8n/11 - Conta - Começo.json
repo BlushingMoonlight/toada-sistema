@@ -13,8 +13,8 @@
         -640
       ],
       "parameters": {
-        "content": "## Começo e perfil (o app)\n\nTrês webhooks do app (entrada.md; dados.md, seções 1 a 3). Todos leem o token do cabeçalho Authorization e chamam o **porteiro (workflow 03)**: só a própria pessoa (`quem` = pessoa) segue; o responsável e quem não tem sessão recebem 401.\n\n1. **POST /comeco** { origem: comeco ou correcao, dados }: a **toada.salvar_perfil** grava, de uma vez só (ou nada), o consentimento dos dados de saúde, o nome, a rotina, o corpo e a pesagem, o objetivo, as experiências e a triagem com o \"Antes do déficit\". O modo de 14 a 17 anos fica no banco: sem perder gordura, sem peso-alvo nem ritmo e sem o \"Antes do déficit\" (DEC-012). Devolve as **restrições** que valem para a pessoa (regulacao.md).\n2. **POST /perfil**: a **toada.ver_perfil** devolve tudo o que está gravado, para a pessoa ver e corrigir.\n3. **POST /perfil/apagar** { o_que: saude, pesagens, corpo, objetivos ou tudo }: a **toada.apagar_perfil** apaga a parte pedida. A conta continua (a exclusão da conta é o workflow 14).\n\nDado sensível (LGPD, art. 11): nenhuma execução fica guardada, nem a que dá certo nem a que falha (DEC-130).",
-        "height": 560,
+        "content": "## Começo e perfil (o app)\n\nSete webhooks do app (entrada.md; dados.md, seções 1 a 3). Todos leem o token do cabeçalho Authorization e chamam o **porteiro (workflow 03)**: só a própria pessoa (`quem` = pessoa) segue; o responsável e quem não tem sessão recebem 401.\n\n1. **POST /comeco** { origem: comeco ou correcao, dados }: a **toada.salvar_perfil** grava, de uma vez só (ou nada), o consentimento dos dados de saúde, o nome, a rotina, o corpo e a pesagem, o objetivo, as experiências e a triagem com o \"Antes do déficit\". O modo de 14 a 17 anos fica no banco: sem perder gordura, sem peso-alvo nem ritmo e sem o \"Antes do déficit\" (DEC-012). Devolve as **restrições** que valem para a pessoa (regulacao.md).\n2. **POST /perfil**: a **toada.ver_perfil** devolve tudo o que está gravado, para a pessoa ver e corrigir.\n3. **POST /perfil/apagar** { o_que: saude, pesagens, corpo, objetivos, metas ou tudo }: a **toada.apagar_perfil** apaga a parte pedida. A conta continua (a exclusão da conta é o workflow 14).\n4. **POST /perfil/medidas** { medidas, lado }: a **toada.registrar_medidas** grava a cintura (V2 e o \"Aos poucos\"; as outras medidas da fita abrem na entrega 4); só 18 ou mais.\n5. **POST /perfil/lesao** { acao, ... }: a **toada.mudar_lesao** registra uma lesão ou dor (a região do catálogo) ou marca que melhorou.\n6. **POST /perfil/historico-peso** { peso_maior_kg, peso_menor_kg, tentativas }, os três sempre (null no vazio): a **toada.salvar_historico_peso** grava ou apaga (tudo vazio) o histórico de peso opcional; só 18 ou mais.\n7. **POST /perfil/alerta** { id }: a **toada.encerrar_alerta** tira o alerta de segurança quando a pessoa confirma que foi atendida (\"Já fui atendido\", V6; DEC-175).\n\nDado sensível (LGPD, art. 11): nenhuma execução fica guardada, nem a que dá certo nem a que falha (DEC-130).",
+        "height": 780,
         "width": 560
       }
     },
@@ -347,7 +347,7 @@
         900
       ],
       "parameters": {
-        "jsCode": "// O que apagar: saude, pesagens, corpo, objetivos ou tudo. O banco recusa o resto.\nconst w = $('Receber o apagar').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body || {};\nconst o_que = typeof b.o_que === 'string' ? b.o_que.slice(0, 20) : '';\nreturn [{ json: { token, o_que } }];\n"
+        "jsCode": "// O que apagar: saude, pesagens, corpo, objetivos, metas ou tudo. O banco recusa o resto.\nconst w = $('Receber o apagar').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body || {};\nconst o_que = typeof b.o_que === 'string' ? b.o_que.slice(0, 20) : '';\nreturn [{ json: { token, o_que } }];\n"
       }
     },
     {
@@ -514,6 +514,674 @@
         "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'erro' }) }}",
         "options": {
           "responseCode": 500
+        }
+      }
+    },
+    {
+      "id": "b6004eab-bb92-4481-b9a0-1f26234c77c7",
+      "name": "Receber as medidas",
+      "webhookId": "895b8b6b-648e-4f0a-be71-23d1569c6032",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        1400
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "perfil/medidas",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      }
+    },
+    {
+      "id": "6f601264-ebe5-4067-b4b6-430744aa0151",
+      "name": "Ler as medidas",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        1400
+      ],
+      "parameters": {
+        "jsCode": "// As medidas da fita { medidas: [{ tipo, valor_cm }], lado }. O banco confere os tipos, os valores e a faixa.\nconst w = $('Receber as medidas').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body || {};\nconst ok = Array.isArray(b.medidas) && b.medidas.length <= 11;\nconst dados = { medidas: ok ? b.medidas.map(x => ({ tipo: String((x || {}).tipo || '').slice(0, 20), valor_cm: Number((x || {}).valor_cm) })) : [] };\nif (b.lado === 'direito' || b.lado === 'esquerdo') dados.lado = b.lado;\nreturn [{ json: { ok, token, dados: JSON.stringify(dados) } }];\n"
+      }
+    },
+    {
+      "id": "a8ab63a2-7a5d-4063-ab3c-e94a4a70b92e",
+      "name": "Pedido certo? (medidas)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        1400
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "812e8f59-e341-439d-872a-b5347673f239",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "aeb3c937-d630-4c07-98c9-80abfa496d63",
+      "name": "Conferir quem é (medidas)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        660,
+        1320
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "D12Ei2v8sUdg56VG",
+          "mode": "id",
+          "cachedResultName": "03 - Sistema - Porteiro"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "80d37443-92bf-48a9-bded-ab1c67d0d784",
+      "name": "É a própria pessoa? (medidas)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        1320
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "9626741b-d681-4aed-bfe1-dbfb9808ac12",
+              "leftValue": "={{ $json.ok === true && $json.quem === 'pessoa' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "8449ca3b-f14d-447a-86b3-915f87d04447",
+      "name": "Gravar as medidas",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1100,
+        1240
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- As medidas da fita, todas ou nenhuma; só 18 ou mais (DEC-066, DEC-175).\nSELECT toada.registrar_medidas($1::uuid, $2::jsonb) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.pessoa_id, $('Ler as medidas').first().json.dados ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "5e15a890-fa63-4e27-9e5c-b2c741d75857",
+      "name": "Receber a lesão",
+      "webhookId": "4cffdeeb-aad0-4e91-b1f2-29b5b78d0bc2",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        1900
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "perfil/lesao",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      }
+    },
+    {
+      "id": "0e006a76-a0a4-4fb8-8c4e-0a61ab0db871",
+      "name": "Ler a lesão",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        1900
+      ],
+      "parameters": {
+        "jsCode": "// Uma lesão ou dor { acao: registrar, regiao, lado, desde, piora_com_movimento } ou { acao: melhorou, id }. Sem texto livre.\nconst w = $('Receber a lesão').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body || {};\nconst s = (v, n) => typeof v === 'string' ? v.slice(0, n) : undefined;\nconst dados = { acao: s(b.acao, 10), regiao: s(b.regiao, 12), lado: s(b.lado, 10), desde: s(b.desde, 10), piora_com_movimento: s(b.piora_com_movimento, 8), id: s(b.id, 36) };\nreturn [{ json: { ok: dados.acao === 'registrar' || dados.acao === 'melhorou', token, dados: JSON.stringify(dados) } }];\n"
+      }
+    },
+    {
+      "id": "4c048129-29fd-4c3f-8903-32aced6ab575",
+      "name": "Pedido certo? (lesão)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        1900
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "812e8f59-e341-439d-872a-b5347673f239",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "81b2c0ac-0c09-4853-9d2d-a631e58e3f20",
+      "name": "Conferir quem é (lesão)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        660,
+        1820
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "D12Ei2v8sUdg56VG",
+          "mode": "id",
+          "cachedResultName": "03 - Sistema - Porteiro"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "418d5fd7-007f-42d0-a550-f015f3627b42",
+      "name": "É a própria pessoa? (lesão)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        1820
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "9626741b-d681-4aed-bfe1-dbfb9808ac12",
+              "leftValue": "={{ $json.ok === true && $json.quem === 'pessoa' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "56bbe595-a044-4180-b227-056671503de8",
+      "name": "Gravar a lesão",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1100,
+        1740
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Registra a lesão ou marca que melhorou; a região é a do catálogo (DEC-059, DEC-175).\nSELECT toada.mudar_lesao($1::uuid, $2::jsonb) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.pessoa_id, $('Ler a lesão').first().json.dados ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "c4c8327a-14f3-4b70-a5e6-b4404709808a",
+      "name": "Receber o histórico de peso",
+      "webhookId": "1ba6d088-6177-4d35-b974-0f3370c345e6",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        2400
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "perfil/historico-peso",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      }
+    },
+    {
+      "id": "e77eb583-7742-4ab4-8801-dcf96f3f95ca",
+      "name": "Ler o histórico de peso",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        2400
+      ],
+      "parameters": {
+        "jsCode": "// O histórico de peso opcional { peso_maior_kg, peso_menor_kg, tentativas }: o app manda sempre os três (null no que\n// ficou vazio), porque a gravação substitui tudo; tudo vazio apaga. Peso que não é número é recusado (400), nunca vira vazio.\nconst w = $('Receber o histórico de peso').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body || {};\nconst CAMPOS = ['peso_maior_kg', 'peso_menor_kg', 'tentativas'];\nconst numeroOuVazio = v => v === null || (typeof v === 'number' && Number.isFinite(v));\nconst certo = typeof b === 'object' && b !== null && CAMPOS.every(k => k in b)\n  && numeroOuVazio(b.peso_maior_kg) && numeroOuVazio(b.peso_menor_kg)\n  && (b.tentativas === null || (typeof b.tentativas === 'string' && b.tentativas.length <= 20));\nconst dados = certo ? { peso_maior_kg: b.peso_maior_kg, peso_menor_kg: b.peso_menor_kg, tentativas: b.tentativas } : null;\nreturn [{ json: { ok: certo, token, dados: JSON.stringify(dados) } }];\n"
+      }
+    },
+    {
+      "id": "8aabd00a-c2d2-433d-af4e-ad877cc38c9d",
+      "name": "Pedido certo? (histórico de peso)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        2400
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "812e8f59-e341-439d-872a-b5347673f239",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "03751cd1-b971-499e-9375-5bc1a5ed38c7",
+      "name": "Conferir quem é (histórico de peso)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        660,
+        2320
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "D12Ei2v8sUdg56VG",
+          "mode": "id",
+          "cachedResultName": "03 - Sistema - Porteiro"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "a65cbffd-0b29-4e82-8151-e11472424b5f",
+      "name": "É a própria pessoa? (histórico de peso)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        2320
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "9626741b-d681-4aed-bfe1-dbfb9808ac12",
+              "leftValue": "={{ $json.ok === true && $json.quem === 'pessoa' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "77f0249c-e189-40c5-a207-87438df93b04",
+      "name": "Gravar o histórico de peso",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1100,
+        2240
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Grava ou apaga o histórico de peso; só 18 ou mais (DEC-062, DEC-175).\nSELECT toada.salvar_historico_peso($1::uuid, $2::jsonb) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o histórico de peso').first().json.dados ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "0e36f30f-b3db-4ff1-b8a9-37cf541583d2",
+      "name": "Receber o alerta",
+      "webhookId": "d9b3f429-5da6-4a05-822d-83d910e49b26",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        2900
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "perfil/alerta",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      }
+    },
+    {
+      "id": "90f2dee5-54b0-48fd-9a65-5577284ad07a",
+      "name": "Ler o alerta",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        2900
+      ],
+      "parameters": {
+        "jsCode": "// \"Já fui atendido\" { id }: a pessoa confirma que passou por um profissional.\nconst w = $('Receber o alerta').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body || {};\nconst id = typeof b.id === 'string' && /^[0-9a-f-]{36}$/i.test(b.id) ? b.id.toLowerCase() : '';\nreturn [{ json: { ok: id !== '', token, dados: id } }];\n"
+      }
+    },
+    {
+      "id": "033616ea-187f-4ac0-8dcc-2e684a9885bc",
+      "name": "Pedido certo? (alerta)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        2900
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "812e8f59-e341-439d-872a-b5347673f239",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "c59896b8-895d-4d5b-919b-53ad47b29027",
+      "name": "Conferir quem é (alerta)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        660,
+        2820
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "D12Ei2v8sUdg56VG",
+          "mode": "id",
+          "cachedResultName": "03 - Sistema - Porteiro"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "6f86362d-2803-4d7a-ba60-2732801cfcd3",
+      "name": "É a própria pessoa? (alerta)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        2820
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "9626741b-d681-4aed-bfe1-dbfb9808ac12",
+              "leftValue": "={{ $json.ok === true && $json.quem === 'pessoa' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "8324d4b5-1949-49a2-9876-e19be92e9a76",
+      "name": "Encerrar o alerta",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1100,
+        2740
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- \"Já fui atendido\": o alerta sai, menos o de IMC por idade, que só sai pela regra (DEC-175).\nSELECT toada.encerrar_alerta($1::uuid, $2::uuid) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o alerta').first().json.dados ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
         }
       }
     }
@@ -748,6 +1416,382 @@
       ]
     },
     "Apagar a parte pedida": {
+      "main": [
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber as medidas": {
+      "main": [
+        [
+          {
+            "node": "Ler as medidas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler as medidas": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (medidas)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (medidas)": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é (medidas)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é (medidas)": {
+      "main": [
+        [
+          {
+            "node": "É a própria pessoa? (medidas)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É a própria pessoa? (medidas)": {
+      "main": [
+        [
+          {
+            "node": "Gravar as medidas",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gravar as medidas": {
+      "main": [
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber a lesão": {
+      "main": [
+        [
+          {
+            "node": "Ler a lesão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler a lesão": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (lesão)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (lesão)": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é (lesão)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é (lesão)": {
+      "main": [
+        [
+          {
+            "node": "É a própria pessoa? (lesão)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É a própria pessoa? (lesão)": {
+      "main": [
+        [
+          {
+            "node": "Gravar a lesão",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gravar a lesão": {
+      "main": [
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber o histórico de peso": {
+      "main": [
+        [
+          {
+            "node": "Ler o histórico de peso",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o histórico de peso": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (histórico de peso)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (histórico de peso)": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é (histórico de peso)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é (histórico de peso)": {
+      "main": [
+        [
+          {
+            "node": "É a própria pessoa? (histórico de peso)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É a própria pessoa? (histórico de peso)": {
+      "main": [
+        [
+          {
+            "node": "Gravar o histórico de peso",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gravar o histórico de peso": {
+      "main": [
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber o alerta": {
+      "main": [
+        [
+          {
+            "node": "Ler o alerta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o alerta": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (alerta)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (alerta)": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é (alerta)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é (alerta)": {
+      "main": [
+        [
+          {
+            "node": "É a própria pessoa? (alerta)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É a própria pessoa? (alerta)": {
+      "main": [
+        [
+          {
+            "node": "Encerrar o alerta",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Encerrar o alerta": {
       "main": [
         [
           {

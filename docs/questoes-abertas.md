@@ -10,7 +10,7 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-223**. (A Q-129 ficou sem uso.)
+Próximo número livre: **Q-224**. (A Q-129 ficou sem uso.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
@@ -22,6 +22,16 @@ pela DEC-115); a Q-187 (as ações rápidas do Hoje), a DEC-113; a Q-188 (a tela
 dos códigos) virou a DEC-111. A última da Fase 2, a Q-174, virou a DEC-089; as do banco no Supabase (Q-175 a Q-179 e
 Q-181) viraram as DEC-095 a DEC-099 e a DEC-101, e a Q-180 saiu com o Supabase (DEC-110); o nome do app (Q-182) virou a
 DEC-102, e o artigo (Q-185), a DEC-105. Depois vêm as tarefas do Jean, separadas: não mudam o fluxo nem o desenho.
+
+- **Q-223** Como o alerta de segurança sai, e o que dele a pessoa vê e apaga (DEC-175; [ia.md](fluxo/ia.md), seção 7).
+  O ia.md diz que a pessoa (com a confirmação de que foi atendida) ou o tempo, "para os alertas leves", tiram o alerta,
+  mas não diz quais são os leves. **Sugestão, que o `sql/022` já segue até a resposta:** (1) só a energia baixa e o
+  IMC por idade podem ter prazo; os outros só saem pela pessoa ("Já fui atendido") ou pela regra (o dado voltou); (2) o
+  de IMC por idade, de 14 a 17, não sai pelo "Já fui atendido" e nunca aparece ao adolescente, nem em "Baixar meus
+  dados" (DEC-066; o acesso do art. 18 da LGPD fica com o responsável e o canal de privacidade); (3) "apagar a saúde"
+  leva os alertas que já saíram, mas o que vale fica até sair ou até a conta ser excluída, porque é a trava que protege
+  a pessoa (tarefa jurídica do Jean, DEC-036: confirmar a base, a tutela da saúde, art. 11, II, f); pela mesma base, o
+  alerta abre mesmo sem o consentimento de saúde, e a resposta do apagar diz quantos alertas ficaram.
 
 ## Tarefas fora do esqueleto (DEC-031)
 

@@ -3,7 +3,41 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-175**.
+Próximo número livre: **DEC-176**.
+
+## DEC-175 — O PR 17b só com o que a entrega 1 usa: a cintura, as lesões, o histórico de peso e o alerta de segurança
+
+07/12/2026. Aplica o PR 17b do plano ([plano.md](fase3/plano.md), seção 4) e muda o recorte dele, pela coluna "Ordem"
+da [lista de funcionalidades](fluxo/funcionalidades.md) (DEC-010, DEC-026).
+
+- **Entra agora (`sql/022`, o workflow 11):** a cintura (8.08: V2 e a pergunta do dia 5 do "Aos poucos"), numa tabela
+  `medidas` que já recebe as outras medidas da fita, com o `lado_medida`; as lesões e dores (10.03), com a região do
+  catálogo (`regiao_carga`: joelho, quadril, lombar, punho, ombro, cotovelo, tornozelo, ou "outra"), o lado, desde
+  quando e se piora com movimento; o histórico de peso opcional (1.14); e o `alerta_seguranca` (2.08), com os motivos
+  da seção 7 do [ia.md](fluxo/ia.md). As medidas, as lesões e o histórico de peso não se gravam sem o consentimento de
+  saúde (DEC-135); o alerta, sim, porque é a trava que protege a pessoa (tutela da saúde, LGPD, art. 11, II, f; a
+  confirmar na Q-223). As medidas e o histórico de peso só de 18 anos em diante (DEC-066, DEC-062), e a data corrigida
+  para menos de 18 apaga os dois. Na entrega 1, o `POST /perfil/medidas` aceita só a cintura.
+- **Fica com a entrega dela:** Medidas do corpo (E6, 16.01) e a bioimpedância (16.02), na entrega 4, com o workflow 64;
+  o teste de campo (6.07), na 2; os testes repetidos (8.13), na 4. A cintura pela altura e a gordura estimada (8.02,
+  8.09), na 4, com o 60. Assim nenhum dado é guardado antes da tela que o usa.
+- **Sem texto livre:** a lesão é só região, lado, data e "piora com movimento" (sim, não, não sei), e as tentativas de
+  perder peso viram opções (nenhuma, uma ou duas, três ou mais, prefiro não dizer); antes, o `historico_peso` dizia
+  "kg e texto". Menos dado sensível escrito à mão, e a região casa com o catálogo para tirar o exercício do plano.
+- **O que o alerta pausa** (a `toada.restricoes` ganha o bloco do alerta; o resto da função do `sql/008` não muda):
+  transtorno alimentar, energia baixa, exame crítico e sofrimento tiram o déficit; transtorno alimentar, exame crítico
+  e sofrimento escondem as calorias e o gasto (também no PQ e na última mudança, pelo `sql/021`); dor no peito,
+  rabdomiólise e sofrimento param o treino; exame crítico, dor no peito e rabdomiólise param a progressão; IMC por
+  idade e sofrimento param as propostas da Dani. Um alerta aberto por motivo. Quem abre é o workflow 21 e o motor
+  (`toada.abrir_alerta`, no PR 19); a pessoa tira com "Já fui atendido" em V6 (`POST /perfil/alerta`); a regra tira a
+  energia baixa, o IMC por idade e o exame crítico quando o dado volta, e o IMC por idade sai sozinho aos 18 (só abre
+  de 14 a 17). O IMC por idade nunca aparece à pessoa: fica fora da lista de alertas e dos motivos das restrições, e só
+  pausa as propostas. O que passou do prazo sai como "tempo" antes de abrir, encerrar e apagar. O resto da regra (quais têm prazo, o que a
+  pessoa vê e apaga) é a Q-223, e o `sql/022` segue a sugestão dela até a resposta.
+- **Os caminhos novos do 11:** `POST /perfil/medidas`, `/perfil/lesao`, `/perfil/historico-peso` e `/perfil/alerta`.
+  O texto do 11 sobre o que se apaga passa a citar "metas" (a ponta que ficou do PR 17, DEC-174).
+- **Apagar:** "apagar o corpo" leva as medidas; "apagar a saúde" leva as lesões, o histórico de peso e os alertas que
+  já saíram. Os meus dados levam tudo, menos o alerta de IMC por idade (DEC-066, Q-223).
 
 ## DEC-174 — As metas no servidor: a conta do Começo, "Mudar meta" com limites e o PR 17 só com as metas
 
