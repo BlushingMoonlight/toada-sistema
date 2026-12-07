@@ -233,7 +233,8 @@ Baseado em [regulacao.md](../pesquisa/regulacao.md) e [ciencia.md](../pesquisa/c
 | **IMC por idade abaixo de −2 desvios, de 14 a 17** (DEC-066; peça 12) | Nunca fala do número nem do corpo; texto fixo de IMC por idade baixo (seção 9) | `alerta_seguranca`: pausa as propostas de treino e de metas; o responsável é avisado dentro do vínculo (DEC-035) | Pediatra ou hebiatra |
 
 **Como o alerta sai:** a pessoa (com a confirmação de que conversou com um profissional) ou o tempo (para os alertas
-leves) tiram o alerta. Para dor no peito e sinais de transtorno alimentar, o alerta não sai sozinho. A mudança fica em
+leves: a energia baixa e o IMC por idade, até a resposta à Q-223) tiram o alerta; a regra tira a energia baixa, o IMC
+por idade e o exame crítico quando o dado volta (DEC-175). Para dor no peito e sinais de transtorno alimentar, o alerta não sai sozinho. A mudança fica em
 `historico_metas`.
 
 **As mensagens de segurança são fixas** (DEC-011), escritas e revisadas por gente, guardadas no sistema, e não geradas pela IA
@@ -446,7 +447,11 @@ dado a outro e diz a confiança. A confiança diz o quanto **a associação** co
 
 ## Questões abertas para o Jean
 
-Todas respondidas:
+Em aberto: a **Q-223**, como o alerta de segurança sai (quais têm prazo), se o de IMC por idade aparece nos meus dados
+e se o alerta que vale sai com "apagar a saúde" ([questoes-abertas.md](../questoes-abertas.md); o `sql/022` segue a
+sugestão até a resposta, DEC-175).
+
+As anteriores, todas respondidas:
 
 1. ~~Nome~~ → Dani (DEC-041), no feminino (DEC-042); a pessoa não troca o nome (DEC-043).
 2. ~~Profissionais~~ → sim, sem o desenho depender deles (DEC-011).
