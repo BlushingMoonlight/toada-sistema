@@ -103,7 +103,7 @@ BEGIN
   ELSE
     v_metas := toada.metas_do_dia(p_pessoa);
   END IF;
-  -- De 14 a 17, na gestação (fora do Modo profissional, DEC-054) e com transtorno alimentar (o histórico ou o alerta),
+  -- De 14 a 17, na gestação (em qualquer caso, pela toada.restricoes: o Modo profissional da DEC-054 ainda não existe no servidor e, quando entrar, devolve as calorias) e com transtorno alimentar (o histórico ou o alerta),
   -- o gasto e as calorias não existem para a pessoa (DEC-063): saem as chaves, não só o número. A regra é a da
   -- toada.restricoes, a mesma da toada.metas_do_dia e do PQ.
   v_sem := coalesce((toada.restricoes(p_pessoa) ->> 'sem_calorias_a_vista')::boolean, v_fe = '14-17');
