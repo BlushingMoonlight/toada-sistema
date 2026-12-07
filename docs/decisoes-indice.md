@@ -1,7 +1,7 @@
 # Índice das decisões que valem
 
-Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 160
-decisões valem; 17 substituídas por inteiro ficam de fora. Para ler uma, busque `## DEC-NNN` no decisoes.md e leia só
+Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 159
+decisões valem; 18 substituídas por inteiro ficam de fora. Para ler uma, busque `## DEC-NNN` no decisoes.md e leia só
 o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 
 - **DEC-177** As telas do PR 18 antes da Comida, da conversa e da correção da saúde
@@ -14,7 +14,7 @@ o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 - **DEC-170** Sem limite diário de mensagens e de fotos no grupo convidado
 - **DEC-169** O "Healthcare Addendum" da OpenAI não se aplica ao Toada
 - **DEC-168** O responsável autoriza sabendo que a Dani é uma IA da OpenAI
-- **DEC-167** A transferência à OpenAI pelo consentimento do art. 33, VIII, numa tela própria
+- **DEC-167** A transferência à OpenAI pelo consentimento do art. 33, VIII, numa tela própria (em parte: DEC-172)
 - **DEC-165** Os modelos da OpenAI: o `gpt-6-luna` na conversa, comparado pelos cenários
 - **DEC-164** Enquanto o Hoje não existe, o Início é "Sua conta foi criada"
 - **DEC-163** Toda credencial pelo nome e pelo id, e só no serviço dela
@@ -54,7 +54,7 @@ o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 - **DEC-129** O limite por IP do pedido de código, no próprio Toada
 - **DEC-128** O site do Toada publicado por uma Action, com o endereço da API num segredo
 - **DEC-127** A cópia diária não para pela publicação que uma verde cobriu
-- **DEC-126** Entrar pelo código: o workflow 10, o e-mail e os limites
+- **DEC-126** Entrar pelo código: o workflow 10, o e-mail e os limites (em parte: DEC-129)
 - **DEC-125** A conta no banco: o código de entrada, a sessão e a limpeza
 - **DEC-124** O 04 publica a base técnica; só o aprovado vale, e versão aprovada não muda
 - **DEC-123** A entrega 1 em 28 PRs; as tarefas do Jean na saas-standards#2
@@ -78,7 +78,7 @@ o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 - **DEC-103** Sem domínio por enquanto: o app em teste no GitHub Pages
 - **DEC-102** O app se chama Toada
 - **DEC-094** O Merge passa a ser do orquestrador
-- **DEC-093** O banco é o Supabase (o Toada é o piloto)
+- **DEC-093** O banco é o Supabase (o Toada é o piloto) (em parte: DEC-110)
 - **DEC-092** A Fase 2 fecha
 - **DEC-091** A autorização do responsável é uma marca, e confirmar o vínculo leva 4 toques
 - **DEC-090** Devolver um pagamento e pausar o acesso pelo administrador (em parte: DEC-150)
@@ -133,12 +133,11 @@ o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 - **DEC-041** A IA se chama Dani
 - **DEC-040** Direção visual A, "Painel calmo"
 - **DEC-039** As regras da Fase 2 e os links de Merge no fim de toda entrega
-- **DEC-038** Domínio
 - **DEC-037** O custo da IA é medido na prática
-- **DEC-036** O Jean cuida da parte jurídica
+- **DEC-036** O Jean cuida da parte jurídica (em parte: DEC-100)
 - **DEC-035** Aos 17, o responsável tem a mesma área de 14 a 16: o vínculo vale de 14 a 17 (em parte: DEC-150)
 - **DEC-031** O que não é decisão de produto vira tarefa, fora do esqueleto
-- **DEC-030** Técnica: Strava, bases de alimentos, exclusão e faixas dos workflows
+- **DEC-030** Técnica: Strava, bases de alimentos, exclusão e faixas dos workflows (em parte: DEC-076)
 - **DEC-029** Dados e motor
 - **DEC-028** A IA e os avisos
 - **DEC-027** Começo e telas
@@ -161,6 +160,6 @@ o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 - **DEC-006** Direção de design: Painel do dia, com o tom do Treinador silencioso
 - **DEC-005** Ligação do n8n com o GitHub, igual à da RXSync
 - **DEC-004** Fluxo e design são trabalhos separados
-- **DEC-003** Arquitetura inicial
+- **DEC-003** Arquitetura inicial (em parte: DEC-096)
 - **DEC-002** Dois repositórios
 - **DEC-001** O nome é Toada

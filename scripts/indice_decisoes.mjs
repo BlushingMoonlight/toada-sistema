@@ -21,15 +21,29 @@ const texto = fs.readFileSync(FONTE, 'utf8');
 const blocos = texto.split(/^(?=## DEC-\d+ )/m).filter((b) => b.startsWith('## DEC-'));
 const vigentes = [];
 let fora = 0;
+// 1ª passada: o título e o texto de cada decisão, e quem cada uma diz que substitui ("Substitui a parte ... da DEC-X",
+// "Substitui, na DEC-X, ...", "substitui a DEC-X nesse ponto"): a antiga ganha a marca "em parte" da nova.
+const lidas = [];
+const substituidaPor = {};
 for (const b of blocos) {
   const [cab, ...corpo] = b.split('\n');
   const m = cab.match(/^## (DEC-\d+) — (.+)$/);
-  if (!m) { console.log(`::error::Cabeçalho fora do padrão "## DEC-NNN — título": ${cab}`); process.exit(1); }
-  const [, num, titulo] = m;
+  if (!m) { console.log(`::error::Cabeçalho fora do padrão "## DEC-NNN — título" (com o travessão): ${cab}`); process.exit(1); }
   const resto = corpo.join('\n');
-  if (/substituída/i.test(titulo) || /^\*\*Substituída pela DEC-\d+/m.test(resto) || /\*\*Substituída pela\s+DEC-\d+/.test(resto.split(/\n\n/).slice(0, 3).join('\n'))) { fora++; continue; }
-  const parte = [...new Set([...resto.matchAll(/(?:substituída em parte pela|em parte substituída pela)\s+(DEC-\d+)/gi)].map((x) => x[1]))];
-  vigentes.push(`- **${num}** ${titulo}${parte.length ? ` (em parte: ${parte.join(', ')})` : ''}`);
+  lidas.push({ num: m[1], titulo: m[2], resto });
+  for (const x of resto.matchAll(/\b[Ss]ubstitui\b[^.\n]{0,80}?(DEC-\d+)/g)) {
+    if (x[1] !== m[1]) (substituidaPor[x[1]] ||= new Set()).add(m[1]);
+  }
+}
+for (const { num, titulo, resto } of lidas) {
+  // Substituída por inteiro: o título diz, ou o texto marca em negrito "**Substituída pela/por DEC-NNN" (a marca da
+  // regra do decisoes.md; "em parte" nunca vem nesse negrito).
+  if (/substituída/i.test(titulo) || /\*\*Substituída (?:pela|por)\s+DEC-\d+/.test(resto)) { fora++; continue; }
+  // Em parte: "substituída em parte pela", "em parte substituída por" e "a parte ... substituída pela DEC-NNN".
+  const parte = new Set([...resto.matchAll(/(?:substituída em parte|em parte substituída|\bparte\b[^.\n]{0,60}?substituída) (?:pela|por)\s+(DEC-\d+)/gi)].map((x) => x[1]));
+  for (const n of substituidaPor[num] || []) parte.add(n);
+  const lista = [...parte].sort((a, b) => Number(a.slice(4)) - Number(b.slice(4)));
+  vigentes.push(`- **${num}** ${titulo}${lista.length ? ` (em parte: ${lista.join(', ')})` : ''}`);
 }
 
 const saida = `# Índice das decisões que valem
