@@ -1,9 +1,10 @@
 # Índice das decisões que valem
 
-Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 159
+Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 160
 decisões valem; 18 substituídas por inteiro ficam de fora. Para ler uma, busque `## DEC-NNN` no decisoes.md e leia só
 o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 
+- **DEC-178** A Dani nasce com o cache de verdade, a conversa em janela com resumo e a resposta com teto
 - **DEC-177** As telas do PR 18 antes da Comida, da conversa e da correção da saúde
 - **DEC-176** Como o alerta de segurança sai e o que dele a pessoa vê e apaga (Q-223)
 - **DEC-175** O PR 17b só com o que a entrega 1 usa: a cintura, as lesões, o histórico de peso e o alerta de segurança
