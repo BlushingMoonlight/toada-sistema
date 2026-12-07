@@ -59,11 +59,11 @@ BEGIN
          (bia, 'ia_fora_do_brasil', true, 't1', 'responsavel', resp, now() - interval '20 minutes');
   m := toada.pode_ir_a_ia(bia) ->> 'motivo';
   n := n + 1; ASSERT m = 'sem_ia_fora_do_brasil', '14 a 17 só com a do responsável: não pode (veio ' || coalesce(m, 'ok') || ')';
-  -- A autorização dada por outro responsável, não o do vínculo, não conta.
   INSERT INTO toada.consentimentos (pessoa_id, tipo, dado, versao_texto, registrado_em) VALUES (bia, 'ia_fora_do_brasil', true, 't1', now() - interval '15 minutes');
   m := toada.pode_ir_a_ia(bia) ->> 'motivo';
   n := n + 1; ASSERT m IS NULL AND (toada.pode_ir_a_ia(bia) ->> 'ok')::boolean, '14 a 17 com as duas: devia poder (veio ' || coalesce(m, 'ok') || ')';
   n := n + 1; ASSERT toada.exigir_ia(bia), 'o portão devia deixar quem tem de 14 a 17 com as duas autorizações (DEC-173)';
+  -- A autorização dada por outro responsável, não o do vínculo, não conta.
   UPDATE toada.consentimentos SET responsavel_id = novo WHERE pessoa_id = bia AND por = 'responsavel';
   m := toada.pode_ir_a_ia(bia) ->> 'motivo';
   n := n + 1; ASSERT m = 'sem_ia_fora_do_brasil_responsavel', '14 a 17, autorização de quem não é o responsável do vínculo: não pode (veio ' || coalesce(m, 'ok') || ')';

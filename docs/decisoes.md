@@ -24,6 +24,8 @@ na API, e que a OpenAI pode auditar e suspender ou encerrar o acesso de quem des
   vínculo confirmado, dada desde a confirmação. O `sql/020` tira da `toada.pode_ir_a_ia` o fechamento até a resposta
   (o motivo `aguardando_q222`, do `sql/019`); o resto da regra não muda. O teste (`testes/sql/ia_fora_do_brasil.sql`,
   25 casos) confere que de 14 a 17 abre com as duas e fecha sem uma delas.
+- **Na prática, a porta só abre com a tela:** até a gravação do tipo novo entrar (o 3b, a V10 e a R1, antes do PR 19),
+  ninguém tem essa autorização, e nada vai à OpenAI (DEC-172).
 
 Decisão do Jean (tarefa jurídica, DEC-036).
 
