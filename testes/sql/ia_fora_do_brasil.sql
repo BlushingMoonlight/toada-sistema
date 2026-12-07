@@ -1,4 +1,4 @@
--- testes/sql/ia_fora_do_brasil.sql — O teste da porta da IA (sql/019, DEC-167, DEC-172).
+-- testes/sql/ia_fora_do_brasil.sql — O teste da porta da IA (sql/019 e sql/020, DEC-167, DEC-172, DEC-173).
 --
 -- O que é: pessoas inventadas, numa transação que volta atrás no fim (o scripts/testar_sql.mjs roda com ROLLBACK).
 --   Cada ASSERT confere o que a toada.pode_ir_a_ia devolve. Se um falhar, o teste para com a mensagem.
@@ -62,7 +62,8 @@ BEGIN
   -- A autorização dada por outro responsável, não o do vínculo, não conta.
   INSERT INTO toada.consentimentos (pessoa_id, tipo, dado, versao_texto, registrado_em) VALUES (bia, 'ia_fora_do_brasil', true, 't1', now() - interval '15 minutes');
   m := toada.pode_ir_a_ia(bia) ->> 'motivo';
-  n := n + 1; ASSERT m = 'aguardando_q222', '14 a 17 com as duas: só a Q-222 segura (veio ' || coalesce(m, 'ok') || ')';
+  n := n + 1; ASSERT m IS NULL AND (toada.pode_ir_a_ia(bia) ->> 'ok')::boolean, '14 a 17 com as duas: devia poder (veio ' || coalesce(m, 'ok') || ')';
+  n := n + 1; ASSERT toada.exigir_ia(bia), 'o portão devia deixar quem tem de 14 a 17 com as duas autorizações (DEC-173)';
   UPDATE toada.consentimentos SET responsavel_id = novo WHERE pessoa_id = bia AND por = 'responsavel';
   m := toada.pode_ir_a_ia(bia) ->> 'motivo';
   n := n + 1; ASSERT m = 'sem_ia_fora_do_brasil_responsavel', '14 a 17, autorização de quem não é o responsável do vínculo: não pode (veio ' || coalesce(m, 'ok') || ')';
@@ -92,14 +93,14 @@ BEGIN
   INSERT INTO toada.consentimentos (pessoa_id, tipo, dado, versao_texto, por, responsavel_id, registrado_em)
   VALUES (lucas, 'ia_fora_do_brasil', true, 't1', 'responsavel', resp, now() - interval '20 minutes');
   m := toada.pode_ir_a_ia(lucas) ->> 'motivo';
-  n := n + 1; ASSERT m = 'aguardando_q222', '14 a 17 com as duas: tudo o mais passa, e só a Q-222 segura (veio ' || coalesce(m, 'ok') || ')';
+  n := n + 1; ASSERT m IS NULL AND (toada.pode_ir_a_ia(lucas) ->> 'ok')::boolean, '14 a 17 com as duas autorizações: devia poder (DEC-173; veio ' || coalesce(m, 'ok') || ')';
   -- O adolescente retira a dele: para, mesmo com a do responsável.
   INSERT INTO toada.consentimentos (pessoa_id, tipo, dado, versao_texto, registrado_em) VALUES (lucas, 'ia_fora_do_brasil', false, 't1', now() - interval '10 minutes');
   m := toada.pode_ir_a_ia(lucas) ->> 'motivo';
   n := n + 1; ASSERT m = 'sem_ia_fora_do_brasil', '14 a 17, o adolescente retirou: não pode (veio ' || coalesce(m, 'ok') || ')';
   INSERT INTO toada.consentimentos (pessoa_id, tipo, dado, versao_texto, registrado_em) VALUES (lucas, 'ia_fora_do_brasil', true, 't1', now() - interval '9 minutes');
   m := toada.pode_ir_a_ia(lucas) ->> 'motivo';
-  n := n + 1; ASSERT m = 'aguardando_q222', '14 a 17, o adolescente deu de novo: só a Q-222 segura (veio ' || coalesce(m, 'ok') || ')';
+  n := n + 1; ASSERT m IS NULL AND (toada.pode_ir_a_ia(lucas) ->> 'ok')::boolean, '14 a 17, o adolescente deu de novo: devia poder (veio ' || coalesce(m, 'ok') || ')';
   -- O responsável retira a dele.
   INSERT INTO toada.consentimentos (pessoa_id, tipo, dado, versao_texto, por, responsavel_id, registrado_em)
   VALUES (lucas, 'ia_fora_do_brasil', false, 't1', 'responsavel', resp, now() - interval '8 minutes');

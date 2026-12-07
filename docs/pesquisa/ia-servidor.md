@@ -291,8 +291,8 @@ Fonte principal: [seus dados na API](https://developers.openai.com/api/docs/guid
    arts. 7º e 11 (Enunciado CD/ANPD nº 1/2023; ver [regulação](regulacao.md), seção 5).
    O Toada começa aos 14. Na minha leitura, a regra "só com ZDR" da OpenAI não alcança o Toada, mas a frase é vaga;
    pedir o ZDR (seção 2) resolve as duas leituras. Confirmar é tarefa jurídica do Jean. (Depois: o Jean não pede o
-   ZDR, DEC-172; esta leitura vai a ele como a Q-222, e de 14 a 17 a Dani só abre depois da resposta e com as duas
-   autorizações, DEC-167.)
+   ZDR, DEC-172; o Jean aceitou o risco desta leitura, DEC-173, e de 14 a 17 a Dani abre com as duas autorizações,
+   DEC-167.)
 5. **Nunca dizer que a IA tem credencial** já é regra ([ia.md](../fluxo/ia.md), seção 6, item 1), e agora é também regra
    da OpenAI. Leitura jurídica a confirmar: a base assinada por CRN e CREF (DEC-051) seria o "envolvimento de
    profissional habilitado" que a política pede, mas só depois da assinatura, que ainda está em aberto (Q-155). Até lá,

@@ -82,8 +82,9 @@ O n8n entra pela rede interna do Docker: o nome interno do serviço do Postgres,
 | [017_amostras.sql](017_amostras.sql) | As Amostras dos protocolos (DEC-158): a tabela `amostras_plano` (os cenários de personas inventadas, os últimos 30 Merges), a `gravar_amostras` do workflow 78 e a `admin_protocolos` (as telas Protocolos e Protocolo) |
 | [018_responsavel_aviso.sql](018_responsavel_aviso.sql) | O aviso ao responsável (DEC-160): a `admin_aviso_responsavel`, que dá ao workflow 76 os e-mails dos responsáveis com o vínculo confirmado de quem tem de 14 a 17, para o aviso da pausa e da volta, sem o motivo |
 | [019_ia_fora_do_brasil.sql](019_ia_fora_do_brasil.sql) | A trava da IA fora do Brasil (DEC-167, DEC-172): o tipo de consentimento `ia_fora_do_brasil` e as funções `pode_ir_a_ia` (se pode e o motivo) e `exigir_ia` (o portão que para o workflow), sem as quais nada vai à OpenAI; de 14 a 17, com as duas autorizações. Testado pelo `testes/sql/ia_fora_do_brasil.sql` (Action "Testar o SQL") |
+| [020_ia_14_a_17.sql](020_ia_14_a_17.sql) | A Dani abre de 14 a 17 com as duas autorizações (DEC-173): a `pode_ir_a_ia` de novo, sem o fechamento até a resposta à Q-222 |
 
 O rascunho das outras tabelas está em `docs/fluxo/arquitetura.md`. A ordem dos próximos está no `docs/fase3/plano.md`
-("A entrega 1 em PRs", DEC-123): depois do `019_ia_fora_do_brasil` (a trava da IA, DEC-172), o grupo 4, com o próximo número livre. A `004_conta.sql` trocou a
+("A entrega 1 em PRs", DEC-123): depois do `020_ia_14_a_17` (a Dani de 14 a 17, DEC-173), o grupo 4, com o próximo número livre. A `004_conta.sql` trocou a
 `toada.porteiro` pela que confere a sessão e acrescentou à `toada.limpeza_diaria` os códigos, as sessões e as contas
 excluídas; cada grupo seguinte acrescenta a sua regra com um `CREATE OR REPLACE` que mantém as anteriores.

@@ -16,19 +16,12 @@ Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas qu
 
 ## Em aberto
 
-As Q-217 a Q-221 e a Q-156 viraram as DEC-165 a DEC-170 (06/12/2026). A Q-215 virou a DEC-160, e a Q-216, a DEC-161 (06/12/2026). As Q-207 a Q-214 viraram as DEC-153 a DEC-155 (06/12/2026). As Q-205 e Q-206 viraram a DEC-148 e a DEC-149 (05/12/2026). As Q-198 a Q-200, a Q-203 e a Q-204 viraram a DEC-145, e as Q-201 e Q-202, a DEC-146 (05/12/2026). As Q-196 e Q-197 viraram a DEC-142, e as Q-189 a Q-195, as DEC-140 e
+A Q-222 virou a DEC-173 (06/12/2026). As Q-217 a Q-221 e a Q-156 viraram as DEC-165 a DEC-170 (06/12/2026). A Q-215 virou a DEC-160, e a Q-216, a DEC-161 (06/12/2026). As Q-207 a Q-214 viraram as DEC-153 a DEC-155 (06/12/2026). As Q-205 e Q-206 viraram a DEC-148 e a DEC-149 (05/12/2026). As Q-198 a Q-200, a Q-203 e a Q-204 viraram a DEC-145, e as Q-201 e Q-202, a DEC-146 (05/12/2026). As Q-196 e Q-197 viraram a DEC-142, e as Q-189 a Q-195, as DEC-140 e
 DEC-141 (05/12/2026). As da trilha de design viraram decisões: a Q-186, a DEC-112 (substituída
 pela DEC-115); a Q-187 (as ações rápidas do Hoje), a DEC-113; a Q-188 (a tela acesa no treino), a DEC-114. A Q-184 (o e-mail
 dos códigos) virou a DEC-111. A última da Fase 2, a Q-174, virou a DEC-089; as do banco no Supabase (Q-175 a Q-179 e
 Q-181) viraram as DEC-095 a DEC-099 e a DEC-101, e a Q-180 saiu com o Supabase (DEC-110); o nome do app (Q-182) virou a
 DEC-102, e o artigo (Q-185), a DEC-105. Depois vêm as tarefas do Jean, separadas: não mudam o fluxo nem o desenho.
-
-- **Q-222** A regra da OpenAI para menores sem a retenção zero (DEC-172; [ia-servidor.md](pesquisa/ia-servidor.md),
-  seção 5, item 4). A orientação da OpenAI pede a retenção zero para quem está abaixo da "idade de consentimento
-  digital". Sem o pedido de retenção zero, vale a leitura de que essa idade, pela LGPD, é a da criança (até 12 anos,
-  art. 14, § 1º, e ECA, art. 2º), e o Toada começa aos 14. Se a leitura estiver errada, a OpenAI pode suspender a
-  conta. **Sugestão:** confirmar a leitura (tarefa jurídica do Jean, DEC-036), como risco aceito; a alternativa é a Dani
-  ficar fechada de 14 a 17. Até a resposta, de 14 a 17 a Dani não abre.
 
 ## Tarefas fora do esqueleto (DEC-031)
 
@@ -188,6 +181,7 @@ A lista do que o Jean faz à mão é a [saas-standards#2](https://github.com/Blu
 | Q-215 O responsável e a pausa | DEC-160 |
 | Q-216 A primeira semana de treino | DEC-161 |
 | Q-156 A transferência internacional para a OpenAI | DEC-167 |
+| Q-222 A regra da OpenAI para menores | DEC-173 |
 | Q-217 Os modelos da OpenAI | DEC-165 |
 | Q-218 A retenção zero na OpenAI | DEC-166 (substituída pela DEC-172) |
 | Q-219 O responsável e a IA da OpenAI | DEC-168 |

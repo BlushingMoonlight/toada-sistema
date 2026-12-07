@@ -3,7 +3,29 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-173**.
+Próximo número livre: **DEC-174**.
+
+## DEC-173 — A Dani abre de 14 a 17 com as duas autorizações: risco aceito pelo Jean
+
+06/12/2026. Responde a Q-222. A orientação da OpenAI para menores de 18 na API
+([Under-18 API guidance](https://developers.openai.com/api/docs/guides/safety-checks/under-18-api-guidance), consultada
+em 06/12/2026; a página não mostra data de atualização) diz que a organização "should not use OpenAI services to
+process any personal data of children under 13 or the applicable age of digital consent" sem antes ter a retenção zero
+na API, e que a OpenAI pode auditar e suspender ou encerrar o acesso de quem descumpre.
+
+- **A leitura que vale:** no Brasil, a "idade de consentimento digital aplicável" é a da criança da LGPD, até 12 anos
+  (art. 14, § 1º, e ECA, art. 2º; [ia-servidor.md](pesquisa/ia-servidor.md), seção 5, item 4). O Toada começa aos 14,
+  e a regra não o alcança. Como não há pedido de retenção zero (DEC-172), é a única leitura que deixa a Dani abrir de
+  14 a 17.
+- **É risco aceito pelo Jean.** Se a leitura estiver errada, a OpenAI pode, numa auditoria, avisar e suspender ou
+  encerrar o acesso da conta do Toada à API. Aí a Dani para para todos, não só de 14 a 17, e o resto do app segue
+  (DEC-167).
+- **De 14 a 17, sempre com as duas autorizações** (DEC-167): a do adolescente, no passo 3b, e a do responsável do
+  vínculo confirmado, dada desde a confirmação. O `sql/020` tira da `toada.pode_ir_a_ia` o fechamento até a resposta
+  (o motivo `aguardando_q222`, do `sql/019`); o resto da regra não muda. O teste (`testes/sql/ia_fora_do_brasil.sql`,
+  25 casos) confere que de 14 a 17 abre com as duas e fecha sem uma delas.
+
+Decisão do Jean (tarefa jurídica, DEC-036).
 
 ## DEC-172 — A OpenAI como ela é: sem pedido de retenção zero nem de aditivo; o art. 33, VIII, como base única, com trava
 
@@ -35,7 +57,8 @@ das tarefas do Jean ([fase3/plano.md](fase3/plano.md), seção 5).
   retenção zero, o Toada fica com a leitura da [pesquisa](pesquisa/ia-servidor.md) (seção 5, item 4): pela LGPD, essa
   idade é a da criança (até 12 anos), e o Toada começa aos 14. A leitura não é do Jean: confirmá-la é a Q-222. Até a
   resposta, a `pode_ir_a_ia` fecha a porta de 14 a 17 mesmo com tudo dado (o motivo `aguardando_q222`, que sai num
-  SQL novo no PR que aplicar a resposta).
+  SQL novo no PR que aplicar a resposta). (Depois: o Jean aceitou o risco da leitura, e a Dani abre de 14 a 17 com as
+  duas autorizações, `sql/020`, DEC-173.)
 - **Até a tela do 3b entrar no código** (antes do PR 19), ninguém tem esse consentimento: a `mudar_consentimento` (`sql/009`)
   e a do responsável (`sql/011`) ainda recusam o tipo novo, e a porta fica fechada para todos. A gravação do tipo
   novo (o 3b, a V10 e a R1) entra com a tela, e com ela a V10 passa a mostrar as duas autorizações separadas (a
