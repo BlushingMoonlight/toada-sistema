@@ -37,8 +37,8 @@ Próximo número livre: **DEC-181**.
   na gestação, e a 9.4 uma vez só (`textos_mostrados`); a 7.10 e a 9.7 só de 14 a 17.
 - **A proposta:** a de meta passa pelos mesmos limites de "Mudar meta" (`limites_meta`, DEC-174); com alerta aberto, nada
   passa.
-- **A tela Textos fixos (AT):** uma linha por chave; a versão em uso e o rascunho são os da faixa todas (ou da única que
-  houver), e `faixas` diz quais existem. A página do texto (AT2) separa as faixas.
+- **A tela Textos fixos (AT):** uma linha por chave; a versão em uso é a da faixa todas (ou da única que houver), o
+  rascunho é o de qualquer faixa, e `faixas` diz quais existem; o app mostra as faixas e o nome de cada lista. A página do texto (AT2) separa as faixas.
 - **A tela Segurança (AS):** cada sinal vira um evento sem pessoa (`eventos_seguranca`: só o tipo, a origem e a hora),
   contado por semana com o "menos de 5". O Hoje do administrador conta os da última semana.
 - **A base:** a busca de texto do Postgres em português, com os termos ligados por "ou" e a ordem do `ts_rank_cd`, só nos
