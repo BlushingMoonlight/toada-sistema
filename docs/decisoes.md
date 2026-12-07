@@ -3,7 +3,23 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-176**.
+Próximo número livre: **DEC-177**.
+
+## DEC-176 — Como o alerta de segurança sai e o que dele a pessoa vê e apaga (Q-223)
+
+07/12/2026. O Jean aceitou a sugestão da Q-223 como estava, a mesma que o `sql/022` já segue (DEC-175). Nada muda no
+banco nem nos workflows.
+
+- **O prazo:** só a energia baixa e o IMC por idade podem ter prazo. Os outros motivos (dor no peito, rabdomiólise,
+  transtorno alimentar, sofrimento e exame crítico) só saem pela pessoa ("Já fui atendido", em V6) ou pela regra,
+  quando o dado volta (a regra vale para a energia baixa, o IMC por idade e o exame crítico).
+- **O IMC por idade:** só de 14 a 17. Não sai pelo "Já fui atendido" e nunca aparece ao adolescente, nem em "Baixar
+  meus dados" (DEC-066). O acesso do art. 18 da LGPD fica com o responsável e o canal de privacidade. Aos 18, sai
+  sozinho.
+- **Apagar:** "apagar a saúde" leva os alertas que já saíram. O que vale fica até sair ou até a conta ser excluída,
+  porque é a trava que protege a pessoa, e a resposta do apagar diz quantos ficaram.
+- **A base:** a tutela da saúde (LGPD, art. 11, II, f). Pela mesma base, o alerta abre mesmo sem o consentimento de
+  saúde. O Jean, que é formado em Direito, confirmou (tarefa jurídica dele, DEC-036).
 
 ## DEC-175 — O PR 17b só com o que a entrega 1 usa: a cintura, as lesões, o histórico de peso e o alerta de segurança
 
@@ -16,7 +32,7 @@ da [lista de funcionalidades](fluxo/funcionalidades.md) (DEC-010, DEC-026).
   quando e se piora com movimento; o histórico de peso opcional (1.14); e o `alerta_seguranca` (2.08), com os motivos
   da seção 7 do [ia.md](fluxo/ia.md). As medidas, as lesões e o histórico de peso não se gravam sem o consentimento de
   saúde (DEC-135); o alerta, sim, porque é a trava que protege a pessoa (tutela da saúde, LGPD, art. 11, II, f; a
-  confirmar na Q-223). As medidas e o histórico de peso só de 18 anos em diante (DEC-066, DEC-062), e a data corrigida
+  confirmar na Q-223, respondida pela DEC-176). As medidas e o histórico de peso só de 18 anos em diante (DEC-066, DEC-062), e a data corrigida
   para menos de 18 apaga os dois. Na entrega 1, o `POST /perfil/medidas` aceita só a cintura.
 - **Fica com a entrega dela:** Medidas do corpo (E6, 16.01) e a bioimpedância (16.02), na entrega 4, com o workflow 64;
   o teste de campo (6.07), na 2; os testes repetidos (8.13), na 4. A cintura pela altura e a gordura estimada (8.02,
@@ -33,7 +49,7 @@ da [lista de funcionalidades](fluxo/funcionalidades.md) (DEC-010, DEC-026).
   energia baixa, o IMC por idade e o exame crítico quando o dado volta, e o IMC por idade sai sozinho aos 18 (só abre
   de 14 a 17). O IMC por idade nunca aparece à pessoa: fica fora da lista de alertas e dos motivos das restrições, e só
   pausa as propostas. O que passou do prazo sai como "tempo" antes de abrir, encerrar e apagar. O resto da regra (quais têm prazo, o que a
-  pessoa vê e apaga) é a Q-223, e o `sql/022` segue a sugestão dela até a resposta.
+  pessoa vê e apaga) era a Q-223, respondida pela DEC-176 com a sugestão que o `sql/022` já seguia.
 - **Os caminhos novos do 11:** `POST /perfil/medidas`, `/perfil/lesao`, `/perfil/historico-peso` e `/perfil/alerta`.
   O texto do 11 sobre o que se apaga passa a citar "metas" (a ponta que ficou do PR 17, DEC-174).
 - **Apagar:** "apagar o corpo" leva as medidas; "apagar a saúde" leva as lesões, o histórico de peso e os alertas que
