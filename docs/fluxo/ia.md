@@ -108,6 +108,35 @@ flowchart LR
   Dani rodados pelo 78 (os mesmos que a DEC-165 usa para comparar modelos), comparando as respostas com e sem o
   corte. O que mudar o jeito de a Dani responder volta (ADR 0017).
 
+### A base: como ela responde (DEC-053)
+
+```mermaid
+flowchart TD
+    Q["A pessoa pergunta, ou a Dani<br/>vai propor ou avisar"] --> S{"Sinal de segurança?<br/>(seção 7)"}
+    S -- "sim" --> F["Mensagem fixa<br/>(seção 7 ou 9)"]
+    S -- "não" --> B["Busca nos protocolos aprovados<br/>(workflow 24)"]
+    B --> T{"Achou trecho aprovado<br/>sobre o assunto?"}
+    T -- "sim" --> R["Explica com o trecho, cita o protocolo<br/>e adapta à pessoa, dentro dele"]
+    T -- "não" --> N["Usa as regras fixas de hoje<br/>e indica o profissional"]
+    R & N --> C["Conferência de segurança<br/>(motor.md, peça 4)"]
+    C --> P["Resposta à pessoa"]
+```
+
+1. **Antes de responder**, o servidor busca nos trechos dos **protocolos aprovados** (`trecho_protocolo`, workflow 24)
+   o assunto da conversa, do aviso ou da proposta, e põe os trechos no contexto ("Base"). Os workflows 20, 22, 23 e 50
+   usam a mesma busca.
+2. **Explica com eles.** O porquê de uma meta, de uma troca de exercício ou de uma semana leve vem do trecho.
+3. **Cita o protocolo** quando explica: "pelo protocolo de hidratação, versão 1". A mesma citação está em "Por que
+   este número" (DEC-063). Ela nunca diz que um profissional aprovou **aquela** sugestão para **aquela** pessoa
+   (seção 6, item 1): o que foi aprovado é a regra.
+4. **Adapta dentro.** Troca o prato, o exercício ou o horário pelo que a pessoa conta, sem mudar o número nem sair da
+   faixa do protocolo.
+5. **Nunca sai dele.** Pergunta fora do que os protocolos cobrem: ela diz que não tem como orientar isso com segurança
+   e indica o profissional. Não completa com o que "sabe" de fora.
+6. **Sem protocolo aprovado para o assunto:** usa as regras fixas de hoje ([motor.md](motor.md), o rascunho) e indica
+   o profissional. Rascunho e "em revisão" nunca entram na "Base".
+7. **No Modo profissional**, os trechos dos itens liberados entram também (seção 8); com a chave desligada, não.
+
 ## 2. O que ela faz sozinha e o que pede confirmação
 
 | Nível | O que é | Exemplos |
