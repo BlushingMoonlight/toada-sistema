@@ -9,8 +9,8 @@
 -- A regra: (1) a conta existe e está ativa; (2) o consentimento da saúde vale (DEC-135); (3) o último
 --   `ia_fora_do_brasil` dado pela própria pessoa é "deu"; (4) de 14 a 17, há um vínculo confirmado e o último
 --   `ia_fora_do_brasil` dado pelo responsável desse vínculo, desde a confirmação, é "deu" (as duas autorizações,
---   DEC-167; responsável novo autoriza de novo). Menos de 14: nunca. A mudar_consentimento (009) e a do responsável
---   (011) ainda recusam o tipo novo: até a tela do 3b, a porta fica fechada para todos.
+--   DEC-167; responsável novo autoriza de novo); até a resposta à Q-222, fechada de 14 a 17. Menos de 14: nunca.
+--   A mudar_consentimento (009) e a do responsável (011) ainda recusam o tipo novo: a porta fica fechada para todos.
 
 SET LOCAL lock_timeout = '5s';
 SET LOCAL statement_timeout = '60s';
@@ -58,6 +58,9 @@ BEGIN
        AND c.responsavel_id = v_resp AND c.registrado_em >= v_vinc
      ORDER BY c.registrado_em DESC, c.id DESC LIMIT 1;
     IF NOT coalesce(v_dado, false) THEN RETURN jsonb_build_object('ok', false, 'motivo', 'sem_ia_fora_do_brasil_responsavel'); END IF;
+    -- A regra da OpenAI para menores (Q-222, DEC-172): até a resposta do Jean, fechada de 14 a 17 mesmo com tudo dado.
+    -- Sai num SQL novo, no PR que aplica a resposta.
+    RETURN jsonb_build_object('ok', false, 'motivo', 'aguardando_q222');
   END IF;
   RETURN jsonb_build_object('ok', true);
 END $$;

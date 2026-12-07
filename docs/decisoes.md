@@ -34,7 +34,8 @@ das tarefas do Jean ([fase3/plano.md](fase3/plano.md), seção 5).
 - **A regra da OpenAI para menores** pede a retenção zero abaixo da "idade de consentimento digital". Sem o pedido de
   retenção zero, o Toada fica com a leitura da [pesquisa](pesquisa/ia-servidor.md) (seção 5, item 4): pela LGPD, essa
   idade é a da criança (até 12 anos), e o Toada começa aos 14. A leitura não é do Jean: confirmá-la é a Q-222. Até a
-  resposta, a Dani continua fechada para todos (abaixo), e de 14 a 17 ela só abre depois dela.
+  resposta, a `pode_ir_a_ia` fecha a porta de 14 a 17 mesmo com tudo dado (o motivo `aguardando_q222`, que sai num
+  SQL novo no PR que aplicar a resposta).
 - **Até a tela do 3b entrar no código** (antes do PR 19), ninguém tem esse consentimento: a `mudar_consentimento` (`sql/009`)
   e a do responsável (`sql/011`) ainda recusam o tipo novo, e a porta fica fechada para todos. A gravação do tipo
   novo (o 3b, a V10 e a R1) entra com a tela, e com ela a V10 passa a mostrar as duas autorizações separadas (a
