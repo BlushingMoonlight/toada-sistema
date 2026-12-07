@@ -5,7 +5,9 @@
 -- Quem usa: o workflow 11 (POST /perfil/medidas, /perfil/lesao, /perfil/historico-peso e /perfil/alerta) e, depois,
 --   o 21 (a conferência de segurança abre o alerta pela toada.abrir_alerta). O teste é o testes/sql/seguranca.sql.
 -- Pode rodar de novo: sim (IF NOT EXISTS e CREATE OR REPLACE).
--- Esquema: toada. Dono: toada_n8n. Dado sensível (LGPD, art. 11): nada se grava sem o consentimento de saúde.
+-- Esquema: toada. Dono: toada_n8n. Dado sensível (LGPD, art. 11): as medidas, as lesões e o histórico de peso só se
+--   gravam com o consentimento de saúde. A exceção é o alerta de segurança: é uma trava de proteção e abre mesmo sem
+--   ele (tutela da saúde, art. 11, II, f; DEC-175).
 -- Sem BEGIN/COMMIT: o arquivo inteiro já roda numa transação.
 
 SET LOCAL lock_timeout = '5s';
@@ -140,9 +142,12 @@ SET search_path = toada, public
 AS $fn$
   SELECT coalesce(array_agg(a.motivo ORDER BY a.motivo), '{}')
     FROM toada.alertas_seguranca a
-   WHERE a.pessoa_id = p_pessoa AND a.encerrado_em IS NULL AND (a.sai_em IS NULL OR a.sai_em > now());
+   WHERE a.pessoa_id = p_pessoa AND a.encerrado_em IS NULL AND (a.sai_em IS NULL OR a.sai_em > now())
+     -- O IMC por idade só vale de 14 a 17: quem faz 18 sai dele sem precisar de nada.
+     AND NOT (a.motivo = 'imc_idade'
+              AND (SELECT toada.faixa_etaria(data_nascimento) FROM toada.pessoas WHERE id = p_pessoa) IS DISTINCT FROM '14-17');
 $fn$;
-COMMENT ON FUNCTION toada.alertas_ativos(uuid) IS 'Os motivos dos alertas de segurança que valem agora (os abertos e ainda no prazo).';
+COMMENT ON FUNCTION toada.alertas_ativos(uuid) IS 'Os motivos dos alertas de segurança que valem agora (os abertos e ainda no prazo; o de IMC por idade só de 14 a 17).';
 
 -- ---------------------------------------------------------------------------------------------------------------
 -- 2. As restrições com o alerta (a do sql/008, mais o bloco do alerta; o resto fica igual)
@@ -229,7 +234,8 @@ BEGIN
   -- O alerta de segurança (ia.md, seção 7; DEC-175): o que cada motivo pausa enquanto vale.
   IF v_al && ARRAY['transtorno_alimentar', 'energia_baixa', 'exame_critico', 'sofrimento'] THEN v_sem_deficit := true; END IF;
   IF v_al && ARRAY['transtorno_alimentar', 'exame_critico', 'sofrimento'] THEN v_sem_cal := true; END IF;
-  v_mot := v_mot || (SELECT coalesce(array_agg('alerta_' || m), '{}') FROM unnest(v_al) m);
+  -- O IMC por idade nunca aparece à pessoa (DEC-066): fica fora dos motivos e da lista; só pausa as propostas.
+  v_mot := v_mot || (SELECT coalesce(array_agg('alerta_' || m), '{}') FROM unnest(array_remove(v_al, 'imc_idade')) m);
 
   RETURN jsonb_build_object(
     'faixa_etaria', v_faixa,
@@ -248,7 +254,7 @@ BEGIN
     'gestacao', v_gest,
     -- O alerta de segurança: os motivos que valem, o treino parado (até a pessoa dizer que foi atendida), a
     -- progressão de treino parada (exame crítico) e as propostas da Dani paradas (IMC por idade, sofrimento).
-    'alertas', to_jsonb(v_al),
+    'alertas', to_jsonb(array_remove(v_al, 'imc_idade')),
     'treino_bloqueado', v_al && ARRAY['dor_peito', 'rabdomiolise', 'sofrimento'],
     'sem_progressao', v_al && ARRAY['exame_critico', 'dor_peito', 'rabdomiolise'],
     'pausa_propostas', v_al && ARRAY['imc_idade', 'sofrimento'],
@@ -332,17 +338,21 @@ BEGIN
   END IF;
   IF jsonb_typeof(p_dados) IS DISTINCT FROM 'object' OR jsonb_typeof(p_dados -> 'medidas') IS DISTINCT FROM 'array'
      OR jsonb_array_length(p_dados -> 'medidas') NOT BETWEEN 0 AND 11
-     OR (p_dados ? 'lado' AND p_dados ->> 'lado' NOT IN ('direito', 'esquerdo')) THEN
+     OR (p_dados ? 'lado' AND p_dados ->> 'lado' NOT IN ('direito', 'esquerdo'))
+     -- Entrega 1: só a cintura (V2 e o "Aos poucos"); as outras medidas de E6 abrem com a tela, na entrega 4 (DEC-175).
+     OR EXISTS (SELECT 1 FROM jsonb_array_elements(p_dados -> 'medidas') x
+                 WHERE jsonb_typeof(x) IS DISTINCT FROM 'object' OR x ->> 'tipo' IS DISTINCT FROM 'cintura') THEN
     RETURN jsonb_build_object('ok', false, 'motivo', 'dado_invalido');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM toada.corpo WHERE pessoa_id = p_pessoa) THEN
     RETURN jsonb_build_object('ok', false, 'motivo', 'sem_perfil');
   END IF;
-  IF p_dados ? 'lado' THEN
-    UPDATE toada.corpo SET lado_medida = p_dados ->> 'lado' WHERE pessoa_id = p_pessoa AND lado_medida <> p_dados ->> 'lado';
-  END IF;
-  SELECT lado_medida INTO v_lado FROM toada.corpo WHERE pessoa_id = p_pessoa;
   BEGIN
+    -- Dentro do bloco: uma medida recusada desfaz também a troca do lado (todas ou nenhuma).
+    IF p_dados ? 'lado' THEN
+      UPDATE toada.corpo SET lado_medida = p_dados ->> 'lado' WHERE pessoa_id = p_pessoa AND lado_medida <> p_dados ->> 'lado';
+    END IF;
+    SELECT lado_medida INTO v_lado FROM toada.corpo WHERE pessoa_id = p_pessoa;
     FOR v_x IN SELECT * FROM jsonb_array_elements(p_dados -> 'medidas') LOOP
       INSERT INTO toada.medidas (pessoa_id, tipo, valor_cm, lado)
       VALUES (p_pessoa, v_x ->> 'tipo', round((v_x ->> 'valor_cm')::numeric, 1),
@@ -355,7 +365,7 @@ BEGIN
   RETURN jsonb_build_object('ok', true, 'gravadas', v_n, 'lado', v_lado);
 END
 $fn$;
-COMMENT ON FUNCTION toada.registrar_medidas(uuid, jsonb) IS 'Workflow 11 (POST /perfil/medidas): grava as medidas da fita que vierem, todas ou nenhuma, e o lado das medidas de um lado só. Só 18 ou mais (DEC-066), com o consentimento de saúde.';
+COMMENT ON FUNCTION toada.registrar_medidas(uuid, jsonb) IS 'Workflow 11 (POST /perfil/medidas): grava a cintura (na entrega 1, só ela; as outras medidas da fita abrem na entrega 4), todas ou nenhuma, e o lado das medidas de um lado só. Só 18 ou mais (DEC-066), com o consentimento de saúde.';
 
 -- Uma lesão ou dor nova, ou "melhorou". { acao: registrar, regiao, lado, desde, piora_com_movimento } ou { acao: melhorou, id }
 CREATE OR REPLACE FUNCTION toada.mudar_lesao(p_pessoa uuid, p_dados jsonb)
@@ -447,6 +457,21 @@ COMMENT ON FUNCTION toada.salvar_historico_peso(uuid, jsonb) IS 'Workflow 11 (PO
 -- ---------------------------------------------------------------------------------------------------------------
 -- 4. O alerta de segurança
 -- ---------------------------------------------------------------------------------------------------------------
+-- O que passou do prazo sai como "tempo", e o IMC por idade de quem fez 18 sai como "regra" (chamado antes de abrir,
+-- encerrar e apagar; os meus dados mostram o vencido como saído).
+CREATE OR REPLACE FUNCTION toada.encerrar_alertas_vencidos(p_pessoa uuid)
+RETURNS void
+LANGUAGE sql
+SET search_path = toada, public
+AS $fn$
+  UPDATE toada.alertas_seguranca SET encerrado_em = sai_em, encerrado_como = 'tempo'
+   WHERE pessoa_id = p_pessoa AND encerrado_em IS NULL AND sai_em <= now();
+  UPDATE toada.alertas_seguranca SET encerrado_em = clock_timestamp(), encerrado_como = 'regra'
+   WHERE pessoa_id = p_pessoa AND encerrado_em IS NULL AND motivo = 'imc_idade'
+     AND (SELECT toada.faixa_etaria(data_nascimento) FROM toada.pessoas WHERE id = p_pessoa) IS DISTINCT FROM '14-17';
+$fn$;
+COMMENT ON FUNCTION toada.encerrar_alertas_vencidos(uuid) IS 'Fecha os alertas da pessoa que passaram do prazo ("tempo") e o de IMC por idade de quem fez 18 ("regra"; sql/022, DEC-175).';
+
 -- Abrir: o workflow 21 (a conferência de segurança, PR 19) e o motor chamam. Um aberto por motivo: abrir de novo
 -- devolve o que já está aberto. O prazo só nos que têm (energia baixa e IMC por idade).
 CREATE OR REPLACE FUNCTION toada.abrir_alerta(p_pessoa uuid, p_motivo text, p_origem text, p_dias integer DEFAULT NULL)
@@ -460,13 +485,17 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM toada.pessoas WHERE id = p_pessoa AND estado IN ('ativa', 'pausada')) THEN
     RETURN jsonb_build_object('ok', false, 'motivo', 'sem_conta');
   END IF;
-  IF p_dias IS NOT NULL AND (p_dias NOT BETWEEN 1 AND 90 OR p_motivo NOT IN ('energia_baixa', 'imc_idade')) THEN
+  IF p_motivo IS NULL OR p_origem IS NULL
+     OR (p_dias IS NOT NULL AND (p_dias NOT BETWEEN 1 AND 90 OR p_motivo NOT IN ('energia_baixa', 'imc_idade'))) THEN
     RETURN jsonb_build_object('ok', false, 'motivo', 'dado_invalido');
+  END IF;
+  -- O IMC por idade é só de 14 a 17 (ia.md, seção 7).
+  IF p_motivo = 'imc_idade' AND (SELECT toada.faixa_etaria(data_nascimento) FROM toada.pessoas WHERE id = p_pessoa) IS DISTINCT FROM '14-17' THEN
+    RETURN jsonb_build_object('ok', false, 'motivo', 'so_14_a_17');
   END IF;
   PERFORM 1 FROM toada.pessoas WHERE id = p_pessoa FOR NO KEY UPDATE;
   -- O que passou do prazo sai antes (o índice único só vê os abertos).
-  UPDATE toada.alertas_seguranca SET encerrado_em = sai_em, encerrado_como = 'tempo'
-   WHERE pessoa_id = p_pessoa AND encerrado_em IS NULL AND sai_em <= now();
+  PERFORM toada.encerrar_alertas_vencidos(p_pessoa);
   SELECT id INTO v_id FROM toada.alertas_seguranca WHERE pessoa_id = p_pessoa AND motivo = p_motivo AND encerrado_em IS NULL;
   IF FOUND THEN RETURN jsonb_build_object('ok', true, 'id', v_id, 'novo', false); END IF;
   BEGIN
@@ -494,6 +523,7 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM toada.pessoas WHERE id = p_pessoa AND estado = 'ativa') THEN
     RETURN jsonb_build_object('ok', false, 'motivo', 'sem_conta');
   END IF;
+  PERFORM toada.encerrar_alertas_vencidos(p_pessoa);
   SELECT * INTO v_a FROM toada.alertas_seguranca WHERE id = p_id AND pessoa_id = p_pessoa AND encerrado_em IS NULL FOR UPDATE;
   IF NOT FOUND THEN RETURN jsonb_build_object('ok', false, 'motivo', 'sem_alerta'); END IF;
   IF v_a.motivo = 'imc_idade' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'so_pela_regra'); END IF;
@@ -607,7 +637,11 @@ AS $fn$
       'lesoes', coalesce((SELECT jsonb_agg(to_jsonb(l) - 'pessoa_id' - 'id' ORDER BY l.registrada_em) FROM toada.lesoes l WHERE l.pessoa_id = p.id), '[]'::jsonb),
       'historico_peso', (SELECT to_jsonb(h) - 'pessoa_id' FROM toada.historico_peso h WHERE h.pessoa_id = p.id),
       -- O alerta de IMC por idade nunca aparece ao adolescente (DEC-066, Q-223).
-      'alertas', coalesce((SELECT jsonb_agg(to_jsonb(a) - 'pessoa_id' - 'id' ORDER BY a.aberto_em) FROM toada.alertas_seguranca a
+      -- O que passou do prazo e ainda não foi fechado aparece como saído pelo tempo.
+      'alertas', coalesce((SELECT jsonb_agg(jsonb_build_object('motivo', a.motivo, 'origem', a.origem, 'aberto_em', a.aberto_em, 'sai_em', a.sai_em,
+                                                               'encerrado_em', coalesce(a.encerrado_em, CASE WHEN a.sai_em <= now() THEN a.sai_em END),
+                                                               'encerrado_como', coalesce(a.encerrado_como, CASE WHEN a.sai_em <= now() THEN 'tempo' END))
+                                            ORDER BY a.aberto_em) FROM toada.alertas_seguranca a
                             WHERE a.pessoa_id = p.id AND a.motivo <> 'imc_idade'), '[]'::jsonb)),
     'aparelhos', coalesce((SELECT jsonb_agg(jsonb_build_object('aparelho', s.aparelho, 'criada_em', s.criada_em, 'ultimo_uso_em', s.ultimo_uso_em,
                                                                 'vale_ate', s.vale_ate, 'encerrada_em', s.encerrada_em) ORDER BY s.criada_em DESC)
@@ -628,10 +662,12 @@ AS $fn$
 DECLARE
   v_n integer := 0;
   v_k integer;
+  v_mantidos integer := 0;
 BEGIN
   IF p_o_que IS NULL OR p_o_que NOT IN ('saude', 'pesagens', 'corpo', 'objetivos', 'metas', 'tudo') THEN
     RETURN jsonb_build_object('ok', false, 'motivo', 'dado_invalido');
   END IF;
+  PERFORM toada.encerrar_alertas_vencidos(p_pessoa);
   -- O histórico da parte sai junto (a pessoa pediu para apagar).
   DELETE FROM toada.historico_perfil h WHERE h.pessoa_id = p_pessoa
      AND (p_o_que = 'tudo' OR h.parte = p_o_que OR (p_o_que = 'objetivos' AND h.parte = 'experiencias'));
@@ -642,6 +678,8 @@ BEGIN
     DELETE FROM toada.historico_peso WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
     -- O alerta que vale fica até sair (é a trava que protege a pessoa; sai com a conta, Q-223); o que já saiu, apaga.
     DELETE FROM toada.alertas_seguranca WHERE pessoa_id = p_pessoa AND encerrado_em IS NOT NULL; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
+    -- Para a tela dizer que algo ficou (o IMC por idade não conta: nunca aparece à pessoa).
+    SELECT count(*) INTO v_mantidos FROM toada.alertas_seguranca WHERE pessoa_id = p_pessoa AND encerrado_em IS NULL AND motivo <> 'imc_idade';
   END IF;
   IF p_o_que IN ('pesagens', 'tudo') THEN DELETE FROM toada.pesagens WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k; END IF;
   IF p_o_que IN ('corpo', 'tudo') THEN
@@ -664,14 +702,15 @@ BEGIN
     UPDATE toada.pessoas SET rotina_trabalho = NULL, atualizada_em = now() WHERE id = p_pessoa AND rotina_trabalho IS NOT NULL;
     DELETE FROM toada.historico_perfil WHERE pessoa_id = p_pessoa;  -- o histórico da rotina, que o gatilho acabou de guardar
   END IF;
-  RETURN jsonb_build_object('ok', true, 'apagados', v_n);
+  RETURN jsonb_build_object('ok', true, 'apagados', v_n, 'alertas_mantidos', v_mantidos);
 END
 $fn$;
-COMMENT ON FUNCTION toada.apagar_perfil(uuid, text) IS 'Workflow 11: apaga, a pedido da pessoa, a saúde, as pesagens, o corpo, os objetivos (com as experiências), as metas (com as escolhidas e o histórico) ou tudo isso, sempre com o histórico da parte. A saúde leva também as lesões, o histórico de peso e os alertas que já saíram (o que vale fica até sair); o corpo leva as medidas. Qualquer parte leva junto as metas do dia e o histórico delas (contas feitas com ela). A conta continua; a exclusão da conta inteira é o workflow 14.';
+COMMENT ON FUNCTION toada.apagar_perfil(uuid, text) IS 'Workflow 11: apaga, a pedido da pessoa, a saúde, as pesagens, o corpo, os objetivos (com as experiências), as metas (com as escolhidas e o histórico) ou tudo isso, sempre com o histórico da parte. A saúde leva também as lesões, o histórico de peso e os alertas que já saíram (o que vale fica até sair, contado em alertas_mantidos); o corpo leva as medidas. Qualquer parte leva junto as metas do dia e o histórico delas (contas feitas com ela). A conta continua; a exclusão da conta inteira é o workflow 14.';
 
 REVOKE ALL ON TABLE toada.medidas, toada.lesoes, toada.historico_peso, toada.alertas_seguranca FROM PUBLIC;
 REVOKE ALL ON FUNCTION toada.so_adulto(), toada.pessoas_faixa_corpo(), toada.alertas_ativos(uuid), toada.restricoes(uuid),
   toada.por_que(uuid, text), toada.pode_gravar_saude(uuid), toada.registrar_medidas(uuid, jsonb), toada.mudar_lesao(uuid, jsonb),
   toada.lesoes_atuais(uuid), toada.salvar_historico_peso(uuid, jsonb), toada.abrir_alerta(uuid, text, text, integer),
   toada.encerrar_alerta(uuid, uuid), toada.encerrar_alerta_pela_regra(uuid, text), toada.alertas_da_pessoa(uuid),
+  toada.encerrar_alertas_vencidos(uuid),
   toada.ver_perfil(uuid), toada.meus_dados(uuid), toada.apagar_perfil(uuid, text) FROM PUBLIC;

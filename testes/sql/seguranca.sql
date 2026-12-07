@@ -11,6 +11,7 @@ DECLARE
   hoje  date := (now() AT TIME ZONE 'America/Sao_Paulo')::date;
   ana   uuid := gen_random_uuid();
   lucas uuid := gen_random_uuid();
+  bia   uuid := gen_random_uuid();
   n     int := 0;
   r jsonb;
   v_id uuid;
@@ -18,7 +19,8 @@ DECLARE
 BEGIN
   INSERT INTO toada.pessoas (id, email, nome, data_nascimento, estado, rotina_trabalho)
   VALUES (ana, 'ana@exemplo.test', 'Ana', (hoje - interval '32 years')::date, 'ativa', 'sentado'),
-         (lucas, 'lucas@exemplo.test', 'Lucas', (hoje - interval '15 years')::date, 'ativa', 'sentado');
+         (lucas, 'lucas@exemplo.test', 'Lucas', (hoje - interval '15 years')::date, 'ativa', 'sentado'),
+         (bia, 'bia@exemplo.test', 'Bia', (hoje - interval '29 years')::date, 'ativa', 'sentado');
   INSERT INTO toada.corpo (pessoa_id, sexo_calculo, altura_cm) VALUES (ana, 'feminino', 168), (lucas, 'masculino', 172);
   INSERT INTO toada.pesagens (pessoa_id, peso_kg, medido_em) VALUES (ana, 70, now() - interval '1 day'), (lucas, 58, now() - interval '1 day');
   INSERT INTO toada.saude (pessoa_id, dor_peito, tontura_desmaio, problema_coracao, pressao_sem_controle, medico_evitar, osso_articulacao,
@@ -34,14 +36,17 @@ BEGIN
   n := n + 1; ASSERT toada.mudar_lesao(ana, '{"acao": "registrar", "regiao": "joelho"}') ->> 'motivo' = 'sem_consentimento', 'sem consentimento: não grava lesão';
   INSERT INTO toada.consentimentos (pessoa_id, tipo, dado, versao_texto) VALUES (ana, 'saude', true, 't1'), (lucas, 'saude', true, 't1');
 
-  -- A cintura (V2 e o "Aos poucos") e uma medida de um lado só, com o lado escolhido.
-  r := toada.registrar_medidas(ana, '{"medidas": [{"tipo": "cintura", "valor_cm": 78.24}, {"tipo": "panturrilha", "valor_cm": 36}], "lado": "esquerdo"}');
-  n := n + 1; ASSERT (r ->> 'ok')::boolean AND (r ->> 'gravadas')::int = 2 AND r ->> 'lado' = 'esquerdo', 'duas medidas e o lado; veio ' || r::text;
-  n := n + 1; ASSERT (SELECT valor_cm FROM toada.medidas WHERE pessoa_id = ana AND tipo = 'cintura') = 78.2, 'a cintura com uma casa';
-  n := n + 1; ASSERT (SELECT lado FROM toada.medidas WHERE pessoa_id = ana AND tipo = 'panturrilha') = 'esquerdo'
-                     AND (SELECT lado FROM toada.medidas WHERE pessoa_id = ana AND tipo = 'cintura') IS NULL, 'o lado só na medida de um lado';
-  r := toada.registrar_medidas(ana, '{"medidas": [{"tipo": "cintura", "valor_cm": 80}, {"tipo": "orelha", "valor_cm": 5}]}');
-  n := n + 1; ASSERT r ->> 'motivo' = 'dado_invalido' AND (SELECT count(*) FROM toada.medidas WHERE pessoa_id = ana) = 2, 'uma inválida: nenhuma entra';
+  -- A cintura (V2 e o "Aos poucos"), com o lado escolhido para as medidas de um lado só (que abrem na entrega 4).
+  r := toada.registrar_medidas(ana, '{"medidas": [{"tipo": "cintura", "valor_cm": 78.24}, {"tipo": "cintura", "valor_cm": 78.5}], "lado": "esquerdo"}');
+  n := n + 1; ASSERT (r ->> 'ok')::boolean AND (r ->> 'gravadas')::int = 2 AND r ->> 'lado' = 'esquerdo', 'duas cinturas e o lado; veio ' || r::text;
+  n := n + 1; ASSERT (SELECT min(valor_cm) FROM toada.medidas WHERE pessoa_id = ana AND tipo = 'cintura') = 78.2, 'a cintura com uma casa';
+  n := n + 1; ASSERT NOT EXISTS (SELECT 1 FROM toada.medidas WHERE pessoa_id = ana AND lado IS NOT NULL), 'a cintura sem lado';
+  -- Entrega 1: só a cintura; as outras medidas de E6 abrem na entrega 4 (DEC-175).
+  n := n + 1; ASSERT toada.registrar_medidas(ana, '{"medidas": [{"tipo": "panturrilha", "valor_cm": 36}]}') ->> 'motivo' = 'dado_invalido', 'entrega 1: só a cintura';
+  -- Uma inválida: nenhuma entra, e o lado não muda (todas ou nenhuma).
+  r := toada.registrar_medidas(ana, '{"medidas": [{"tipo": "cintura", "valor_cm": 80}, {"tipo": "cintura", "valor_cm": 5}], "lado": "direito"}');
+  n := n + 1; ASSERT r ->> 'motivo' = 'dado_invalido' AND (SELECT count(*) FROM toada.medidas WHERE pessoa_id = ana) = 2
+                     AND (SELECT lado_medida FROM toada.corpo WHERE pessoa_id = ana) = 'esquerdo', 'uma inválida: nenhuma entra e o lado fica; veio ' || r::text;
   -- De 14 a 17, nenhuma medida da fita (DEC-066).
   n := n + 1; ASSERT toada.registrar_medidas(lucas, '{"medidas": [{"tipo": "cintura", "valor_cm": 70}]}') ->> 'motivo' = 'so_18_ou_mais', '14 a 17: sem medidas';
   n := n + 1; ASSERT toada.ver_perfil(ana) -> 'medidas' -> 0 ->> 'tipo' IS NOT NULL AND toada.ver_perfil(ana) -> 'corpo' ->> 'lado_medida' = 'esquerdo', 'o perfil mostra as medidas e o lado';
@@ -112,12 +117,26 @@ BEGIN
   n := n + 1; ASSERT jsonb_array_length(toada.ver_perfil(lucas) -> 'alertas') = 0, 'IMC por idade: nunca aparece ao adolescente';
   n := n + 1; ASSERT jsonb_array_length(toada.meus_dados(lucas) -> 'seguranca' -> 'alertas') = 0, 'IMC por idade: nem nos meus dados (Q-223)';
   n := n + 1; ASSERT toada.encerrar_alerta(lucas, v_al) ->> 'motivo' = 'so_pela_regra', 'IMC por idade: não sai pelo "Já fui atendido"';
+  r := toada.restricoes(lucas);
+  n := n + 1; ASSERT jsonb_array_length(r -> 'alertas') = 0 AND NOT (r -> 'motivos') ? 'alerta_imc_idade', 'IMC por idade: fora das restrições que a pessoa vê; veio ' || r::text;
+  n := n + 1; ASSERT NOT (toada.meus_dados(lucas) -> 'perfil' -> 'restricoes' -> 'motivos') ? 'alerta_imc_idade', 'IMC por idade: nem nas restrições dos meus dados';
+  n := n + 1; ASSERT toada.abrir_alerta(ana, 'imc_idade', 'regra') ->> 'motivo' = 'so_14_a_17', 'IMC por idade: só abre de 14 a 17';
+  -- Quem faz 18 sai do IMC por idade sozinho.
+  UPDATE toada.pessoas SET data_nascimento = (hoje - interval '18 years')::date WHERE id = lucas;
+  n := n + 1; ASSERT NOT (toada.restricoes(lucas) ->> 'pausa_propostas')::boolean, '18 anos: o IMC por idade não pausa mais';
+  PERFORM toada.encerrar_alertas_vencidos(lucas);
+  n := n + 1; ASSERT (SELECT encerrado_como FROM toada.alertas_seguranca WHERE id = v_al) = 'regra', '18 anos: o IMC por idade sai pela regra';
+  UPDATE toada.pessoas SET data_nascimento = (hoje - interval '15 years')::date WHERE id = lucas;
+  -- O alerta abre mesmo sem o consentimento de saúde (trava de proteção, DEC-175).
+  n := n + 1; ASSERT (toada.abrir_alerta(bia, 'transtorno_alimentar', 'dani') ->> 'ok')::boolean, 'alerta sem consentimento: abre';
+  n := n + 1; ASSERT toada.abrir_alerta(ana, NULL, 'dani') ->> 'motivo' = 'dado_invalido', 'motivo vazio: recusa';
 
   -- Os meus dados e o apagar.
   r := toada.meus_dados(ana) -> 'seguranca';
   n := n + 1; ASSERT jsonb_array_length(r -> 'medidas') = 2 AND jsonb_array_length(r -> 'lesoes') = 2 AND r -> 'historico_peso' IS NOT NULL
                      AND jsonb_array_length(r -> 'alertas') >= 3, 'meus dados: medidas, lesões (com a que melhorou), histórico de peso e alertas; veio ' || r::text;
-  PERFORM toada.apagar_perfil(ana, 'saude');
+  r := toada.apagar_perfil(ana, 'saude');
+  n := n + 1; ASSERT (r ->> 'alertas_mantidos')::int = 1, 'apagar a saúde: diz quantos alertas ficaram; veio ' || r::text;
   n := n + 1; ASSERT NOT EXISTS (SELECT 1 FROM toada.lesoes WHERE pessoa_id = ana) AND NOT EXISTS (SELECT 1 FROM toada.historico_peso WHERE pessoa_id = ana),
                      'apagar a saúde: as lesões e o histórico de peso saem';
   n := n + 1; ASSERT (SELECT count(*) FROM toada.alertas_seguranca WHERE pessoa_id = ana) = 1 AND 'dor_peito' = ANY (toada.alertas_ativos(ana)),

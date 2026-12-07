@@ -234,7 +234,8 @@ Baseado em [regulacao.md](../pesquisa/regulacao.md) e [ciencia.md](../pesquisa/c
 
 **Como o alerta sai:** a pessoa (com a confirmação de que conversou com um profissional) ou o tempo (para os alertas
 leves: a energia baixa e o IMC por idade, até a resposta à Q-223) tiram o alerta; a regra tira a energia baixa, o IMC
-por idade e o exame crítico quando o dado volta (DEC-175). Para dor no peito e sinais de transtorno alimentar, o alerta não sai sozinho. A mudança fica em
+por idade e o exame crítico quando o dado volta (DEC-175). O de IMC por idade é a exceção: não aparece ao adolescente,
+não sai pela pessoa e sai sozinho aos 18. Para dor no peito e sinais de transtorno alimentar, o alerta não sai sozinho. A mudança fica em
 `historico_metas`.
 
 **As mensagens de segurança são fixas** (DEC-011), escritas e revisadas por gente, guardadas no sistema, e não geradas pela IA

@@ -30,7 +30,8 @@ DEC-102, e o artigo (Q-185), a DEC-105. Depois vêm as tarefas do Jean, separada
   de IMC por idade, de 14 a 17, não sai pelo "Já fui atendido" e nunca aparece ao adolescente, nem em "Baixar meus
   dados" (DEC-066; o acesso do art. 18 da LGPD fica com o responsável e o canal de privacidade); (3) "apagar a saúde"
   leva os alertas que já saíram, mas o que vale fica até sair ou até a conta ser excluída, porque é a trava que protege
-  a pessoa (tarefa jurídica do Jean, DEC-036: confirmar a base, a tutela da saúde, art. 11, II, f).
+  a pessoa (tarefa jurídica do Jean, DEC-036: confirmar a base, a tutela da saúde, art. 11, II, f); pela mesma base, o
+  alerta abre mesmo sem o consentimento de saúde, e a resposta do apagar diz quantos alertas ficaram.
 
 ## Tarefas fora do esqueleto (DEC-031)
 
