@@ -676,7 +676,7 @@ O responsável entra pelo convite (código no e-mail) e vê só o que é dele.
     de novo (ele ou o responsável novo, DEC-145); a saúde que o próprio adolescente retirou, só o adolescente libera,
     nem na confirmação de um responsável novo (DEC-145);
   - a IA fora do Brasil (DEC-167): o consentimento da transferência à OpenAI, que o responsável dá aqui se não deu na
-    confirmação, ou retira, com "por responsável"; a regra de quem dá de novo é a mesma das fotos. Retirada, a Dani
+    confirmação, ou retira, com "por responsável"; a do responsável é a trilha dele: começa vazia em cada confirmação, ele dá sempre que ela não vale e nunca liga a do adolescente (DEC-179). Retirada, a Dani
     fica fechada como com a conversa desligada (sem a IA, nada vai à OpenAI; os textos fixos de segurança, que não
     passam pela IA, continuam); ligar a conversa não abre a Dani sem ela;
   - o que vale sempre de 14 a 17, só para ler: nada sobre peso ou corpo, sem fotos do corpo e sem meta de perder peso;
