@@ -1,0 +1,829 @@
+{
+  "name": "34 - Comida - Metas",
+  "active": true,
+  "nodes": [
+    {
+      "id": "4af14eac-ba0b-4414-a47a-03dbf68b1057",
+      "name": "Leia-me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -600
+      ],
+      "parameters": {
+        "height": 560,
+        "width": 620,
+        "content": "## Metas (o app, C8 e o Hoje)\n\nTrês webhooks do app (arvore.md, C8 e PQ; dados.md, `metas_dia`, `meta_escolhida` e `historico_metas`). Todos leem o token do cabeçalho Authorization e chamam o **porteiro (workflow 03)**: só a própria pessoa (`quem` = pessoa) segue.\n\n1. **POST /metas**: a **toada.metas_do_dia** calcula as metas de hoje (a mesma conta do motor do app), aplica a que a pessoa escolheu dentro dos limites e grava o dia; a **toada.limites_metas** diz até onde cada uma pode ir.\n2. **POST /metas/mudar** { meta, valor }: a **toada.mudar_meta** muda a meta de calorias, proteína ou água (valor vazio volta ao cálculo). Fora dos limites fixos, recusa com a regra e o limite, para a tela dizer por quê.\n3. **POST /metas/por-que** { numero }: a **toada.por_que** devolve a conta, a regra e a última mudança de um número (PQ). De 14 a 17, na gestação e com transtorno alimentar, nada de gasto nem de calorias.\n\nSem o consentimento de saúde, nada se calcula (DEC-135). Nenhuma execução fica guardada (DEC-174)."
+      }
+    },
+    {
+      "id": "89b9ede9-afdc-4e00-bdcc-e67d9f3aa511",
+      "name": "Receber o ver metas",
+      "webhookId": "7eeda30e-3a0a-4ea7-b5c7-d71534f314d3",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "metas",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      }
+    },
+    {
+      "id": "dcc757b8-dafc-44aa-9e16-350fa47c782e",
+      "name": "Ler o ver metas",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Só o token: a pessoa vê as metas dela.\nconst w = $('Receber o ver metas').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nreturn [{ json: { token } }];\n"
+      }
+    },
+    {
+      "id": "556e6b21-672c-4e0a-955a-1350246b22e7",
+      "name": "Conferir quem é (ver)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "nome:03 - Sistema - Porteiro",
+          "mode": "id",
+          "cachedResultName": "03 - Sistema - Porteiro"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "30020538-15cf-4400-801d-3d76d58909fc",
+      "name": "É a própria pessoa? (ver)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "0e7d6c3e-07e2-48a6-b407-52803e00f4a3",
+              "leftValue": "={{ $json.ok === true && $json.quem === 'pessoa' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "85202fe0-1a0e-45ef-8d9f-eba89e76390a",
+      "name": "Calcular as metas do dia",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        880,
+        -80
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      },
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- As metas de hoje (gravadas) e os limites de cada uma, para C8 e o Hoje.\nSELECT toada.metas_do_dia($1::uuid) || jsonb_build_object('limites', toada.limites_metas($1::uuid)) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.pessoa_id ] }}"
+        }
+      }
+    },
+    {
+      "id": "197a028e-b2cd-4721-b936-f237412c6a60",
+      "name": "Receber o mudar",
+      "webhookId": "f40fc39f-ed50-4213-b26d-7f4904fc849e",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        500
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "metas/mudar",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      }
+    },
+    {
+      "id": "cd5fea9d-1157-4585-b733-d9c21545e296",
+      "name": "Ler o mudar",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        500
+      ],
+      "parameters": {
+        "jsCode": "// Qual meta (calorias, proteina ou agua) e o número; vazio volta ao cálculo. O banco confere os limites.\nconst w = $('Receber o mudar').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body || {};\nconst meta = typeof b.meta === 'string' ? b.meta.slice(0, 20) : '';\nconst numero = typeof b.valor === 'number' ? b.valor : typeof b.valor === 'string' && b.valor.trim() !== '' ? Number(b.valor.replace(',', '.')) : null;\nconst valido = numero === null || (Number.isFinite(numero) && numero > 0 && numero < 10000);\nreturn [{ json: { ok: meta !== '' && valido, token, meta, valor: numero } }];\n"
+      }
+    },
+    {
+      "id": "5ae82f9f-5e36-4d35-974b-4e71fa10f1d1",
+      "name": "Pedido certo? (mudar)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        500
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "4893b386-35b4-4bcb-ba3d-f453f8be7d2b",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "a3547c22-eca1-4289-8783-aa6a818ebba3",
+      "name": "Conferir quem é (mudar)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        660,
+        420
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "nome:03 - Sistema - Porteiro",
+          "mode": "id",
+          "cachedResultName": "03 - Sistema - Porteiro"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "d94be6f5-aea6-4263-ac8f-c3c2c97d62a1",
+      "name": "É a própria pessoa? (mudar)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        420
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "7a124276-e97f-497a-b7c4-f5c893a6659c",
+              "leftValue": "={{ $json.ok === true && $json.quem === 'pessoa' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "6fdf28e0-73eb-45b8-8c8e-99b09e15b755",
+      "name": "Mudar a meta",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1100,
+        340
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      },
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Dentro dos limites fixos, grava a escolha e o histórico; fora deles, recusa com a regra (DEC-174).\nSELECT toada.mudar_meta($1::uuid, $2, $3::numeric) || jsonb_build_object('limites', toada.limites_metas($1::uuid)) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o mudar').first().json.meta, $('Ler o mudar').first().json.valor ] }}"
+        }
+      }
+    },
+    {
+      "id": "6aa81a4f-0f4d-4aa3-881e-7d3f9b5f83b1",
+      "name": "Receber o por que",
+      "webhookId": "fb61a8ad-5072-438d-8925-7bfe63252915",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        1000
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "metas/por-que",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      }
+    },
+    {
+      "id": "a849cc51-c2bd-4d2c-991a-d62852d6bad6",
+      "name": "Ler o por que",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        1000
+      ],
+      "parameters": {
+        "jsCode": "// Qual número: gasto, calorias, proteina, agua ou refeicoes. O banco recusa o resto.\nconst w = $('Receber o por que').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body || {};\nconst numero = typeof b.numero === 'string' ? b.numero.slice(0, 20) : '';\nreturn [{ json: { ok: numero !== '', token, numero } }];\n"
+      }
+    },
+    {
+      "id": "d8f1458f-2b5c-4c38-9ecf-205298b6edcc",
+      "name": "Pedido certo? (por que)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        1000
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "7bc72d9d-e1ee-4dff-9671-c36b2e97277e",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "72e9aeb3-40ae-4687-b32d-ebea9074a26b",
+      "name": "Conferir quem é (por que)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        660,
+        920
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "nome:03 - Sistema - Porteiro",
+          "mode": "id",
+          "cachedResultName": "03 - Sistema - Porteiro"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "6b3a8397-4918-4144-a886-878ff6c7a6c8",
+      "name": "É a própria pessoa? (por que)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        920
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "28437d14-3069-429f-8f3b-835e86d5ab2a",
+              "leftValue": "={{ $json.ok === true && $json.quem === 'pessoa' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "01161a26-ce47-4e9e-b631-5a543a175e5d",
+      "name": "Ler o porquê",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1100,
+        840
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      },
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- A conta, a regra e a última mudança do número; o texto em palavras fica na tela (voz.md).\nSELECT toada.por_que($1::uuid, $2) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o por que').first().json.numero ] }}"
+        }
+      }
+    },
+    {
+      "id": "4ac27276-6e8f-40ac-87bc-53da45c054f3",
+      "name": "Responder o resultado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        300
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.r) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "30eff4e1-b32a-4aa5-8ca2-384242f9d58f",
+      "name": "Responder pedido inválido",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        1160
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'pedido_invalido' }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    },
+    {
+      "id": "982c39fe-5f62-46ff-bc01-f105d0a037af",
+      "name": "Responder sem sessão",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        540
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: $json.ok === true ? 'so_a_pessoa' : ($json.motivo || 'sem_sessao') }) }}",
+        "options": {
+          "responseCode": 401
+        }
+      }
+    },
+    {
+      "id": "4c98ba7b-e673-46ea-bfe4-15090dcb8679",
+      "name": "Responder erro do servidor",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        900
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'erro' }) }}",
+        "options": {
+          "responseCode": 500
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Receber o ver metas": {
+      "main": [
+        [
+          {
+            "node": "Ler o ver metas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o ver metas": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é (ver)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é (ver)": {
+      "main": [
+        [
+          {
+            "node": "É a própria pessoa? (ver)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É a própria pessoa? (ver)": {
+      "main": [
+        [
+          {
+            "node": "Calcular as metas do dia",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calcular as metas do dia": {
+      "main": [
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber o mudar": {
+      "main": [
+        [
+          {
+            "node": "Ler o mudar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o mudar": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (mudar)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (mudar)": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é (mudar)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é (mudar)": {
+      "main": [
+        [
+          {
+            "node": "É a própria pessoa? (mudar)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É a própria pessoa? (mudar)": {
+      "main": [
+        [
+          {
+            "node": "Mudar a meta",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mudar a meta": {
+      "main": [
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber o por que": {
+      "main": [
+        [
+          {
+            "node": "Ler o por que",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o por que": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (por que)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (por que)": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é (por que)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é (por que)": {
+      "main": [
+        [
+          {
+            "node": "É a própria pessoa? (por que)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É a própria pessoa? (por que)": {
+      "main": [
+        [
+          {
+            "node": "Ler o porquê",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o porquê": {
+      "main": [
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "saveManualExecutions": false,
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "errorWorkflow": "nome:01 - Sistema - Falhas",
+    "timezone": "America/Sao_Paulo",
+    "executionOrder": "v1",
+    "availableInMCP": false
+  }
+}

@@ -3,7 +3,45 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-174**.
+Próximo número livre: **DEC-175**.
+
+## DEC-174 — As metas no servidor: a conta do Começo, "Mudar meta" com limites e o PR 17 só com as metas
+
+07/12/2026. Aplica o PR 17 do plano ([plano.md](fase3/plano.md), seção 4) e muda o recorte dele.
+
+- **A conta é a do motor do Começo** (`app/motor.js` do `toada`, [motor.md](fluxo/motor.md), peças 1 a 3): o gasto em
+  repouso (Mifflin-St Jeor), o fator da rotina, o déficit do ritmo "devagar" (0,5% do peso por semana) dentro dos
+  limites 1 e 2, o superávit de 10% para ganhar massa, a proteína em g/kg e a água pela faixa do sexo. O `sql/021`
+  faz a mesma conta (`toada.calcular_metas`), e o `scripts/testar_metas.mjs` confere, na Action "Testar o SQL", que dá
+  o mesmo número que o app nos 17 cenários. **A única diferença:** no modo cuidado, o servidor não faz déficit (a meta
+  fica no gasto e a proteína em 1,6 g/kg), como pede a peça 4; o app nem mostra a proposta nesse caso.
+- **O que fica para depois, com o dono certo:** as calorias dos treinos (50%, peça 2) com o registro do treino (grupo 5);
+  o ritmo "moderado" e o ajuste pelo peso real com o ajuste da semana (peça 7); o carboidrato e a gordura com o
+  registro da comida (PR 21); a água do treino e do calor com a água (PR 21); as equações do NASEM de 14 a 17 com a
+  Q-032. De 14 a 17, como no Começo, o servidor **não calcula nem guarda** calorias (antes, `meta_calorias` dizia
+  "calculada só para o motor"): nada usa esse número hoje, e o dado que não existe não vaza.
+- **Mudar uma meta (C8):** a pessoa escolhe as calorias, a proteína ou a água, ou volta ao cálculo. Fora dos limites
+  fixos, o banco não aceita e devolve a regra e o limite, para a tela dizer por quê: calorias no mínimo o piso (o maior
+  entre 1.200 ou 1.500 kcal, o gasto em repouso e 801) e o déficit máximo (o menor entre 25% do gasto, 750 kcal e 1% do
+  peso por semana), no máximo o ganho de 0,5% do peso por semana; sem déficit (limite 11 e o modo cuidado), no mínimo o
+  gasto; proteína de 0,8 g/kg (o mínimo de adulto da RDA, a conferir no protocolo de necessidades) a 2,4 g/kg (1,6 sem
+  proteína alta; de 14 a 17, até 1,8, e 1,2 sem proteína alta); água na faixa do sexo. A escolha vale até a pessoa
+  voltar ao cálculo e passa todo dia pelos limites de novo: se o limite mudou (o peso caiu), o número é cortado e o
+  corte entra no histórico.
+- **O histórico:** cada mudança entra em `historico_metas`, com o antes, o depois, quem (a pessoa, a Dani com a
+  proposta aplicada ou o sistema) e o porquê; o primeiro cálculo não é mudança. O PQ (`toada.por_que`) devolve a
+  conta com os dados e as datas, a regra (o protocolo aprovado com a versão, ou a regra fixa) e a última mudança; o
+  texto em palavras fica na tela ([voz.md](design/voz.md)). De 14 a 17, na gestação e com transtorno alimentar, o gasto
+  e as calorias não aparecem, nem no PQ; de 14 a 17 e com transtorno alimentar, a conta não fala de déficit.
+- **Os caminhos do 34** são `POST /metas`, `POST /metas/mudar` e `POST /metas/por-que`, todos com o token no cabeçalho,
+  como o 11 e o 12 (no lugar do `POST /meta` e do `GET /por-que/:numero` de [arquitetura.md](fluxo/arquitetura.md)).
+  Sem o consentimento de saúde, nada se calcula (DEC-135). O 34 não guarda execução.
+- **Apagar:** "apagar as metas" leva as metas do dia, as escolhidas e o histórico; apagar qualquer outra parte do perfil
+  leva as metas do dia (elas guardam o peso e os dados usados) e elas se calculam de novo no próximo pedido. Os meus
+  dados levam as metas. A `meta_agua` fica em litros, de 0,1 em 0,1, como no app.
+- **O recorte muda:** o resto do corpo e da saúde (as medidas, a bioimpedância, os testes, as lesões e os alertas) sai
+  do PR 17 e vira o **PR 17b**, logo depois, com as telas dele no PR 18 junto com as das metas. Um PR por assunto fica
+  menor para ler no iPad.
 
 ## DEC-173 — A Dani abre de 14 a 17 com as duas autorizações: risco aceito pelo Jean
 

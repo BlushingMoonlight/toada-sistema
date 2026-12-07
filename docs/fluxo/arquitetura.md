@@ -177,7 +177,7 @@ Nome `NN - Área - Nome`, arquivo com o mesmo nome (ver o `CLAUDE.md`).
 | 31 | `31 - Comida - Foto` | Webhook | Manda a foto à IA de visão, converte os itens pela base, devolve o que foi entendido |
 | 32 | `32 - Comida - Código de barras` | Webhook | Procura o produto na base própria e no Open Food Facts |
 | 33 | `33 - Comida - Água` | Webhook | Grava um registro de água |
-| 34 | `34 - Comida - Metas` | Chamado e webhook | Calcula gasto e metas do dia; recebe mudança de meta. **Muda:** pelos protocolos aprovados (as fórmulas de [motor.md](motor.md) sem protocolo), grava o `protocolo_usado`; gestação e lactação sem meta de calorias fora do Modo profissional (DEC-054); doença renal sem meta de proteína (DEC-056); devolve "Por que este número" (a conta, os dados, o protocolo e a última mudança, DEC-063) |
+| 34 | `34 - Comida - Metas` | Chamado e webhook | Calcula gasto e metas do dia; recebe mudança de meta. **Muda:** pelos protocolos aprovados (as fórmulas de [motor.md](motor.md) sem protocolo), grava o `protocolo_usado`; gestação e lactação sem meta de calorias fora do Modo profissional (DEC-054); doença renal sem meta de proteína (DEC-056); devolve "Por que este número" (a conta, os dados, o protocolo e a última mudança, DEC-063). Saiu no PR 17 (`sql/021`, DEC-174): a conta do Começo, "Mudar meta" dentro dos limites fixos e o `historico_metas`; não guarda execução |
 | 35 | `35 - Comida - Ideias` | Chamado e webhook | Monta as ideias de refeição do dia por grupos e por horário, com trocas da mesma família, respeitando `restricoes`, `escolhas_alimentares` e `nao_gosta`; no Modo profissional, o plano de refeições com substituições e a proteína por refeição (DEC-052, DEC-063) |
 | 36 | `36 - Comida - Nutrientes` | Chamado e webhook | Os grupos da semana (`grupos_semana`) e o sódio pela lupa; no Modo profissional, os miligramas com faixa (`nutrientes_semana`); com exame, o lado a lado (DEC-064, DEC-065) |
 | 40 | `40 - Treino - Plano` | Chamado e webhook | Monta ou ajusta os planos (IA dentro de regras). **Muda:** pelos protocolos aprovados e o catálogo; usa `local_treino` e `maior_treino_recente`; corrida até 21 km, maratona e ultra só no Modo profissional; de 14 a 17, o longão sobe no máximo 5% (DEC-059, DEC-061) |
@@ -216,7 +216,7 @@ restrito.
 | Conta (`sql/004_conta.sql`, DEC-125) | `pessoas` (perfil comum; a `faixa_etaria` calculada da data de nascimento, no fuso de Brasília), `responsaveis` (a conta do responsável), `vinculos` (adolescente, responsável, estado e configurações; os consentimentos dados pelo responsável ficam em `consentimentos`), `afericoes_idade`, `sessoes`, `codigos_entrada`, `consentimentos`, `exclusoes`; o limite por rede (`sql/006_limite_ip.sql`, DEC-129): `tentativas_ip` (só o resumo da rede, por 24 horas) e `segredo_ip` |
 | Corpo e saúde | `corpo` (altura, `sexo_calculo`), `pesagens`, `medidas` (as medidas da fita, com o lado, DEC-066), `bioimpedancias` (só os números confirmados; a foto não fica), `testes_fisicos` (DEC-063), `saude` (triagem, gestação, condições, remédios, `historico_ta`, `historico_peso`, suplementos com dose), `lesoes`, `alertas_seguranca`. O `007_corpo_saude_objetivos` (DEC-130) cria a `corpo`, a `pesagens` e a `saude` com o que o começo pergunta; o resto entra no PR 17 |
 | Exames | `exames` (data da coleta, laboratório, quem enviou; o arquivo não fica), `resultados_exame` (marcador, valor, unidade, faixa do laudo, confirmado, crítico) (DEC-065) |
-| Objetivos e metas | `objetivos`, `experiencias` (por modalidade, DEC-061), `metas_dia`, `historico_metas` (as duas com o `protocolo_usado`). O `007_corpo_saude_objetivos` (DEC-130) cria a `objetivos`, a `experiencias` e a `historico_perfil` (o histórico do que muda no perfil); as metas entram no PR 17 |
+| Objetivos e metas | `objetivos`, `experiencias` (por modalidade, DEC-061), `metas_dia`, `historico_metas` (as duas com o `protocolo_usado`). O `007_corpo_saude_objetivos` (DEC-130) cria a `objetivos`, a `experiencias` e a `historico_perfil` (o histórico do que muda no perfil); o `021_metas` (DEC-174) cria a `metas_dia`, a `metas_escolhidas` e a `historico_metas` |
 | Comida | `refeicoes`, `itens_refeicao`, `alimentos` (TACO, Open Food Facts, próprios), `preferencias_comida` |
 | Água e sal | `registros_agua`, `clima_dia` |
 | Treino | `planos` (com a `fase_treino` e o `protocolo_usado`), `planos_itens`, `sessoes_treino` (com a carga da sessão), `series`, `atividades` |
@@ -246,8 +246,9 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
 | `POST /proposta` | 22 | "Aplicar" ou "Agora não" |
 | `POST /refeicao`, `POST /refeicao/foto`, `GET /produto/:codigo` | 30, 31, 32 | Registrar comida |
 | `POST /agua` | 33 | "+ água" |
-| `POST /meta` | 34 | Mudar uma meta |
-| `GET /por-que/:numero` | 34 | "Por que este número" (PQ), de qualquer número |
+| `POST /metas` | 34 | As metas de hoje e os limites de cada uma (C8 e o Hoje) |
+| `POST /metas/mudar` | 34 | Mudar uma meta ou voltar ao cálculo (DEC-174) |
+| `POST /metas/por-que` | 34 | "Por que este número" (PQ) de uma meta ou do gasto; os outros números entram com os workflows deles |
 | `GET /comida/ideias` | 35 | Ideias de refeição do dia (C9); "Registrar o almoço" e "Registrar esta" vão pelo `POST /refeicao` |
 | `GET /comida/nutrientes` | 36 | Nutrientes da semana (C10) |
 | `GET /treino/hoje`, `POST /treino/serie`, `POST /treino/fim` | 40, 41 | Treino |
