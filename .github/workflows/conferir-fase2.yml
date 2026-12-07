@@ -64,6 +64,9 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+      # O índice das decisões que valem (ADR 0017, item 9): gerado do decisoes.md, sem navegador.
+      - name: Conferir o índice das decisões
+        run: node scripts/indice_decisoes.mjs --conferir
       - name: Conferir a Fase 2 (parte estática)
         run: node scripts/conferir_fase2.mjs --estatico --toada toada
       - name: Precisa das telas?
