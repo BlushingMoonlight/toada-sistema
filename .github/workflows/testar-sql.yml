@@ -2,13 +2,16 @@ name: Testar o SQL
 
 # Em todo PR que mexe em sql/ ou nos testes: aplica todos os sql/ num Postgres vazio, como o toada_n8n, e roda os
 # testes de testes/sql/ (scripts/testar_sql.mjs). O primeiro é a trava da IA fora do Brasil (DEC-172): nada vai à
-# OpenAI sem o consentimento do art. 33, VIII. Nunca toca o banco de produção.
+# OpenAI sem o consentimento do art. 33, VIII. Depois, a conta das metas do servidor contra o motor do app nos cenários
+# (scripts/testar_metas.mjs, DEC-174). Nunca toca o banco de produção.
 on:
   pull_request:
     paths:
       - 'sql/**'
       - 'testes/sql/**'
       - 'scripts/testar_sql.mjs'
+      - 'scripts/testar_metas.mjs'
+      - 'cenarios/**'
       - '.github/workflows/testar-sql.yml'
   workflow_dispatch:
 
@@ -47,3 +50,23 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/testar_sql.mjs
+      # O motor do app (público), do branch do par quando existe, ou da main.
+      - name: Escolher o branch do toada (o do par, ou a main)
+        id: par
+        env:
+          RAMO: ${{ github.head_ref }}
+        run: |
+          if [ -n "$RAMO" ] && git ls-remote --exit-code --heads https://github.com/BlushingMoonlight/toada.git "$RAMO" > /dev/null; then
+            echo "ref=$RAMO" >> "$GITHUB_OUTPUT"
+          else
+            echo "ref=main" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v5
+        with:
+          repository: BlushingMoonlight/toada
+          ref: ${{ steps.par.outputs.ref }}
+          path: toada
+          sparse-checkout: app/motor.js
+          sparse-checkout-cone-mode: false
+      - name: A conta das metas contra o motor do app (toada ${{ steps.par.outputs.ref }})
+        run: node scripts/testar_metas.mjs --motor toada/app/motor.js

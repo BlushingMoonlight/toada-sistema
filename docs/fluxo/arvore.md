@@ -250,7 +250,9 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
   2. cada meta, de onde veio ("estimado pela sua altura, peso, idade e treinos") e a última mudança
      (`historico_metas`); cada número abre PQ.
 - **Mudar uma meta** pede confirmação, e a Dani explica o efeito; abaixo do limite seguro de
-  [ciencia.md](../pesquisa/ciencia.md), não aceita e diz por quê.
+  [ciencia.md](../pesquisa/ciencia.md), não aceita e diz por quê. Antes de salvar, a tela já diz até onde cada meta
+  pode ir; a meta escolhida vale até a pessoa voltar ao cálculo ("Voltar ao cálculo", no mesmo lugar, sem toque a
+  mais). Os limites estão em [motor.md](motor.md), peça 3 (DEC-174).
 - **Sem meta (DEC-054 e DEC-056):** na gestação e na lactação com o Modo profissional desligado, não há meta de
   calorias; com doença renal marcada, não há meta de proteína. No lugar do número, o motivo e o profissional indicado
   (nutricionista; nefrologista no caso do rim).

@@ -118,8 +118,9 @@ O Modo profissional (`modo_profissional`) não é um dado da pessoa: é uma chav
 | `foto_prato` | A foto usada na estimativa. **Apagada logo depois da estimativa** (DEC-029); ficam só os itens | imagem | — | A cada vez | Aparelho | IA | N | S |
 | `alimento` | Item da base: nome, valores por 100 g ou por porção, fonte (Tabela TACO, Open Food Facts, rótulo, IA, pessoa) | registro | — | Nunca | Integração ou Pessoa | Motor | N | — |
 | `alimentos_frequentes` | O que a pessoa mais come, para repetir rápido | lista | — | Nunca | Cálculo | Telas | S | S |
-| `meta_calorias` | Meta de calorias do dia, com o `protocolo_usado`. **Sem meta** na gestação e na lactação com o Modo profissional desligado (DEC-054). De 14 a 17, calculada só para o motor e **nunca mostrada no Hoje** (DEC-063, Q-116) | kcal | — | Nunca | Cálculo (ajuste semanal por fórmula; a IA propõe e a pessoa aplica; ver [motor.md](motor.md)) | Motor, Telas, Personal | S | S |
+| `meta_calorias` | Meta de calorias do dia, com o `protocolo_usado`. **Sem meta** na gestação e na lactação com o Modo profissional desligado (DEC-054). De 14 a 17, **não é calculada nem guardada** (DEC-174; antes, só para o motor, DEC-063, Q-116) | kcal | — | Nunca | Cálculo (ajuste semanal por fórmula; a IA propõe e a pessoa aplica; ver [motor.md](motor.md)) | Motor, Telas, Personal | S | S |
 | `meta_proteina` / `meta_carboidrato` / `meta_gordura` | Metas de macronutrientes do dia, com o `protocolo_usado`. Com doença renal marcada, **sem meta de proteína** (DEC-056) | g | — | Nunca | Cálculo | Motor, Telas | S | S |
+| `meta_escolhida` | A meta de calorias, proteína ou água que a pessoa escolheu em C8 ("Mudar meta"), no lugar da calculada, até voltar ao cálculo; todo dia passa de novo pelos limites fixos (DEC-174) | kcal, g ou L | — | Quando quiser (C8) | Pessoa | Motor, Telas, Personal | S | S |
 | `meta_proteina_refeicao` | Modo profissional: a proteína de cada refeição, pelo protocolo do CRN. Fora do Modo profissional, a distribuição é só comentário da Dani (DEC-063, Q-110). Entrega 4 | g | — | Nunca | Cálculo (Protocolo) | Motor, Telas | S | S |
 | `consumo_dia` | Soma do dia: calorias, macros, fibra, sódio | kcal e g | — | Nunca | Cálculo | Telas, Personal | S | S |
 | `ideias_refeicao` | As ideias de refeição do dia, por horário (de `como_come_hoje`) e **por grupos de alimentos**, com trocas da mesma família, respeitando `restricoes`, `escolhas_alimentares` e `nao_gosta` (DEC-063, Q-111). Entrega 1 | lista | — | Nunca | Cálculo (Protocolo) e IA | Telas, Personal | S | S |
@@ -133,7 +134,7 @@ O Modo profissional (`modo_profissional`) não é um dado da pessoa: é uma chav
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `registro_agua` | Cada vez que a pessoa bebe: quantidade e hora | mL | — | A cada vez | Pessoa | Motor, Telas | S | S |
 | `recipiente_padrao` | O copo ou a garrafa que a pessoa usa (um toque registra essa quantidade) | mL | N | Antes do uso (primeiro registro de água) | Pessoa | Telas | S | N |
-| `meta_agua` | Meta do dia: base + treino + calor | mL | — | Nunca | Cálculo | Motor, Telas, Personal | S | S |
+| `meta_agua` | Meta do dia: base + treino + calor (no PR 17, só a base; o treino e o calor entram com a água, DEC-174) | L, de 0,1 em 0,1 | — | Nunca | Cálculo | Motor, Telas, Personal | S | S |
 | `clima_dia` | Temperatura máxima e umidade do dia na `cidade` | °C e % | — | Nunca | Integração | Motor | S | — |
 | `suor` | Se a pessoa sua muito e se o suor deixa marca branca (salgado) | opção | N | Aos poucos (depois do primeiro treino longo) | Pessoa | Motor, Personal | N | S |
 | `sodio_dia` | Sódio estimado do dia, somando as refeições. Sempre estimativa | mg | — | Nunca | Cálculo | Motor, Personal | S | S |

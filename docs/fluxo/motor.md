@@ -239,6 +239,17 @@ protocolo passa por cima delas.
 
 Pelos protocolos de necessidades, distribuição, dia de treino e hidratação, quando aprovados (workflow 34).
 
+- **No servidor (DEC-174):** o `sql/021` faz a conta do Começo (`app/motor.js`): o ritmo "devagar", sem os treinos,
+  o carboidrato e a gordura, que entram com os PRs deles; no modo cuidado, sem déficit. A Action "Testar o SQL" confere
+  que dá o mesmo número que o app nos cenários.
+- **Mudar uma meta (C8, DEC-174):** fora destes limites, não aceita e diz qual regra:
+  - calorias: no mínimo o piso (abaixo) e o déficit máximo (o menor entre 25% do gasto, 750 kcal e 1% do peso por
+    semana); sem déficit (limite 11, modo cuidado), no mínimo o gasto; no máximo o ganho de 0,5% do peso por semana;
+  - proteína: de 0,8 g/kg a 2,4 g/kg; sem proteína alta, até 1,6 g/kg; de 14 a 17, de 0,85 a 1,8 g/kg (até 1,2 sem
+    proteína alta);
+  - água: a faixa do sexo de hidratacao-sodio.md (2,0 a 2,7 L; masculino, 2,5 a 3,7 L);
+  - a escolha passa todo dia pelos limites de novo; o corte vale só no dia e entra em `historico_metas`.
+
 - **Calorias** = gasto estimado ± o `ritmo_objetivo`:
   - perder gordura: um déficit que dá a perda semanal do `ritmo_objetivo`, dentro da faixa segura;
   - ganhar massa: um superávit pequeno;
