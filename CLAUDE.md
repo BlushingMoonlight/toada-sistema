@@ -27,6 +27,8 @@ workflows do n8n, o SQL e os scripts. O site, que no começo é o próprio app e
 - **Nunca** faça merge nem push direto na `main`. Esta sessão abre o PR, roda os conferidores, abre um revisor
   independente e para. **Quem faz o Merge é o orquestrador** (a sessão do `saas-standards`), com a CI verde e o revisor
   sem bloqueio (ADR 0008, DEC-094). PR que apaga dado em produção precisa do ok do Jean antes do Merge.
+- **O revisor pelo risco (ADR 0017, item 11):** Sonnet no PR simples (texto, documento, CI, tela sem dado de saúde);
+  Opus no que mexe em dado de saúde, de 14 a 17, lei (Política, Termos, LGPD), segurança ou apaga dado. Nunca o Fable.
 - Diagramas em Mermaid dentro do Markdown (o GitHub mostra no iPad). Nada de imagem que o Jean não consiga abrir.
 - Tudo o que você não souber vai para "Questões abertas para o Jean", no fim do documento, e não para dentro do texto
   como se estivesse decidido.
@@ -83,6 +85,9 @@ desenhado; o que não entra na primeira entrega é marcado com a ordem de implem
 
 - Toda decisão entra em [`docs/decisoes.md`](docs/decisoes.md) como `DEC-NNN` (o próximo número no topo), no mesmo PR
   que a aplica. Decisão que muda outra marca a antiga como "substituída por DEC-NNN".
+- **Para achar uma decisão, leia o índice** [`docs/decisoes-indice.md`](docs/decisoes-indice.md) (só as que valem, uma
+  linha cada) e busque o trecho (`## DEC-NNN`) no `decisoes.md`; nunca o arquivo inteiro (ADR 0017, item 9). O índice é
+  gerado: depois de mexer no `decisoes.md`, rode `node scripts/indice_decisoes.mjs` (a "Conferir a Fase 2" acusa).
 - Perguntas para o Jean ficam no fim de cada documento e, juntas, em
   [`docs/questoes-abertas.md`](docs/questoes-abertas.md). Quando ele responde, a resposta vira `DEC-NNN` e a questão
   sai da lista.

@@ -1,0 +1,166 @@
+# Índice das decisões que valem
+
+Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 160
+decisões valem; 17 substituídas por inteiro ficam de fora. Para ler uma, busque `## DEC-NNN` no decisoes.md e leia só
+o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
+
+- **DEC-177** As telas do PR 18 antes da Comida, da conversa e da correção da saúde
+- **DEC-176** Como o alerta de segurança sai e o que dele a pessoa vê e apaga (Q-223)
+- **DEC-175** O PR 17b só com o que a entrega 1 usa: a cintura, as lesões, o histórico de peso e o alerta de segurança
+- **DEC-174** As metas no servidor: a conta do Começo, "Mudar meta" com limites e o PR 17 só com as metas
+- **DEC-173** A Dani abre de 14 a 17 com as duas autorizações: risco aceito pelo Jean
+- **DEC-172** A OpenAI como ela é: sem pedido de retenção zero nem de aditivo; o art. 33, VIII, como base única, com trava
+- **DEC-171** O último toque da confirmação do pedido fica óbvio
+- **DEC-170** Sem limite diário de mensagens e de fotos no grupo convidado
+- **DEC-169** O "Healthcare Addendum" da OpenAI não se aplica ao Toada
+- **DEC-168** O responsável autoriza sabendo que a Dani é uma IA da OpenAI
+- **DEC-167** A transferência à OpenAI pelo consentimento do art. 33, VIII, numa tela própria
+- **DEC-165** Os modelos da OpenAI: o `gpt-6-luna` na conversa, comparado pelos cenários
+- **DEC-164** Enquanto o Hoje não existe, o Início é "Sua conta foi criada"
+- **DEC-163** Toda credencial pelo nome e pelo id, e só no serviço dela
+- **DEC-162** Todo e-mail que não sai aparece na área do administrador
+- **DEC-161** A primeira semana de treino: o objetivo de corrida e a caminhada de 30 minutos
+- **DEC-160** O responsável recebe o aviso de pausa e de volta
+- **DEC-159** A Política: a base legal do tempo de uso e o contato de privacidade
+- **DEC-158** As Amostras dos protocolos e as telas de Protocolos no servidor
+- **DEC-157** O servidor do resto da área do administrador
+- **DEC-156** O resumo do e-mail do pedido de acesso com chave secreta (HMAC)
+- **DEC-155** O site: os robôs de IA, o prazo, a medição e os guias
+- **DEC-154** Sem domínio próprio por enquanto
+- **DEC-153** O pedido de acesso: confirmação, recusa, prazos e idade
+- **DEC-152** O protótipo do site aprovado
+- **DEC-151** O site de apresentação do Toada, com "Pedir para entrar"
+- **DEC-150** O Toada é gratuito e só por convite: sem assinatura, Asaas, preço nem plano pago
+- **DEC-149** O teto do dia na senha nova do administrador
+- **DEC-148** O primeiro acesso do administrador pelo link
+- **DEC-147** A entrada do administrador por dentro: o `013_admin_entrada` e o workflow 75
+- **DEC-146** A entrada do administrador: o e-mail num segredo e a primeira senha por um código
+- **DEC-145** As respostas sobre o responsável: 14 dias, a saúde do adolescente, o responsável novo e os aparelhos
+- **DEC-144** As telas de R3 a R5, os ajustes em V12 e o tempo de uso no app (em parte: DEC-145)
+- **DEC-143** R3 a R5 no servidor: os ajustes, o tempo de uso, encerrar, excluir e os 90 dias (em parte: DEC-145)
+- **DEC-142** O limite diário que passa e o e-mail novo do "Desfazer" pedido pelo responsável
+- **DEC-141** Um e-mail novo do "Desfazer" para quem perdeu o primeiro
+- **DEC-140** A área do responsável, R3 a R5: as respostas do Jean (em parte: DEC-143, DEC-145)
+- **DEC-139** O fluxo de R3 a R5 (permissões, avisos e tempo de uso, encerrar e excluir)
+- **DEC-138** As telas reais do responsável: o passo 17, V12, a entrada, R, a confirmação e R2
+- **DEC-137** O responsável de 14 a 17 no servidor: o convite, a entrada e a confirmação
+- **DEC-136** As telas reais de Privacidade e dados, Excluir conta e o "Desfazer"
+- **DEC-135** Privacidade e dados no servidor: consentimentos, meus dados e excluir com "Desfazer"
+- **DEC-134** O banco nega o déficit como o app: coração, remédio para emagrecer e IMC baixo
+- **DEC-133** As telas do Começo e a proposta calculada no aparelho
+- **DEC-132** A base do app real: a pasta `app/`, a sessão, a fila e o service worker (em parte: DEC-151)
+- **DEC-131** Na gestação, o treino só com a liberação de quem acompanha
+- **DEC-130** O SQL do começo (corpo, saúde e objetivos) vem para o PR 6
+- **DEC-129** O limite por IP do pedido de código, no próprio Toada
+- **DEC-128** O site do Toada publicado por uma Action, com o endereço da API num segredo
+- **DEC-127** A cópia diária não para pela publicação que uma verde cobriu
+- **DEC-126** Entrar pelo código: o workflow 10, o e-mail e os limites
+- **DEC-125** A conta no banco: o código de entrada, a sessão e a limpeza
+- **DEC-124** O 04 publica a base técnica; só o aprovado vale, e versão aprovada não muda
+- **DEC-123** A entrega 1 em 28 PRs; as tarefas do Jean na saas-standards#2
+- **DEC-122** O Administrador aprovado vira o padrão; a rodada de pranchetas fecha
+- **DEC-121** Você e o responsável aprovados viram o padrão; a prancheta da seção 7
+- **DEC-120** A Evolução aprovada vira o padrão; as capturas refeitas sem perder o fundo; a prancheta da seção 6
+- **DEC-119** O Treino aprovado vira o padrão; as capturas das seções aprovadas; a prancheta da seção 5
+- **DEC-118** A Comida aprovada vira o padrão; a prancheta da seção 4
+- **DEC-117** O Começo aprovado vira o padrão; a prancheta da seção 3
+- **DEC-116** A seção 2 aprovada vira o padrão; a prancheta da seção 1
+- **DEC-115** O design em HTML: fluxo, pesquisa, prancheta e código
+- **DEC-114** A tela não fica acesa sozinha no treino
+- **DEC-113** No Hoje, "Falar com a Dani" fica só no botão do topo
+- **DEC-111** Os e-mails do código saem do duartecavalheiro.com, pelo Resend
+- **DEC-110** O Supabase sai: o banco do Toada fica no Postgres do Dokploy
+- **DEC-108** A prova do GitHub pelo crypto do Node, e a publicação compara com o n8n
+- **DEC-107** O primeiro arquivo passa pelo aplicador, e o SQL nunca vai por expressão
+- **DEC-106** O sistema no ar: a regra no banco e os workflows 00 a 03 finos
+- **DEC-105** "O Toada"
+- **DEC-104** O esquema do banco e o projeto do Supabase se chamam `toada`
+- **DEC-103** Sem domínio por enquanto: o app em teste no GitHub Pages
+- **DEC-102** O app se chama Toada
+- **DEC-094** O Merge passa a ser do orquestrador
+- **DEC-093** O banco é o Supabase (o Toada é o piloto)
+- **DEC-092** A Fase 2 fecha
+- **DEC-091** A autorização do responsável é uma marca, e confirmar o vínculo leva 4 toques
+- **DEC-090** Devolver um pagamento e pausar o acesso pelo administrador (em parte: DEC-150)
+- **DEC-089** "Digitar o nome" conta como toque (Q-174)
+- **DEC-088** A análise da sessão e a evolução da corrida e da bike
+- **DEC-087** A regra que junta os treinos repetidos
+- **DEC-086** O consentimento de cada relógio e a desconexão
+- **DEC-085** Todo dado da Polar cita a Polar
+- **DEC-084** A Polar agora; a Zepp desenhada e implementada por último
+- **DEC-083** De 14 a 17, o adolescente conecta o relógio sozinho
+- **DEC-082** Entra tudo o que o relógio dá, e a Dani cruza sem diagnosticar
+- **DEC-081** As calorias do treino: os dois números juntos
+- **DEC-080** As tarefas dos relógios para o Jean
+- **DEC-079** O encaixe dos relógios, um PR por documento
+- **DEC-078** Cada dado do relógio tem um uso, e a Dani analisa o treino como um profissional
+- **DEC-077** O Atalho do iPhone e o Apple Saúde saem, sem plano B
+- **DEC-076** A Strava sai do Toada
+- **DEC-075** As integrações são só duas: Polar e Zepp
+- **DEC-074** No plano por equivalentes, cada troca dá a mesma proteína
+- **DEC-073** O botão principal das Ideias leva o nome da refeição
+- **DEC-072** O consentimento da primeira foto é um botão só
+- **DEC-071** A mensagem da dor no peito manda ligar na hora
+- **DEC-070** Rabdomiólise é sinal de emergência
+- **DEC-069** Exame de 14 a 17, igual aos adultos
+- **DEC-068** As respostas do encaixe (Q-157 a Q-164)
+- **DEC-067** Os cenários de personas
+- **DEC-066** Medidas corporais
+- **DEC-065** A área de exames
+- **DEC-064** Micronutrientes, por grupos
+- **DEC-063** As informações novas
+- **DEC-062** Inferir em vez de perguntar, e os campos novos da avaliação
+- **DEC-061** O começo novo
+- **DEC-060** Testes de campo
+- **DEC-059** Treino: deload, zonas, longão, catálogo e provas
+- **DEC-058** O que os profissionais assinam e a revisão médica
+- **DEC-057** Conferir os números antes do profissional
+- **DEC-056** Suplementos, doença renal e o limite novo do teto
+- **DEC-055** Baixa energia disponível vira alerta
+- **DEC-054** Gestação e lactação
+- **DEC-053** A Dani consulta a base
+- **DEC-052** Modo profissional
+- **DEC-051** A base técnica e os protocolos
+- **DEC-050** Sem emoji, nunca
+- **DEC-049** A voz e os textos do Toada (Fase 2, etapa 3)
+- **DEC-048** Duas regras do sistema de design vindas da revisão do #25
+- **DEC-047** A marca Toada é criada agora, com o sistema de design
+- **DEC-046** Ícones Phosphor
+- **DEC-045** Vermelho só para erro e sinal de risco
+- **DEC-044** O tema segue o aparelho; a pessoa pode fixar um
+- **DEC-043** A pessoa não troca o nome da IA
+- **DEC-042** A Dani é feminina
+- **DEC-041** A IA se chama Dani
+- **DEC-040** Direção visual A, "Painel calmo"
+- **DEC-039** As regras da Fase 2 e os links de Merge no fim de toda entrega
+- **DEC-038** Domínio
+- **DEC-037** O custo da IA é medido na prática
+- **DEC-036** O Jean cuida da parte jurídica
+- **DEC-035** Aos 17, o responsável tem a mesma área de 14 a 16: o vínculo vale de 14 a 17 (em parte: DEC-150)
+- **DEC-031** O que não é decisão de produto vira tarefa, fora do esqueleto
+- **DEC-030** Técnica: Strava, bases de alimentos, exclusão e faixas dos workflows
+- **DEC-029** Dados e motor
+- **DEC-028** A IA e os avisos
+- **DEC-027** Começo e telas
+- **DEC-026** `docs/fluxo/funcionalidades.md`, a lista única
+- **DEC-025** Área do administrador
+- **DEC-022** Gravidez, doença renal e insulina: aceita, com funções limitadas
+- **DEC-021** Ciclo menstrual: opcional, para todas
+- **DEC-020** Tom: parceiro, ajustável, e a IA se adapta com o tempo
+- **DEC-019** Calorias da foto: número com "aprox.", e a faixa ao tocar
+- **DEC-018** Avisos de falha só na área do administrador
+- **DEC-017** Sem recurso social
+- **DEC-016** IA pela OpenAI, como na RXSync (em parte: DEC-165)
+- **DEC-015** O app fica no GitHub Pages
+- **DEC-012** Idade mínima: 14 anos, com regras próprias de 14 a 17
+- **DEC-011** Profissionais responsáveis: sim, mas o desenho não depende deles
+- **DEC-010** Escopo: tudo no esqueleto, com a ordem de implementação
+- **DEC-009** Público: todos, desde o lançamento
+- **DEC-008** A IA tem um nome próprio
+- **DEC-007** O app abre no Hoje; a conversa fica a 1 toque
+- **DEC-006** Direção de design: Painel do dia, com o tom do Treinador silencioso
+- **DEC-005** Ligação do n8n com o GitHub, igual à da RXSync
+- **DEC-004** Fluxo e design são trabalhos separados
+- **DEC-003** Arquitetura inicial
+- **DEC-002** Dois repositórios
+- **DEC-001** O nome é Toada
