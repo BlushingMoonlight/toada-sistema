@@ -85,8 +85,9 @@ O n8n entra pela rede interna do Docker: o nome interno do serviço do Postgres,
 | [020_ia_14_a_17.sql](020_ia_14_a_17.sql) | A Dani abre de 14 a 17 com as duas autorizações (DEC-173): a `pode_ir_a_ia` de novo, sem o fechamento até a resposta à Q-222 |
 | [021_metas.sql](021_metas.sql) | As metas (DEC-174): `metas_dia`, `metas_escolhidas` e `historico_metas`; a conta do Começo (`calcular_metas`, a mesma do app), os limites de "Mudar meta", as metas do dia, o PQ (`por_que`) e as metas nos meus dados e no apagar. O `testes/sql/metas.sql` e o `scripts/testar_metas.mjs` conferem |
 | [022_seguranca.sql](022_seguranca.sql) | A cintura, as lesões, o histórico de peso e o alerta de segurança (DEC-175): `medidas`, `lesoes`, `historico_peso` e `alertas_seguranca`; a `restricoes` com o que cada alerta pausa; o perfil, os meus dados e o apagar com as tabelas novas. O `testes/sql/seguranca.sql` confere |
+| [023_ia_fora_do_brasil_gravar.sql](023_ia_fora_do_brasil_gravar.sql) | A gravação da IA fora do Brasil (DEC-179): o passo 3b na `salvar_perfil`, dar e retirar em V10 (`mudar_consentimento`), a caixa própria do responsável na `confirmar_vinculo` (7 parâmetros) e em R3 (`mudar_consentimento_responsavel`, `responsavel_pode_dar`, `area_responsavel`), as duas trilhas (`ia_da_pessoa`, `ia_do_responsavel`) e a `meus_consentimentos` com as duas separadas. O `testes/sql/ia_fora_do_brasil_gravar.sql` confere |
 
 O rascunho das outras tabelas está em `docs/fluxo/arquitetura.md`. A ordem dos próximos está no `docs/fase3/plano.md`
-("A entrega 1 em PRs", DEC-123): depois do `022_seguranca` (a cintura, as lesões e o alerta, DEC-175), o resto do grupo 4, com o próximo número livre. A `004_conta.sql` trocou a
+("A entrega 1 em PRs", DEC-123): depois do `023_ia_fora_do_brasil_gravar` (a gravação da IA fora do Brasil, DEC-179), o resto do grupo 4, com o próximo número livre. A `004_conta.sql` trocou a
 `toada.porteiro` pela que confere a sessão e acrescentou à `toada.limpeza_diaria` os códigos, as sessões e as contas
 excluídas; cada grupo seguinte acrescenta a sua regra com um `CREATE OR REPLACE` que mantém as anteriores.

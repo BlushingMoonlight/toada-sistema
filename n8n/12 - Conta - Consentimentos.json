@@ -13,7 +13,7 @@
         -560
       ],
       "parameters": {
-        "content": "## Consentimentos (o app, Privacidade e dados)\n\nDois webhooks do app (arvore.md, V10; dados.md, `consentimentos`). Os dois leem o token do cabeçalho Authorization e chamam o **porteiro (workflow 03)**: só a própria pessoa (`quem` = pessoa) segue.\n\n1. **POST /consentimentos**: a **toada.meus_consentimentos** devolve o que vale agora (o último registro de cada tipo).\n2. **POST /consentimentos/mudar** { tipo, dado, versao }: a **toada.mudar_consentimento** grava um registro novo, sem apagar os anteriores. O dos dados de saúde não se retira aqui (o caminho é apagar os dados ou excluir a conta); de 14 a 17, o que o responsável retirou só ele dá de novo (DEC-035, DEC-135). O 43 (relógios) também chama a função.\n\nNenhuma execução fica guardada (DEC-135).",
+        "content": "## Consentimentos (o app, Privacidade e dados)\n\nDois webhooks do app (arvore.md, V10; dados.md, `consentimentos`). Os dois leem o token do cabeçalho Authorization e chamam o **porteiro (workflow 03)**: só a própria pessoa (`quem` = pessoa) segue.\n\n1. **POST /consentimentos**: a **toada.meus_consentimentos** devolve o que vale agora (o último registro de cada tipo; a IA fora do Brasil traz a autorização da própria pessoa e, de 14 a 17, a do responsável, separadas; DEC-179).\n2. **POST /consentimentos/mudar** { tipo, dado, versao }: a **toada.mudar_consentimento** grava um registro novo, sem apagar os anteriores. Todos se retiram aqui, inclusive o dos dados de saúde; de 14 a 17, o que o responsável retirou só ele dá de novo (DEC-035, DEC-135). O tipo `ia_fora_do_brasil` (a IA fora do Brasil, art. 33, VIII; DEC-167, DEC-179) é dado depois de ler o texto do passo 3b, com a versão dele, e retirado aqui; é a trilha da própria pessoa: de 14 a 17, a do responsável é outra (workflow 15), e a Dani só abre com as duas. O 43 (relógios) também chama a função.\n\nNenhuma execução fica guardada (DEC-135).",
         "height": 520,
         "width": 560
       }
@@ -306,7 +306,7 @@
       ],
       "parameters": {
         "operation": "executeQuery",
-        "query": "-- Um registro novo por mudança; as recusas ficam no banco (DEC-035, DEC-135).\nSELECT toada.mudar_consentimento($1::uuid, $2, $3::boolean, $4) AS r;",
+        "query": "-- Um registro novo por mudança, inclusive a IA fora do Brasil; as recusas ficam no banco (DEC-035, DEC-135, DEC-179).\nSELECT toada.mudar_consentimento($1::uuid, $2, $3::boolean, $4) AS r;",
         "options": {
           "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o mudar').first().json.tipo, $('Ler o mudar').first().json.dado, $('Ler o mudar').first().json.versao ] }}"
         }
