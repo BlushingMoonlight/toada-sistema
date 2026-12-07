@@ -4,14 +4,22 @@
 // todo workflow; "node scripts/trava_ia.mjs --testar" roda os casos de exemplo abaixo (Action "Conferir n8n e SQL").
 //
 // O que conta como falar com a OpenAI: o tipo do nó tem "openai" (o nó da OpenAI e o modelo de chat), uma credencial
-// do tipo openAiApi, ou o texto do nó cita api.openai.com. Um modelo ligado a um agente conta pelo agente.
-// O que conta como portão: um nó cuja consulta chama toada.exigir_ia( e que para no erro (onError vazio ou
-// stopWorkflow) ou manda o erro para a saída de erro (continueErrorOutput: só a saída 0 passou pelo portão).
-// O portão vale só dentro do mesmo workflow.
+// do tipo openAiApi, ou o texto do nó cita "openai" de qualquer jeito (o endereço, uma credencial pelo nome num Code).
+// Um modelo ligado a um agente conta pelo agente.
+// O que conta como portão: um nó cuja consulta chama toada.exigir_ia(, ligado, sem executeOnce (que confere só o
+// primeiro item), sem o continueOnFail antigo, e que para no erro (onError vazio ou stopWorkflow) ou manda o erro para
+// a saída de erro (continueErrorOutput: só a saída 0 passou pelo portão). O portão vale só dentro do mesmo workflow.
+// Também recusado em qualquer nó que fala com a OpenAI (DEC-172: nada guardado lá além do prazo dela): os recursos que
+// a OpenAI guarda até alguém apagar (files, conversations, vector_stores, assistants, threads, batches, uploads) e o
+// "store": true.
+export function recursosGuardados(w) {
+  const ruins = /(\/v1\/(files|conversations|vector_stores|assistants|threads|batches|uploads)\b|\bstore\W{0,4}[:=]\W{0,3}true\b)/i;
+  return (w.nodes || []).filter(n => /openai/i.test(JSON.stringify(n)) && ruins.test(JSON.stringify(n.parameters || {}))).map(n => n.name);
+}
 export function chamadasSemPortao(w) {
   const nos = new Map((w.nodes || []).map(n => [n.name, n]));
-  const falaComIa = n => /openai/i.test(n.type || '') || Object.keys(n.credentials || {}).some(t => /openai/i.test(t)) || /api\.openai\.com/i.test(JSON.stringify(n.parameters || {}));
-  const portao = n => /toada\.exigir_ia\s*\(/.test(JSON.stringify(n.parameters || {})) && !n.disabled && [undefined, 'stopWorkflow', 'continueErrorOutput'].includes(n.onError);
+  const falaComIa = n => /openai/i.test(n.type || '') || Object.keys(n.credentials || {}).some(t => /openai/i.test(t)) || /openai/i.test(JSON.stringify(n.parameters || {}));
+  const portao = n => /toada\.exigir_ia\s*\(/.test(JSON.stringify(n.parameters || {})) && !n.disabled && !n.executeOnce && !n.continueOnFail && [undefined, 'stopWorkflow', 'continueErrorOutput'].includes(n.onError);
   // Arestas: main segue o fluxo; as ligações de IA (ai_languageModel, ai_tool...) vão do agente para o modelo.
   const saidas = new Map(); const temEntrada = new Set();
   const liga = (de, para, saida) => { if (!saidas.has(de)) saidas.set(de, []); saidas.get(de).push({ para, saida }); temEntrada.add(para); };
@@ -50,8 +58,22 @@ if (process.argv.includes('--testar')) {
     ['modelo de chat num agente sem portão', { nodes: [no('Webhook'), no('Agente', { type: '@n8n/n8n-nodes-langchain.agent' }), no('Modelo', { type: '@n8n/n8n-nodes-langchain.lmChatOpenAi' })], connections: { ...ligar(['Webhook', 'Agente']), Modelo: { ai_languageModel: [[{ node: 'Agente', type: 'ai_languageModel', index: 0 }]] } } }, ['Modelo']],
     ['modelo de chat num agente com portão', { nodes: [no('Webhook'), pg('Conferir a autorização', 'SELECT toada.exigir_ia(:p)'), no('Agente', { type: '@n8n/n8n-nodes-langchain.agent' }), no('Modelo', { type: '@n8n/n8n-nodes-langchain.lmChatOpenAi' })], connections: { ...ligar(['Webhook', 'Conferir a autorização'], ['Conferir a autorização', 'Agente']), Modelo: { ai_languageModel: [[{ node: 'Agente', type: 'ai_languageModel', index: 0 }]] } } }, []],
     ['credencial da OpenAI num HTTP genérico', { nodes: [no('Webhook'), no('Chamar', { type: 'n8n-nodes-base.httpRequest', credentials: { openAiApi: { id: 'x', name: 'y' } } })], connections: ligar(['Webhook', 'Chamar']) }, ['Chamar']],
+    ['portão com o continueOnFail antigo', { nodes: [no('Webhook'), pg('Conferir a autorização', 'SELECT toada.exigir_ia(:p)', { continueOnFail: true }), ia('Perguntar à Dani')], connections: ligar(['Webhook', 'Conferir a autorização'], ['Conferir a autorização', 'Perguntar à Dani']) }, ['Perguntar à Dani']],
+    ['portão com executeOnce', { nodes: [no('Webhook'), pg('Conferir a autorização', 'SELECT toada.exigir_ia(:p)', { executeOnce: true }), ia('Perguntar à Dani')], connections: ligar(['Webhook', 'Conferir a autorização'], ['Conferir a autorização', 'Perguntar à Dani']) }, ['Perguntar à Dani']],
+    ['Code com a credencial da OpenAI pelo nome', { nodes: [no('Webhook'), no('Montar', { parameters: { jsCode: "return this.helpers.httpRequestWithAuthentication.call(this, 'openAiApi', {})" } })], connections: ligar(['Webhook', 'Montar']) }, ['Montar']],
+  ];
+  const guardados = [
+    ['Files da OpenAI', { nodes: [no('Subir', { type: 'n8n-nodes-base.httpRequest', parameters: { url: 'https://api.openai.com/v1/files' } })] }, ['Subir']],
+    ['store true', { nodes: [no('Perguntar', { type: 'n8n-nodes-base.httpRequest', parameters: { url: 'https://api.openai.com/v1/responses', jsonBody: '{"store": true}' } })] }, ['Perguntar']],
+    ['store false', { nodes: [no('Perguntar', { type: 'n8n-nodes-base.httpRequest', parameters: { url: 'https://api.openai.com/v1/responses', jsonBody: '{"store": false}' } })] }, []],
+    ['Batch', { nodes: [no('Lote', { type: 'n8n-nodes-base.httpRequest', parameters: { url: 'https://api.openai.com/v1/batches' } })] }, ['Lote']],
   ];
   let falhas = 0;
+  for (const [nome, w, esperado] of guardados) {
+    const veio = recursosGuardados(w); const ok = JSON.stringify(veio) === JSON.stringify(esperado);
+    if (!ok) falhas++;
+    console.log(`${ok ? '✓' : '✗'} ${nome}${ok ? '' : `: esperava [${esperado}], veio [${veio}]`}`);
+  }
   for (const [nome, w, esperado] of casos) {
     const veio = chamadasSemPortao(w);
     const ok = JSON.stringify(veio.sort()) === JSON.stringify([...esperado].sort());
@@ -59,5 +81,5 @@ if (process.argv.includes('--testar')) {
     console.log(`${ok ? '✓' : '✗'} ${nome}${ok ? '' : `: esperava [${esperado}], veio [${veio}]`}`);
   }
   if (falhas) { console.log(`::error::${falhas} caso(s) da trava da IA falharam.`); process.exit(1); }
-  console.log(`A trava da IA passou nos ${casos.length} casos.`);
+  console.log(`A trava da IA passou nos ${casos.length + guardados.length} casos.`);
 }

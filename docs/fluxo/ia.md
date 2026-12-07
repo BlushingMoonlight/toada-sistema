@@ -13,7 +13,10 @@ e das mensagens de segurança, que são regra e texto fixos conferidos pelo serv
 **Só com a IA fora do Brasil autorizada (DEC-167, DEC-172).** A Dani é uma IA da OpenAI, nos Estados Unidos. Nada vai
 a ela sem o consentimento próprio da transferência (passo 3b do [começo](entrada.md); de 14 a 17, o do adolescente e o
 do responsável, na confirmação do vínculo), que é a única base dessa transferência. Antes de cada chamada, o servidor
-confere de novo (`toada.exigir_ia`): conta ativa, a saúde e a IA fora do Brasil autorizadas; sem isso, nada sai. Sem ele, a conversa, a foto do prato, a leitura de exames e de bioimpedância e o ajuste da
+confere de novo (`toada.exigir_ia`): conta ativa, a saúde e a IA fora do Brasil autorizadas; sem isso, nada sai.
+O que vai à OpenAI não fica guardado lá além do prazo dela (até 30 dias): só a Responses ou a Chat Completions, com
+`store: false`, e nunca Files, Conversations, vector stores, Assistants nem Batch (DEC-172). De 14 a 17, a Dani só
+abre depois da resposta à Q-222 (a regra da OpenAI para menores). Sem ele, a conversa, a foto do prato, a leitura de exames e de bioimpedância e o ajuste da
 primeira semana ficam fechados, e o resto do app funciona. Os modelos estão na DEC-165; não há limite diário de
 mensagens nem de fotos no grupo convidado (DEC-170).
 

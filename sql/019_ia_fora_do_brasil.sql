@@ -8,8 +8,9 @@
 -- Esquema: toada. Dono: toada_n8n. Só lê; a gravação do novo tipo (3b, V10 e R1) entra com a tela, antes do PR 19.
 -- A regra: (1) a conta existe e está ativa; (2) o consentimento da saúde vale (DEC-135); (3) o último
 --   `ia_fora_do_brasil` dado pela própria pessoa é "deu"; (4) de 14 a 17, há um vínculo confirmado e o último
---   `ia_fora_do_brasil` dado por um responsável desde essa confirmação é "deu" (as duas autorizações, DEC-167;
---   responsável novo autoriza de novo). Menos de 14: nunca.
+--   `ia_fora_do_brasil` dado pelo responsável desse vínculo, desde a confirmação, é "deu" (as duas autorizações,
+--   DEC-167; responsável novo autoriza de novo). Menos de 14: nunca. A mudar_consentimento (009) e a do responsável
+--   (011) ainda recusam o tipo novo: até a tela do 3b, a porta fica fechada para todos.
 
 SET LOCAL lock_timeout = '5s';
 SET LOCAL statement_timeout = '60s';
@@ -32,6 +33,7 @@ DECLARE
   v_p     toada.pessoas;
   v_faixa text;
   v_vinc  timestamptz;
+  v_resp  uuid;
   v_dado  boolean;
 BEGIN
   SELECT * INTO v_p FROM toada.pessoas WHERE id = p_pessoa;
@@ -47,12 +49,13 @@ BEGIN
    ORDER BY c.registrado_em DESC, c.id DESC LIMIT 1;
   IF NOT coalesce(v_dado, false) THEN RETURN jsonb_build_object('ok', false, 'motivo', 'sem_ia_fora_do_brasil'); END IF;
   IF v_faixa = '14-17' THEN
-    SELECT v.confirmado_em INTO v_vinc FROM toada.vinculos v
+    SELECT v.confirmado_em, v.responsavel_id INTO v_vinc, v_resp FROM toada.vinculos v
      WHERE v.adolescente_id = p_pessoa AND v.estado = 'confirmado' ORDER BY v.confirmado_em DESC LIMIT 1;
     IF v_vinc IS NULL THEN RETURN jsonb_build_object('ok', false, 'motivo', 'sem_responsavel'); END IF;
     v_dado := NULL;
     SELECT c.dado INTO v_dado FROM toada.consentimentos c
-     WHERE c.pessoa_id = p_pessoa AND c.tipo = 'ia_fora_do_brasil' AND c.por = 'responsavel' AND c.registrado_em >= v_vinc
+     WHERE c.pessoa_id = p_pessoa AND c.tipo = 'ia_fora_do_brasil' AND c.por = 'responsavel'
+       AND c.responsavel_id = v_resp AND c.registrado_em >= v_vinc
      ORDER BY c.registrado_em DESC, c.id DESC LIMIT 1;
     IF NOT coalesce(v_dado, false) THEN RETURN jsonb_build_object('ok', false, 'motivo', 'sem_ia_fora_do_brasil_responsavel'); END IF;
   END IF;

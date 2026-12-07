@@ -22,11 +22,23 @@ das tarefas do Jean ([fase3/plano.md](fase3/plano.md), seção 5).
   com um erro quando não pode (`sql/019`). Todo nó que fala com a OpenAI passa antes pela `exigir_ia`: o
   `scripts/trava_ia.mjs`, que o `conferir_n8n.mjs` roda, recusa o workflow em que um nó da OpenAI é alcançado sem ela.
 - **Os testes:** a Action nova "Testar o SQL" aplica todos os `sql/` num Postgres vazio e roda os casos de
-  `testes/sql/` (adulto com e sem o 3b, sem a saúde, conta pausada ou esperando o responsável, de 14 a 17 com só uma
-  das autorizações, com as duas, com uma retirada e com um responsável novo); a "Conferir n8n e SQL" roda os 12 casos
-  da trava dos workflows.
-- **Até a tela do 3b entrar no código** (antes do PR 19), ninguém tem esse consentimento: a porta fica fechada para
-  todos, e nada vai à OpenAI. A gravação do tipo novo (o 3b, a V10 e a R1) entra com a tela.
+  `testes/sql/` (24 casos: adulto com e sem o 3b, sem a saúde, conta pausada, sendo excluída ou esperando o
+  responsável, menos de 14, de 14 a 17 com só uma das autorizações, com as duas, com uma retirada, com a saúde
+  retirada, com a autorização de quem não é o responsável do vínculo, com o vínculo encerrado e com um responsável
+  novo, e quem fez 18); a "Conferir n8n e SQL" roda os 19 casos da trava dos workflows.
+- **Nada fica guardado na OpenAI além desse prazo** (a condição para a frase da Política valer): o Toada usa só a
+  Responses ou a Chat Completions, sempre com `store: false`, e nunca os recursos que a OpenAI guarda até alguém
+  apagar (Files, Conversations, vector stores, Assistants e threads, Batch). A opção da organização na OpenAI de
+  compartilhar as entradas e as saídas com ela (em troca de créditos) fica sempre desligada: ligada, o "não usa para
+  treino" deixa de valer. O `trava_ia.mjs` recusa nó ou endereço desses recursos e o `store: true`.
+- **A regra da OpenAI para menores** pede a retenção zero abaixo da "idade de consentimento digital". Sem o pedido de
+  retenção zero, o Toada fica com a leitura da [pesquisa](pesquisa/ia-servidor.md) (seção 5, item 4): pela LGPD, essa
+  idade é a da criança (até 12 anos), e o Toada começa aos 14. A leitura não é do Jean: confirmá-la é a Q-222. Até a
+  resposta, a Dani continua fechada para todos (abaixo), e de 14 a 17 ela só abre depois dela.
+- **Até a tela do 3b entrar no código** (antes do PR 19), ninguém tem esse consentimento: a `mudar_consentimento` (`sql/009`)
+  e a do responsável (`sql/011`) ainda recusam o tipo novo, e a porta fica fechada para todos. A gravação do tipo
+  novo (o 3b, a V10 e a R1) entra com a tela, e com ela a V10 passa a mostrar as duas autorizações separadas (a
+  `consentimentos_atuais` mostra só o último registro do tipo, de quem quer que seja).
 
 Decisão do Jean; a trava e os testes são o desdobramento dela.
 
