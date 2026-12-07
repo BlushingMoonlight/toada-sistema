@@ -11,7 +11,9 @@ const psql = (banco, args, avisos = false) => execFileSync('psql', ['-X', '-q', 
   { stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, PGOPTIONS: avisos ? '' : '-c client_min_messages=warning' } });
 try {
   psql('postgres', ['-c', `DROP DATABASE IF EXISTS ${BANCO}`,
-    '-c', "DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'toada_n8n') THEN CREATE ROLE toada_n8n; END IF; END $$",
+    // O toada_n8n é o dono, como na produção; o anon e o authenticated são citados pelo REVOKE do sql/001 (da época do
+    // Supabase) e existem no banco de produção, sem login nem permissão.
+    '-c', "DO $$ DECLARE r text; BEGIN FOREACH r IN ARRAY ARRAY['toada_n8n', 'anon', 'authenticated'] LOOP IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = r) THEN EXECUTE format('CREATE ROLE %I', r); END IF; END LOOP; END $$",
     '-c', `CREATE DATABASE ${BANCO} OWNER toada_n8n`]);
   psql(BANCO, ['-c', 'CREATE SCHEMA toada AUTHORIZATION toada_n8n']);
   const sqls = fs.readdirSync('sql').filter(f => /^\d{3}_[a-z0-9_]+\.sql$/.test(f)).sort();
