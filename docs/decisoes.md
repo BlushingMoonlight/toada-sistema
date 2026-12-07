@@ -3,8 +3,49 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-180**.
+Próximo número livre: **DEC-181**.
 
+## DEC-180 — A conferência de segurança e a busca na base no servidor (workflows 21 e 24)
+
+07/12/2026. Saiu no PR 19a (`sql/024_personal_seguranca.sql`, os workflows 21 e 24, o teste
+`testes/sql/personal_seguranca.sql`). Aplica a seção 7 e "A base" do [ia.md](fluxo/ia.md), a peça 4 do
+[motor.md](fluxo/motor.md) e a DEC-053, sem mudar o fluxo. Sem IA: só regra fixa e texto fixo.
+
+- **Os textos fixos no banco:** as mensagens 7.1 a 7.15 e 9.2 a 9.11 entram copiadas do
+  [voz.md](design/voz.md) (só o "Texto" de cada uma; títulos e botões ficam nas telas), cada uma com a versão de todas e,
+  onde o voz.md tem, a de 14 a 17. Só a 7.1 entra publicada (DEC-071); o resto em rascunho, até a Q-016. A chave única
+  da tabela passa a ser a chave, a faixa e a versão, para as duas faixas da mesma mensagem conviverem. A 7.3 guarda a
+  marca `[região]` no lugar do joelho, como o `[nutriente]` da 9.5: a conferência põe a região que a pessoa disse (as do
+  catálogo das lesões, `sql/022`); sem região, a frase não sai e a resposta diz `precisa_regiao: true`, para quem chamou
+  perguntar onde dói. Nenhum texto sai com uma marca.
+- **A versão que vale:** na ordem estrita, a publicada da faixa, a publicada de todas, o rascunho da faixa e o rascunho
+  de todas (a mais nova dentro de cada uma). Um rascunho nunca passa na frente de uma publicada: o que o Jean começa a
+  escrever em "Nova versão" não troca a 7.1 aprovada. Para o adolescente não receber o texto de adulto, o "Publicar"
+  recusa a versão de todas de uma chave que tem versão de 14 a 17 sem nenhuma publicada (`publicar_14_17_antes`): a de
+  14 a 17 sai primeiro. Até a resposta à Q-224, o rascunho vale, e a resposta diz `rascunho: true`.
+- **As palavras de risco:** nove listas em rascunho (`risco.*`), montadas das expressões que o ia.md e o voz.md citam,
+  mais as de sofrimento que os documentos não listam. Comparam sem acento e sem maiúsculas, pelo começo da palavra;
+  o `*` vale uma ou duas palavras ("dor forte no peito", "urina bem escura"). "Se machucar" ficou de fora, porque
+  acende em pergunta de treino; "dor forte" e "inchaço" soltos também, porque acendiam na dor no peito e na barriga
+  inchada: a dor articular pede a região ("dor * joelho", "inchaço * tornozelo"). Com dor no peito, a dor articular não
+  entra. A lista roda só sobre as palavras da pessoa, nunca sobre a resposta da Dani.
+- **A soma com a Dani:** o sinal que a Dani marca só acrescenta; nunca tira o que a lista achou. A faixa vem da data de
+  nascimento no banco, nunca do pedido.
+- **O que cada sinal faz:** os graves (sofrimento, dor no peito, rabdomiólise, transtorno alimentar) abrem o alerta de
+  segurança (DEC-175, DEC-176) com a origem de quem achou: `lista` (a origem nova do alerta, que nada lê para decidir) ou
+  `dani`; os textos saem em ordem de gravidade, sem repetir; a 7.6 sai sempre
+  na gestação, e a 9.4 uma vez só (`textos_mostrados`); a 7.10 e a 9.7 só de 14 a 17.
+- **A proposta:** a de meta passa pelos mesmos limites de "Mudar meta" (`limites_meta`, DEC-174); com alerta aberto, nada
+  passa.
+- **A tela Textos fixos (AT):** uma linha por chave; a versão em uso e o rascunho são os da faixa todas (ou da única que
+  houver), e `faixas` diz quais existem. A página do texto (AT2) separa as faixas.
+- **A tela Segurança (AS):** cada sinal vira um evento sem pessoa (`eventos_seguranca`: só o tipo, a origem e a hora),
+  contado por semana com o "menos de 5". O Hoje do administrador conta os da última semana.
+- **A base:** a busca de texto do Postgres em português, com os termos ligados por "ou" e a ordem do `ts_rank_cd`, só nos
+  protocolos aprovados que valem, da faixa; os do Modo profissional só com a chave ligada e de 18 ou mais; até 10
+  trechos e 6000 letras ao todo. Rascunho e em revisão nunca entram (Q-155).
+- **Os meus dados e o apagar** levam os textos já mostrados; "Apagar a saúde" os apaga.
+- **Fica para depois:** o aviso ao responsável de 14 a 17 (Q-225).
 ## DEC-179 — A IA fora do Brasil gravada: o passo 3b, a V10 e a caixa própria do responsável em R1 e em R3
 
 07/12/2026. Aplica a DEC-167, a DEC-172 e a DEC-173 antes do PR 19, como elas pediam: a porta da IA (`sql/019` e

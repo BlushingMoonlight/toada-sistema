@@ -1,0 +1,115 @@
+{
+  "name": "21 - Personal - Segurança",
+  "active": true,
+  "nodes": [
+    {
+      "id": "9bf524a9-b6af-5636-9b9c-efa7c643afec",
+      "name": "Leia-me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        -200
+      ],
+      "parameters": {
+        "content": "## Personal - Segurança\n\nA conferência de segurança da Dani (ia.md, seção 7; motor.md, peça 4). **Sem IA**: só regra fixa e texto fixo. Chamado pelos outros workflows (o 20 antes e depois da resposta da Dani, o 22 antes de aplicar uma proposta e, depois, o 23 e o motor), nunca pelo app.\n\nRecebe { **pessoa_id**, **pedido** } e chama a **toada.conferir_seguranca** (sql/024, DEC-180). O pedido: { tipo: mensagem | resposta | proposta, texto (as palavras da pessoa, nunca a resposta da Dani), sinal_ia (o sinal que a Dani marcou), proposta }. A faixa sai do banco, não do pedido.\n\nO banco soma as palavras de risco e o sinal da Dani (ela nunca tira um sinal), abre o alerta de segurança dos graves (dor no peito, rabdomiólise, transtorno alimentar, sofrimento), conta o sinal sem a pessoa e devolve os textos fixos da faixa, o mais grave primeiro. A 7.3 leva a região que a pessoa disse; sem região, ela não sai e a resposta traz **precisa_regiao: true**: quem chamou pergunta onde dói e não gera texto da IA sobre o assunto. Enquanto a Q-016 não fecha, os textos e as listas valem em rascunho e a resposta diz **rascunho: true** (Q-224). O aviso ao responsável, de 14 a 17, fica de fora (Q-225).\n\nSe este workflow falhar, quem chamou para com erro e nada chega à pessoa sem a conferência. Nenhuma execução fica guardada (nem a com erro): o pedido tem as palavras da pessoa. Deixe sempre **ativo**.",
+        "height": 440,
+        "width": 560
+      }
+    },
+    {
+      "id": "8795eef1-fe2e-54c1-bee6-855bf22bc08e",
+      "name": "Receber o pedido",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        320
+      ],
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "pessoa_id",
+              "type": "string"
+            },
+            {
+              "name": "pedido",
+              "type": "object"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "6a03b817-1c8f-58cb-9aab-875db23ab35a",
+      "name": "Conferir a segurança",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        240,
+        320
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- A conferência inteira fica no banco (sql/024): as palavras de risco, o sinal da Dani, o alerta e os textos fixos.\nSELECT toada.conferir_seguranca($1::uuid, $2::jsonb) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ String($json.pessoa_id || ''), JSON.stringify(typeof $json.pedido === 'string' ? JSON.parse($json.pedido || '{}') : ($json.pedido || {})) ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "08498c84-354b-5e21-97f3-575982334279",
+      "name": "Devolver a conferência",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        320
+      ],
+      "parameters": {
+        "jsCode": "// Devolve { ok, faixa, sinal, sinais, chave_texto, texto, textos, rascunho, alerta_aberto, alerta_novo, alertas,\n// responder_fixo, precisa_regiao, proposta } ou { ok: false, motivo } (toada.conferir_seguranca, sql/024). Com responder_fixo, a pessoa\n// recebe os textos fixos, nunca um texto gerado sobre o assunto (DEC-011).\nconst r = $input.first().json.r || {};\nif (r.ok !== true) return [{ json: { ok: false, motivo: r.motivo || 'erro' } }];\nreturn [{ json: r }];\n"
+      }
+    }
+  ],
+  "connections": {
+    "Receber o pedido": {
+      "main": [
+        [
+          {
+            "node": "Conferir a segurança",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir a segurança": {
+      "main": [
+        [
+          {
+            "node": "Devolver a conferência",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "saveManualExecutions": false,
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "errorWorkflow": "nome:01 - Sistema - Falhas",
+    "timezone": "America/Sao_Paulo",
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "name": "24 - Personal - Base",
+  "active": true,
+  "nodes": [
+    {
+      "id": "0221ae23-679c-5bbb-80cd-b68b36390fa9",
+      "name": "Leia-me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        -200
+      ],
+      "parameters": {
+        "content": "## Personal - Base\n\nA busca da Dani nos protocolos aprovados (ia.md, \"A base\"; DEC-053). **Sem IA**. Chamado pelos outros workflows (o 20, o 22, o 23 e o 50), nunca pelo app.\n\nRecebe { **texto** (o assunto), **faixa** (14_17 ou adulto, do porteiro), **limite** (1 a 10; padrão 5) } e chama a **toada.buscar_base** (sql/024, DEC-180): a busca de texto do Postgres, em português, só nos protocolos aprovados que valem (protocolos_vigentes), da faixa da pessoa; os do Modo profissional só com a chave ligada e de 18 ou mais (DEC-052). Devolve os trechos com o id e a versão do protocolo (até 6000 letras ao todo), o estado do Modo profissional e **sem_base**.\n\nRascunho e em revisão nunca entram: até o CRN e o CREF assinarem (Q-155), a resposta vem com sem_base: true, e a Dani usa as regras fixas e indica o profissional.\n\nNenhuma execução fica guardada. Deixe sempre **ativo**.",
+        "height": 440,
+        "width": 560
+      }
+    },
+    {
+      "id": "b9bdb475-7788-53ec-9829-aeea3c63f64a",
+      "name": "Receber a busca",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        320
+      ],
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "texto",
+              "type": "string"
+            },
+            {
+              "name": "faixa",
+              "type": "string"
+            },
+            {
+              "name": "limite",
+              "type": "number"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "9c0ad4d4-f862-55a2-b12f-0b16cb79f6fb",
+      "name": "Buscar nos protocolos",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        240,
+        320
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Só os protocolos aprovados que valem, da faixa; o Modo profissional só com a chave e de 18 ou mais (sql/024).\nSELECT toada.buscar_base($1, $2, $3::integer) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ String($json.texto || '').slice(0, 1000), String($json.faixa || ''), Math.min(Math.max(Math.round(Number($json.limite) || 5), 1), 10) ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "08066c08-b692-51d8-bc23-cd1b82d1b57f",
+      "name": "Devolver os trechos",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        320
+      ],
+      "parameters": {
+        "jsCode": "// Devolve { ok, sem_base, modo_profissional: { ligado, protocolos }, trechos: [{ protocolo_id, versao, protocolo,\n// titulo, texto, modo_profissional }] } ou { ok: false, motivo } (toada.buscar_base, sql/024).\nconst r = $input.first().json.r || {};\nif (r.ok !== true) return [{ json: { ok: false, motivo: r.motivo || 'erro', sem_base: true, trechos: [] } }];\nreturn [{ json: r }];\n"
+      }
+    }
+  ],
+  "connections": {
+    "Receber a busca": {
+      "main": [
+        [
+          {
+            "node": "Buscar nos protocolos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar nos protocolos": {
+      "main": [
+        [
+          {
+            "node": "Devolver os trechos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "saveManualExecutions": false,
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "errorWorkflow": "nome:01 - Sistema - Falhas",
+    "timezone": "America/Sao_Paulo",
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  }
+}
