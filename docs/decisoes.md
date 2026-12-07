@@ -3,7 +3,29 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-177**.
+Próximo número livre: **DEC-178**.
+
+## DEC-177 — As telas do PR 18 antes da Comida, da conversa e da correção da saúde
+
+07/12/2026. O PR 18 (toada) põe no app real as Metas do dia (C8, com "Mudar meta"), o "Por que este número" (PQ), o
+Corpo (V2, com a cintura) e a Saúde e segurança (V6, com as lesões, o histórico de peso e o alerta). Algumas telas
+chegam antes das vizinhas. O que vale até elas chegarem:
+
+- **A Comida (C) provisória:** a barra das seções ganha "Comida". Até os PRs 21 e 22 (o registro da comida), C mostra
+  só a linha "Metas do dia" e diz que o registro da comida chega depois. C8 fica a 2 toques (Comida, Metas), como na
+  árvore. Quando o registro chegar, C passa a ser a da árvore, sem mudar o caminho.
+- **V6 com "Registrar lesão ou dor" como ação principal:** a triagem, a gestação, as condições e os remédios aparecem
+  só para leitura, porque a correção deles (o `POST /comeco` com a origem "correcao") ainda não tem tela. Não há o
+  que salvar em V6 por enquanto. O "Salvar" da tabela volta quando a correção ganhar tela.
+- **V2 só com a cintura para mudar:** a altura, o peso e o sexo do cálculo aparecem para leitura. A gordura informada,
+  o biotipo e as fotos esperam o servidor deles.
+- **De 14 a 17, C8 mantém "Mudar meta"** (proteína e água) no lugar de "Falar com a Dani", que só existe com a conversa
+  (PR 20). O PQ não pede nem mostra o gasto nem as calorias nessa faixa.
+- **"A Dani explica o efeito" ao mudar a meta** fica com a conversa. Até lá, a tela mostra os limites do dia antes de
+  salvar, recusa o que passa do limite dizendo qual regra cortou, e pede confirmação (nível 1).
+- **O PQ também abre a meta de refeições**, porque C8 tem essa linha.
+- **Os textos fixos do alerta em V6** seguem o `voz.md`. Entram na revisão dos textos de segurança da Q-016, com os
+  outros textos da Dani.
 
 ## DEC-176 — Como o alerta de segurança sai e o que dele a pessoa vê e apaga (Q-223)
 
