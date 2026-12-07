@@ -65,63 +65,48 @@ A ordem é a de [ia-servidor.md](../pesquisa/ia-servidor.md), seção 6:
 
 ```mermaid
 flowchart LR
-  F["1 a 4: o fixo<br/>instruções (adulto ou 14 a 17),<br/>schema, regra do que vem de fora,<br/>a Base"] --> P["5: a pessoa<br/>(o que muda pouco antes<br/>do que muda no dia)"]
-  P --> R["6: o resumo da conversa antiga<br/>e as últimas mensagens"]
+  F["1 a 3: o fixo<br/>instruções (adulto ou 14 a 17),<br/>schema, regra do que vem de fora"] --> B["4: a Base<br/>(muda com o assunto)"]
+  B --> P["5: a pessoa<br/>(o que muda pouco antes<br/>do que muda no dia)"]
+  P --> R["6: o resumo da conversa antiga<br/>e as últimas mensagens,<br/>como dado"]
   R --> D["7: o que veio de fora<br/>(foto, exame), como dado"]
   D --> M["8: a mensagem de agora"]
   M --> IA["OpenAI"]
-  IA --> U["uso_ia: entrada,<br/>em cache, saída"]
+  IA --> U["uso_ia: entrada, em cache,<br/>escrita no cache, saída, raciocínio"]
 ```
 
-- **O fixo primeiro e igual em toda chamada:** nada que muda (data, nome, hora, o dia) entra nas partes 1 a 4; o que
-  muda fica a partir da 5. As instruções têm duas versões fixas (adulto e 14 a 17), cada uma com o seu número.
-- **O cache da OpenAI é automático** a partir de 1.024 tokens iguais no começo. O pedido leva o `prompt_cache_key` (o
-  mesmo hash da pessoa do `safety_identifier`). O workflow chama a Responses API por um HTTP Request, e não pelo nó
-  pronto da OpenAI no n8n, que não mostra o `usage` nem aceita o `prompt_cache_key` (ia-servidor.md, seção 5).
-- **A conferência:** cada chamada grava em `uso_ia` a entrada, o que veio do cache
-  (`usage.input_tokens_details.cached_tokens`), o que foi escrito no cache e a saída. A segunda mensagem da mesma
-  conversa, em menos de 5 minutos, tem de vir com o cache perto do tamanho das partes 1 a 4. Se vier zero, algo que
-  muda entrou no fixo: o PR do workflow 20 não entra assim.
+- **O fixo primeiro e igual em toda chamada:** as partes 1 a 3 nunca mudam (nada de data, nome, hora ou dia nelas).
+  As instruções têm duas versões fixas (adulto e 14 a 17), cada uma com o seu número. A Base (parte 4) muda com o
+  assunto, porque traz os trechos dos protocolos que tocam nele e o estado do Modo profissional (DEC-053); o contexto
+  da pessoa (parte 5) muda pouco. As duas entram no cache quase sempre, mas não sempre.
+- **O cache da OpenAI é automático** a partir de 1.024 tokens iguais no começo. As partes 1 a 3 têm de passar desse
+  tamanho sozinhas, para o cache valer mesmo quando o assunto muda; se ficarem abaixo, as regras fixas da seção 6 e
+  7 vão inteiras para a parte 3, sem resumir. O pedido leva o `prompt_cache_key` (o mesmo hash da pessoa do
+  `safety_identifier`). O workflow chama a Responses API por um HTTP Request: o nó pronto da OpenAI no n8n não tem o
+  `prompt_cache_key`, e a documentação dele não garante o `usage` (ia-servidor.md, seção 5).
+- **A conferência:** cada chamada grava em `uso_ia` a entrada, a parte que veio do cache
+  (`usage.input_tokens_details.cached_tokens`), a escrita no cache (`cache_write_tokens`), a saída e o raciocínio
+  (`reasoning_tokens`). A segunda mensagem da mesma conversa, dentro do prazo do cache (30 minutos), tem de vir com o
+  cache de pelo menos o tamanho das partes 1 a 3; no mesmo assunto, até a 5. Se vier zero, algo que muda entrou no
+  fixo, e o PR do workflow 20 não entra assim.
 - **A conversa em janela, com resumo:** entram as últimas 12 mensagens como foram escritas. As mais antigas viram um
-  resumo curto (`resumo_conversa`), refeito pelo modelo barato depois da resposta, a cada 6 mensagens que saem da
-  janela, e nunca no meio de uma resposta. O resumo guarda o que a pessoa pediu, o que ficou combinado e o que ficou
-  aberto. Fatos de saúde não vivem no resumo: vão para o campo certo ou para a `memoria` (seção 5), com a confirmação
-  da pessoa.
-- **A resposta com teto:** o schema limita o texto da `resposta`, e o pedido leva o `max_output_tokens`, com folga para
-  o raciocínio. O teto fica acima do tamanho que a seção 4 já pede ("até 3 frases; mais só quando a pessoa pergunta"),
-  para cortar só a resposta que dispara, nunca a normal. Se a OpenAI cortar a resposta (`incomplete`), a pessoa não
-  recebe meia frase: o workflow pede de novo uma vez, mais curto, e, se falhar, mostra o texto fixo de erro.
-- **Os números da janela, do resumo e do teto** se calibram pelos cenários do workflow 78 antes do PR 20, comparando as
-  respostas com e sem o corte. O que mudar o jeito de a Dani responder volta (ADR 0017).
-
-### A base: como ela responde (DEC-053)
-
-```mermaid
-flowchart TD
-    Q["A pessoa pergunta, ou a Dani<br/>vai propor ou avisar"] --> S{"Sinal de segurança?<br/>(seção 7)"}
-    S -- "sim" --> F["Mensagem fixa<br/>(seção 7 ou 9)"]
-    S -- "não" --> B["Busca nos protocolos aprovados<br/>(workflow 24)"]
-    B --> T{"Achou trecho aprovado<br/>sobre o assunto?"}
-    T -- "sim" --> R["Explica com o trecho, cita o protocolo<br/>e adapta à pessoa, dentro dele"]
-    T -- "não" --> N["Usa as regras fixas de hoje<br/>e indica o profissional"]
-    R & N --> C["Conferência de segurança<br/>(motor.md, peça 4)"]
-    C --> P["Resposta à pessoa"]
-```
-
-1. **Antes de responder**, o servidor busca nos trechos dos **protocolos aprovados** (`trecho_protocolo`, workflow 24)
-   o assunto da conversa, do aviso ou da proposta, e põe os trechos no contexto ("Base"). Os workflows 20, 22, 23 e 50
-   usam a mesma busca.
-2. **Explica com eles.** O porquê de uma meta, de uma troca de exercício ou de uma semana leve vem do trecho.
-3. **Cita o protocolo** quando explica: "pelo protocolo de hidratação, versão 1". A mesma citação está em "Por que
-   este número" (DEC-063). Ela nunca diz que um profissional aprovou **aquela** sugestão para **aquela** pessoa
-   (seção 6, item 1): o que foi aprovado é a regra.
-4. **Adapta dentro.** Troca o prato, o exercício ou o horário pelo que a pessoa conta, sem mudar o número nem sair da
-   faixa do protocolo.
-5. **Nunca sai dele.** Pergunta fora do que os protocolos cobrem: ela diz que não tem como orientar isso com segurança
-   e indica o profissional. Não completa com o que "sabe" de fora.
-6. **Sem protocolo aprovado para o assunto:** usa as regras fixas de hoje ([motor.md](motor.md), o rascunho) e indica
-   o profissional. Rascunho e "em revisão" nunca entram na "Base".
-7. **No Modo profissional**, os trechos dos itens liberados entram também (seção 8); com a chave desligada, não.
+  resumo curto (`resumo_conversa`), refeito pelo modelo das tarefas curtas (DEC-165) depois da resposta, a cada 6
+  mensagens que saem da janela, e nunca no meio de uma resposta.
+  - O resumo tem formato fixo (o que a pessoa pediu, o que ficou combinado, o que ficou aberto), conferido em código
+    como a resposta, e entra na parte 6 dentro das marcas de dado, nunca como instrução (o texto veio da pessoa).
+  - **Nenhum fato de saúde no resumo.** Ele vai para o campo certo ou para a `memoria` (seção 5), com a confirmação
+    da pessoa; o que ela não confirmou some quando sai da janela, de propósito.
+  - De 14 a 17, o resumo segue a versão de instruções dessa faixa: nada de peso, corpo nem aparência.
+  - Quando a pessoa apaga um item ou tudo em "O que a Dani sabe" (V7), ou pede para esquecer algo, o resumo é refeito
+    sem aquilo, na hora. Ele sai com as mensagens na exclusão da conta (workflow 14) e vai junto em "Baixar meus dados".
+- **A resposta com teto:** o pedido leva o `max_output_tokens`, que conta o raciocínio, com folga para ele; o schema não
+  aceita limite de tamanho, então o nó de código confere o tamanho do texto da `resposta` (ia-servidor.md, seção 4). O
+  teto fica acima do tamanho que a seção 4 daqui já pede ("até 3 frases; mais só quando a pessoa pergunta"), para
+  cortar só a resposta que dispara, nunca a normal. Se a OpenAI cortar (`incomplete`), a pessoa não recebe meia frase:
+  o workflow repete o mesmo pedido uma vez, com o teto maior e menos raciocínio, e, se falhar, mostra o texto fixo de
+  erro.
+- **Os números da janela, do resumo e do teto** se calibram antes do PR do workflow 20, com cenários de conversa da
+  Dani rodados pelo 78 (os mesmos que a DEC-165 usa para comparar modelos), comparando as respostas com e sem o
+  corte. O que mudar o jeito de a Dani responder volta (ADR 0017).
 
 ## 2. O que ela faz sozinha e o que pede confirmação
 

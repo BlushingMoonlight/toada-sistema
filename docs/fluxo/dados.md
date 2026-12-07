@@ -229,7 +229,7 @@ Grupo a mais, que não estava no pedido, mas a Dani e a exclusão de dados preci
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mensagem` | Cada mensagem da conversa: quem falou, texto, hora, se foi a Dani que começou | registro | — | A cada vez | Pessoa ou IA | Personal, Telas | S | S |
 | `memoria` | Fatos curtos que a Dani guardou ("odeia esteira", "treina às 6h") com a data e a mensagem de origem; a pessoa vê e apaga | lista | — | Nunca | IA | Personal, Telas | S | S |
-| `resumo_conversa` | O resumo curto da conversa que saiu da janela das últimas 12 mensagens: o que a pessoa pediu, o que ficou combinado e o que ficou aberto; sem fato de saúde, que vai para o campo certo ou para a `memoria` (ia.md, seção 1, DEC-178). Sai com a conversa | texto | — | Nunca | IA | Personal | S | S |
+| `resumo_conversa` | O resumo curto da conversa que saiu da janela das últimas 12 mensagens: o que a pessoa pediu, o que ficou combinado e o que ficou aberto; nunca fato de saúde, que vai para o campo certo ou para a `memoria` (ia.md, seção 1, DEC-178). Refeito na hora quando a pessoa apaga algo em V7 ou pede para esquecer; sai na exclusão da conta e vai em "Baixar meus dados" | texto | — | Nunca | IA | Personal | S | S |
 | `proposta` | Uma mudança que a Dani sugeriu e espera confirmação (meta, treino): o que muda, por quê, estado (esperando, aceita, recusada) e o `protocolo_usado` | registro | — | Nunca | IA | Telas, Motor | S | S |
 | `aviso_enviado` | Cada aviso mandado fora do app: quando, por qual canal, o gatilho, se foi aberto | registro | — | Nunca | Avisos | Avisos, Personal | S | N |
 | `ultimo_uso` | Última vez que a pessoa abriu o app ou registrou algo | data e hora | — | Nunca | Aparelho | Avisos, Personal | S | N |
@@ -252,7 +252,7 @@ são a base técnica de `conhecimento/` (DEC-051), publicada pelo workflow 04.
 
 | Nome | O que é | Unidade | Obr. | Quando | Origem | Usa | Muda | Sens. |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `uso_ia` | Cada chamada à IA: a pessoa, a função (conversa, foto, resumo, aviso), o modelo, os tokens (entrada, em cache, saída) e o custo (calculado pelo 77 com o preço do dia). Nunca o texto. Fica 13 meses (DEC-157) | registro | — | Nunca | Sistema | Administrador | S | N |
+| `uso_ia` | Cada chamada à IA: a pessoa, a função (conversa, foto, resumo, aviso), o modelo, os tokens (entrada, em cache, escrita no cache, saída e raciocínio, DEC-178) e o custo (calculado pelo 77 com o preço do dia). Nunca o texto. Fica 13 meses (DEC-157) | registro | — | Nunca | Sistema | Administrador | S | N |
 | `preco_ia` | O preço por milhão de tokens de cada modelo, mudado pelo Jean quando a OpenAI muda | registro | — | Nunca | Administrador | Sistema | S | — |
 | `falha` | Cada falha de workflow: o número do workflow, o tipo do erro, quando, quantas vezes, se foi resolvida (DEC-018). Nunca o conteúdo | registro | — | Nunca | Sistema | Administrador | S | — |
 | `texto_fixo` | As mensagens de segurança e a lista de palavras de risco, com cada versão (rascunho, publicada, data) | registro | — | Nunca | Administrador | Personal, Motor | S | — |
