@@ -293,6 +293,15 @@ Se a pessoa contar algo na conversa antes da hora ("sou vegetariano"), a Dani gu
 
 ## Questões abertas para o Jean
 
+Em aberto (do PR 19c, DEC-181; também em [questoes-abertas.md](../questoes-abertas.md)):
+
+- **Q-227** A pergunta do dia no Hoje (o "Aos poucos"): o calendário e as regras estão desenhados, mas não o servidor
+  (onde ficam as respostas e o "Agora não", que volta em 7 dias; quem escolhe a pergunta do dia; em que PR entra). O
+  servidor do Hoje (PR 19c, DEC-181) a deixa de fora. **Sugestão:** regra fixa no servidor, sem IA: o calendário daqui
+  com o texto da tela ([voz.md](../design/voz.md)) e uma tabela das respostas, num PR próprio depois dos PRs 21 e 22
+  (a cidade e o copo entram com a água); as confirmações do que foi inferido (DEC-062) entram quando houver os
+  registros que elas usam.
+
 Respondidas:
 
 1. ~~Conta no fim ou no começo~~ → no fim, pelo código por e-mail (DEC-027).

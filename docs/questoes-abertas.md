@@ -10,7 +10,7 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-226**. (A Q-129 ficou sem uso.)
+Próximo número livre: **Q-228**. (A Q-129 ficou sem uso.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
@@ -33,6 +33,14 @@ DEC-102, e o artigo (Q-185), a DEC-105. Depois vêm as tarefas do Jean, separada
 - **Q-225** O workflow 21 ainda não avisa o responsável de 14 a 17 (a 9.6 e a 9.8 dizem que avisam). **Sugestão:** um
   e-mail fixo pelo Resend, sem conteúdo de saúde, no padrão do `sql/018`, ligado à Q-065 (o que o responsável vê)
   (ia.md, seção 7).
+- **Q-226** A mensagem da Dani para hoje (o item 2 do Hoje): gerada pela IA ou um texto fixo? O servidor do Hoje
+  (workflow 23, `sql/025`, DEC-181) a deixa vazia. **Sugestão:** a IA uma vez por dia, ao abrir o Hoje, sem a pessoa
+  esperar (o Hoje abre sem ela, e ela chega depois); sem a Dani aberta (`pode_ir_a_ia`), nada (arvore.md, Hoje).
+- **Q-227** A pergunta do dia no Hoje (o "Aos poucos"): o calendário e as regras estão desenhados, mas não o servidor
+  (onde ficam as respostas e o "Agora não", que volta em 7 dias; quem escolhe a pergunta do dia; em que PR entra). O
+  servidor do Hoje (DEC-181) a deixa de fora. **Sugestão:** regra fixa no servidor, sem IA: o calendário com o texto
+  da tela (voz.md) e uma tabela das respostas, num PR próprio depois dos PRs 21 e 22; as confirmações do que foi
+  inferido (DEC-062) entram quando houver os registros que elas usam (entrada.md, "Aos poucos").
 
 ## Tarefas fora do esqueleto (DEC-031)
 

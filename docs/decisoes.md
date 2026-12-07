@@ -3,7 +3,35 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-181**.
+Próximo número livre: **DEC-182**.
+
+## DEC-181 — O Hoje no servidor, sem IA (workflow 23)
+
+07/12/2026. Saiu no PR 19c (`sql/025_personal_hoje.sql`, o workflow 23, o teste `testes/sql/personal_hoje.sql`). Aplica
+o Hoje (H) da [arvore.md](fluxo/arvore.md) e a linha 23 da [arquitetura.md](fluxo/arquitetura.md), sem mudar o fluxo,
+para as telas do PR 20 terem o que chamar. Vem antes do PR 19b (a conversa e as propostas) e não depende dele.
+
+- **Uma chamada, sem esperar pela IA:** `POST /hoje`, com o token no cabeçalho e o porteiro (workflow 03), como os
+  outros caminhos do app (no lugar do `GET /hoje`, como na DEC-174). A `toada.hoje` devolve o estado da conta, a faixa,
+  o que espera a pessoa, as metas e a porta da Dani. O 23 não guarda execução.
+- **O que espera a pessoa,** na ordem da árvore, para a tela mostrar um por vez: primeiro os alertas de segurança
+  (os que valem, como em V6; o de IMC por idade nunca aparece, DEC-066), em ordem de gravidade (sofrimento, dor no
+  peito, rabdomiólise, valor crítico de exame, transtorno alimentar e energia baixa), cada um com o texto fixo da faixa
+  (`texto_fixo`: a 7.5, a 7.1, a 7.15, a 9.2, a 7.4 e a 9.6), a versão e o `rascunho` (Q-224), e "Já fui atendido"
+  onde vale; o alerta aparece mesmo sem o consentimento de saúde e com a conta pausada (DEC-176). Depois, a conta
+  pausada pelo administrador (DEC-090), sem o motivo da pausa, ou, de 14 a 17, a conta esperando o responsável
+  (DEC-035); o texto desses dois é o da tela, não um texto fixo de segurança. A proposta da Dani chega com o workflow
+  22 (PR 19b): até lá, `proposta` vem vazia, sem tabela nova. A pergunta do dia fica de fora (Q-227); o padrão de risco
+  e a corrida do relógio, com a entrega 3.
+- **As metas** são as da `toada.metas_do_dia` (a mesma do workflow 34, que grava o dia), sem os limites. De 14 a 17, na
+  gestação fora do Modo profissional e com transtorno alimentar (pela `restricoes`), as chaves de gasto e de calorias
+  saem da resposta, não só o número (DEC-054, DEC-063). Sem o consentimento de saúde, nada se calcula e vem o motivo
+  (DEC-135). A conta pausada só vê (DEC-090): o último dia calculado, sem calcular de novo. De 14 a 17, esperando o
+  responsável, o começo ainda está no aparelho (DEC-179) e o app mostra as metas do motor dele.
+- **A porta da Dani:** `ia: {aberta, motivo}`, da `pode_ir_a_ia` (DEC-167, DEC-173), para a tela saber se mostra a
+  conversa e por que não.
+- **Vazios até os PRs deles:** a mensagem do dia (Q-226), o treino (entrega 2), o consumo e a água (PRs 21 e 22). O 23
+  ainda não chama o 21 nem o 24: nada aqui vai à IA.
 
 ## DEC-180 — A conferência de segurança e a busca na base no servidor (workflows 21 e 24)
 

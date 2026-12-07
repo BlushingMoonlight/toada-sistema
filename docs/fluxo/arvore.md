@@ -788,7 +788,14 @@ estão aqui, sem redesenhar. A frente profissional (20/11/2026) acrescenta itens
 
 ## Questões abertas para o Jean
 
-Todas respondidas:
+Em aberto (do PR 19c, DEC-181; também em [questoes-abertas.md](../questoes-abertas.md)):
+
+- **Q-226** A mensagem da Dani para hoje (o item 2 do Hoje): gerada pela IA ou um texto fixo? O servidor do Hoje
+  (PR 19c, DEC-181) a deixa vazia. **Sugestão:** a IA uma vez por dia, ao abrir o Hoje, sem a pessoa esperar (o Hoje
+  abre sem ela, e ela chega depois); sem a Dani aberta (`pode_ir_a_ia`), nada.
+- A pergunta do dia, no Hoje, fica com a Q-227 ([entrada.md](entrada.md)).
+
+Respondidas:
 
 1. ~~A conversa como seção ou como companhia~~ → companhia a 1 toque, e o Início é o Hoje (DEC-007).
 2. ~~A ação principal do Início muda com o momento~~ → fica (DEC-027).
