@@ -1,4 +1,5 @@
 {
+  "id": "gJlmb0oxRgzY8LJl",
   "name": "34 - Comida - Metas",
   "active": true,
   "nodes": [
@@ -63,7 +64,7 @@
         "source": "database",
         "workflowId": {
           "__rl": true,
-          "value": "nome:03 - Sistema - Porteiro",
+          "value": "D12Ei2v8sUdg56VG",
           "mode": "id",
           "cachedResultName": "03 - Sistema - Porteiro"
         },
@@ -136,17 +137,17 @@
         880,
         -80
       ],
-      "credentials": {
-        "postgres": {
-          "id": "LXuazMbC2K8NLMJo",
-          "name": "Banco do Toada"
-        }
-      },
       "parameters": {
         "operation": "executeQuery",
         "query": "-- As metas de hoje (gravadas) e os limites de cada uma, para C8 e o Hoje.\nSELECT toada.metas_do_dia($1::uuid) || jsonb_build_object('limites', toada.limites_metas($1::uuid)) AS r;",
         "options": {
           "queryReplacement": "={{ [ $json.pessoa_id ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
         }
       }
     },
@@ -230,7 +231,7 @@
         "source": "database",
         "workflowId": {
           "__rl": true,
-          "value": "nome:03 - Sistema - Porteiro",
+          "value": "D12Ei2v8sUdg56VG",
           "mode": "id",
           "cachedResultName": "03 - Sistema - Porteiro"
         },
@@ -303,17 +304,17 @@
         1100,
         340
       ],
-      "credentials": {
-        "postgres": {
-          "id": "LXuazMbC2K8NLMJo",
-          "name": "Banco do Toada"
-        }
-      },
       "parameters": {
         "operation": "executeQuery",
         "query": "-- Dentro dos limites fixos, grava a escolha e o histórico; fora deles, recusa com a regra (DEC-174).\nSELECT toada.mudar_meta($1::uuid, $2, $3::numeric) || jsonb_build_object('limites', toada.limites_metas($1::uuid)) AS r;",
         "options": {
           "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o mudar').first().json.meta, $('Ler o mudar').first().json.valor ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
         }
       }
     },
@@ -397,7 +398,7 @@
         "source": "database",
         "workflowId": {
           "__rl": true,
-          "value": "nome:03 - Sistema - Porteiro",
+          "value": "D12Ei2v8sUdg56VG",
           "mode": "id",
           "cachedResultName": "03 - Sistema - Porteiro"
         },
@@ -470,17 +471,17 @@
         1100,
         840
       ],
-      "credentials": {
-        "postgres": {
-          "id": "LXuazMbC2K8NLMJo",
-          "name": "Banco do Toada"
-        }
-      },
       "parameters": {
         "operation": "executeQuery",
         "query": "-- A conta, a regra e a última mudança do número; o texto em palavras fica na tela (voz.md).\nSELECT toada.por_que($1::uuid, $2) AS r;",
         "options": {
           "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o por que').first().json.numero ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
         }
       }
     },
@@ -821,7 +822,7 @@
     "saveManualExecutions": false,
     "saveDataErrorExecution": "none",
     "saveDataSuccessExecution": "none",
-    "errorWorkflow": "nome:01 - Sistema - Falhas",
+    "errorWorkflow": "gChPluWxeIJwqLg4",
     "timezone": "America/Sao_Paulo",
     "executionOrder": "v1",
     "availableInMCP": false
