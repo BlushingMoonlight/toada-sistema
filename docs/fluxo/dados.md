@@ -229,6 +229,7 @@ Grupo a mais, que não estava no pedido, mas a Dani e a exclusão de dados preci
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mensagem` | Cada mensagem da conversa: quem falou, texto, hora, se foi a Dani que começou | registro | — | A cada vez | Pessoa ou IA | Personal, Telas | S | S |
 | `memoria` | Fatos curtos que a Dani guardou ("odeia esteira", "treina às 6h") com a data e a mensagem de origem; a pessoa vê e apaga | lista | — | Nunca | IA | Personal, Telas | S | S |
+| `resumo_conversa` | O resumo curto da conversa que saiu da janela das últimas 12 mensagens: o que a pessoa pediu, o que ficou combinado e o que ficou aberto; sem fato de saúde, que vai para o campo certo ou para a `memoria` (ia.md, seção 1, DEC-178). Sai com a conversa | texto | — | Nunca | IA | Personal | S | S |
 | `proposta` | Uma mudança que a Dani sugeriu e espera confirmação (meta, treino): o que muda, por quê, estado (esperando, aceita, recusada) e o `protocolo_usado` | registro | — | Nunca | IA | Telas, Motor | S | S |
 | `aviso_enviado` | Cada aviso mandado fora do app: quando, por qual canal, o gatilho, se foi aberto | registro | — | Nunca | Avisos | Avisos, Personal | S | N |
 | `ultimo_uso` | Última vez que a pessoa abriu o app ou registrou algo | data e hora | — | Nunca | Aparelho | Avisos, Personal | S | N |

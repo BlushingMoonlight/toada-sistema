@@ -3,7 +3,28 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-178**.
+Próximo número livre: **DEC-179**.
+
+## DEC-178 — A Dani nasce com o cache de verdade, a conversa em janela com resumo e a resposta com teto
+
+07/12/2026. Aplica o ADR 0017 do `saas-standards` (itens 7 e 10; a pesquisa em `orquestrador/pesquisas/tokens.md`), aprovado
+pelo Jean com uma condição: nada muda a forma como a Dani responde. Entra no fluxograma ([ia.md](fluxo/ia.md), seção
+1) antes do código, que é o PR 20.
+
+- **O cache:** o pedido segue a ordem da [pesquisa da IA](pesquisa/ia-servidor.md), seção 6, com o fixo (instruções,
+  schema, regra do que vem de fora, a Base) primeiro e igual em toda chamada, e o que muda depois. A Dani é da OpenAI
+  (DEC-016, DEC-165), então o cache é o automático dela (a partir de 1.024 tokens iguais, com o `prompt_cache_key`), e
+  não o `cache_control` da Anthropic que o ADR descreve; o efeito e a conferência são os mesmos. A chamada é um HTTP
+  Request à Responses API, não o nó pronto da OpenAI no n8n, que não mostra o `usage`.
+- **A conferência:** a `uso_ia` grava o `cached_tokens` de cada chamada; a segunda mensagem da conversa tem de vir do
+  cache. Sem isso, o PR 20 não entra.
+- **A conversa em janela:** as últimas 12 mensagens como foram escritas, e as mais antigas num resumo curto
+  (`resumo_conversa`), refeito a cada 6 mensagens que saem da janela, depois da resposta. Fato de saúde nunca fica só
+  no resumo.
+- **A resposta com teto:** o `max_output_tokens` e o limite do texto no schema ficam acima do que a seção 4 do ia.md já
+  pede ("até 3 frases"), para cortar só a resposta que dispara. Cortada, a pessoa nunca vê meia frase.
+- **A condição do Jean:** os números (12, 6 e o teto) se calibram pelos cenários do workflow 78 antes do PR 20,
+  comparando as respostas com e sem o corte; o que mudar o jeito de responder volta.
 
 ## DEC-177 — As telas do PR 18 antes da Comida, da conversa e da correção da saúde
 
