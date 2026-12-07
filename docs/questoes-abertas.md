@@ -16,22 +16,12 @@ Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas qu
 
 ## Em aberto
 
-A Q-222 virou a DEC-173 (06/12/2026). As Q-217 a Q-221 e a Q-156 viraram as DEC-165 a DEC-170 (06/12/2026). A Q-215 virou a DEC-160, e a Q-216, a DEC-161 (06/12/2026). As Q-207 a Q-214 viraram as DEC-153 a DEC-155 (06/12/2026). As Q-205 e Q-206 viraram a DEC-148 e a DEC-149 (05/12/2026). As Q-198 a Q-200, a Q-203 e a Q-204 viraram a DEC-145, e as Q-201 e Q-202, a DEC-146 (05/12/2026). As Q-196 e Q-197 viraram a DEC-142, e as Q-189 a Q-195, as DEC-140 e
+A Q-223 virou a DEC-176 (07/12/2026). A Q-222 virou a DEC-173 (06/12/2026). As Q-217 a Q-221 e a Q-156 viraram as DEC-165 a DEC-170 (06/12/2026). A Q-215 virou a DEC-160, e a Q-216, a DEC-161 (06/12/2026). As Q-207 a Q-214 viraram as DEC-153 a DEC-155 (06/12/2026). As Q-205 e Q-206 viraram a DEC-148 e a DEC-149 (05/12/2026). As Q-198 a Q-200, a Q-203 e a Q-204 viraram a DEC-145, e as Q-201 e Q-202, a DEC-146 (05/12/2026). As Q-196 e Q-197 viraram a DEC-142, e as Q-189 a Q-195, as DEC-140 e
 DEC-141 (05/12/2026). As da trilha de design viraram decisões: a Q-186, a DEC-112 (substituída
 pela DEC-115); a Q-187 (as ações rápidas do Hoje), a DEC-113; a Q-188 (a tela acesa no treino), a DEC-114. A Q-184 (o e-mail
 dos códigos) virou a DEC-111. A última da Fase 2, a Q-174, virou a DEC-089; as do banco no Supabase (Q-175 a Q-179 e
 Q-181) viraram as DEC-095 a DEC-099 e a DEC-101, e a Q-180 saiu com o Supabase (DEC-110); o nome do app (Q-182) virou a
 DEC-102, e o artigo (Q-185), a DEC-105. Depois vêm as tarefas do Jean, separadas: não mudam o fluxo nem o desenho.
-
-- **Q-223** Como o alerta de segurança sai, e o que dele a pessoa vê e apaga (DEC-175; [ia.md](fluxo/ia.md), seção 7).
-  O ia.md diz que a pessoa (com a confirmação de que foi atendida) ou o tempo, "para os alertas leves", tiram o alerta,
-  mas não diz quais são os leves. **Sugestão, que o `sql/022` já segue até a resposta:** (1) só a energia baixa e o
-  IMC por idade podem ter prazo; os outros só saem pela pessoa ("Já fui atendido") ou pela regra (o dado voltou); (2) o
-  de IMC por idade, de 14 a 17, não sai pelo "Já fui atendido" e nunca aparece ao adolescente, nem em "Baixar meus
-  dados" (DEC-066; o acesso do art. 18 da LGPD fica com o responsável e o canal de privacidade); (3) "apagar a saúde"
-  leva os alertas que já saíram, mas o que vale fica até sair ou até a conta ser excluída, porque é a trava que protege
-  a pessoa (tarefa jurídica do Jean, DEC-036: confirmar a base, a tutela da saúde, art. 11, II, f); pela mesma base, o
-  alerta abre mesmo sem o consentimento de saúde, e a resposta do apagar diz quantos alertas ficaram.
 
 ## Tarefas fora do esqueleto (DEC-031)
 
@@ -192,6 +182,7 @@ A lista do que o Jean faz à mão é a [saas-standards#2](https://github.com/Blu
 | Q-216 A primeira semana de treino | DEC-161 |
 | Q-156 A transferência internacional para a OpenAI | DEC-167 |
 | Q-222 A regra da OpenAI para menores | DEC-173 |
+| Q-223 Como o alerta de segurança sai | DEC-176 |
 | Q-217 Os modelos da OpenAI | DEC-165 |
 | Q-218 A retenção zero na OpenAI | DEC-166 (substituída pela DEC-172) |
 | Q-219 O responsável e a IA da OpenAI | DEC-168 |

@@ -59,6 +59,8 @@ jobs:
           repository: BlushingMoonlight/toada
           ref: ${{ steps.par.outputs.ref }}
           path: toada
+          # O histórico inteiro: o lastmod do sitemap se confere com a data do último commit de cada página.
+          fetch-depth: 0
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -108,6 +110,8 @@ jobs:
           repository: BlushingMoonlight/toada
           ref: ${{ needs.leve.outputs.ref }}
           path: toada
+          # O histórico inteiro: o lastmod do sitemap se confere com a data do último commit de cada página.
+          fetch-depth: 0
       - uses: actions/setup-node@v5
         with:
           node-version: 22
