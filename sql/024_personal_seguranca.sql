@@ -709,13 +709,13 @@ BEGIN
     RETURN toada.admin_seguranca();
 
   WHEN 'textos' THEN
-    -- Uma linha por chave (a lista não repete o texto). A versão em uso e o rascunho são os da faixa todas, ou da única
-    -- que houver; faixas diz quais existem. A página do texto (AT2) separa as faixas (sql/024).
+    -- Uma linha por chave (a lista não repete o texto). A versão em uso é a da faixa todas, ou da única que houver; o
+    -- rascunho, de qualquer faixa; faixas diz quais existem. A página do texto (AT2) separa as faixas (sql/024).
     RETURN jsonb_build_object('ok', true, 'textos', coalesce((SELECT jsonb_agg(x ORDER BY x->>'chave') FROM (
       SELECT jsonb_build_object('chave', c.chave, 'tipo', c.tipo, 'faixas', c.faixas,
                'versao_em_uso', (SELECT max(t.versao) FROM toada.textos_fixos t WHERE t.chave = c.chave AND t.faixa = c.base AND t.estado = 'publicada'),
                'publicado_em', (SELECT max(t.publicado_em) FROM toada.textos_fixos t WHERE t.chave = c.chave AND t.faixa = c.base),
-               'rascunho', EXISTS (SELECT 1 FROM toada.textos_fixos t WHERE t.chave = c.chave AND t.faixa = c.base AND t.estado = 'rascunho')) AS x
+               'rascunho', EXISTS (SELECT 1 FROM toada.textos_fixos t WHERE t.chave = c.chave AND t.estado = 'rascunho')) AS x
         FROM (SELECT t.chave, min(t.tipo) AS tipo, jsonb_agg(DISTINCT t.faixa ORDER BY t.faixa) AS faixas,
                      CASE WHEN bool_or(t.faixa = 'todas') THEN 'todas' ELSE min(t.faixa) END AS base
                 FROM toada.textos_fixos t GROUP BY t.chave) c) s), '[]'::jsonb));
