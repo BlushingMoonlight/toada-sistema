@@ -208,10 +208,12 @@ Fonte principal: [seus dados na API](https://developers.openai.com/api/docs/guid
    [arquitetura.md](../fluxo/arquitetura.md)). Do relatório de bioimpedância vai só a tabela (DEC-065, DEC-066).
 3. **Pedir o MAM ou o ZDR à OpenAI antes do primeiro usuário de verdade** (a DEC-065 já manda pedir). O ZDR é o mais
    forte e tira o Batch, que o Toada já não usa para dado de saúde (item 1); o MAM mantém tudo. Para o Toada, o ZDR
-   basta. É tarefa do Jean pelo formulário de vendas, sem garantia de aprovação para uma conta pequena.
+   basta. É tarefa do Jean pelo formulário de vendas, sem garantia de aprovação para uma conta pequena. (Depois: o
+   Jean não pede nem um nem outro, DEC-172; vale a retenção padrão, de até 30 dias, e o item 1 continua.)
 4. **Mandar o mínimo:** nada de nome, e-mail, telefone nem data de nascimento; a idade em anos e a faixa; o
    `safety_identifier` com um hash do id da pessoa (seção 3).
-5. **A transferência internacional, três caminhos** (o Jean escolheu o (b), com o (a) pedido em paralelo, DEC-167):
+5. **A transferência internacional, três caminhos** (o Jean escolheu o (b), DEC-167; o (a) não é pedido, e o (b) é a
+   base única, com trava e teste, DEC-172):
    - **(a)** pedir à OpenAI um aditivo com as cláusulas-padrão da ANPD, sem alteração;
    - **(b)** o consentimento específico e em destaque do art. 33, VIII, numa tela própria, separada dos outros
      consentimentos (a [regulação](regulacao.md), seção 1, já propõe uma caixa por finalidade);
@@ -288,7 +290,9 @@ Fonte principal: [seus dados na API](https://developers.openai.com/api/docs/guid
    até 12 anos incompletos (ECA, Lei 8.069/1990, art. 2º); para o adolescente, vale o melhor interesse, com as bases dos
    arts. 7º e 11 (Enunciado CD/ANPD nº 1/2023; ver [regulação](regulacao.md), seção 5).
    O Toada começa aos 14. Na minha leitura, a regra "só com ZDR" da OpenAI não alcança o Toada, mas a frase é vaga;
-   pedir o ZDR (seção 2) resolve as duas leituras. Confirmar é tarefa jurídica do Jean.
+   pedir o ZDR (seção 2) resolve as duas leituras. Confirmar é tarefa jurídica do Jean. (Depois: o Jean não pede o
+   ZDR, DEC-172; esta leitura vai a ele como a Q-222, e de 14 a 17 a Dani só abre depois da resposta e com as duas
+   autorizações, DEC-167.)
 5. **Nunca dizer que a IA tem credencial** já é regra ([ia.md](../fluxo/ia.md), seção 6, item 1), e agora é também regra
    da OpenAI. Leitura jurídica a confirmar: a base assinada por CRN e CREF (DEC-051) seria o "envolvimento de
    profissional habilitado" que a política pede, mas só depois da assinatura, que ainda está em aberto (Q-155). Até lá,
@@ -521,9 +525,9 @@ As seis questões desta pesquisa foram respondidas pelo Jean em 06/12/2026, toda
 
 1. ~~Os modelos (Q-217)~~ → o `gpt-6-luna` na conversa, com o `gpt-5.6-luna` de alternativo, e o teste das 50 fotos
    entre o `gpt-6-luna` e o `gpt-6.1-terra` (DEC-165).
-2. ~~A retenção zero (Q-218)~~ → o Jean pede o ZDR antes do primeiro usuário de verdade (DEC-166).
-3. ~~A transferência internacional (Q-156)~~ → o consentimento do art. 33, VIII, numa tela própria, e o aditivo da
-   ANPD pedido em paralelo (DEC-167).
+2. ~~A retenção zero (Q-218)~~ → o Jean pedia o ZDR (DEC-166); depois, decidiu não pedir nada à OpenAI (DEC-172).
+3. ~~A transferência internacional (Q-156)~~ → o consentimento do art. 33, VIII, numa tela própria (DEC-167), como
+   base única, sem o aditivo da ANPD, com trava e teste (DEC-172).
 4. ~~O consentimento do responsável (Q-219)~~ → a frase na confirmação do vínculo e na Política (DEC-168).
 5. ~~O "Healthcare Addendum" (Q-220)~~ → não se aplica (DEC-169).
 6. ~~O limite diário (Q-221)~~ → sem limite no grupo convidado (DEC-170).

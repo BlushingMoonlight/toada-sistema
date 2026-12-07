@@ -435,14 +435,15 @@ Os preços da Anthropic que estavam aqui (Claude Haiku 5.5 e Sonnet 5.5) saíram
   terminou em 23/08/2025 ([Confidata](https://confidata.com.br/blog/clausulas-contratuais-padrao-sccs-transferencia)).
   Alguns provedores publicam as cláusulas da ANPD nos termos deles (o Google publica, por exemplo:
   [Google](https://business.safety.google/lgpd/terms/sccs/p2c)).
-- **Não achei** se a OpenAI oferece as cláusulas-padrão da ANPD no acordo de tratamento de dados (DPA) dela. A RXSync
+- (Depois: o DPA não traz as cláusulas, DEC-167; sem pedido à OpenAI, DEC-172.) **Não achei** se a OpenAI oferece as cláusulas-padrão da ANPD no acordo de tratamento de dados (DPA) dela. A RXSync
   registra a OpenAI como transferência internacional (`rxsync-sistema`, `docs/lgpd/controladora.md`).
 - Pela API, a OpenAI não usa os dados para treinar os modelos por padrão (conhecimento prévio, não reconferido).
 
 ### Opinião
 
 - **Tarefa jurídica do Jean (DEC-031, DEC-036):** pedir à OpenAI o DPA vigente e conferir se há as cláusulas-padrão da ANPD ou outro
-  instrumento aceito. Sem isso, a transferência fica sem base.
+  instrumento aceito. Sem isso, a transferência fica sem base. (Depois: o DPA não traz as cláusulas, e a base é o
+  consentimento do art. 33, VIII, sem pedido à OpenAI, DEC-167 e DEC-172.)
 - Mandar à OpenAI só o que a tarefa precisa: para a foto, a foto reduzida e as restrições; para a conversa, o contexto
   de `docs/fluxo/ia.md`, sem nome completo, e-mail nem telefone.
 

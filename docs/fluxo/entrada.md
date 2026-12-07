@@ -304,8 +304,8 @@ Respondidas:
    inferência confirmada, o histórico de peso e o teste de campo (DEC-060, DEC-062).
 6. ~~Peso no começo~~ → obrigatório, com "não sei agora" (DEC-027).
 7. ~~Primeira semana sem IA~~ → modelo pronto, calculado no aparelho (DEC-027).
-8. ~~Provedor de IA no consentimento~~ → a OpenAI, fora do Brasil (DEC-016); as cláusulas-padrão são tarefa jurídica do
-   Jean (DEC-036).
+8. ~~Provedor de IA no consentimento~~ → a OpenAI, fora do Brasil (DEC-016); a transferência vale pelo consentimento do
+   art. 33, VIII, no passo 3b, sem as cláusulas-padrão (DEC-167, DEC-172).
 9. ~~PAR-Q+ completa~~ → só com a licença; até lá, a lista própria (DEC-061; a licença é a tarefa Q-152).
 10. ~~Segurança antes do primeiro déficit, SCOFF, onde treina, maior treino recente, experiência por modalidade, nome~~
     → o passo 13, o SCOFF só com sinal, o passo 8, o passo 7 e o nome no passo 4 (DEC-061).

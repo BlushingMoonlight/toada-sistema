@@ -10,11 +10,13 @@
 //   com a consulta vinda de expressão (o n8n troca a expressão com String.replace e estraga o SQL; os valores vão nos
 //   parâmetros, DEC-107); o "Criar o aplicador" do 00 com o mesmo texto do sql/001_sistema.sql; o "Conferir origem"
 //   do 04 igual ao do 00, menos o destino da prova e o comentário do começo (DEC-124); todo e-mail pelo Resend que não
-//   sai chega a um registro para o administrador, sem filtro pelo código HTTP (DEC-018, DEC-162).
+//   sai chega a um registro para o administrador, sem filtro pelo código HTTP (DEC-018, DEC-162); nenhum nó que fala com
+//   a OpenAI sem passar antes pelo portão toada.exigir_ia (scripts/trava_ia.mjs, DEC-172).
 //   sql/: o nome NNN_assunto.sql, sem número repetido nem pulado; o cabeçalho (o que é, quem usa, pode rodar de novo);
 //   os dois SET LOCAL do começo; nenhum BEGIN/COMMIT; nenhum $1, $2... (o arquivo roda pelo EXECUTE da toada.aplicar_sql,
 //   sem parâmetros).
 import fs from 'node:fs'; import path from 'node:path';
+import { chamadasSemPortao, recursosGuardados } from './trava_ia.mjs';
 
 const erros = [];
 const erro = (onde, msg) => erros.push(`${onde}: ${msg}`);
@@ -102,6 +104,8 @@ for (const f of fs.existsSync('n8n') ? fs.readdirSync('n8n').filter(x => x.endsW
     if (/api\.resend\.com/.test(JSON.stringify(n.parameters || {}))) emailNaoSaiu(f, w, n);
     if (/(sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|re_[A-Za-z0-9_]{20,}|eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}|password["']?\s*[:=]\s*["'][^"']{6,})/i.test(txt)) erro(f, `o nó "${n.name}" parece ter um segredo escrito`);
   }
+  for (const nome of recursosGuardados(w)) erro(f, `o nó "${nome}" usa um recurso que a OpenAI guarda até alguém apagar (files, conversations, vector_stores, assistants, threads, batches, uploads) ou o store: true (DEC-172)`);
+  for (const nome of chamadasSemPortao(w)) erro(f, `o nó "${nome}" fala com a OpenAI sem passar antes pelo portão toada.exigir_ia: nada vai à IA sem o consentimento do art. 33, VIII (DEC-172)`);
 }
 
 // O 04 confere a origem do pedido como o 00: o mesmo código, só com outro destino na prova (DEC-124).

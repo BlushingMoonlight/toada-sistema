@@ -1,0 +1,49 @@
+name: Testar o SQL
+
+# Em todo PR que mexe em sql/ ou nos testes: aplica todos os sql/ num Postgres vazio, como o toada_n8n, e roda os
+# testes de testes/sql/ (scripts/testar_sql.mjs). O primeiro é a trava da IA fora do Brasil (DEC-172): nada vai à
+# OpenAI sem o consentimento do art. 33, VIII. Nunca toca o banco de produção.
+on:
+  pull_request:
+    paths:
+      - 'sql/**'
+      - 'testes/sql/**'
+      - 'scripts/testar_sql.mjs'
+      - '.github/workflows/testar-sql.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# O PR que recebe um commit novo cancela o teste velho (ADR 0016).
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: teste
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: teste
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node scripts/testar_sql.mjs

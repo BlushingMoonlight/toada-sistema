@@ -10,7 +10,7 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-222**. (A Q-129 ficou sem uso.)
+Próximo número livre: **Q-223**. (A Q-129 ficou sem uso.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
@@ -22,6 +22,13 @@ pela DEC-115); a Q-187 (as ações rápidas do Hoje), a DEC-113; a Q-188 (a tela
 dos códigos) virou a DEC-111. A última da Fase 2, a Q-174, virou a DEC-089; as do banco no Supabase (Q-175 a Q-179 e
 Q-181) viraram as DEC-095 a DEC-099 e a DEC-101, e a Q-180 saiu com o Supabase (DEC-110); o nome do app (Q-182) virou a
 DEC-102, e o artigo (Q-185), a DEC-105. Depois vêm as tarefas do Jean, separadas: não mudam o fluxo nem o desenho.
+
+- **Q-222** A regra da OpenAI para menores sem a retenção zero (DEC-172; [ia-servidor.md](pesquisa/ia-servidor.md),
+  seção 5, item 4). A orientação da OpenAI pede a retenção zero para quem está abaixo da "idade de consentimento
+  digital". Sem o pedido de retenção zero, vale a leitura de que essa idade, pela LGPD, é a da criança (até 12 anos,
+  art. 14, § 1º, e ECA, art. 2º), e o Toada começa aos 14. Se a leitura estiver errada, a OpenAI pode suspender a
+  conta. **Sugestão:** confirmar a leitura (tarefa jurídica do Jean, DEC-036), como risco aceito; a alternativa é a Dani
+  ficar fechada de 14 a 17. Até a resposta, de 14 a 17 a Dani não abre.
 
 ## Tarefas fora do esqueleto (DEC-031)
 
@@ -182,7 +189,7 @@ A lista do que o Jean faz à mão é a [saas-standards#2](https://github.com/Blu
 | Q-216 A primeira semana de treino | DEC-161 |
 | Q-156 A transferência internacional para a OpenAI | DEC-167 |
 | Q-217 Os modelos da OpenAI | DEC-165 |
-| Q-218 A retenção zero na OpenAI | DEC-166 |
+| Q-218 A retenção zero na OpenAI | DEC-166 (substituída pela DEC-172) |
 | Q-219 O responsável e a IA da OpenAI | DEC-168 |
 | Q-220 O "Healthcare Addendum" | DEC-169 |
 | Q-221 O limite diário de mensagens e fotos | DEC-170 |

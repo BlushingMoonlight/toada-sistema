@@ -365,7 +365,7 @@ e comida; o profissional de educação física recebe o "pode treinar" do médic
   "confirmado pela pessoa" com data, e o contexto (treino forte antes, creatina, biotina).
 - **Não guardar:** o arquivo, depois da confirmação; médico; CPF; pedido; convênio.
 - **À OpenAI:** do PDF com texto, só as linhas de resultados, sem o cabeçalho. Na foto, pedir que a pessoa enquadre só a
-  tabela, ou recortar no aparelho. Pedir à OpenAI a retenção zero para essa função, se ela aceitar.
+  tabela, ou recortar no aparelho. Pedir à OpenAI a retenção zero para essa função, se ela aceitar. (Depois: sem pedido, DEC-172.)
 - A pessoa vê, corrige e apaga cada resultado e o exame inteiro (art. 18).
 - Consentimento, base legal e cláusulas com a OpenAI são **tarefa jurídica do Jean** (DEC-036); nada é proposto aqui.
 
@@ -522,7 +522,7 @@ norma do CONFEF sobre exames; vigência da Res. CFN
    DEC-029), guardando só marcador, valor, unidade, faixa, data e laboratório. A outra opção é guardar cifrado para a
    pessoa baixar.
 4. **Q-122 O que vai para a OpenAI.** Sugiro: PDF com texto lido sem IA de visão, só as linhas de resultados enviadas;
-   foto só com a tabela; pedir à OpenAI a retenção zero. Mandar exames para fora do Brasil, e com que instrumento, é
+   foto só com a tabela; pedir à OpenAI a retenção zero (depois, sem pedido, DEC-172). Mandar exames para fora do Brasil, e com que instrumento, é
    tarefa jurídica sua (DEC-036).
 5. **Q-123 De 14 a 17 anos.** Sugiro deixar a área fora da primeira entrega nessa faixa, desenhada no esqueleto com o
    fluxo da seção 9 (só o responsável envia, pediatra ou hebiatra, sem hormônios).

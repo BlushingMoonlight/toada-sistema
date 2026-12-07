@@ -3,7 +3,45 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-172**.
+Próximo número livre: **DEC-173**.
+
+## DEC-172 — A OpenAI como ela é: sem pedido de retenção zero nem de aditivo; o art. 33, VIII, como base única, com trava
+
+06/12/2026. Decisão do Jean: ele **não pede nada à OpenAI**, nem a retenção zero (substitui a DEC-166) nem o aditivo
+com as cláusulas-padrão da ANPD (substitui a DEC-167 nesse ponto). O Toada usa a API como ela é. Os dois pedidos saem
+das tarefas do Jean ([fase3/plano.md](fase3/plano.md), seção 5).
+
+- **O que a OpenAI faz com os dados, pela documentação dela** (consultada em 06/12/2026): guarda o que recebe pela API
+  por até 30 dias, para prestar o serviço e identificar abuso, ou mais, quando a lei exigir; e, por padrão, não usa o
+  que recebe pela API para treinar os modelos dela. A Política de Privacidade diz isso, com as fontes
+  ([juridico/politica.md](juridico/politica.md), versão 2026-12-v3), e não promete retenção zero.
+- **A base da transferência é só uma:** o consentimento específico e em destaque do art. 33, VIII (o passo 3b do
+  [começo](fluxo/entrada.md)). A Dani nunca recebe nada sem ele; de 14 a 17, sem as duas autorizações da DEC-167 (a do
+  adolescente e a do responsável do vínculo confirmado, dada desde essa confirmação).
+- **A trava técnica:** a função `toada.pode_ir_a_ia` diz se pode e o motivo, e a `toada.exigir_ia` para o workflow
+  com um erro quando não pode (`sql/019`). Todo nó que fala com a OpenAI passa antes pela `exigir_ia`: o
+  `scripts/trava_ia.mjs`, que o `conferir_n8n.mjs` roda, recusa o workflow em que um nó da OpenAI é alcançado sem ela.
+- **Os testes:** a Action nova "Testar o SQL" aplica todos os `sql/` num Postgres vazio e roda os casos de
+  `testes/sql/` (24 casos: adulto com e sem o 3b, sem a saúde, conta pausada, sendo excluída ou esperando o
+  responsável, menos de 14, de 14 a 17 com só uma das autorizações, com as duas, com uma retirada, com a saúde
+  retirada, com a autorização de quem não é o responsável do vínculo, com o vínculo encerrado e com um responsável
+  novo, e quem fez 18); a "Conferir n8n e SQL" roda os 19 casos da trava dos workflows.
+- **Nada fica guardado na OpenAI além desse prazo** (a condição para a frase da Política valer): o Toada usa só a
+  Responses ou a Chat Completions, sempre com `store: false`, e nunca os recursos que a OpenAI guarda até alguém
+  apagar (Files, Conversations, vector stores, Assistants e threads, Batch). A opção da organização na OpenAI de
+  compartilhar as entradas e as saídas com ela (em troca de créditos) fica sempre desligada: ligada, o "não usa para
+  treino" deixa de valer. O `trava_ia.mjs` recusa nó ou endereço desses recursos e o `store: true`.
+- **A regra da OpenAI para menores** pede a retenção zero abaixo da "idade de consentimento digital". Sem o pedido de
+  retenção zero, o Toada fica com a leitura da [pesquisa](pesquisa/ia-servidor.md) (seção 5, item 4): pela LGPD, essa
+  idade é a da criança (até 12 anos), e o Toada começa aos 14. A leitura não é do Jean: confirmá-la é a Q-222. Até a
+  resposta, a `pode_ir_a_ia` fecha a porta de 14 a 17 mesmo com tudo dado (o motivo `aguardando_q222`, que sai num
+  SQL novo no PR que aplicar a resposta).
+- **Até a tela do 3b entrar no código** (antes do PR 19), ninguém tem esse consentimento: a `mudar_consentimento` (`sql/009`)
+  e a do responsável (`sql/011`) ainda recusam o tipo novo, e a porta fica fechada para todos. A gravação do tipo
+  novo (o 3b, a V10 e a R1) entra com a tela, e com ela a V10 passa a mostrar as duas autorizações separadas (a
+  `consentimentos_atuais` mostra só o último registro do tipo, de quem quer que seja).
+
+Decisão do Jean; a trava e os testes são o desdobramento dela.
 
 ## DEC-171 — O último toque da confirmação do pedido fica óbvio
 
@@ -58,18 +96,19 @@ dos outros:
   dados de saúde. A caixa do responsável não estava na sugestão da Q-156: é o desdobramento dela para quem tem de 14 a
   17 anos.
 - **Nada vai à OpenAI sem ela.** A tela entra no código antes do primeiro PR que manda algo à OpenAI (o PR 19).
-- **Em paralelo, o aditivo:** o Jean pede à OpenAI o aditivo com as cláusulas-padrão da ANPD, sem alteração. Se ele
-  vier, a base pode passar a ser as cláusulas (art. 33, II, b), numa DEC nova. A região da Europa (art. 33, I) fica
-  como a terceira via, não adotada agora.
+- ~~**Em paralelo, o aditivo:** o Jean pede à OpenAI o aditivo com as cláusulas-padrão da ANPD, sem alteração.~~
+  Substituído pela DEC-172: o Jean não pede o aditivo, e o consentimento do art. 33, VIII, é a base única. A região da
+  Europa (art. 33, I) fica como a outra via, não adotada.
 
 Decisão do Jean.
 
-## DEC-166 — Pedir à OpenAI a retenção zero antes do primeiro usuário de verdade
+## DEC-166 — Pedir à OpenAI a retenção zero antes do primeiro usuário de verdade (substituída pela DEC-172)
 
 06/12/2026. Responde a Q-218. O Jean pede à OpenAI a **retenção zero (ZDR)**, pelo formulário de vendas, antes do
 primeiro usuário de verdade. O ZDR cobre também a regra da OpenAI para menores. Sem garantia de aprovação para uma
 conta pequena: se a OpenAI recusar, o pedido seguinte é o monitoramento de abuso reduzido (MAM). O Toada já não usa o
-Batch para dado de saúde ([ia-servidor.md](pesquisa/ia-servidor.md), seção 2). Tarefa do Jean.
+Batch para dado de saúde ([ia-servidor.md](pesquisa/ia-servidor.md), seção 2). Tarefa do Jean. **Substituída pela
+DEC-172:** o Jean não pede a retenção zero; a API é usada como é, e a Política diz a retenção real.
 
 ## DEC-165 — Os modelos da OpenAI: o `gpt-6-luna` na conversa, comparado pelos cenários
 
@@ -1409,7 +1448,7 @@ do Toada passa a ser feito no próprio HTML do protótipo, sem ferramenta de for
 - O e-mail leva só o código e um texto fixo, sem dado de saúde (como os outros avisos, `fluxo/arquitetura.md`).
 - O Resend recebe o endereço de e-mail da pessoa: entra na Política de Privacidade como operador e, se tratar o dado
   fora do Brasil, nas cláusulas-padrão da ANPD, junto da OpenAI (tarefa jurídica do Jean, DEC-036; `fase3/plano.md`,
-  passo 6).
+  passo 6). (A OpenAI, depois, vai pelo art. 33, VIII, sem as cláusulas, DEC-172.)
 - Com o domínio do Toada, o envio passa para ele antes de ter usuário de verdade, porque a troca muda o remetente que a
   pessoa vê (`fase3/plano.md`, passo 6).
 - Mexer no DNS do duartecavalheiro.com ou na conta do Resend é recurso compartilhado (bloco do `saas-standards`): o
@@ -2018,6 +2057,7 @@ amostras de planos da área do administrador saem deles (nunca de pessoas reais)
   laudo, data da coleta e laboratório.
 - **Q-122:** do PDF, só as linhas de resultados vão à IA (texto lido sem IA de visão); da foto, só a tabela; pedir à
   OpenAI a retenção zero. O instrumento da transferência internacional é tarefa jurídica do Jean (DEC-036, Q-156).
+  (Depois: sem pedido de retenção zero, e a transferência pelo art. 33, VIII, DEC-172.)
 - **Q-123:** de 14 a 17, a área fica desenhada no esqueleto e fora da primeira entrega dessa faixa: só o responsável
   envia, com indicação ao pediatra ou hebiatra, sem hormônios.
 - **Q-124:** fora do Modo profissional, a Dani só usa textos fixos por marcador (o que mede, o que mexe nele, a faixa
@@ -2469,7 +2509,8 @@ internacional).
 19/11/2026. Responde a Q-055. A IA do Toada (conversa, foto do prato, resumo da semana e avisos) usa a **OpenAI**,
 como a RXSync. A escolha de modelo, a conta de custo e o teste com 50 fotos de comida brasileira entre dois modelos dela
 estão em `docs/pesquisa/tecnico.md` (seções 6 e 8); os modelos de agora estão na DEC-165. A OpenAI fica fora do Brasil: é transferência internacional, e
-falta conferir com ela as cláusulas-padrão da ANPD (tarefa do advogado, DEC-031). Substitui a recomendação anterior da
+falta conferir com ela as cláusulas-padrão da ANPD (tarefa do advogado, DEC-031; depois, o consentimento do art. 33,
+VIII, como base única, DEC-167 e DEC-172). Substitui a recomendação anterior da
 pesquisa (Claude). Decisão do Jean.
 
 ## DEC-015 — O app fica no GitHub Pages
