@@ -49,7 +49,7 @@ CREATE TABLE IF NOT EXISTS toada.metas_escolhidas (
   escolhida_em  timestamptz  NOT NULL DEFAULT now(),
   PRIMARY KEY (pessoa_id, meta)
 );
-COMMENT ON TABLE  toada.metas_escolhidas IS 'A meta que a pessoa mudou em C8 ("Mudar meta"), no lugar da calculada, até ela voltar ao cálculo (dados.md, meta_escolhida). Todo dia passa de novo pelos limites. Dado sensível.';
+COMMENT ON TABLE  toada.metas_escolhidas IS 'A meta que a pessoa mudou em C8 ("Mudar meta"), no lugar da calculada, até ela voltar ao cálculo (dados.md, meta_escolhida). Todo dia passa de novo pelos limites; o corte vale só no dia. Dado sensível.';
 COMMENT ON COLUMN toada.metas_escolhidas.pessoa_id IS 'A pessoa.';
 COMMENT ON COLUMN toada.metas_escolhidas.meta IS 'calorias (kcal), proteina (g) ou agua (L).';
 COMMENT ON COLUMN toada.metas_escolhidas.valor IS 'O número que a pessoa escolheu, dentro dos limites do dia em que escolheu.';
@@ -205,7 +205,7 @@ COMMENT ON FUNCTION toada.protocolo_da_meta(boolean) IS 'Por meta, o protocolo a
 -- Calorias: no mínimo o piso (limite 1: 1.200 ou 1.500 kcal e o gasto em repouso; nunca 800 ou menos) e o déficit
 -- máximo (limite 2: 25% do gasto ou 750 kcal; limite 3: 1% do peso por semana); sem déficit (limite 11, modo
 -- cuidado), no mínimo o gasto. No máximo o ganho de 0,5% do peso por semana (limite 4).
--- Proteína: de 0,8 g/kg (proposta, a conferir no protocolo) até 2,4 g/kg (limite 5); sem proteína alta, até 1,6 g/kg;
+-- Proteína: de 0,8 g/kg (a RDA; de 14 a 17, 0,85; a conferir no protocolo) até 2,4 g/kg (limite 5); sem proteína alta, até 1,6 g/kg;
 -- de 14 a 17, até 1,8 g/kg (adolescentes.md), e até 1,2 g/kg sem proteína alta.
 -- Água: a faixa do sexo de hidratacao-sodio.md (2,0 a 2,7 L; masculino, 2,5 a 3,7 L).
 CREATE OR REPLACE FUNCTION toada.limites_meta(p_calc jsonb, p_meta text)
@@ -242,7 +242,7 @@ BEGIN
     IF (r ->> 'sem_meta_proteina_agua')::boolean THEN RETURN jsonb_build_object('pode', false, 'motivo', 'sem_meta'); END IF;
     IF v_peso IS NULL THEN RETURN jsonb_build_object('pode', false, 'motivo', 'sem_peso'); END IF;
     v_max := v_peso * CASE WHEN v_adol AND v_alta THEN 1.2 WHEN v_adol THEN 1.8 WHEN v_alta THEN 1.6 ELSE 2.4 END;
-    RETURN jsonb_build_object('pode', true, 'min', ceil(0.8 * v_peso), 'max', floor(v_max), 'regra_min', 'proteina_minima',
+    RETURN jsonb_build_object('pode', true, 'min', ceil(CASE WHEN v_adol THEN 0.85 ELSE 0.8 END * v_peso), 'max', floor(v_max), 'regra_min', 'proteina_minima',
                               'regra_max', CASE WHEN v_alta THEN 'sem_proteina_alta' WHEN v_adol THEN 'teto_14_17' ELSE 'proteina_teto' END, 'passo', 1);
   ELSIF p_meta = 'agua' THEN
     IF (r ->> 'sem_meta_proteina_agua')::boolean THEN RETURN jsonb_build_object('pode', false, 'motivo', 'sem_meta'); END IF;
@@ -283,14 +283,15 @@ BEGIN
   END IF;
   IF NOT toada.saude_consentida(p_pessoa) THEN RETURN jsonb_build_object('ok', false, 'motivo', 'sem_consentimento'); END IF;
   -- Uma de cada vez por pessoa: o histórico nunca duplica.
-  PERFORM 1 FROM toada.pessoas WHERE id = p_pessoa FOR UPDATE;
+  PERFORM 1 FROM toada.pessoas WHERE id = p_pessoa FOR NO KEY UPDATE;
   v_calc := toada.calcular_metas(p_pessoa);
   IF v_calc IS NULL OR NOT EXISTS (SELECT 1 FROM toada.objetivos WHERE pessoa_id = p_pessoa) THEN
     RETURN jsonb_build_object('ok', false, 'motivo', 'sem_perfil');
   END IF;
   v_prot := toada.protocolo_da_meta((v_calc -> 'restricoes' ->> 'faixa_etaria') = '14-17');
 
-  -- A meta escolhida vale no lugar da calculada, cortada pelos limites de hoje (um corte entra no histórico).
+  -- A meta escolhida vale no lugar da calculada, cortada pelos limites de hoje. O corte vale só no dia: a escolha da
+  -- pessoa fica como ela escolheu e volta quando o limite deixa (o peso subiu de novo).
   FOR v_e IN SELECT * FROM toada.metas_escolhidas WHERE pessoa_id = p_pessoa LOOP
     v_lim := toada.limites_meta(v_calc, v_e.meta);
     IF NOT (v_lim ->> 'pode')::boolean OR v_calc ->> v_e.meta IS NULL THEN CONTINUE; END IF;
@@ -299,27 +300,28 @@ BEGIN
     v_esc := v_esc || jsonb_build_object(v_e.meta, true);
     IF v_val <> v_e.valor THEN
       v_cort := v_cort || jsonb_build_object(v_e.meta, CASE WHEN v_val > v_e.valor THEN v_lim ->> 'regra_min' ELSE v_lim ->> 'regra_max' END);
-      UPDATE toada.metas_escolhidas SET valor = v_val WHERE pessoa_id = p_pessoa AND meta = v_e.meta;
-      INSERT INTO toada.historico_metas (pessoa_id, meta, antes, depois, quem, motivo, protocolo_usado)
-      VALUES (p_pessoa, v_e.meta, v_e.valor, v_val, 'sistema', 'limitada', coalesce(v_prot -> v_e.meta, '{}'::jsonb));
     END IF;
     v_calc := jsonb_set(v_calc, ARRAY[v_e.meta], to_jsonb(v_val));
   END LOOP;
   v_calc := jsonb_set(v_calc, '{conta}', (v_calc -> 'conta') || jsonb_build_object('escolhidas', v_esc, 'limitadas', v_cort));
 
-  -- O histórico do cálculo: só quando o número muda de um dia calculado para o outro (o primeiro não é mudança), e só
-  -- o que a pessoa não escolheu (a mudança dela já entrou ao escolher).
+  -- O histórico do sistema: só quando o número muda de um cálculo para o outro (o primeiro não é mudança). A meta que
+  -- a pessoa acabou de mudar ou de voltar ao cálculo (uma linha do histórico mais nova que o último cálculo) não entra
+  -- de novo; a escolhida que um limite cortou entra como "limitada".
   SELECT * INTO v_ant FROM toada.metas_dia WHERE pessoa_id = p_pessoa ORDER BY dia DESC LIMIT 1;
   v_tem := FOUND;
   IF v_tem THEN
     FOREACH k IN ARRAY ARRAY['gasto', 'calorias', 'proteina', 'agua', 'refeicoes'] LOOP
-      IF v_esc ? k THEN CONTINUE; END IF;
+      IF EXISTS (SELECT 1 FROM toada.historico_metas h WHERE h.pessoa_id = p_pessoa AND h.meta = k AND h.em > v_ant.calculado_em) THEN
+        CONTINUE;
+      END IF;
       v_novo := (v_calc ->> k)::numeric;
       v_velho := CASE k WHEN 'gasto' THEN v_ant.gasto WHEN 'calorias' THEN v_ant.calorias WHEN 'proteina' THEN v_ant.proteina
                         WHEN 'agua' THEN v_ant.agua ELSE v_ant.refeicoes END;
       IF v_novo IS DISTINCT FROM v_velho THEN
         INSERT INTO toada.historico_metas (pessoa_id, meta, antes, depois, quem, motivo, protocolo_usado)
-        VALUES (p_pessoa, k, v_velho, v_novo, 'sistema', 'recalculada', coalesce(v_prot -> k, v_prot -> 'calorias'));
+        VALUES (p_pessoa, k, v_velho, v_novo, 'sistema', CASE WHEN v_cort ? k THEN 'limitada' ELSE 'recalculada' END,
+                coalesce(v_prot -> k, v_prot -> 'calorias'));
       END IF;
     END LOOP;
   END IF;
@@ -327,7 +329,7 @@ BEGIN
   INSERT INTO toada.metas_dia (pessoa_id, dia, gasto, repouso, calorias, proteina, agua, refeicoes, conta, protocolo_usado, calculado_em)
   VALUES (p_pessoa, v_dia, (v_calc ->> 'gasto')::integer, (v_calc ->> 'repouso')::integer, (v_calc ->> 'calorias')::integer,
           (v_calc ->> 'proteina')::integer, (v_calc ->> 'agua')::numeric, (v_calc ->> 'refeicoes')::smallint,
-          v_calc -> 'conta', v_prot, now())
+          v_calc -> 'conta', v_prot, clock_timestamp())
   ON CONFLICT (pessoa_id, dia) DO UPDATE SET gasto = EXCLUDED.gasto, repouso = EXCLUDED.repouso, calorias = EXCLUDED.calorias,
     proteina = EXCLUDED.proteina, agua = EXCLUDED.agua, refeicoes = EXCLUDED.refeicoes, conta = EXCLUDED.conta,
     protocolo_usado = EXCLUDED.protocolo_usado, calculado_em = EXCLUDED.calculado_em;
@@ -341,7 +343,9 @@ BEGIN
                                    'gestacao', (v_calc -> 'restricoes' ->> 'gestacao')::boolean),
     'faixa_etaria', v_calc -> 'restricoes' -> 'faixa_etaria',
     'ultimas', (SELECT coalesce(jsonb_object_agg(h.meta, jsonb_build_object('em', h.em, 'antes', h.antes, 'depois', h.depois, 'quem', h.quem, 'motivo', h.motivo)), '{}'::jsonb)
-                  FROM (SELECT DISTINCT ON (meta) * FROM toada.historico_metas WHERE pessoa_id = p_pessoa ORDER BY meta, em DESC, id DESC) h));
+                  FROM (SELECT DISTINCT ON (meta) * FROM toada.historico_metas WHERE pessoa_id = p_pessoa ORDER BY meta, em DESC, id DESC) h
+                 -- De 14 a 17, na gestação e com transtorno alimentar, nem a mudança do gasto e das calorias aparece.
+                 WHERE NOT ((v_calc -> 'restricoes' ->> 'sem_calorias_a_vista')::boolean AND h.meta IN ('gasto', 'calorias'))));
 END
 $fn$;
 COMMENT ON FUNCTION toada.metas_do_dia(uuid) IS 'Workflow 34 (GET /metas, C8 e o Hoje): as metas de hoje, com a escolhida pela pessoa no lugar da calculada (dentro dos limites de hoje) e a última mudança de cada uma. Grava o dia e, quando um número muda, o historico_metas. Sem o consentimento de saúde, não calcula (DEC-135).';
@@ -361,18 +365,22 @@ DECLARE
   v_antes numeric;
   v_prot  jsonb;
   v_val   numeric := p_valor;
+  v_escolhida numeric;
 BEGIN
   IF p_meta IS NULL OR p_meta NOT IN ('calorias', 'proteina', 'agua') THEN RETURN jsonb_build_object('ok', false, 'motivo', 'meta_invalida'); END IF;
   IF NOT EXISTS (SELECT 1 FROM toada.pessoas WHERE id = p_pessoa AND estado = 'ativa') THEN RETURN jsonb_build_object('ok', false, 'motivo', 'sem_conta'); END IF;
   IF NOT toada.saude_consentida(p_pessoa) THEN RETURN jsonb_build_object('ok', false, 'motivo', 'sem_consentimento'); END IF;
-  PERFORM 1 FROM toada.pessoas WHERE id = p_pessoa FOR UPDATE;
+  PERFORM 1 FROM toada.pessoas WHERE id = p_pessoa FOR NO KEY UPDATE;
   v_calc := toada.calcular_metas(p_pessoa);
   IF v_calc IS NULL THEN RETURN jsonb_build_object('ok', false, 'motivo', 'sem_perfil'); END IF;
   v_lim := toada.limites_meta(v_calc, p_meta);
   IF NOT (v_lim ->> 'pode')::boolean THEN RETURN jsonb_build_object('ok', false, 'motivo', v_lim ->> 'motivo'); END IF;
   v_prot := toada.protocolo_da_meta((v_calc -> 'restricoes' ->> 'faixa_etaria') = '14-17') -> p_meta;
-  SELECT coalesce(e.valor, (v_calc ->> p_meta)::numeric) INTO v_antes
-    FROM (SELECT 1) x LEFT JOIN toada.metas_escolhidas e ON e.pessoa_id = p_pessoa AND e.meta = p_meta;
+  -- O antes é o número que a pessoa vê (o do último cálculo; a escolhida pode estar cortada por um limite).
+  SELECT e.valor INTO v_escolhida FROM toada.metas_escolhidas e WHERE e.pessoa_id = p_pessoa AND e.meta = p_meta;
+  SELECT CASE p_meta WHEN 'calorias' THEN d.calorias WHEN 'proteina' THEN d.proteina ELSE d.agua END INTO v_antes
+    FROM toada.metas_dia d WHERE d.pessoa_id = p_pessoa ORDER BY d.dia DESC LIMIT 1;
+  v_antes := coalesce(v_antes, v_escolhida, (v_calc ->> p_meta)::numeric);
 
   IF v_val IS NULL THEN
     DELETE FROM toada.metas_escolhidas WHERE pessoa_id = p_pessoa AND meta = p_meta;
@@ -388,11 +396,13 @@ BEGIN
     IF v_val > (v_lim ->> 'max')::numeric THEN
       RETURN jsonb_build_object('ok', false, 'motivo', 'acima_do_limite', 'regra', v_lim ->> 'regra_max', 'limite', v_lim -> 'max');
     END IF;
-    IF v_val IS DISTINCT FROM v_antes THEN
+    IF v_val IS DISTINCT FROM v_escolhida THEN
       INSERT INTO toada.metas_escolhidas (pessoa_id, meta, valor) VALUES (p_pessoa, p_meta, v_val)
       ON CONFLICT (pessoa_id, meta) DO UPDATE SET valor = EXCLUDED.valor, escolhida_em = now();
-      INSERT INTO toada.historico_metas (pessoa_id, meta, antes, depois, quem, motivo, protocolo_usado)
-      VALUES (p_pessoa, p_meta, v_antes, v_val, 'pessoa', 'mudada_pela_pessoa', coalesce(v_prot, '{}'::jsonb));
+      IF v_val IS DISTINCT FROM v_antes THEN
+        INSERT INTO toada.historico_metas (pessoa_id, meta, antes, depois, quem, motivo, protocolo_usado)
+        VALUES (p_pessoa, p_meta, v_antes, v_val, 'pessoa', 'mudada_pela_pessoa', coalesce(v_prot, '{}'::jsonb));
+      END IF;
     END IF;
   END IF;
   RETURN toada.metas_do_dia(p_pessoa);
@@ -408,7 +418,9 @@ SET search_path = toada, public
 AS $fn$
 DECLARE v_calc jsonb;
 BEGIN
-  IF NOT toada.saude_consentida(p_pessoa) THEN RETURN NULL; END IF;
+  IF NOT EXISTS (SELECT 1 FROM toada.pessoas WHERE id = p_pessoa AND estado = 'ativa') OR NOT toada.saude_consentida(p_pessoa) THEN
+    RETURN NULL;
+  END IF;
   v_calc := toada.calcular_metas(p_pessoa);
   IF v_calc IS NULL THEN RETURN NULL; END IF;
   RETURN jsonb_build_object('calorias', toada.limites_meta(v_calc, 'calorias'), 'proteina', toada.limites_meta(v_calc, 'proteina'),
@@ -535,12 +547,13 @@ BEGIN
     DELETE FROM toada.experiencias WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
     DELETE FROM toada.objetivos WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
   END IF;
-  -- As metas do dia são contas feitas com o peso, o corpo, a saúde e o objetivo (e guardam esses dados na conta):
-  -- apagar qualquer parte leva junto as metas do dia, que se calculam de novo no próximo pedido.
+  -- As metas do dia e o histórico delas são contas feitas com o peso, o corpo, a saúde e o objetivo (a proteína em g/kg
+  -- devolve o peso): apagar qualquer parte leva os dois, e as metas se calculam de novo no próximo pedido. A meta que a
+  -- pessoa escolheu é dela e só sai com "metas" ou "tudo".
   DELETE FROM toada.metas_dia WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
+  DELETE FROM toada.historico_metas WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
   IF p_o_que IN ('metas', 'tudo') THEN
     DELETE FROM toada.metas_escolhidas WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
-    DELETE FROM toada.historico_metas WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
   END IF;
   IF p_o_que = 'tudo' THEN
     UPDATE toada.pessoas SET rotina_trabalho = NULL, atualizada_em = now() WHERE id = p_pessoa AND rotina_trabalho IS NOT NULL;
@@ -549,7 +562,7 @@ BEGIN
   RETURN jsonb_build_object('ok', true, 'apagados', v_n);
 END
 $fn$;
-COMMENT ON FUNCTION toada.apagar_perfil(uuid, text) IS 'Workflow 11: apaga, a pedido da pessoa, a saúde, as pesagens, o corpo, os objetivos (com as experiências), as metas (com as escolhidas e o histórico) ou tudo isso, sempre com o histórico da parte. Qualquer parte leva junto as metas do dia (contas feitas com ela). A conta continua; a exclusão da conta inteira é o workflow 14.';
+COMMENT ON FUNCTION toada.apagar_perfil(uuid, text) IS 'Workflow 11: apaga, a pedido da pessoa, a saúde, as pesagens, o corpo, os objetivos (com as experiências), as metas (com as escolhidas e o histórico) ou tudo isso, sempre com o histórico da parte. Qualquer parte leva junto as metas do dia e o histórico delas (contas feitas com ela). A conta continua; a exclusão da conta inteira é o workflow 14.';
 
 REVOKE ALL ON TABLE toada.metas_dia, toada.metas_escolhidas, toada.historico_metas FROM PUBLIC;
 REVOKE ALL ON FUNCTION toada.calcular_metas(uuid), toada.protocolo_da_meta(boolean), toada.limites_meta(jsonb, text),

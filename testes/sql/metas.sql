@@ -97,6 +97,9 @@ BEGIN
   n := n + 1; ASSERT (r -> 'metas' ->> 'calorias')::int = k AND r -> 'limitadas' ->> 'calorias' = 'ganho_maximo',
                      'o peso caiu: a escolhida é cortada no máximo novo (' || k || '), veio ' || r::text;
   n := n + 1; ASSERT (SELECT count(*) FROM toada.historico_metas WHERE pessoa_id = ana AND quem = 'sistema' AND motivo = 'limitada') = 1, 'o corte no histórico';
+  n := n + 1; ASSERT (SELECT valor FROM toada.metas_escolhidas WHERE pessoa_id = ana AND meta = 'calorias') = 2100, 'o corte vale só no dia: a escolha da pessoa fica 2100';
+  PERFORM toada.metas_do_dia(ana);
+  n := n + 1; ASSERT (SELECT count(*) FROM toada.historico_metas WHERE pessoa_id = ana AND motivo = 'limitada') = 1, 'pedir de novo: o corte não entra outra vez';
   n := n + 1; ASSERT (SELECT count(*) FROM toada.historico_metas WHERE pessoa_id = ana AND quem = 'sistema' AND motivo = 'recalculada' AND meta = 'proteina') = 1,
                      'a proteína recalculada com o peso novo entra no histórico';
 
@@ -105,6 +108,9 @@ BEGIN
   n := n + 1; ASSERT NOT (r -> 'escolhidas' ? 'calorias') AND NOT EXISTS (SELECT 1 FROM toada.metas_escolhidas WHERE pessoa_id = ana),
                      'voltar ao cálculo: a escolhida sai';
   n := n + 1; ASSERT (SELECT count(*) FROM toada.historico_metas WHERE pessoa_id = ana AND motivo = 'voltou_ao_calculo') = 1, 'a volta no histórico';
+  n := n + 1; ASSERT (SELECT count(*) FROM toada.historico_metas WHERE pessoa_id = ana AND meta = 'calorias' AND motivo = 'recalculada') = 0,
+                     'voltar ao cálculo entra uma vez só (não também como recalculada)';
+  n := n + 1; ASSERT (toada.metas_do_dia(ana) -> 'ultimas' -> 'calorias' ->> 'motivo') = 'voltou_ao_calculo', 'a última mudança das calorias é a volta';
 
   -- O modo cuidado (pediu liberação e não tem): sem déficit, a meta fica no gasto.
   UPDATE toada.saude SET dor_peito = true WHERE pessoa_id = ana;
@@ -112,6 +118,12 @@ BEGIN
   n := n + 1; ASSERT (r -> 'metas' ->> 'calorias') = (r -> 'metas' ->> 'gasto'), 'modo cuidado: sem déficit, veio ' || r::text;
   n := n + 1; ASSERT (toada.limites_metas(ana) -> 'calorias' ->> 'regra_min') = 'sem_deficit', 'modo cuidado: o mínimo é o gasto';
   UPDATE toada.saude SET dor_peito = false WHERE pessoa_id = ana;
+  -- Quem passa a contar transtorno alimentar não vê nem a última mudança das calorias e do gasto.
+  UPDATE toada.saude SET historico_ta = 'sim' WHERE pessoa_id = ana;
+  r := toada.metas_do_dia(ana);
+  n := n + 1; ASSERT NOT (r -> 'ultimas' ? 'calorias') AND NOT (r -> 'ultimas' ? 'gasto') AND r -> 'ultimas' ? 'proteina',
+                     'transtorno alimentar: sem a mudança das calorias nem do gasto; veio ' || (r -> 'ultimas')::text;
+  UPDATE toada.saude SET historico_ta = 'nao' WHERE pessoa_id = ana;
 
   -- De 14 a 17 (o Lucas, 15, ganhar massa): proteína 1,2 g/kg, 4 refeições e água; nada de calorias, nem no PQ.
   r := toada.metas_do_dia(lucas);
@@ -143,10 +155,10 @@ BEGIN
   PERFORM toada.mudar_meta(ana, 'agua', 2.5);
   PERFORM toada.apagar_perfil(ana, 'pesagens');
   n := n + 1; ASSERT NOT EXISTS (SELECT 1 FROM toada.metas_dia WHERE pessoa_id = ana), 'apagar as pesagens: as metas do dia saem';
-  n := n + 1; ASSERT EXISTS (SELECT 1 FROM toada.metas_escolhidas WHERE pessoa_id = ana), 'apagar as pesagens: a escolhida fica';
+  n := n + 1; ASSERT NOT EXISTS (SELECT 1 FROM toada.historico_metas WHERE pessoa_id = ana), 'apagar as pesagens: o histórico das metas sai (a proteína em g/kg devolve o peso)';
+  n := n + 1; ASSERT EXISTS (SELECT 1 FROM toada.metas_escolhidas WHERE pessoa_id = ana), 'apagar as pesagens: a escolhida da pessoa fica';
   PERFORM toada.apagar_perfil(ana, 'metas');
-  n := n + 1; ASSERT NOT EXISTS (SELECT 1 FROM toada.metas_escolhidas WHERE pessoa_id = ana)
-                     AND NOT EXISTS (SELECT 1 FROM toada.historico_metas WHERE pessoa_id = ana), 'apagar as metas: as escolhidas e o histórico saem';
+  n := n + 1; ASSERT NOT EXISTS (SELECT 1 FROM toada.metas_escolhidas WHERE pessoa_id = ana), 'apagar as metas: as escolhidas saem';
   n := n + 1; ASSERT EXISTS (SELECT 1 FROM toada.corpo WHERE pessoa_id = ana), 'apagar as metas: o corpo fica';
   -- Sem peso: a água no começo da faixa, sem calorias nem proteína.
   r := toada.metas_do_dia(ana);

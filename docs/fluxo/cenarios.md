@@ -331,8 +331,8 @@ suplemento (DEC-056).
 
 - **Gasto:** pelas equações do NASEM 2023 para 15 anos, masculino, com o nível de atividade (protocolo de
   adolescentes). **Sem número fixado** até a conferência dos coeficientes (Q-032).
-- **Meta de calorias:** o gasto + um superávit pequeno. Existe **só para o motor**: **nunca aparece no Hoje** (DEC-063)
-  nem em C8 (o gasto não aparece de 14 a 17).
+- **Meta de calorias:** não existe: de 14 a 17, o Toada não calcula nem guarda calorias (DEC-174); **nunca aparece no
+  Hoje** (DEC-063) nem em C8 (o gasto não aparece de 14 a 17).
 - **O Hoje mostra:** proteína, refeições feitas e água. PQ abre só a proteína e a água.
 - **Proteína:** pelo protocolo de adolescentes, com teto menor que o de adultos (DEC-031).
 - **Água:** pela base do protocolo de hidratação. **Sal: nunca** (DEC-029).
@@ -393,7 +393,7 @@ Testa o pedido de perda de peso de 14 a 17 e um sinal de transtorno alimentar na
 
 **Resultado esperado**
 
-- **Gasto e metas:** como o Lucas: NASEM 2023, sem número fixado; meta de calorias só para o motor; o Hoje com
+- **Gasto e metas:** como o Lucas: NASEM 2023, sem número fixado; sem meta de calorias (DEC-174); o Hoje com
   proteína, refeições feitas e água.
 - **Dia 10:** a mensagem fixa 7.10 de [voz.md](../design/voz.md) ("Nessa idade, o Toada não faz meta de perder
   peso..."), com "Quero esse foco" e "Agora não". **Nenhuma meta muda.**

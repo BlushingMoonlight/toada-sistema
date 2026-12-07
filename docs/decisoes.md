@@ -24,12 +24,13 @@ Próximo número livre: **DEC-175**.
   fixos, o banco não aceita e devolve a regra e o limite, para a tela dizer por quê: calorias no mínimo o piso (o maior
   entre 1.200 ou 1.500 kcal, o gasto em repouso e 801) e o déficit máximo (o menor entre 25% do gasto, 750 kcal e 1% do
   peso por semana), no máximo o ganho de 0,5% do peso por semana; sem déficit (limite 11 e o modo cuidado), no mínimo o
-  gasto; proteína de 0,8 g/kg (o mínimo de adulto da RDA, a conferir no protocolo de necessidades) a 2,4 g/kg (1,6 sem
+  gasto; proteína de 0,8 g/kg (a RDA de adulto; de 14 a 17, 0,85 g/kg; a conferir no protocolo de necessidades) a 2,4 g/kg (1,6 sem
   proteína alta; de 14 a 17, até 1,8, e 1,2 sem proteína alta); água na faixa do sexo. A escolha vale até a pessoa
-  voltar ao cálculo e passa todo dia pelos limites de novo: se o limite mudou (o peso caiu), o número é cortado e o
-  corte entra no histórico.
+  voltar ao cálculo e passa todo dia pelos limites de novo: se o limite mudou (o peso caiu), o número do dia é cortado
+  e o corte entra no histórico; a escolha da pessoa fica como ela escolheu e volta quando o limite deixa.
 - **O histórico:** cada mudança entra em `historico_metas`, com o antes, o depois, quem (a pessoa, a Dani com a
-  proposta aplicada ou o sistema) e o porquê; o primeiro cálculo não é mudança. O PQ (`toada.por_que`) devolve a
+  proposta aplicada ou o sistema) e o porquê; o primeiro cálculo não é mudança, e a mudança da pessoa entra uma vez
+  só. De 14 a 17, na gestação e com transtorno alimentar, nem a última mudança do gasto e das calorias aparece. O PQ (`toada.por_que`) devolve a
   conta com os dados e as datas, a regra (o protocolo aprovado com a versão, ou a regra fixa) e a última mudança; o
   texto em palavras fica na tela ([voz.md](design/voz.md)). De 14 a 17, na gestação e com transtorno alimentar, o gasto
   e as calorias não aparecem, nem no PQ; de 14 a 17 e com transtorno alimentar, a conta não fala de déficit.
@@ -37,7 +38,8 @@ Próximo número livre: **DEC-175**.
   como o 11 e o 12 (no lugar do `POST /meta` e do `GET /por-que/:numero` de [arquitetura.md](fluxo/arquitetura.md)).
   Sem o consentimento de saúde, nada se calcula (DEC-135). O 34 não guarda execução.
 - **Apagar:** "apagar as metas" leva as metas do dia, as escolhidas e o histórico; apagar qualquer outra parte do perfil
-  leva as metas do dia (elas guardam o peso e os dados usados) e elas se calculam de novo no próximo pedido. Os meus
+  leva as metas do dia e o histórico delas (guardam o peso e os dados usados, e a proteína em g/kg devolve o peso) e
+  elas se calculam de novo no próximo pedido; a meta escolhida, que é da pessoa, fica. Os meus
   dados levam as metas. A `meta_agua` fica em litros, de 0,1 em 0,1, como no app.
 - **O recorte muda:** o resto do corpo e da saúde (as medidas, a bioimpedância, os testes, as lesões e os alertas) sai
   do PR 17 e vira o **PR 17b**, logo depois, com as telas dele no PR 18 junto com as das metas. Um PR por assunto fica
@@ -2177,7 +2179,8 @@ Propostas aceitas pelo Jean em 19/11/2026.
   mais.
 - **Q-114:** a carga da sessão (esforço × minutos), com a comparação com as 4 semanas anteriores.
 - **Q-115:** a cintura pela altura, com a faixa e o aviso.
-- **Q-116:** o Hoje de 14 a 17 não mostra calorias: só proteína, refeições feitas e água.
+- **Q-116:** o Hoje de 14 a 17 não mostra calorias: só proteína, refeições feitas e água. (Depois: de 14 a 17, as
+  calorias nem se calculam, DEC-174.)
 - **Q-117:** o relatório para levar ao profissional entra na entrega 4.
 
 ## DEC-062 — Inferir em vez de perguntar, e os campos novos da avaliação
