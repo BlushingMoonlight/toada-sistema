@@ -604,3 +604,9 @@ Em aberto:
 13. ~~Q-159 Energia disponível sem gordura medida~~ → gordura estimada e, sem ela, a regra substituta (DEC-068).
 14. ~~Q-160 Teto de suplemento de 14 a 17~~ → zinco 34 mg (DEC-068).
 15. ~~Q-161 Bioimpedância e dobras no gasto em repouso~~ → não ligam a Katch-McArdle (DEC-068).
+
+Em aberto, da comida (DEC-182; também em [questoes-abertas.md](../questoes-abertas.md)):
+
+- **Q-233 O piso da gordura.** A gordura de C8 é 25% das calorias, nunca abaixo de 0,5 g/kg; o 0,5 g/kg é opinião
+  sem fonte confirmada (`necessidades.md`, seção 6). O carboidrato é o resto. **Sugestão:** manter o piso, que só
+  aumenta a gordura, e o CRN confirmar ou trocar na revisão dos protocolos.

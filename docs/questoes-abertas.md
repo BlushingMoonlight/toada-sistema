@@ -10,7 +10,7 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-228**. (A Q-129 ficou sem uso.)
+Próximo número livre: **Q-241**. (A Q-129, a Q-228 e a Q-229 ficaram sem uso.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
@@ -41,6 +41,46 @@ DEC-102, e o artigo (Q-185), a DEC-105. Depois vêm as tarefas do Jean, separada
   servidor do Hoje (DEC-181) a deixa de fora. **Sugestão:** regra fixa no servidor, sem IA: o calendário com o texto
   da tela (voz.md) e uma tabela das respostas, num PR próprio depois dos PRs 21 e 22; as confirmações do que foi
   inferido (DEC-062) entram quando houver os registros que elas usam (entrada.md, "Aos poucos").
+- **Q-230** A foto do prato e a da tabela nutricional (o workflow 31) ficaram fora do PR 21a: a `foto_ligada()` é
+  sempre falsa e C2 abre em "Buscar alimento", não na câmera (DEC-182). Vale assim até o 31? **Sugestão:** sim; o 31
+  entra num PR próprio, depois do teste das 50 fotos ([tecnico.md](pesquisa/tecnico.md)), e a câmera volta a ser a
+  ação principal de C2 quando ele sair (arquitetura.md).
+- **Q-231** O que a base não marca, por falta de regra escrita: os alergênicos ficam vazios; a origem animal só onde é
+  clara (carnes, peixes, ovos, leite, mel e manteiga), e o resto fica "não sabe"; o suco e os temperos (salsa,
+  cebolinha) não contam como fruta ou verdura nos grupos da semana; e a lupa de sódio vale também para as preparações
+  da TACO (o pão francês tem lupa). **Sugestão:** manter assim, que é o mais protetivo (nenhuma marca inventada), e o
+  CRN escrever a regra dos alergênicos antes de as ideias de refeição (o 35) usarem `restricoes` (arquitetura.md).
+- **Q-232** As faixas do número aproximado: base com medida caseira 20% para cada lado e código de barras 10% são
+  propostas (a da foto, 40%, vem do `nutrientes-profissional.md`). **Sugestão:** manter até o teste das 50 fotos e o
+  CRN rever (arquitetura.md).
+- **Q-233** O piso da gordura, 0,5 g/kg, é opinião sem fonte confirmada no `necessidades.md` (seção 6); o 20% das
+  calorias tem fonte. Com ele, o carboidrato e a gordura de C8 saem só para ver, com o "Por que este número" (DEC-182).
+  **Sugestão:** manter o piso, que só aumenta a gordura, e o CRN confirmar ou trocar na revisão dos protocolos
+  (motor.md).
+- **Q-234** Sem internet, só o que já estava na tela (a busca e os recentes já carregados) entra na fila do aparelho,
+  com o `id_local`; nada novo é buscado nem estimado sem rede. **Sugestão:** sim; o mesmo `id_local` nunca grava duas
+  vezes (arquitetura.md).
+- **Q-235** De 14 a 17, com a conta à espera do responsável, a comida e a água não gravam nada (nem no aparelho, para
+  subir depois). **Sugestão:** sim, como o resto da saúde (`pode_gravar_saude`, DEC-135, DEC-175); o app explica que o registro
+  abre quando o responsável confirmar (arquitetura.md).
+- **Q-236** A busca por nome nunca vai ao Open Food Facts na hora: só a base (a TACO e os produtos que já entraram pelo
+  código de barras). **Sugestão:** sim; o Open Food Facts fica só no código de barras (o 32, PR 21b), que manda só o
+  código, nunca o que a pessoa digitou (arquitetura.md).
+- **Q-237** As medidas caseiras vêm da Tabela de Medidas Referidas do IBGE (POF 2008-2009), que diz "© IBGE. 2011" e
+  não traz uma frase sobre reprodução (a TACO autoriza com a fonte citada). Podem ficar, citadas em cada linha?
+  **Sugestão:** sim; é publicação oficial, de uso público, e a citação vai no `dados/alimentos/LEIA-ME.md`, no
+  `sql/027` e em cada medida. Tarefa jurídica do Jean (DEC-036) (arquitetura.md).
+- **Q-238** Em "Baixar meus dados", de 14 a 17, na gestação e com transtorno alimentar, os itens das refeições saem
+  sem as calorias, o carboidrato e a gordura, e o sódio em mg não sai para ninguém fora do Modo profissional (DEC-182).
+  O dado fica no banco. Vale assim, ou a portabilidade (LGPD, art. 18, V) pede tudo? **Sugestão:** não mostrar
+  (proteção da DEC-063 acima da portabilidade; o dado continua no banco e sai se a pessoa deixar de estar na regra)
+  (arquitetura.md).
+
+- **Q-239** Os textos novos das telas da comida: "Uma busca já resolve.", "Falta o seu responsável", "Nada registrado
+  nesse dia", "Dia anterior", "Dia seguinte" e "Esse dia já passou do prazo". Podem ficar? **Sugestão:** sim, e entram
+  no [voz.md](design/voz.md) num PR de texto (DEC-183).
+- **Q-240** As restrições de V4 são só as 4 do protótipo (lactose, glúten, amendoim e frutos do mar). Acrescentar
+  outras? **Sugestão:** acrescentar ovo e castanhas; a restrição por religião fica para a conversa com a Dani (DEC-183).
 
 ## Tarefas fora do esqueleto (DEC-031)
 

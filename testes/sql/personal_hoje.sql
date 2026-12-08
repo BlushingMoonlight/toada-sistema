@@ -17,8 +17,9 @@ DECLARE
   mae   uuid := gen_random_uuid();
   n     int := 0;
   r jsonb;
-  -- Uma chave de gasto ou de calorias em qualquer lugar da resposta.
-  com_calorias constant text := '"(gasto|calorias|repouso)"\s*:';
+  -- Uma chave de gasto ou de calorias em qualquer lugar da resposta; desde o sql/026, também o carboidrato, a gordura e
+  -- a conta deles (DEC-182): sem calorias à vista, nem a chave sai.
+  com_calorias constant text := '"(gasto|calorias|repouso|carboidrato|gordura|macros)"\s*:';
 BEGIN
   INSERT INTO toada.pessoas (id, email, nome, data_nascimento, estado, rotina_trabalho)
   VALUES (ana, 'ana@exemplo.test', 'Ana', (hoje - interval '32 years')::date, 'ativa', 'sentado'),

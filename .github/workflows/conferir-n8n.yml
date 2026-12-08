@@ -1,12 +1,15 @@
 name: Conferir n8n e SQL
 
 # Em todo PR que mexe em n8n/, sql/ ou nos scripts de publicação: o padrão dos workflows e dos arquivos SQL
-# (scripts/conferir_n8n.mjs) e os casos da trava da IA (scripts/trava_ia.mjs --testar, DEC-172). A Action "Publicar no banco e no n8n" roda o mesmo antes de publicar.
+# (scripts/conferir_n8n.mjs), os casos da trava da IA (scripts/trava_ia.mjs --testar, DEC-172) e a base de alimentos
+# gerada (scripts/gerar_alimentos.mjs --conferir, DEC-182). A Action "Publicar no banco e no n8n" roda o mesmo antes de publicar.
 on:
   pull_request:
     paths:
       - 'n8n/**'
       - 'sql/**'
+      - 'dados/**'
+      - 'scripts/gerar_alimentos.mjs'
       - 'scripts/conferir_n8n.mjs'
       - 'scripts/trava_ia.mjs'
       - 'scripts/credenciais.json'
@@ -40,4 +43,5 @@ jobs:
           node-version: 22
       - run: node scripts/trava_ia.mjs --testar
       - run: node scripts/conferir_n8n.mjs
+      - run: node scripts/gerar_alimentos.mjs --conferir
       - run: node scripts/conferir_publicacao.mjs --testar

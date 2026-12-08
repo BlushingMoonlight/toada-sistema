@@ -173,10 +173,10 @@ Nome `NN - Área - Nome`, arquivo com o mesmo nome (ver o `CLAUDE.md`).
 | 22 | `22 - Personal - Aplicar proposta` | Webhook | Aplica ou recusa uma proposta; grava `historico_metas` com o `protocolo_usado` |
 | 23 | `23 - Personal - Hoje` | Webhook | Devolve o Início: plano do dia, metas, consumo, a mensagem do dia, o que espera a pessoa. De 14 a 17, sem calorias (DEC-063); na gestação fora do Modo profissional, sem meta de calorias (DEC-054). Saiu no PR 19c (`sql/025`, DEC-181), sem IA e sem esperar por ela: o estado, o que espera a pessoa (os alertas de segurança com o texto fixo da faixa, depois a conta pausada ou aguardando o responsável), as metas do 34 sem os limites e sem as chaves de gasto e de calorias de 14 a 17, na gestação e com transtorno alimentar, e se a Dani está aberta (`pode_ir_a_ia`); a proposta (PR 19b), a mensagem do dia (Q-226), a pergunta do dia (Q-227), o treino (entrega 2), o consumo e a água (PRs 21 e 22) vêm vazios até lá |
 | 24 | `24 - Personal - Base` | Chamado pelo 20, 22 e 50 (o 23, quando a mensagem do dia entrar, Q-226) | Busca nos `trechos_protocolo` dos protocolos aprovados (busca de texto do Postgres; pgvector opcional), pela faixa da pessoa e pelo Modo profissional, e devolve os trechos com o id e a versão do protocolo (DEC-053). Saiu no PR 19a (`sql/024`, DEC-180), com a busca de texto, sem pgvector |
-| 30 | `30 - Comida - Registrar` | Webhook | Grava uma refeição (busca, repetir, texto) e recalcula o dia |
-| 31 | `31 - Comida - Foto` | Webhook | Manda a foto à IA de visão, converte os itens pela base, devolve o que foi entendido |
-| 32 | `32 - Comida - Código de barras` | Webhook | Procura o produto na base própria e no Open Food Facts |
-| 33 | `33 - Comida - Água` | Webhook | Grava um registro de água |
+| 30 | `30 - Comida - Registrar` | Webhook | Grava uma refeição (busca, repetir, texto) e recalcula o dia. Saiu no PR 21a (`sql/026` e `sql/027`, DEC-182): a Comida do dia (C), a busca na base (TACO com as medidas do IBGE; os frequentes primeiro), os recentes para repetir, registrar, ver, mudar e apagar (com desfazer), e as preferências de V4 (restrições, escolhas, o que não gosta e o recipiente da água); o texto livre fica para a Dani (20), a foto para o 31 e o código para o 32. Sem consentimento de saúde, ou à espera do responsável, nada se lê nem se grava; de 14 a 17, na gestação e com transtorno alimentar, nenhuma caloria, carboidrato nem gordura sai; não guarda execução |
+| 31 | `31 - Comida - Foto` | Webhook | Manda a foto à IA de visão, converte os itens pela base, devolve o que foi entendido. Ainda não existe: entra quando a credencial da IA entrar; até lá, `foto_ligada()` é falsa e C2 abre na busca (DEC-182, Q-230) |
+| 32 | `32 - Comida - Código de barras` | Webhook | Procura o produto na base própria e no Open Food Facts. Entra no PR 21b; as colunas do código na `alimentos` e a `codigos_sem_produto` já saíram no `sql/026` (DEC-182). A busca por nome nunca vai ao Open Food Facts (Q-236) |
+| 33 | `33 - Comida - Água` | Webhook | Grava um registro de água. Saiu no PR 21a (`sql/026`, DEC-182): a água do dia com a meta (sem meta com doença renal, DEC-056), "+ água" com o recipiente da pessoa, mudar e apagar; não guarda execução |
 | 34 | `34 - Comida - Metas` | Chamado e webhook | Calcula gasto e metas do dia; recebe mudança de meta. **Muda:** pelos protocolos aprovados (as fórmulas de [motor.md](motor.md) sem protocolo), grava o `protocolo_usado`; gestação e lactação sem meta de calorias fora do Modo profissional (DEC-054); doença renal sem meta de proteína (DEC-056); devolve "Por que este número" (a conta, os dados, o protocolo e a última mudança, DEC-063). Saiu no PR 17 (`sql/021`, DEC-174): a conta do Começo, "Mudar meta" dentro dos limites fixos e o `historico_metas`; não guarda execução |
 | 35 | `35 - Comida - Ideias` | Chamado e webhook | Monta as ideias de refeição do dia por grupos e por horário, com trocas da mesma família, respeitando `restricoes`, `escolhas_alimentares` e `nao_gosta`; no Modo profissional, o plano de refeições com substituições e a proteína por refeição (DEC-052, DEC-063) |
 | 36 | `36 - Comida - Nutrientes` | Chamado e webhook | Os grupos da semana (`grupos_semana`) e o sódio pela lupa; no Modo profissional, os miligramas com faixa (`nutrientes_semana`); com exame, o lado a lado (DEC-064, DEC-065) |
@@ -217,8 +217,8 @@ restrito.
 | Corpo e saúde | `corpo` (altura, `sexo_calculo`), `pesagens`, `medidas` (as medidas da fita, com o lado, DEC-066), `bioimpedancias` (só os números confirmados; a foto não fica), `testes_fisicos` (DEC-063), `saude` (triagem, gestação, condições, remédios, `historico_ta`, suplementos com dose), `historico_peso`, `lesoes`, `alertas_seguranca`. O `007_corpo_saude_objetivos` (DEC-130) cria a `corpo`, a `pesagens` e a `saude` com o que o começo pergunta; o `022_seguranca` (DEC-175) cria a `medidas` (com o `lado_medida` na `corpo`), a `lesoes`, a `historico_peso` (tabela própria, só 18 ou mais) e a `alertas_seguranca`; a `bioimpedancias` e a `testes_fisicos` entram com as entregas delas (4 e 2) |
 | Exames | `exames` (data da coleta, laboratório, quem enviou; o arquivo não fica), `resultados_exame` (marcador, valor, unidade, faixa do laudo, confirmado, crítico) (DEC-065) |
 | Objetivos e metas | `objetivos`, `experiencias` (por modalidade, DEC-061), `metas_dia`, `historico_metas` (as duas com o `protocolo_usado`). O `007_corpo_saude_objetivos` (DEC-130) cria a `objetivos`, a `experiencias` e a `historico_perfil` (o histórico do que muda no perfil); o `021_metas` (DEC-174) cria a `metas_dia`, a `metas_escolhidas` e a `historico_metas` |
-| Comida | `refeicoes`, `itens_refeicao`, `alimentos` (TACO, Open Food Facts, próprios), `preferencias_comida` |
-| Água e sal | `registros_agua`, `clima_dia` |
+| Comida (`sql/026_comida_agua.sql` e `sql/027_alimentos.sql`, DEC-182) | `refeicoes` (com o `id_local` da fila sem internet), `itens_refeicao` (os números copiados na hora do registro, com a faixa de confiança), `alimentos` (TACO, Open Food Facts, próprios; o 027 traz os 597 da TACO), `medidas_caseiras` (as do IBGE), `codigos_sem_produto` (7 dias, para o 32), `preferencias_comida`; a `metas_dia` ganha o carboidrato e a gordura |
+| Água e sal | `registros_agua` (`sql/026`, DEC-182), `clima_dia` |
 | Treino | `planos` (com a `fase_treino` e o `protocolo_usado`), `planos_itens`, `sessoes_treino` (com a carga da sessão), `series`, `atividades` |
 | Sono | `registros_dia` (sono, disposição, dor) |
 | Relógios (DEC-082, DEC-086) | `conexoes_relogio` (fabricante, estado, datas, versão do consentimento, id da pessoa no fabricante), `tokens_relogio` (separada, cifrada, só os workflows 43, 45, 46 e 49 leem), `treinos_importados`, `amostras_treino`, `rotas_treino` (nunca vão à IA), `noites_relogio`, `recuperacao_relogio` (VFC, FC da noite, respiração, Nightly Recharge, "bateria do corpo"), `atividade_dia_relogio`, `saude_relogio` (SpO2, ECG com o traçado, temperatura, FC de 24 h, SleepWise, estresse), `padroes_risco_relogio`, `analises_sessao`, `relogio_eventos_vistos`. Tudo com `pessoa_id` e a `fonte`; apaga em cascata na exclusão da conta |
@@ -244,8 +244,11 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
 | `POST /hoje` | 23 | Ao abrir o Início (o token no cabeçalho, como os outros caminhos do app, DEC-174, DEC-181) |
 | `POST /conversa` | 20 | Cada mensagem |
 | `POST /proposta` | 22 | "Aplicar" ou "Agora não" |
-| `POST /refeicao`, `POST /refeicao/foto`, `GET /produto/:codigo` | 30, 31, 32 | Registrar comida |
-| `POST /agua` | 33 | "+ água" |
+| `POST /comida`, `POST /comida/buscar`, `POST /comida/recentes` | 30 | A Comida do dia (C), a busca e os recentes (C2) (DEC-182) |
+| `POST /refeicao`, `POST /refeicao/ver`, `POST /refeicao/mudar`, `POST /refeicao/apagar` | 30 | Registrar (C2), ver, mudar e apagar uma refeição (C6) |
+| `POST /comida/preferencias`, `POST /comida/preferencias/salvar` | 30 | As preferências da comida em V4 (restrições, escolhas, o que não gosta, o recipiente da água) |
+| `POST /refeicao/foto`, `GET /produto/:codigo` | 31, 32 | A foto (depois da credencial da IA) e o código de barras (PR 21b) |
+| `POST /agua`, `POST /agua/dia`, `POST /agua/mudar`, `POST /agua/apagar` | 33 | "+ água" e a água do dia (C7): mudar e apagar um registro (DEC-182) |
 | `POST /metas` | 34 | As metas de hoje e os limites de cada uma (C8 e o Hoje) |
 | `POST /metas/mudar` | 34 | Mudar uma meta ou voltar ao cálculo (DEC-174) |
 | `POST /metas/por-que` | 34 | "Por que este número" (PQ) de uma meta ou do gasto; os outros números entram com os workflows deles |
@@ -342,3 +345,23 @@ Todas respondidas:
 6. ~~Avisos de falha~~ → só na área do administrador (DEC-018).
 7. ~~Onde fica a base técnica~~ → em `conhecimento/`, publicada pelo 04; só o aprovado vale (DEC-051, DEC-053).
 8. ~~Relógios~~ → os workflows 43 e 45 a 49; a Polar na entrega 3 e a Zepp na 6 (DEC-084 a DEC-088).
+
+Em aberto, da comida e da água (DEC-182; também em [questoes-abertas.md](../questoes-abertas.md)):
+
+9. **Q-230 A foto fora do PR 21a.** O 31 não existe ainda; C2 abre em "Buscar alimento". **Sugestão:** o 31 num PR
+   próprio, depois do teste das 50 fotos, e a câmera volta a ser a ação principal de C2.
+10. **Q-231 O que a base não marca.** Alergênicos vazios; origem animal só onde é clara; suco e temperos fora das
+    frutas e verduras; a lupa também nas preparações da TACO. **Sugestão:** manter; o CRN escreve a regra dos
+    alergênicos antes do 35.
+11. **Q-232 As faixas do número aproximado.** Base 20%, código 10% (propostas), foto 40%. **Sugestão:** manter até o
+    teste das 50 fotos e a revisão do CRN.
+12. **Q-234 A fila sem internet.** Só o que já estava na tela, com o `id_local`. **Sugestão:** sim.
+13. **Q-235 A conta à espera do responsável.** A comida e a água não gravam nada. **Sugestão:** sim, como o resto da
+    saúde.
+14. **Q-236 A busca nunca vai ao Open Food Facts na hora.** **Sugestão:** sim; o Open Food Facts só no 32, com o
+    código.
+15. **Q-237 As medidas caseiras do IBGE.** Usadas com a citação em cada linha. **Sugestão:** sim; tarefa jurídica do
+    Jean.
+16. **Q-238 Os meus dados sem calorias.** De 14 a 17, na gestação e com transtorno alimentar, os itens saem sem as
+    calorias, o carboidrato e a gordura; o sódio em mg, para ninguém. **Sugestão:** não mostrar (proteção da DEC-063
+    acima da portabilidade; o dado continua no banco e sai se a pessoa deixar de estar na regra).

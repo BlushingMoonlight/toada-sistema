@@ -2,7 +2,7 @@
 
 A lista única de tudo o que o Toada faz (DEC-026), com a entrega de cada item. Escrita em 19/11/2026, a partir do
 esqueleto completo (DEC-010). Os relógios (seção 17) entraram em 20/11/2026 (DEC-080 a DEC-088). Atualizado em 20/11/2026 (frente profissional): itens novos e mudados com as DEC-051 a
-DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação dos itens 3, 4 e 15 que ganharam tela; e em 21/11/2026 (Fase 2, Treino), a dos itens 5, 6, 7 e 17 que ganharam tela; e em 21/11/2026 (Fase 2, Evolução), a dos itens 8, 16 e 17.11; (Fase 2, Você e responsável), a dos itens 10, 11, 12, 16.07 e 17.01 a 17.05; (Fase 2, Administrador), a dos itens 13, 15.04, 15.05 e 17.18; e em 21/11/2026 (fechamento da Fase 2), a coluna "Tela" e todos os itens desenhados na Fase 2; e em 01/12/2026, as ações rápidas do Hoje (itens 2.01 e 2.02, DEC-113). Sem visual (ver [LEIA-ME.md](LEIA-ME.md)).
+DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação dos itens 3, 4 e 15 que ganharam tela; e em 21/11/2026 (Fase 2, Treino), a dos itens 5, 6, 7 e 17 que ganharam tela; e em 21/11/2026 (Fase 2, Evolução), a dos itens 8, 16 e 17.11; (Fase 2, Você e responsável), a dos itens 10, 11, 12, 16.07 e 17.01 a 17.05; (Fase 2, Administrador), a dos itens 13, 15.04, 15.05 e 17.18; e em 21/11/2026 (fechamento da Fase 2), a coluna "Tela" e todos os itens desenhados na Fase 2; e em 01/12/2026, as ações rápidas do Hoje (itens 2.01 e 2.02, DEC-113); e em 08/12/2026, a Situação dos itens 3.01, 3.02, 3.06, 3.08, 3.10, 4.01 e 4.05 (o servidor da comida e da água, DEC-182). Sem visual (ver [LEIA-ME.md](LEIA-ME.md)).
 
 - **Quando muda:** todo PR que acrescenta, tira ou muda uma funcionalidade atualiza esta lista no mesmo PR (DEC-026).
   Um número que sai fica riscado e não é reaproveitado.
@@ -65,16 +65,16 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 
 | # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 3.01 | Comida do dia | As refeições, o total e as metas | C | C | pessoa, adolescente | 1 | desenhado na Fase 2 | — |
-| 3.02 | Refeição por foto | A IA reconhece os itens e as porções; a base calcula; "conferir e Salvar" | C2, C3; workflow 31 | C2, C3 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-016, DEC-027, DEC-029 |
+| 3.01 | Comida do dia | As refeições, o total e as metas; ver, mudar e apagar uma refeição (C6, com "Desfazer") | C, C6; workflow 30 | C, C6 | pessoa, adolescente | 1 | desenhado na Fase 2; o servidor saiu no PR 21a (`sql/026` e `sql/027`, workflow 30; DEC-182), a tela no PR 22 (DEC-183) | DEC-182, DEC-183 |
+| 3.02 | Refeição por foto | A IA reconhece os itens e as porções; a base calcula; "conferir e Salvar" | C2, C3; workflow 31 | C2, C3 | pessoa, adolescente | 1 | desenhado na Fase 2; o servidor (o 31) espera a credencial da IA: até lá, C2 abre na busca (DEC-182, Q-230) | DEC-016, DEC-027, DEC-029, DEC-182 |
 | 3.03 | "~650 kcal" e a faixa ao tocar | Calorias da foto como número aproximado | C3 | C3 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-019 |
 | 3.04 | Pergunta do óleo | Só quando a IA suspeita de fritura ou molho | C3 | C3 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-027 |
 | 3.05 | Foto apagada | A foto do prato é apagada depois da estimativa | workflow 31 | C2 (consentimento das fotos) | rotina | 1 | desenhado na Fase 2 | DEC-029 |
-| 3.06 | Código de barras | Lê o código no Safari e busca o produto | C2, C4; workflow 32 | C2, C4 | pessoa, adolescente | 1 | desenhado na Fase 2 | — |
+| 3.06 | Código de barras | Lê o código no Safari e busca o produto | C2, C4; workflow 32 | C2, C4 | pessoa, adolescente | 1 | desenhado na Fase 2; as colunas e a tabela saíram no `sql/026` (DEC-182), o 32 entra no PR 21b | DEC-182 |
 | 3.07 | Foto da tabela nutricional | Quando o código não está na base; entra na base própria | C4; workflow 32 | C4 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-030 |
-| 3.08 | Busca e repetir | Buscar na TACO e no Open Food Facts; repetir uma refeição recente | C2; workflow 30 | C2 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-030 |
+| 3.08 | Busca e repetir | Buscar na base (a TACO, com as medidas caseiras do IBGE, e os produtos que já entraram pelo código); repetir uma refeição recente; a busca nunca vai ao Open Food Facts na hora (Q-236) | C2; workflow 30 | C2 | pessoa, adolescente | 1 | desenhado na Fase 2; o servidor saiu no PR 21a (`sql/026` e `sql/027`, workflow 30; DEC-182), a tela no PR 22 (DEC-183) | DEC-030, DEC-182, DEC-183 |
 | 3.09 | Registrar falando | A voz vira texto e segue o caminho da conversa | C2; workflow 30 | C2 | pessoa, adolescente | 5 | desenhado na Fase 2 | DEC-010 |
-| 3.10 | Metas do dia | Calorias, proteína, carboidrato e gordura, com de onde vieram e o piso; pelos protocolos aprovados, com o protocolo de cada número | C8; workflow 34 | C8 | pessoa, adolescente | 1 | desenhado na Fase 2; o servidor saiu no PR 17 (`sql/021`, workflow 34; a conta do Começo, DEC-174), a tela no PR 18 | DEC-029, DEC-053, DEC-174 |
+| 3.10 | Metas do dia | Calorias, proteína, carboidrato e gordura, com de onde vieram e o piso; pelos protocolos aprovados, com o protocolo de cada número; o carboidrato e a gordura só para ver, com o "Por que este número" (DEC-182, Q-233) | C8; workflow 34 | C8 | pessoa, adolescente | 1 | desenhado na Fase 2; o servidor saiu no PR 17 (`sql/021`, workflow 34; a conta do Começo, DEC-174), a tela no PR 18; o carboidrato e a gordura no PR 21a (`sql/026`, DEC-182) | DEC-029, DEC-053, DEC-174, DEC-182 |
 | 3.11 | Gasto estimado visível | O gasto estimado, com a linha das semanas e o porquê de cada mudança | C8, PQ; workflow 34 | C8, PQ | pessoa | 1 | desenhado na Fase 2; o servidor saiu no PR 17 (`sql/021`, workflow 34; a conta do Começo, DEC-174), a tela no PR 18 | DEC-063, DEC-174 |
 | 3.12 | Ideias de refeição do dia | Por horário e por grupos, com trocas da mesma família, respeitando restrições, escolhas e o que não gosta; "Registrar o almoço" (o nome da próxima refeição, DEC-073) e "Registrar esta" com "Desfazer"; a proteína por refeição como comentário da Dani | C9; workflow 35 | C9 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-063 |
 | 3.13 | Grupos da semana | Dias com fonte de ferro, porções de frutas e verduras e os grupos do Guia Alimentar; de 14 a 17, só os grupos, e o responsável não vê | C10; workflow 36 | C10 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-064 |
@@ -83,11 +83,11 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 
 | # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 4.01 | "+ água" | Um toque registra o copo ou a garrafa de sempre | H, C7; workflow 33 | H, C7 | pessoa, adolescente | 1 | desenhado na Fase 2 | — |
+| 4.01 | "+ água" | Um toque registra o copo ou a garrafa de sempre; os registros do dia, para mudar ou apagar | H, C7; workflow 33 | H, C7 | pessoa, adolescente | 1 | desenhado na Fase 2; o servidor saiu no PR 21a (`sql/026`, workflow 33; DEC-182), a tela no PR 22 (DEC-183) | DEC-182, DEC-183 |
 | 4.02 | Meta de água do dia | Base, treino e calor, com o motivo e um teto | C7; workflow 34 | C7 | pessoa, adolescente | 1 | desenhado na Fase 2; o servidor saiu no PR 17 (`sql/021`, workflow 34; a conta do Começo, DEC-174), a tela no PR 18 | DEC-174 |
 | 4.03 | Clima do dia | O calor da cidade entra na meta de água | workflow 63 | T5 (calor) | rotina | 3 | desenhado na Fase 2 | — |
 | 4.04 | Sugestão de sal | Só com treino longo ou calor, saúde respondida e sem impedimento; nunca de 14 a 17 | T5, C7; motor.md | T5, C7 | pessoa | 3 | desenhado na Fase 2 | DEC-029 |
-| 4.05 | Sódio pela lupa | O sódio só pelos industrializados com a lupa, com o aviso de que o sal de casa não entra; de 14 a 17, só a lupa explicada; o número fica no Modo profissional (15.10) | C10; workflow 36 | C10 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-064 |
+| 4.05 | Sódio pela lupa | O sódio só pelos industrializados com a lupa, com o aviso de que o sal de casa não entra; de 14 a 17, só a lupa explicada; o número fica no Modo profissional (15.10) | C10; workflow 36 | C10 | pessoa, adolescente | 1 | desenhado na Fase 2; a lupa de cada alimento e o sal do dia em C7 saíram no PR 21a (`sql/026` e `sql/027`, DEC-182); C10, com o 36 | DEC-064, DEC-182 |
 
 ## 5. Musculação
 
