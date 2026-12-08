@@ -28,6 +28,8 @@ DECLARE
   ref2  uuid;
   it    bigint;
   ag    bigint;
+  q     timestamptz;
+  fuso  text := current_setting('timezone');
 BEGIN
   -- A base (sql/027): a TACO inteira, as medidas do IBGE, o vazio que nunca vira zero e a lupa.
   n := n + 1; ASSERT (SELECT count(*) FROM toada.alimentos WHERE fonte = 'taco') = 597, 'a TACO tem 597 alimentos (e o 027 de novo não duplica)';
@@ -148,6 +150,10 @@ BEGIN
          jsonb_build_object('alimento_id', frango, 'medida', 'filé', 'quantidade', 1))));
   n := n + 1; ASSERT (r -> 'refeicao' -> 'total' ->> 'kcal')::int = 329, 'mudar a quantidade: 329 kcal, veio ' || (r -> 'refeicao' -> 'total')::text;
   n := n + 1; ASSERT toada.mudar_refeicao(ana, jsonb_build_object('id', ref1, 'itens', '[]'::jsonb)) ->> 'motivo' = 'sem_itens', 'tirar tudo é "Apagar refeição"';
+  SELECT id INTO it FROM toada.itens_refeicao WHERE refeicao_id = ref1 AND ordem = 2;   -- o mudar grava os itens de novo
+  n := n + 1; ASSERT toada.mudar_refeicao(ana, jsonb_build_object('id', ref1, 'itens', jsonb_build_array(jsonb_build_object('item_id', it), jsonb_build_object('item_id', it))))
+                     ->> 'motivo' = 'item_repetido', 'o mesmo item_id duas vezes: recusa';
+  n := n + 1; ASSERT (SELECT count(*) FROM toada.itens_refeicao WHERE refeicao_id = ref1) = 3, 'a recusa não muda os itens';
   n := n + 1; ASSERT toada.ver_refeicao(lucas, ref1) ->> 'motivo' = 'refeicao_invalida', 'a refeição de outra pessoa não aparece';
   n := n + 1; ASSERT toada.mudar_refeicao(lucas, jsonb_build_object('id', ref1, 'tipo', 'jantar')) ->> 'motivo' = 'refeicao_invalida', 'nem muda';
   n := n + 1; ASSERT toada.ver_refeicao(ana, ref1) -> 'refeicao' ->> 'tipo' = 'almoco', 'ver a refeição';
@@ -176,6 +182,24 @@ BEGIN
   n := n + 1; ASSERT (r ->> 'ok')::boolean AND jsonb_array_length(r -> 'desfazer' -> 'itens') = 3, 'apagar devolve a cópia';
   x := toada.registrar_refeicao(ana, (r -> 'desfazer') || jsonb_build_object('id_local', 'ana-ref-0005'));
   n := n + 1; ASSERT (x -> 'refeicao' -> 'total' ->> 'kcal')::int = 329, 'desfazer grava de novo, veio ' || x::text;
+  n := n + 1; ASSERT r -> 'desfazer' -> 'descartados' = '[]'::jsonb, 'nada descartado quando os alimentos estão na base';
+  -- O alimento que saiu da base (alimento_id vazio): o "Desfazer" diz qual item ficou de fora, pelo nome.
+  UPDATE toada.itens_refeicao SET alimento_id = NULL WHERE refeicao_id = (x -> 'refeicao' ->> 'id')::uuid AND ordem = 3;
+  r := toada.apagar_refeicao(ana, (x -> 'refeicao' ->> 'id')::uuid);
+  n := n + 1; ASSERT jsonb_array_length(r -> 'desfazer' -> 'itens') = 2 AND jsonb_array_length(r -> 'desfazer' -> 'descartados') = 1
+                     AND r -> 'desfazer' -> 'descartados' -> 0 ->> 'nome' LIKE 'Frango%', 'desfazer: o item sem alimento vem em descartados, veio ' || (r -> 'desfazer')::text;
+  x := toada.registrar_refeicao(ana, (r -> 'desfazer') - 'descartados' || jsonb_build_object('id_local', 'ana-ref-0006'));
+  n := n + 1; ASSERT (x ->> 'ok')::boolean AND jsonb_array_length(x -> 'refeicao' -> 'itens') = 2, 'desfazer grava os outros itens';
+  PERFORM toada.apagar_refeicao(ana, (x -> 'refeicao' ->> 'id')::uuid);
+  PERFORM toada.registrar_refeicao(ana, jsonb_build_object('id_local', 'ana-ref-0007', 'repetir_de', ref1));
+
+  -- A hora sem fuso é a de Brasília, qualquer que seja o fuso da sessão.
+  PERFORM set_config('timezone', 'UTC', true);
+  q := toada.quando_valido(to_char((now() AT TIME ZONE 'America/Sao_Paulo') - interval '1 hour', 'YYYY-MM-DD"T"HH24:MI:SS'));
+  n := n + 1; ASSERT abs(extract(epoch FROM (now() - interval '1 hour') - q)) < 2, 'sem fuso: a hora de Brasília, veio ' || coalesce(q::text, 'vazio');
+  q := toada.quando_valido(to_char(now() AT TIME ZONE 'UTC' - interval '1 hour', 'YYYY-MM-DD"T"HH24:MI:SS') || 'Z');
+  n := n + 1; ASSERT abs(extract(epoch FROM (now() - interval '1 hour') - q)) < 2, 'com fuso: vale o fuso do texto';
+  PERFORM set_config('timezone', fuso, true);
 
   -- 14 a 17 (Lucas) e transtorno alimentar (Bia): nenhuma caloria, carboidrato nem gordura; a proteína aparece.
   r := toada.registrar_refeicao(lucas, jsonb_build_object('id_local', 'lucas-ref-02', 'itens', jsonb_build_array(
@@ -188,6 +212,32 @@ BEGIN
   n := n + 1; ASSERT (SELECT carboidrato IS NULL AND gordura IS NULL FROM toada.metas_dia WHERE pessoa_id = lucas), '14 a 17: o carboidrato e a gordura nem são calculados';
   n := n + 1; ASSERT position('kcal' in toada.buscar_alimentos(lucas, 'arroz')::text) = 0, '14 a 17: a busca sem calorias';
   n := n + 1; ASSERT toada.por_que(lucas, 'carboidrato') ->> 'motivo' = 'sem_calorias_a_vista', '14 a 17: PQ recusa o carboidrato';
+  -- O leite integral (a TACO marca * na energia e nos macros): de 14 a 17, nem o "incompleto" diz que as calorias existem.
+  r := toada.registrar_refeicao(lucas, jsonb_build_object('id_local', 'lucas-ref-03', 'tipo', 'cafe', 'itens', jsonb_build_array(
+         jsonb_build_object('alimento_id', leite, 'medida', 'copo americano', 'quantidade', 1))));
+  n := n + 1; ASSERT (r -> 'refeicao' -> 'total' -> 'incompleto' ->> 'proteina')::boolean
+                     AND NOT (r -> 'refeicao' -> 'total' -> 'incompleto' ?| ARRAY['kcal', 'carboidrato', 'gordura']),
+                     '14 a 17: o incompleto da /refeicao sem kcal, carboidrato e gordura, veio ' || (r -> 'refeicao' -> 'total')::text;
+  x := toada.ver_refeicao(lucas, (r -> 'refeicao' ->> 'id')::uuid);
+  n := n + 1; ASSERT NOT (x -> 'refeicao' -> 'total' -> 'incompleto' ?| ARRAY['kcal', 'carboidrato', 'gordura']), '14 a 17: nem na /refeicao/ver';
+  x := toada.comida_do_dia(lucas);
+  n := n + 1; ASSERT (x -> 'total' -> 'incompleto' ? 'proteina') AND NOT (x -> 'total' -> 'incompleto' ?| ARRAY['kcal', 'carboidrato', 'gordura'])
+                     AND position('"kcal"' in x::text) = 0, '14 a 17: nem na /comida, veio ' || (x -> 'total')::text;
+  -- O /metas de 14 a 17 e com transtorno alimentar: o carboidrato e a gordura nem como chave; a conta sem macros.
+  x := toada.metas_do_dia(lucas);
+  n := n + 1; ASSERT (x ->> 'ok')::boolean AND NOT (x -> 'metas' ?| ARRAY['carboidrato', 'gordura']), '14 a 17: /metas sem as chaves, veio ' || (x -> 'metas')::text;
+  n := n + 1; ASSERT NOT (SELECT conta ? 'macros' FROM toada.metas_dia WHERE pessoa_id = lucas AND dia = hoje), '14 a 17: a conta sem macros';
+  x := toada.metas_do_dia(bia);
+  n := n + 1; ASSERT NOT (x -> 'metas' ?| ARRAY['carboidrato', 'gordura']), 'transtorno alimentar: /metas sem as chaves';
+  n := n + 1; ASSERT (toada.metas_do_dia(ana) -> 'metas' ?& ARRAY['carboidrato', 'gordura']), 'a Ana vê as duas';
+  -- Os meus dados de 14 a 17: os itens sem kcal, carboidrato, gordura e sódio em mg; a proteína fica (Q-238).
+  x := toada.meus_dados(lucas);
+  n := n + 1; ASSERT NOT (x -> 'comida' -> 'refeicoes' -> 0 -> 'itens' -> 0 ?| ARRAY['kcal', 'carboidrato', 'gordura', 'sodio'])
+                     AND (x -> 'comida' -> 'refeicoes' -> 0 -> 'itens' -> 0 ? 'proteina'), '14 a 17: meus dados sem calorias nos itens, veio ' || (x -> 'comida' -> 'refeicoes' -> 0 -> 'itens' -> 0)::text;
+  n := n + 1; ASSERT NOT (x -> 'metas' -> 'dias' -> 0 ?| ARRAY['carboidrato', 'gordura']), '14 a 17: meus dados sem o carboidrato e a gordura nas metas';
+  x := toada.meus_dados(ana);
+  n := n + 1; ASSERT (x -> 'comida' -> 'refeicoes' -> 0 -> 'itens' -> 0 ? 'kcal') AND NOT (x -> 'comida' -> 'refeicoes' -> 0 -> 'itens' -> 0 ? 'sodio'),
+                     'meus dados da Ana: com as calorias, nunca o sódio em mg';
   r := toada.comida_do_dia(bia);
   n := n + 1; ASSERT (r ->> 'sem_calorias_a_vista')::boolean AND NOT (r -> 'metas' ? 'calorias'), 'transtorno alimentar: sem calorias à vista';
   n := n + 1; ASSERT position('kcal' in toada.refeicoes_recentes(bia)::text) = 0, 'transtorno alimentar: os recentes sem calorias';
@@ -240,6 +290,18 @@ BEGIN
   -- A conta excluída leva a comida em cascata.
   DELETE FROM toada.pessoas WHERE id = lucas;
   n := n + 1; ASSERT NOT EXISTS (SELECT 1 FROM toada.refeicoes WHERE pessoa_id = lucas), 'a conta sai com a comida';
+
+  -- O teto do dia: 50 refeições e 100 registros de água (Rui).
+  INSERT INTO toada.refeicoes (pessoa_id, id_local, dia, comida_em, tipo, origem)
+  SELECT rui, 'rui-teto-' || lpad(g::text, 3, '0'), hoje, now() - interval '1 minute', 'outra', 'busca' FROM generate_series(1, 50) g;
+  n := n + 1; ASSERT toada.registrar_refeicao(rui, jsonb_build_object('id_local', 'rui-ref-0051', 'itens', jsonb_build_array(
+                       jsonb_build_object('alimento_id', arroz, 'medida', 'g', 'quantidade', 100)))) ->> 'motivo' = 'limite_dia', 'a 51ª refeição do dia: limite_dia';
+  n := n + 1; ASSERT (toada.registrar_refeicao(rui, jsonb_build_object('id_local', 'rui-teto-001', 'itens', jsonb_build_array(
+                       jsonb_build_object('alimento_id', arroz, 'medida', 'g', 'quantidade', 100)))) ->> 'repetido')::boolean, 'o id_local já gravado passa (a fila não trava)';
+  INSERT INTO toada.registros_agua (pessoa_id, id_local, dia, bebido_em, ml)
+  SELECT rui, 'rui-agua-t' || lpad(g::text, 3, '0'), hoje, now() - interval '1 minute', 100 FROM generate_series(1, 99) g;
+  n := n + 1; ASSERT toada.registrar_agua(rui, '{"id_local": "rui-agua-101"}') ->> 'motivo' = 'limite_dia', 'o 101º registro de água do dia: limite_dia';
+  n := n + 1; ASSERT (toada.registrar_agua(rui, '{"id_local": "rui-agua-001", "ml": 200}') ->> 'motivo') IS NULL, 'o mesmo id_local passa';
 
   -- A limpeza: o código sem produto sai 7 dias depois da última leitura.
   INSERT INTO toada.codigos_sem_produto (codigo_barras, primeiro_em, ultimo_em) VALUES ('7890000000001', now() - interval '20 days', now() - interval '8 days'),

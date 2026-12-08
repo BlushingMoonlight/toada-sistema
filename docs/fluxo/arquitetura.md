@@ -362,3 +362,6 @@ Em aberto, da comida e da água (DEC-182; também em [questoes-abertas.md](../qu
     código.
 15. **Q-237 As medidas caseiras do IBGE.** Usadas com a citação em cada linha. **Sugestão:** sim; tarefa jurídica do
     Jean.
+16. **Q-238 Os meus dados sem calorias.** De 14 a 17, na gestação e com transtorno alimentar, os itens saem sem as
+    calorias, o carboidrato e a gordura; o sódio em mg, para ninguém. **Sugestão:** não mostrar (proteção da DEC-063
+    acima da portabilidade; o dado continua no banco e sai se a pessoa deixar de estar na regra).

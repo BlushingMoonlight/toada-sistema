@@ -13,7 +13,7 @@ Próximo número livre: **DEC-183**.
 DEC-054, a DEC-056 e a DEC-064, sem mudar o fluxo. Sem IA. O código de barras (o 32) é o PR 21b; as telas, o PR 22.
 
 - **A base de alimentos:** os 597 alimentos da TACO (4ª ed., NEPA/UNICAMP, 2011), por 100 g (por 100 ml nos
-  líquidos), e 180 medidas caseiras de 88 deles, da Tabela de Medidas Referidas do IBGE (POF 2008-2009), citadas em
+  líquidos), e 178 medidas caseiras de 87 deles, da Tabela de Medidas Referidas do IBGE (POF 2008-2009), citadas em
   cada linha. O que a TACO não tem ("NA", "Tr", "*" e a célula em branco) fica vazio, nunca zero, e o total que usa um
   vazio sai marcado como incompleto. A família das trocas e as marcas dos grupos da semana (ferro, cálcio, leguminosa,
   fruta ou verdura, tempero, origem animal) saem só das regras escritas em `conhecimento/`; o resto fica vazio. A lupa
@@ -25,11 +25,14 @@ DEC-054, a DEC-056 e a DEC-064, sem mudar o fluxo. Sem IA. O código de barras (
   frequentes. A refeição é sugerida pela hora de Brasília (café das 4h às 10h, almoço até as 15h, lanche até as 18h,
   jantar até as 23h, senão outra). A hora do registro vai de 30 dias para trás a 10 minutos para a frente. O `id_local`
   do aparelho faz o mesmo registro nunca entrar duas vezes, para a fila sem internet, que guarda só o que já estava na
-  tela (Q-234).
+  tela (Q-234). A hora sem fuso é a de Brasília. O teto do dia é de 50 refeições e 100 registros de água (passou,
+  `limite_dia`); o `id_local` já gravado passa sempre.
 - **Os números:** copiados do alimento na hora do registro, para mudar a base não mudar o que já foi comido. O total
   é aproximado, com a faixa pela confiança: código 10%, base 20%, foto 40% para cada lado (Q-232).
 - **Ver, mudar e apagar (C6):** "Salvar" troca a refeição, a hora e os itens; a lista vazia é recusada (tirar tudo é
-  "Apagar refeição"). Apagar devolve a cópia para o "Desfazer". A água tem o mesmo: mudar e apagar um registro (C7).
+  "Apagar refeição"), e o mesmo item duas vezes também. Apagar devolve a cópia para o "Desfazer", com os itens cujo
+  alimento saiu da base à parte, pelo nome (`descartados`), para a tela dizer o que não volta. A água tem o mesmo:
+  mudar e apagar um registro (C7).
 - **A água (C7):** "+ água" grava o recipiente da pessoa (250 ml até ela escolher em V4); a meta é a do 34 (só a
   base, por enquanto); com doença renal, sem meta (DEC-056). O sal do dia vem pela lupa, pelo nome do alimento e
   quantas vezes, com o aviso de que o sal de casa não entra; nunca em miligramas fora do Modo profissional (DEC-064).
@@ -37,20 +40,21 @@ DEC-054, a DEC-056 e a DEC-064, sem mudar o fluxo. Sem IA. O código de barras (
   `historico_perfil` na parte nova `comida`.
 - **O carboidrato e a gordura (C8):** a gordura é 25% das calorias, nunca abaixo de 0,5 g/kg (o piso de
   `conhecimento/nutricao/necessidades.md`, seção 6, que é opinião sem fonte confirmada, Q-233); o carboidrato é o
-  resto. Só para ver, com o "Por que este número", sem "Mudar meta". Sem meta de calorias, nenhum dos dois; sem meta de
-  proteína (doença renal), sem carboidrato.
+  resto. Só para ver, com o "Por que este número", sem "Mudar meta". Sem calorias à vista, nenhum dos dois, nem a
+  chave (no `/metas`, no `/hoje` e na conta gravada); sem meta de proteína (doença renal), sem carboidrato.
 - **As proteções:** sem o consentimento de saúde, ou com a conta à espera do responsável, nada se lê nem se grava
   (Q-235). De 14 a 17, na gestação e com transtorno alimentar, nenhuma caloria, carboidrato nem gordura sai do 30, só a
-  proteína e as refeições. Nenhuma execução fica guardada.
+  proteína e as refeições: nem a marca de "incompleto" diz que esses números existem. Nenhuma execução fica guardada.
 - **A foto fica para depois (Q-230):** o 31 não entra neste PR; a `foto_ligada()` é sempre falsa, o 30 devolve
   `pode_foto: false` e C2 abre em "Buscar alimento". Para o 32, o `sql/026` já cria as colunas do código e a
   `codigos_sem_produto` (apagada pela limpeza diária depois de 7 dias).
-- **Os meus dados e o apagar** levam a comida, a água e as preferências; a comida é a parte nova do `apagar_perfil`
-  (workflow 11).
+- **Os meus dados e o apagar** levam a comida, a água e as preferências. Sem calorias à vista, os itens e as metas saem
+  sem as calorias, o carboidrato e a gordura, e o sódio em mg nunca sai (Q-238); o dado fica no banco. A comida é a parte nova do
+  `apagar_perfil` (workflow 11).
 - **Recriadas, a partir da última versão de cada uma:** `metas_do_dia` (do `sql/021`), `por_que` (do `sql/022`),
   `meus_dados` e `apagar_perfil` (do `sql/024`) e `limpeza_diaria` (do `sql/014`). A conta das metas (`calcular_metas`)
   não mudou, e o `motor.js` do app também não.
-- **Ficam em aberto:** as Q-230 a Q-237.
+- **Ficam em aberto:** as Q-230 a Q-238.
 ## DEC-181 — O Hoje no servidor, sem IA (workflow 23)
 
 07/12/2026. Saiu no PR 19c (`sql/025_personal_hoje.sql`, o workflow 23, o teste `testes/sql/personal_hoje.sql`). Aplica

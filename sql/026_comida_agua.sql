@@ -344,10 +344,17 @@ RETURNS jsonb
 LANGUAGE sql IMMUTABLE
 SET search_path = toada, public
 AS $fn$
-  SELECT CASE WHEN p_sem_calorias THEN p_numeros - 'kcal' - 'carboidrato' - 'gordura' - 'faixa' - 'sodio' - 'fibra'
-              ELSE p_numeros - 'sodio' - 'fibra' END;
+  -- Sem calorias à vista, também a marca de "incompleto" das calorias, do carboidrato e da gordura: nem a chave diz que
+  -- o número existe (DEC-063). Sem nada dentro, o "incompleto" sai.
+  SELECT CASE WHEN p_sem_calorias THEN
+           (p_numeros - 'kcal' - 'carboidrato' - 'gordura' - 'faixa' - 'sodio' - 'fibra' - 'incompleto')
+           || CASE WHEN jsonb_typeof(p_numeros -> 'incompleto') = 'object'
+                    AND (p_numeros -> 'incompleto') - 'kcal' - 'carboidrato' - 'gordura' - 'sodio' <> '{}'::jsonb
+                   THEN jsonb_build_object('incompleto', (p_numeros -> 'incompleto') - 'kcal' - 'carboidrato' - 'gordura' - 'sodio')
+                   ELSE '{}'::jsonb END
+         ELSE p_numeros - 'sodio' - 'fibra' END;
 $fn$;
-COMMENT ON FUNCTION toada.numeros_visiveis(jsonb, boolean) IS 'Tira dos números o que a pessoa não vê: sem calorias à vista, as calorias, o carboidrato, a gordura e a faixa; o sódio em mg e a fibra nunca (o Modo profissional fica para a entrega 4).';
+COMMENT ON FUNCTION toada.numeros_visiveis(jsonb, boolean) IS 'Tira dos números o que a pessoa não vê: sem calorias à vista, as calorias, o carboidrato, a gordura e a faixa, também dentro do "incompleto"; o sódio em mg e a fibra nunca (o Modo profissional fica para a entrega 4).';
 
 -- A refeição como a pessoa vê (C6 e as listas): os itens, as medidas de cada um e o total com a faixa.
 CREATE OR REPLACE FUNCTION toada.refeicao_vista(p_refeicao uuid, p_sem_calorias boolean)
@@ -434,11 +441,13 @@ AS $fn$
 $fn$;
 COMMENT ON FUNCTION toada.gravar_itens(uuid, uuid, jsonb) IS 'Grava os itens já calculados (toada.itens_do_pedido) de uma refeição.';
 
--- Quando: um texto de data e hora do aparelho; vazio é agora. Até 30 dias para trás e 10 minutos para a frente.
+-- Quando: um texto de data e hora do aparelho; vazio é agora. Até 30 dias para trás e 10 minutos para a frente. O
+-- texto sem fuso é a hora de Brasília (o SET timezone vale só dentro da função); com fuso, vale o fuso dele.
 CREATE OR REPLACE FUNCTION toada.quando_valido(p_texto text)
 RETURNS timestamptz
 LANGUAGE plpgsql STABLE
 SET search_path = toada, public
+SET timezone = 'America/Sao_Paulo'
 AS $fn$
 DECLARE v timestamptz;
 BEGIN
@@ -449,7 +458,7 @@ BEGIN
 EXCEPTION WHEN OTHERS THEN RETURN NULL;
 END
 $fn$;
-COMMENT ON FUNCTION toada.quando_valido(text) IS 'A hora do registro: vazia é agora; fora de 30 dias para trás a 10 minutos para a frente, ou que não é data, devolve vazio (o pedido é recusado).';
+COMMENT ON FUNCTION toada.quando_valido(text) IS 'A hora do registro: vazia é agora; sem fuso, a hora de Brasília; fora de 30 dias para trás a 10 minutos para a frente, ou que não é data, devolve vazio (o pedido é recusado).';
 
 -- O dia pedido: vazio é hoje; nunca o futuro, nem mais de 400 dias para trás.
 CREATE OR REPLACE FUNCTION toada.dia_valido(p_texto text)
@@ -610,6 +619,10 @@ BEGIN
     v_itens := v_itens -> 'itens';
   END IF;
 
+  -- O teto do dia: 50 refeições (um aparelho preso num laço não enche o banco).
+  IF (SELECT count(*) FROM toada.refeicoes WHERE pessoa_id = p_pessoa AND dia = (v_em AT TIME ZONE 'America/Sao_Paulo')::date) >= 50 THEN
+    RETURN jsonb_build_object('ok', false, 'motivo', 'limite_dia');
+  END IF;
   INSERT INTO toada.refeicoes (pessoa_id, id_local, dia, comida_em, tipo, origem)
   VALUES (p_pessoa, v_loc, (v_em AT TIME ZONE 'America/Sao_Paulo')::date, v_em, v_tipo, v_orig)
   RETURNING id INTO v_id;
@@ -617,7 +630,7 @@ BEGIN
   RETURN jsonb_build_object('ok', true, 'repetido', false, 'refeicao', toada.refeicao_vista(v_id, v_sem));
 END
 $fn$;
-COMMENT ON FUNCTION toada.registrar_refeicao(uuid, jsonb) IS 'Workflow 30 (POST /refeicao, C2): grava uma refeição pela busca (ou pelo código, no PR 21b) ou repetindo uma recente. A foto, o texto e a voz não entram até o workflow 31 (DEC-182). O mesmo id_local não duplica. Recusa sem o consentimento de saúde e com a conta à espera do responsável (sem_conta).';
+COMMENT ON FUNCTION toada.registrar_refeicao(uuid, jsonb) IS 'Workflow 30 (POST /refeicao, C2): grava uma refeição pela busca (ou pelo código, no PR 21b) ou repetindo uma recente. A foto, o texto e a voz não entram até o workflow 31 (DEC-182). O mesmo id_local não duplica. Até 50 refeições por dia (limite_dia). Recusa sem o consentimento de saúde e com a conta à espera do responsável (sem_conta).';
 
 CREATE OR REPLACE FUNCTION toada.ver_refeicao(p_pessoa uuid, p_refeicao uuid)
 RETURNS jsonb
@@ -654,6 +667,7 @@ DECLARE
   v_c     jsonb;
   v_q     numeric;
   v_ant   jsonb;
+  v_vistos bigint[] := '{}';
   k       integer := 0;
 BEGIN
   IF v_m IS NOT NULL THEN RETURN jsonb_build_object('ok', false, 'motivo', v_m); END IF;
@@ -665,6 +679,11 @@ BEGIN
   IF v_em IS NULL THEN RETURN jsonb_build_object('ok', false, 'motivo', 'hora_invalida'); END IF;
   v_tipo := coalesce(nullif(p_dados ->> 'tipo', ''), v_r.tipo);
   IF v_tipo NOT IN ('cafe', 'almoco', 'lanche', 'jantar', 'outra') THEN RETURN jsonb_build_object('ok', false, 'motivo', 'tipo_invalido'); END IF;
+  -- Mudar para outro dia respeita o teto de 50 refeições daquele dia.
+  IF (v_em AT TIME ZONE 'America/Sao_Paulo')::date <> v_r.dia
+     AND (SELECT count(*) FROM toada.refeicoes WHERE pessoa_id = p_pessoa AND dia = (v_em AT TIME ZONE 'America/Sao_Paulo')::date) >= 50 THEN
+    RETURN jsonb_build_object('ok', false, 'motivo', 'limite_dia');
+  END IF;
 
   IF p_dados ? 'itens' THEN
     IF jsonb_typeof(p_dados -> 'itens') IS DISTINCT FROM 'array' OR jsonb_array_length(p_dados -> 'itens') = 0 THEN
@@ -679,6 +698,11 @@ BEGIN
         v_c := toada.item_calculado((v_i ->> 'alimento_id')::numeric::bigint, v_i ->> 'medida', v_q);
         IF NOT (v_c ->> 'ok')::boolean THEN RETURN v_c || jsonb_build_object('item', k); END IF;
       ELSIF jsonb_typeof(v_i -> 'item_id') = 'number' THEN
+        -- O mesmo item duas vezes duplicaria o que foi comido: recusado.
+        IF (v_i ->> 'item_id')::numeric::bigint = ANY (v_vistos) THEN
+          RETURN jsonb_build_object('ok', false, 'motivo', 'item_repetido', 'item', k);
+        END IF;
+        v_vistos := v_vistos || (v_i ->> 'item_id')::numeric::bigint;
         SELECT to_jsonb(i) - 'id' - 'refeicao_id' - 'pessoa_id' INTO v_ant FROM toada.itens_refeicao i
          WHERE i.id = (v_i ->> 'item_id')::numeric::bigint AND i.refeicao_id = v_id;
         IF v_ant IS NULL THEN RETURN jsonb_build_object('ok', false, 'motivo', 'item_invalido', 'item', k); END IF;
@@ -699,7 +723,7 @@ EXCEPTION WHEN numeric_value_out_of_range OR invalid_text_representation THEN
   RETURN jsonb_build_object('ok', false, 'motivo', 'pedido_invalido');
 END
 $fn$;
-COMMENT ON FUNCTION toada.mudar_refeicao(uuid, jsonb) IS 'Workflow 30 (POST /refeicao/mudar, C6 "Salvar"): muda a refeição, a hora e a lista de itens (mudar a quantidade, trocar, tirar, acrescentar). A lista vazia é recusada: tirar tudo é "Apagar refeição".';
+COMMENT ON FUNCTION toada.mudar_refeicao(uuid, jsonb) IS 'Workflow 30 (POST /refeicao/mudar, C6 "Salvar"): muda a refeição, a hora e a lista de itens (mudar a quantidade, trocar, tirar, acrescentar). A lista vazia é recusada: tirar tudo é "Apagar refeição". O mesmo item_id duas vezes é recusado (item_repetido); outro dia respeita o teto de 50.';
 
 -- Apaga e devolve a cópia para o "Desfazer" (o app manda de volta a /refeicao, com um id_local novo).
 CREATE OR REPLACE FUNCTION toada.apagar_refeicao(p_pessoa uuid, p_refeicao uuid)
@@ -717,13 +741,16 @@ BEGIN
   IF NOT FOUND THEN RETURN jsonb_build_object('ok', false, 'motivo', 'refeicao_invalida'); END IF;
   SELECT jsonb_build_object('tipo', v_r.tipo, 'comida_em', v_r.comida_em, 'origem', CASE WHEN v_r.origem = 'codigo' THEN 'codigo' ELSE 'busca' END,
            'itens', coalesce(jsonb_agg(jsonb_build_object('alimento_id', i.alimento_id, 'medida', i.medida, 'quantidade', i.quantidade) ORDER BY i.ordem)
-                               FILTER (WHERE i.alimento_id IS NOT NULL), '[]'::jsonb))
+                               FILTER (WHERE i.alimento_id IS NOT NULL), '[]'::jsonb),
+           -- O item cujo alimento saiu da base não volta pelo "Desfazer": vai pelo nome, para a tela dizer qual ficou de fora.
+           'descartados', coalesce(jsonb_agg(jsonb_build_object('nome', i.nome, 'quantidade', i.quantidade, 'medida', i.medida) ORDER BY i.ordem)
+                               FILTER (WHERE i.alimento_id IS NULL), '[]'::jsonb))
     INTO v_cop FROM toada.itens_refeicao i WHERE i.refeicao_id = p_refeicao;
   DELETE FROM toada.refeicoes WHERE id = p_refeicao;
   RETURN jsonb_build_object('ok', true, 'desfazer', v_cop);
 END
 $fn$;
-COMMENT ON FUNCTION toada.apagar_refeicao(uuid, uuid) IS 'Workflow 30 (POST /refeicao/apagar, C6 "Apagar refeição"): apaga a refeição e os itens, e devolve a cópia para o "Desfazer" (registrada de novo pela /refeicao).';
+COMMENT ON FUNCTION toada.apagar_refeicao(uuid, uuid) IS 'Workflow 30 (POST /refeicao/apagar, C6 "Apagar refeição"): apaga a refeição e os itens, e devolve a cópia para o "Desfazer" (registrada de novo pela /refeicao), com os itens cujo alimento saiu da base em "descartados", pelo nome.';
 
 -- ---------------------------------------------------------------------------------------------------------------
 -- 6. A Comida do dia (C)
@@ -874,13 +901,19 @@ BEGIN
   IF v_ml IS NULL OR v_ml < 10 OR v_ml > 2000 THEN RETURN jsonb_build_object('ok', false, 'motivo', 'quantidade_invalida'); END IF;
   v_em := toada.quando_valido(p_dados ->> 'bebido_em');
   IF v_em IS NULL THEN RETURN jsonb_build_object('ok', false, 'motivo', 'hora_invalida'); END IF;
+  -- Uma de cada vez por pessoa, para o teto do dia (100 registros) valer; o mesmo id_local passa (não grava de novo).
+  PERFORM 1 FROM toada.pessoas WHERE id = p_pessoa FOR NO KEY UPDATE;
+  IF NOT EXISTS (SELECT 1 FROM toada.registros_agua WHERE pessoa_id = p_pessoa AND id_local = v_loc)
+     AND (SELECT count(*) FROM toada.registros_agua WHERE pessoa_id = p_pessoa AND dia = (v_em AT TIME ZONE 'America/Sao_Paulo')::date) >= 100 THEN
+    RETURN jsonb_build_object('ok', false, 'motivo', 'limite_dia');
+  END IF;
   INSERT INTO toada.registros_agua (pessoa_id, id_local, dia, bebido_em, ml)
   VALUES (p_pessoa, v_loc, (v_em AT TIME ZONE 'America/Sao_Paulo')::date, v_em, round(v_ml))
   ON CONFLICT (pessoa_id, id_local) DO NOTHING;
   RETURN toada.agua_do_dia(p_pessoa, ((v_em AT TIME ZONE 'America/Sao_Paulo')::date)::text);
 END
 $fn$;
-COMMENT ON FUNCTION toada.registrar_agua(uuid, jsonb) IS 'Workflow 33 (POST /agua, C7 "+ água"): registra a água (o recipiente da pessoa, ou outra quantidade de 10 a 2000 ml) e devolve o dia. O mesmo id_local não duplica.';
+COMMENT ON FUNCTION toada.registrar_agua(uuid, jsonb) IS 'Workflow 33 (POST /agua, C7 "+ água"): registra a água (o recipiente da pessoa, ou outra quantidade de 10 a 2000 ml) e devolve o dia. O mesmo id_local não duplica. Até 100 registros por dia (limite_dia).';
 
 CREATE OR REPLACE FUNCTION toada.mudar_agua(p_pessoa uuid, p_dados jsonb)
 RETURNS jsonb
@@ -1052,6 +1085,7 @@ DECLARE
   v_novo  numeric;
   v_velho numeric;
   v_mac   jsonb;
+  v_sem   boolean;
 BEGIN
   IF NOT EXISTS (SELECT 1 FROM toada.pessoas WHERE id = p_pessoa AND estado = 'ativa') THEN
     RETURN jsonb_build_object('ok', false, 'motivo', 'sem_conta');
@@ -1079,11 +1113,18 @@ BEGIN
     v_calc := jsonb_set(v_calc, ARRAY[v_e.meta], to_jsonb(v_val));
   END LOOP;
   -- O carboidrato e a gordura, da meta final de calorias e de proteína (sql/026).
-  v_mac := toada.macros_do_dia((v_calc ->> 'calorias')::numeric, (v_calc ->> 'proteina')::numeric, (v_calc -> 'conta' ->> 'peso_kg')::numeric);
-  v_calc := v_calc || jsonb_build_object('carboidrato', v_mac -> 'carboidrato', 'gordura', v_mac -> 'gordura');
-  v_calc := jsonb_set(v_calc, '{conta}', (v_calc -> 'conta') || jsonb_build_object('escolhidas', v_esc, 'limitadas', v_cort,
-              'macros', CASE WHEN v_mac ->> 'gordura' IS NOT NULL THEN jsonb_build_object('gordura_pct_calorias', 25, 'gordura_min_g_kg', 0.5,
-                                                                                         'gordura_regra', v_mac -> 'gordura_regra') END));
+  -- Sem calorias à vista (14 a 17, gestação, transtorno alimentar), as duas não existem para a pessoa: nem a chave sai
+  -- (DEC-063, como o gasto e as calorias no /hoje do sql/025).
+  v_sem := coalesce((v_calc -> 'restricoes' ->> 'sem_calorias_a_vista')::boolean, true);
+  v_calc := jsonb_set(v_calc, '{conta}', (v_calc -> 'conta') || jsonb_build_object('escolhidas', v_esc, 'limitadas', v_cort));
+  IF NOT v_sem THEN
+    v_mac := toada.macros_do_dia((v_calc ->> 'calorias')::numeric, (v_calc ->> 'proteina')::numeric, (v_calc -> 'conta' ->> 'peso_kg')::numeric);
+    v_calc := v_calc || jsonb_build_object('carboidrato', v_mac -> 'carboidrato', 'gordura', v_mac -> 'gordura');
+    IF v_mac ->> 'gordura' IS NOT NULL THEN
+      v_calc := jsonb_set(v_calc, '{conta,macros}', jsonb_build_object('gordura_pct_calorias', 25, 'gordura_min_g_kg', 0.5,
+                                                                         'gordura_regra', v_mac -> 'gordura_regra'));
+    END IF;
+  END IF;
 
   -- O histórico do sistema: só quando o número muda de um cálculo para o outro (o primeiro não é mudança). A meta que
   -- a pessoa acabou de mudar ou de voltar ao cálculo (uma linha do histórico mais nova que o último cálculo) não entra
@@ -1117,8 +1158,9 @@ BEGIN
 
   RETURN jsonb_build_object('ok', true, 'dia', v_dia,
     'metas', jsonb_build_object('gasto', v_calc -> 'gasto', 'calorias', v_calc -> 'calorias', 'proteina', v_calc -> 'proteina',
-                                'carboidrato', v_calc -> 'carboidrato', 'gordura', v_calc -> 'gordura',
-                                'agua', v_calc -> 'agua', 'refeicoes', v_calc -> 'refeicoes'),
+                                'agua', v_calc -> 'agua', 'refeicoes', v_calc -> 'refeicoes')
+               || CASE WHEN v_sem THEN '{}'::jsonb
+                       ELSE jsonb_build_object('carboidrato', v_calc -> 'carboidrato', 'gordura', v_calc -> 'gordura') END,
     'escolhidas', v_esc, 'limitadas', v_cort,
     'sem_meta', jsonb_build_object('calorias_a_vista', (v_calc -> 'restricoes' ->> 'sem_calorias_a_vista')::boolean,
                                    'proteina_agua', (v_calc -> 'restricoes' ->> 'sem_meta_proteina_agua')::boolean,
@@ -1209,9 +1251,11 @@ AS $fn$
                              FROM toada.tempo_uso t WHERE t.pessoa_id = p.id), '[]'::jsonb),
     'metas', jsonb_build_object(
       'dias', coalesce((SELECT jsonb_agg(jsonb_build_object('dia', d.dia, 'gasto', d.gasto, 'repouso', d.repouso, 'calorias', d.calorias,
-                                                             'proteina', d.proteina, 'carboidrato', d.carboidrato, 'gordura', d.gordura,
-                                                             'agua', d.agua, 'refeicoes', d.refeicoes,
-                                                             'conta', d.conta, 'protocolo_usado', d.protocolo_usado) ORDER BY d.dia)
+                                                             'proteina', d.proteina, 'agua', d.agua, 'refeicoes', d.refeicoes,
+                                                             'conta', d.conta, 'protocolo_usado', d.protocolo_usado)
+                                         -- O carboidrato e a gordura (sql/026) só saem para quem os vê (Q-238).
+                                         || CASE WHEN vis.sem THEN '{}'::jsonb
+                                                 ELSE jsonb_build_object('carboidrato', d.carboidrato, 'gordura', d.gordura) END ORDER BY d.dia)
                           FROM toada.metas_dia d WHERE d.pessoa_id = p.id), '[]'::jsonb),
       'escolhidas', coalesce((SELECT jsonb_agg(jsonb_build_object('meta', e.meta, 'valor', e.valor, 'escolhida_em', e.escolhida_em) ORDER BY e.meta)
                                 FROM toada.metas_escolhidas e WHERE e.pessoa_id = p.id), '[]'::jsonb),
@@ -1238,7 +1282,12 @@ AS $fn$
       'preferencias', (SELECT to_jsonb(c) - 'pessoa_id' FROM toada.preferencias_comida c WHERE c.pessoa_id = p.id),
       'refeicoes', coalesce((SELECT jsonb_agg(jsonb_build_object('tipo', r.tipo, 'comida_em', r.comida_em, 'dia', r.dia, 'origem', r.origem,
                                                                   'criada_em', r.criada_em, 'atualizada_em', r.atualizada_em,
-                                                                  'itens', (SELECT jsonb_agg(to_jsonb(i) - 'id' - 'refeicao_id' - 'pessoa_id' - 'alimento_id' ORDER BY i.ordem)
+                                                                  -- Sem calorias à vista, os itens saem sem as calorias, o carboidrato e
+                                                                  -- a gordura; o sódio em mg nunca (o Modo profissional ainda não existe
+                                                                  -- no servidor). O dado fica no banco (Q-238).
+                                                                  'itens', (SELECT jsonb_agg(CASE WHEN vis.sem THEN to_jsonb(i) - 'kcal' - 'carboidrato' - 'gordura'
+                                                                                                  ELSE to_jsonb(i) END
+                                                                                             - 'id' - 'refeicao_id' - 'pessoa_id' - 'alimento_id' - 'sodio' ORDER BY i.ordem)
                                                                               FROM toada.itens_refeicao i WHERE i.refeicao_id = r.id))
                                               ORDER BY r.comida_em, r.criada_em)
                                FROM toada.refeicoes r WHERE r.pessoa_id = p.id), '[]'::jsonb),
@@ -1248,6 +1297,8 @@ AS $fn$
                                                                 'vale_ate', s.vale_ate, 'encerrada_em', s.encerrada_em) ORDER BY s.criada_em DESC)
                              FROM toada.sessoes s WHERE s.pessoa_id = p.id), '[]'::jsonb))
   FROM toada.pessoas p
+  CROSS JOIN LATERAL (SELECT coalesce((toada.restricoes(p.id) ->> 'sem_calorias_a_vista')::boolean,
+                                      toada.faixa_etaria(p.data_nascimento) = '14-17') AS sem) vis
  WHERE p.id = p_pessoa
    AND (p.estado <> 'excluindo'
         OR EXISTS (SELECT 1 FROM toada.exclusoes e WHERE e.pessoa_id = p.id AND e.pedida_por = 'responsavel'

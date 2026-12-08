@@ -10,7 +10,7 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-238**. (A Q-129, a Q-228 e a Q-229 ficaram sem uso.)
+Próximo número livre: **Q-239**. (A Q-129, a Q-228 e a Q-229 ficaram sem uso.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
@@ -70,6 +70,11 @@ DEC-102, e o artigo (Q-185), a DEC-105. Depois vêm as tarefas do Jean, separada
   não traz uma frase sobre reprodução (a TACO autoriza com a fonte citada). Podem ficar, citadas em cada linha?
   **Sugestão:** sim; é publicação oficial, de uso público, e a citação vai no `dados/alimentos/LEIA-ME.md`, no
   `sql/027` e em cada medida. Tarefa jurídica do Jean (DEC-036) (arquitetura.md).
+- **Q-238** Em "Baixar meus dados", de 14 a 17, na gestação e com transtorno alimentar, os itens das refeições saem
+  sem as calorias, o carboidrato e a gordura, e o sódio em mg não sai para ninguém fora do Modo profissional (DEC-182).
+  O dado fica no banco. Vale assim, ou a portabilidade (LGPD, art. 18, V) pede tudo? **Sugestão:** não mostrar
+  (proteção da DEC-063 acima da portabilidade; o dado continua no banco e sai se a pessoa deixar de estar na regra)
+  (arquitetura.md).
 
 ## Tarefas fora do esqueleto (DEC-031)
 

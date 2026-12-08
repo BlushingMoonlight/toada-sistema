@@ -13,7 +13,7 @@ o próximo número.
 | Arquivo | Fonte | O que traz |
 | --- | --- | --- |
 | `taco.csv` | NEPA/UNICAMP. **Tabela Brasileira de Composição de Alimentos (TACO)**. 4ª ed. revisada e ampliada. Campinas: NEPA/UNICAMP, 2011. Tabela 1 (composição centesimal) e Tabela 2 (minerais). | Os 597 alimentos, por 100 g (por 100 ml nos líquidos, como a TACO os mede): energia, proteína, carboidrato, lipídios, fibra, sódio, cálcio, ferro, potássio, magnésio e zinco |
-| `medidas.csv` | IBGE. **Pesquisa de Orçamentos Familiares 2008-2009: Tabela de Medidas Referidas para os Alimentos Consumidos no Brasil**. Rio de Janeiro: IBGE, 2011. ISBN 978-85-240-4196-9. | 180 medidas caseiras de 88 alimentos da TACO, em gramas (ou ml), com o código, o alimento, a preparação, a medida e o texto de referência do IBGE em cada linha |
+| `medidas.csv` | IBGE. **Pesquisa de Orçamentos Familiares 2008-2009: Tabela de Medidas Referidas para os Alimentos Consumidos no Brasil**. Rio de Janeiro: IBGE, 2011. ISBN 978-85-240-4196-9. | 178 medidas caseiras de 87 alimentos da TACO, em gramas (ou ml), com o código, o alimento, a preparação, a medida e o texto de referência do IBGE em cada linha |
 
 - **Licença da TACO:** "É permitida a reprodução parcial ou total desta obra, desde que citada a fonte." A citação vai
   aqui e no cabeçalho do `sql/027`, e cada alimento guarda a fonte na coluna `fonte`.
@@ -65,6 +65,9 @@ Uma medida do IBGE só entra num alimento da TACO quando:
    referência fala em "pedaço");
 3. a medida é de uso caseiro claro. Fora ficaram as referências só em "pedaço" ou "porção" (o cuscuz saiu por isso) e
    as que dariam duas medidas com o mesmo nome no mesmo alimento (fica a mais comum).
+
+Saíram na revisão, por fugirem da regra 1: a "unidade pequena" da manga Tommy (231), que vinha da manga espada, e a
+"unidade" da torrada de pão francês (63), que vinha da torrada industrializada.
 
 O nome da medida é o do IBGE em minúsculas; "Colher de arroz/servir" vira "colher de servir". Nos líquidos, a medida é
 em ml. O alimento sem medida aparece só em gramas.

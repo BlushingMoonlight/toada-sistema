@@ -2,8 +2,8 @@
 -- O que é: só dados. Os 597 alimentos da Tabela Brasileira de Composição de Alimentos (TACO), 4ª ed. revisada e
 --   ampliada, NEPA/UNICAMP, Campinas, 2011, por 100 g (por 100 ml nos líquidos): energia, proteína, carboidrato,
 --   lipídios, fibra, sódio, cálcio, ferro, potássio, magnésio e zinco ("NA", "Tr", "*" e a célula em branco ficam
---   vazios, nunca zero), com a família e as marcas das regras de conhecimento/; e 180 medidas caseiras de
---   88 alimentos, da Tabela de Medidas Referidas para os Alimentos Consumidos no Brasil (POF 2008-2009,
+--   vazios, nunca zero), com a família e as marcas das regras de conhecimento/; e 178 medidas caseiras de
+--   87 alimentos, da Tabela de Medidas Referidas para os Alimentos Consumidos no Brasil (POF 2008-2009,
 --   IBGE, Rio de Janeiro, 2011). Fonte, licença, como foi extraído e as conferências: dados/alimentos/LEIA-ME.md.
 -- GERADO por node scripts/gerar_alimentos.mjs a partir de dados/alimentos/. Não edite à mão: mude os dados e gere de
 --   novo (o --conferir acusa a diferença).
@@ -644,7 +644,6 @@ SELECT a.id, m.nome, m.gramas, m.ordem, 'ibge_pof_2008'
   (61, 'copo médio', 7, 1),
   (61, 'prato fundo', 24, 2),
   (61, 'pacote', 20, 3),
-  (63, 'unidade', 8, 1),
   (91, 'unidade', 140, 1),
   (91, 'unidade pequena', 70, 2),
   (91, 'colher de sopa', 30, 3),
@@ -715,7 +714,6 @@ SELECT a.id, m.nome, m.gramas, m.ordem, 'ibge_pof_2008'
   (236, 'fatia', 90, 1),
   (231, 'unidade', 140, 1),
   (231, 'fatia', 22, 2),
-  (231, 'unidade pequena', 60, 3),
   (256, 'unidade', 8, 1),
   (256, 'cacho', 170, 2),
   (163, 'colher de sopa', 45, 1),

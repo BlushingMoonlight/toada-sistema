@@ -21,7 +21,6 @@ codigo_taco;medida;gramas;ordem;ibge_codigo;ibge_alimento;ibge_preparacao;ibge_m
 61;copo médio;7;1;8501202;Pipoca doce ou salgada;Não se aplica;Copo médio;Pipoca - copo médio
 61;prato fundo;24;2;8501202;Pipoca doce ou salgada;Não se aplica;Prato fundo;Pipoca - prato fundo
 61;pacote;20;3;8501202;Pipoca doce ou salgada;Não se aplica;Pacote;Pipoca - pacote médio
-63;unidade;8;1;8001901;Torrada de qualquer pão;Não se aplica;Unidade;Torrada industrializada tradicional - unidade
 91;unidade;140;1;6400101;Batata-inglesa;Cozido(a);Unidade;Batata-inglesa cozida - unidade média
 91;unidade pequena;70;2;6400101;Batata-inglesa;Cozido(a);Unidade pequena;Batata-inglesa cozida - unidade pequena
 91;colher de sopa;30;3;6400101;Batata-inglesa;Cozido(a);Colher de sopa;Batata-inglesa cozida - colher de sopa cheia
@@ -92,7 +91,6 @@ codigo_taco;medida;gramas;ordem;ibge_codigo;ibge_alimento;ibge_preparacao;ibge_m
 236;fatia;90;1;6803501;Melão;Não se aplica;Fatia;Melão - fatia média
 231;unidade;140;1;6803201;Manga;Não se aplica;Unidade;Manga - espada média
 231;fatia;22;2;6803201;Manga;Não se aplica;Fatia;Manga hadden - fatia
-231;unidade pequena;60;3;6803201;Manga;Não se aplica;Unidade pequena;Manga - espada pequena
 256;unidade;8;1;6803901;Uva;Não se aplica;Unidade;Uva - unidade média
 256;cacho;170;2;6803901;Uva;Não se aplica;Cacho;Uva - cacho pequeno
 163;colher de sopa;45;1;6802701;Abacate;Não se aplica;Colher de sopa;Abacate - colher de sopa cheia picado
