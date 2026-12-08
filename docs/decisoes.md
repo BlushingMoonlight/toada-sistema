@@ -3,7 +3,40 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-179**.
+Próximo número livre: **DEC-180**.
+
+## DEC-179 — A IA fora do Brasil gravada: o passo 3b, a V10 e a caixa própria do responsável em R1 e em R3
+
+07/12/2026. Aplica a DEC-167, a DEC-172 e a DEC-173 antes do PR 19, como elas pediam: a porta da IA (`sql/019` e
+`sql/020`) só lia, e ninguém tinha como dar a autorização. Saiu no `sql/023`, nos workflows 11, 12 e 15 e nas telas do
+app (o passo 3b do [começo](fluxo/entrada.md), Você › Privacidade e dados e a área do responsável).
+
+- **O passo 3b:** a tela própria, logo depois do passo 3, com a caixa desmarcada, "Continuar" e "Agora não". A
+  resposta fica no aparelho com as outras e sobe com a conta pelo workflow 11 (a `salvar_perfil`, com a chave
+  `consentimento_ia_fora_do_brasil` e a versão do texto lido). "Agora não" não grava nada: sem registro, a porta fica
+  fechada. No número do passo, conta junto com o passo 3.
+- **Em V10:** a linha da IA fora do Brasil aparece sempre, mesmo sem registro; "Retirar" e "Autorizar" (depois de ler
+  o texto do passo 3b, +1 toque) passam pela `mudar_consentimento` (workflow 12). Cada mudança é um registro novo, com a
+  versão do texto, e nada se apaga (DEC-135).
+- **De 14 a 17, duas trilhas separadas:** a autorização do adolescente (por pessoa) e a do responsável do vínculo
+  confirmado, dada desde a confirmação (por responsável), como a `pode_ir_a_ia` já lia. Uma nunca liga nem desliga a
+  outra: o adolescente dá e retira a dele em V10 mesmo com a do responsável retirada, e o responsável dá e retira a dele
+  na confirmação (R1, a caixa própria, separada da de saúde, que continua obrigatória) e em Permissões e limites (R3).
+  A V10 e a R3 mostram as duas, separadas (a `meus_consentimentos`).
+- **A regra das fotos, na IA:** o responsável nunca liga a autorização do adolescente (ela é só do adolescente); a dele
+  começa vazia em cada confirmação, então ele dá sempre que ela não vale (em aberto na confirmação ou retirada por ele).
+  O responsável novo autoriza de novo (a de antes não vale para o vínculo novo).
+- **A versão do texto de saúde do responsável sobe para `responsavel-v3-rascunho`:** a autorização de saúde da
+  confirmação deixa de falar da Dani, que passou para a caixa própria, como a DEC-168 previa. As versões novas da IA
+  fora do Brasil são `ia-fora-v1-rascunho` (18 ou mais), `ia-fora-14-v1-rascunho` (14 a 17, o texto da idade) e
+  `ia-fora-resp-v1-rascunho` (o responsável); o texto completo vem com a revisão jurídica.
+- **Escolhas do Claude, as mais protetivas onde o fluxo não dizia:** o começo grava a IA fora do Brasil só se a pessoa
+  ainda não tem registro próprio desse tipo (o começo de 14 a 17, que sobe depois da confirmação, nunca desfaz uma
+  retirada feita antes em V10); a V10 não grava a IA fora do Brasil abaixo de 14 anos (`sem_conta`), além da porta, que
+  já fecha; quem muda a data de nascimento para outra faixa no começo responde o 3b de novo, com o texto da faixa nova.
+- **O que não muda:** a `pode_ir_a_ia` e a `exigir_ia` (a regra é a mesma); o "Baixar meus dados", que já leva todo
+  registro de consentimento, com quem deu.
+- **Os testes:** o `testes/sql/ia_fora_do_brasil_gravar.sql` (58 casos) roda pela Action "Testar o SQL".
 
 ## DEC-178 — A Dani nasce com o cache de verdade, a conversa em janela com resumo e a resposta com teto
 
@@ -162,7 +195,7 @@ na API, e que a OpenAI pode auditar e suspender ou encerrar o acesso de quem des
   (o motivo `aguardando_q222`, do `sql/019`); o resto da regra não muda. O teste (`testes/sql/ia_fora_do_brasil.sql`,
   25 casos) confere que de 14 a 17 abre com as duas e fecha sem uma delas.
 - **Na prática, a porta só abre com a tela:** até a gravação do tipo novo entrar (o 3b, a V10 e a R1, antes do PR 19),
-  ninguém tem essa autorização, e nada vai à OpenAI (DEC-172).
+  ninguém tem essa autorização, e nada vai à OpenAI (DEC-172). (A gravação saiu: DEC-179, `sql/023`.)
 
 Decisão do Jean (tarefa jurídica, DEC-036).
 
@@ -201,7 +234,7 @@ das tarefas do Jean ([fase3/plano.md](fase3/plano.md), seção 5).
 - **Até a tela do 3b entrar no código** (antes do PR 19), ninguém tem esse consentimento: a `mudar_consentimento` (`sql/009`)
   e a do responsável (`sql/011`) ainda recusam o tipo novo, e a porta fica fechada para todos. A gravação do tipo
   novo (o 3b, a V10 e a R1) entra com a tela, e com ela a V10 passa a mostrar as duas autorizações separadas (a
-  `consentimentos_atuais` mostra só o último registro do tipo, de quem quer que seja).
+  `consentimentos_atuais` mostra só o último registro do tipo, de quem quer que seja). (Saiu: DEC-179, `sql/023`.)
 
 Decisão do Jean; a trava e os testes são o desdobramento dela.
 
@@ -239,7 +272,8 @@ não é pedido. Os dados de saúde seguem as regras da LGPD (DEC-065, DEC-167). 
 quem conversa com a IA é menor de idade. A confirmação do vínculo (R1) diz que a Dani é **uma IA da OpenAI, fora do
 Brasil**, e a Política de Privacidade traz a mesma frase. Como o texto da autorização mudou, a versão gravada passa a
 `responsavel-v2-rascunho`. Quando a caixa própria da IA fora do Brasil entrar na confirmação (DEC-167, antes do PR
-19), o texto da autorização de saúde muda de novo, sem a Dani, e a versão sobe outra vez. Decisão do Jean.
+19), o texto da autorização de saúde muda de novo, sem a Dani, e a versão sobe outra vez (saiu: `responsavel-v3-rascunho`,
+DEC-179). Decisão do Jean.
 
 ## DEC-167 — A transferência à OpenAI pelo consentimento do art. 33, VIII, numa tela própria
 
@@ -257,7 +291,8 @@ dos outros:
   do responsável (art. 14, § 1º), na confirmação do vínculo (R1), numa caixa própria, separada da autorização dos
   dados de saúde. A caixa do responsável não estava na sugestão da Q-156: é o desdobramento dela para quem tem de 14 a
   17 anos.
-- **Nada vai à OpenAI sem ela.** A tela entra no código antes do primeiro PR que manda algo à OpenAI (o PR 19).
+- **Nada vai à OpenAI sem ela.** A tela entra no código antes do primeiro PR que manda algo à OpenAI (o PR 19). (Saiu:
+  DEC-179, `sql/023`.)
 - ~~**Em paralelo, o aditivo:** o Jean pede à OpenAI o aditivo com as cláusulas-padrão da ANPD, sem alteração.~~
   Substituído pela DEC-172: o Jean não pede o aditivo, e o consentimento do art. 33, VIII, é a base única. A região da
   Europa (art. 33, I) fica como a outra via, não adotada.

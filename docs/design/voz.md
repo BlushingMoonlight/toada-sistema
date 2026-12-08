@@ -244,6 +244,8 @@ seção Comida); V5 "Treino: local, equipamentos, dias" → "Como você treina";
 | 2 (menos de 14) | "O Toada é para quem tem 14 anos ou mais. Nada do que você escreveu foi guardado." | — | "Corrigir a data" |
 | 3 | "Para calcular suas metas e conversar com você, o Toada usa dados de saúde: corpo, comida e treino. Eles ficam no servidor do Toada e vão à OpenAI (fora do Brasil) para a Dani responder. Você vê, corrige e apaga tudo quando quiser." Caixa: "Concordo com o uso dos meus dados de saúde para isso" | "Continuar" | "Ler o texto completo" |
 | 3 (14 a 17) | Igual, mais: "Como você tem menos de 18, vamos avisar um responsável." | "Continuar" | — |
+| 3b (DEC-167, DEC-179) | "A IA fora do Brasil." "A Dani é uma IA da OpenAI, que fica nos Estados Unidos. Vão para lá as mensagens que você manda à Dani e os dados de saúde que ela usa para responder. Nunca a foto do corpo, o seu nome, o e-mail nem a data de nascimento. Sem esta autorização, ficam fechadas a conversa com a Dani, a foto do prato e a leitura de exames e de bioimpedância. Metas, treino e registros funcionam igual. Dá para autorizar ou retirar depois, em Você › Privacidade e dados." Caixa: "Autorizo mandar esses dados à OpenAI, fora do Brasil, para a Dani responder" | "Continuar" | "Agora não" |
+| 3b (14 a 17) | Igual, mais: "Seu responsável também autoriza. Como você tem menos de 18, a Dani só abre com a sua autorização e a do seu responsável, quando ele confirmar o vínculo." | "Continuar" | "Agora não" |
 | 4 | "Qual nome a Dani usa com você?" | "Continuar" | — |
 | 5 | "O que você quer agora?" "Ser mais saudável", "Perder gordura" (só 18 ou mais), "Ganhar massa", "Correr ou pedalar melhor", "Manter como estou" | (escolher avança) | — |
 | 6 | "O que você faz ou quer fazer?" "Musculação", "Corrida", "Caminhada", "Bike" | "Continuar" | — |
@@ -542,6 +544,7 @@ responsável em", de 14 a 17). A tela "Retirar a permissão" diz o que deixa de 
 | Relatório de bioimpedância à IA | "A foto do relatório é apagada depois de lida" | "Sem esta permissão, a foto do relatório deixa de ir à IA. Você continua escrevendo os valores." |
 | Integração com outros apps | "Só o que você conectou" | "Sem esta permissão, o Toada para de receber dados de outros apps. O que já chegou continua no Toada." |
 | Polar, Zepp | "Desconecte em Apps conectados" | Sem "Retirar": sai pelo "Desconectar" de V9b (DEC-086) |
+| A IA fora do Brasil (DEC-167, DEC-179) | "As mensagens à Dani e os dados que ela usa vão à OpenAI, nos Estados Unidos"; nunca dada, "Ainda não autorizada · sem ela, a Dani fica fechada"; de 14 a 17, uma segunda linha com a do responsável ("Do responsável: autorizada em" a data, ou "ainda não autorizada", e "a Dani só abre com as duas") | "Sem esta permissão, nada vai à OpenAI: a conversa com a Dani, a foto do prato e a leitura de exames e de bioimpedância ficam fechadas. Metas, treino e registros continuam, e dá para autorizar de novo aqui." Não dada (nunca ou retirada), a linha ganha "Autorizar", que abre o texto do passo 3b (+1 toque) |
 
 ## 7. As mensagens fixas de segurança
 

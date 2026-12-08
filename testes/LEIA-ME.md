@@ -10,6 +10,7 @@ Para quem mexe no banco do Toada. Os testes que rodam num Postgres de verdade (A
 | Teste | O que confere |
 | --- | --- |
 | [sql/ia_fora_do_brasil.sql](sql/ia_fora_do_brasil.sql) | A porta da IA (`sql/019`, DEC-172): nada vai à OpenAI sem o consentimento do art. 33, VIII, e, de 14 a 17, sem as duas autorizações (DEC-167) |
+| [sql/ia_fora_do_brasil_gravar.sql](sql/ia_fora_do_brasil_gravar.sql) | A gravação da IA fora do Brasil (`sql/023`, DEC-179): o passo 3b e o "Agora não", dar e retirar em V10 (um registro novo, nada apagado), o começo que sobe depois sem desfazer a retirada, de 14 a 17 com só uma das autorizações e com as duas, a caixa do responsável em R1 e em R3, o responsável que retira, o responsável novo que autoriza de novo e menos de 14 |
 | [sql/metas.sql](sql/metas.sql) | As metas (`sql/021`, DEC-174): a conta da Ana, os limites de "Mudar meta", o histórico, o PQ, os 14 a 17 anos, o transtorno alimentar, a doença renal, sem peso e o apagar |
 | [sql/seguranca.sql](sql/seguranca.sql) | A cintura, as lesões, o histórico de peso e o alerta de segurança (`sql/022`, DEC-175): o consentimento, os 14 a 17 anos, o que cada alerta pausa, como sai, os meus dados e o apagar |
 
