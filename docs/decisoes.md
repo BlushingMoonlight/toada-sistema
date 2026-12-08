@@ -21,8 +21,11 @@ da [árvore](fluxo/arvore.md).
 - **"Repetir"** grava direto e mostra o "Desfazer" em C, como diz a DEC-182, sem passar por C3.
 - **Sem internet:** o registro entra na fila do aparelho com o `id_local` (Q-234); fora da fila, nada da comida fica
   guardado no aparelho. A fila descarta o registro que o servidor recusou ("ok: false", por exemplo a data que passou
-  do prazo) em vez de tentar para sempre; o que caiu por falta de rede continua na fila.
-- **Registro num dia passado** (até 30 dias, DEC-182): a hora é a típica da refeição, no horário de Brasília (café 8h,
+  do prazo) em vez de tentar para sempre; o que caiu por falta de rede continua na fila. O "Desfazer" de um registro
+  que já subiu da fila não promete o que não fez: diz que já subiu e aponta o "Apagar".
+- **O "Desfazer" do apagar** grava de novo com a hora original, com um `id_local` só para todas as tentativas, e só
+  aparece dentro do prazo de 30 dias do servidor.
+- **Registro num dia passado** (até 29 dias para trás na tela, porque o servidor corta em 30 dias com a hora exata): a hora é a típica da refeição, no horário de Brasília (café 8h,
   almoço 12h30, lanche 16h, jantar 20h); a água, meio-dia.
 - **V4:** as 4 restrições do protótipo (lactose, glúten, amendoim e frutos do mar); o que já estiver salvo fora delas
   não se perde ao salvar (Q-240).
