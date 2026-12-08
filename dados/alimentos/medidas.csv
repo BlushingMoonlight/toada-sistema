@@ -1,0 +1,181 @@
+codigo_taco;medida;gramas;ordem;ibge_codigo;ibge_alimento;ibge_preparacao;ibge_medida;ibge_referencia
+3;colher de sopa;25;1;6300101;Arroz (polido, parboilizado);Não se aplica;Colher de sopa;Arroz cozido - colher de sopa cheia
+3;colher de servir;45;2;6300101;Arroz (polido, parboilizado);Não se aplica;Colher de arroz/servir;Arroz cozido - colher de arroz cheia
+3;escumadeira;85;3;6300101;Arroz (polido, parboilizado);Não se aplica;Escumadeira;Arroz cozido - escumadeira média cheia
+3;concha;100;4;6300101;Arroz (polido, parboilizado);Não se aplica;Concha;Arroz cozido - concha média cheia
+1;colher de sopa;20;1;6300201;Arroz integral;Não se aplica;Colher de sopa;Arroz integral cozido - colher de sopa cheia
+1;colher de servir;63;2;6300201;Arroz integral;Não se aplica;Colher de arroz/servir;Arroz integral cozido - colher de arroz cheia
+1;escumadeira;59;3;6300201;Arroz integral;Não se aplica;Escumadeira;Arroz integral cozido - escumadeira média cheia
+53;unidade;50;1;8000105;Pão de sal;Não se aplica;Unidade;Pão francês - unidade
+53;metade;25;2;8000105;Pão de sal;Não se aplica;Metade;Pão francês - 1/2 unidade
+140;unidade;20;1;8000801;Pão de queijo;Não se aplica;Unidade;Pão de queijo - unidade média
+140;unidade pequena;10;2;8000801;Pão de queijo;Não se aplica;Unidade pequena;Pão de queijo - unidade pequena
+7;colher de sopa;15;1;6500401;Aveia em flocos;Não se aplica;Colher de sopa;Aveia flocos - colher de sopa cheia
+7;colher de sobremesa;7;2;6500401;Aveia em flocos;Não se aplica;Colher de sobremesa;Aveia flocos - colher de sobremesa cheia
+122;colher de sopa;16;1;6501401;Farinha de mandioca;Não se aplica;Colher de sopa;Farinha de mandioca - colher de sopa cheia
+122;colher de sobremesa;10;2;6501401;Farinha de mandioca;Não se aplica;Colher de sobremesa;Farinha de mandioca - colher de sobremesa cheia
+13;unidade;5;1;8002201;Biscoito salgado;Não se aplica;Unidade;Biscoito cream cracker - unidade
+13;pacote;200;2;8002201;Biscoito salgado;Não se aplica;Pacote;Biscoito cream cracker Bauducco - pacote
+8;unidade;5;1;8002301;Biscoito doce;Não se aplica;Unidade;Biscoito maisena - unidade
+8;pacote;200;2;8002301;Biscoito doce;Não se aplica;Pacote;Biscoito maisena - pacote
+61;copo médio;7;1;8501202;Pipoca doce ou salgada;Não se aplica;Copo médio;Pipoca - copo médio
+61;prato fundo;24;2;8501202;Pipoca doce ou salgada;Não se aplica;Prato fundo;Pipoca - prato fundo
+61;pacote;20;3;8501202;Pipoca doce ou salgada;Não se aplica;Pacote;Pipoca - pacote médio
+63;unidade;8;1;8001901;Torrada de qualquer pão;Não se aplica;Unidade;Torrada industrializada tradicional - unidade
+91;unidade;140;1;6400101;Batata-inglesa;Cozido(a);Unidade;Batata-inglesa cozida - unidade média
+91;unidade pequena;70;2;6400101;Batata-inglesa;Cozido(a);Unidade pequena;Batata-inglesa cozida - unidade pequena
+91;colher de sopa;30;3;6400101;Batata-inglesa;Cozido(a);Colher de sopa;Batata-inglesa cozida - colher de sopa cheia
+91;colher de servir;60;4;6400101;Batata-inglesa;Cozido(a);Colher de arroz/servir;Batata-inglesa cozida - colher de arroz cheia
+93;colher de sopa;25;1;6400101;Batata-inglesa;Frito(a);Colher de sopa;Batata-inglesa frita - colher de sopa cheia
+93;colher de servir;50;2;6400101;Batata-inglesa;Frito(a);Colher de arroz/servir;Batata-inglesa frita - colher de arroz cheia
+93;prato de sobremesa;78;3;6400101;Batata-inglesa;Frito(a);Prato de sobremesa;Batata-inglesa frita - prato de sobremesa
+88;fatia;70;1;6400401;Batata-doce;Cozido(a);Fatia;Batata-doce cozida - fatia média
+88;colher de sopa;42;2;6400401;Batata-doce;Cozido(a);Colher de sopa;Batata-doce cozida - colher de sopa cheia
+88;unidade;355;3;6400401;Batata-doce;Cozido(a);Unidade;Batata-doce cozida - unidade média
+129;pedaço;100;1;6400601;Mandioca;Cozido(a);Pedaço;Aipim cozido - pedaço médio
+129;colher de sopa;30;2;6400601;Mandioca;Cozido(a);Colher de sopa;Aipim cozido - colher de sopa cheia picada
+129;colher de servir;60;3;6400601;Mandioca;Cozido(a);Colher de arroz/servir;Aipim cozido - colher de arroz cheia picada
+132;colher de sopa;35;1;6400601;Mandioca;Frito(a);Colher de sopa;Aipim frito - colher de sopa cheia picada
+78;folha;10;1;6700101;Alface;Não se aplica;Folha;Alface - folha média
+78;prato de sobremesa;30;2;6700101;Alface;Não se aplica;Prato de sobremesa;Alface - prato de sobremesa cheio picada
+78;colher de sopa;8;3;6700101;Alface;Não se aplica;Colher de sopa;Alface - colher de sopa cheia picada
+157;unidade;100;1;6705101;Tomate;Não se aplica;Unidade;Tomate - unidade média
+157;fatia;15;2;6705101;Tomate;Não se aplica;Fatia;Tomate - fatia média
+157;unidade pequena;50;3;6705101;Tomate;Não se aplica;Unidade pequena;Tomate - unidade pequena
+110;unidade;120;1;6401201;Cenoura;Cru(a);Unidade;Cenoura crua - unidade média
+110;colher de sopa;12;2;6401201;Cenoura;Cru(a);Colher de sopa;Cenoura crua - colher de sopa cheia ralada
+110;unidade pequena;55;3;6401201;Cenoura;Cru(a);Unidade pequena;Cenoura crua - unidade pequena
+109;colher de sopa;25;1;6401201;Cenoura;Cozido(a);Colher de sopa;Cenoura cozida - colher sopa cheia picada
+109;colher de servir;40;2;6401201;Cenoura;Cozido(a);Colher de arroz/servir;Cenoura cozida - colher arroz cheia picada
+109;unidade;100;3;6401201;Cenoura;Cozido(a);Unidade;Cenoura cozida - unidade média
+98;unidade;140;1;6401101;Beterraba;Cru(a);Unidade;Beterraba crua - unidade média
+98;colher de sopa;16;2;6401101;Beterraba;Cru(a);Colher de sopa;Beterraba crua - colher de sopa cheia ralada
+97;fatia;12;1;6401101;Beterraba;Cozido(a);Fatia;Beterraba cozida - fatia média
+97;colher de sopa;20;2;6401101;Beterraba;Cozido(a);Colher de sopa;Beterraba cozida - colher de sopa cheia
+97;unidade;125;3;6401101;Beterraba;Cozido(a);Unidade;Beterraba cozida - unidade média
+100;colher de sopa;10;1;6701704;Brócolis;Cozido(a);Colher de sopa;Brócolis cozido - colher de sopa cheia picada
+116;colher de sopa;20;1;6700501;Couve;Refogado(a);Colher de sopa;Couve refogada - colher de sopa cheia picada
+116;folha;25;2;6700501;Couve;Refogado(a);Folha;Couve refogada - folha média
+142;unidade;100;1;6704001;Pepino;Não se aplica;Unidade;Pepino - unidade média
+142;fatia;3;2;6704001;Pepino;Não se aplica;Fatia;Pepino - fatia pequena
+142;colher de sopa;18;3;6704001;Pepino;Não se aplica;Colher de sopa;Pepino - colher de sopa cheia picada
+70;colher de sopa;30;1;6703701;Abobrinha;Cozido(a);Colher de sopa;Abobrinha cozida - colher de sopa cheia
+70;colher de servir;70;2;6703701;Abobrinha;Cozido(a);Colher de arroz/servir;Abobrinha cozida - colher de arroz cheia
+112;colher de sopa;20;1;6704101;Chuchu;Cozido(a);Colher de sopa;Chuchu cozido - colher de sopa cheia
+112;colher de servir;45;2;6704101;Chuchu;Cozido(a);Colher de arroz/servir;Chuchu cozido - colher de arroz cheia
+112;unidade;230;3;6704101;Chuchu;Cozido(a);Unidade;Chuchu cozido - unidade média
+149;colher de sopa;10;1;6700901;Repolho;Cru(a);Colher de sopa;Repolho cru - colher de sopa cheia
+149;folha;26;2;6700901;Repolho;Cru(a);Folha;Repolho cru - folha média
+149;colher de servir;25;3;6700901;Repolho;Cru(a);Colher de arroz/servir;Repolho cru - colher de arroz cheia
+120;colher de sopa;25;1;6700701;Espinafre;Refogado(a);Colher de sopa;Espinafre cozido - colher de sopa cheia
+182;unidade;75;1;6801101;Banana (ouro, prata, d´água, da terra, etc.);Cru(a);Unidade;Banana-prata - unidade
+182;unidade pequena;56.3;2;6801101;Banana (ouro, prata, d´água, da terra, etc.);Cru(a);Unidade pequena;Banana-prata - 75% da unidade média
+182;fatia;26;3;6801101;Banana (ouro, prata, d´água, da terra, etc.);Cru(a);Fatia;Banana - fatia
+179;unidade;75;1;6801101;Banana (ouro, prata, d´água, da terra, etc.);Cru(a);Unidade;Banana-prata - unidade
+179;unidade pequena;56.3;2;6801101;Banana (ouro, prata, d´água, da terra, etc.);Cru(a);Unidade pequena;Banana-prata - 75% da unidade média
+179;fatia;26;3;6801101;Banana (ouro, prata, d´água, da terra, etc.);Cru(a);Fatia;Banana - fatia
+222;unidade;150;1;6803001;Maçã;Não se aplica;Unidade;Maçã - unidade média
+222;unidade pequena;90;2;6803001;Maçã;Não se aplica;Unidade pequena;Maçã - unidade pequena
+222;metade;75;3;6803001;Maçã;Não se aplica;Metade;Maçã - 1/2 unidade média
+214;unidade;180;1;6801801;Laranja (pera, seleta, lima, da terra, etc.);Não se aplica;Unidade;Laranja - unidade média
+214;unidade pequena;90;2;6801801;Laranja (pera, seleta, lima, da terra, etc.);Não se aplica;Unidade pequena;Laranja - unidade pequena
+214;gomo;18;3;6801801;Laranja (pera, seleta, lima, da terra, etc.);Não se aplica;Gomo;Laranja-Bahia/seleta - gomo
+215;copo americano;150;1;8500407;Suco de laranja;Não se aplica;Copo americano;Copo americano
+215;copo médio;240;2;8500407;Suco de laranja;Não se aplica;Copo médio;Copo médio
+215;xícara de chá;200;3;8500407;Suco de laranja;Não se aplica;Xícara de chá;Xícara de chá
+225;fatia;170;1;6803101;Mamão;Não se aplica;Fatia;Mamão - fatia média
+226;fatia;170;1;6803101;Mamão;Não se aplica;Fatia;Mamão - fatia média
+226;colher de sopa;40;2;6803101;Mamão;Não se aplica;Colher de sopa;Mamão papaya - colher de sopa cheia
+226;unidade;310;3;6803101;Mamão;Não se aplica;Unidade;Mamão papaya - unidade média
+235;fatia;200;1;6803401;Melancia;Não se aplica;Fatia;Melancia - fatia média
+235;pedaço;150;2;6803401;Melancia;Não se aplica;Pedaço;Melancia - pedaço médio
+236;fatia;90;1;6803501;Melão;Não se aplica;Fatia;Melão - fatia média
+231;unidade;140;1;6803201;Manga;Não se aplica;Unidade;Manga - espada média
+231;fatia;22;2;6803201;Manga;Não se aplica;Fatia;Manga hadden - fatia
+231;unidade pequena;60;3;6803201;Manga;Não se aplica;Unidade pequena;Manga - espada pequena
+256;unidade;8;1;6803901;Uva;Não se aplica;Unidade;Uva - unidade média
+256;cacho;170;2;6803901;Uva;Não se aplica;Cacho;Uva - cacho pequeno
+163;colher de sopa;45;1;6802701;Abacate;Não se aplica;Colher de sopa;Abacate - colher de sopa cheia picado
+163;unidade;430;2;6802701;Abacate;Não se aplica;Unidade;Abacate - unidade média
+239;unidade;12;1;6805201;Morango;Não se aplica;Unidade;Morango - unidade média
+239;unidade pequena;7;2;6805201;Morango;Não se aplica;Unidade pequena;Morango - unidade pequena
+164;fatia;75;1;6802601;Abacaxi;Não se aplica;Fatia;Abacaxi - fatia média
+200;unidade;170;1;6804201;Goiaba;Não se aplica;Unidade;Goiaba - unidade média
+200;unidade pequena;50;2;6804201;Goiaba;Não se aplica;Unidade pequena;Goiaba - unidade pequena
+251;unidade;135;1;6802201;Tangerina;Não se aplica;Unidade;Tangerina - unidade média
+251;unidade pequena;100;2;6802201;Tangerina;Não se aplica;Unidade pequena;Tangerina - unidade pequena
+242;unidade;130;1;6803601;Pera;Não se aplica;Unidade;pera - unidade média
+242;metade;65;2;6803601;Pera;Não se aplica;Metade;pera - 1/2 unidade
+207;unidade;94;1;6807801;Kiwi;Não se aplica;Unidade;Kiwi - unidade média
+260;colher de sopa;8;1;8400101;Azeite de oliva;Não se aplica;Colher de sopa;Óleo vegetal - colher de sopa
+272;colher de sopa;8;1;8400301;Óleo de soja;Não se aplica;Colher de sopa;Óleo vegetal - colher de sopa
+261;colher de sopa;32;1;7901501;Manteiga com ou sem sal;Não se aplica;Colher de sopa;Manteiga - colher de sopa cheia
+261;ponta de faca;5;2;7901501;Manteiga com ou sem sal;Não se aplica;Ponta de faca;Manteiga - ponta de faca
+263;colher de sopa;32;1;7901602;Margarina com ou sem sal;Não se aplica;Colher de sopa;Margarina - colher de sopa cheia
+263;ponta de faca;5;2;7901602;Margarina com ou sem sal;Não se aplica;Ponta de faca;Margarina - ponta de faca
+410;filé;100;1;7800401;Peito de galinha ou frango;Grelhado(a)/brasa/chur-;Filé;Frango frito - filé médio
+408;colher de sopa;20;1;7800401;Peito de galinha ou frango;Cozido(a);Colher de sopa;Frango assado - colher de sopa cheia desfiado
+408;filé;100;2;7800401;Peito de galinha ou frango;Cozido(a);Filé;Frango frito - filé médio
+377;bife;100;1;7100501;Patinho;Grelhado(a)/brasa/chur-;Bife;Bife bovino - unidade média
+346;bife;100;1;7100201;Contrafilé;Grelhado(a)/brasa/chur-;Bife;Bife bovino - unidade média
+370;bife;100;1;7100301;Alcatra;Grelhado(a)/brasa/chur-;Bife;Bife bovino - unidade média
+383;bife;100;1;7100304;Picanha;Grelhado(a)/brasa/chur-;Bife;Bife bovino - unidade média
+383;fatia;90;2;7100304;Picanha;Grelhado(a)/brasa/chur-;Fatia;Carne bovina assada - fatia média
+326;colher de sopa;25;1;7104301;Carne moída;Cozido(a);Colher de sopa;Carne bovina moída - colher de sopa cheia
+326;colher de servir;60;2;7104301;Carne moída;Cozido(a);Colher de arroz/servir;Carne bovina moída - colher de arroz cheia
+371;colher de sopa;30;1;7101001;Músculo bovino;Cozido(a);Colher de sopa;Carne bovina ensopada - colher de sopa cheia
+432;fatia;190;1;7103701;Lombo suíno;Assado(a);Fatia;Porco lombo assado - 1 fatia
+422;gomo;60;1;8102204;Linguiça (suína, bovina, mista, etc.);Frito(a);Gomo;Linguiça - gomo
+422;fatia;10;2;8102204;Linguiça (suína, bovina, mista, etc.);Frito(a);Fatia;Linguiça - gomo/fatia média
+422;colher de sopa;22;3;8102204;Linguiça (suína, bovina, mista, etc.);Frito(a);Colher de sopa;Linguiça - colher de sopa cheia picada
+439;fatia;15;1;8102901;Presunto;Não se aplica;Fatia;Presunto Sadia - fatia média
+319;unidade;41.5;1;7703002;Sardinha em conserva;Não se aplica;Unidade;Sardinha em conserva - unidade média
+319;unidade pequena;31.1;2;7703002;Sardinha em conserva;Não se aplica;Unidade pequena;Sardinha em conserva - 75% unidade média
+277;colher de sopa;16;1;7703402;Atum em conserva;Não se aplica;Colher de sopa;Atum sólido em água e sal Coqueiro - colher de sopa cheia
+488;unidade;45;1;7803301;Ovo de galinha;Cozido(a);Unidade;Ovo de galinha cozido - unidade média
+490;unidade;50;1;7803301;Ovo de galinha;Frito(a);Unidade;Ovo de galinha frito - unidade média
+490;metade;25;2;7803301;Ovo de galinha;Frito(a);Metade;Ovo de galinha frito - 1/2 unidade média
+458;copo americano;150;1;7900101;Leite de vaca integral;Não se aplica;Copo americano;Copo americano
+458;copo médio;240;2;7900101;Leite de vaca integral;Não se aplica;Copo médio;Copo médio
+458;xícara de chá;200;3;7900101;Leite de vaca integral;Não se aplica;Xícara de chá;Xícara de chá
+457;copo americano;150;1;7903601;Leite de vaca desnatado;Não se aplica;Copo americano;Copo americano
+457;copo médio;240;2;7903601;Leite de vaca desnatado;Não se aplica;Copo médio;Copo médio
+457;xícara de chá;200;3;7903601;Leite de vaca desnatado;Não se aplica;Xícara de chá;Xícara de chá
+455;copo americano;150;1;7903102;Leite achocolatado;Não se aplica;Copo americano;Copo americano
+455;copo médio;240;2;7903102;Leite achocolatado;Não se aplica;Copo médio;Copo médio
+455;xícara de chá;200;3;7903102;Leite achocolatado;Não se aplica;Xícara de chá;Xícara de chá
+448;copo americano;150;1;7901204;Iogurte natural;Não se aplica;Copo americano;Copo americano
+451;copo americano;150;1;7901201;Iogurte de qualquer sabor;Não se aplica;Copo americano;Copo americano
+461;fatia;45;1;7902001;Queijo de minas;Não se aplica;Fatia;Queijo minas padrão - fatia média
+463;fatia;20;1;7901801;Queijo muçarela;Não se aplica;Fatia;Queijo muçarela - fatia média
+467;fatia;15;1;7901701;Queijo prato;Não se aplica;Fatia;Queijo prato - fatia média
+468;colher de sopa;30;1;7902901;Requeijão;Não se aplica;Colher de sopa;Requeijão - colher de sopa cheia
+468;ponta de faca;6;2;7902901;Requeijão;Não se aplica;Ponta de faca;Requeijão - ponta de faca
+469;fatia;35;1;7902201;Queijo ricota;Não se aplica;Fatia;Ricota Marília - fatia média
+561;concha;140;1;6303102;Feijão (preto, mulatinho, roxo, rosinha, etc.);Não se aplica;Concha;Feijão branco cozido - concha média cheia
+561;colher de sopa;17;2;6303102;Feijão (preto, mulatinho, roxo, rosinha, etc.);Não se aplica;Colher de sopa;Feijão branco cozido - colher de sopa cheia
+561;colher de servir;35;3;6303102;Feijão (preto, mulatinho, roxo, rosinha, etc.);Não se aplica;Colher de arroz/servir;Feijão branco cozido - colher de arroz cheia
+567;concha;140;1;6303102;Feijão (preto, mulatinho, roxo, rosinha, etc.);Não se aplica;Concha;Feijão branco cozido - concha média cheia
+567;colher de sopa;17;2;6303102;Feijão (preto, mulatinho, roxo, rosinha, etc.);Não se aplica;Colher de sopa;Feijão branco cozido - colher de sopa cheia
+567;colher de servir;35;3;6303102;Feijão (preto, mulatinho, roxo, rosinha, etc.);Não se aplica;Colher de arroz/servir;Feijão branco cozido - colher de arroz cheia
+577;concha;160;1;6302901;Lentilha;Não se aplica;Concha;Lentilha cozida - concha média cheia
+577;colher de sopa;18;2;6302901;Lentilha;Não se aplica;Colher de sopa;Lentilha cozida - colher de sopa
+577;colher de servir;32;3;6302901;Lentilha;Não se aplica;Colher de arroz/servir;Lentilha cozida - colher de arroz
+557;colher de sopa;17;1;6301001;Amendoim (em grão) (in natura );Não se aplica;Colher de sopa;Amendoim torrado com sal - colher de sopa
+557;punhado;30;2;6301001;Amendoim (em grão) (in natura );Não se aplica;Punhado;Amendoim torrado com sal - punhado
+589;unidade;4;1;6600701;Castanha-do-pará;Não se aplica;Unidade;Castanha-do-pará - unidade
+588;unidade;2.5;1;6600801;Castanha de caju;Não se aplica;Unidade;Castanha de caju torrada - unidade média
+588;punhado;40;2;6600801;Castanha de caju;Não se aplica;Punhado;Castanha de caju torrada - punhado
+494;colher de sopa;24;1;6906602;Açúcar;Não se aplica;Colher de sopa;Açúcar refinado - colher de sopa cheia
+507;colher de sopa;15;1;6901602;Mel;Não se aplica;Colher de sopa;Mel de abelha - colher de sopa
+495;tablete;6.3;1;8507601;Chocolate;Não se aplica;Tablete;Chocolate ao leite Classic Nestlé - tablete
+471;xícara de café;50;1;8501302;Café;Não se aplica;Xícara de café;Xícara de café
+471;copo de cafezinho;50;2;8501302;Café;Não se aplica;Copo de cafezinho;Copo de cafezinho
+471;xícara de chá;200;3;8501302;Café;Não se aplica;Xícara de chá;Xícara de chá
+480;lata (350 ml);350;1;8200101;Refrigerante de cola tradicional;Não se aplica;Lata (350 ml);Lata de 350ml
+480;copo americano;150;2;8200101;Refrigerante de cola tradicional;Não se aplica;Copo americano;Copo americano
+480;copo médio;240;3;8200101;Refrigerante de cola tradicional;Não se aplica;Copo médio;Copo médio
+481;lata (350 ml);350;1;8200301;Refrigerante de guaraná tradicional;Não se aplica;Lata (350 ml);Lata de 350ml
+481;copo americano;150;2;8200301;Refrigerante de guaraná tradicional;Não se aplica;Copo americano;Copo americano
+481;copo médio;240;3;8200301;Refrigerante de guaraná tradicional;Não se aplica;Copo médio;Copo médio
+540;concha;225;1;7701901;Feijoada;Não se aplica;Concha;Feijoada caseira - concha média cheia

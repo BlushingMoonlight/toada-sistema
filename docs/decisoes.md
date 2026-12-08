@@ -3,8 +3,54 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-182**.
+Próximo número livre: **DEC-183**.
 
+## DEC-182 — A comida e a água no servidor: a base da TACO, o registro (workflow 30) e a água (workflow 33)
+
+08/12/2026. Saiu no PR 21a (`sql/026_comida_agua.sql`, `sql/027_alimentos.sql`, os workflows 30 e 33, o teste
+`testes/sql/comida.sql`, o `scripts/gerar_alimentos.mjs` e os dados de `dados/alimentos/`). Aplica a seção Comida da
+[árvore](fluxo/arvore.md) (C, C2, C6, C7, C8 e V4), a DEC-019 (o número aproximado com a faixa), a DEC-030, a
+DEC-054, a DEC-056 e a DEC-064, sem mudar o fluxo. Sem IA. O código de barras (o 32) é o PR 21b; as telas, o PR 22.
+
+- **A base de alimentos:** os 597 alimentos da TACO (4ª ed., NEPA/UNICAMP, 2011), por 100 g (por 100 ml nos
+  líquidos), e 180 medidas caseiras de 88 deles, da Tabela de Medidas Referidas do IBGE (POF 2008-2009), citadas em
+  cada linha. O que a TACO não tem ("NA", "Tr", "*" e a célula em branco) fica vazio, nunca zero, e o total que usa um
+  vazio sai marcado como incompleto. A família das trocas e as marcas dos grupos da semana (ferro, cálcio, leguminosa,
+  fruta ou verdura, tempero, origem animal) saem só das regras escritas em `conhecimento/`; o resto fica vazio. A lupa
+  de sódio é calculada: 600 mg por 100 g, 300 mg por 100 ml. O `sql/027` é gerado pelo `gerar_alimentos.mjs`, e o
+  `--conferir` (na Action "Conferir n8n e SQL") acusa o SQL que não bate com os dados. A origem, a licença e a
+  conferência à mão estão no `dados/alimentos/LEIA-ME.md`.
+- **Registrar (C2):** pela busca ou repetindo uma recente (grava direto, com "Desfazer"). A busca olha só a base (nunca
+  o Open Food Facts na hora, Q-236), põe primeiro o que a pessoa mais registrou em 90 dias e, sem texto, mostra só os
+  frequentes. A refeição é sugerida pela hora de Brasília (café das 4h às 10h, almoço até as 15h, lanche até as 18h,
+  jantar até as 23h, senão outra). A hora do registro vai de 30 dias para trás a 10 minutos para a frente. O `id_local`
+  do aparelho faz o mesmo registro nunca entrar duas vezes, para a fila sem internet, que guarda só o que já estava na
+  tela (Q-234).
+- **Os números:** copiados do alimento na hora do registro, para mudar a base não mudar o que já foi comido. O total
+  é aproximado, com a faixa pela confiança: código 10%, base 20%, foto 40% para cada lado (Q-232).
+- **Ver, mudar e apagar (C6):** "Salvar" troca a refeição, a hora e os itens; a lista vazia é recusada (tirar tudo é
+  "Apagar refeição"). Apagar devolve a cópia para o "Desfazer". A água tem o mesmo: mudar e apagar um registro (C7).
+- **A água (C7):** "+ água" grava o recipiente da pessoa (250 ml até ela escolher em V4); a meta é a do 34 (só a
+  base, por enquanto); com doença renal, sem meta (DEC-056). O sal do dia vem pela lupa, pelo nome do alimento e
+  quantas vezes, com o aviso de que o sal de casa não entra; nunca em miligramas fora do Modo profissional (DEC-064).
+- **As preferências (V4):** as restrições, as escolhas, o que não gosta (até 30) e o recipiente, com o
+  `historico_perfil` na parte nova `comida`.
+- **O carboidrato e a gordura (C8):** a gordura é 25% das calorias, nunca abaixo de 0,5 g/kg (o piso de
+  `conhecimento/nutricao/necessidades.md`, seção 6, que é opinião sem fonte confirmada, Q-233); o carboidrato é o
+  resto. Só para ver, com o "Por que este número", sem "Mudar meta". Sem meta de calorias, nenhum dos dois; sem meta de
+  proteína (doença renal), sem carboidrato.
+- **As proteções:** sem o consentimento de saúde, ou com a conta à espera do responsável, nada se lê nem se grava
+  (Q-235). De 14 a 17, na gestação e com transtorno alimentar, nenhuma caloria, carboidrato nem gordura sai do 30, só a
+  proteína e as refeições. Nenhuma execução fica guardada.
+- **A foto fica para depois (Q-230):** o 31 não entra neste PR; a `foto_ligada()` é sempre falsa, o 30 devolve
+  `pode_foto: false` e C2 abre em "Buscar alimento". Para o 32, o `sql/026` já cria as colunas do código e a
+  `codigos_sem_produto` (apagada pela limpeza diária depois de 7 dias).
+- **Os meus dados e o apagar** levam a comida, a água e as preferências; a comida é a parte nova do `apagar_perfil`
+  (workflow 11).
+- **Recriadas, a partir da última versão de cada uma:** `metas_do_dia` (do `sql/021`), `por_que` (do `sql/022`),
+  `meus_dados` e `apagar_perfil` (do `sql/024`) e `limpeza_diaria` (do `sql/014`). A conta das metas (`calcular_metas`)
+  não mudou, e o `motor.js` do app também não.
+- **Ficam em aberto:** as Q-230 a Q-237.
 ## DEC-181 — O Hoje no servidor, sem IA (workflow 23)
 
 07/12/2026. Saiu no PR 19c (`sql/025_personal_hoje.sql`, o workflow 23, o teste `testes/sql/personal_hoje.sql`). Aplica
