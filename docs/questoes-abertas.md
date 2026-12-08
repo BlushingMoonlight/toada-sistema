@@ -10,7 +10,7 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-224**. (A Q-129 ficou sem uso.)
+Próximo número livre: **Q-226**. (A Q-129 ficou sem uso.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
@@ -22,6 +22,17 @@ pela DEC-115); a Q-187 (as ações rápidas do Hoje), a DEC-113; a Q-188 (a tela
 dos códigos) virou a DEC-111. A última da Fase 2, a Q-174, virou a DEC-089; as do banco no Supabase (Q-175 a Q-179 e
 Q-181) viraram as DEC-095 a DEC-099 e a DEC-101, e a Q-180 saiu com o Supabase (DEC-110); o nome do app (Q-182) virou a
 DEC-102, e o artigo (Q-185), a DEC-105. Depois vêm as tarefas do Jean, separadas: não mudam o fluxo nem o desenho.
+
+- **Q-224** Até a Q-016 fechar, a conferência de segurança (workflow 21) usa os rascunhos dos textos fixos e das
+  listas de palavras de risco do `sql/024` (DEC-180), e a resposta vem com `rascunho: true`. Vale assim? O PR 20
+  continua travado pela Q-016. Para a revisão das listas, três falsos positivos que ficaram de propósito, por serem
+  mais seguros: "quero me matar de treinar" (sofrimento), "fiz jejum longo de 16h" (transtorno alimentar) e "não
+  tenho dor no peito" (a lista não entende negação). E dois limites da dor articular: "dor joelho" e "o joelho está
+  doendo" não acendem, e a região da 7.3 sai do texto inteiro, não só de perto da dor. **Sugestão:** sim; o rascunho protege mais do que nada, e o 20 só
+  abre com a Q-016 fechada (ia.md, seção 7).
+- **Q-225** O workflow 21 ainda não avisa o responsável de 14 a 17 (a 9.6 e a 9.8 dizem que avisam). **Sugestão:** um
+  e-mail fixo pelo Resend, sem conteúdo de saúde, no padrão do `sql/018`, ligado à Q-065 (o que o responsável vê)
+  (ia.md, seção 7).
 
 ## Tarefas fora do esqueleto (DEC-031)
 

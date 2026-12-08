@@ -499,7 +499,16 @@ dado a outro e diz a confiança. A confiança diz o quanto **a associação** co
 
 ## Questões abertas para o Jean
 
-Todas respondidas (a última, a Q-223, como o alerta de segurança sai, virou a DEC-176):
+Em aberto (do PR 19a, DEC-180; também em [questoes-abertas.md](../questoes-abertas.md)):
+
+- **Q-224** Até a Q-016 fechar, o workflow 21 usa os rascunhos dos textos fixos e das palavras de risco, com
+  `rascunho: true` na resposta; o PR 20 segue travado pela Q-016. Falsos positivos que ficam, para a revisão: "quero
+  me matar de treinar", "fiz jejum longo de 16h" e "não tenho dor no peito"; e "dor joelho" e "o joelho está doendo" não acendem, e a região
+  da 7.3 sai do texto inteiro. **Sugestão:** sim.
+- **Q-225** O aviso ao responsável de 14 a 17 (a 9.6 e a 9.8) ainda não sai. **Sugestão:** e-mail fixo pelo Resend,
+  sem conteúdo, no padrão do `sql/018`, ligado à Q-065.
+
+Respondidas (a última, a Q-223, como o alerta de segurança sai, virou a DEC-176):
 
 1. ~~Nome~~ → Dani (DEC-041), no feminino (DEC-042); a pessoa não troca o nome (DEC-043).
 2. ~~Profissionais~~ → sim, sem o desenho depender deles (DEC-011).

@@ -233,6 +233,7 @@ Grupo a mais, que não estava no pedido, mas a Dani e a exclusão de dados preci
 | `proposta` | Uma mudança que a Dani sugeriu e espera confirmação (meta, treino): o que muda, por quê, estado (esperando, aceita, recusada) e o `protocolo_usado` | registro | — | Nunca | IA | Telas, Motor | S | S |
 | `aviso_enviado` | Cada aviso mandado fora do app: quando, por qual canal, o gatilho, se foi aberto | registro | — | Nunca | Avisos | Avisos, Personal | S | N |
 | `ultimo_uso` | Última vez que a pessoa abriu o app ou registrou algo | data e hora | — | Nunca | Aparelho | Avisos, Personal | S | N |
+| `texto_mostrado` | Os textos fixos de uma vez só que a pessoa já recebeu (a 9.4 da gestação): a chave e quando; entra nos meus dados e sai com "Apagar a saúde" (DEC-180) | registro | — | Nunca | Sistema | Personal | N | S |
 | `pedido_exclusao` | Pedido de exclusão da conta: data, prazo (7 dias para desfazer, DEC-030), estado | registro | — | Nunca | Pessoa | Sistema | N | N |
 
 ## 13. Pedido de acesso
@@ -255,7 +256,8 @@ são a base técnica de `conhecimento/` (DEC-051), publicada pelo workflow 04.
 | `uso_ia` | Cada chamada à IA: a pessoa, a função (conversa, foto, resumo, aviso), o modelo, os tokens (entrada, em cache, escrita no cache, saída e raciocínio, DEC-178) e o custo (calculado pelo 77 com o preço do dia). Nunca o texto. Fica 13 meses (DEC-157) | registro | — | Nunca | Sistema | Administrador | S | N |
 | `preco_ia` | O preço por milhão de tokens de cada modelo, mudado pelo Jean quando a OpenAI muda | registro | — | Nunca | Administrador | Sistema | S | — |
 | `falha` | Cada falha de workflow: o número do workflow, o tipo do erro, quando, quantas vezes, se foi resolvida (DEC-018). Nunca o conteúdo | registro | — | Nunca | Sistema | Administrador | S | — |
-| `texto_fixo` | As mensagens de segurança e a lista de palavras de risco, com cada versão (rascunho, publicada, data) | registro | — | Nunca | Administrador | Personal, Motor | S | — |
+| `texto_fixo` | As mensagens de segurança e a lista de palavras de risco, com cada versão (rascunho, publicada, data) e a faixa (todas ou 14 a 17; DEC-180) | registro | — | Nunca | Administrador | Personal, Motor | S | — |
+| `evento_seguranca` | Cada sinal de segurança que acendeu: o tipo, a origem (lista, Dani ou regra) e a hora, **sem a pessoa**; só para a contagem da tela AS (DEC-180) | registro | — | Nunca | Sistema | Administrador | N | N |
 | `registro_admin` | Cada entrada e ação do administrador, com o antes e o depois (12 meses). Nunca senha, código nem e-mail | registro | — | Nunca | Sistema | Administrador | N | N |
 | `acesso_admin` | O e-mail do administrador (do segredo `ADMIN_EMAIL` do GitHub, DEC-146) e a senha só como resumo bcrypt; sem senha, a entrada é o primeiro acesso | registro | — | Nunca | Sistema (a Action) e Administrador | Sistema | S | N |
 | `codigo_admin` | Cada código de 6 números da entrada ou da senha nova, só como resumo, preso ao resumo do desafio (DEC-147): para quê, quando vence (10 minutos), as tentativas e se já foi usado. Sai em 1 dia | registro | — | Nunca | Sistema | Sistema | N | — |
