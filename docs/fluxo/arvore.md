@@ -195,8 +195,7 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 - **Dados:** `refeicao`, `item_refeicao`, `consumo_dia`, `meta_*`, `registro_agua`, `sodio_dia`, `ideias_refeicao`,
   `grupos_semana`.
 - **Vai para:** C2, C6, C7, C8, C9, C10.
-- **Até o registro da comida (PRs 21 e 22, DEC-177):** só a linha "Metas do dia", com a frase de que o registro chega
-  depois.
+- **No app:** C, C2/C3, C6, C7 e V4 saíram no PR 22 (DEC-183), no lugar da Comida provisória da DEC-177.
 
 #### Registrar refeição (C2) — 1 toque do Início (ação rápida) ou 2 pela seção
 

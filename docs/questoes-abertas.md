@@ -10,7 +10,7 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-239**. (A Q-129, a Q-228 e a Q-229 ficaram sem uso.)
+Próximo número livre: **Q-241**. (A Q-129, a Q-228 e a Q-229 ficaram sem uso.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
@@ -75,6 +75,12 @@ DEC-102, e o artigo (Q-185), a DEC-105. Depois vêm as tarefas do Jean, separada
   O dado fica no banco. Vale assim, ou a portabilidade (LGPD, art. 18, V) pede tudo? **Sugestão:** não mostrar
   (proteção da DEC-063 acima da portabilidade; o dado continua no banco e sai se a pessoa deixar de estar na regra)
   (arquitetura.md).
+
+- **Q-239** Os textos novos das telas da comida: "Uma busca já resolve.", "Falta o seu responsável", "Nada registrado
+  nesse dia", "Dia anterior", "Dia seguinte" e "Esse dia já passou do prazo". Podem ficar? **Sugestão:** sim, e entram
+  no [voz.md](design/voz.md) num PR de texto (DEC-183).
+- **Q-240** As restrições de V4 são só as 4 do protótipo (lactose, glúten, amendoim e frutos do mar). Acrescentar
+  outras? **Sugestão:** acrescentar ovo e castanhas; a restrição por religião fica para a conversa com a Dani (DEC-183).
 
 ## Tarefas fora do esqueleto (DEC-031)
 

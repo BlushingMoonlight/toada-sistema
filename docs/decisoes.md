@@ -3,7 +3,30 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-183**.
+Próximo número livre: **DEC-184**.
+
+## DEC-183 — As telas da comida e da água no app (C, C2, C3, C6, C7 e V4)
+
+08/12/2026. Saiu no PR 22 do `toada` (`app/comida/` e `app/voce/comida.html`), com as capturas em
+`docs/design/capturas/app/comida/`. Aplica a DEC-182 na tela e tira a Comida provisória da DEC-177, sem mudar o fluxo
+da [árvore](fluxo/arvore.md).
+
+- **As telas:** C (o dia, as refeições, o total contra as metas e a água), C2 e C3 numa página só (buscar, repetir e
+  conferir; o "‹ Voltar" do aparelho volta de C3 para C2), C6 (ver, mudar e apagar uma refeição, com "Desfazer"), C7
+  (a água do dia, mudar e apagar) e V4 ("Preferências de comida", em Você › Sobre você, entre Corpo e Saúde e
+  segurança). C8, C9 e C10 continuam como estão (C9 e C10 vêm com os workflows 35 e 36).
+- **De 14 a 17, na gestação e com alerta de transtorno alimentar:** calorias, carboidrato e gordura não aparecem nem
+  deixam lugar vazio (DEC-063, DEC-054, DEC-182). A conta de 14 a 17 que espera o responsável vê a explicação e não
+  grava nada.
+- **"Repetir"** grava direto e mostra o "Desfazer" em C, como diz a DEC-182, sem passar por C3.
+- **Sem internet:** o registro entra na fila do aparelho com o `id_local` (Q-234); fora da fila, nada da comida fica
+  guardado no aparelho. A fila descarta o registro que o servidor recusou ("ok: false", por exemplo a data que passou
+  do prazo) em vez de tentar para sempre; o que caiu por falta de rede continua na fila.
+- **Registro num dia passado** (até 30 dias, DEC-182): a hora é a típica da refeição, no horário de Brasília (café 8h,
+  almoço 12h30, lanche 16h, jantar 20h); a água, meio-dia.
+- **V4:** as 4 restrições do protótipo (lactose, glúten, amendoim e frutos do mar); o que já estiver salvo fora delas
+  não se perde ao salvar (Q-240).
+- Os textos novos da tela esperam o Jean (Q-239).
 
 ## DEC-182 — A comida e a água no servidor: a base da TACO, o registro (workflow 30) e a água (workflow 33)
 

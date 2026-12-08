@@ -1,9 +1,10 @@
 # Índice das decisões que valem
 
-Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 164
+Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 165
 decisões valem; 18 substituídas por inteiro ficam de fora. Para ler uma, busque `## DEC-NNN` no decisoes.md e leia só
 o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 
+- **DEC-183** As telas da comida e da água no app (C, C2, C3, C6, C7 e V4)
 - **DEC-182** A comida e a água no servidor: a base da TACO, o registro (workflow 30) e a água (workflow 33)
 - **DEC-181** O Hoje no servidor, sem IA (workflow 23)
 - **DEC-180** A conferência de segurança e a busca na base no servidor (workflows 21 e 24)
