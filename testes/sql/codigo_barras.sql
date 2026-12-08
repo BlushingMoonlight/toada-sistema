@@ -124,8 +124,16 @@ BEGIN
   n := n + 1; ASSERT r ->> 'achado' = 'false' AND NOT r ? 'buscar' AND (SELECT count(*) FROM toada.consultas_off) = q
                      AND (SELECT vezes FROM toada.codigos_sem_produto WHERE codigo_barras = '7890000000017') = 2, 'o código sem produto não pergunta de novo em 7 dias';
   n := n + 1; ASSERT NOT EXISTS (SELECT 1 FROM toada.codigos_sem_produto c WHERE to_jsonb(c) ?| ARRAY['pessoa_id', 'pessoa']), 'o código sem produto não diz quem leu';
-  UPDATE toada.codigos_sem_produto SET ultimo_em = now() - interval '8 days' WHERE codigo_barras = '7890000000017';
-  n := n + 1; ASSERT (toada.produto_do_codigo(ana, '7890000000017') ->> 'buscar')::boolean, 'depois de 7 dias, pergunta de novo';
+  -- Os 7 dias contam da última pergunta ao OFF (primeiro_em), não da última leitura: ler toda semana não trava o código.
+  UPDATE toada.codigos_sem_produto SET primeiro_em = now() - interval '8 days', ultimo_em = now() - interval '1 day' WHERE codigo_barras = '7890000000017';
+  n := n + 1; ASSERT (toada.produto_do_codigo(ana, '7890000000017') ->> 'buscar')::boolean, 'depois de 7 dias da pergunta, pergunta de novo, mesmo lido ontem';
+  PERFORM toada.gravar_produto_off(ana, '7890000000017', 404, '{"status": 0}');
+  n := n + 1; ASSERT (SELECT primeiro_em > now() - interval '1 minute' FROM toada.codigos_sem_produto WHERE codigo_barras = '7890000000017'), 'a nova pergunta recomeça os 7 dias';
+  -- O produto velho que agora volta 404: serve o velho e ganha mais 90 dias (não pergunta a cada leitura).
+  UPDATE toada.alimentos SET atualizado_em = now() - interval '91 days' WHERE id = id1;
+  r := toada.gravar_produto_off(ana, '7891000100103', 404, '{"status": 0}');
+  n := n + 1; ASSERT (r ->> 'achado')::boolean AND (SELECT atualizado_em > now() - interval '1 minute' FROM toada.alimentos WHERE id = id1)
+                     AND NOT (toada.produto_do_codigo(ana, '7891000100103') ? 'buscar'), 'o produto velho com 404 vale mais 90 dias';
   -- Achou sem a tabela: como não achou.
   r := toada.gravar_produto_off(ana, '7890000000024', 200, '{"status": 1, "product": {"product_name": "Sem tabela", "nutriments": {}}}');
   n := n + 1; ASSERT r ->> 'achado' = 'false' AND NOT EXISTS (SELECT 1 FROM toada.alimentos WHERE codigo_barras = '7890000000024'), 'sem a tabela: como não achou';

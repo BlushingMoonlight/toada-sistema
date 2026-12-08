@@ -168,7 +168,7 @@ BEGIN
   END IF;
   IF NOT v_tem THEN
     UPDATE toada.codigos_sem_produto SET ultimo_em = now(), vezes = vezes + 1
-     WHERE codigo_barras = v_c AND ultimo_em > now() - interval '7 days';
+     WHERE codigo_barras = v_c AND primeiro_em > now() - interval '7 days';   -- os 7 dias contam da última pergunta ao OFF
     IF FOUND THEN RETURN jsonb_build_object('ok', true, 'achado', false, 'codigo', v_c); END IF;
   END IF;
   -- O teto: uma pergunta de cada vez na conta (a trava da tabela), 60 por minuto no total.
@@ -259,12 +259,16 @@ BEGIN
   END IF;
 
   IF p_status = 404 OR (p_status = 200 AND jsonb_typeof(p_resposta) = 'object' AND p_resposta ? 'status') THEN
-    -- Não achou, ou achou sem a tabela: a próxima leitura não pergunta de novo por 7 dias. O produto velho, se houver,
-    -- continua valendo.
+    -- Não achou, ou achou sem a tabela: a próxima leitura não pergunta de novo por 7 dias (contados desta pergunta,
+    -- no primeiro_em). O produto velho, se houver, continua valendo e ganha mais 90 dias, para não gastar o teto a
+    -- cada leitura.
     SELECT id INTO v_id FROM toada.alimentos WHERE codigo_barras = v_c;
-    IF v_id IS NOT NULL THEN RETURN jsonb_build_object('ok', true, 'achado', true, 'produto', toada.produto_vista(v_id, p_pessoa, v_sem)); END IF;
+    IF v_id IS NOT NULL THEN
+      UPDATE toada.alimentos SET atualizado_em = now() WHERE id = v_id AND fonte = 'off';
+      RETURN jsonb_build_object('ok', true, 'achado', true, 'produto', toada.produto_vista(v_id, p_pessoa, v_sem));
+    END IF;
     INSERT INTO toada.codigos_sem_produto (codigo_barras) VALUES (v_c)
-    ON CONFLICT (codigo_barras) DO UPDATE SET ultimo_em = now(), vezes = toada.codigos_sem_produto.vezes + 1;
+    ON CONFLICT (codigo_barras) DO UPDATE SET primeiro_em = now(), ultimo_em = now(), vezes = toada.codigos_sem_produto.vezes + 1;
     RETURN jsonb_build_object('ok', true, 'achado', false, 'codigo', v_c);
   END IF;
 
