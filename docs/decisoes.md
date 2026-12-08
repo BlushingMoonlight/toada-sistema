@@ -3,7 +3,48 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-184**.
+Próximo número livre: **DEC-185**.
+
+## DEC-184 — O código de barras pelo Open Food Facts: o servidor (workflow 32) e a tela C4
+
+08/12/2026. Saiu no PR 21b, em par: no `toada-sistema`, o `sql/028_codigo_barras.sql`, o workflow 32 e o teste
+`testes/sql/codigo_barras.sql`; no `toada`, a tela C4 (`app/comida/codigo.html`), o "Ler código de barras" em C2 e o
+leitor em `assets/leitor/`, com as capturas em `docs/design/capturas/app/comida/` (`codigo-*` e `registrar-codigo-*`).
+Aplica C2 e C4 da [árvore](fluxo/arvore.md) e a jornada 3, com as colunas e a tabela que o `sql/026` já criou (DEC-182).
+Sem IA. O fluxo não muda: são os mesmos 3 toques do Início.
+
+- **O pedido:** `POST /produto { codigo }`, com a sessão (todo caminho do app é POST, DEC-174; o `GET /produto/:codigo`
+  do rascunho saiu). O código é conferido pelo dígito verificador (GS1: EAN-8, UPC-A, EAN-13, GTIN-14) no app e no
+  banco; o UPC-A vira o EAN-13 com o 0 na frente, como o Open Food Facts guarda.
+- **A base própria primeiro:** o produto que já está na base serve na hora; o do Open Food Facts vale 90 dias e depois
+  é perguntado de novo (o que já foi comido não muda, os números ficam copiados no item). O código que o Open Food
+  Facts não conhece fica 7 dias sem nova pergunta (`codigos_sem_produto`, sem pessoa). Um produto de outra fonte com o
+  mesmo código (o rótulo conferido, depois) nunca é trocado.
+- **O Open Food Facts:** a API v2 de leitura, sem login, com o User-Agent do Toada e só os campos da tabela. O pedido
+  leva só o código: nada da pessoa sai do Toada. No máximo 60 perguntas por minuto, somando todos (o limite deles é
+  100); cheio, o produto velho serve, ou a tela diz "tente de novo em um minuto". Fora do ar, nada se grava. Os
+  números entram por 100 g (por 100 ml no líquido); o sódio e os minerais passam de g para mg; o que falta, não é
+  número ou passa do teto fica vazio, nunca zero; sem calorias nem proteína, o produto conta como não achado. A porção
+  do rótulo vira a medida "porção". Os alergênicos do Open Food Facts não entram (Q-241).
+- **A porção sugerida:** a última que a pessoa registrou desse produto; senão a do rótulo; sem ela, 100 g (ou 100 ml).
+  Na tela: meia porção, 1 porção (ou a sugerida, quando é outra) e "Outra quantidade", em gramas ou ml. A tabela da
+  tela é a conta da porção escolhida; ao salvar, o servidor calcula de novo, pela base, com a confiança alta (±10%,
+  Q-232). O registro é o do workflow 30 (`POST /refeicao`, origem `codigo`), com a fila sem internet e o "Desfazer" em
+  Comida, como a busca.
+- **O crédito (ODbL):** a tela que mostra um produto do Open Food Facts mostra "Dados do produto: © Open Food Facts
+  contributors, sob a licença ODbL." (C4, e C2 quando a busca lista um produto dele). A base do Toada não é publicada;
+  se um dia for, o que veio do Open Food Facts sai sob a ODbL (Q-243).
+- **A câmera:** o Safari não tem o `BarcodeDetector` ligado (tecnico.md, seção 4); o app usa o `barcode-detector` 3.2.5
+  com o `zxing-wasm` 3.1.8 (MIT), servidos do próprio site, nunca de outro endereço. A leitura é sozinha: o mesmo
+  código em duas leituras seguidas. A imagem nunca sai do aparelho, e a câmera fecha ao ler, ao sair da tela ou ao
+  esconder o app. Sem câmera ou com ela bloqueada, a tela explica como liberar e fica com "Digitar o código" e
+  "Buscar pelo nome".
+- **Não achou:** "Não achei esse produto", com "Buscar pelo nome" (a ação principal) e "Ler outro código". O
+  "Fotografar a tabela" fica escondido até o workflow 31 (Q-230), como a câmera da foto em C2.
+- **As proteções:** sem o consentimento de saúde, ou com a conta à espera do responsável, nada se procura nem se grava
+  (o app explica, como em C2). De 14 a 17, na gestação e com transtorno alimentar, só a proteína: nem as calorias, nem
+  o carboidrato, nem a gordura, nem por 100 g. O sódio em mg nunca sai; a lupa sai. Nenhuma execução fica guardada.
+- **Ficam em aberto:** as Q-241 a Q-243.
 
 ## DEC-183 — As telas da comida e da água no app (C, C2, C3, C6, C7 e V4)
 
