@@ -73,9 +73,51 @@ Substitui o visual da página inicial da DEC-151 (o conteúdo, a ordem e a açã
 - **No `toada`:** `index.html`, `assets/design/pulso.css`, `assets/site/pulso.js`, `assets/vendor/three/` e os tokens
   (DEC-292), com o `verificar_design.mjs` (DEC-291). As capturas e o vídeo estão em [telas.md](design/telas.md).
 
+## DEC-239 — Os cortes do teste de campo pela tabela de Cooper, valendo (Q-284)
+
+09/12/2026. Resposta do Jean, pelo orquestrador: os cortes entram valendo, e não em rascunho, com a referência do
+teste de Cooper. Saiu no PR do ciclo do treino (entrega 2, o sql/038 e o workflow 44), no `toada-sistema`.
+
+- **A referência:** Cooper, K. H. (1968), "A means of assessing maximal oxygen uptake", JAMA 203: 201-204, na tabela
+  de normas de 12 minutos publicada pela Topend Sports (lida em 09/12/2026).
+- **O que mudou:** os cortes de antes (1,6 e 2,2 km) são os dos homens de 20 a 29 anos. A tabela pede outros para as
+  mulheres e para as outras idades, e agora eles valem por sexo e idade:
+
+  | Faixa | Homens: "começando" abaixo de | Homens: "já treina" a partir de | Mulheres: "começando" abaixo de | Mulheres: "já treina" a partir de |
+  |---|---|---|---|---|
+  | 18 a 29 | 1.600 m | 2.200 m | 1.500 m | 1.800 m |
+  | 30 a 39 | 1.500 m | 1.900 m | 1.400 m | 1.700 m |
+  | 40 a 49 | 1.400 m | 1.700 m | 1.200 m | 1.500 m |
+  | 50 ou mais | 1.300 m | 1.600 m | 1.100 m | 1.400 m |
+
+  Entre os dois cortes, ou se caminhou, "voltando". "Começando" é abaixo do Poor da tabela; "já treina", do Average
+  para cima.
+- **O que a tabela não diz:** ela começa aos 20; de 18 a 19, vale a faixa de 20 a 29. Sem o sexo ("prefiro não
+  dizer"), valem os cortes dos homens, os mais altos: na dúvida, o nível mais leve. De 14 a 17, nenhum teste (DEC-237).
+- **Fato e opinião:** os números são da tabela (fato); levar "Poor" a "começando" e "Average" a "já treina" é a regra
+  do Toada (opinião), aprovada pelo Jean.
+
+## DEC-238 — As respostas do Jean sobre a musculação (Q-280 a Q-283)
+
+09/12/2026. Respostas do Jean, pelo orquestrador. Saiu no PR da musculação (entrega 2, o sql/037 e o workflow 41), no
+`toada-sistema`, e nas telas do treino, no `toada`.
+
+- **O esforço (Q-280):** fica o "como foi" de 1 a 5, vezes 2, na carga da sessão (DEC-233). Nada muda na tela.
+- **A dor na articulação em "Outro lugar" (Q-281):** a folha do "Senti dor" pergunta "Em qual parte?" (punho,
+  cotovelo, quadril, tornozelo ou "Outra parte") antes da 7.3. Com a parte escolhida, a lesão entra com a região, a 7.3
+  sai com ela e os exercícios da região saem da sessão. No "Outra parte", a lesão fica como `outra` e a tela só diz para
+  parar o exercício. Toques: "Senti dor" › "Outro lugar" › "Na articulação" › a parte › "Pronto", 5 (o pescoço não
+  entrou: não está nas regiões do catálogo das lesões).
+- **De 14 a 17, a série a mais (Q-282):** primeiro as repetições até 15, depois a terceira série com a mesma carga
+  (as repetições voltam ao início da faixa), e só então a carga, nas mesmas regras de folga e de prazo. A terceira série,
+  depois de feita uma vez, fica (`toada.series_adolescente`); na semana leve e na versão leve, sai uma série, como para
+  todos.
+- **A dor no peito nos eventos de segurança (Q-283):** o "Senti dor" no peito conta na tela Segurança das pessoas, sem
+  pessoa nem texto, com a origem `pessoa` (a regra da `eventos_seguranca` passou a aceitá-la).
+
 ## DEC-237 — O teste de campo: uma oferta, o resultado vira o nível de corrida
 
-09/12/2026. Saiu no PR do ciclo do treino (entrega 2, o sql/046 e o workflow 44), no `toada-sistema`.
+09/12/2026. Saiu no PR do ciclo do treino (entrega 2, o sql/038 e o workflow 44), no `toada-sistema`.
 
 - **Quem recebe a oferta (DEC-060):** quem tem 18 ou mais, tem corrida nas modalidades e tem conta há 2 semanas, sem
   triagem positiva (o modo cuidado, a gestação, o problema no coração), sem alerta de segurança e sem lesão aberta. A
@@ -83,9 +125,9 @@ Substitui o visual da página inicial da DEC-151 (o conteúdo, a ordem e a açã
   base), e ela fica até a pessoa aceitar ou recusar. De 14 a 17, nunca.
 - **O teste:** correr ou caminhar 12 minutos num ritmo confortável; a pessoa registra a distância e se precisou
   caminhar. O Toada não grava o percurso.
-- **O resultado:** abaixo de 1,6 km, "começando"; abaixo de 2,2 km, ou se caminhou, "voltando"; a partir de 2,2 km,
-  "já treina". O nível vira a experiência de corrida (o plano se monta de novo, com o ciclo mantido). Os cortes estão
-  em rascunho até o CREF (Q-284). Os testes repetidos de Evolução (E9) só comparam (DEC-063).
+- **O resultado:** pelos cortes da tabela de Cooper, por sexo e idade (DEC-239): abaixo do "fraco", "começando"; até o
+  "abaixo da média", ou se caminhou, "voltando"; da média para cima, "já treina". O nível vira a experiência de corrida
+  (o plano se monta de novo, com o ciclo mantido). Os testes repetidos de Evolução (E9) só comparam (DEC-063).
 - **O que muda no entrada.md:** o teste era 1 km com o tempo, gravado em `teste_fisico`; passa a ser 12 minutos com a
   distância, gravado em `testes_campo`, como na prancheta aprovada (`prototipo/treino/teste-campo.html`).
 - **O que ainda não sai:** a oferta chega pela pergunta do dia no Hoje, que é da sessão da base (o 23 chama a
@@ -95,7 +137,7 @@ Substitui o visual da página inicial da DEC-151 (o conteúdo, a ordem e a açã
 
 ## DEC-236 — Na semana leve, o treino é a versão mais leve
 
-09/12/2026. Saiu no PR do ciclo do treino (entrega 2, o sql/046 e o workflow 44), no `toada-sistema`.
+09/12/2026. Saiu no PR do ciclo do treino (entrega 2, o sql/038 e o workflow 44), no `toada-sistema`.
 
 - Na semana leve (pelo calendário ou pelos sinais aceitos), o treino de hoje já abre na versão mais leve de T2 (uma
   série a menos por exercício e a mesma carga, sem subir), e o "Começar" sempre começa assim. Com 2 ou 3 séries, uma a
@@ -104,9 +146,9 @@ Substitui o visual da página inicial da DEC-151 (o conteúdo, a ordem e a açã
 
 ## DEC-235 — A semana leve pelo calendário e pelos sinais, como proposta
 
-09/12/2026. Saiu no PR do ciclo do treino (entrega 2, o sql/046 e o workflow 44), no `toada-sistema`.
+09/12/2026. Saiu no PR do ciclo do treino (entrega 2, o sql/038 e o workflow 44), no `toada-sistema`.
 
-- **O calendário:** a última semana do ciclo é leve (6 semanas para adultos e 4 de 14 a 17, sql/045). Ela é pulada
+- **O calendário:** a última semana do ciclo é leve (6 semanas para adultos e 4 de 14 a 17, sql/037). Ela é pulada
   quando uma semana leve pelos sinais veio nas 2 semanas antes dela.
 - **Os sinais (motor.md, peça 14), nos últimos 7 dias, um basta:** a disposição baixa ("Com cansaço" ou "Com dor") em
   2 treinos; a carga da semana 30% ou mais acima da média das 4 anteriores (com pelo menos 3 delas com treino); as
@@ -127,7 +169,7 @@ Substitui o visual da página inicial da DEC-151 (o conteúdo, a ordem e a açã
 
 ## DEC-234 — O "Senti dor" no treino, com texto fixo e sem IA
 
-09/12/2026. Saiu no PR da musculação (entrega 2, o sql/045 e o workflow 41), no `toada-sistema`.
+09/12/2026. Saiu no PR da musculação (entrega 2, o sql/037 e o workflow 41), no `toada-sistema`.
 
 - **Onde:** "Senti dor" fica em T3, no treino em andamento (arvore.md). A pessoa diz onde (ombro, joelho, costas ou
   outro lugar) e como (cansaço do músculo, dor na articulação ou dor no peito). Sem conversa e sem IA: o texto é o fixo
@@ -136,15 +178,15 @@ Substitui o visual da página inicial da DEC-151 (o conteúdo, a ordem e a açã
   pausa o treino até o alerta fechar ("Já fui atendido", DEC-175).
 - **Dor na articulação:** grava a lesão da região (costas vira lombar; outro lugar vira `outra`), mostra a 7.3 com a
   região ("Vou tirar os exercícios do joelho...") e tira da sessão os exercícios que carregam a região (ficam marcados
-  na sessão, e a série deles é recusada enquanto a lesão estiver aberta). Em outro lugar, a 7.3 não sai sem a região
-  (Q-281).
+  na sessão, e a série deles é recusada enquanto a lesão estiver aberta). Em outro lugar, a região vem de uma lista
+  curta (DEC-238); só no "Outra parte" a 7.3 não sai.
 - **Cansaço do músculo:** só fica anotado na sessão, sem texto de segurança.
-- **O que fica de fora:** o alerta aberto por aqui tem a origem `pessoa` e não entra na contagem de eventos de
-  segurança do administrador, nem avisa o responsável de 14 a 17 (o aviso segue na Q-225); a Q-283 pergunta se conta.
+- **O que fica de fora:** o alerta aberto por aqui não avisa o responsável de 14 a 17 (o aviso segue na Q-225). Ele
+  conta nos eventos de segurança do administrador, com a origem `pessoa` (DEC-238).
 
 ## DEC-233 — O esforço da musculação é o "como foi" vezes 2
 
-09/12/2026. Saiu no PR da musculação (entrega 2), no `toada-sistema`. Sugestão da sessão, a confirmar na Q-280.
+09/12/2026. Saiu no PR da musculação (entrega 2), no `toada-sistema`. Confirmada pelo Jean (Q-280, DEC-238).
 
 - O fim do treino (T4) pergunta "Como foi?" de 1 a 5. O esforço da sessão é esse número vezes 2 (de 2 a 10, a escala
   da percepção de esforço da sessão), e a carga da sessão é o esforço vezes os minutos (motor.md, peça 13; a coluna
@@ -164,7 +206,7 @@ Substitui o visual da página inicial da DEC-151 (o conteúdo, a ordem e a açã
 
 ## DEC-231 — O plano de musculação por regra fixa, sem IA
 
-09/12/2026. Saiu no PR da musculação (entrega 2, o sql/045 e o workflow 40), no `toada-sistema`.
+09/12/2026. Saiu no PR da musculação (entrega 2, o sql/037 e o workflow 40), no `toada-sistema`.
 
 - **A semana** é a mesma do modelo do app (`app/motor.js`, `semana()`), portada para o banco (`toada.semana_modelo`):
   os dias, a divisão (corpo inteiro até 3 dias de musculação, superior e inferior com 4 ou mais), a perna leve antes do
@@ -182,7 +224,7 @@ Substitui o visual da página inicial da DEC-151 (o conteúdo, a ordem e a açã
   de 5% da carga espera as repetições até 20; duas sessões abaixo do início da faixa voltam um degrau; com alerta
   aberto, a mesma carga. De 14 a 17 (treino.adolescentes): as repetições nunca passam de 15, a carga só sobe com a
   folga de 3 dita pela pessoa, nunca nas 3 primeiras semanas do exercício (a técnica antes da carga) e no máximo a cada
-  2 semanas; o passo "uma série a mais antes da carga" fica na Q-282.
+  2 semanas; antes da carga, uma série a mais (DEC-238).
 - **LGPD:** os planos, as sessões e as séries entram no "Baixar meus dados" e saem com "Apagar a saúde" e "Apagar
   tudo" (a `toada.meus_dados` e a `toada.apagar_perfil` refeitas a partir do sql/031).
 - **Fica de fora:** o modo cuidado não monta plano; a IA do workflow 40 e as propostas de treino da Dani ficam para
@@ -193,8 +235,8 @@ Substitui o visual da página inicial da DEC-151 (o conteúdo, a ordem e a açã
 09/12/2026. Saiu no PR da musculação (entrega 2), no `toada-sistema`. Pedido do Jean, pelo orquestrador: a musculação
 no ar e testada até 10/12, para os amigos começarem em 11/12.
 
-- **Os pares, na ordem do Merge:** (1) o sql/045 com os workflows 40 e 41 (`toada-sistema`) e (2) as telas T, T2, T3,
-  T4, T7, T8 e T9 (`toada`); depois, (3) o ciclo, o deload e o teste de campo (o sql/046, o workflow 44, `toada-sistema`)
+- **Os pares, na ordem do Merge:** (1) o sql/037 com os workflows 40 e 41 (`toada-sistema`) e (2) as telas T, T2, T3,
+  T4, T7, T8 e T9 (`toada`); depois, (3) o ciclo, o deload e o teste de campo (o sql/038, o workflow 44, `toada-sistema`)
   e (4) as telas T10 e do teste de campo (`toada`).
 - **O que a base faz:** o workflow 23 chama a `toada.treino_do_hoje` no lugar do treino vazio, o Treino entra na
   navegação das telas reais e a ação principal do Hoje passa a "Começar o treino de hoje". Combinado pelo orquestrador

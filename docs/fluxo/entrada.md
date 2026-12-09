@@ -274,7 +274,7 @@ O calendário muda com a DEC-062 (inferir com confirmação) e ganha o históric
 **O teste de campo (DEC-060, entrega 2).** Uma oferta, uma vez só, depois de 2 semanas, só para 18 ou mais: caminhar
 ou correr 12 minutos em ritmo confortável, nunca no máximo, e anotar a distância (DEC-237; antes, 1 km com o tempo).
 Só para quem tem corrida nas modalidades. Não é oferecido a quem marcou alguma situação na triagem sem liberação, nem
-com `alerta_seguranca` ativo, nem na gestação, nem com lesão aberta. O resultado entra em `testes_campo` (sql/046),
+com `alerta_seguranca` ativo, nem na gestação, nem com lesão aberta. O resultado entra em `testes_campo` (sql/038),
 vira a experiência de corrida e, na entrega 4, o primeiro ponto da comparação dos testes repetidos (Evolução › Testes,
 E9, a cada 4 semanas, DEC-063). "Agora não" e "Prefiro não dizer" valem como em qualquer pergunta; o teste continua em E9 para quando a pessoa
 quiser. De 14 a 17, nenhum teste.

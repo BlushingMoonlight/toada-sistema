@@ -1,6 +1,6 @@
 # Índice das decisões que valem
 
-Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 198
+Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 200
 decisões valem; 21 substituídas por inteiro ficam de fora. Para ler uma, busque `## DEC-NNN` no decisoes.md e leia só
 o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 
@@ -8,6 +8,8 @@ o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 - **DEC-292** A página inicial sempre no escuro, com os tokens do Pulso
 - **DEC-291** O 3D do site: o Three.js copiado e enxuto, sem GSAP, e a versão leve como padrão
 - **DEC-290** O Pulso: a página inicial do site como uma batida, em 3D
+- **DEC-239** Os cortes do teste de campo pela tabela de Cooper, valendo (Q-284)
+- **DEC-238** As respostas do Jean sobre a musculação (Q-280 a Q-283)
 - **DEC-237** O teste de campo: uma oferta, o resultado vira o nível de corrida
 - **DEC-236** Na semana leve, o treino é a versão mais leve
 - **DEC-235** A semana leve pelo calendário e pelos sinais, como proposta

@@ -354,7 +354,7 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 - **O que mostra:** o exercício atual, a série atual, o que fez da última vez neste exercício, o descanso contando
   depois de "Feita", o próximo exercício.
 - **Ações:** mudar carga ou repetições antes de "Feita"; dizer quanto ainda dava (opcional); pular a série; trocar o
-  exercício; "Senti dor" (leva a `dor_alerta`, ver [ia.md](ia.md)); terminar o treino.
+  exercício; "Senti dor" (onde e como; em "Outro lugar" na articulação, "Em qual parte?" antes da 7.3, DEC-238; leva a `dor_alerta`, ver [ia.md](ia.md)); terminar o treino.
 - **Toques por série:** 1 (como sugerido) ou 2 a 3 (com ajuste).
 
 #### Fim do treino (T4)

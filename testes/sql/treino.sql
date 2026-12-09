@@ -1,4 +1,4 @@
--- testes/sql/treino.sql — O teste da musculação (sql/045, DEC-230 a DEC-234): o plano pelo modelo do app, o molde e o
+-- testes/sql/treino.sql — O teste da musculação (sql/037, DEC-230 a DEC-234 e DEC-238): o plano pelo modelo do app, o molde e o
 -- catálogo pelo local, pela faixa e pelas lesões, a carga sugerida (dupla progressão), começar, a série, a dor, o fim,
 -- o histórico, o exercício e o "Mudar o dia".
 --
@@ -154,6 +154,12 @@ BEGIN
   UPDATE toada.series_treino SET feita_em = feita_em - interval '30 days' WHERE pessoa_id = ana AND exercicio_id = ex1 AND carga_kg = 60;
   n := n + 1; ASSERT toada.carga_sugerida(ana, ex1, 8, 12, true) ->> 'porque' <> 'subiu', 'de 14 a 17, a carga atual chegou há menos de 14 dias: espera';
   UPDATE toada.series_treino SET feita_em = feita_em - interval '20 days' WHERE pessoa_id = ana AND exercicio_id = ex1;
+  -- De 14 a 17, com só 2 séries até aqui: primeiro a série a mais, com a mesma carga (DEC-238).
+  UPDATE toada.series_treino SET exercicio_id = 'prancha' WHERE pessoa_id = ana AND exercicio_id = ex1 AND numero = 3;
+  x := toada.carga_sugerida(ana, ex1, 8, 12, true);
+  n := n + 1; ASSERT x ->> 'porque' = 'serie_a_mais' AND (x ->> 'series')::int = 3 AND (x ->> 'carga_kg')::numeric = 62.5, 'de 14 a 17, a série a mais antes da carga';
+  UPDATE toada.series_treino SET exercicio_id = ex1 WHERE pessoa_id = ana AND exercicio_id = 'prancha' AND numero = 3;
+  n := n + 1; ASSERT toada.series_adolescente(ana, ex1) = 3, 'a terceira série, conquistada, fica';
   n := n + 1; ASSERT toada.carga_sugerida(ana, ex1, 8, 12, true) ->> 'porque' = 'subiu', 'de 14 a 17, depois das 2 semanas, sobe';
   UPDATE toada.series_treino SET rir = 2, feita_em = feita_em + interval '20 days' WHERE pessoa_id = ana AND exercicio_id = ex1;
   UPDATE toada.series_treino SET feita_em = feita_em + interval '30 days' WHERE pessoa_id = ana AND exercicio_id = ex1 AND carga_kg = 60;
@@ -192,6 +198,10 @@ BEGIN
   n := n + 1; ASSERT (toada.comecar_treino(ana, '{"id_local": "tr-ana-outra01", "treino": "inf_b"}') ->> 'ja_tinha')::boolean, 'nunca duas sessões abertas';
   r := toada.dor_no_treino(ana, '{"sessao": "tr-ana-dor0001", "onde": "outro", "como": "articulacao"}');
   n := n + 1; ASSERT r ->> 'texto' IS NULL AND (r ->> 'precisa_regiao')::boolean, 'sem região, a 7.3 não sai';
+  -- Em "Outro lugar", a região vem da lista curta (DEC-238): o punho entra nas lesões, com a 7.3.
+  r := toada.dor_no_treino(ana, '{"sessao": "tr-ana-dor0001", "onde": "punho", "como": "articulacao"}');
+  n := n + 1; ASSERT r ->> 'regiao' = 'punho' AND r ->> 'texto' LIKE '%do punho%' AND NOT (r ->> 'precisa_regiao')::boolean, 'a região da lista curta, com a 7.3';
+  UPDATE toada.lesoes SET melhorou_em = now() WHERE pessoa_id = ana AND regiao = 'punho';
   r := toada.dor_no_treino(ana, '{"sessao": "tr-ana-dor0001", "onde": "ombro", "como": "musculo"}');
   n := n + 1; ASSERT (SELECT 'ombro' = ANY (dor_muscular) FROM toada.sessoes_treino WHERE id_local = 'tr-ana-dor0001'), 'o cansaço do músculo fica anotado';
   n := n + 1; ASSERT toada.dor_no_treino(ana, '{"onde": "pe", "como": "peito"}') ->> 'motivo' = 'dado_invalido', 'onde fora da lista';
@@ -199,6 +209,7 @@ BEGIN
   -- A dor no peito (7.1): o alerta, a sessão termina, o treino fica pausado.
   r := toada.dor_no_treino(ana, '{"sessao": "tr-ana-dor0001", "onde": "outro", "como": "peito"}');
   n := n + 1; ASSERT (r ->> 'ok')::boolean AND r ->> 'chave_texto' = 'seguranca.7_1' AND (r ->> 'alerta_aberto')::boolean, 'a 7.1 e o alerta';
+  n := n + 1; ASSERT EXISTS (SELECT 1 FROM toada.eventos_seguranca WHERE tipo = 'dor_peito' AND origem = 'pessoa' AND em > now() - interval '1 minute'), 'a dor no peito conta nos eventos de segurança (DEC-238)';
   n := n + 1; ASSERT (SELECT estado FROM toada.sessoes_treino WHERE id_local = 'tr-ana-dor0001') = 'feita', 'a sessão terminou';
   n := n + 1; ASSERT toada.treino_hoje(ana) ->> 'motivo' = 'treino_pausado', 'o treino fica pausado';
   n := n + 1; ASSERT toada.comecar_treino(ana, '{"id_local": "tr-ana-dor0002"}') ->> 'motivo' = 'treino_pausado', 'não começa com o treino pausado';

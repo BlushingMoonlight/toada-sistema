@@ -1,14 +1,14 @@
--- 046_ciclo_treino.sql — O ciclo do treino, a semana leve e o teste de campo (entrega 2, DEC-235 a DEC-237).
+-- 038_ciclo_treino.sql — O ciclo do treino, a semana leve e o teste de campo (entrega 2, DEC-235 a DEC-237).
 --
 -- O que é: o workflow 44 (o ciclo, T10, e o teste de campo) e o que o ciclo muda no 40 e no 41. A semana leve vem pelo
---   calendário (a última do ciclo, já no sql/045) e pelos sinais, como proposta para a semana seguinte (DEC-235); na
+--   calendário (a última do ciclo, já no sql/037) e pelos sinais, como proposta para a semana seguinte (DEC-235); na
 --   semana leve, o treino de hoje e o "Começar" valem na versão mais leve (uma série a menos e a mesma carga, DEC-236).
 --   O teste de campo (DEC-060, DEC-237) é uma oferta única, só de 18 ou mais, sem triagem positiva, com corrida nas
 --   modalidades e depois de 2 semanas de conta; o resultado ajusta a experiência de corrida (o nível do plano).
 -- Quem usa: o workflow 44 (POST /treino/ciclo, /treino/ciclo/semana-leve, /treino/teste-campo,
 --   /treino/teste-campo/responder e /treino/teste-campo/resultado); o 40 e o 41 seguem chamando as mesmas funções, agora
---   com o ciclo (a toada.treino_semana, a toada.treino_hoje e a toada.comecar_treino do sql/045 passam a se chamar
---   *_045 e as novas, com o mesmo nome, chamam as antigas). O 23 (o Hoje, sessão da base) pode chamar a
+--   com o ciclo (a toada.treino_semana, a toada.treino_hoje e a toada.comecar_treino do sql/037 passam a se chamar
+--   *_037 e as novas, com o mesmo nome, chamam as antigas). O 23 (o Hoje, sessão da base) pode chamar a
 --   toada.teste_campo_oferta para a pergunta do dia. O teste é o testes/sql/ciclo.sql.
 -- Pode rodar de novo: sim (IF NOT EXISTS, CREATE OR REPLACE e a troca de nome só quando ainda não houve).
 -- Esquema: toada. Dono: toada_n8n. Dado sensível (LGPD, art. 11): a semana leve e os sinais (disposição, dor, carga) e
@@ -64,7 +64,7 @@ COMMENT ON COLUMN toada.testes_campo.respondido_em IS 'Quando a pessoa respondeu
 COMMENT ON COLUMN toada.testes_campo.feito_em IS 'Quando a pessoa registrou o resultado.';
 COMMENT ON COLUMN toada.testes_campo.distancia_m IS 'A distância em 12 minutos, em metros.';
 COMMENT ON COLUMN toada.testes_campo.caminhou IS '"Precisou caminhar?": true quando caminhou um pouco.';
-COMMENT ON COLUMN toada.testes_campo.nivel IS 'O nível de corrida que o teste deu (os cortes em rascunho, Q-284); vira a experiência de corrida.';
+COMMENT ON COLUMN toada.testes_campo.nivel IS 'O nível de corrida que o teste deu (os cortes da tabela de Cooper por sexo e idade, DEC-239); vira a experiência de corrida.';
 COMMENT ON COLUMN toada.testes_campo.nivel_antes IS 'A experiência de corrida antes do teste (para o "continua" ou o "passa para").';
 
 -- ---------------------------------------------------------------------------------------------------------------
@@ -324,24 +324,24 @@ $fn$;
 COMMENT ON FUNCTION toada.responder_semana_leve(uuid, jsonb) IS 'Workflow 44 (POST /treino/ciclo/semana-leve): "Aplicar" (a semana seguinte fica leve) ou "Agora não" da proposta pelos sinais; devolve o ciclo de novo.';
 
 -- ---------------------------------------------------------------------------------------------------------------
--- 4. O ciclo no 40 e no 41: as funções do sql/045 ganham a semana leve (DEC-236)
+-- 4. O ciclo no 40 e no 41: as funções do sql/037 ganham a semana leve (DEC-236)
 -- ---------------------------------------------------------------------------------------------------------------
 DO $do$
 BEGIN
-  IF to_regprocedure('toada.treino_semana_045(uuid)') IS NULL THEN
-    ALTER FUNCTION toada.treino_semana(uuid) RENAME TO treino_semana_045;
+  IF to_regprocedure('toada.treino_semana_037(uuid)') IS NULL THEN
+    ALTER FUNCTION toada.treino_semana(uuid) RENAME TO treino_semana_037;
   END IF;
-  IF to_regprocedure('toada.treino_hoje_045(uuid, jsonb)') IS NULL THEN
-    ALTER FUNCTION toada.treino_hoje(uuid, jsonb) RENAME TO treino_hoje_045;
+  IF to_regprocedure('toada.treino_hoje_037(uuid, jsonb)') IS NULL THEN
+    ALTER FUNCTION toada.treino_hoje(uuid, jsonb) RENAME TO treino_hoje_037;
   END IF;
-  IF to_regprocedure('toada.comecar_treino_045(uuid, jsonb)') IS NULL THEN
-    ALTER FUNCTION toada.comecar_treino(uuid, jsonb) RENAME TO comecar_treino_045;
+  IF to_regprocedure('toada.comecar_treino_037(uuid, jsonb)') IS NULL THEN
+    ALTER FUNCTION toada.comecar_treino(uuid, jsonb) RENAME TO comecar_treino_037;
   END IF;
-  IF to_regprocedure('toada.registrar_serie_045(uuid, jsonb)') IS NULL THEN
-    ALTER FUNCTION toada.registrar_serie(uuid, jsonb) RENAME TO registrar_serie_045;
+  IF to_regprocedure('toada.registrar_serie_037(uuid, jsonb)') IS NULL THEN
+    ALTER FUNCTION toada.registrar_serie(uuid, jsonb) RENAME TO registrar_serie_037;
   END IF;
-  IF to_regprocedure('toada.trocas_exercicio_045(uuid, text)') IS NULL THEN
-    ALTER FUNCTION toada.trocas_exercicio(uuid, text) RENAME TO trocas_exercicio_045;
+  IF to_regprocedure('toada.trocas_exercicio_037(uuid, text)') IS NULL THEN
+    ALTER FUNCTION toada.trocas_exercicio(uuid, text) RENAME TO trocas_exercicio_037;
   END IF;
 END
 $do$;
@@ -352,7 +352,7 @@ LANGUAGE plpgsql
 SET search_path = toada, public
 AS $fn$
 DECLARE
-  v_r jsonb := toada.treino_semana_045(p_pessoa);
+  v_r jsonb := toada.treino_semana_037(p_pessoa);
   v_l jsonb;
   v_n jsonb;
 BEGIN
@@ -365,7 +365,7 @@ BEGIN
     'rascunho', EXISTS (SELECT 1 FROM jsonb_array_elements(toada.protocolos_treino()) p WHERE p ->> 'estado' <> 'aprovado')));
 END
 $fn$;
-COMMENT ON FUNCTION toada.treino_semana(uuid) IS 'Workflow 40 (POST /treino/semana), a tela T: a do sql/045 (toada.treino_semana_045) com a semana leve pelo calendário ou pelos sinais, se a próxima é leve (DEC-235) e se os protocolos estão em rascunho.';
+COMMENT ON FUNCTION toada.treino_semana(uuid) IS 'Workflow 40 (POST /treino/semana), a tela T: a do sql/037 (toada.treino_semana_037) com a semana leve pelo calendário ou pelos sinais, se a próxima é leve (DEC-235) e se os protocolos estão em rascunho.';
 
 CREATE OR REPLACE FUNCTION toada.treino_hoje(p_pessoa uuid, p_dados jsonb DEFAULT '{}'::jsonb)
 RETURNS jsonb
@@ -373,14 +373,14 @@ LANGUAGE plpgsql
 SET search_path = toada, public
 AS $fn$
 DECLARE
-  v_r   jsonb := toada.treino_hoje_045(p_pessoa, p_dados);
+  v_r   jsonb := toada.treino_hoje_037(p_pessoa, p_dados);
   v_fe  text;
   v_vol jsonb;
   v_ex  jsonb;
 BEGIN
   IF NOT coalesce((v_r ->> 'ok')::boolean, false) OR jsonb_typeof(v_r -> 'exercicios') IS DISTINCT FROM 'array' THEN RETURN v_r; END IF;
   IF NOT (toada.semana_leve(p_pessoa) ->> 'leve')::boolean THEN RETURN v_r || '{"semana_leve": false}'::jsonb; END IF;
-  -- Na semana leve, a carga não sobe (a mesma conta do "Começar" na versão mais leve, sql/045).
+  -- Na semana leve, a carga não sobe (a mesma conta do "Começar" na versão mais leve, sql/037).
   SELECT toada.faixa_etaria(p.data_nascimento), toada.volume_treino(toada.faixa_etaria(p.data_nascimento), e.experiencia) INTO v_fe, v_vol
     FROM toada.pessoas p LEFT JOIN toada.experiencias e ON e.pessoa_id = p.id AND e.modalidade = 'musculacao' WHERE p.id = p_pessoa;
   SELECT coalesce(jsonb_agg(x || jsonb_build_object('carga_kg', c -> 'carga_kg', 'porque', 'sem_subir', 'antes_kg', NULL)
@@ -392,7 +392,7 @@ BEGIN
   RETURN jsonb_set(v_r, '{exercicios}', v_ex) || '{"semana_leve": true}'::jsonb;
 END
 $fn$;
-COMMENT ON FUNCTION toada.treino_hoje(uuid, jsonb) IS 'Workflow 41 (POST /treino/hoje), a tela T2: a do sql/045 (toada.treino_hoje_045) com semana_leve: na semana leve, a carga sugerida não sobe e a tela já abre na versão mais leve (DEC-236).';
+COMMENT ON FUNCTION toada.treino_hoje(uuid, jsonb) IS 'Workflow 41 (POST /treino/hoje), a tela T2: a do sql/037 (toada.treino_hoje_037) com semana_leve: na semana leve, a carga sugerida não sobe e a tela já abre na versão mais leve (DEC-236).';
 
 CREATE OR REPLACE FUNCTION toada.comecar_treino(p_pessoa uuid, p_dados jsonb)
 RETURNS jsonb
@@ -401,12 +401,12 @@ SET search_path = toada, public
 AS $fn$
 BEGIN
   IF jsonb_typeof(p_dados) = 'object' AND (toada.semana_leve(p_pessoa) ->> 'leve')::boolean THEN
-    RETURN toada.comecar_treino_045(p_pessoa, p_dados || '{"leve": true}'::jsonb);
+    RETURN toada.comecar_treino_037(p_pessoa, p_dados || '{"leve": true}'::jsonb);
   END IF;
-  RETURN toada.comecar_treino_045(p_pessoa, p_dados);
+  RETURN toada.comecar_treino_037(p_pessoa, p_dados);
 END
 $fn$;
-COMMENT ON FUNCTION toada.comecar_treino(uuid, jsonb) IS 'Workflow 41 (POST /treino/comecar): a do sql/045 (toada.comecar_treino_045); na semana leve, sempre a versão mais leve, uma série a menos e a mesma carga (DEC-236).';
+COMMENT ON FUNCTION toada.comecar_treino(uuid, jsonb) IS 'Workflow 41 (POST /treino/comecar): a do sql/037 (toada.comecar_treino_037); na semana leve, sempre a versão mais leve, uma série a menos e a mesma carga (DEC-236).';
 
 -- De 14 a 17, nunca série até a falha (DEC-012): o "0" de "quanto ainda dava" é recusado também no servidor.
 CREATE OR REPLACE FUNCTION toada.registrar_serie(p_pessoa uuid, p_dados jsonb)
@@ -418,7 +418,7 @@ DECLARE
   v_rir smallint;
 BEGIN
   IF jsonb_typeof(p_dados) = 'object' AND (SELECT toada.faixa_etaria(data_nascimento) FROM toada.pessoas WHERE id = p_pessoa) = '14-17' THEN
-    -- A mesma conversão do sql/045 ("00", " 0" e "+0" também são zero).
+    -- A mesma conversão do sql/037 ("00", " 0" e "+0" também são zero).
     BEGIN
       v_rir := nullif(p_dados ->> 'rir', '')::smallint;
     EXCEPTION WHEN invalid_text_representation OR numeric_value_out_of_range THEN
@@ -426,10 +426,10 @@ BEGIN
     END;
     IF v_rir = 0 THEN RETURN jsonb_build_object('ok', false, 'motivo', 'dado_invalido'); END IF;
   END IF;
-  RETURN toada.registrar_serie_045(p_pessoa, p_dados);
+  RETURN toada.registrar_serie_037(p_pessoa, p_dados);
 END
 $fn$;
-COMMENT ON FUNCTION toada.registrar_serie(uuid, jsonb) IS 'Workflow 41 (POST /treino/serie): a do sql/045 (toada.registrar_serie_045); de 14 a 17, recusa o "0" de quanto ainda dava (nunca até a falha, DEC-012).';
+COMMENT ON FUNCTION toada.registrar_serie(uuid, jsonb) IS 'Workflow 41 (POST /treino/serie): a do sql/037 (toada.registrar_serie_037); de 14 a 17, recusa o "0" de quanto ainda dava (nunca até a falha, DEC-012).';
 
 -- As trocas com o que a tela precisa para seguir sem internet: se tem carga, se é por halter e a região que carrega.
 CREATE OR REPLACE FUNCTION toada.trocas_exercicio(p_pessoa uuid, p_exercicio text)
@@ -438,7 +438,7 @@ LANGUAGE plpgsql STABLE
 SET search_path = toada, public
 AS $fn$
 DECLARE
-  v_r jsonb := toada.trocas_exercicio_045(p_pessoa, p_exercicio);
+  v_r jsonb := toada.trocas_exercicio_037(p_pessoa, p_exercicio);
 BEGIN
   IF jsonb_typeof(v_r -> 'trocas') IS DISTINCT FROM 'array' THEN RETURN v_r; END IF;
   RETURN jsonb_set(v_r, '{trocas}', coalesce((
@@ -449,7 +449,7 @@ BEGIN
       LEFT JOIN toada.exercicios_em_uso e ON e.id = t ->> 'exercicio_id'), '[]'::jsonb));
 END
 $fn$;
-COMMENT ON FUNCTION toada.trocas_exercicio(uuid, text) IS 'T2 e T3 ("Trocar exercício"): a do sql/045 (toada.trocas_exercicio_045) com tem_carga, por_halter e regiao_carga de cada troca, para a tela seguir certa sem internet.';
+COMMENT ON FUNCTION toada.trocas_exercicio(uuid, text) IS 'T2 e T3 ("Trocar exercício"): a do sql/037 (toada.trocas_exercicio_037) com tem_carga, por_halter e regiao_carga de cada troca, para a tela seguir certa sem internet.';
 
 -- ---------------------------------------------------------------------------------------------------------------
 -- 5. O teste de campo (DEC-060, DEC-237): workflow 44
@@ -535,18 +535,25 @@ END
 $fn$;
 COMMENT ON FUNCTION toada.responder_teste_campo(uuid, jsonb) IS 'Workflow 44 (POST /treino/teste-campo/responder): aceita ou recusa a oferta única (a resposta não muda depois).';
 
--- O nível de corrida pelos 12 minutos (rascunho, Q-284): abaixo de 1,6 km começando, abaixo de 2,2 km voltando, a
--- partir de 2,2 km já treina; quem precisou caminhar fica no máximo em voltando.
-CREATE OR REPLACE FUNCTION toada.nivel_teste_campo(p_metros int, p_caminhou boolean)
+-- O nível de corrida pelos 12 minutos; quem precisou caminhar fica no máximo em voltando. Os cortes são os da tabela
+-- de Cooper (Cooper, K. H., 1968, JAMA 203: 201-204), por sexo e idade (DEC-239): abaixo do "fraco" (Poor), começando; até o "abaixo da média" (Below Average) ou caminhando, voltando; da média para cima, já
+-- treina. De 18 a 19, a faixa de 20 a 29 (a tabela adulta começa aos 20). Sem o sexo (nao_dizer), os cortes dos
+-- homens, os mais altos: na dúvida, o nível mais leve.
+CREATE OR REPLACE FUNCTION toada.nivel_teste_campo(p_metros int, p_caminhou boolean, p_sexo text, p_idade int)
 RETURNS text
 LANGUAGE sql IMMUTABLE
 SET search_path = toada, public
 AS $fn$
-  SELECT CASE WHEN p_metros < 1600 THEN 'comecando'
-              WHEN p_metros < 2200 OR coalesce(p_caminhou, false) THEN 'voltando'
-              ELSE 'ja_treina' END;
+  SELECT CASE WHEN p_metros < c.fraco THEN 'comecando'
+              WHEN p_metros < c.media OR coalesce(p_caminhou, false) THEN 'voltando'
+              ELSE 'ja_treina' END
+    FROM (SELECT CASE WHEN f THEN (CASE WHEN p_idade < 30 THEN 1500 WHEN p_idade < 40 THEN 1400 WHEN p_idade < 50 THEN 1200 ELSE 1100 END)
+                      ELSE (CASE WHEN p_idade < 30 THEN 1600 WHEN p_idade < 40 THEN 1500 WHEN p_idade < 50 THEN 1400 ELSE 1300 END) END AS fraco,
+                 CASE WHEN f THEN (CASE WHEN p_idade < 30 THEN 1800 WHEN p_idade < 40 THEN 1700 WHEN p_idade < 50 THEN 1500 ELSE 1400 END)
+                      ELSE (CASE WHEN p_idade < 30 THEN 2200 WHEN p_idade < 40 THEN 1900 WHEN p_idade < 50 THEN 1700 ELSE 1600 END) END AS media
+            FROM (SELECT coalesce(p_sexo, '') = 'feminino' AS f) x) c;
 $fn$;
-COMMENT ON FUNCTION toada.nivel_teste_campo(integer, boolean) IS 'O nível de corrida pelo teste de 12 minutos (rascunho até o CREF, Q-284): < 1.600 m começando; < 2.200 m ou caminhou, voltando; senão, já treina.';
+COMMENT ON FUNCTION toada.nivel_teste_campo(integer, boolean, text, integer) IS 'O nível de corrida pelo teste de 12 minutos, pela tabela de Cooper (1968) por sexo e idade (DEC-239): abaixo do Poor, começando; abaixo do Average ou caminhou, voltando; senão, já treina. Homens 20-29: 1.600 e 2.200 m; mulheres 20-29: 1.500 e 1.800 m; mais velhos, cortes menores. Sem o sexo, os cortes dos homens.';
 
 -- "Salvar" do resultado: { distancia_km, caminhou }. A experiência de corrida passa a ser a do teste (o plano se monta
 -- de novo no próximo pedido, com o ciclo mantido).
@@ -573,7 +580,9 @@ BEGIN
     RETURN jsonb_build_object('ok', false, 'motivo', 'dado_invalido');
   END;
   IF v_m IS NULL OR v_m < 200 OR v_m > 5000 THEN RETURN jsonb_build_object('ok', false, 'motivo', 'distancia_fora'); END IF;
-  v_nivel := toada.nivel_teste_campo(v_m, v_cam);
+  v_nivel := toada.nivel_teste_campo(v_m, v_cam,
+                                     (SELECT sexo_calculo FROM toada.corpo WHERE pessoa_id = p_pessoa),
+                                     (SELECT extract(year FROM age(toada.hoje_sp(), data_nascimento))::int FROM toada.pessoas WHERE id = p_pessoa));
   SELECT experiencia INTO v_antes FROM toada.experiencias WHERE pessoa_id = p_pessoa AND modalidade = 'corrida' FOR UPDATE;
   INSERT INTO toada.testes_campo (pessoa_id, resposta, respondido_em) VALUES (p_pessoa, 'aceito', now())
   ON CONFLICT (pessoa_id) DO NOTHING;
@@ -597,11 +606,11 @@ COMMENT ON FUNCTION toada.registrar_teste_campo(uuid, jsonb) IS 'Workflow 44 (PO
 -- ---------------------------------------------------------------------------------------------------------------
 DO $do$
 BEGIN
-  IF to_regprocedure('toada.meus_dados_045(uuid)') IS NULL THEN
-    ALTER FUNCTION toada.meus_dados(uuid) RENAME TO meus_dados_045;
+  IF to_regprocedure('toada.meus_dados_037(uuid)') IS NULL THEN
+    ALTER FUNCTION toada.meus_dados(uuid) RENAME TO meus_dados_037;
   END IF;
-  IF to_regprocedure('toada.apagar_perfil_045(uuid, text)') IS NULL THEN
-    ALTER FUNCTION toada.apagar_perfil(uuid, text) RENAME TO apagar_perfil_045;
+  IF to_regprocedure('toada.apagar_perfil_037(uuid, text)') IS NULL THEN
+    ALTER FUNCTION toada.apagar_perfil(uuid, text) RENAME TO apagar_perfil_037;
   END IF;
 END
 $do$;
@@ -619,9 +628,9 @@ AS $fn$
                                               'feito_em', t.feito_em, 'distancia_m', t.distancia_m, 'caminhou', t.caminhou,
                                               'nivel', t.nivel, 'nivel_antes', t.nivel_antes)
                       FROM toada.testes_campo t WHERE t.pessoa_id = p_pessoa)))
-    FROM (SELECT toada.meus_dados_045(p_pessoa) AS r) x;
+    FROM (SELECT toada.meus_dados_037(p_pessoa) AS r) x;
 $fn$;
-COMMENT ON FUNCTION toada.meus_dados(uuid) IS 'O "Baixar meus dados" (LGPD, art. 18): o do sql/045 (toada.meus_dados_045) com a semana leve e o teste de campo no bloco treino (sql/046).';
+COMMENT ON FUNCTION toada.meus_dados(uuid) IS 'O "Baixar meus dados" (LGPD, art. 18): o do sql/037 (toada.meus_dados_037) com a semana leve e o teste de campo no bloco treino (sql/038).';
 
 CREATE OR REPLACE FUNCTION toada.apagar_perfil(p_pessoa uuid, p_o_que text)
 RETURNS jsonb
@@ -637,19 +646,19 @@ BEGIN
     DELETE FROM toada.semanas_leves WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
     DELETE FROM toada.testes_campo WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
   END IF;
-  v_r := toada.apagar_perfil_045(p_pessoa, p_o_que);
+  v_r := toada.apagar_perfil_037(p_pessoa, p_o_que);
   IF coalesce((v_r ->> 'ok')::boolean, false) AND v_n > 0 THEN
     v_r := jsonb_set(v_r, '{apagados}', to_jsonb(coalesce((v_r ->> 'apagados')::int, 0) + v_n));
   END IF;
   RETURN v_r;
 END
 $fn$;
-COMMENT ON FUNCTION toada.apagar_perfil(uuid, text) IS 'Workflow 11: o do sql/045 (toada.apagar_perfil_045); "saude" e "tudo" levam também a semana leve e o teste de campo (sql/046).';
+COMMENT ON FUNCTION toada.apagar_perfil(uuid, text) IS 'Workflow 11: o do sql/037 (toada.apagar_perfil_037); "saude" e "tudo" levam também a semana leve e o teste de campo (sql/038).';
 
 REVOKE ALL ON TABLE toada.semanas_leves, toada.testes_campo FROM PUBLIC;
 REVOKE ALL ON FUNCTION toada.hoje_sp(), toada.grupos_musculo(text[]), toada.faixa_series_semana(text, text),
   toada.sinais_deload(uuid), toada.plano_atual(uuid), toada.semana_leve(uuid, date), toada.proxima_semana_leve(uuid),
   toada.fase_treino(uuid), toada.responder_semana_leve(uuid, jsonb), toada.treino_semana(uuid), toada.treino_hoje(uuid, jsonb),
   toada.comecar_treino(uuid, jsonb), toada.registrar_serie(uuid, jsonb), toada.trocas_exercicio(uuid, text), toada.teste_campo_cabe(uuid), toada.teste_campo_oferta(uuid), toada.teste_campo(uuid),
-  toada.responder_teste_campo(uuid, jsonb), toada.nivel_teste_campo(integer, boolean), toada.registrar_teste_campo(uuid, jsonb),
+  toada.responder_teste_campo(uuid, jsonb), toada.nivel_teste_campo(integer, boolean, text, integer), toada.registrar_teste_campo(uuid, jsonb),
   toada.meus_dados(uuid), toada.apagar_perfil(uuid, text) FROM PUBLIC;

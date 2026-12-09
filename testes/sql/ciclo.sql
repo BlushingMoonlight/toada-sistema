@@ -1,4 +1,4 @@
--- testes/sql/ciclo.sql — O teste do ciclo do treino, da semana leve e do teste de campo (sql/046, DEC-235 a DEC-237).
+-- testes/sql/ciclo.sql — O teste do ciclo do treino, da semana leve e do teste de campo (sql/038, DEC-235 a DEC-237).
 --
 -- O que é: pessoas inventadas, numa transação que volta atrás no fim (o scripts/testar_sql.mjs roda com ROLLBACK).
 --   Cada ASSERT confere uma regra. Nenhum dado de pessoa real: e-mails @exemplo.test, a Ana e o Lucas de jornadas.md.
@@ -133,18 +133,24 @@ BEGIN
   n := n + 1; ASSERT NOT (toada.teste_campo_oferta(ana) ->> 'oferta')::boolean, 'respondida, a oferta sai';
   n := n + 1; ASSERT toada.registrar_teste_campo(ana, '{"distancia_km": 9}') ->> 'motivo' = 'distancia_fora', 'mais de 5 km em 12 minutos não';
   n := n + 1; ASSERT toada.registrar_teste_campo(ana, '{"distancia_km": "x"}') ->> 'motivo' = 'dado_invalido', 'a distância é um número';
-  r := toada.registrar_teste_campo(ana, '{"distancia_km": 1.9, "caminhou": false}');
-  n := n + 1; ASSERT r ->> 'nivel' = 'voltando' AND r ->> 'nivel_antes' = 'ja_treina' AND (r ->> 'mudou')::boolean, '1,9 km: voltando';
+  r := toada.registrar_teste_campo(ana, '{"distancia_km": 1.6, "caminhou": false}');
+  n := n + 1; ASSERT r ->> 'nivel' = 'voltando' AND r ->> 'nivel_antes' = 'ja_treina' AND (r ->> 'mudou')::boolean, '1,6 km (mulher de 32 anos, Cooper): voltando';
   n := n + 1; ASSERT (SELECT experiencia FROM toada.experiencias WHERE pessoa_id = ana AND modalidade = 'corrida') = 'voltando', 'o nível vira a experiência de corrida';
   n := n + 1; ASSERT toada.registrar_teste_campo(ana, '{"distancia_km": 2.5}') ->> 'motivo' = 'ja_feito', 'uma vez só';
-  n := n + 1; ASSERT toada.teste_campo(ana) ->> 'estado' = 'feito' AND (toada.teste_campo(ana) -> 'resultado' ->> 'distancia_m')::int = 1900, 'o resultado fica';
-  n := n + 1; ASSERT toada.nivel_teste_campo(1500, false) = 'comecando' AND toada.nivel_teste_campo(2400, true) = 'voltando'
-                AND toada.nivel_teste_campo(2400, false) = 'ja_treina', 'os cortes do nível';
+  n := n + 1; ASSERT toada.teste_campo(ana) ->> 'estado' = 'feito' AND (toada.teste_campo(ana) -> 'resultado' ->> 'distancia_m')::int = 1600, 'o resultado fica';
+  n := n + 1; ASSERT toada.nivel_teste_campo(1500, false, 'masculino', 25) = 'comecando' AND toada.nivel_teste_campo(2400, true, 'masculino', 25) = 'voltando'
+                AND toada.nivel_teste_campo(2400, false, 'masculino', 25) = 'ja_treina', 'os cortes do nível (Cooper, homens de 20 a 29)';
+  n := n + 1; ASSERT toada.nivel_teste_campo(1450, false, 'feminino', 25) = 'comecando' AND toada.nivel_teste_campo(1700, false, 'feminino', 25) = 'voltando'
+                AND toada.nivel_teste_campo(1900, false, 'feminino', 25) = 'ja_treina', 'os cortes de Cooper, mulheres de 20 a 29';
+  n := n + 1; ASSERT toada.nivel_teste_campo(1750, false, 'masculino', 45) = 'ja_treina' AND toada.nivel_teste_campo(1350, false, 'masculino', 45) = 'comecando'
+                AND toada.nivel_teste_campo(1450, false, 'feminino', 55) = 'ja_treina', 'os cortes de Cooper ficam menores com a idade';
+  n := n + 1; ASSERT toada.nivel_teste_campo(1900, false, 'nao_dizer', 25) = 'voltando' AND toada.nivel_teste_campo(1900, false, NULL, 19) = 'voltando',
+                'sem o sexo, os cortes dos homens; de 18 a 19, a faixa de 20 a 29';
 
   -- LGPD: o "Meus dados" traz a semana leve e o teste; apagar a saúde leva os dois.
   r := toada.meus_dados(ana);
   n := n + 1; ASSERT jsonb_array_length(r -> 'treino' -> 'semanas_leves') = 1 AND r -> 'treino' -> 'teste_campo' ->> 'nivel' = 'voltando'
-                AND r -> 'treino' ? 'sessoes', 'o "Meus dados" traz o ciclo e o teste, e o treino do sql/045 continua';
+                AND r -> 'treino' ? 'sessoes', 'o "Meus dados" traz o ciclo e o teste, e o treino do sql/037 continua';
   r := toada.apagar_perfil(ana, 'saude');
   n := n + 1; ASSERT (r ->> 'ok')::boolean AND NOT EXISTS (SELECT 1 FROM toada.semanas_leves WHERE pessoa_id = ana)
                 AND NOT EXISTS (SELECT 1 FROM toada.testes_campo WHERE pessoa_id = ana), 'apagar a saúde leva a semana leve e o teste';
