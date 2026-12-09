@@ -326,7 +326,8 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
 - Criptografia no caminho (HTTPS) e no disco. As execuções do n8n não guardam o conteúdo das chamadas com sucesso.
 - Registro de acesso aos dados sensíveis.
 - **Exames e bioimpedância (DEC-065, DEC-066):** o arquivo do laudo e a foto do relatório são apagados logo depois da
-  confirmação; do PDF, só as linhas de resultado vão à IA; da foto, só a tabela. A Anthropic apaga o que recebe em até 30 dias, a não ser o conteúdo sinalizado pela
+  confirmação; do PDF, só as linhas de resultado vão à IA; da foto, só a tabela. De 14 a 17, o laudo que o responsável
+  envia vai do mesmo jeito (DEC-209), pela mesma porta da IA da faixa, fechada até a segurança infantil (DEC-198). A Anthropic apaga o que recebe em até 30 dias, a não ser o conteúdo sinalizado pela
   política de uso dela ou o que a lei pedir (DEC-186). A
   transferência internacional vale pelo consentimento do art. 33, VIII, numa tela própria (DEC-167, DEC-172).
 - **Foto do corpo** nunca vai à IA (DEC-066).

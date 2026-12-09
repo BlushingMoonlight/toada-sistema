@@ -18,7 +18,7 @@ página `privacidade/` do site mostra o texto aprovado.
 cada aparelho guardados, o título e o texto cifrados pelo serviço de push (Apple, Google, Mozilla ou Microsoft),
 possivelmente fora do Brasil, e o registro dos avisos por 90 dias (DEC-212). O texto do consentimento dos avisos tem
 versão própria, `avisos-v1` (voz.md, 6.10b), e só quem liga os avisos o aceita. A 2026-12-v6, também de 09/12/2026,
-trouxe, em "O que o responsável vê, de 14 a 17 anos", entra que o
+trouxe, em "O que o responsável vê, de 14 a 17 anos", que o
 adolescente pode trocar o responsável a qualquer hora, com o convite ao e-mail novo, a troca só quando a pessoa do
 e-mail novo confirma, as autorizações dadas de novo por ela e o aviso ao e-mail antigo, que ainda não está aberta no
 app (DEC-208); e o exame de 14 a 17
@@ -160,14 +160,15 @@ Toada. Na cópia dos seus dados aparecem só o serviço e as datas.
 
 **Para onde vai:** o título e o texto de cada aviso vão **cifrados** ao serviço de avisos do seu aparelho (o da Apple,
 do Google, da Mozilla ou da Microsoft), que os entrega e pode ficar **fora do Brasil**. Esse serviço não lê o aviso:
-vê o endereço do aparelho, a hora e o tamanho. O texto nunca traz peso nem calorias.
+vê o endereço do aparelho, a hora e o tamanho. De 14 a 17 anos, o texto nunca traz peso, corpo nem calorias.
 
 **Por quanto tempo:** o endereço e as chaves ficam até você desligar os avisos naquele aparelho, retirar a permissão,
 sair de todos os aparelhos ou excluir a conta; o aparelho que o serviço diz que não existe mais sai na hora. O registro
 de cada aviso (o tipo, o título, o dia e se chegou, nunca o texto) fica 90 dias.
 
 **Base legal:** a sua permissão para os avisos, dada ao tocar em "Ligar os avisos", depois do texto que explica isso,
-e que você retira em Você, na parte de privacidade (LGPD, art. 7º, I). De 14 a 17 anos, os avisos só ligam com o
+e que você retira em Você, na parte de privacidade (LGPD, art. 7º, I). A ida do aviso cifrado ao serviço fora do
+Brasil é uma transferência internacional (art. 33). De 14 a 17 anos, os avisos só ligam com o
 vínculo do responsável confirmado, e o responsável pode desligá-los ou escolher nenhum por dia.
 
 **Hoje:** o Toada manda só o aviso de que os avisos foram ligados e o lembrete da água, à tarde.
@@ -197,5 +198,5 @@ Nenhuma. A leitura da regra de menores da Anthropic e da transferência vale (DE
 próprio Jean (DEC-199) e aparece na Política como "Admin", junto com o controlador (DEC-204); e o responsável de 14 a
 17 vê o vínculo, os avisos de segurança e os exames (DEC-200, DEC-206); o adolescente troca o responsável a qualquer
 hora (DEC-208); e o exame de 14 a 17 é lido pela Anthropic como o de adulto (DEC-209). Os avisos no aparelho (v7)
-seguem a DEC-212; a base legal (a permissão, art. 7º, I) e o serviço de push fora do Brasil entram na revisão geral do
+seguem a DEC-212; a base legal (a permissão, art. 7º, I) e a transferência ao serviço de push fora do Brasil (art. 33) entram na revisão geral do
 advogado (Q-006).

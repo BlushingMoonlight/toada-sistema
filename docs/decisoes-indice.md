@@ -1,18 +1,19 @@
 # Índice das decisões que valem
 
-Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 187
-decisões valem; 21 substituídas por inteiro ficam de fora. Para ler uma, busque `## DEC-NNN` no decisoes.md e leia só
+Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 188
+decisões valem; 22 substituídas por inteiro ficam de fora. Para ler uma, busque `## DEC-NNN` no decisoes.md e leia só
 o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 
+- **DEC-209** O laudo de 14 a 17 vai à IA para ser lido, como o de adulto
+- **DEC-208** O adolescente troca o e-mail do responsável a qualquer hora
 - **DEC-212** Os avisos no aparelho na entrega 1: a água, o "Avisos ligados" e a chave VAPID no banco
-- **DEC-207** O "Trocar e-mail" do responsável pelo padrão de mercado (a confirmar pelo Jean)
 - **DEC-206** O responsável de 14 a 17 vê os exames
 - **DEC-205** O site do Toada continua indexado
 - **DEC-204** O controlador e o encarregado aparecem na Política como "Admin"
 - **DEC-203** O Toada é só para os amigos do Jean
 - **DEC-202** Quem confirma pelo adolescente é tratado como adulto: só o código no e-mail
 - **DEC-201** O Jean revisa as mensagens fixas de segurança e a lista de palavras de risco
-- **DEC-200** O responsável de 14 a 17 vê só o vínculo e os avisos de segurança (em parte: DEC-206, DEC-207)
+- **DEC-200** O responsável de 14 a 17 vê só o vínculo e os avisos de segurança (em parte: DEC-206, DEC-207, DEC-208)
 - **DEC-199** O encarregado de dados do Toada é o próprio Jean (em parte: DEC-204)
 - **DEC-198** As Q-224 a Q-269 aceitas como sugeridas
 - **DEC-197** As instruções da Dani sem nenhuma caloria para quem não vê calorias
@@ -71,8 +72,8 @@ o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 - **DEC-141** Um e-mail novo do "Desfazer" para quem perdeu o primeiro
 - **DEC-140** A área do responsável, R3 a R5: as respostas do Jean (em parte: DEC-143, DEC-145)
 - **DEC-139** O fluxo de R3 a R5 (permissões, avisos e tempo de uso, encerrar e excluir)
-- **DEC-138** As telas reais do responsável: o passo 17, V12, a entrada, R, a confirmação e R2 (em parte: DEC-200, DEC-207)
-- **DEC-137** O responsável de 14 a 17 no servidor: o convite, a entrada e a confirmação (em parte: DEC-202)
+- **DEC-138** As telas reais do responsável: o passo 17, V12, a entrada, R, a confirmação e R2 (em parte: DEC-200, DEC-207, DEC-208)
+- **DEC-137** O responsável de 14 a 17 no servidor: o convite, a entrada e a confirmação (em parte: DEC-202, DEC-208)
 - **DEC-136** As telas reais de Privacidade e dados, Excluir conta e o "Desfazer"
 - **DEC-135** Privacidade e dados no servidor: consentimentos, meus dados e excluir com "Desfazer"
 - **DEC-134** O banco nega o déficit como o app: coração, remédio para emagrecer e IMC baixo
@@ -136,7 +137,7 @@ o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 - **DEC-067** Os cenários de personas
 - **DEC-066** Medidas corporais
 - **DEC-065** A área de exames (em parte: DEC-186)
-- **DEC-064** Micronutrientes, por grupos (em parte: DEC-200)
+- **DEC-064** Micronutrientes, por grupos (em parte: DEC-200, DEC-209)
 - **DEC-063** As informações novas
 - **DEC-062** Inferir em vez de perguntar, e os campos novos da avaliação
 - **DEC-061** O começo novo
