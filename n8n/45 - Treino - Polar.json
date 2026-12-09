@@ -13,7 +13,7 @@
       "parameters": {
         "width": 700,
         "height": 520,
-        "content": "## Treino - Polar (o webhook da Polar; DEC-301)\n\nNão é chamado pelo app: a Polar manda um aviso a cada dado novo (**POST /polar**), assinado com HMAC SHA-256 no cabeçalho **Polar-Webhook-Signature**, com a chave que o 49 guardou cifrada ao criar o webhook.\n\n1. O **PING** (na criação e ao religar) responde 200 sem mais nada.\n2. Os outros: confere a assinatura sobre o corpo cru (**toada.relogio_polar_chave_webhook**); errada, 401 e nada mais.\n3. Responde 200 na hora; depois anota o aviso uma vez só e acha a pessoa conectada (**toada.relogio_polar_aviso**, que só devolve endereço da API da Polar).\n4. Busca o dado com o token da pessoa e grava cru: o treino com as amostras, as zonas e a rota (**toada.relogio_polar_gravar_treino**) ou o dado do dia (**toada.relogio_polar_gravar_dia**). O 47 (a regra que junta) entra no PR dele.\n\nSem dado de saúde nem token no log: não guarda execução, e a falha leva só o nó e o código HTTP."
+        "content": "## Treino - Polar (o webhook da Polar; DEC-301)\n\nNão é chamado pelo app: a Polar manda um aviso a cada dado novo (**POST /polar**), assinado com HMAC SHA-256 no cabeçalho **Polar-Webhook-Signature**, com a chave que o 49 guardou cifrada ao criar o webhook.\n\n1. O **PING** (na criação e ao religar) responde 200 sem mais nada.\n2. Os outros: sem o corpo cru, 503 e falha ao administrador; com ele, confere a assinatura sobre o corpo cru (**toada.relogio_polar_chave_webhook**); errada, 401 e nada mais.\n3. Responde 200 na hora; depois anota o aviso uma vez só e acha a pessoa conectada (**toada.relogio_polar_aviso**, que só devolve endereço da API da Polar).\n4. Busca o dado com o token da pessoa e grava cru: o treino com as amostras, as zonas e a rota (**toada.relogio_polar_gravar_treino**) ou o dado do dia (**toada.relogio_polar_gravar_dia**). O 47 (a regra que junta) entra no PR dele.\n\nO tipo do aviso vem só do corpo assinado. Um 401 da Polar (a pessoa revogou pelo Polar Flow) vence a conexão (**toada.relogio_polar_autorizacao_caiu**), sem falha repetida; o dado que o banco recusa vai ao administrador. A busca não segue redirecionamento.\n\nSem dado de saúde nem token no log: não guarda execução, e a falha leva só o nó e o código HTTP."
       }
     },
     {
@@ -45,7 +45,7 @@
         0
       ],
       "parameters": {
-        "jsCode": "// O corpo cru (para a assinatura) e o aviso: { event, user_id, entity_id, timestamp, url } e, em alguns, date.\nconst w = $('Receber o aviso da Polar').first();\nconst h = w.json.headers || {};\nlet cru = '';\ntry { cru = (await this.helpers.getBinaryDataBuffer(0, 'data')).toString('utf8'); } catch (e) { cru = ''; }\nlet a = {};\ntry { a = cru ? JSON.parse(cru) : (w.json.body || {}); } catch (e) { a = {}; }\nconst evento = String(h['polar-webhook-event'] || a.event || '');\nconst assinatura = String(h['polar-webhook-signature'] || '').toLowerCase();\nconst usuario = Number(a.user_id);\nreturn [{ json: {\n  ping: evento === 'PING',\n  evento: /^[A-Z_]{3,40}$/.test(evento) ? evento : '',\n  assinatura: /^[0-9a-f]{64}$/.test(assinatura) ? assinatura : '',\n  cru,\n  usuario: Number.isSafeInteger(usuario) && usuario > 0 ? usuario : null,\n  entidade: typeof a.entity_id === 'string' ? a.entity_id.slice(0, 64) : '',\n  url: typeof a.url === 'string' ? a.url.slice(0, 400) : '',\n  dia: typeof a.date === 'string' ? a.date.slice(0, 10) : '',\n} }];\n"
+        "jsCode": "// O corpo cru (para a assinatura) e o aviso: { event, user_id, entity_id, timestamp, url } e, em alguns, date.\nconst w = $('Receber o aviso da Polar').first();\nconst h = w.json.headers || {};\nlet cru = '';\ntry { cru = (await this.helpers.getBinaryDataBuffer(0, 'data')).toString('utf8'); } catch (e) { cru = ''; }\n// Reserva: o binário em memória (sem o modo de arquivos do n8n).\nif (!cru && w.binary && w.binary.data && typeof w.binary.data.data === 'string' && w.binary.data.data !== 'filesystem') {\n  try { cru = Buffer.from(w.binary.data.data, 'base64').toString('utf8'); } catch (e) { cru = ''; }\n}\nlet a = {};\ntry { a = cru ? JSON.parse(cru) : (w.json.body || {}); } catch (e) { a = {}; }\n// O tipo vem só do corpo, que a assinatura cobre; o cabeçalho Polar-Webhook-Event (fora do HMAC) só reconhece o PING.\nconst evento = String(a.event || '');\nconst ping = evento === 'PING' || (String(h['polar-webhook-event'] || '') === 'PING' && !a.user_id);\nconst assinatura = String(h['polar-webhook-signature'] || '').toLowerCase();\nconst usuario = Number(a.user_id);\nreturn [{ json: {\n  ping,\n  evento: /^[A-Z_]{3,40}$/.test(evento) ? evento : '',\n  assinatura: /^[0-9a-f]{64}$/.test(assinatura) ? assinatura : '',\n  cru,\n  usuario: Number.isSafeInteger(usuario) && usuario > 0 ? usuario : null,\n  entidade: typeof a.entity_id === 'string' ? a.entity_id.slice(0, 64) : '',\n  url: typeof a.url === 'string' ? a.url.slice(0, 400) : '',\n  dia: typeof a.date === 'string' ? a.date.slice(0, 10) : '',\n  momento: typeof a.timestamp === 'string' ? a.timestamp.slice(0, 40) : '',\n} }];\n"
       }
     },
     {
@@ -129,7 +129,7 @@
         80
       ],
       "parameters": {
-        "jsCode": "// HMAC SHA-256 do corpo cru, com a chave do webhook, comparado em tempo constante. A chave e o corpo não saem daqui.\nconst crypto = require('crypto');\nconst a = $('Ler o aviso').first().json;\nconst r = $input.first().json.r || {};\nlet ok = false;\nif (r.tem && a.assinatura && a.cru) {\n  const esperado = crypto.createHmac('sha256', String(r.chave)).update(a.cru, 'utf8').digest();\n  const veio = Buffer.from(a.assinatura, 'hex');\n  ok = veio.length === esperado.length && crypto.timingSafeEqual(veio, esperado);\n}\nreturn [{ json: { ok, evento: a.evento, usuario: a.usuario, entidade: a.entidade, url: a.url, dia: a.dia } }];\n"
+        "jsCode": "// HMAC SHA-256 do corpo cru, com a chave do webhook, comparado em tempo constante. A chave e o corpo não saem daqui.\nconst crypto = require('crypto');\nconst a = $('Ler o aviso').first().json;\nconst r = $input.first().json.r || {};\nlet ok = false;\nif (r.tem && a.assinatura && a.cru) {\n  const esperado = crypto.createHmac('sha256', String(r.chave)).update(a.cru, 'utf8').digest();\n  const veio = Buffer.from(a.assinatura, 'hex');\n  ok = veio.length === esperado.length && crypto.timingSafeEqual(veio, esperado);\n}\nreturn [{ json: { ok, evento: a.evento, usuario: a.usuario, entidade: a.entidade, url: a.url, dia: a.dia, momento: a.momento } }];\n"
       }
     },
     {
@@ -210,9 +210,9 @@
       ],
       "parameters": {
         "operation": "executeQuery",
-        "query": "-- Uma vez só por aviso; devolve a pessoa conectada, o token e o endereço (só da API da Polar), ou novo = false.\nSELECT toada.relogio_polar_aviso($1, $2::bigint, $3, $4, $5) AS r;",
+        "query": "-- Uma vez só por aviso; devolve a pessoa conectada, o token e o endereço (só da API da Polar), ou novo = false.\nSELECT toada.relogio_polar_aviso($1, $2::bigint, $3, $4, $5, $6) AS r;",
         "options": {
-          "queryReplacement": "={{ [ $('Conferir a assinatura').first().json.evento, $('Conferir a assinatura').first().json.usuario, $('Conferir a assinatura').first().json.entidade, $('Conferir a assinatura').first().json.url, $('Conferir a assinatura').first().json.dia ] }}"
+          "queryReplacement": "={{ [ $('Conferir a assinatura').first().json.evento, $('Conferir a assinatura').first().json.usuario, $('Conferir a assinatura').first().json.entidade, $('Conferir a assinatura').first().json.url, $('Conferir a assinatura').first().json.dia, $('Conferir a assinatura').first().json.momento ] }}"
         }
       },
       "credentials": {
@@ -289,6 +289,11 @@
               "fullResponse": true,
               "neverError": true
             }
+          },
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
           }
         }
       }
@@ -303,7 +308,7 @@
         -80
       ],
       "parameters": {
-        "jsCode": "// 200 com o dado; 204 ou 404: nada a gravar (a Polar já não tem). Outro código: falha.\nconst r = $input.first().json || {};\nconst s = Number(r.statusCode) || 0;\nconst a = $('Anotar o aviso').first().json.r;\nconst dado = r.body && typeof r.body === 'object' ? r.body : null;\nreturn [{ json: { ok: s === 200 && dado !== null, nada: s === 204 || s === 404, statusCode: s, tipo: a.tipo, pessoa_id: a.pessoa_id, dia: a.dia || '', dado } }];\n"
+        "jsCode": "// 200 com o dado; 204 ou 404: nada a gravar (a Polar já não tem). Outro código: falha.\nconst r = $input.first().json || {};\nconst s = Number(r.statusCode) || 0;\nconst a = $('Anotar o aviso').first().json.r;\nconst dado = r.body && typeof r.body === 'object' ? r.body : null;\nreturn [{ json: { ok: s === 200 && dado !== null, nada: s === 204 || s === 404, caiu: s === 401, statusCode: s, tipo: a.tipo, pessoa_id: a.pessoa_id, dia: a.dia || '', dado } }];\n"
       }
     },
     {
@@ -457,26 +462,241 @@
       }
     },
     {
-      "id": "be04c38e-d413-519b-991d-1fd9a1e217e7",
-      "name": "Registrar falha da Polar",
-      "type": "n8n-nodes-base.postgres",
-      "typeVersion": 2.6,
-      "onError": "continueErrorOutput",
+      "id": "f7bd6b57-ef11-5fc1-9764-aa9d857340d8",
+      "name": "A autorização caiu?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
       "position": [
         2860,
         200
       ],
       "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "131a6747-f741-5120-8faf-a5e24736dd97",
+              "leftValue": "={{ $json.caiu === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "538b5d21-a002-597d-9069-81a9e291185e",
+      "name": "Anotar a autorização vencida",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        3080,
+        120
+      ],
+      "parameters": {
         "operation": "executeQuery",
-        "query": "-- A Polar recusou ou não respondeu: vai ao administrador só o nó e o código HTTP (DEC-018), nunca o token nem o dado.\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "query": "-- 401: a pessoa revogou pelo Polar Flow. A conexão vence (V9 pede para conectar de novo), sem falha repetida.\nSELECT toada.relogio_polar_autorizacao_caiu($1::uuid) AS r;",
         "options": {
-          "queryReplacement": "={{ [ '45 - Treino - Polar', $prevNode.name, 'polar_http_' + (Number($json.statusCode) || 'sem_resposta') ] }}"
+          "queryReplacement": "={{ [ $json.pessoa_id ] }}"
         }
       },
       "credentials": {
         "postgres": {
           "id": "LXuazMbC2K8NLMJo",
           "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "be04c38e-d413-519b-991d-1fd9a1e217e7",
+      "name": "Registrar falha da Polar",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        3080,
+        280
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- A Polar recusou ou não respondeu: vai ao administrador só o nó e o código HTTP (DEC-018), nunca o token nem o dado.\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '45 - Treino - Polar', 'Buscar o dado na Polar', 'polar_http_' + (Number($json.statusCode) || 'sem_resposta') ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "48c69789-78a2-5f78-8b9d-bc80059e2ac0",
+      "name": "Gravou?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3080,
+        -160
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "47b66c4a-52c3-56ef-adae-14df069b2f74",
+              "leftValue": "={{ $json.r && $json.r.ok === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "9ec05e41-505c-5521-8973-ba30bae7560f",
+      "name": "Registrar o dado recusado",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        3300,
+        -80
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O banco recusou o dado da Polar (formato inesperado): vai ao administrador só o motivo (DEC-018).\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '45 - Treino - Polar', 'Gravar o dado', 'polar_dado_recusado:' + (m => /^[a-z_]{1,40}$/.test(m) ? m : 'sem_motivo')(String(($json.r && $json.r.motivo) || '')) ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "a048b835-6fd4-545e-9f44-0fc18a9ba4a1",
+      "name": "Veio o corpo cru?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        240
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d8ee156d-b4d5-5a25-a37a-11bdb1531320",
+              "leftValue": "={{ $json.cru !== '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "e4eeb9d3-ab08-515f-9547-5c27bd91b87d",
+      "name": "Registrar o aviso sem corpo cru",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        880,
+        400
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O n8n não entregou o corpo cru: sem ele a assinatura não confere, e a Polar desligaria o webhook em 7 dias.\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '45 - Treino - Polar', 'Ler o aviso', 'polar_sem_corpo_cru' ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "745b8e55-6e38-5d86-a4df-6836e130fcf6",
+      "name": "Registrar falha da chave",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        880,
+        560
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O banco falhou de verdade (as recusas das funções, como sem_conta, voltam pela saída normal): vai ao administrador\n-- só o workflow, o nó e o tipo (o código do Postgres), nunca a mensagem nem o pedido, que podem ter dado de saúde\n-- (DEC-018). A pessoa vê a mesma resposta de erro, saia ou não o registro.\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '45 - Treino - Polar', $prevNode.name, 'erro_do_banco' + (c => /^[0-9A-Z_]{4,20}$/.test(c) ? ':' + c : '')(String(($json.error && ($json.error.code || ($json.error.cause && $json.error.cause.code) || ($json.error.context && $json.error.context.code))) || '')) ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "d70e0aa9-2de6-5f92-8837-119fb2ed65f8",
+      "name": "Responder indisponível",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        480
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false }) }}",
+        "options": {
+          "responseCode": 503
         }
       }
     },
@@ -539,7 +759,43 @@
         ],
         [
           {
+            "node": "Veio o corpo cru?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Veio o corpo cru?": {
+      "main": [
+        [
+          {
             "node": "Ler a chave do webhook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar o aviso sem corpo cru",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar o aviso sem corpo cru": {
+      "main": [
+        [
+          {
+            "node": "Responder indisponível",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder indisponível",
             "type": "main",
             "index": 0
           }
@@ -557,7 +813,25 @@
         ],
         [
           {
-            "node": "Registrar falha do banco",
+            "node": "Registrar falha da chave",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar falha da chave": {
+      "main": [
+        [
+          {
+            "node": "Responder indisponível",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder indisponível",
             "type": "main",
             "index": 0
           }
@@ -685,7 +959,37 @@
         [],
         [
           {
+            "node": "A autorização caiu?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "A autorização caiu?": {
+      "main": [
+        [
+          {
+            "node": "Anotar a autorização vencida",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
             "node": "Registrar falha da Polar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anotar a autorização vencida": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Registrar falha do banco",
             "type": "main",
             "index": 0
           }
@@ -712,7 +1016,13 @@
     },
     "Gravar o treino": {
       "main": [
-        [],
+        [
+          {
+            "node": "Gravou?",
+            "type": "main",
+            "index": 0
+          }
+        ],
         [
           {
             "node": "Registrar falha do banco",
@@ -724,10 +1034,28 @@
     },
     "Gravar o dado do dia": {
       "main": [
-        [],
+        [
+          {
+            "node": "Gravou?",
+            "type": "main",
+            "index": 0
+          }
+        ],
         [
           {
             "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gravou?": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Registrar o dado recusado",
             "type": "main",
             "index": 0
           }

@@ -26,7 +26,7 @@ BEGIN
   PERFORM toada.relogio_definir_cliente('polar', '1a2b3c4d-0000-4000-8000-aaaabbbbcccc', 'https://exemplo.test/webhook/polar');
 
   -- Sem conexão, o aviso não busca nada.
-  r := toada.relogio_polar_aviso('EXERCISE', 475, 'aQlC83', 'https://www.polaraccesslink.com/v3/exercises/aQlC83', NULL);
+  r := toada.relogio_polar_aviso('EXERCISE', 475, 'aQlC83', 'https://www.polaraccesslink.com/v3/exercises/aQlC83', NULL, '2026-12-08T10:00:00Z');
   ASSERT NOT (r ->> 'novo')::boolean AND r ->> 'motivo' = 'sem_conexao', 'sem conexão: ' || r;
 
   r := toada.relogio_polar_conectar(ana, 'relogio-polar-1');
@@ -34,15 +34,17 @@ BEGIN
   PERFORM toada.relogio_polar_gravar(ana, 475, 'token-inventado-de-teste-0123456789', 31535999);
 
   -- O aviso: uma vez só; o endereço do treino montado pelo id; o token só para a API da Polar.
-  r := toada.relogio_polar_aviso('EXERCISE', 475, 'aQlC84', 'https://outro.exemplo.test/roubar', NULL);
+  r := toada.relogio_polar_aviso('EXERCISE', 475, 'aQlC84', 'https://outro.exemplo.test/roubar', NULL, '2026-12-08T10:00:00Z');
   ASSERT (r ->> 'novo')::boolean AND r ->> 'url' = 'https://www.polaraccesslink.com/v3/exercises/aQlC84?samples=true&zones=true&route=true'
          AND r ->> 'token' = 'token-inventado-de-teste-0123456789' AND (r ->> 'pessoa_id')::uuid = ana, 'o treino: ' || (r - 'token');
-  ASSERT NOT (toada.relogio_polar_aviso('EXERCISE', 475, 'aQlC84', 'https://outro.exemplo.test/roubar', NULL) ->> 'novo')::boolean, 'o mesmo aviso não vale duas vezes';
-  ASSERT toada.relogio_polar_aviso('SLEEP', 475, NULL, 'https://evil.exemplo.test/v3/users/sleep/2026-12-08', '2026-12-08') ->> 'motivo' = 'aviso_desconhecido', 'endereço fora da Polar: nada';
-  ASSERT toada.relogio_polar_aviso('SLEEP', 475, NULL, 'https://www.polaraccesslink.com/v3/../x', '2026-12-08') ->> 'motivo' = 'aviso_desconhecido', 'sem ..';
-  r := toada.relogio_polar_aviso('SLEEP', 475, NULL, 'https://www.polaraccesslink.com/v3/users/sleep/2026-12-08', '2026-12-08');
+  ASSERT NOT (toada.relogio_polar_aviso('EXERCISE', 475, 'aQlC84', 'https://outro.exemplo.test/roubar', NULL, '2026-12-08T10:00:00Z') ->> 'novo')::boolean, 'o mesmo aviso não vale duas vezes';
+  ASSERT toada.relogio_polar_aviso('SLEEP', 475, NULL, 'https://evil.exemplo.test/v3/users/sleep/2026-12-08', '2026-12-08', '2026-12-08T10:00:00Z') ->> 'motivo' = 'aviso_desconhecido', 'endereço fora da Polar: nada';
+  ASSERT toada.relogio_polar_aviso('SLEEP', 475, NULL, 'https://www.polaraccesslink.com/v3/../x', '2026-12-08', '2026-12-08T10:00:00Z') ->> 'motivo' = 'aviso_desconhecido', 'sem ..';
+  r := toada.relogio_polar_aviso('SLEEP', 475, NULL, 'https://www.polaraccesslink.com/v3/users/sleep/2026-12-08', '2026-12-08', '2026-12-08T10:00:00Z');
   ASSERT (r ->> 'novo')::boolean AND r ->> 'tipo' = 'sono' AND r ->> 'dia' = '2026-12-08', 'o sono: ' || (r - 'token');
-  ASSERT NOT (toada.relogio_polar_aviso('EXERCISE', 999, 'zzz', NULL, NULL) ->> 'novo')::boolean, 'outra conta da Polar: nada';
+  ASSERT NOT (toada.relogio_polar_aviso('SLEEP', 475, NULL, 'https://www.polaraccesslink.com/v3/users/sleep/2026-12-08', '2026-12-08', '2026-12-08T10:00:00Z') ->> 'novo')::boolean, 'o mesmo sono, o mesmo momento: nada';
+  ASSERT (toada.relogio_polar_aviso('SLEEP', 475, NULL, 'https://www.polaraccesslink.com/v3/users/sleep/2026-12-08', '2026-12-08', '2026-12-08T14:00:00Z') ->> 'novo')::boolean, 'o sono do mesmo dia que mudou (outro momento) passa';
+  ASSERT NOT (toada.relogio_polar_aviso('EXERCISE', 999, 'zzz', NULL, NULL, '2026-12-08T10:00:00Z') ->> 'novo')::boolean, 'outra conta da Polar: nada';
   RAISE NOTICE 'ok: o aviso uma vez só e o token só para a API da Polar';
 
   -- O treino.
@@ -68,6 +70,12 @@ BEGIN
 
   -- A conferência diária: as conexões vivas e os treinos que faltam.
   ASSERT (SELECT count(*) FROM toada.relogio_polar_conexoes_vivas() x WHERE (x ->> 'pessoa_id')::uuid = ana) = 1, 'a conexão viva';
+  -- A Polar recusou o token (401): a conexão vence, sai das vivas, e V9 mostra "venceu".
+  ASSERT (toada.relogio_polar_autorizacao_caiu(ana) ->> 'mudou')::boolean, 'a autorização caiu';
+  ASSERT (SELECT count(*) FROM toada.relogio_polar_conexoes_vivas() x WHERE (x ->> 'pessoa_id')::uuid = ana) = 0, 'vencida não é viva';
+  ASSERT toada.relogio_estado(ana) #>> '{relogios,0,estado}' = 'venceu', 'V9 vê venceu';
+  ASSERT NOT (toada.relogio_polar_autorizacao_caiu(ana) ->> 'mudou')::boolean, 'cair de novo não muda nada';
+  UPDATE toada.conexoes_relogio SET vence_em = NULL WHERE pessoa_id = ana;
   ASSERT toada.relogio_polar_treinos_faltando(ana, '["aQlC83", "novo1", "novo1", "x y"]') = '["novo1"]'::jsonb, 'os que faltam';
   RAISE NOTICE 'ok: a conferência dos treinos';
 

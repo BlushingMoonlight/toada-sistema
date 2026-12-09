@@ -12,9 +12,15 @@ Próximo número livre: **DEC-208**.
 
 - **O webhook (45):** a Polar manda um aviso por dado novo ao `/webhook/polar`. O PING responde 200; os outros só valem
   com o HMAC SHA-256 do corpo cru certo (a chave do webhook, cifrada no banco), conferido em tempo constante. O 45
-  responde 200 na hora e depois anota o aviso uma vez só (`relogio_eventos_vistos`, 30 dias), acha a pessoa conectada
+  responde 200 na hora e depois anota o aviso uma vez só (`relogio_eventos_vistos`, 30 dias; a chave leva o momento do
+  aviso, então o dado do dia que muda chega de novo e passa), acha a pessoa conectada
   com os dois consentimentos valendo e busca o dado com o token dela. **O token só vai à API da Polar:** o treino é
-  montado pelo id, e o endereço dos outros avisos só vale se começa em `https://www.polaraccesslink.com/v3/`.
+  montado pelo id, e o endereço dos outros avisos só vale se começa em `https://www.polaraccesslink.com/v3/`; a busca
+  não segue redirecionamento. O tipo do aviso vem só do corpo assinado (o cabeçalho só reconhece o PING). Sem o corpo
+  cru, ou sem ler a chave, o 45 responde 503 e avisa o administrador.
+- **A autorização que cai:** um 401 da Polar (a pessoa revogou pelo Polar Flow) vence a conexão
+  (`relogio_polar_autorizacao_caiu`): V9 mostra "A autorização venceu", e o token deixa de ser usado, sem falha
+  repetida. O dado que o banco recusa vai ao administrador só com o motivo.
 - **O que fica (tudo com a fonte "polar", DEC-085):** `treinos_importados` (o resumo, a carga, as zonas, o Running
   Index e o resto cru), `amostras_treino` (uma linha por tipo, como a Polar manda), `rotas_treino` (o GPS, que nunca vai
   à IA) e `dados_dia_relogio` (o sono, a recuperação da noite, a atividade, a FC contínua, o físico e o SleepWise, o
@@ -23,7 +29,8 @@ Próximo número livre: **DEC-208**.
   cifrada (a Polar a mostra uma vez só: webhook sem chave guardada ou com outro endereço é apagado e criado de novo);
   religa o desligado (7 dias de falha) e avisa o administrador; busca os treinos dos últimos 30 dias que o webhook
   perdeu; e revoga a fila de tokens da DEC-300 (depois de 7 tentativas, avisa o administrador e desiste).
-- **O que ficou para depois:** os dados do dia chegam só pelo webhook (a busca diária é só dos treinos); a temperatura,
+- **O que ficou para depois:** as voltas e os arquivos FIT, TCX e GPX do treino; os dados do dia chegam só pelo
+  webhook (a busca diária é só dos treinos); a temperatura,
   o ECG e o SpO2 (Elixir), que não têm webhook, e o aviso "A conexão com a Polar venceu" (que precisa dos avisos, 50)
   entram num PR seguinte. A regra que junta com o que a pessoa registrou é a do 47 (DEC-302).
 - O 45 entra ligado (não usa credencial: só recebe e usa o token de cada pessoa); o 49, desligado até a credencial

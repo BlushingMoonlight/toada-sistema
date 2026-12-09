@@ -140,9 +140,10 @@ AS $fn$
 $fn$;
 COMMENT ON FUNCTION toada.relogio_polar_endereco(text, text, text) IS 'O endereço do dado de um aviso: o treino montado pelo id; os outros, só se o endereço do aviso é da API da Polar (o token da pessoa não vai a outro lugar, DEC-301).';
 
--- Anota o aviso (uma vez só) e devolve o que o 45 busca: a pessoa, o token decifrado e o endereço. Sem conexão viva, sem
+-- Anota o aviso (uma vez só: o mesmo evento, a mesma entidade e o mesmo momento do aviso; o dado do dia que muda
+-- chega de novo com outro momento e passa) e devolve o que o 45 busca: a pessoa, o token decifrado e o endereço. Sem conexão viva, sem
 -- consentimento ou já visto: novo = false, e o 45 não busca nada.
-CREATE OR REPLACE FUNCTION toada.relogio_polar_aviso(p_evento text, p_usuario bigint, p_entidade text, p_url text, p_dia text)
+CREATE OR REPLACE FUNCTION toada.relogio_polar_aviso(p_evento text, p_usuario bigint, p_entidade text, p_url text, p_dia text, p_momento text)
 RETURNS jsonb
 LANGUAGE plpgsql
 SET search_path = toada, public
@@ -154,7 +155,8 @@ DECLARE
                     WHEN 'SLEEP_WISE_ALERTNESS' THEN 'sleepwise' END;
   v_url   text := toada.relogio_polar_endereco(p_evento, p_entidade, p_url);
   v_chave text := toada.hash_hex('polar-aviso:' || coalesce(p_evento, '') || '|' || coalesce(p_usuario::text, '') || '|'
-                                 || coalesce(p_entidade, '') || '|' || coalesce(p_dia, '') || '|' || coalesce(p_url, ''));
+                                 || coalesce(p_entidade, '') || '|' || coalesce(p_dia, '') || '|' || coalesce(p_url, '') || '|'
+                                 || coalesce(p_momento, ''));
   v_c     record;
 BEGIN
   IF v_tipo IS NULL OR v_url IS NULL OR p_usuario IS NULL THEN RETURN jsonb_build_object('ok', true, 'novo', false, 'motivo', 'aviso_desconhecido'); END IF;
@@ -165,7 +167,8 @@ BEGIN
     FROM toada.conexoes_relogio c
     JOIN toada.tokens_relogio t ON t.pessoa_id = c.pessoa_id AND t.fabricante = c.fabricante
     JOIN toada.pessoas p ON p.id = c.pessoa_id AND p.estado = 'ativa'
-   WHERE c.fabricante = 'polar' AND c.estado = 'conectada' AND c.usuario_fabricante = p_usuario;
+   WHERE c.fabricante = 'polar' AND c.estado = 'conectada' AND c.usuario_fabricante = p_usuario
+     AND (c.vence_em IS NULL OR c.vence_em > now());
   IF v_c.pessoa_id IS NULL OR NOT toada.relogio_consentido(v_c.pessoa_id) THEN
     RETURN jsonb_build_object('ok', true, 'novo', false, 'motivo', 'sem_conexao');
   END IF;
@@ -173,7 +176,7 @@ BEGIN
                             'dia', CASE WHEN p_dia ~ '^\d{4}-\d{2}-\d{2}$' THEN p_dia END);
 END
 $fn$;
-COMMENT ON FUNCTION toada.relogio_polar_aviso(text, bigint, text, text, text) IS 'Workflow 45: anota o aviso uma vez só e devolve a pessoa, o token (decifrado, só para buscar o dado) e o endereço na API da Polar. Sem conexão viva ou sem consentimento, nada (DEC-301).';
+COMMENT ON FUNCTION toada.relogio_polar_aviso(text, bigint, text, text, text, text) IS 'Workflow 45: anota o aviso uma vez só (com o momento do aviso, que a assinatura cobre) e devolve a pessoa, o token (decifrado, só para buscar o dado) e o endereço na API da Polar. Sem conexão viva (ou com a autorização vencida) ou sem consentimento, nada (DEC-301).';
 
 -- A duração ISO 8601 da Polar (PT1H2M3.5S) em segundos.
 CREATE OR REPLACE FUNCTION toada.relogio_duracao_s(p text)
@@ -208,7 +211,8 @@ BEGIN
      OR NOT toada.relogio_consentido(p_pessoa) THEN
     RETURN jsonb_build_object('ok', false, 'motivo', 'sem_conexao');
   END IF;
-  -- A Polar manda a hora local do relógio, sem fuso, e o fuso à parte (em minutos).
+  -- A Polar manda a hora local do relógio, sem fuso, e o fuso à parte (em minutos). Sem o fuso, supõe o de Brasília
+  -- (-180) e o fuso_min fica vazio, para se saber que foi suposto.
   v_inicio := (left(p_t ->> 'start_time', 19))::timestamp AT TIME ZONE 'UTC' - make_interval(mins => coalesce(v_fuso, -180));
 
   INSERT INTO toada.treinos_importados AS ti (pessoa_id, fonte, id_fonte, esporte, esporte_detalhe, inicio, fuso_min, duracao_s, distancia_m,
@@ -400,8 +404,23 @@ END
 $fn$;
 COMMENT ON FUNCTION toada.relogio_revogar_resultado(bigint, boolean) IS 'Workflow 49: revogou, sai da fila; não revogou, tenta no dia seguinte; depois de 7 tentativas, sai e a falha vai ao administrador (DEC-018, DEC-300).';
 
-REVOKE ALL ON FUNCTION toada.relogio_polar_chave_webhook(), toada.relogio_polar_endereco(text, text, text),
-  toada.relogio_polar_aviso(text, bigint, text, text, text), toada.relogio_duracao_s(text), toada.relogio_polar_gravar_treino(uuid, jsonb),
+-- A Polar recusou o token (401: a pessoa revogou pelo Polar Flow): a conexão passa a "venceu" (V9 pede para conectar
+-- de novo) e o 45 e o 49 deixam de usar o token, sem falha repetida todo dia ao administrador.
+CREATE OR REPLACE FUNCTION toada.relogio_polar_autorizacao_caiu(p_pessoa uuid)
+RETURNS jsonb
+LANGUAGE sql
+SET search_path = toada, public
+AS $fn$
+  WITH x AS (
+    UPDATE toada.conexoes_relogio c SET vence_em = now()
+     WHERE c.pessoa_id = p_pessoa AND c.fabricante = 'polar' AND c.estado = 'conectada' AND (c.vence_em IS NULL OR c.vence_em > now())
+    RETURNING 1)
+  SELECT jsonb_build_object('ok', true, 'mudou', EXISTS (SELECT 1 FROM x));
+$fn$;
+COMMENT ON FUNCTION toada.relogio_polar_autorizacao_caiu(uuid) IS 'Workflows 45 e 49: a Polar respondeu 401 com o token da pessoa; a conexão vence agora e V9 mostra "A autorização venceu" (DEC-301).';
+
+REVOKE ALL ON FUNCTION toada.relogio_polar_autorizacao_caiu(uuid), toada.relogio_polar_chave_webhook(), toada.relogio_polar_endereco(text, text, text),
+  toada.relogio_polar_aviso(text, bigint, text, text, text, text), toada.relogio_duracao_s(text), toada.relogio_polar_gravar_treino(uuid, jsonb),
   toada.relogio_polar_gravar_dia(uuid, text, text, jsonb), toada.relogio_apagar_importados(uuid, text), toada.relogio_polar_webhook_estado(),
   toada.relogio_polar_webhook_gravar(text, text), toada.relogio_polar_webhook_conferido(boolean), toada.relogio_polar_conexoes_vivas(),
   toada.relogio_polar_treinos_faltando(uuid, jsonb), toada.relogio_revogar_pendentes(), toada.relogio_revogar_resultado(bigint, boolean) FROM PUBLIC;
