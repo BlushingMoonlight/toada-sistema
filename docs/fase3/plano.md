@@ -61,7 +61,7 @@ anterior e de o Jean testar num iPhone e num iPad de verdade (Q-060).
 | **3. Corrida, caminhada e bike** | Os planos até 21 km, o preparo do dia (água, sal e comida), registrar a atividade, o clima. A Polar inteira: conectar com o consentimento, o treino importado, a regra que junta, a análise da sessão, os padrões de risco, desconectar | 42 e 63; 43, 45, 47, 48 e 49 | `013_atividades_clima`; `014_relogios` (conexões, tokens cifrados numa tabela separada, treinos importados, amostras, dados do dia) |
 | **4. Evolução** | O peso pela tendência, as medidas e a bioimpedância, a gordura estimada, a força, a corrida e a bike, o resumo e o ajuste da semana, os exames (e os do adolescente, pelo responsável), o retorno do mês e o relatório, os testes, os itens do Modo profissional | 60 a 62; 64 a 66; o Modo profissional no 35, 36 e 40 | `015_evolucao` (pesagens e medidas, se não vieram na 1); `016_exames`; `017_testes_retorno` |
 | **5. Voz** | Registrar falando; entrar com a Apple ou o Google | a voz no 30; Apple e Google no 10 | — (as tabelas da 1 bastam) |
-| **6. Zepp** (por último) | A Zepp, igual à Polar | 46; a parte da Zepp no 43 e no 49 | — (as tabelas da 3 bastam) |
+| ~~**6. Zepp**~~ | Saiu (DEC-203): a parceria da Zepp só aceita empresa, e o Toada não tem CNPJ; quem usa Amazfit registra à mão | — (o 46 e a parte da Zepp no 43 e no 49 não são construídos) | — |
 
 ### Entrega 1, em mais detalhe
 
@@ -81,7 +81,7 @@ anterior e de o Jean testar num iPhone e num iPad de verdade (Q-060).
 ### As telas reais
 
 - **Onde:** no `toada`, na pasta `app/` (DEC-132), servida pelo GitHub Pages em
-  `https://blushingmoonlight.github.io/toada/app/`, sem domínio próprio por enquanto (DEC-015, DEC-103). O protótipo
+  `https://blushingmoonlight.github.io/toada/app/`, sem domínio próprio, de vez (DEC-015, DEC-103, DEC-203). O protótipo
   continua em `prototipo/`, com `noindex`.
 - **Como:** cada tela real nasce da tela **aprovada na prancheta** (`docs/design/pranchetas.md`), com o mesmo `data-tela`
   do protótipo, os mesmos tokens e os mesmos componentes; o HTML do protótipo serve de base só no que a prancheta não
@@ -113,7 +113,7 @@ metas, a comida e a água, o personal e os avisos. O catálogo `exercicios` entr
 | **1. O sistema** (item 1) | 1 e 2 | 1: a auditoria das tarefas do Jean e este plano. 2: o workflow 04 e o `003_base_tecnica` (`protocolos`, `trechos_protocolo`, `exercicios`), com a publicação de `conhecimento/` no Merge |
 | **2. A conta** (item 2) | 3 a 11 | 3: o `004_conta` (as tabelas da conta, o porteiro de verdade e a limpeza das sessões e dos códigos). 4 e 5: o 10 (entrar pelo código no e-mail) e a base do app real (o manifesto, o service worker, a sessão, a fila sem internet) com as telas da entrada. 6 e 7: o `007_corpo_saude_objetivos` (o corpo, a saúde e os objetivos que o começo grava, com o modo de 14 a 17 anos, DEC-130) e o 11 (o começo), e as telas do Começo. 8 e 9: o 12, o 13 e o 14 (consentimentos, meus dados, excluir) e as telas de privacidade de Você. 10 e 11: o `010_responsavel` e a primeira metade do 15 (o convite, a entrada do responsável, a área e a confirmação; aos 18, a limpeza encerra o vínculo) e as telas deles (o passo 17, V12, a entrada e a confirmação, R e R2). 11a e 11b: a segunda metade do 15 (as permissões, os avisos, o tempo de uso, encerrar e excluir pelo responsável) e as telas de R3 a R5; o par foi dividido em dois (DEC-137). O fluxo deles está na árvore (DEC-139, decidido pela DEC-140), com o e-mail novo do "Desfazer" (DEC-141) e as respostas às Q-196 e Q-197 (DEC-142); o servidor deles é o `011_responsavel_ajustes` e o resto do 15, com o 13, o 14 e o 02 (DEC-143) |
 | **3. O administrador** (item 3) | 12 a 16 | 12 e 13: o `013_admin_entrada` e o 75 (a entrada do administrador, com o e-mail do segredo `ADMIN_EMAIL` pelo 00, DEC-146 e DEC-147) e as telas da entrada. 14 e 15: o 76 e o 77 (as telas, as ações e o custo de IA), o pedido de acesso (o `014_acesso`, o workflow 16 e o 10 só com e-mail aceito, DEC-150) e as telas do administrador (com os Pedidos de acesso, AQ) e o passo 1 do app. 16: o 78 (os protocolos e os cenários) e a Action "Rodar os cenários" |
-| **4. O personal e a comida** (item 4) | 17 a 24 | 17, 17b e 18: o SQL das metas com o 34 (metas, "Mudar meta" e "Por que este número"; saiu no PR 17, `sql/021`, DEC-174), no PR 17b, o que a entrega 1 usa do resto do corpo e da saúde: a cintura, as lesões, o histórico de peso e o alerta de segurança (saiu, `sql/022` e o 11, DEC-175; as medidas de E6, a bioimpedância e os testes ficam com as entregas 2 e 4; o corpo, a saúde do começo e os objetivos já entraram no PR 6, DEC-130); e as telas das metas, da cintura e de V6 no PR 18 (saíram, com a Comida provisória até o registro, DEC-177). Antes do 19, a gravação da IA fora do Brasil (o passo 3b, a V10, a R1 e a R3; saiu, `sql/023`, DEC-179). 19 e 20: o SQL do personal, com o 21 (segurança) e o 24 (base) no PR 19a (saiu, `sql/024`, DEC-180), o 23 (Hoje, sem IA) no PR 19c (saiu, `sql/025`, DEC-181), o 20 (conversa), o 22 (propostas) e o 79 (o ensaio da Dani) no PR 19b (saiu, `sql/031`, DEC-188, com a J3, a J8, a J10 e a J11 da DEC-187; o 20 e o 79 ligados no PR da credencial "Anthropic (Toada)", DEC-193), e as telas do Hoje e da conversa no PR 20 (o 20 abre o app e não entra sem a Q-016 e a Q-064 fechadas). 21 e 22: o SQL da comida e da água, com o 30 a 33, e as telas de registrar: o PR 21a saiu (`sql/026` e `sql/027`, a base da TACO com as medidas do IBGE, o 30 e o 33, DEC-182; a foto, o 31, saiu num PR próprio, `sql/032`, DEC-190, com a credencial desde a DEC-193 e desligado até o ensaio das 50 fotos); as telas de registrar saíram no PR 22 (C, C2/C3, C6, C7 e V4, DEC-183); o 21b saiu, em par com a tela C4 (`sql/028`, o 32, o código de barras pelo Open Food Facts, com o crédito da ODbL, DEC-184). 23 e 24: o 35 e o 36 (ideias e nutrientes) e as telas deles; o 36 saiu, em par com a tela C10 (`sql/029`, os grupos e o sal da semana, DEC-185); o 35 e a C9 esperam a regra dos alergênicos (Q-231) |
+| **4. O personal e a comida** (item 4) | 17 a 24 | 17, 17b e 18: o SQL das metas com o 34 (metas, "Mudar meta" e "Por que este número"; saiu no PR 17, `sql/021`, DEC-174), no PR 17b, o que a entrega 1 usa do resto do corpo e da saúde: a cintura, as lesões, o histórico de peso e o alerta de segurança (saiu, `sql/022` e o 11, DEC-175; as medidas de E6, a bioimpedância e os testes ficam com as entregas 2 e 4; o corpo, a saúde do começo e os objetivos já entraram no PR 6, DEC-130); e as telas das metas, da cintura e de V6 no PR 18 (saíram, com a Comida provisória até o registro, DEC-177). Antes do 19, a gravação da IA fora do Brasil (o passo 3b, a V10, a R1 e a R3; saiu, `sql/023`, DEC-179). 19 e 20: o SQL do personal, com o 21 (segurança) e o 24 (base) no PR 19a (saiu, `sql/024`, DEC-180), o 23 (Hoje, sem IA) no PR 19c (saiu, `sql/025`, DEC-181), o 20 (conversa), o 22 (propostas) e o 79 (o ensaio da Dani) no PR 19b (saiu, `sql/031`, DEC-188, com a J3, a J8, a J10 e a J11 da DEC-187; o 20 e o 79 ligados no PR da credencial "Anthropic (Toada)", DEC-193), e as telas do Hoje e da conversa no PR 20 (o 20 abre o app e não entra sem a revisão da seção 7 do `voz.md` pelo Jean, DEC-201). 21 e 22: o SQL da comida e da água, com o 30 a 33, e as telas de registrar: o PR 21a saiu (`sql/026` e `sql/027`, a base da TACO com as medidas do IBGE, o 30 e o 33, DEC-182; a foto, o 31, saiu num PR próprio, `sql/032`, DEC-190, com a credencial desde a DEC-193 e desligado até o ensaio das 50 fotos); as telas de registrar saíram no PR 22 (C, C2/C3, C6, C7 e V4, DEC-183); o 21b saiu, em par com a tela C4 (`sql/028`, o 32, o código de barras pelo Open Food Facts, com o crédito da ODbL, DEC-184). 23 e 24: o 35 e o 36 (ideias e nutrientes) e as telas deles; o 36 saiu, em par com a tela C10 (`sql/029`, os grupos e o sal da semana, DEC-185); o 35 e a C9 esperam a regra dos alergênicos, que o CRN escreve (DEC-198) |
 | **5. Os avisos** (item 5) | 25 e 26 | 25 e 26: o SQL dos avisos, com o 50 a 52, e as telas dos avisos com a inscrição no aparelho (o service worker e o Web Push). Os PRs 27 e 28 (a assinatura) saíram (DEC-150) |
 
 **O que o Jean faz à mão para a entrega 1** (o detalhe; a lista é a saas-standards#2): o fuso do n8n (passo 2.8),
@@ -152,10 +152,9 @@ antes do primeiro usuário de verdade.
 
 ### 1. O nome e os endereços (DEC-102, DEC-103)
 
-O app se chama **Toada** (DEC-102). **Sem domínio por enquanto** (DEC-103): ele fica meses em teste como PWA no GitHub
-Pages, e a API no endereço automático do Dokploy. O domínio, a marca no INPI e o @ ficam para antes do lançamento
-(Q-183). Mudar de endereço um dia muda a origem do app (a pessoa entra de novo e reinstala): a troca se faz antes de ter
-usuário de verdade.
+O app se chama **Toada** (DEC-102). **Sem domínio, de vez** (DEC-103, DEC-203): o Toada é só para os amigos do Jean,
+sem CNPJ, sem venda, sem marca no INPI, sem @ e sem domínio. O app fica como PWA no GitHub Pages, e a API no endereço
+automático do Dokploy.
 
 1. **O app:** `https://blushingmoonlight.github.io/toada/` (o GitHub Pages do repositório `toada`, passo 4.3).
 2. **A API:** o endereço automático que o Dokploy deu ao n8n,
@@ -285,11 +284,11 @@ O detalhe; a lista é a saas-standards#2.
      algum estiver diferente (nível 2).
   A credencial foi criada em 09/12/2026. O que falta para ligar a Dani e a foto, em ordem e passo a passo, está em
   [ligar-dani-e-foto.md](ligar-dani-e-foto.md).
-- **E-mail de envio (DEC-111):** o Resend, com o domínio **duartecavalheiro.com**, que o Jean já tem verificado, até o
-  Toada ter domínio próprio (DEC-103). O Jean criou a chave sozinho no Resend ("Toada n8n (envio)", só envio) e a
+- **E-mail de envio (DEC-111):** o Resend, com o domínio **duartecavalheiro.com**, que o Jean já tem verificado, de vez
+  (DEC-203: o Toada não tem domínio próprio). O Jean criou a chave sozinho no Resend ("Toada n8n (envio)", só envio) e a
   gravou direto no n8n como a credencial "Resend (Toada)" em 05/12/2026, antes do PR 4 da entrega 1 (o workflow 10); ela
   não passou pelo orquestrador nem por chat. O workflow a cita pelo nome.
-- **Polar** (antes da entrega 3) e **Zepp** (na entrega 6): as tarefas de `questoes-abertas.md`.
+- **Polar** (antes da entrega 3): a tarefa de `questoes-abertas.md`. A Zepp saiu (DEC-203).
 
 ### 6. Antes do primeiro usuário de verdade
 
@@ -297,19 +296,22 @@ O detalhe; a lista é a saas-standards#2.
 
 1. **A restauração do backup da VPS testada** (DEC-110): o banco do app vai junto com a cópia da VPS inteira da
    Hostinger. Nenhum usuário de verdade entra antes de uma restauração de teste dar certo.
-2. **O e-mail do código no domínio do Toada** (DEC-111), quando houver o domínio (Q-183): a troca muda o remetente que
-   a pessoa vê, então vem antes do primeiro usuário de verdade.
-3. As tarefas jurídicas de `questoes-abertas.md` que valem para o lançamento: a revisão geral de dados e saúde (Q-006)
+2. ~~O e-mail do código no domínio do Toada~~: saiu (DEC-203). O Toada não terá domínio, e o e-mail fica no
+   duartecavalheiro.com (DEC-111).
+3. As tarefas jurídicas de `questoes-abertas.md` que valem antes do primeiro usuário de verdade: a revisão geral de dados e saúde (Q-006)
    com um advogado (DEC-110); o Resend na Política de Privacidade e, se for o caso, nas cláusulas-padrão (DEC-111);
-   a aferição de idade (Q-064), o que o responsável vê (Q-065), o encarregado de dados (Q-013), os textos fixos de
-   segurança (Q-016) e a licença do n8n para os tokens dos relógios (Q-173, antes da entrega 3).
-4. **A Q-016 fechada antes do PR 20.** O PR 20 (as telas do Hoje e da conversa) é o que abre o app: ele não entra
-   sem a Q-016 (quem escreve e revisa os textos fixos de segurança e a lista de palavras de risco) fechada. A questão é
-   do Jean e fica na lista dele (saas-standards#2); a descrição do PR 20 repete esta trava.
-5. **A versão 2 do consentimento da IA antes da Dani abrir (Q-251, DEC-186).** O PR 20 não abre a Dani para quem deu o
+   a Política que nomeia o encarregado de dados, o próprio Jean (DEC-199); a revisão dos textos fixos de segurança
+   pelo Jean (DEC-201), que o advogado confere na Q-006; e a licença do n8n para os tokens dos relógios (Q-173, antes
+   da entrega 3). A aferição de idade (só o código no e-mail, DEC-202) e o que o responsável vê (DEC-200) já estão
+   decididos.
+4. **A seção 7 do `voz.md` revisada antes do PR 20 (DEC-201).** O PR 20 (as telas do Hoje e da conversa) é o que
+   abre o app: ele não entra antes de o Jean revisar as mensagens fixas de segurança e a lista de palavras de risco
+   (a seção 7 do `voz.md`) e publicá-las. A tarefa é do Jean e fica na lista dele (saas-standards#2); a descrição do
+   PR 20 repete esta trava.
+5. **A versão 2 do consentimento da IA antes da Dani abrir (DEC-186, DEC-198).** O PR 20 não abre a Dani para quem deu o
    consentimento da IA fora do Brasil na versão 1, que citava a OpenAI: a porta passa a pedir a versão 2, e a pessoa
    autoriza de novo. De 14 a 17, a Dani segue fechada até a chave `ia_14_a_17` ligar, no PR que puser o system prompt
-   de segurança infantil da Anthropic (Q-250).
+   de segurança infantil da Anthropic (DEC-198).
 6. **O "Tentar de novo" sem mensagem em dobro (DEC-193).** O workflow 20 grava a mensagem da pessoa (a
    `toada.pedido_dani`) antes de chamar a IA; se ele responde com erro do servidor depois disso, o "Tentar de novo"
    grava a mesma mensagem outra vez. O dobro conta duas vezes no teto do dia (`mensagens_dia`) e a janela junta as duas
@@ -322,8 +324,5 @@ O detalhe; a lista é a saas-standards#2.
 
 As Q-175 a Q-179, a Q-181, a Q-182 e a Q-185 foram respondidas (DEC-095 a DEC-099, DEC-101, DEC-102 e DEC-105), e a
 Q-061 também (a VPS fica em São Paulo). A Q-180 (o Supabase como operador) saiu com o Supabase (DEC-110), e a Q-184
-(o e-mail dos códigos) virou a DEC-111. Fica uma, também em [questoes-abertas.md](../questoes-abertas.md):
-
-1. **Q-183 Antes do lançamento: a marca, o @ e o domínio** (DEC-103). A busca e o pedido de "Toada" no INPI (classes
-   9, 41, 42 e 44), o @ no Instagram e o domínio (o `toada.app` e o `toadaapp.com.br` estavam livres em
-   01/12/2026; [pesquisa/marca.md](../pesquisa/marca.md)). Tarefa do Jean.
+(o e-mail dos códigos) virou a DEC-111. A Q-183 (a marca, o @ e o domínio) saiu com a DEC-203: o Toada é só para os
+amigos do Jean, sem marca, sem @ e sem domínio. Nenhuma fica aberta aqui.

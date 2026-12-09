@@ -77,7 +77,7 @@ nutricionista".
 | Ritmo | Minutos e segundos por km | 6:10 por km |
 | Hora | "h" sem zero à esquerda | 7h · 18h30 |
 | Data | Sempre de `data-data` (DEC-048). Data de outro ano mostra o ano. No protótipo, cada tela declara o seu "hoje" (`data-hoje`), e nenhum registro passa dele; um plano futuro leva `data-futuro` | Quinta, 19 de novembro · Quarta, 12 de novembro de 2025 |
-| Dinheiro | "R$", vírgula | R$ 19,90 por mês |
+| Dinheiro | "R$", vírgula | R$ 12,50 (o Toada é gratuito, DEC-150: dinheiro só aparece no administrador, no custo de IA) |
 | Faixas | "de 14 a 17 anos" | — |
 
 ## 3. O tom ajustável (DEC-020)
@@ -177,14 +177,14 @@ O título é o que aparece no topo da tela. O **botão principal** é o único `
 | V6 Saúde e segurança | Saúde e segurança | "Salvar" | — |
 | V7 O que a Dani sabe | O que a Dani sabe | "Apagar" (em cada item) | No fim: "Apagar tudo" |
 | V8 Avisos | Avisos | "Salvar" | "Até 2 por dia", "Silêncio das 22h às 7h", "Como receber" |
-| V9 Integrações | Apps conectados | "Conectar a Polar" (ou "Conectar a Zepp", o que não estiver conectado) | "Polar: conectada" e "Zepp: conectada" abrem V9b; os textos em 6.10 |
-| V9a Conectar um relógio | Conectar a Polar (ou a Zepp) | "Autorizo e conectar a Polar" | "Agora não"; os textos em 6.10 |
-| V9b Um relógio conectado | Polar (ou Zepp) | "Ver o que chega" fica como lista; a ação principal é nenhuma | No fim e separado: "Desconectar" |
+| V9 Integrações | Apps conectados | "Conectar a Polar" (quando não estiver conectada; a Zepp saiu, DEC-203, e fica como registro) | "Polar: conectada" abre V9b; os textos em 6.10 |
+| V9a Conectar um relógio | Conectar a Polar (a Zepp saiu, DEC-203) | "Autorizo e conectar a Polar" | "Agora não"; os textos em 6.10 |
+| V9b Um relógio conectado | Polar (a Zepp saiu, DEC-203) | "Ver o que chega" fica como lista; a ação principal é nenhuma | No fim e separado: "Desconectar" |
 | T11 Análise da sessão | O nome da sessão ("Corrida leve, 8 km") | "Dar o esforço" (se faltar) ou "Falar com a Dani" | "Comparada com", "O que explica", "Polar" ao lado de cada número |
 | V10 Privacidade e dados | Privacidade e dados | "Baixar meus dados" | "Retirar" em cada permissão (a tela: "Retirar a permissão"); a de saúde retirada, "Dar de novo" (a tela: "Dar a permissão"); no fim e separado: "Excluir conta" |
 | V11 Excluir conta | Excluir conta | "Excluir conta e dados" | "Escreva EXCLUIR para confirmar" |
 | V11a Desfazer a exclusão | Desfazer a exclusão | "Desfazer a exclusão"; feito ou vencido, "Entrar" | "A conta voltou" |
-| V12 Responsável | Responsável | "Reenviar convite" (enquanto não confirmado) | "Trocar e-mail", "Mostrar ao responsável"; confirmado, "O que o responsável ajustou": "Conversa com a Dani" ("Ligada" ou "Desligada pelo responsável"), "Avisos" ("Até 1 aviso por dia" ou "Nenhum aviso"), "Tempo de uso por dia" ("Limite combinado: 1 h 30 min · hoje, 40 min" ou "Sem limite · hoje, 40 min") (DEC-144) |
+| V12 Responsável | Responsável | "Reenviar convite" (enquanto não confirmado) | "Trocar e-mail" (espera a Q-272); o "Mostrar ao responsável" saiu (DEC-200); confirmado, "O que o responsável ajustou": "Conversa com a Dani" ("Ligada" ou "Desligada pelo responsável"), "Avisos" ("Até 1 aviso por dia" ou "Nenhum aviso"), "Tempo de uso por dia" ("Limite combinado: 1 h 30 min · hoje, 40 min" ou "Sem limite · hoje, 40 min") (DEC-144) |
 | V13 Assinatura | Assinatura | "Assinar" ou "Trocar de plano" | "Trocar a forma de pagamento", "Pagamentos"; no fim e separado: "Cancelar assinatura". De 14 a 17: "Avisar o responsável" |
 | Escolher o plano e a forma (V13 e R6) | "Escolha o plano", "Como pagar" | "Continuar", visível e desligado até escolher (escolher já avança) | — |
 | V14 Aparência | Aparência | (salva ao escolher) | "Como o aparelho", "Claro", "Escuro" |
@@ -224,7 +224,7 @@ O título é o que aparece no topo da tela. O **botão principal** é o único `
 | AR Protocolos | Protocolos | (é uma lista); na tela real, quando há: "Abrir a revisão que vence" ou "Abrir o protocolo em revisão" | "Somados", "Amostras" (o resumo do último Merge), uma lista por área; os rascunhos em "Mais N em rascunho" (DEC-158) |
 | AR2 Protocolo | Protocolo | (é leitura) | "O texto em uso", "Os números que o motor usa", "Fontes", "Versões", "Amostras" (personas inventadas; em cada uma, "Ver o plano" e "O que o motor ainda não faz"); aprovar é no GitHub, sem botão (DEC-051, DEC-158) |
 | AG Relógios | Relógios | "Abrir a Polar" (o fabricante com problema) | — |
-| AG2 Um fabricante | Polar (ou Zepp) | "Religar o webhook" (quando a Polar desligou) | "Tentar de novo as desconexões pendentes" |
+| AG2 Um fabricante | Polar (a Zepp saiu, DEC-203) | "Religar o webhook" (quando a Polar desligou) | "Tentar de novo as desconexões pendentes" |
 | AY Sistema | Sistema | (é um índice) | "Entrada e aparelhos", "Chaves" |
 | AY2 Entrada e aparelhos | Entrada e aparelhos | (no fim e separado) "Sair de todos" | "Esquecer" em cada aparelho lembrado (ele volta a pedir o código do e-mail) |
 | AY3 Chaves | Chaves | (é um índice) | Na chave do Modo profissional: "Ligar o Modo profissional", com "Para confirmar, digite: Modo profissional" |
@@ -454,10 +454,10 @@ nenhum aviso sobre peso, corpo ou calorias (ia.md, seção 3).
 | Resumo da semana | Seu resumo está pronto | "Uma semana de 3 treinos. Vem ver." |
 | Dados, 30 e 7 dias antes de apagar (e-mail) | Seus dados do Toada | "Sua conta está pausada desde 19 de novembro. Os dados serão apagados em 17 de fevereiro. Para guardar, baixe ou assine de novo." |
 | Ao responsável (fim do teste do adolescente) | O teste do Lucas acaba em 2 dias | "Para ele continuar, assine pela Área do responsável." |
-| O código de entrada (e-mail, DEC-126) | Seu código do Toada | "Seu código para entrar no Toada é 123456. Ele vale 10 minutos. Se não foi você que pediu, ignore este e-mail: ninguém entra sem o código." Remetente: Toada, no domínio do Resend (DEC-111) |
-| O pedido de exclusão (e-mail, DEC-135) | Sua conta do Toada vai ser excluída | "Recebemos o pedido para excluir sua conta do Toada. Em 12 de dezembro, tudo será apagado: perfil, corpo, comida, treinos, conversa, memória e fotos. Mudou de ideia? Até lá, toque em Desfazer: (o link). Se não foi você que pediu, toque em Desfazer pelo mesmo link: a conta volta como estava, e você entra de novo pelo código no e-mail." Remetente: Toada, no domínio do Resend (DEC-111) |
-| O convite ao responsável (e-mail, DEC-137) | Lucas pediu você como responsável no Toada (o nome sem artigo: o Toada não sabe se é "o" ou "a") | "Lucas (15 anos) pediu você como responsável no Toada. O Toada acompanha treino, comida e água, com a ajuda de uma IA, a Dani. A lei pede que um adulto acompanhe a conta de quem tem de 14 a 17 anos. O que você vê e controla: os avisos e o tempo de uso; as permissões, que você só pode deixar mais protegidas. O que você não vê: a conversa com a Dani, o que Lucas come e o peso, o que a Dani sabe. A não ser o que Lucas quiser mostrar. Seu código: 735104 (vale 10 minutos; depois, peça outro na própria página). Abrir o convite: (o link). Se você não conhece quem pediu, ignore este e-mail: nada acontece sem o código." Remetente: Toada, no domínio do Resend (DEC-111) |
-| O código do responsável (e-mail, DEC-137) | Seu código do Toada | "Seu código para a Área do responsável do Toada é 123456. Ele vale 10 minutos. Se não foi você que pediu, ignore este e-mail: ninguém entra sem o código." Remetente: Toada, no domínio do Resend (DEC-111) |
+| O código de entrada (e-mail, DEC-126) | Seu código do Toada | "Seu código para entrar no Toada é 123456. Ele vale 10 minutos. Se não foi você que pediu, ignore este e-mail: ninguém entra sem o código." Remetente: Toada, no duartecavalheiro.com, o domínio que o Jean já usa no Resend (DEC-111; de vez, DEC-203) |
+| O pedido de exclusão (e-mail, DEC-135) | Sua conta do Toada vai ser excluída | "Recebemos o pedido para excluir sua conta do Toada. Em 12 de dezembro, tudo será apagado: perfil, corpo, comida, treinos, conversa, memória e fotos. Mudou de ideia? Até lá, toque em Desfazer: (o link). Se não foi você que pediu, toque em Desfazer pelo mesmo link: a conta volta como estava, e você entra de novo pelo código no e-mail." Remetente: Toada, no duartecavalheiro.com, o domínio que o Jean já usa no Resend (DEC-111; de vez, DEC-203) |
+| O convite ao responsável (e-mail, DEC-137) | Lucas pediu você como responsável no Toada (o nome sem artigo: o Toada não sabe se é "o" ou "a") | "Lucas (15 anos) pediu você como responsável no Toada. O Toada acompanha treino, comida e água, com a ajuda de uma IA, a Dani. A lei pede que um adulto acompanhe a conta de quem tem de 14 a 17 anos. O que você vê e controla: os avisos e o tempo de uso; as permissões, que você só pode deixar mais protegidas. O que você não vê: a conversa com a Dani, o que Lucas come e o peso, o que a Dani sabe. A não ser o que Lucas quiser mostrar. Seu código: 735104 (vale 10 minutos; depois, peça outro na própria página). Abrir o convite: (o link). Se você não conhece quem pediu, ignore este e-mail: nada acontece sem o código." Remetente: Toada, no duartecavalheiro.com, o domínio que o Jean já usa no Resend (DEC-111; de vez, DEC-203) |
+| O código do responsável (e-mail, DEC-137) | Seu código do Toada | "Seu código para a Área do responsável do Toada é 123456. Ele vale 10 minutos. Se não foi você que pediu, ignore este e-mail: ninguém entra sem o código." Remetente: Toada, no duartecavalheiro.com, o domínio que o Jean já usa no Resend (DEC-111; de vez, DEC-203) |
 | Vínculo encerrado, ao adolescente (e-mail, DEC-140) | O acompanhamento da sua conta no Toada foi encerrado | "O seu responsável encerrou o acompanhamento da sua conta no Toada. Até outro responsável confirmar, a conversa com a Dani, as fotos e os avisos ficam fechados; o resto continua funcionando, e o que você já guardou fica guardado. Para convidar outro responsável, abra o Toada em Você > Responsável. Sem um responsável confirmado, a conta será apagada em 5 de março, com e-mails antes." |
 | A exclusão pedida pelo responsável, a ele (e-mail, DEC-140) | A conta de Lucas no Toada vai ser excluída | "Recebemos o seu pedido para excluir a conta de Lucas no Toada. Em 12 de dezembro, tudo será apagado: perfil, corpo, comida, treinos, conversa, memória e fotos. Mudou de ideia? Até lá, toque em Desfazer: (o link). Se não foi você que pediu, toque em Desfazer pelo mesmo link: a conta volta como estava." |
 | A exclusão pedida pelo responsável, ao adolescente (e-mail, DEC-140) | Sua conta do Toada vai ser excluída | "O seu responsável pediu para excluir a sua conta do Toada. Em 12 de dezembro, tudo será apagado. Até lá, você pode baixar os seus dados: entre no Toada pelo código no e-mail e toque em Baixar meus dados. (o link do app) Para desfazer, fale com o seu responsável: o Desfazer foi para o e-mail dele." |
@@ -465,14 +465,14 @@ nenhum aviso sobre peso, corpo ou calorias (ia.md, seção 3).
 | A conta que espera um responsável, 30 e 7 dias antes de apagar (e-mail, DEC-140) | Sua conta do Toada espera um responsável (30 dias); Sua conta do Toada será apagada em 7 dias (7 dias) | "Sua conta do Toada espera um responsável. Sem um responsável confirmado, ela será apagada em 5 de março, com tudo o que está nela. Para convidar, abra o Toada em Você > Responsável e toque em Reenviar convite, ou convide outro responsável. (o link do app)" |
 | Treino chegou do relógio (DEC-088) | Sua corrida chegou da Polar | "8 km a 6:05/km. No mesmo ritmo, a sua FC ficou mais baixa que nas últimas corridas." |
 
-### 6.10 Relógios: Polar e Zepp (DEC-082 a DEC-088)
+### 6.10 Relógios: a Polar (DEC-082 a DEC-088; a Zepp saiu, DEC-203)
 
 **A fonte (DEC-085).** Todo número que veio do relógio leva o nome do fabricante, sempre do mesmo jeito:
 - **na tela:** ao lado do número, "8,0 km · Polar";
 - **no "Por que este número":** "Fonte: Polar";
 - **na fala da Dani:** entre parênteses, "a sua VFC está abaixo do seu normal (Polar)";
 - **número calculado pelo Toada** a partir de um dado da Polar: "Toada, com dados da Polar".
-- **A Zepp** segue o mesmo molde ("Zepp").
+- **A Zepp** seguia o mesmo molde ("Zepp"); saiu (DEC-203), e fica como registro.
 
 **O consentimento de conexão (V9a, DEC-086).** Um por relógio. O texto vem acima do botão, e o botão é a autorização,
 como na primeira foto (DEC-072). Rascunho; o texto final é tarefa jurídica do Jean (Q-170).
@@ -506,8 +506,8 @@ como na primeira foto (DEC-072). Rascunho; o texto final é tarefa jurídica do 
 
 - **A frase "A Anthropic não usa os dados para treinar os modelos dela"** vem da Central de Privacidade da Anthropic,
   lida em 09/12/2026 (DEC-186). Conferir de novo antes de publicar, junto com a Q-170.
-- **Zepp:** o mesmo texto, com "Zepp" no lugar de "Polar". Na lista entram a "bateria do corpo" e o estresse, e o peso
-  sai.
+- **Zepp (saiu, DEC-203; fica como registro):** era o mesmo texto, com "Zepp" no lugar de "Polar", a "bateria do
+  corpo" e o estresse na lista, e sem o peso. A tela de conectar a Zepp do protótipo mostra só o aviso "A Zepp não entra".
 - **De 14 a 17 (DEC-083):** o mesmo texto, sem pedir o responsável. A lista não fala de calorias nem de peso, porque o
   adolescente não vê esses números.
 - **Volta da Polar:** a pessoa entra na conta da Polar e aceita. De volta ao Toada: "Polar conectada. Os próximos
@@ -547,15 +547,15 @@ responsável em", de 14 a 17). A tela "Retirar a permissão" diz o que deixa de 
 | Exames | "Só as linhas dos resultados vão à IA" | "Sem esta permissão, os exames novos deixam de ir à IA. Você continua anotando os valores à mão." |
 | Relatório de bioimpedância à IA | "A foto do relatório é apagada depois de lida" | "Sem esta permissão, a foto do relatório deixa de ir à IA. Você continua escrevendo os valores." |
 | Integração com outros apps | "Só o que você conectou" | "Sem esta permissão, o Toada para de receber dados de outros apps. O que já chegou continua no Toada." |
-| Polar, Zepp | "Desconecte em Apps conectados" | Sem "Retirar": sai pelo "Desconectar" de V9b (DEC-086) |
+| Polar (a Zepp saiu, DEC-203) | "Desconecte em Apps conectados" | Sem "Retirar": sai pelo "Desconectar" de V9b (DEC-086) |
 | A IA fora do Brasil (DEC-167, DEC-179, DEC-186) | "As mensagens à Dani e os dados que ela usa vão à Anthropic, nos Estados Unidos"; nunca dada, "Ainda não autorizada · sem ela, a Dani fica fechada"; de 14 a 17, uma segunda linha com a do responsável ("Do responsável: autorizada em" a data, ou "ainda não autorizada", e "a Dani só abre com as duas") | "Sem esta permissão, nada vai à Anthropic: a conversa com a Dani, a foto do prato e a leitura de exames e de bioimpedância ficam fechadas. Metas, treino e registros continuam, e dá para autorizar de novo aqui." Não dada (nunca ou retirada), a linha ganha "Autorizar", que abre o texto do passo 3b (+1 toque) |
 
 ## 7. As mensagens fixas de segurança
 
 > **RASCUNHO PARA O JEAN REVISAR.** Nenhum texto desta seção está pronto. Eles são **fixos**: escritos e revisados por
 > gente, guardados no sistema e publicados pela área do administrador ("Textos fixos", nível 3), nunca gerados pela IA
-> (DEC-011). A revisão é a tarefa jurídica Q-016 (DEC-036). Até lá, as telas da etapa 4 usam estes rascunhos, marcados
-> como rascunho.
+> (DEC-011). Quem revisa é o Jean, antes do PR 20, e o advogado confere na revisão geral (Q-006; DEC-201). Até lá, as
+> telas e o workflow 21 usam estes rascunhos, marcados como rascunho.
 
 Regras de todas: frases curtas; o mais importante primeiro; o número do serviço escrito por extenso e tocável
 (`tel:192`); sem culpa e sem alarme; sem números de comida ou peso; um botão principal que é a ação mais segura.
@@ -564,7 +564,7 @@ antes de tudo.
 
 ### 7.1 Dor no peito, falta de ar, desmaio, palpitação (no treino ou depois) — aprovada (DEC-071)
 
-- **Estado:** **aprovada pelo Jean** (DEC-071). Não é mais rascunho; as outras mensagens da seção seguem na Q-016.
+- **Estado:** **aprovada pelo Jean** (DEC-071). Não é mais rascunho; as outras mensagens da seção seguem em rascunho até a revisão do Jean (DEC-201).
 - **Título:** Pare o treino agora
 - **Texto:** "Pare o treino e sente-se. Se tiver dor ou aperto no peito, falta de ar forte ou se desmaiou, ligue agora para o SAMU, 192. Se for só o coração acelerado e passar em poucos minutos, não treine mais hoje."
 - **Botões:** "Ligar para o 192" (principal) · "Já passou"
@@ -685,5 +685,5 @@ física."
 ## Questões abertas para o Jean
 
 1. ~~Q-080 Emoji~~ → sem emoji, nunca (DEC-050).
-2. **Revisar as mensagens de segurança (seção 7).** É a tarefa jurídica Q-016: quem escreve e revisa. Os rascunhos
-   estão prontos para essa revisão.
+2. ~~Quem revisa as mensagens de segurança (seção 7)~~ → o Jean revisa as mensagens fixas e a lista de palavras de
+   risco antes do PR 20, e o advogado confere na Q-006 (DEC-201). Os rascunhos estão prontos para essa revisão.

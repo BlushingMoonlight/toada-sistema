@@ -78,7 +78,7 @@ Ao conferir, a conta de `entrada.md` tinha o passo 6 a menos: marcar duas modali
   doença renal (DEC-061, DEC-068).
 - **O passo 13** só vai ao cuidado com um "sim"; "não" e "prefiro não dizer" seguem para a proposta. Com "sim" no
   transtorno alimentar, a primeira semana sai sem calorias à vista (DEC-068).
-- **Os textos de cuidado** são mensagens fixas marcadas como **rascunho** (Q-016).
+- **Os textos de cuidado** são mensagens fixas marcadas como **rascunho**, até o Jean revisar (DEC-201).
 - **O caminho da Ana** vai do 12 ao 13 porque o objetivo dela é "perder gordura"; para outro objetivo, o 12 vai direto
   ao 14 (no protótipo, o caminho é o da Ana).
 - **O que vem depois:** o código leva ao Hoje do primeiro dia (seção 2), e o convite do responsável ao Hoje "esperando o
@@ -252,7 +252,7 @@ A ação principal muda com o momento: "Começar o treino" perto do treino, "Reg
 - **Uma proposta, com "Aplicar" discreto e "Agora não"** (`index-proposta.html`; ação principal "Começar o treino"): [390 claro](capturas/hoje/index-proposta-390-claro.png) · [escuro](capturas/hoje/index-proposta-390-escuro.png) · [820 claro](capturas/hoje/index-proposta-820-claro.png) · [escuro](capturas/hoje/index-proposta-820-escuro.png)
 - **Proposta aplicada, com "Desfazer"** (`index-aplicada.html`; ação principal "Começar o treino"): [390 claro](capturas/hoje/index-aplicada-390-claro.png) · [escuro](capturas/hoje/index-aplicada-390-escuro.png) · [820 claro](capturas/hoje/index-aplicada-820-claro.png) · [escuro](capturas/hoje/index-aplicada-820-escuro.png)
 
-### Segurança (a 7.1 aprovada, DEC-071; as outras em rascunho, Q-016)
+### Segurança (a 7.1 aprovada, DEC-071; as outras em rascunho até o Jean revisar, DEC-201)
 
 - **Dor no peito: pare agora e ligue para o 192 (voz.md 7.1, DEC-071)** (`index-alerta-peito.html`; ação principal "Ligar para o 192"): [390 claro](capturas/hoje/index-alerta-peito-390-claro.png) · [escuro](capturas/hoje/index-alerta-peito-390-escuro.png) · [820 claro](capturas/hoje/index-alerta-peito-820-claro.png) · [escuro](capturas/hoje/index-alerta-peito-820-escuro.png)
 - **Dor no peito: treinos pausados** (`index-alerta-peito-passou.html`; ação principal "Já passei por um médico"): [390 claro](capturas/hoje/index-alerta-peito-passou-390-claro.png) · [escuro](capturas/hoje/index-alerta-peito-passou-390-escuro.png) · [820 claro](capturas/hoje/index-alerta-peito-passou-820-claro.png) · [escuro](capturas/hoje/index-alerta-peito-passou-820-escuro.png)
@@ -737,15 +737,15 @@ do Toada e não foram desenhados. "Retirar" uma permissão mostra o caso das fot
 
 ### V9. Apps conectados (DEC-075, DEC-083 a DEC-086)
 
-- **Polar e Zepp** (`voce/apps.html`; ação principal "Conectar a Polar"): [390 claro](capturas/voce/apps-390-claro.png) · [escuro](capturas/voce/apps-390-escuro.png) · [820 claro](capturas/voce/apps-820-claro.png) · [escuro](capturas/voce/apps-820-escuro.png)
+- **A Polar (a Zepp saiu, DEC-203; as capturas são de antes, com a linha da Zepp)** (`voce/apps.html`; ação principal "Conectar a Polar"): [390 claro](capturas/voce/apps-390-claro.png) · [escuro](capturas/voce/apps-390-escuro.png) · [820 claro](capturas/voce/apps-820-claro.png) · [escuro](capturas/voce/apps-820-escuro.png)
 - **O consentimento: todos os dados, para quê, a fonte e a Anthropic (DEC-186); "Autorizo e conectar a Polar"** (`voce/apps-conectar.html`; ação principal "Autorizo e conectar a Polar"): [390 claro](capturas/voce/apps-conectar-390-claro.png) · [escuro](capturas/voce/apps-conectar-390-escuro.png) · [820 claro](capturas/voce/apps-conectar-820-claro.png) · [escuro](capturas/voce/apps-conectar-820-escuro.png)
-- **Polar conectada** (`voce/apps-conectada.html`; ação principal "Conectar a Zepp"): [390 claro](capturas/voce/apps-conectada-390-claro.png) · [escuro](capturas/voce/apps-conectada-390-escuro.png) · [820 claro](capturas/voce/apps-conectada-820-claro.png) · [escuro](capturas/voce/apps-conectada-820-escuro.png)
+- **Polar conectada** (`voce/apps-conectada.html`; sem ação principal desde a DEC-203, que tirou o "Conectar a Zepp"; as capturas são de antes): [390 claro](capturas/voce/apps-conectada-390-claro.png) · [escuro](capturas/voce/apps-conectada-390-escuro.png) · [820 claro](capturas/voce/apps-conectada-820-claro.png) · [escuro](capturas/voce/apps-conectada-820-escuro.png)
 - **A Polar conectada: o que chega; "Desconectar" no fim** (`voce/apps-polar.html`; sem ação principal): [390 claro](capturas/voce/apps-polar-390-claro.png) · [escuro](capturas/voce/apps-polar-390-escuro.png) · [820 claro](capturas/voce/apps-polar-820-claro.png) · [escuro](capturas/voce/apps-polar-820-escuro.png)
 - **Desconectar: manter ou apagar os dados** (`voce/apps-desconectar.html`; sem ação principal): [390 claro](capturas/voce/apps-desconectar-390-claro.png) · [escuro](capturas/voce/apps-desconectar-390-escuro.png) · [820 claro](capturas/voce/apps-desconectar-820-claro.png) · [escuro](capturas/voce/apps-desconectar-820-escuro.png)
 - **Apagar os dados da Polar (nível 2)** (`voce/apps-apagar.html`; sem ação principal): [390 claro](capturas/voce/apps-apagar-390-claro.png) · [escuro](capturas/voce/apps-apagar-390-escuro.png) · [820 claro](capturas/voce/apps-apagar-820-claro.png) · [escuro](capturas/voce/apps-apagar-820-escuro.png)
 - **A conexão venceu** (`voce/apps-venceu.html`; ação principal "Conectar de novo"): [390 claro](capturas/voce/apps-venceu-390-claro.png) · [escuro](capturas/voce/apps-venceu-390-escuro.png) · [820 claro](capturas/voce/apps-venceu-820-claro.png) · [escuro](capturas/voce/apps-venceu-820-escuro.png)
 - **Não deu para conectar** (`voce/apps-erro.html`; ação principal "Tentar de novo"): [390 claro](capturas/voce/apps-erro-390-claro.png) · [escuro](capturas/voce/apps-erro-390-escuro.png) · [820 claro](capturas/voce/apps-erro-820-claro.png) · [escuro](capturas/voce/apps-erro-820-escuro.png)
-- **O consentimento da Zepp (entrega 6)** (`voce/apps-zepp.html`; ação principal "Autorizo e conectar a Zepp"): [390 claro](capturas/voce/apps-zepp-390-claro.png) · [escuro](capturas/voce/apps-zepp-390-escuro.png) · [820 claro](capturas/voce/apps-zepp-820-claro.png) · [escuro](capturas/voce/apps-zepp-820-escuro.png)
+- **O consentimento da Zepp (saiu, DEC-203; fica como registro, com o aviso "A Zepp não entra" e sem ação principal; as capturas são de antes)** (`voce/apps-zepp.html`): [390 claro](capturas/voce/apps-zepp-390-claro.png) · [escuro](capturas/voce/apps-zepp-390-escuro.png) · [820 claro](capturas/voce/apps-zepp-820-claro.png) · [escuro](capturas/voce/apps-zepp-820-escuro.png)
 
 ### V13. Assinatura (saiu, DEC-150; fica como registro)
 
@@ -968,11 +968,11 @@ Telas reais (PR 16, DEC-158; `app/admin/protocolos.html` e `app/admin/protocolo.
 
 ### AG. Relógios e AG2. Um fabricante
 
-- **Polar e Zepp, com o webhook desligado em destaque** (`admin/relogios.html`; ação principal "Abrir a Polar"): [390 claro](capturas/admin/relogios-390-claro.png) · [escuro](capturas/admin/relogios-390-escuro.png) · [820 claro](capturas/admin/relogios-820-claro.png) · [escuro](capturas/admin/relogios-820-escuro.png)
+- **A Polar, com o webhook desligado em destaque (a Zepp saiu, DEC-203; as capturas são de antes)** (`admin/relogios.html`; ação principal "Abrir a Polar"): [390 claro](capturas/admin/relogios-390-claro.png) · [escuro](capturas/admin/relogios-390-escuro.png) · [820 claro](capturas/admin/relogios-820-claro.png) · [escuro](capturas/admin/relogios-820-escuro.png)
 - **Polar: entregas, limite de uso, conexões, desconexões pendentes, histórico** (`admin/relogio-polar.html`; ação principal "Religar o webhook"): [390 claro](capturas/admin/relogio-polar-390-claro.png) · [escuro](capturas/admin/relogio-polar-390-escuro.png) · [820 claro](capturas/admin/relogio-polar-820-claro.png) · [escuro](capturas/admin/relogio-polar-820-escuro.png)
 - **Webhook religado (nível 1)** (`admin/relogio-polar-religado.html`; sem ação principal): [390 claro](capturas/admin/relogio-polar-religado-390-claro.png) · [escuro](capturas/admin/relogio-polar-religado-390-escuro.png) · [820 claro](capturas/admin/relogio-polar-religado-820-claro.png) · [escuro](capturas/admin/relogio-polar-religado-820-escuro.png)
 - **Tentar de novo as desconexões pendentes (nível 1)** (`admin/relogio-polar-desconexoes.html`; ação principal "Religar o webhook"): [390 claro](capturas/admin/relogio-polar-desconexoes-390-claro.png) · [escuro](capturas/admin/relogio-polar-desconexoes-390-escuro.png) · [820 claro](capturas/admin/relogio-polar-desconexoes-820-claro.png) · [escuro](capturas/admin/relogio-polar-desconexoes-820-escuro.png)
-- **Zepp: entra na entrega 6** (`admin/relogio-zepp.html`; sem ação principal): [390 claro](capturas/admin/relogio-zepp-390-claro.png) · [escuro](capturas/admin/relogio-zepp-390-escuro.png) · [820 claro](capturas/admin/relogio-zepp-820-claro.png) · [escuro](capturas/admin/relogio-zepp-820-escuro.png)
+- **Zepp: não entra (saiu, DEC-203)** (`admin/relogio-zepp.html`; sem ação principal): [390 claro](capturas/admin/relogio-zepp-390-claro.png) · [escuro](capturas/admin/relogio-zepp-390-escuro.png) · [820 claro](capturas/admin/relogio-zepp-820-claro.png) · [escuro](capturas/admin/relogio-zepp-820-escuro.png)
 
 ### AY. Sistema, AY2. Entrada e aparelhos e AY3. Chaves
 
@@ -1037,7 +1037,7 @@ data-estado="normal">`). O que ele confere, e o resultado:
 - **Suplemento acima do limite (2.14): o texto 9.5** (`hoje/index-alerta-suplemento.html`, H): [390 claro](capturas/hoje/index-alerta-suplemento-390-claro.png) · [escuro](capturas/hoje/index-alerta-suplemento-390-escuro.png) · [820 claro](capturas/hoje/index-alerta-suplemento-820-claro.png) · [escuro](capturas/hoje/index-alerta-suplemento-820-escuro.png)
 - **O oxigênio do relógio (17.15): o texto 9.9, sem alarme** (`hoje/index-alerta-relogio.html`, H): [390 claro](capturas/hoje/index-alerta-relogio-390-claro.png) · [escuro](capturas/hoje/index-alerta-relogio-390-escuro.png) · [820 claro](capturas/hoje/index-alerta-relogio-820-claro.png) · [escuro](capturas/hoje/index-alerta-relogio-820-escuro.png)
 - **De 14 a 17, IMC por idade baixo (11.07): o texto 9.8** (`hoje/index-adolescente-imc.html`, H): [390 claro](capturas/hoje/index-adolescente-imc-390-claro.png) · [escuro](capturas/hoje/index-adolescente-imc-390-escuro.png) · [820 claro](capturas/hoje/index-adolescente-imc-820-claro.png) · [escuro](capturas/hoje/index-adolescente-imc-820-escuro.png)
-- **Os 18 anos (11.06): o vínculo termina, rever os objetivos, assumir a assinatura** (`hoje/index-18-anos.html`, H): [390 claro](capturas/hoje/index-18-anos-390-claro.png) · [escuro](capturas/hoje/index-18-anos-390-escuro.png) · [820 claro](capturas/hoje/index-18-anos-820-claro.png) · [escuro](capturas/hoje/index-18-anos-820-escuro.png)
+- **Os 18 anos (11.06): o vínculo termina, rever os objetivos** (o "assumir a assinatura" saiu, DEC-150) (`hoje/index-18-anos.html`, H): [390 claro](capturas/hoje/index-18-anos-390-claro.png) · [escuro](capturas/hoje/index-18-anos-390-escuro.png) · [820 claro](capturas/hoje/index-18-anos-820-claro.png) · [escuro](capturas/hoje/index-18-anos-820-escuro.png)
 - **A conversa com cuidado (2.15): a mensagem fixa 7.4 de voz.md** (`hoje/conversa-cuidado.html`, P): [390 claro](capturas/hoje/conversa-cuidado-390-claro.png) · [escuro](capturas/hoje/conversa-cuidado-390-escuro.png) · [820 claro](capturas/hoje/conversa-cuidado-820-claro.png) · [escuro](capturas/hoje/conversa-cuidado-820-escuro.png)
 - **Modo profissional: a creatina pelo protocolo, 3 g por dia (15.11, cenário 15)** (`hoje/conversa-profissional.html`, P): [390 claro](capturas/hoje/conversa-profissional-390-claro.png) · [escuro](capturas/hoje/conversa-profissional-390-escuro.png) · [820 claro](capturas/hoje/conversa-profissional-820-claro.png) · [escuro](capturas/hoje/conversa-profissional-820-escuro.png)
 - **Registrar falando (3.09, entrega 5)** (`comida/registrar-voz.html`, C2): [390 claro](capturas/comida/registrar-voz-390-claro.png) · [escuro](capturas/comida/registrar-voz-390-escuro.png) · [820 claro](capturas/comida/registrar-voz-820-claro.png) · [escuro](capturas/comida/registrar-voz-820-escuro.png)
@@ -1083,7 +1083,7 @@ corrigido para as trocas fecharem a proteína da refeição (DEC-074).
 
 
 Das seções anteriores: o texto completo do consentimento (passo 3) e o das autorizações do responsável (R1c) são tarefa
-jurídica do Jean (Q-006, Q-065); o protótipo usa o resumo da `entrada.md`.
+jurídica do Jean (Q-006; o que o responsável vê é a DEC-200); o protótipo usa o resumo da `entrada.md`.
 
 ## O site de apresentação (DEC-151)
 

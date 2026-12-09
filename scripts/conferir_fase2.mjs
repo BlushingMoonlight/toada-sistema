@@ -268,7 +268,7 @@ const JORNADAS = [
     { conta: 2, porque: 'comida e medidas já vêm marcadas' }, 'Baixar'], null, 6],
   [20, 'Modo profissional: o plano do dia, com uma troca e o registro', 'hoje/index.html', [S, 'Ideias de refeição', { goto: 'comida/ideias-profissional.html' },
     { conta: 1, porque: 'a troca é uma das opções escritas em cada grupo' }, 'Registrar o almoço'], null, 4],
-  [22, 'Conectar a Zepp', 'hoje/index.html', [VC, 'Apps conectados', 'Zepp', 'Autorizo e conectar a Zepp'], null, 4],
+  // A jornada 22 (Conectar a Zepp) saiu da conferência: a Zepp saiu (DEC-203), e o protótipo não tem mais o caminho até ela.
   [18, 'Ideias de refeição com uma troca e o registro', 'hoje/index.html', [S, 'Ideias de refeição', 'Arroz: trocar', 'Registrar o almoço'], null, 4],
   [2, 'Refeição por foto', 'hoje/index.html', ['Registrar refeição', 'Tirar foto', 'Salvar refeição'], 'hoje/index-salva.html', 3],
   [2, 'Refeição por foto, com a pergunta do óleo', 'hoje/index.html', ['Registrar refeição', 'Tirar foto', { goto: 'comida/confira-oleo.html' }, { label: 'Sim' }, 'Salvar refeição'], null, 4],

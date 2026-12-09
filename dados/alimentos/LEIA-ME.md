@@ -18,7 +18,7 @@ o próximo número.
 - **Licença da TACO:** "É permitida a reprodução parcial ou total desta obra, desde que citada a fonte." A citação vai
   aqui e no cabeçalho do `sql/027`, e cada alimento guarda a fonte na coluna `fonte`.
 - **Licença do IBGE:** a publicação diz "© IBGE. 2011" e não traz uma frase sobre reprodução. As medidas entram citadas
-  (cada linha guarda de onde veio), e a pergunta fica com o Jean (Q-237).
+  (cada linha guarda de onde veio), e o Jean aceitou assim (DEC-198).
 - Os PDFs não ficam no repositório. Foram baixados de
   `nepa.unicamp.br/wp-content/uploads/sites/27/2023/10/taco_4_edicao_ampliada_e_revisada.pdf` e
   `biblioteca.ibge.gov.br/visualizacao/livros/liv101742.pdf`.
@@ -83,7 +83,7 @@ Ficam no `scripts/gerar_alimentos.mjs`, cada regra com a frase de onde veio:
   registro conta" do [grupos-semana.md](../../conhecimento/micronutrientes/grupos-semana.md). O suco e o tempero
   (salsa e cebolinha) não contam como fruta ou verdura.
 - **Origem animal:** carnes, peixes, ovos, leite e derivados, mel e manteiga ficam marcados; o resto fica vazio (não
-  sabe), nunca "não". Os alergênicos ficam vazios: não há regra escrita (Q-231).
+  sabe), nunca "não". Os alergênicos ficam vazios: não há regra escrita (DEC-198: o CRN escreve).
 - **Líquido:** as bebidas, os sucos, o leite fluido, a bebida láctea, o extrato de soja fluido e o leite de coco. A lupa
   de sódio usa o corte de 300 mg por 100 ml neles e de 600 mg por 100 g no resto
   ([sodio-lupa.md](../../conhecimento/micronutrientes/sodio-lupa.md)).
@@ -97,6 +97,6 @@ Os produtos embalados não estão nesta pasta: entram um a um, quando alguém l�
   o User-Agent do Toada. Só o código sai do Toada.
 - **Licença:** o banco do Open Food Facts é ODbL 1.0, e cada dado, DbCL 1.0. A tela que mostra um produto dele mostra
   "Dados do produto: © Open Food Facts contributors, sob a licença ODbL." A base do Toada não é publicada; se um dia
-  for, o que veio do Open Food Facts sai sob a ODbL (Q-243). As fotos dos produtos (CC BY-SA) não são usadas.
+  for, o que veio do Open Food Facts sai sob a ODbL (DEC-198). As fotos dos produtos (CC BY-SA) não são usadas.
 - **O que entra:** os números por 100 g (ou 100 ml), com o sódio e os minerais passados de g para mg; o que falta, não
-  é número ou passa do teto da coluna fica vazio, nunca zero. Os alergênicos não entram (Q-241).
+  é número ou passa do teto da coluna fica vazio, nunca zero. Os alergênicos não entram (DEC-198, até a regra do CRN).

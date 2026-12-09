@@ -6,7 +6,7 @@ Consultado em 19/11/2026.
 
 - O desenho funciona: site estático, n8n como API (webhooks), Postgres como banco. Ponha a API num subdomínio do mesmo domínio do app (ex.: `api.seudominio`).
 - **Decidido depois desta pesquisa:** o n8n fica na VPS do Jean na Hostinger, com o **Dokploy** (DEC-003), e o banco é o Postgres do mesmo projeto no Dokploy (DEC-110, ADR 0012 do `saas-standards`; o Supabase, de 30/11/2026, saiu em 01/12/2026); o app fica no **GitHub Pages** (DEC-015), com o risco da regra de uso comercial registrado na seção 1; a IA é a **OpenAI** (DEC-016), com a escolha de modelo e o custo refeitos nas seções 6 e 8 em 19/11/2026.
-- A regra do GitHub Pages pode ser um problema para um produto pago. Os limites (1 GB, 100 GB/mês) são confirmados. A proibição de "SaaS comercial" não foi confirmada hoje.
+- A regra do GitHub Pages pode ser um problema para um produto pago. Os limites (1 GB, 100 GB/mês) são confirmados. A proibição de "SaaS comercial" não foi confirmada hoje. (Depois: o Toada é gratuito e só para os amigos do Jean, sem venda, DEC-150 e DEC-203.)
 - O n8n pode ser o "motor" por trás do app, segundo o FAQ da licença. O usuário nunca pode ver o n8n. Use a hospedagem própria com fila (queue mode) quando crescer.
 - Entrada: **código de 6 dígitos por e-mail** digitado no app. O link mágico abre no Safari, fora do app instalado. Passkey fica para depois.
 - Sessão: token opaco no armazenamento do app instalado, enviado no cabeçalho `Authorization`. Cookie entre domínios no Safari é frágil.
@@ -14,7 +14,7 @@ Consultado em 19/11/2026.
 - Código de barras: o Safari não tem `BarcodeDetector` ativado. Recomendo o polyfill **`barcode-detector`** (ZXing em WebAssembly, MIT, atualizado em 15/11/2026).
 - Foto do prato: erro típico de **30–50%** nas calorias, só com a foto. Melhora muito quando o peso ou a porção é confirmado.
 - **Depois: a DEC-186 trocou pela Anthropic (09/12/2026).** IA pela OpenAI (DEC-016; os modelos de agora estão na DEC-165, que substitui os desta linha): texto com o **`gpt-5.6-luna`** (o que a RXSync usa) e foto com o modelo que vencer o teste de 50 fotos (`gpt-5.4-mini` contra o `gpt-5.6-luna`). Custo por foto: de **US$ 0,001 a US$ 0,005**. Por usuário/mês: de **US$ 0,35 a US$ 1,74**, conforme o preço do Luna, que diverge entre as fontes. Isso dá de 10% a 48% da mensalidade de R$ 19,90, mais a tarifa do Asaas por cobrança (seção 8). A IA do Toada passou a ser só o Claude.
-- Relógios: só a Polar e a Zepp (DEC-075); a Strava, o Atalho do iPhone e o Apple Saúde saíram (DEC-076, DEC-077). Ver [integracoes-relogios.md](integracoes-relogios.md).
+- Relógios: só a Polar (DEC-075; a Zepp saiu, DEC-203); a Strava, o Atalho do iPhone e o Apple Saúde saíram (DEC-076, DEC-077). Ver [integracoes-relogios.md](integracoes-relogios.md).
 
 > **Limite desta pesquisa.** Nesta sessão, o acesso direto a vários sites oficiais ficou bloqueado pela rede (webkit.org, docs.github.com, docs.n8n.io, strava.com, ai.google.dev, developers.openai.com, openfoodfacts.org). Usei buscas na web, que leem trechos dessas páginas. A cota de buscas acabou antes do fim. Onde não confirmei, escrevi **"não confirmado"**. Onde uso conhecimento anterior sem conferir hoje, escrevi **"conhecimento prévio, não reconferido"**.
 
@@ -46,9 +46,9 @@ api.seudominio  ── Traefik do Dokploy (HTTPS) → n8n (webhooks)
   com o Postgres na VPS.
 - **Ligação com o GitHub (DEC-005):** a cópia diária dos workflows para `n8n/` e a publicação no Merge, igual à RXSync.
 - A VPS é a mesma do RXSync, na Hostinger, em São Paulo (Q-061, respondida em 01/12/2026).
-- **Endereços (DEC-103, 01/12/2026):** sem domínio próprio por enquanto. O app em
+- **Endereços (DEC-103, DEC-203):** sem domínio próprio, de vez. O app em
   `https://blushingmoonlight.github.io/toada/` e a API no endereço automático do Dokploy (`sslip.io`). Os `app.` e
-  `api.` desta seção ficam para quando houver domínio (Q-183).
+  `api.` desta seção ficam só como registro da pesquisa: o Toada é só para os amigos do Jean, sem domínio (DEC-203).
 
 ### Onde servir o app: decidido pelo GitHub Pages (DEC-015)
 
@@ -62,12 +62,12 @@ O Jean decidiu manter o app no **GitHub Pages**. As três opções que estavam n
 
 **O risco registrado (DEC-015).** Pelo texto que se conhece da documentação do GitHub (conhecimento prévio, não
 reconferido: a página não abriu nesta sessão), o Pages não serve como hospedagem grátis para um negócio on-line ou um
-SaaS comercial. O Toada é pago (DEC-013). O que pode acontecer: o GitHub pedir para tirar o site ou desligar o Pages do
-repositório. **A saída está pronta:** a opção C, o Dokploy, publica o mesmo repositório `toada` na VPS, sem mudar o
-código do app. Sem domínio próprio (DEC-103), mudar de endereço muda a origem do app: a pessoa entra de novo e
-reinstala na Tela de Início, e a fila do que foi registrado sem internet precisa ser enviada antes. Por isso a troca de
-endereço (para o domínio ou para o Dokploy) se faz antes de ter usuário de verdade. O risco é baixo de impacto porque a troca leva poucas horas,
-mas convém fazer a troca antes de crescer, se o GitHub avisar.
+SaaS comercial. Quando esta pesquisa foi feita, o Toada seria pago (DEC-013); hoje ele é gratuito (DEC-150), sem venda
+e só para os amigos do Jean (DEC-203), o que deixa o risco menor. O que pode acontecer: o GitHub pedir para tirar o
+site ou desligar o Pages do repositório. **A saída está pronta:** a opção C, o Dokploy, publica o mesmo repositório
+`toada` na VPS, sem mudar o código do app. Sem domínio próprio (DEC-103), mudar de endereço muda a origem do app: a
+pessoa entra de novo e reinstala na Tela de Início, e a fila do que foi registrado sem internet precisa ser enviada
+antes. Só se o GitHub avisar; o endereço do Pages é o de vez (DEC-203).
 
 **A sessão com o app no Pages:** como a recomendação da seção 2 é o token no armazenamento do app (no cabeçalho
 `Authorization`), e não um cookie, a diferença de IP entre `app.` e `api.` não afeta a sessão.
@@ -75,12 +75,12 @@ mas convém fazer a troca antes de crescer, se o GitHub avisar.
 ### Fatos
 
 - **GitHub Pages — limites oficiais:** site publicado de até 1 GB. Repositório recomendado de até 1 GB. Deploy com tempo máximo de 10 min. Banda com "limite flexível" de 100 GB/mês. ([GitHub Docs — limites](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits))
-- **Uso comercial no GitHub Pages:** não confirmado hoje. Pelo que conheço da documentação (conhecimento prévio, não reconferido), o GitHub diz que o Pages não serve como hospedagem grátis para "negócio on-line, e-commerce ou SaaS comercial". Veja o texto em [Sobre o GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages) antes de lançar uma versão paga.
+- **Uso comercial no GitHub Pages:** não confirmado hoje. Pelo que conheço da documentação (conhecimento prévio, não reconferido), o GitHub diz que o Pages não serve como hospedagem grátis para "negócio on-line, e-commerce ou SaaS comercial". Veja o texto em [Sobre o GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages). (O Toada não tem versão paga, DEC-150 e DEC-203.)
 - **Domínio próprio e HTTPS:** o Pages aceita domínio próprio com HTTPS automático (conhecimento prévio, não reconferido).
 - **Webhook do n8n — autenticação:** o nó Webhook oferece Basic auth, Header auth, JWT auth ou nenhuma. ([n8n — nó Webhook](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook))
 - **Webhook do n8n — CORS:** a opção "Allowed Origins" recebe uma lista de URLs separadas por vírgula. O padrão é `*` (todas as origens). ([n8n — nó Webhook](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook))
 - **Licença do n8n ("Sustainable Use"):** o FAQ oficial permite usar o n8n como motor de backend do seu produto. A condição: só o seu backend fala com o n8n, e o usuário final não acessa a interface nem monta fluxos. Revender o n8n ou colocá-lo com outra marca exige licença paga (Embed/Enterprise). ([n8n — FAQ da licença](https://docs.n8n.io/n8n-community-license/community-license/license-faq))
-- **Zona cinzenta da licença:** guardar credenciais OAuth de terceiros *do usuário* (por exemplo, a conta Polar ou Zepp dele, DEC-075) pode exigir licença Embed. As respostas no fórum se contradizem. ([fórum n8n](https://community.n8n.io/t/n8n-as-a-saas-backend-how-much-does-the-license-allow/238586)) — **não confirmado**. O contato oficial é license@n8n.io.
+- **Zona cinzenta da licença:** guardar credenciais OAuth de terceiros *do usuário* (por exemplo, a conta Polar dele, DEC-075) pode exigir licença Embed. As respostas no fórum se contradizem. ([fórum n8n](https://community.n8n.io/t/n8n-as-a-saas-backend-how-much-does-the-license-allow/238586)) — **não confirmado**. O contato oficial é license@n8n.io.
 - **Preço do n8n Cloud:** fontes de terceiros citam o Starter com 2.500 execuções/mês por cerca de US$ 24 no plano mensal, e o Pro com 10.000 execuções por cerca de US$ 60. ([jetadmin, set/2026](https://www.jetadmin.io/blog/n8n-pricing/)) — **não confirmado na página oficial**.
 - **LGPD:** dado de saúde é "dado pessoal sensível" (Lei 13.709/2018, art. 5º, II). Fotos de refeições e peso entram nisso (conhecimento prévio, não reconferido).
 
@@ -320,12 +320,14 @@ Antes de escolher o modelo das fotos, um teste com **50 fotos de comida brasilei
 
 ## 7. Relógios: Polar e Zepp (DEC-075 a DEC-078)
 
-As integrações do Toada são **só duas**: a Polar (AccessLink) e a Zepp (a parceria de dados da Zepp, das Amazfit). O
+As integrações do Toada eram **só duas**: a Polar (AccessLink) e a Zepp (a parceria de dados da Zepp, das Amazfit). O
 levantamento completo, campo por campo, com os termos e o uso de cada dado, está em
 [integracoes-relogios.md](integracoes-relogios.md).
 
-- **Saíram (DEC-076 e DEC-077):** a Strava, o Atalho do iPhone e o Apple Saúde. Se a Zepp recusar a parceria, quem usa
-  Amazfit registra à mão, como quem não tem relógio; não há plano B.
+- **A Zepp saiu (DEC-203):** a parceria de dados da Zepp só aceita empresa, com o CNPJ, e o Toada é só para os amigos
+  do Jean, sem CNPJ. Quem usa Amazfit registra à mão, como quem não tem relógio (DEC-077). Fica a **Polar**: a
+  AccessLink é aberta a qualquer pessoa com conta Polar Flow, de graça e sem CNPJ.
+- **Saíram (DEC-076 e DEC-077):** a Strava, o Atalho do iPhone e o Apple Saúde; não há plano B.
 - **Continuam fora, pelo mesmo motivo de antes:** o Apple Saúde (HealthKit) e o Health Connect só abrem para app nativo,
   sem API web; o Google Fit não aceita novos cadastros desde 01/05/2024
   ([Android — FAQ de migração do Fit](https://developer.android.com/health-and-fitness/health-connect/migration/fit/faq)).
@@ -411,7 +413,7 @@ Depois: a DEC-186 trocou pela Anthropic; o cache é pedido com o `cache_control`
 **Fase 2 (primeira versão com usuários de teste):**
 
 1. Sem domínio próprio no teste (DEC-103): a API no endereço automático do Dokploy (n8n, Traefik com HTTPS; DEC-003), o
-   banco no Postgres do Dokploy (DEC-110) e o app no GitHub Pages, em `/toada/` (DEC-015). O domínio vem antes do lançamento.
+   banco no Postgres do Dokploy (DEC-110) e o app no GitHub Pages, em `/toada/` (DEC-015). Sem domínio, de vez (DEC-203).
 2. Entrada por código de 6 dígitos por e-mail. Token opaco no app, hash no banco.
 3. Um fluxo "porteiro" no n8n valida o token em toda chamada. CORS restrito à origem do app
    (`https://blushingmoonlight.github.io`). Essa origem é a mesma de outros sites da conta sem domínio próprio, e o CORS
@@ -422,11 +424,11 @@ Depois: a DEC-186 trocou pela Anthropic; o cache é pedido com o `cache_control`
 7. Medir: latência do n8n, taxa de confirmação das fotos e custo real por usuário (a resposta da API traz os tokens usados).
 8. Ligação do n8n com o GitHub (DEC-005) antes do primeiro workflow.
 
-**Fase 3 (abrir para mais gente):**
+**Fase 3 (abrir para os amigos do Jean, por convite, DEC-203):**
 
 1. Se o GitHub avisar sobre a regra de uso comercial: mudar o app para o Dokploy (opção C da seção 1).
 2. n8n em queue mode. Avaliar mover a rota mais usada (registro rápido) para um serviço pequeno fora do n8n, se a latência incomodar.
-3. Polar e Zepp (OAuth 2.0; webhook da Polar e da Zepp), pelo encaixe de `integracoes-relogios.md` (DEC-075).
+3. A Polar (OAuth 2.0 e webhook), pelo encaixe de `integracoes-relogios.md` (DEC-075); a Zepp saiu (DEC-203).
 4. Passkey como opção extra.
 5. Sem WhatsApp (DEC-028): avisos pelo aparelho e e-mail para quem some.
 6. Termos de uso e política de privacidade com base na LGPD (dado de saúde).
@@ -463,7 +465,7 @@ da Anthropic está na DEC-186 e na [Política](../juridico/politica.md).
 ## Questões abertas para o Jean
 
 1. ~~Onde servir o app~~ → GitHub Pages, com o risco registrado na seção 1 (DEC-015).
-2. **Domínio próprio** → antes do lançamento, tarefa do Jean (Q-183, DEC-103).
+2. ~~Domínio próprio~~ → sem domínio, de vez: o GitHub Pages (DEC-203, que respondeu a Q-183).
 3. ~~Onde roda o n8n~~ → Dokploy na VPS da Hostinger (DEC-003). A VPS fica em São Paulo (Q-061, respondida em
    01/12/2026).
 4. ~~Guardar as fotos~~ → apagadas depois da estimativa (DEC-029).

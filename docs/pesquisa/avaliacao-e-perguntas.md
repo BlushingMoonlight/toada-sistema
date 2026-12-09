@@ -332,7 +332,8 @@ Daí, direto da fórmula [confirmado, é aritmética]:
 - **Adolescentes:** também dizem altura a mais e peso a menos; o IMC fica subestimado de 0,23 a 0,7 kg/m² num estudo
   americano; a precisão piora abaixo de 14 anos [secundário].
 - **Idade:** não achei estudo sobre quanto se mente a idade em apps de saúde [não confirmado]. O risco conhecido é
-  quem tem menos de 14 ou de 18 dizer mais (tema da Q-064).
+  quem tem menos de 14 ou de 18 dizer mais (o Jean decidiu ficar com a confirmação do responsável pelo código, sem outra
+  conferência, DEC-202).
 
 ### Opinião
 
