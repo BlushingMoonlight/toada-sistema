@@ -29,6 +29,19 @@ são **inventadas**: as de [`docs/fluxo/cenarios.md`](../docs/fluxo/cenarios.md)
   conferência, no resumo. Nenhum dado de pessoa real entra aqui (o portão do ensaio só deixa passar um cenário
   gravado).
 
+## A foto da refeição (`fotos.json` e `fotos/`)
+
+- `fotos.json` (DEC-190): o ensaio da foto, que é o teste das 50 fotos de
+  [`docs/pesquisa/tecnico.md`](../docs/pesquisa/tecnico.md). Uma linha por imagem de `fotos/` (`<id>.jpg`, `.png` ou
+  `.webp`, até 1,5 MB, reduzida a 1024 px como o app faz): `id`, `titulo`, `itens` (o que tem no prato, pesado na
+  balança de cozinha antes da foto: `codigo_taco` e `gramas`) e, na foto que não é de comida, `nao_e_comida: true`, sem
+  itens. Começa vazio: as fotos são do Jean, de pratos de verdade.
+- **Só pratos e bebidas, nunca pessoas:** nada de mão, rosto, reflexo, documento ou endereço na imagem. O repositório
+  pode ficar público por um tempo.
+- O [`scripts/ensaio_foto.mjs`](../scripts/ensaio_foto.mjs) confere o formato (`--conferir`, na Action "Rodar os
+  cenários") e manda as fotos ao workflow 79 pelo "Run workflow" da Action "Publicar no banco e no n8n" com "Ensaio da
+  foto". A rodada mostra, por foto e modelo, os itens certos, o erro das calorias contra a balança, o custo e o cache.
+
 ## Os nomes de "Protocolos que entram" e os ids
 
 | Em `cenarios.md` | id |

@@ -174,7 +174,7 @@ Nome `NN - Área - Nome`, arquivo com o mesmo nome (ver o `CLAUDE.md`).
 | 23 | `23 - Personal - Hoje` | Webhook | Devolve o Início: plano do dia, metas, consumo, a mensagem do dia, o que espera a pessoa. De 14 a 17, sem calorias (DEC-063); na gestação fora do Modo profissional, sem meta de calorias (DEC-054). Saiu no PR 19c (`sql/025`, DEC-181), sem IA e sem esperar por ela: o estado, o que espera a pessoa (os alertas de segurança com o texto fixo da faixa, depois a conta pausada ou aguardando o responsável), as metas do 34 sem os limites e sem as chaves de gasto e de calorias de 14 a 17, na gestação e com transtorno alimentar, e se a Dani está aberta (`pode_ir_a_ia`); a proposta (PR 19b), a mensagem do dia (Q-226), a pergunta do dia (Q-227), o treino (entrega 2), o consumo e a água (PRs 21 e 22) vêm vazios até lá |
 | 24 | `24 - Personal - Base` | Chamado pelo 20, 22 e 50 (o 23, quando a mensagem do dia entrar, Q-226) | Busca nos `trechos_protocolo` dos protocolos aprovados (busca de texto do Postgres; pgvector opcional), pela faixa da pessoa e pelo Modo profissional, e devolve os trechos com o id e a versão do protocolo (DEC-053). Saiu no PR 19a (`sql/024`, DEC-180), com a busca de texto, sem pgvector |
 | 30 | `30 - Comida - Registrar` | Webhook | Grava uma refeição (busca, repetir, texto) e recalcula o dia. Saiu no PR 21a (`sql/026` e `sql/027`, DEC-182): a Comida do dia (C), a busca na base (TACO com as medidas do IBGE; os frequentes primeiro), os recentes para repetir, registrar, ver, mudar e apagar (com desfazer), e as preferências de V4 (restrições, escolhas, o que não gosta e o recipiente da água); o texto livre fica para a Dani (20), a foto para o 31 e o código para o 32. Sem consentimento de saúde, ou à espera do responsável, nada se lê nem se grava; de 14 a 17, na gestação e com transtorno alimentar, nenhuma caloria, carboidrato nem gordura sai; não guarda execução |
-| 31 | `31 - Comida - Foto` | Webhook | Manda a foto à visão do Claude (o Sonnet 5.5, DEC-186), converte os itens pela base, devolve o que foi entendido. Ainda não existe: entra quando a credencial "Anthropic (Toada)" entrar; até lá, `foto_ligada()` é falsa e C2 abre na busca (DEC-182, Q-230) |
+| 31 | `31 - Comida - Foto` | Webhook | A foto da refeição (C2), pela visão do Claude (o Sonnet 5.5, DEC-186). Saiu no PR da foto (`sql/032`, DEC-190): confere o pedido (o tamanho, o tipo da imagem) e a sessão, pergunta à `toada.pode_foto` (a chave `foto_prato`, a credencial, as instruções publicadas, a porta da IA e o consentimento das fotos; de 14 a 17, também o do responsável), monta o pedido no banco (`toada.pedido_foto`, com a lista fechada da TACO), põe a imagem só no corpo do HTTP, manda à Messages API e devolve a resposta à `toada.conferir_foto`, que converte os itens pela base; devolve o que foi entendido para C3, sem gravar a refeição. A foto nunca entra no banco e nenhuma execução é guardada (DEC-029). Desligado até a credencial existir; até lá, `foto_ligada()` é falsa e C2 abre na busca (DEC-182) |
 | 32 | `32 - Comida - Código de barras` | Webhook | Procura o produto na base própria e, quando precisa, no Open Food Facts (só o código sai do Toada). Saiu no PR 21b (`sql/028`, DEC-184): o código conferido pelo dígito verificador, o produto do Open Food Facts válido por 90 dias, o código sem produto por 7, no máximo 60 perguntas por minuto, a porção sugerida (a última da pessoa ou a do rótulo) e o crédito da ODbL; o registro é o do 30 (origem `codigo`). Sem consentimento de saúde, ou à espera do responsável, nada; de 14 a 17, na gestação e com transtorno alimentar, só a proteína; não guarda execução. A busca por nome nunca vai ao Open Food Facts (Q-236) |
 | 33 | `33 - Comida - Água` | Webhook | Grava um registro de água. Saiu no PR 21a (`sql/026`, DEC-182): a água do dia com a meta (sem meta com doença renal, DEC-056), "+ água" com o recipiente da pessoa, mudar e apagar; não guarda execução |
 | 34 | `34 - Comida - Metas` | Chamado e webhook | Calcula gasto e metas do dia; recebe mudança de meta. **Muda:** pelos protocolos aprovados (as fórmulas de [motor.md](motor.md) sem protocolo), grava o `protocolo_usado`; gestação e lactação sem meta de calorias fora do Modo profissional (DEC-054); doença renal sem meta de proteína (DEC-056); devolve "Por que este número" (a conta, os dados, o protocolo e a última mudança, DEC-063). Saiu no PR 17 (`sql/021`, DEC-174): a conta do Começo, "Mudar meta" dentro dos limites fixos e o `historico_metas`; não guarda execução |
@@ -204,7 +204,7 @@ Nome `NN - Área - Nome`, arquivo com o mesmo nome (ver o `CLAUDE.md`).
 | 76 | `76 - Admin - Telas e ações` | Webhook | Lê as telas do administrador e faz as ações, com o nível de confirmação e o registro; nunca devolve conteúdo de saúde. **Muda:** a chave Modo profissional, de nível 3, com a conta dos itens com e sem protocolo aprovado (DEC-052); os pedidos de acesso (a contagem no Hoje, a lista AQ, "Aceitar" e "Recusar" com o e-mail, DEC-150). Saiu no PR 14 (os pedidos) e no PR 15 (o resto, DEC-157): `POST /admin/tela` (hoje, pedidos, pessoas, pessoa, custo, custo_pessoas, falhas, falha, seguranca, textos, texto, sistema) e `POST /admin/acao` (aceitar e recusar o pedido, pausar, reativar, mandar os dados, excluir a pedido, resolver e reabrir a falha, o preço e o dólar, o texto novo e publicar, esquecer o aparelho, as chaves), com a sessão conferida pela `admin_porteiro` na mesma chamada ao banco; os Protocolos são do 78 |
 | 77 | `77 - Admin - Custo de IA` | Todo dia, às 4h10 (DEC-157) | Soma os tokens de cada chamada à IA (`uso_ia`, gravada pelo 20, 31, 48, 50, 61, 64, 65 e 66) vezes o preço do modelo (`precos_ia`) |
 | 78 | `78 - Admin - Protocolos` | Webhook: `/amostras` (chamado pela Action "Publicar no banco e no n8n" no Merge) e `/admin/protocolos` (as telas do administrador) | Grava as amostras dos cenários de `cenarios.md` que a Action calcula com o motor do app (`amostras_plano`, os últimos 30 Merges), nunca de pessoas; mostra o estado, as versões, quem aprovou, o histórico e as Amostras de cada protocolo (DEC-067, DEC-158). Os cenários de conversa da Dani ficam no 79 (DEC-188) |
-| 79 | `79 - Admin - Ensaio da Dani` | Webhook `/ensaio-dani` (chamado pela Action "Publicar no banco e no n8n" pelo "Run workflow", com "Ensaio da Dani") | O ensaio da Dani (J10, DEC-187, DEC-188): grava os cenários inventados de `cenarios/dani.json` (`ensaio_cenarios`), pede ao Claude com as instruções em rascunho, cada cenário nos dois modelos e, com histórico, também sem o corte da janela e do teto (DEC-178), em duas mensagens, e devolve as respostas e a conferência de cada uma à Action, que as escreve no resumo da rodada. Nunca com pessoa (o portão do ensaio só deixa passar um cenário gravado). Desligado até a credencial existir |
+| 79 | `79 - Admin - Ensaio da Dani` | Webhook `/ensaio-dani` (chamado pela Action "Publicar no banco e no n8n" pelo "Run workflow", com "Ensaio da Dani") | O ensaio da Dani (J10, DEC-187, DEC-188) e, com "Ensaio da foto", o da foto (DEC-190: as fotos de `cenarios/fotos/` com os gramas pesados, na tabela `ensaio_fotos`, nos dois modelos, com os itens certos, o erro das calorias e o custo). Do ensaio da Dani: grava os cenários inventados de `cenarios/dani.json` (`ensaio_cenarios`), pede ao Claude com as instruções em rascunho, cada cenário nos dois modelos e, com histórico, também sem o corte da janela e do teto (DEC-178), em duas mensagens, e devolve as respostas e a conferência de cada uma à Action, que as escreve no resumo da rodada. Nunca com pessoa (o portão do ensaio só deixa passar um cenário gravado). Desligado até a credencial existir |
 
 ## Tabelas (rascunho)
 
@@ -228,7 +228,7 @@ restrito.
 | Acesso (DEC-150) | `pedidos_acesso` (o e-mail, o estado, as datas, o resumo do código do link; [acesso.md](acesso.md)) |
 | Administrador | `admin_acesso`, `admin_codigos`, `admin_tentativas`, `admin_sessoes`, `admin_lembrancas`, `admin_registro` (as seis no `013_admin_entrada`, DEC-147), `admin_chaves` (`modo_profissional` e `foto_prato`: ligada ou não e quando; quem mudou fica no registro), `uso_ia`, `precos_ia` e `dolar` (as quatro no `016_admin_telas`, DEC-157; as falhas ficam no grupo Sistema) |
 | Base técnica (`sql/003_base_tecnica.sql`, DEC-124) | `protocolos` (id, versão, área, para quem vale, regras, fontes, estado, `aprovado_por`, `aprovado_em`), `trechos_protocolo` (os pedaços para a busca, com o índice de texto), `exercicios` (o catálogo, com `padrao_movimento` e `regiao_carga`), gravados pelo 04; as vistas `protocolos_vigentes` e `exercicios_vigentes` (só o aprovado); `amostras_plano` (os planos dos cenários, nunca de pessoas) entra com o 78 (DEC-051, DEC-067) |
-| Sistema (`sql/001_sistema.sql`, DEC-106) | `estado_workflows` (o que cada workflow lembra; a última rodada de cada rotina), `falhas` (DEC-018), `textos_fixos` (as mensagens de segurança e as palavras de risco, com versão), `sql_aplicados` (o que o workflow 00 já aplicou, com o resumo de cada arquivo); no `sql/031` (DEC-188), `ia_config` (os modelos e os números da conversa, DEC-178), `ia_estado` (a última falha e o último sucesso da IA, para o "a Dani volta logo") e `ensaio_cenarios` (os cenários inventados do ensaio da Dani) |
+| Sistema (`sql/001_sistema.sql`, DEC-106) | `estado_workflows` (o que cada workflow lembra; a última rodada de cada rotina), `falhas` (DEC-018), `textos_fixos` (as mensagens de segurança e as palavras de risco, com versão), `sql_aplicados` (o que o workflow 00 já aplicou, com o resumo de cada arquivo); no `sql/031` (DEC-188), `ia_config` (os modelos e os números da conversa, DEC-178), `ia_estado` (a última falha e o último sucesso da IA, para o "a Dani volta logo") e `ensaio_cenarios` (os cenários inventados do ensaio da Dani); no `sql/032` (DEC-190), `ensaio_fotos` (as fotos do ensaio da foto, só os alimentos e os gramas pesados; a imagem nunca) e os números da foto na `ia_config` |
 
 O SQL vai em arquivos numerados (`sql/001_...`), um por grupo, na Fase 3. O primeiro, `001_sistema.sql`, entrou em
 01/12/2026 (DEC-106), o `003_base_tecnica.sql` e o `004_conta.sql` em 05/12/2026 (DEC-124, DEC-125); a ordem e o passo zero (o usuário `toada_n8n` e o esquema) estão em `sql/LEIA-ME.md`.
@@ -249,7 +249,7 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
 | `POST /refeicao`, `POST /refeicao/ver`, `POST /refeicao/mudar`, `POST /refeicao/apagar` | 30 | Registrar (C2), ver, mudar e apagar uma refeição (C6) |
 | `POST /comida/preferencias`, `POST /comida/preferencias/salvar` | 30 | As preferências da comida em V4 (restrições, escolhas, o que não gosta, o recipiente da água) |
 | `POST /produto` | 32 | O produto do código de barras (C4): da base própria ou do Open Food Facts, com a porção sugerida (DEC-184) |
-| `POST /refeicao/foto` | 31 | A foto (depois da credencial da IA) |
+| `POST /refeicao/foto` | 31 | A foto da refeição (C2): os itens para conferir em C3, "não é comida", "não reconheci" ou a falha (DEC-190) |
 | `POST /agua`, `POST /agua/dia`, `POST /agua/mudar`, `POST /agua/apagar` | 33 | "+ água" e a água do dia (C7): mudar e apagar um registro (DEC-182) |
 | `POST /metas` | 34 | As metas de hoje e os limites de cada uma (C8 e o Hoje) |
 | `POST /metas/mudar` | 34 | Mudar uma meta ou voltar ao cálculo (DEC-174) |
@@ -353,8 +353,8 @@ Todas respondidas:
 1. ~~Onde hospedar~~ → o n8n no Dokploy da VPS da Hostinger (DEC-003) e o banco no Postgres do mesmo projeto (DEC-110). A VPS
    fica em São Paulo, a mesma do RXSync (Q-061, respondida em 01/12/2026).
 2. ~~Qual IA~~ → só o Claude, da Anthropic (DEC-186, que substituiu a DEC-016): o Sonnet 5.5 na conversa, nas
-   propostas e na foto; o Haiku 5.5 no simples; a foto pela visão do Claude, depois do teste das 50 fotos
-   ([tecnico.md](../pesquisa/tecnico.md)).
+   propostas e na foto; o Haiku 5.5 no simples; a foto pela visão do Claude (o 31, DEC-190), ligada depois do teste
+   das 50 fotos ([tecnico.md](../pesquisa/tecnico.md)).
 3. **Domínio** → antes do lançamento, tarefa do Jean (Q-183, DEC-103).
 4. ~~Onde servir o app~~ → GitHub Pages (DEC-015).
 5. ~~Faixas dos workflows~~ → valem, com a 70–79 (DEC-030).
@@ -364,8 +364,8 @@ Todas respondidas:
 
 Em aberto, da comida e da água (DEC-182 e DEC-184; também em [questoes-abertas.md](../questoes-abertas.md)):
 
-9. **Q-230 A foto fora do PR 21a.** O 31 não existe ainda; C2 abre em "Buscar alimento". **Sugestão:** o 31 num PR
-   próprio, depois do teste das 50 fotos, e a câmera volta a ser a ação principal de C2.
+9. ~~Q-230 A foto fora do PR 21a~~ → o 31 saiu num PR próprio (DEC-190); liga depois do ensaio das 50 fotos, e
+   "Tirar foto" volta a ser a ação principal de C2.
 10. **Q-231 O que a base não marca.** Alergênicos vazios; origem animal só onde é clara; suco e temperos fora das
     frutas e verduras; a lupa também nas preparações da TACO. **Sugestão:** manter; o CRN escreve a regra dos
     alergênicos antes do 35.
@@ -394,3 +394,12 @@ Em aberto, da comida e da água (DEC-182 e DEC-184; também em [questoes-abertas
     Custo de IA precisar separar.
 23. **Q-259 O ensaio no 79, e não no 78.** Para o 78 não sair do ar sem a credencial; 30 chamadas por rodada.
     **Sugestão:** manter o 79.
+
+Em aberto, da foto (DEC-190; também em [questoes-abertas.md](../questoes-abertas.md)):
+
+24. **Q-261 O teto de 50 fotos por dia.** A DEC-170 não tem limite diário; o 31 para em 50 por pessoa por dia, o
+    mesmo teto das refeições. **Sugestão:** manter, como proteção contra um laço.
+25. **Q-265 O esforço e o teto da foto.** O esforço `medium` e os 4000 tokens. **Sugestão:** manter até o ensaio das
+    50 fotos, que mostra o custo e o corte.
+26. **Q-267 O tempo de uma rodada do ensaio da foto.** Cada pedido leva 10 fotos nos dois modelos (20 chamadas, uma
+    de cada vez). **Sugestão:** manter; se a Action passar do tempo do webhook, baixar para 5 por pedido.

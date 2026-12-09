@@ -10,6 +10,7 @@ on:
       - 'conhecimento/**'
       - 'cenarios/**'
       - 'scripts/rodar_cenarios.mjs'
+      - 'scripts/ensaio_foto.mjs'
       - '.github/workflows/rodar-cenarios.yml'
   workflow_dispatch:
 
@@ -46,3 +47,6 @@ jobs:
           node-version: 22
       - name: Rodar os cenários (motor do toada, ${{ steps.par.outputs.ref }})
         run: node scripts/rodar_cenarios.mjs --motor toada/app/motor.js
+      # As fotos do ensaio da foto (DEC-190): o formato de cenarios/fotos.json e uma linha para cada imagem.
+      - name: Conferir as fotos do ensaio da foto
+        run: node scripts/ensaio_foto.mjs --conferir

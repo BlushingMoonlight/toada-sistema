@@ -205,6 +205,13 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
   (`alimentos_frequentes`), escrever ou falar.
 - **Qual refeição:** sugerida pela hora (café, almoço, lanche, jantar), e dá para trocar.
 - **Vai para:** C3 (foto), C4 (código), lista de busca (dentro de C2), Comida (repetir salva direto, com "Desfazer").
+- **Antes da primeira foto:** o consentimento das fotos à IA, na própria C2: o texto de quem recebe (a Anthropic, fora
+  do Brasil) e de que a foto é apagada, "Autorizo e tirar a foto" (o mesmo toque autoriza e abre a câmera) e "Agora
+  não" ([entrada.md](entrada.md), DEC-190). De 14 a 17, a foto também espera a autorização do responsável (R3).
+- **No app:** a foto saiu no PR da foto (DEC-190, o workflow 31). O navegador só abre a câmera com um toque, por isso
+  C2 abre com "Tirar foto" como ação principal e a busca na mesma tela; enquanto o 31 está desligado (a credencial e o
+  ensaio das 50 fotos), C2 abre na busca, como antes (DEC-182). Lendo a foto: "Olhando a foto…". "Não é comida",
+  "não reconheci", a falha e o teto do dia ficam em C2, com "Buscar pelo nome".
 
 #### O que foi entendido (C3) — 2 toques do Início
 
@@ -216,6 +223,9 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
   ("teve óleo ou manteiga?", DEC-027).
 - **Ações:** mudar a quantidade de um item, trocar um item, tirar ou acrescentar.
 - **Dados:** foto → IA de visão → base de alimentos (ver [motor.md](motor.md)).
+- **No app:** a C3 da foto saiu com o 31 (DEC-190): os itens que a base conferiu, a confiança "baixa (pela foto)", a
+  faixa de 40% ao tocar no total e o aviso do que não foi reconhecido ("acrescente pelo 'Acrescentar item'"). De 14 a
+  17, sem calorias. A pergunta do óleo ainda não entrou (Q-263).
 - **Vai para:** Comida, ou de volta ao Início se veio de lá.
 
 #### Produto do código (C4) — 3 toques do Início (4 se mudar a porção)
@@ -226,7 +236,7 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
   rótulo). Se o código não for encontrado: tirar foto da tabela nutricional (a IA lê) ou buscar pelo nome.
 - **Dados:** Open Food Facts e a base própria (ver [tecnico.md](../pesquisa/tecnico.md)).
 - **No app:** saiu no PR 21b (DEC-184), com o workflow 32. Até o workflow 31, o código não encontrado leva a "Buscar pelo
-  nome" e a "Ler outro código"; a foto da tabela volta com ele (Q-230). O crédito do Open Food Facts (ODbL) fica na tela.
+  nome" e a "Ler outro código"; a foto da tabela fica para depois do 31 (Q-262). O crédito do Open Food Facts (ODbL) fica na tela.
 
 #### Refeição (C6) — 2 toques
 
@@ -817,6 +827,14 @@ Em aberto (da conversa com a Dani, PR 19b, DEC-188; também em [questoes-abertas
 - **Q-255** Apagar só a conversa: o servidor já apaga (as mensagens, o resumo e as propostas, sem as metas), mas a
   árvore não tem o lugar. **Sugestão:** "Apagar a conversa" no fim de V7, no PR da tela; o "esquecer" fato a fato vem
   com a memória (Q-252).
+
+Em aberto (da foto, DEC-190; também em [questoes-abertas.md](../questoes-abertas.md)):
+
+- **Q-262** A foto da tabela nutricional (C4) ficou fora do PR da foto. **Sugestão:** um PR próprio, depois do ensaio
+  das 50 fotos.
+- **Q-263** A pergunta do óleo em C3 não entrou. **Sugestão:** um campo novo na resposta da foto, depois do ensaio.
+- **Q-264** De 14 a 17, sem a autorização das fotos do responsável, C2 abre na busca sem dizer por quê. **Sugestão:**
+  uma linha em C2, no PR das telas do responsável.
 
 Respondidas:
 

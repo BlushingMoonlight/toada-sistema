@@ -3,7 +3,47 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-189**.
+Próximo número livre: **DEC-191**.
+
+## DEC-190 — A foto da refeição pela visão do Claude: o workflow 31 (responde a Q-230)
+
+09/12/2026. Saiu no PR da foto, no `toada-sistema` e no `toada`: o `sql/032_comida_foto.sql`, o workflow 31 (a foto), o
+ensaio da foto no 79, o `scripts/ensaio_foto.mjs`, o `cenarios/fotos.json`, o teste `testes/sql/comida_foto.sql` e, no
+app, a foto em C2 e C3. Responde a Q-230 e aplica a DEC-186 (só o Claude, o Sonnet 5.5 na foto), a DEC-027 ("conferir e
+Salvar"), a DEC-029 (a foto não fica) e a DEC-019 (o número aproximado, com a faixa de 40%) ao fluxo da
+[arvore.md](fluxo/arvore.md) (C2 e C3), do [dados.md](fluxo/dados.md) e da [ia.md](fluxo/ia.md).
+
+- **A foto nunca entra no banco.** O app reduz a foto (até 1024 px, JPEG) e manda ao 31; o banco monta o pedido ao
+  Claude (`toada.pedido_foto`) com o lugar da imagem vazio, e o 31 põe a imagem só no corpo do HTTP. Nenhuma execução
+  é guardada. A Anthropic apaga o que recebe no prazo dela (arquitetura.md, privacidade).
+- **O pedido sai do banco, pronto,** como o da conversa (DEC-188): o portão `toada.exigir_ia`, as instruções da foto
+  publicadas da faixa (adulto e 14 a 17, em rascunho até o Jean publicar, J8) e a lista fechada dos alimentos da TACO,
+  com as medidas caseiras, as duas com o `cache_control`; a saída estruturada (o tipo, "comida" ou "não é comida", e os
+  itens: o alimento da lista, a medida, a quantidade e a certeza). O Claude não calcula calorias: o banco confere cada
+  item (alimento da base, medida dele, quantidade nos limites) e calcula pela TACO; o que não bate vira "não
+  reconheci". A confiança da foto é sempre baixa (a faixa de 40%, Q-232).
+- **Quem pode** (`toada.pode_foto`): a chave `foto_prato` do administrador, a credencial que já existe, as instruções
+  publicadas, a porta da IA (`toada.pode_ir_a_ia`) e o consentimento das fotos à IA, da própria pessoa; de 14 a 17,
+  também a autorização das fotos do responsável do vínculo confirmado (DEC-091, DEC-140). O consentimento das fotos é pedido em
+  C2, no mesmo toque que abre a câmera ("Autorizo e tirar a foto", voz.md).
+- **O teto do dia:** 50 fotos por pessoa por dia, o mesmo teto das refeições do dia. Protege de um laço; não é um
+  limite de uso (DEC-170, Q-261).
+- **O resultado:** os itens abrem C3 já marcados como prontos, com a confiança "baixa (pela foto)" e o aviso do que
+  não foi reconhecido; "não é comida" e "não reconheci" mostram o texto fixo em C2, com "Buscar pelo nome"; a falha
+  do serviço mostra "a Dani volta logo" e vai ao administrador, só com o tipo (DEC-186). De 14 a 17, na gestação e com
+  transtorno alimentar, nenhuma caloria, carboidrato nem gordura sai (DEC-012).
+- **A refeição salva** guarda a origem `foto` e a confiança baixa (`toada.registrar_refeicao`); o "Desfazer" mantém a
+  origem.
+- **Os números da foto** ficam na `toada.ia_config` (o modelo, o teto de 4000 tokens, o esforço `medium`, as 50 por
+  dia, o 1,5 MB, os 12 itens, os 1500 g de um item e a credencial), e mudam por SQL novo (Q-257).
+- **O ensaio da foto** (no 79, pela Action "Publicar", só da `main`): as fotos de `cenarios/fotos/`, cada uma com os
+  alimentos e os gramas pesados na balança, vão ao Sonnet 5.5 e ao Haiku 5.5; o resumo mostra, por modelo, os itens
+  certos, o erro das calorias e o custo. A regra é a do [tecnico.md](pesquisa/tecnico.md): o mais barato que não for
+  pior em itens certos e em erro das calorias por mais de 5 pontos percentuais.
+- **Até a credencial:** a `foto_ligada()` continua falsa (a `foto_credencial` é falsa e as instruções estão em
+  rascunho), C2 abre na busca como antes (DEC-182) e o 31 fica desligado, com a credencial pendente. Liga com um SQL
+  novo (a `foto_credencial`) e o PR que troca o id pendente, depois do ensaio das 50 fotos.
+- **Fica de fora** (Q-262 e Q-263): a foto da tabela nutricional (C4 continua levando à busca) e a pergunta do óleo em C3.
 
 ## DEC-188 — A conversa e as propostas da Dani com o Claude: o servidor (workflows 20, 22 e 79)
 

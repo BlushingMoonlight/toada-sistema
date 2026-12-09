@@ -50,7 +50,7 @@ BEGIN
   n := n + 1; ASSERT (SELECT fonte_calcio AND origem_animal FROM toada.alimentos WHERE id = leite), 'leite: fonte de cálcio, de origem animal';
   n := n + 1; ASSERT (SELECT familia = 'frutas' AND NOT fruta_verdura FROM toada.alimentos WHERE id = suco), 'o suco é da família das frutas, mas não conta porção';
   n := n + 1; ASSERT NOT EXISTS (SELECT 1 FROM toada.alimentos WHERE contem IS NOT NULL), 'os alergênicos ficam vazios (nenhuma regra escrita)';
-  n := n + 1; ASSERT NOT toada.foto_ligada(), 'a foto fica desligada até o workflow 31';
+  n := n + 1; ASSERT NOT toada.foto_ligada(), 'a foto fica desligada até a credencial da Anthropic existir (sql/032)';
 
   -- As pessoas. Ana (32, perder gordura), Lucas (15), Bia (transtorno alimentar), Caio (15, à espera do responsável),
   -- Rui (doença renal).
@@ -118,8 +118,8 @@ BEGIN
   n := n + 1; ASSERT toada.registrar_refeicao(ana, jsonb_build_object('id_local', 'ana-ref-0002', 'itens', jsonb_build_array(
                        jsonb_build_object('alimento_id', arroz, 'medida', 'g', 'quantidade', 5000)))) ->> 'motivo' = 'quantidade_invalida', 'mais de 3 kg: recusa';
   n := n + 1; ASSERT toada.registrar_refeicao(ana, jsonb_build_object('id_local', 'ana-ref-0002', 'itens', '[]'::jsonb)) ->> 'motivo' = 'sem_itens', 'sem itens: recusa';
-  n := n + 1; ASSERT toada.registrar_refeicao(ana, jsonb_build_object('id_local', 'ana-ref-0002', 'origem', 'foto', 'itens', jsonb_build_array(
-                       jsonb_build_object('alimento_id', arroz)))) ->> 'motivo' = 'origem_invalida', 'a foto não entra até o workflow 31';
+  n := n + 1; ASSERT toada.registrar_refeicao(ana, jsonb_build_object('id_local', 'ana-ref-0002', 'origem', 'texto', 'itens', jsonb_build_array(
+                       jsonb_build_object('alimento_id', arroz)))) ->> 'motivo' = 'origem_invalida', 'o texto não entra (a foto entra pelo workflow 31, testes/sql/comida_foto.sql)';
   n := n + 1; ASSERT toada.registrar_refeicao(ana, jsonb_build_object('id_local', 'ana-ref-0002', 'comida_em', (now() - interval '40 days')::text, 'itens', jsonb_build_array(
                        jsonb_build_object('alimento_id', arroz)))) ->> 'motivo' = 'hora_invalida', 'mais de 30 dias para trás: recusa';
   n := n + 1; ASSERT toada.registrar_refeicao(ana, jsonb_build_object('id_local', 'curto', 'itens', jsonb_build_array(
@@ -134,7 +134,7 @@ BEGIN
   n := n + 1; ASSERT (r -> 'metas' ->> 'gordura')::int = 40 AND (r -> 'metas' ->> 'carboidrato')::int = 127, 'gordura 40 e carboidrato 127, veio ' || (r -> 'metas')::text;
   n := n + 1; ASSERT (SELECT gordura = 40 AND carboidrato = 127 FROM toada.metas_dia WHERE pessoa_id = ana AND dia = hoje), 'as duas gravadas no dia';
   n := n + 1; ASSERT (r -> 'total' ->> 'kcal')::int = 393 AND (r -> 'total' ->> 'refeicoes')::int = 1 AND jsonb_array_length(r -> 'refeicoes') = 1, 'a Comida do dia: o total e a refeição';
-  n := n + 1; ASSERT NOT (r ->> 'pode_foto')::boolean, 'C2 abre na busca: a foto está desligada';
+  n := n + 1; ASSERT NOT (r ->> 'pode_foto')::boolean, 'C2 abre na busca: a foto ainda não está ligada';
   n := n + 1; ASSERT toada.por_que(ana, 'gordura') ->> 'valor' = '40' AND (toada.por_que(ana, 'carboidrato') ->> 'proteina')::int = 140, 'PQ da gordura e do carboidrato';
   n := n + 1; ASSERT toada.mudar_meta(ana, 'gordura', 50) ->> 'motivo' = 'meta_invalida', 'carboidrato e gordura não têm "Mudar meta"';
   -- A meta escolhida de calorias muda as duas.

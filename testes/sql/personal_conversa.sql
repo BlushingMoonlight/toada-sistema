@@ -81,7 +81,7 @@ BEGIN
   n := n + 1; ASSERT toada.pedido_dani(ana, '{"texto": "Oi"}', '{}') ->> 'motivo' = 'em_preparo', 'rascunho: o pedido não sai';
   n := n + 1; ASSERT toada.hoje(ana) -> 'ia' ->> 'motivo' = 'em_preparo', 'rascunho: o Hoje diz em_preparo';
   n := n + 1; ASSERT toada.instrucoes_dani('dani.instrucoes', 'adulto', true) ->> 'rascunho' = 'true', 'o ensaio lê o rascunho';
-  n := n + 1; ASSERT (SELECT count(*) FROM toada.textos_fixos WHERE tipo = 'instrucoes' AND estado = 'rascunho') = 4, 'as 4 instruções entram em rascunho';
+  n := n + 1; ASSERT (SELECT count(*) FROM toada.textos_fixos WHERE tipo = 'instrucoes' AND chave LIKE 'dani.%' AND estado = 'rascunho') = 4, 'as 4 instruções entram em rascunho';
   n := n + 1; ASSERT (SELECT count(*) FROM toada.textos_fixos WHERE chave IN ('dani.volta_logo', 'dani.nao_posso', 'dani.nao_consegui', 'dani.onde_doi') AND estado = 'rascunho') = 4,
                      'os textos da Dani entram em rascunho (J8)';
   n := n + 1; ASSERT (toada.texto_dani('dani.volta_logo', 'adulto') ->> 'rascunho')::boolean AND toada.texto_dani('dani.volta_logo', '14_17') ->> 'texto' LIKE '%volta logo%',
