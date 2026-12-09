@@ -35,7 +35,7 @@ de palavras de risco com palavras novas.
 
 09/12/2026. Saiu nos PRs 25 e 26 da entrega 1 (o grupo 5 do `docs/fase3/plano.md`): o `sql/039` com os workflows 50
 a 52 no `toada-sistema` e Você › Avisos (V8) com o service worker e a Política v7 no `toada`. Merge: primeiro o
-`toada-sistema`, depois o `toada` (que vem depois do PR da Política v6). **A chave VAPID no banco, a confirmar pelo Jean no PR** (o pedido era a credencial do n8n).
+`toada-sistema`, depois o `toada` (que vem depois do PR da Política v6). **A chave VAPID no banco** (o pedido era a credencial do n8n), confirmada pelo orquestrador em 09/12/2026.
 
 - **A chave VAPID é sorteada no banco**, na aplicação do `sql/039` (`toada.vapid`, 32 bytes do `pgcrypto`), e nunca sai
   dele a não ser para o workflow 51 assinar; a pública é calculada pelo 51 na primeira rodada do 50 (até 15 minutos
