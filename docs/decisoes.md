@@ -3,7 +3,88 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-186**.
+Próximo número livre: **DEC-188**.
+
+## DEC-187 — Os passos da proposta, os textos fixos da Dani, a calibração pelo 78 e a conversa até a exclusão
+
+09/12/2026. Decisão do Jean: aceitas as sugestões J3, J8, J10 e J11 do levantamento do PR 19b (a conversa e as
+propostas). O que muda no fluxo está no [ia.md](fluxo/ia.md) (seções 1, 5 e 6) e no [dados.md](fluxo/dados.md).
+
+- **J3, quanto uma proposta da Dani move:** um passo por proposta, nunca mais: **±100 kcal** nas calorias, **±0,2
+  g/kg** na proteína e **±0,3 L** na água, e sempre dentro dos limites fixos de "Mudar meta" (DEC-174), que o banco
+  confere antes de mostrar a proposta (a `toada.conferir_proposta`, `sql/024`). A pessoa aceita ou recusa; nada muda
+  sozinho.
+- **J8, os textos fixos da Dani:** o Jean aprova cada texto fixo da Dani (os da seção 9 do ia.md, o da IA fora do ar
+  e os da conversa) na área do administrador (Textos, "Publicar", nível 3), como os de segurança (Q-016). Até ele
+  publicar, o texto fica em rascunho, e a resposta diz `rascunho: true`.
+- **J10, a calibração:** os números da conversa (a janela de 12, o resumo a cada 6 e o teto da resposta, DEC-178) e a
+  escolha dos modelos (DEC-186) se calibram pelos cenários da Dani rodados pelo workflow 78, antes do Merge do PR do
+  workflow 20. O que mudar o jeito de a Dani responder volta.
+- **J11, quanto tempo a conversa fica:** as mensagens e o resumo da conversa ficam até a exclusão da conta, sem
+  prazo menor, e vão em "Baixar meus dados". "Apagar tudo" apaga também a conversa (as mensagens e o resumo), além do
+  perfil; a memória já sai por V7 e pela exclusão.
+
+## DEC-186 — A IA do Toada é só o Claude (a API da Anthropic)
+
+09/12/2026. Decisão do Jean: a IA do Toada é **só o Claude**, pela API da Anthropic, sem a OpenAI. Vale para a
+conversa e as propostas da Dani, para a foto da refeição (workflow 31, pela visão do Claude) e para tudo o que passa
+pela IA (o resumo da conversa, os exames, a bioimpedância). Os fatos da API vêm do guia oficial da API da Anthropic
+(o guia da ferramenta "claude-api", lido em 09/12/2026; os preços pedem conferência na página de preços), e a seção 7
+da [pesquisa da IA](pesquisa/ia-servidor.md) traz o desenho do pedido. Substitui a DEC-016, a DEC-165 e a
+DEC-169 e as partes da DEC-167, da DEC-168, da DEC-172, da DEC-173 e da DEC-178 que falam da OpenAI (cada uma diz qual parte).
+Nada do Toada precisa do que o Claude não faz: o Toada não transcreve áudio, e a foto e o PDF são lidos pela visão do
+Claude.
+
+- **A credencial:** "Anthropic (Toada)", do tipo `anthropicApi` do n8n, para o endereço `api.anthropic.com`: uma chave
+  só do Toada, criada pelo Jean no Console da Anthropic e colada direto no n8n (nunca no chat, no GitHub nem num
+  arquivo). O id dela entra em `scripts/credenciais.json` no PR que primeiro a usar, lido no n8n (DEC-163). O pedido é
+  um HTTP Request à Messages API (`POST /v1/messages`, com o cabeçalho `anthropic-version: 2026-10-21`), não o nó
+  pronto, para o corpo ter o `cache_control` e a resposta trazer o `usage` inteiro.
+- **Os modelos, pelo risco, guardados no banco** (como a DEC-165 pedia: trocar de modelo é mudar um valor, sem
+  republicar): o **`claude-sonnet-5-5`** na conversa, nas propostas e na foto da refeição (é estimativa de saúde); o
+  **`claude-haiku-5-5`** no simples (o resumo da conversa e o que mais for classificação curta). Antes de ligar, os
+  cenários da Dani rodam pelo workflow 78 com os dois, comparando as respostas (DEC-187, J10): o Haiku só fica onde
+  responde tão bem quanto o Sonnet.
+- **O cache de verdade** (ADR 0017, item 10): o fixo (as instruções, o schema e a regra do que vem de fora) vai no
+  `system`, com o `cache_control` (`ephemeral`, 5 minutos) no fim dele; ele passa de 512 tokens, o mínimo que entra no
+  cache nos dois modelos. A ordem do prefixo é ferramentas, `system`, mensagens; nada que muda (data, hora, id do
+  pedido, JSON fora de ordem) vem antes da marca. A conferência é a `usage.cache_read_input_tokens`: a segunda
+  mensagem no prazo tem de vir com pelo menos o fixo lido do cache. Substitui a parte da DEC-178 que falava do cache
+  automático da OpenAI e do `prompt_cache_key`; o resto da DEC-178 (a janela, o resumo, o teto e a condição do Jean)
+  continua.
+- **O custo** (`sql/030`): na Anthropic, a entrada, a leitura do cache, a escrita no cache e a saída vêm separadas. A
+  `uso_ia` grava as quatro (`tokens_entrada`, `tokens_cache_leitura`, `tokens_cache_escrita` e `tokens_saida`, que já
+  conta o raciocínio), a `precos_ia` ganha o preço da escrita no cache, e o custo é entrada × preço + leitura × preço
+  da leitura + escrita × preço da escrita + saída × preço. Os preços de partida (por milhão de tokens, em dólar): o
+  Sonnet 5.5, entrada 2,00, saída 10,00, leitura 0,10 e escrita 2,50; o Haiku 5.5, entrada 0,10, saída 0,50, leitura
+  0,01 e escrita 0,125. Os preços da OpenAI saíram da tabela (nenhuma chamada de verdade foi feita). A tela Custo de IA
+  mostra a escrita no cache e o cache do mês ([administrador.md](fluxo/administrador.md)).
+- **Nada guardado na Anthropic além do prazo dela:** só a Messages API, sem os `fallbacks` (outro modelo responderia
+  sem a conferência; a recusa vira a resposta fixa de segurança) e sem os recursos que ficam guardados até alguém
+  apagar: a Files API, os Message Batches, as threads, os Managed Agents (agentes, sessões, ambientes e memória) e as
+  Skills. O `scripts/trava_ia.mjs` recusa todos eles, e qualquer sinal da OpenAI em qualquer nó é erro.
+- **O que a Anthropic faz com os dados** (a Central de Privacidade dela): apaga as entradas e as saídas da API em até
+  30 dias; guarda mais tempo só com acordo, por lei ou o conteúdo que ela sinalizar pela Política de Uso dela (até 2
+  anos; as notas de classificação, até 7 anos); e não usa o que recebe pela API para treinar os modelos. A Política
+  de Privacidade diz isso (versão 2026-12-v4, [juridico/politica.md](juridico/politica.md)), sem prometer retenção
+  zero. A Anthropic, PBC fica nos Estados Unidos: a base da transferência continua só o consentimento do art. 33,
+  VIII (DEC-172), com a Anthropic no texto.
+- **Quando a IA falha, a Dani não some calada:** sem crédito (o 400 "credit balance is too low"), o limite (429), a
+  sobrecarga (529), o erro da Anthropic (5xx), a chave recusada (401, 403) ou a recusa do modelo (`stop_reason`
+  "refusal"): a pessoa vê o texto fixo de que a Dani volta logo, o app segue sem a IA (como o Hoje sem IA, DEC-181:
+  metas, registros e treino funcionam), e o aviso vai ao workflow 01 e à área do administrador. Nada de meia resposta,
+  nada de outro provedor no lugar. O texto fixo espera a aprovação do Jean (DEC-187, J8).
+- **De 14 a 17, a regra de menores da Anthropic** (o artigo "Guidelines for organizations serving minors" da central
+  de ajuda dela, lido em 09/12/2026) no lugar da leitura da regra da OpenAI que a DEC-172 e a DEC-173 usaram: a API
+  pode servir a quem tem menos de 18 se a organização tiver as salvaguardas: a Dani diz que é uma IA, e não uma
+  pessoa; o system prompt de segurança infantil que a Anthropic fornecer entra nas instruções de 14 a 17 quando
+  houver (Q-250); as travas técnicas de 14 a 17 que já existem (as duas autorizações, DEC-173; os textos e os limites
+  da faixa); e a Anthropic pode auditar. Confirmar a leitura e a transferência é a Q-249 (tarefa jurídica do Jean,
+  DEC-036). Os serviços de consumo da Anthropic são só para 18 anos ou mais; o Toada usa a API, que é outra coisa.
+- **Os textos do consentimento mudaram de versão** (o mecanismo da DEC-179): o passo 3 passa a `saude-v2-rascunho` e
+  a IA fora do Brasil a `ia-fora-v2-rascunho`, `ia-fora-14-v2-rascunho` e `ia-fora-resp-v2-rascunho`, porque o texto
+  agora diz Anthropic. Não há usuário de verdade: quem deu a versão 1 (as contas de teste) continua com o registro
+  dela, e a porta (`toada.pode_ir_a_ia`) não lê a versão; o que fazer com elas é a Q-251.
 
 ## DEC-185 — Os grupos da semana e o sal pela lupa: o servidor (workflow 36) e a tela C10
 
@@ -279,6 +360,9 @@ pelo Jean com uma condição: nada muda a forma como a Dani responde. Entra no f
 - **A condição do Jean:** os números (12, 6 e o teto) se calibram com cenários de conversa rodados pelo workflow 78
   antes do PR do workflow 20, comparando as respostas com e sem o corte; o que mudar o jeito de responder volta.
 
+Substituída em parte pela DEC-186: a parte do cache automático da OpenAI, do `prompt_cache_key` e da Responses API
+sai; o cache é o `cache_control` da Anthropic, conferido pela `usage.cache_read_input_tokens`. O resto continua.
+
 ## DEC-177 — As telas do PR 18 antes da Comida, da conversa e da correção da saúde
 
 07/12/2026. O PR 18 (toada) põe no app real as Metas do dia (C8, com "Mudar meta"), o "Por que este número" (PQ), o
@@ -413,7 +497,9 @@ na API, e que a OpenAI pode auditar e suspender ou encerrar o acesso de quem des
 - **Na prática, a porta só abre com a tela:** até a gravação do tipo novo entrar (o 3b, a V10 e a R1, antes do PR 19),
   ninguém tem essa autorização, e nada vai à OpenAI (DEC-172). (A gravação saiu: DEC-179, `sql/023`.)
 
-Decisão do Jean (tarefa jurídica, DEC-036).
+Decisão do Jean (tarefa jurídica, DEC-036). Substituída em parte pela DEC-186: a leitura da regra da OpenAI e o risco
+dela saem; a regra que vale é a da Anthropic para organizações que atendem menores (Q-249). As duas autorizações e o
+`sql/020` continuam.
 
 ## DEC-172 — A OpenAI como ela é: sem pedido de retenção zero nem de aditivo; o art. 33, VIII, como base única, com trava
 
@@ -452,7 +538,9 @@ das tarefas do Jean ([fase3/plano.md](fase3/plano.md), seção 5).
   novo (o 3b, a V10 e a R1) entra com a tela, e com ela a V10 passa a mostrar as duas autorizações separadas (a
   `consentimentos_atuais` mostra só o último registro do tipo, de quem quer que seja). (Saiu: DEC-179, `sql/023`.)
 
-Decisão do Jean; a trava e os testes são o desdobramento dela.
+Decisão do Jean; a trava e os testes são o desdobramento dela. Substituída em parte pela DEC-186: o que a OpenAI faz
+com os dados, a Responses com `store: false` e a regra dela para menores saem; a base única (o art. 33, VIII), a
+trava (`exigir_ia`) e os testes continuam, agora com a Anthropic.
 
 ## DEC-171 — O último toque da confirmação do pedido fica óbvio
 
@@ -481,6 +569,7 @@ real que a área do administrador mostra. Se um limite vier, ele entra primeiro 
 06/12/2026. Responde a Q-220. O aditivo da seção 5.4 do contrato da OpenAI trata de "PHI", um conceito da lei americana
 (HIPAA) para prestadores de saúde nos Estados Unidos. O Toada não é prestador de saúde nos EUA, e por isso o aditivo
 não é pedido. Os dados de saúde seguem as regras da LGPD (DEC-065, DEC-167). Decisão do Jean (tarefa jurídica).
+**Substituída pela DEC-186:** a OpenAI saiu do Toada, e o aditivo dela não tem mais objeto.
 
 ## DEC-168 — O responsável autoriza sabendo que a Dani é uma IA da OpenAI
 
@@ -489,7 +578,8 @@ quem conversa com a IA é menor de idade. A confirmação do vínculo (R1) diz q
 Brasil**, e a Política de Privacidade traz a mesma frase. Como o texto da autorização mudou, a versão gravada passa a
 `responsavel-v2-rascunho`. Quando a caixa própria da IA fora do Brasil entrar na confirmação (DEC-167, antes do PR
 19), o texto da autorização de saúde muda de novo, sem a Dani, e a versão sobe outra vez (saiu: `responsavel-v3-rascunho`,
-DEC-179). Decisão do Jean.
+DEC-179). Decisão do Jean. Substituída em parte pela DEC-186: a confirmação diz que a Dani é uma IA da Anthropic, fora do
+Brasil (a versão da caixa da IA subiu para `ia-fora-resp-v2-rascunho`).
 
 ## DEC-167 — A transferência à OpenAI pelo consentimento do art. 33, VIII, numa tela própria
 
@@ -513,7 +603,8 @@ dos outros:
   Substituído pela DEC-172: o Jean não pede o aditivo, e o consentimento do art. 33, VIII, é a base única. A região da
   Europa (art. 33, I) fica como a outra via, não adotada.
 
-Decisão do Jean.
+Decisão do Jean. Substituída em parte pela DEC-186: o destino da transferência é a Anthropic, nos Estados Unidos; a
+tela própria, a regra de 14 a 17 e o Toada sem a Dani continuam.
 
 ## DEC-166 — Pedir à OpenAI a retenção zero antes do primeiro usuário de verdade (substituída pela DEC-172)
 
@@ -533,7 +624,8 @@ DEC-172:** o Jean não pede a retenção zero; a API é usada como é, e a Polí
   conta, porque desliga em 14/01/2027.
 - **O nome do modelo fica no banco**, não no workflow: trocar de modelo é mudar um valor, sem republicar.
 
-Decisão do Jean.
+Decisão do Jean. **Substituída pela DEC-186:** os modelos são o `claude-sonnet-5-5` e o `claude-haiku-5-5`; o nome do
+modelo continua no banco.
 
 ## DEC-164 — Enquanto o Hoje não existe, o Início é "Sua conta foi criada"
 
@@ -1861,7 +1953,8 @@ do Toada passa a ser feito no próprio HTML do protótipo, sem ferramenta de for
 - O e-mail leva só o código e um texto fixo, sem dado de saúde (como os outros avisos, `fluxo/arquitetura.md`).
 - O Resend recebe o endereço de e-mail da pessoa: entra na Política de Privacidade como operador e, se tratar o dado
   fora do Brasil, nas cláusulas-padrão da ANPD, junto da OpenAI (tarefa jurídica do Jean, DEC-036; `fase3/plano.md`,
-  passo 6). (A OpenAI, depois, vai pelo art. 33, VIII, sem as cláusulas, DEC-172.)
+  passo 6). (A OpenAI, depois, vai pelo art. 33, VIII, sem as cláusulas, DEC-172; e, por fim,
+  a parte da OpenAI foi substituída pela DEC-186: a IA é a Anthropic.)
 - Com o domínio do Toada, o envio passa para ele antes de ter usuário de verdade, porque a troca muda o remetente que a
   pessoa vê (`fase3/plano.md`, passo 6).
 - Mexer no DNS do duartecavalheiro.com ou na conta do Resend é recurso compartilhado (bloco do `saas-standards`): o
@@ -2246,6 +2339,7 @@ pouco), a Dani pergunta; nunca soma duas vezes na carga nem no gasto. Aplicada e
 20/11/2026. Encaixe da frente dos relógios, pelo acordo da Polar (seção 3) e pela LGPD (art. 11). Cada relógio tem o
 próprio consentimento, pedido **na hora de conectar**, que lista **todos os dados que entram**, diz para que servem, cita
 o fabricante como fonte e a **OpenAI como destino** (a Dani lê os dados para responder). Recusar não muda o resto do app.
+(A parte da OpenAI foi substituída pela DEC-186: o destino é a Anthropic.)
 Desconectar revoga e apaga os tokens na hora e deixa a pessoa escolher entre **manter ou apagar** os dados importados.
 Aplicada em `dados.md` (`consentimentos`, `conexao_relogio`), `voz.md`, `entrada.md`, `arvore.md` (V9, V9a, V9b) e
 `arquitetura.md`.
@@ -2298,7 +2392,7 @@ número combinado. Aplicada em `motor.md` (peça 16), `dados.md` e no protocolo.
 
 20/11/2026. Respostas do Jean às Q-170 e Q-173: ficam como **tarefas jurídicas** (`questoes-abertas.md`), sem mudar o
 desenho. Q-170: confirmar se o consentimento de conexão (DEC-086), que cita a OpenAI como destino, cumpre o acordo da
-Polar (lei da Finlândia). Q-173: a licença Embed do n8n para guardar os tokens. Entram também as tarefas de criar o
+Polar (lei da Finlândia; a parte da OpenAI foi substituída pela DEC-186: o destino é a Anthropic). Q-173: a licença Embed do n8n para guardar os tokens. Entram também as tarefas de criar o
 cliente na Polar AccessLink (antes da entrega 3) e de pedir a parceria da Zepp com o CNPJ (na entrega 6, DEC-084).
 
 ## DEC-079 — O encaixe dos relógios, um PR por documento
@@ -2470,7 +2564,8 @@ amostras de planos da área do administrador saem deles (nunca de pessoas reais)
   laudo, data da coleta e laboratório.
 - **Q-122:** do PDF, só as linhas de resultados vão à IA (texto lido sem IA de visão); da foto, só a tabela; pedir à
   OpenAI a retenção zero. O instrumento da transferência internacional é tarefa jurídica do Jean (DEC-036, Q-156).
-  (Depois: sem pedido de retenção zero, e a transferência pelo art. 33, VIII, DEC-172.)
+  (Depois: sem pedido de retenção zero, e a transferência pelo art. 33, VIII, DEC-172.
+  A parte da OpenAI foi substituída pela DEC-186: a IA é a Anthropic.)
 - **Q-123:** de 14 a 17, a área fica desenhada no esqueleto e fora da primeira entrega dessa faixa: só o responsável
   envia, com indicação ao pediatra ou hebiatra, sem hormônios.
 - **Q-124:** fora do Modo profissional, a Dani só usa textos fixos por marcador (o que mede, o que mexe nele, a faixa
@@ -2750,7 +2845,8 @@ escolha e o registro são do Jean (tarefa Q-009), e o desenho não depende dela.
 
 19/11/2026. Decisão do Jean. A faixa de custo de IA de `docs/pesquisa/tecnico.md` (seção 8) fica como está. O custo real
 vai ser medido na prática, pela área do administrador (`docs/fluxo/administrador.md`, "Custo de IA"), com os tokens
-que a OpenAI devolve em cada chamada. Sai das tarefas "conferir o preço no painel da OpenAI".
+que a OpenAI devolve em cada chamada. Sai das tarefas "conferir o preço no painel da OpenAI". 
+(A parte da OpenAI foi substituída pela DEC-186: os tokens são os que a Anthropic devolve.)
 
 ## DEC-036 — O Jean cuida da parte jurídica
 
@@ -2917,8 +3013,8 @@ social de mesmo nome que existia na época (`docs/pesquisa/nome-app.md`, anexo).
 
 ## DEC-016 — IA pela OpenAI, como na RXSync
 
-Substituída em parte pela DEC-165 (os modelos e o teste das 50 fotos) e completada pela DEC-167 (a transferência
-internacional).
+**Substituída pela DEC-186:** a IA do Toada é só o Claude, pela API da Anthropic. Antes, substituída em parte pela
+DEC-165 (os modelos e o teste das 50 fotos) e completada pela DEC-167 (a transferência internacional).
 
 19/11/2026. Responde a Q-055. A IA do Toada (conversa, foto do prato, resumo da semana e avisos) usa a **OpenAI**,
 como a RXSync. A escolha de modelo, a conta de custo e o teste com 50 fotos de comida brasileira entre dois modelos dela

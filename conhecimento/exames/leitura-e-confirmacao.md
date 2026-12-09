@@ -93,9 +93,11 @@ flowchart TD
   fica de fora (DEC-065, Q-122). É o caminho preferido: erra menos e não manda imagem para fora do Brasil.
 - **Foto**: só a **tabela de resultados**. A pessoa enquadra só a tabela, ou recorta no aparelho antes de enviar.
 - **PDF sem texto (escaneado)**: segue o caminho da foto (proposta; ver "Para o revisor").
-- Sem pedido de **retenção zero** à OpenAI (DEC-172): a API guarda o que recebe por até 30 dias, para identificar
-  abuso, e não usa para treino por padrão [confirmado na documentação da OpenAI em 06/12/2026]. A transferência vale só
-  pelo consentimento do art. 33, VIII (DEC-167, DEC-172); sem ele, nada vai à IA.
+- A IA é só o Claude, da Anthropic (DEC-186), sem pedido de **retenção zero**: a API apaga o que recebe em até 30
+  dias, a não ser o conteúdo sinalizado pela política de uso dela ou o que a lei pedir, e não usa para treino
+  [Central de Privacidade da Anthropic, lida em 09/12/2026]. O PDF vai à visão do Claude como documento, sem a Files
+  API (nada guardado lá). A transferência vale só pelo consentimento do art. 33, VIII (DEC-167, DEC-172); sem ele,
+  nada vai à IA.
 
 ### 3. O que a IA devolve
 
@@ -221,7 +223,7 @@ Nada na leitura, na confirmação nem na guarda. O Modo profissional só acresce
   [Manual MSD](https://www.merckmanuals.com/medical-calculators/SI_chem-es.htm) [confirmado].
 - [arXiv 2610.00795](https://arxiv.org/pdf/2610.00795) e
   [CCLM 2025](https://www.degruyterbrill.com/document/doi/10.1515/cclm-2025-0089/html) [secundário].
-- [OpenAI, seus dados](https://developers.openai.com/api/docs/guides/your-data).
+- A Central de Privacidade da Anthropic (lida em 09/12/2026) e a DEC-186.
 - DEC-065 (Q-121, Q-122, Q-127), DEC-029 (a foto do prato apagada), DEC-036 (tarefas jurídicas do Jean).
 
 ## Para o revisor

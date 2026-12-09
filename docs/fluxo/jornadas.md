@@ -577,7 +577,7 @@ sozinhas. Entrega 3 (DEC-084).
 | 1 | Hoje (H) | "Você" | 1 |
 | 2 | Você (V) | "Apps conectados" | 1 |
 | 3 | Apps conectados (V9) | Polar e Zepp, as duas desconectadas. "Conectar a Polar" (a ação principal) | 1 |
-| 4 | Conectar a Polar (V9a) | O consentimento (DEC-086): tudo o que entra (treinos, atividade do dia, sono, recuperação, FC do dia, SpO2, ECG, temperatura, peso medido, dados físicos), para quê, "fonte: Polar", a OpenAI como destino (fora do Brasil), e o que acontece ao desconectar. "Autorizo e conectar a Polar" | 1 |
+| 4 | Conectar a Polar (V9a) | O consentimento (DEC-086): tudo o que entra (treinos, atividade do dia, sono, recuperação, FC do dia, SpO2, ECG, temperatura, peso medido, dados físicos), para quê, "fonte: Polar", a Anthropic como destino (fora do Brasil, DEC-186), e o que acontece ao desconectar. "Autorizo e conectar a Polar" | 1 |
 | 5 | Site da Polar (fora do Toada) | Entra na conta Polar Flow e aceita | 2 (fora do Toada) |
 | 6 | Apps conectados (V9) | "Polar conectada. Os próximos treinos chegam sozinhos." | 0 |
 

@@ -282,7 +282,7 @@ Frase fixa sugerida: "O Toada dá sugestões gerais e estimativas. Não substitu
 1. ~~Responsáveis técnicos~~ → vai ter profissionais, sem o desenho depender deles (DEC-011).
 2. **Revisão jurídica** → tarefa jurídica do Jean (DEC-031, DEC-036, Q-006).
 3. **DPO** → tarefa jurídica do Jean (DEC-036, Q-013).
-4. ~~IA e servidor~~ → OpenAI (DEC-016), o n8n no Dokploy da VPS (DEC-003) e o banco no Postgres do mesmo Dokploy, em São Paulo (DEC-110). Cláusulas-padrão com a OpenAI: tarefa (DEC-031); depois, sem elas, pelo consentimento do art. 33, VIII (DEC-167, DEC-172). A VPS fica em São Paulo (Q-061, respondida em 01/12/2026).
+4. ~~IA e servidor~~ → OpenAI (DEC-016), o n8n no Dokploy da VPS (DEC-003) e o banco no Postgres do mesmo Dokploy, em São Paulo (DEC-110). Cláusulas-padrão com a OpenAI: tarefa (DEC-031); depois, sem elas, pelo consentimento do art. 33, VIII (DEC-167, DEC-172). Depois: a DEC-186 trocou pela Anthropic. A VPS fica em São Paulo (Q-061, respondida em 01/12/2026).
 5. ~~Idade~~ → 14 anos, com o modo adolescente (DEC-012). Aferição e vínculo: tarefas jurídicas do Jean (Q-064, Q-065).
 6. ~~Fotos de corpo~~ → só para 18 ou mais, por iniciativa da pessoa (DEC-029).
 7. ~~Gravidez, doença renal, insulina~~ → aceita, com funções limitadas (DEC-022).

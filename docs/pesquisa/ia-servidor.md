@@ -1,10 +1,13 @@
-# Toada: a IA de verdade no servidor (a Dani pela OpenAI)
+# Toada: a IA de verdade no servidor (a Dani pela OpenAI; depois, pelo Claude)
 
 O que é: a pesquisa técnica e de regras para ligar a Dani de verdade (os modelos da OpenAI, a retenção dos dados, os
 menores de idade, a segurança contra injeção de instruções, o n8n e o custo). Para quem: o Jean e as sessões que
 fazem o grupo 4 da entrega 1 (PRs 17 a 24, [plano](../fase3/plano.md)).
 
 Escrito em 06/12/2026.
+
+> **Depois:** a DEC-186 trocou pela Anthropic (09/12/2026). A IA do Toada passou a ser só o Claude, sem a OpenAI; o que esta
+> pesquisa recomenda sobre a OpenAI fica como história. O pedido ao Claude está na [seção 7](#7-o-pedido-ao-claude-dec-186-09122026).
 
 > **Como ler.** Cada seção separa os **Fatos** (com a fonte e a data de acesso) da **Recomendação (opinião)**. Nesta
 > sessão, as páginas oficiais da OpenAI (`developers.openai.com` e `openai.com/policies`), da ANPD, do Planalto, do
@@ -124,6 +127,8 @@ Escrito em 06/12/2026.
 
 ### Recomendação (opinião)
 
+> **Depois:** a DEC-186 trocou pela Anthropic (09/12/2026): o Claude Sonnet 5.5 na conversa e o Haiku 5.5 no simples ([seção 7](#7-o-pedido-ao-claude-dec-186-09122026)).
+
 | Uso | Modelo recomendado | Alternativo | Raciocínio |
 | --- | --- | --- | --- |
 | A conversa da Dani | `gpt-6-luna` | `gpt-5.6-luna` | `low`; `none` se a latência pedir |
@@ -200,6 +205,8 @@ Fonte principal: [seus dados na API](https://developers.openai.com/api/docs/guid
 
 ### Recomendação (opinião)
 
+> **Depois:** a DEC-186 trocou pela Anthropic (09/12/2026): a retenção passa a ser a da Anthropic (até 30 dias; [seção 7](#7-o-pedido-ao-claude-dec-186-09122026)).
+
 1. **Sempre `store: false`**, com ou sem ZDR, e nada guardado na OpenAI (sem Files, sem Conversations, sem vector
    stores, sem Batch). As linhas do exame e a foto do prato vão no próprio pedido e não ficam lá. **Sem Batch para
    dado de saúde:** o Batch exige subir um arquivo pela Files API, que fica guardado até ser apagado, e não entra no
@@ -273,6 +280,8 @@ Fonte principal: [seus dados na API](https://developers.openai.com/api/docs/guid
   ([anúncio da OpenAI](https://openai.com/index/upgrading-the-moderation-api-with-our-new-multimodal-moderation-model/), 06/12/2026)
 
 ### Recomendação (opinião)
+
+> **Depois:** a DEC-186 trocou pela Anthropic (09/12/2026): a regra dos menores passa a ser a da Anthropic (Q-249, Q-250; [seção 7](#7-o-pedido-ao-claude-dec-186-09122026)).
 
 1. **O consentimento do responsável (DEC-035) precisa citar a IA e a OpenAI** de forma explícita: a seção 3.3(c) do
    contrato pede o consentimento dos pais para o menor usar os serviços da OpenAI. O vínculo de 14 a 17 já cobre a
@@ -446,6 +455,8 @@ hash do id da pessoa que vai no `safety_identifier`.
 
 ### Recomendação (opinião)
 
+> **Depois:** a DEC-186 trocou pela Anthropic (09/12/2026): a credencial é a "Anthropic (Toada)", do tipo `anthropicApi` ([seção 7](#7-o-pedido-ao-claude-dec-186-09122026)).
+
 1. **Usar o HTTP Request direto**, com a credencial pronta da OpenAI do n8n (conferir se aparece na lista de
    credenciais do HTTP Request; se não, uma credencial de cabeçalho com a chave). Motivo: o controle total do corpo
    (`store: false`, `text.format` estrito, `safety_identifier`, `prompt_cache_key`, `moderation`,
@@ -504,6 +515,8 @@ Os preços são os da seção 1 (oficiais, 06/12/2026). Cenário pedido, 30 dias
 
 ### Recomendação (opinião)
 
+> **Depois:** a DEC-186 trocou pela Anthropic (09/12/2026): o custo passa a sair dos preços do Claude, na área do administrador (Custo de IA).
+
 - **Recomendado:** o `gpt-6-luna` na conversa, nas tarefas curtas e, se passar no teste, na foto: **cerca de US$ 0,22 a
   0,29 por pessoa por mês** (com o raciocínio). **Alternativo:** o `gpt-5.6-luna` (o que a RXSync já usa), cerca de
   US$ 0,46 a 0,61. Se a foto precisar do `gpt-6.1-terra`, cerca de US$ 0,61 a 0,68.
@@ -518,6 +531,61 @@ Os preços são os da seção 1 (oficiais, 06/12/2026). Cenário pedido, 30 dias
   no fluxo ([ia.md](../fluxo/ia.md) e a árvore), antes de qualquer workflow.
 
 ---
+
+## 7. O pedido ao Claude (DEC-186, 09/12/2026)
+
+Fonte: o guia oficial da API do Claude (skill `claude-api`), lido em 09/12/2026; os preços com a nota "conferir na página
+ao vivo"; a retenção, da Central de Privacidade da Anthropic, consultada em 09/12/2026.
+
+### Fatos
+
+- **Endpoint:** `POST https://api.anthropic.com/v1/messages`, com `anthropic-version: 2026-10-21`. A credencial do n8n
+  do tipo `anthropicApi` ("Anthropic (Toada)") manda a chave sozinha.
+- **Modelos:** `claude-sonnet-5-5` (a conversa e a foto do prato) e `claude-haiku-5-5` (o simples). Preço por milhão
+  de tokens, em dólar: Sonnet 5.5, entrada 2,00, saída 10,00, leitura do cache 0,10, escrita no cache (5 minutos) 2,50;
+  Haiku 5.5, entrada 0,10, saída 0,50, leitura 0,01, escrita 0,125. Os preços valem pela tabela `toada.precos_ia`
+  (`sql/030`), que o Jean confere em Custo de IA.
+- **Cache:** a parte fixa vai em `system`, com `cache_control: {"type": "ephemeral"}` (5 minutos), até 4 marcas. O
+  mínimo é de 512 tokens (abaixo disso não cacheia, sem erro). A ordem do prefixo é `tools`, depois `system`, depois
+  `messages`: qualquer byte que muda antes da marca invalida o resto, então data, hora, JSON sem ordem fixa e o id do
+  pedido nunca vão antes da marca. O contexto que muda vai numa mensagem `"role": "system"` no meio de `messages`.
+- **Uso:** `usage.input_tokens` (só o que não veio nem foi para o cache), `usage.cache_read_input_tokens`,
+  `usage.cache_creation_input_tokens` e `usage.output_tokens` (inclui o raciocínio). A `toada.anotar_uso_ia` recebe os
+  quatro, nessa ordem: entrada, leitura do cache, escrita no cache, saída (`sql/030`). A conferência do cache: a segunda
+  mensagem no prazo tem a leitura do cache maior ou igual à parte fixa.
+- **Raciocínio e tamanho:** os dois modelos vêm com o raciocínio adaptativo ligado; o esforço vai em
+  `output_config.effort` (para conversa, a recomendação do guia é `low`). O `max_tokens` conta o raciocínio, e
+  `stop_reason: "max_tokens"` quer dizer resposta cortada.
+- **Saída estruturada:** `output_config.format` com `type: "json_schema"` (com `additionalProperties: false` e
+  `required`); a resposta vem em `content[0].text`, como JSON.
+- **Recusa:** `stop_reason: "refusal"` chega com HTTP 200; o workflow confere o `stop_reason` antes de ler o conteúdo.
+- **Visão:** a foto vai no `content` da pessoa como `image` em base64 (`image/jpeg`), antes do texto; o PDF do exame,
+  como `document` em base64. Limite de 32 MB por pedido.
+- **Proibido no pedido:** o preenchimento da resposta pelo assistente e os parâmetros `temperature`, `top_p` e `top_k`
+  (dão erro 400 nesta versão).
+- **Erros:** 429 (limite), 529 (sobrecarga), 5xx, 401 (chave), 403 (permissão) e o 400 "credit balance is too low" (sem
+  crédito).
+- **Retenção:** entradas e saídas da API apagadas em até 30 dias; mais tempo só com acordo de retenção zero, para
+  aplicar a Política de Uso (conteúdo sinalizado: até 2 anos; notas de classificação: até 7 anos) ou por lei. Sem uso
+  para treino na API comercial.
+- **O que guarda até alguém apagar:** a Files API, os Message Batches, as threads, os Managed Agents (com os
+  `memory_stores`) e as Skills.
+- **Menores:** o artigo "Guidelines for organizations serving minors" (support.claude.com, 9307344) aceita a API em
+  produto com menores se a organização disser que é uma IA, usar o system prompt de segurança infantil que a Anthropic
+  fornecer, tiver medidas técnicas e aceitar auditoria periódica. Menor é abaixo de 18 anos, em qualquer país.
+
+### Recomendação (opinião): o desenho
+
+- O pedido segue a ordem fixa da seção 4: a parte fixa (regras, persona, limites) em `system`, com a marca de cache no
+  fim de cada parte que não muda, e o contexto da pessoa numa mensagem de sistema no meio, depois da marca.
+- Sonnet 5.5 na conversa, nas propostas e na foto; Haiku 5.5 no simples (o resumo, a classificação). Antes do Merge, a
+  comparação dos dois nas tarefas simples (DEC-186).
+- Esforço `low` na conversa; `max_tokens` com folga para o raciocínio; `stop_reason` conferido sempre: `refusal` vira a
+  resposta fixa de segurança, e `max_tokens`, uma nova tentativa curta ou a resposta fixa.
+- Nenhum `fallbacks`: o pedido nunca vai a outro modelo sem a conferência. Nenhum dos recursos que guardam dado (Files,
+  Batches, threads, Managed Agents, Skills): a `scripts/trava_ia.mjs` recusa todos, e qualquer menção à OpenAI.
+- Qualquer erro da lista acima vira a mensagem fixa "a Dani volta logo": o app segue sem a IA (metas, registros e
+  treino) e o aviso vai ao administrador pelo workflow 01 (DEC-187).
 
 ## Questões abertas para o Jean
 

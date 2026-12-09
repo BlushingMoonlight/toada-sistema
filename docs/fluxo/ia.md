@@ -10,15 +10,24 @@ de "Dani" no INPI (classes 9, 41 e 44) é tarefa jurídica do Jean.
 O Toada vai ter profissionais por trás, mas o desenho não depende deles (DEC-011): a IA faz tudo, **dentro** dos limites
 e das mensagens de segurança, que são regra e texto fixos conferidos pelo servidor (seção 7 e [motor.md](motor.md)).
 
-**Só com a IA fora do Brasil autorizada (DEC-167, DEC-172).** A Dani é uma IA da OpenAI, nos Estados Unidos. Nada vai
-a ela sem o consentimento próprio da transferência (passo 3b do [começo](entrada.md); de 14 a 17, o do adolescente e o
-do responsável, na confirmação do vínculo), que é a única base dessa transferência. Antes de cada chamada, o servidor
-confere de novo (`toada.exigir_ia`): conta ativa, a saúde e a IA fora do Brasil autorizadas; sem isso, nada sai.
-O que vai à OpenAI não fica guardado lá além do prazo dela (até 30 dias): só a Responses ou a Chat Completions, com
-`store: false`, e nunca Files, Conversations, vector stores, Assistants nem Batch (DEC-172). De 14 a 17, a Dani abre
-com as duas autorizações; a leitura da regra da OpenAI para menores é risco aceito pelo Jean (DEC-173). Sem ele, a conversa, a foto do prato, a leitura de exames e de bioimpedância e o ajuste da
-primeira semana ficam fechados, e o resto do app funciona. Os modelos estão na DEC-165; não há limite diário de
-mensagens nem de fotos no grupo convidado (DEC-170).
+**Só com a IA fora do Brasil autorizada (DEC-167, DEC-172).** A Dani é uma IA da Anthropic (o Claude), nos Estados
+Unidos (DEC-186): a IA do Toada é só o Claude, sem outro provedor. Nada vai a ela sem o consentimento próprio da
+transferência (passo 3b do [começo](entrada.md); de 14 a 17, o do adolescente e o do responsável, na confirmação do
+vínculo), que é a única base dessa transferência. Antes de cada chamada, o servidor confere de novo
+(`toada.exigir_ia`): conta ativa, a saúde e a IA fora do Brasil autorizadas; sem isso, nada sai.
+O que vai à Anthropic não fica guardado lá além do prazo dela (até 30 dias; mais só o conteúdo que ela sinalizar pela
+Política de Uso dela, ou por lei), e nada é usado para treino: só a Messages API, nunca Files, Message Batches, as
+threads, os Managed Agents nem as Skills, e sem os `fallbacks` (DEC-186). De 14 a 17, a Dani abre com as duas
+autorizações e as salvaguardas da Anthropic para quem atende menores (dizer que é uma IA, o system prompt de
+segurança infantil dela quando houver); a leitura é tarefa jurídica do Jean (DEC-173, DEC-186). Sem ele, a conversa,
+a foto do prato, a leitura de exames e de bioimpedância e o ajuste da primeira semana ficam fechados, e o resto do app
+funciona. Os modelos estão na DEC-186 (o Sonnet 5.5 na conversa, nas propostas e na foto; o Haiku 5.5 no que é
+simples); não há limite diário de mensagens nem de fotos no grupo convidado (DEC-170).
+
+**Quando a IA falha, a Dani não some calada (DEC-186).** Sem crédito, limite (429), sobrecarga (529), erro da
+Anthropic (5xx), chave recusada (401) ou recusa do modelo: a pessoa vê o texto fixo de que a Dani volta logo, o app
+segue sem a IA (como o Hoje sem IA, DEC-181: metas, registros e treino funcionam), e o aviso vai ao workflow 01 e à
+área do administrador. Nada de meia resposta, nada de outro provedor no lugar.
 
 **A Dani consulta a base (DEC-053).** O que ela explica sobre comida e treino vem dos **protocolos aprovados** da
 pasta `conhecimento/`, assinados por CRN e CREF (DEC-051). Ela não tem opinião própria fora deles: busca, explica,
@@ -60,37 +69,40 @@ inventa o número.
 
 ### Como o pedido à IA é montado: o fixo primeiro, a conversa em janela e a resposta com teto (DEC-178)
 
-O mesmo pedido, montado sempre na mesma ordem, faz a OpenAI reaproveitar o começo dele (o cache) sem mudar a resposta.
-A ordem é a de [ia-servidor.md](../pesquisa/ia-servidor.md), seção 6:
+O mesmo pedido, montado sempre na mesma ordem, faz a Anthropic reaproveitar o começo dele (o cache) sem mudar a
+resposta. A ordem é a de [ia-servidor.md](../pesquisa/ia-servidor.md), seção 4, e a seção 7 de lá traz o pedido ao
+Claude (DEC-186):
 
 ```mermaid
 flowchart LR
-  F["1 a 3: o fixo<br/>instruções (adulto ou 14 a 17),<br/>schema, regra do que vem de fora"] --> B["4: a Base<br/>(muda com o assunto)"]
-  B --> P["5: a pessoa<br/>(o que muda pouco antes<br/>do que muda no dia)"]
+  F["1 a 3: o fixo<br/>instruções (adulto ou 14 a 17),<br/>schema, regra do que vem de fora<br/>(marca do cache)"] --> B["4: a Base<br/>(muda com o assunto)"]
+  B --> P["5: a pessoa<br/>(o que muda pouco antes<br/>do que muda no dia)<br/>(marca do cache)"]
   P --> R["6: o resumo da conversa antiga<br/>e as últimas mensagens,<br/>como dado"]
   R --> D["7: o que veio de fora<br/>(foto, exame), como dado"]
   D --> M["8: a mensagem de agora"]
-  M --> IA["OpenAI"]
-  IA --> U["uso_ia: entrada, em cache,<br/>escrita no cache, saída, raciocínio"]
+  M --> IA["Anthropic<br/>(Claude)"]
+  IA --> U["uso_ia: entrada, leitura do cache,<br/>escrita no cache, saída"]
 ```
 
-- **O fixo primeiro e igual em toda chamada:** as partes 1 a 3 nunca mudam (nada de data, nome, hora ou dia nelas).
-  As instruções têm duas versões fixas (adulto e 14 a 17), cada uma com o seu número. A Base (parte 4) muda com o
-  assunto, porque traz os trechos dos protocolos que tocam nele e o estado do Modo profissional (DEC-053); o contexto
-  da pessoa (parte 5) muda pouco. As duas entram no cache quase sempre, mas não sempre.
-- **O cache da OpenAI é automático** a partir de 1.024 tokens iguais no começo. As partes 1 a 3 têm de passar desse
-  tamanho sozinhas, para o cache valer mesmo quando o assunto muda; se ficarem abaixo, as regras fixas da seção 6 e
-  7 vão inteiras para a parte 3, sem resumir. O pedido leva o `prompt_cache_key` (o mesmo hash da pessoa do
-  `safety_identifier`). O workflow chama a Responses API por um HTTP Request: o nó pronto da OpenAI no n8n não tem o
-  `prompt_cache_key`, e a documentação dele não garante o `usage` (ia-servidor.md, seção 5).
-- **A conferência:** cada chamada grava em `uso_ia` a entrada, a parte que veio do cache
-  (`usage.input_tokens_details.cached_tokens`), a escrita no cache (`cache_write_tokens`), a saída e o raciocínio
-  (`reasoning_tokens`). A segunda mensagem da mesma conversa, dentro do prazo do cache (30 minutos), tem de vir com o
-  cache de pelo menos o tamanho das partes 1 a 3; no mesmo assunto, até a 5. Se vier zero, algo que muda entrou no
-  fixo, e o PR do workflow 20 não entra assim.
+- **O fixo primeiro e igual em toda chamada:** as partes 1 a 3 nunca mudam (nada de data, nome, hora, dia nem
+  identificador do pedido nelas, e o JSON sempre na mesma ordem). As instruções têm duas versões fixas (adulto e 14 a
+  17), cada uma com o seu número. A Base (parte 4) muda com o assunto, porque traz os trechos dos protocolos que tocam
+  nele e o estado do Modo profissional (DEC-053); o contexto da pessoa (parte 5) muda pouco. As duas entram no cache
+  quase sempre, mas não sempre.
+- **O cache é pedido, não automático (DEC-186; ADR 0017, item 10):** o pedido vai por um HTTP Request à Messages API,
+  com o fixo no `system` e a marca `cache_control` (`ephemeral`, 5 minutos) no fim da parte 3; uma segunda marca fica
+  no fim da parte 5, para o mesmo assunto reaproveitar a Base e a pessoa. A ordem do prefixo é a da Anthropic
+  (ferramentas, depois o `system`, depois as mensagens): qualquer coisa que muda antes de uma marca desfaz o cache
+  dali em diante. O mínimo que entra no cache no Sonnet 5.5 e no Haiku 5.5 é de 512 tokens; as partes 1 a 3 passam
+  disso sozinhas (as regras fixas das seções 6 e 7 vão inteiras para a parte 3, sem resumir).
+- **A conferência:** cada chamada grava em `uso_ia` a entrada sem cache (`usage.input_tokens`), a leitura do cache
+  (`usage.cache_read_input_tokens`), a escrita no cache (`usage.cache_creation_input_tokens`) e a saída
+  (`usage.output_tokens`, que já conta o raciocínio). A segunda mensagem da mesma conversa, dentro do prazo do cache
+  (5 minutos), tem de vir com a leitura do cache de pelo menos o tamanho das partes 1 a 3; no mesmo assunto, até a 5.
+  Se vier zero, algo que muda entrou no fixo, e o PR do workflow 20 não entra assim.
 - **A conversa em janela, com resumo:** entram as últimas 12 mensagens como foram escritas. As mais antigas viram um
-  resumo curto (`resumo_conversa`), refeito pelo modelo das tarefas curtas (DEC-165) depois da resposta, a cada 6
-  mensagens que saem da janela, e nunca no meio de uma resposta.
+  resumo curto (`resumo_conversa`), refeito pelo modelo das tarefas simples (o Haiku 5.5, DEC-186) depois da resposta,
+  a cada 6 mensagens que saem da janela, e nunca no meio de uma resposta.
   - O resumo tem formato fixo (o que a pessoa pediu, o que ficou combinado, o que ficou aberto), conferido em código
     como a resposta, e entra na parte 6 dentro das marcas de dado, nunca como instrução (o texto veio da pessoa).
   - **Nenhum fato de saúde no resumo.** Ele vai para o campo certo ou para a `memoria` (seção 5), com a confirmação
@@ -98,15 +110,16 @@ flowchart LR
   - De 14 a 17, o resumo segue a versão de instruções dessa faixa: nada de peso, corpo nem aparência.
   - Quando a pessoa apaga um item ou tudo em "O que a Dani sabe" (V7), ou pede para esquecer algo, o resumo é refeito
     sem aquilo, na hora. Ele sai com as mensagens na exclusão da conta (workflow 14) e vai junto em "Baixar meus dados".
-- **A resposta com teto:** o pedido leva o `max_output_tokens`, que conta o raciocínio, com folga para ele; o schema não
-  aceita limite de tamanho, então o nó de código confere o tamanho do texto da `resposta` (ia-servidor.md, seção 4). O
-  teto fica acima do tamanho que a seção 4 daqui já pede ("até 3 frases; mais só quando a pessoa pergunta"), para
-  cortar só a resposta que dispara, nunca a normal. Se a OpenAI cortar (`incomplete`), a pessoa não recebe meia frase:
-  o workflow repete o mesmo pedido uma vez, com o teto maior e menos raciocínio, e, se falhar, mostra o texto fixo de
-  erro.
+- **A resposta com teto:** o pedido leva o `max_tokens`, que conta o raciocínio, com folga para ele, e o esforço
+  baixo (`output_config.effort`) na conversa; o schema da saída estruturada não aceita limite de tamanho, então o nó de
+  código confere o tamanho do texto da `resposta` (ia-servidor.md, seção 4). O teto fica acima do tamanho que a seção
+  4 daqui já pede ("até 3 frases; mais só quando a pessoa pergunta"), para cortar só a resposta que dispara, nunca a
+  normal. Se a resposta vier cortada (`stop_reason` "max_tokens"), a pessoa não recebe meia frase: o workflow repete o
+  mesmo pedido uma vez, com o teto maior e menos esforço, e, se falhar, mostra o texto fixo de que a Dani volta logo.
+  Se vier a recusa do modelo (`stop_reason` "refusal"), vale a resposta fixa de segurança, sem tentar outro modelo.
 - **Os números da janela, do resumo e do teto** se calibram antes do PR do workflow 20, com cenários de conversa da
-  Dani rodados pelo 78 (os mesmos que a DEC-165 usa para comparar modelos), comparando as respostas com e sem o
-  corte. O que mudar o jeito de a Dani responder volta (ADR 0017).
+  Dani rodados pelo 78 (os mesmos que comparam o Sonnet 5.5 e o Haiku 5.5 antes de ligar, DEC-186), comparando as
+  respostas com e sem o corte. O que mudar o jeito de a Dani responder volta (ADR 0017).
 
 ### A base: como ela responde (DEC-053)
 
@@ -524,3 +537,9 @@ Respondidas (a última, a Q-223, como o alerta de segurança sai, virou a DEC-17
 11. ~~Exames~~ → só textos fixos por marcador fora do Modo profissional; crítico leva ao médico na hora (DEC-065).
 12. ~~Dados do relógio~~ → entra tudo; a Dani associa e explica, nunca diagnostica; padrões de risco por regra fixa
     com mensagem fixa (DEC-082).
+13. **Q-249** A regra de menores da Anthropic e a transferência aos Estados Unidos (DEC-186). **Sugestão:** a leitura
+    vale com as salvaguardas que o Toada já tem (a Dani diz que é uma IA, as duas autorizações e as travas de 14 a
+    17); tarefa jurídica do Jean, antes do PR 20.
+14. **Q-250** O system prompt de segurança infantil da Anthropic. **Sugestão:** o Jean confere no artigo da Anthropic
+    onde ele está (ou pede pelo suporte), e ele entra na parte 1 das instruções de 14 a 17 antes de a Dani abrir
+    nessa faixa.

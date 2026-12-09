@@ -242,9 +242,9 @@ seção Comida); V5 "Treino: local, equipamentos, dias" → "Como você treina";
 | 1 | "O Toada acompanha seu treino, sua comida e sua água, com a Dani do lado. Leva uns 2 minutos." | "Começar" | "Já tenho conta" |
 | 2 | "Quando você nasceu?" | "Continuar" | — |
 | 2 (menos de 14) | "O Toada é para quem tem 14 anos ou mais. Nada do que você escreveu foi guardado." | — | "Corrigir a data" |
-| 3 | "Para calcular suas metas e conversar com você, o Toada usa dados de saúde: corpo, comida e treino. Eles ficam no servidor do Toada e vão à OpenAI (fora do Brasil) para a Dani responder. Você vê, corrige e apaga tudo quando quiser." Caixa: "Concordo com o uso dos meus dados de saúde para isso" | "Continuar" | "Ler o texto completo" |
+| 3 | "Para calcular suas metas e conversar com você, o Toada usa dados de saúde: corpo, comida e treino. Eles ficam no servidor do Toada e vão à Anthropic (fora do Brasil) para a Dani responder. Você vê, corrige e apaga tudo quando quiser." Caixa: "Concordo com o uso dos meus dados de saúde para isso" | "Continuar" | "Ler o texto completo" |
 | 3 (14 a 17) | Igual, mais: "Como você tem menos de 18, vamos avisar um responsável." | "Continuar" | — |
-| 3b (DEC-167, DEC-179) | "A IA fora do Brasil." "A Dani é uma IA da OpenAI, que fica nos Estados Unidos. Vão para lá as mensagens que você manda à Dani e os dados de saúde que ela usa para responder. Nunca a foto do corpo, o seu nome, o e-mail nem a data de nascimento. Sem esta autorização, ficam fechadas a conversa com a Dani, a foto do prato e a leitura de exames e de bioimpedância. Metas, treino e registros funcionam igual. Dá para autorizar ou retirar depois, em Você › Privacidade e dados." Caixa: "Autorizo mandar esses dados à OpenAI, fora do Brasil, para a Dani responder" | "Continuar" | "Agora não" |
+| 3b (DEC-167, DEC-179, DEC-186) | "A IA fora do Brasil." "A Dani é uma IA da Anthropic, que fica nos Estados Unidos. Vão para lá as mensagens que você manda à Dani e os dados de saúde que ela usa para responder. Nunca a foto do corpo, o seu nome, o e-mail nem a data de nascimento. Sem esta autorização, ficam fechadas a conversa com a Dani, a foto do prato e a leitura de exames e de bioimpedância. Metas, treino e registros funcionam igual. Dá para autorizar ou retirar depois, em Você › Privacidade e dados." Caixa: "Autorizo mandar esses dados à Anthropic, fora do Brasil, para a Dani responder" | "Continuar" | "Agora não" |
 | 3b (14 a 17) | Igual, mais: "Seu responsável também autoriza. Como você tem menos de 18, a Dani só abre com a sua autorização e a do seu responsável, quando ele confirmar o vínculo." | "Continuar" | "Agora não" |
 | 4 | "Qual nome a Dani usa com você?" | "Continuar" | — |
 | 5 | "O que você quer agora?" "Ser mais saudável", "Perder gordura" (só 18 ou mais), "Ganhar massa", "Correr ou pedalar melhor", "Manter como estou" | (escolher avança) | — |
@@ -289,9 +289,9 @@ não tem e já apresenta a Dani.
 
 | Antes de | Texto | Botão | Saídas |
 | --- | --- | --- | --- |
-| A primeira foto (DEC-072) | "A foto vai para a OpenAI (fora do Brasil) só para estimar a refeição, e é apagada depois." O texto fica logo acima do botão, e o botão é a autorização: 1 toque | "Autorizo e tirar a foto" | "Agora não" (registrar de outro jeito) |
+| A primeira foto (DEC-072) | "A foto vai para a Anthropic (fora do Brasil) só para estimar a refeição, e é apagada depois." O texto fica logo acima do botão, e o botão é a autorização: 1 toque | "Autorizo e tirar a foto" | "Agora não" (registrar de outro jeito) |
 | Ligar os avisos | "Posso te lembrar do treino amanhã às 18h?" | "Sim, pode" | "Agora não" |
-| Conectar um relógio (DEC-086) | O consentimento de 6.10, que lista todos os dados, a fonte e a OpenAI como destino | "Autorizo e conectar a Polar" | "Agora não" |
+| Conectar um relógio (DEC-086) | O consentimento de 6.10, que lista todos os dados, a fonte e a Anthropic como destino | "Autorizo e conectar a Polar" | "Agora não" |
 | Instalar | "Para o Toada abrir como app e poder te avisar: toque em Compartilhar e depois em Adicionar à Tela de Início." | "Entendi" | "Agora não" |
 | Perguntas aos poucos | O motivo e a pergunta: "Para acertar a água dos dias de calor, em que cidade você mora?" | "Responder" | "Agora não", "Prefiro não dizer" |
 
@@ -328,6 +328,7 @@ Molde: **o que houve + o que fazer**, em uma ou duas frases. Sem culpa ("você d
 | E-mail sem formato | "Confira o e-mail: falta o @ ou o ponto." | — |
 | Código errado | "Esse código não bate. Confira o último e-mail do Toada." | "Reenviar código" |
 | Código vencido | "Esse código venceu (vale 10 minutos)." | "Mandar outro código" |
+| A Dani fora do ar: sem crédito, a Anthropic fora, o limite dela ou a recusa do modelo (DEC-186). Não é erro da pessoa, sem vermelho; o resto do app segue, como o Hoje sem IA. Rascunho, espera a aprovação do Jean (DEC-187, J8) | "A Dani está fora agora e volta logo. Metas, registros e treino continuam funcionando." | — (a mensagem não se perde: a pessoa manda de novo depois) |
 | Muitas tentativas | "Muitas tentativas. Espere 15 minutos para tentar de novo." | — |
 | Muitos códigos pedidos (DEC-126) | "Já mandamos muitos códigos para esse e-mail. Espere uma hora e peça outro." | — |
 | Muitos pedidos da mesma rede, 10 minutos (DEC-129) | "Muitos pedidos de código saíram desta rede agora. Espere alguns minutos e tente de novo." | — |
@@ -490,7 +491,7 @@ como na primeira foto (DEC-072). Rascunho; o texto final é tarefa jurídica do 
 > recuperação.
 >
 > **Para onde vão:** ficam guardados no Toada, sempre com a fonte "Polar". Para analisar e responder, a Dani manda
-> esses dados à **OpenAI** (fora do Brasil). O percurso e o traçado do ECG não vão. A OpenAI não usa os dados para
+> esses dados à **Anthropic** (fora do Brasil). O percurso e o traçado do ECG não vão. A Anthropic não usa os dados para
 > treinar os modelos dela.
 >
 > **Nada vai do Toada para a Polar.**
@@ -500,8 +501,8 @@ como na primeira foto (DEC-072). Rascunho; o texto final é tarefa jurídica do 
 >
 > **Botão:** "Autorizo e conectar a Polar" · **Saída:** "Agora não"
 
-- **A frase "A OpenAI não usa os dados para treinar os modelos dela"** vem do `tecnico.md` (seção 10), "não
-  reconferido". Conferir antes de publicar, junto com a Q-170.
+- **A frase "A Anthropic não usa os dados para treinar os modelos dela"** vem da Central de Privacidade da Anthropic,
+  lida em 09/12/2026 (DEC-186). Conferir de novo antes de publicar, junto com a Q-170.
 - **Zepp:** o mesmo texto, com "Zepp" no lugar de "Polar". Na lista entram a "bateria do corpo" e o estresse, e o peso
   sai.
 - **De 14 a 17 (DEC-083):** o mesmo texto, sem pedir o responsável. A lista não fala de calorias nem de peso, porque o
@@ -537,14 +538,14 @@ responsável em", de 14 a 17). A tela "Retirar a permissão" diz o que deixa de 
 
 | Permissão | Na linha | Ao retirar |
 | --- | --- | --- |
-| Dados de saúde (essencial) | "Corpo, comida e treino para as metas e para a Dani (OpenAI, fora do Brasil)" | "Sem esta permissão, o Toada para de usar o seu corpo, a comida e o treino: sem metas e sem a Dani. O que está guardado continua até você apagar ou excluir a conta, e dá para dar a permissão de novo aqui." Retirada, a linha ganha "Dar de novo" (de 14 a 17, só quando foi o próprio adolescente que retirou) |
+| Dados de saúde (essencial) | "Corpo, comida e treino para as metas e para a Dani (Anthropic, fora do Brasil)" | "Sem esta permissão, o Toada para de usar o seu corpo, a comida e o treino: sem metas e sem a Dani. O que está guardado continua até você apagar ou excluir a conta, e dá para dar a permissão de novo aqui." Retirada, a linha ganha "Dar de novo" (de 14 a 17, só quando foi o próprio adolescente que retirou) |
 | Fotos das refeições à IA | "A foto é apagada depois da estimativa" | "Sem esta permissão, as fotos das refeições deixam de ir à IA. Você continua registrando pela busca, pelo código de barras e escrevendo." |
 | Avisos | "No aparelho" | "Sem esta permissão, o Toada deixa de mandar avisos ao aparelho. O que estava no Hoje continua lá." |
 | Exames | "Só as linhas dos resultados vão à IA" | "Sem esta permissão, os exames novos deixam de ir à IA. Você continua anotando os valores à mão." |
 | Relatório de bioimpedância à IA | "A foto do relatório é apagada depois de lida" | "Sem esta permissão, a foto do relatório deixa de ir à IA. Você continua escrevendo os valores." |
 | Integração com outros apps | "Só o que você conectou" | "Sem esta permissão, o Toada para de receber dados de outros apps. O que já chegou continua no Toada." |
 | Polar, Zepp | "Desconecte em Apps conectados" | Sem "Retirar": sai pelo "Desconectar" de V9b (DEC-086) |
-| A IA fora do Brasil (DEC-167, DEC-179) | "As mensagens à Dani e os dados que ela usa vão à OpenAI, nos Estados Unidos"; nunca dada, "Ainda não autorizada · sem ela, a Dani fica fechada"; de 14 a 17, uma segunda linha com a do responsável ("Do responsável: autorizada em" a data, ou "ainda não autorizada", e "a Dani só abre com as duas") | "Sem esta permissão, nada vai à OpenAI: a conversa com a Dani, a foto do prato e a leitura de exames e de bioimpedância ficam fechadas. Metas, treino e registros continuam, e dá para autorizar de novo aqui." Não dada (nunca ou retirada), a linha ganha "Autorizar", que abre o texto do passo 3b (+1 toque) |
+| A IA fora do Brasil (DEC-167, DEC-179, DEC-186) | "As mensagens à Dani e os dados que ela usa vão à Anthropic, nos Estados Unidos"; nunca dada, "Ainda não autorizada · sem ela, a Dani fica fechada"; de 14 a 17, uma segunda linha com a do responsável ("Do responsável: autorizada em" a data, ou "ainda não autorizada", e "a Dani só abre com as duas") | "Sem esta permissão, nada vai à Anthropic: a conversa com a Dani, a foto do prato e a leitura de exames e de bioimpedância ficam fechadas. Metas, treino e registros continuam, e dá para autorizar de novo aqui." Não dada (nunca ou retirada), a linha ganha "Autorizar", que abre o texto do passo 3b (+1 toque) |
 
 ## 7. As mensagens fixas de segurança
 

@@ -27,7 +27,7 @@ flowchart LR
         RC["Action: Rodar os cenários<br/>(PR que muda conhecimento/)"]
     end
 
-    IA["OpenAI<br/>(texto e visão, DEC-016)"]
+    IA["Anthropic: o Claude<br/>(texto e visão, DEC-186)"]
     SITE["Site de apresentação<br/>(o pedido de acesso, DEC-150)"]
     ADM["Área do administrador<br/>(só o Jean)"]
     OFF["Open Food Facts"]
@@ -168,13 +168,13 @@ Nome `NN - Área - Nome`, arquivo com o mesmo nome (ver o `CLAUDE.md`).
 | 14 | `14 - Conta - Excluir` | Webhook | Bloqueia a conta, agenda a exclusão, manda o e-mail com o "Desfazer" (um código de uso único, guardado só como SHA-256) e encerra as sessões; se o e-mail não sai, desfaz o pedido e a conta continua (se nem o desfazer dá certo, a falha vai ao administrador). O "Desfazer" do e-mail devolve a conta ao estado de antes, dentro dos 7 dias (DEC-135) |
 | 15 | `15 - Conta - Responsável` | Webhook | De 14 a 17 anos (DEC-012, DEC-035): manda o convite ao responsável, confirma o vínculo e a conferência da idade, guarda os consentimentos e as configurações que ele controla, e abre a conta do adolescente; avisa os dois aos 18 anos |
 | 16 | `16 - Conta - Pedir acesso` | Webhook (`/acesso/pedir`, `/acesso/confirmar`), chamado pelo site | O pedido de acesso (DEC-150, [acesso.md](acesso.md)): grava o pedido com o e-mail, manda o e-mail de confirmação (ou o que cabe a cada caso, sempre com a mesma resposta na tela), confirma o pedido pelo código do link; os limites da DEC-129; não guarda execução |
-| 20 | `20 - Personal - Conversa` | Webhook | Monta o contexto ([ia.md](ia.md)), com a "Base" do 24 (os trechos do assunto e o estado do Modo profissional, DEC-053), na ordem que o cache aproveita (o fixo primeiro, a conversa em janela com resumo e a resposta com teto, DEC-178), chama a IA por um HTTP Request à Responses API, passa a resposta pela segurança, grava a mensagem, a memória e a proposta |
+| 20 | `20 - Personal - Conversa` | Webhook | Monta o contexto ([ia.md](ia.md)), com a "Base" do 24 (os trechos do assunto e o estado do Modo profissional, DEC-053), na ordem que o cache aproveita (o fixo primeiro, a conversa em janela com resumo e a resposta com teto, DEC-178), chama a IA por um HTTP Request à Messages API da Anthropic, com o `cache_control` (DEC-186), passa a resposta pela segurança, grava a mensagem, a memória e a proposta |
 | 21 | `21 - Personal - Segurança` | Chamado pelo 20, 22, 30, 34, 41, 47, 61 e 65 | A conferência de segurança de [motor.md](motor.md): limites, alertas, palavras de risco. Roda **depois** do protocolo. **Muda:** energia disponível baixa (DEC-055), suplemento acima do teto (DEC-056), valor crítico de exame (DEC-065), IMC por idade de 14 a 17 (DEC-066) e exame fora da faixa não crítico (DEC-065). Saiu no PR 19a (`sql/024`, DEC-180): as palavras de risco, o sinal da Dani, o alerta, os textos fixos da faixa e os limites da proposta de meta; o aviso ao responsável fica com a Q-225 |
 | 22 | `22 - Personal - Aplicar proposta` | Webhook | Aplica ou recusa uma proposta; grava `historico_metas` com o `protocolo_usado` |
 | 23 | `23 - Personal - Hoje` | Webhook | Devolve o Início: plano do dia, metas, consumo, a mensagem do dia, o que espera a pessoa. De 14 a 17, sem calorias (DEC-063); na gestação fora do Modo profissional, sem meta de calorias (DEC-054). Saiu no PR 19c (`sql/025`, DEC-181), sem IA e sem esperar por ela: o estado, o que espera a pessoa (os alertas de segurança com o texto fixo da faixa, depois a conta pausada ou aguardando o responsável), as metas do 34 sem os limites e sem as chaves de gasto e de calorias de 14 a 17, na gestação e com transtorno alimentar, e se a Dani está aberta (`pode_ir_a_ia`); a proposta (PR 19b), a mensagem do dia (Q-226), a pergunta do dia (Q-227), o treino (entrega 2), o consumo e a água (PRs 21 e 22) vêm vazios até lá |
 | 24 | `24 - Personal - Base` | Chamado pelo 20, 22 e 50 (o 23, quando a mensagem do dia entrar, Q-226) | Busca nos `trechos_protocolo` dos protocolos aprovados (busca de texto do Postgres; pgvector opcional), pela faixa da pessoa e pelo Modo profissional, e devolve os trechos com o id e a versão do protocolo (DEC-053). Saiu no PR 19a (`sql/024`, DEC-180), com a busca de texto, sem pgvector |
 | 30 | `30 - Comida - Registrar` | Webhook | Grava uma refeição (busca, repetir, texto) e recalcula o dia. Saiu no PR 21a (`sql/026` e `sql/027`, DEC-182): a Comida do dia (C), a busca na base (TACO com as medidas do IBGE; os frequentes primeiro), os recentes para repetir, registrar, ver, mudar e apagar (com desfazer), e as preferências de V4 (restrições, escolhas, o que não gosta e o recipiente da água); o texto livre fica para a Dani (20), a foto para o 31 e o código para o 32. Sem consentimento de saúde, ou à espera do responsável, nada se lê nem se grava; de 14 a 17, na gestação e com transtorno alimentar, nenhuma caloria, carboidrato nem gordura sai; não guarda execução |
-| 31 | `31 - Comida - Foto` | Webhook | Manda a foto à IA de visão, converte os itens pela base, devolve o que foi entendido. Ainda não existe: entra quando a credencial da IA entrar; até lá, `foto_ligada()` é falsa e C2 abre na busca (DEC-182, Q-230) |
+| 31 | `31 - Comida - Foto` | Webhook | Manda a foto à visão do Claude (o Sonnet 5.5, DEC-186), converte os itens pela base, devolve o que foi entendido. Ainda não existe: entra quando a credencial "Anthropic (Toada)" entrar; até lá, `foto_ligada()` é falsa e C2 abre na busca (DEC-182, Q-230) |
 | 32 | `32 - Comida - Código de barras` | Webhook | Procura o produto na base própria e, quando precisa, no Open Food Facts (só o código sai do Toada). Saiu no PR 21b (`sql/028`, DEC-184): o código conferido pelo dígito verificador, o produto do Open Food Facts válido por 90 dias, o código sem produto por 7, no máximo 60 perguntas por minuto, a porção sugerida (a última da pessoa ou a do rótulo) e o crédito da ODbL; o registro é o do 30 (origem `codigo`). Sem consentimento de saúde, ou à espera do responsável, nada; de 14 a 17, na gestação e com transtorno alimentar, só a proteína; não guarda execução. A busca por nome nunca vai ao Open Food Facts (Q-236) |
 | 33 | `33 - Comida - Água` | Webhook | Grava um registro de água. Saiu no PR 21a (`sql/026`, DEC-182): a água do dia com a meta (sem meta com doença renal, DEC-056), "+ água" com o recipiente da pessoa, mudar e apagar; não guarda execução |
 | 34 | `34 - Comida - Metas` | Chamado e webhook | Calcula gasto e metas do dia; recebe mudança de meta. **Muda:** pelos protocolos aprovados (as fórmulas de [motor.md](motor.md) sem protocolo), grava o `protocolo_usado`; gestação e lactação sem meta de calorias fora do Modo profissional (DEC-054); doença renal sem meta de proteína (DEC-056); devolve "Por que este número" (a conta, os dados, o protocolo e a última mudança, DEC-063). Saiu no PR 17 (`sql/021`, DEC-174): a conta do Começo, "Mudar meta" dentro dos limites fixos e o `historico_metas`; não guarda execução |
@@ -202,7 +202,7 @@ Nome `NN - Área - Nome`, arquivo com o mesmo nome (ver o `CLAUDE.md`).
 | 66 | `66 - Evolução - Retorno do mês` | Todo mês e webhook | O retorno do mês (começo e fim do mês, o que foi difícil, o que muda), a proposta do mês e o relatório para o profissional, que a pessoa escolhe e baixa (DEC-063) |
 | 75 | `75 - Admin - Entrada` | Webhook | Senha, código no e-mail, lembrança do aparelho, sessão e bloqueio do administrador, o primeiro acesso e "Esqueci a senha" ([administrador.md](administrador.md), DEC-146, DEC-147) |
 | 76 | `76 - Admin - Telas e ações` | Webhook | Lê as telas do administrador e faz as ações, com o nível de confirmação e o registro; nunca devolve conteúdo de saúde. **Muda:** a chave Modo profissional, de nível 3, com a conta dos itens com e sem protocolo aprovado (DEC-052); os pedidos de acesso (a contagem no Hoje, a lista AQ, "Aceitar" e "Recusar" com o e-mail, DEC-150). Saiu no PR 14 (os pedidos) e no PR 15 (o resto, DEC-157): `POST /admin/tela` (hoje, pedidos, pessoas, pessoa, custo, custo_pessoas, falhas, falha, seguranca, textos, texto, sistema) e `POST /admin/acao` (aceitar e recusar o pedido, pausar, reativar, mandar os dados, excluir a pedido, resolver e reabrir a falha, o preço e o dólar, o texto novo e publicar, esquecer o aparelho, as chaves), com a sessão conferida pela `admin_porteiro` na mesma chamada ao banco; os Protocolos são do 78 |
-| 77 | `77 - Admin - Custo de IA` | Todo dia, às 4h10 (DEC-157) | Soma os tokens de cada chamada à IA (`uso_ia`, gravada pelo 20, 31, 48, 50, 61, 64, 65 e 66) vezes o preço do modelo (`precos_ia`) |
+| 77 | `77 - Admin - Custo de IA` | Todo dia, às 4h10 (DEC-157) | Soma o custo de cada chamada à IA (`uso_ia`, gravada pelo 20, 31, 48, 50, 61, 64, 65 e 66): a entrada, a leitura e a escrita no cache e a saída, cada uma vezes o preço do modelo (`precos_ia`, `sql/030`, DEC-186) |
 | 78 | `78 - Admin - Protocolos` | Webhook: `/amostras` (chamado pela Action "Publicar no banco e no n8n" no Merge) e `/admin/protocolos` (as telas do administrador) | Grava as amostras dos cenários de `cenarios.md` que a Action calcula com o motor do app (`amostras_plano`, os últimos 30 Merges), nunca de pessoas; mostra o estado, as versões, quem aprovou, o histórico e as Amostras de cada protocolo (DEC-067, DEC-158). Antes do PR do workflow 20, também os cenários de conversa da Dani, com e sem o corte da janela e do teto (DEC-178) |
 
 ## Tabelas (rascunho)
@@ -294,10 +294,16 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
 
 - O n8n e o banco na VPS da Hostinger (DEC-003, DEC-110). A VPS é a mesma do RXSync, em São Paulo (Q-061, respondida
   em 01/12/2026): os dados de saúde ficam no Brasil. As cópias de segurança: o backup da VPS inteira, com a
-  restauração testada antes do primeiro usuário (DEC-110). A IA é a OpenAI, fora do Brasil (DEC-016): é transferência
-  internacional, que vale só pelo consentimento do art. 33, VIII (o passo 3b do [começo](entrada.md), DEC-167, DEC-172).
-  Nada vai à OpenAI sem ele: o workflow passa antes pela `toada.exigir_ia` (`sql/019`), e o `conferir_n8n.mjs` recusa
-  o nó da OpenAI sem esse portão.
+  restauração testada antes do primeiro usuário (DEC-110). A IA é só o Claude, da Anthropic, fora do Brasil
+  (DEC-186): é transferência internacional, que vale só pelo consentimento do art. 33, VIII (o passo 3b do
+  [começo](entrada.md), DEC-167, DEC-172). Nada vai à Anthropic sem ele: o workflow passa antes pela
+  `toada.exigir_ia` (`sql/019`), e o `conferir_n8n.mjs` recusa o nó da Anthropic sem esse portão, qualquer sinal de
+  outro provedor e os recursos que a Anthropic guarda até alguém apagar (`scripts/trava_ia.mjs`). A credencial é a
+  "Anthropic (Toada)" (`anthropicApi`, só para `api.anthropic.com`), e o pedido é um HTTP Request à Messages API, com o
+  `cache_control` no `system` (DEC-186; o desenho em [ia-servidor.md](../pesquisa/ia-servidor.md), seção 7).
+- **Quando a IA falha** (sem crédito, 429, 529, 5xx, 401 ou a recusa do modelo): a pessoa vê o texto fixo de que a
+  Dani volta logo, o app segue sem a IA (como o Hoje sem IA, DEC-181), e a falha vai ao 01 e à área do administrador
+  (DEC-186). Nada de outro provedor no lugar.
 - **Sem pagamento:** o Toada é gratuito e só por convite (DEC-150); não há cartão, CPF nem cobrança. O pedido de acesso
   guarda só o e-mail, pelos prazos de [acesso.md](acesso.md).
 - **Administrador:** a área nunca devolve conteúdo de saúde; os alertas de segurança só em número
@@ -309,12 +315,13 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
 - Criptografia no caminho (HTTPS) e no disco. As execuções do n8n não guardam o conteúdo das chamadas com sucesso.
 - Registro de acesso aos dados sensíveis.
 - **Exames e bioimpedância (DEC-065, DEC-066):** o arquivo do laudo e a foto do relatório são apagados logo depois da
-  confirmação; do PDF, só as linhas de resultado vão à IA; da foto, só a tabela. A OpenAI guarda o que recebe por até 30 dias (DEC-172). A
+  confirmação; do PDF, só as linhas de resultado vão à IA; da foto, só a tabela. A Anthropic apaga o que recebe em até 30 dias, a não ser o conteúdo sinalizado pela
+  política de uso dela ou o que a lei pedir (DEC-186). A
   transferência internacional vale pelo consentimento do art. 33, VIII, numa tela própria (DEC-167, DEC-172).
 - **Foto do corpo** nunca vai à IA (DEC-066).
 - **Relógios (DEC-082, DEC-085, DEC-086):** os tokens ficam cifrados numa tabela separada, nunca em log, tela ou IA;
   o webhook da Polar só vale com a assinatura certa; a rota e o traçado do ECG nunca vão à IA; todo dado guarda a
-  `fonte`, e todo dado da Polar aparece com "Polar" (acordo da API, 3.1.5). A pessoa autoriza a ida à OpenAI no
+  `fonte`, e todo dado da Polar aparece com "Polar" (acordo da API, 3.1.5). A pessoa autoriza a ida à Anthropic no
   consentimento da conexão (Q-170, tarefa jurídica). Desconectar ou excluir a conta revoga a autorização no fabricante
   e apaga o token na hora (acordo da Polar, 3.3).
 - **Base técnica:** os arquivos de `conhecimento/` não têm dado de pessoa; as amostras saem só dos cenários (DEC-067).
@@ -339,7 +346,9 @@ Todas respondidas:
 
 1. ~~Onde hospedar~~ → o n8n no Dokploy da VPS da Hostinger (DEC-003) e o banco no Postgres do mesmo projeto (DEC-110). A VPS
    fica em São Paulo, a mesma do RXSync (Q-061, respondida em 01/12/2026).
-2. ~~Qual IA~~ → a OpenAI (DEC-016); o modelo das fotos sai do teste das 50 fotos ([tecnico.md](../pesquisa/tecnico.md)).
+2. ~~Qual IA~~ → só o Claude, da Anthropic (DEC-186, que substituiu a DEC-016): o Sonnet 5.5 na conversa, nas
+   propostas e na foto; o Haiku 5.5 no simples; a foto pela visão do Claude, depois do teste das 50 fotos
+   ([tecnico.md](../pesquisa/tecnico.md)).
 3. **Domínio** → antes do lançamento, tarefa do Jean (Q-183, DEC-103).
 4. ~~Onde servir o app~~ → GitHub Pages (DEC-015).
 5. ~~Faixas dos workflows~~ → valem, com a 70–79 (DEC-030).
