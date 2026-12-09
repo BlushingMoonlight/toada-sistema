@@ -213,7 +213,7 @@
         440
       ],
       "parameters": {
-        "jsCode": "// Sem campos: Medidas do corpo (E6).\nconst w = $('Receber o ver').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\nreturn [{ json: { ok: true, token } }];\n"
+        "jsCode": "// Sem campos: Medidas do corpo (E6).\nconst w = $('Receber o ver').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nreturn [{ json: { ok: true, token } }];\n"
       }
     },
     {

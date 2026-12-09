@@ -16,10 +16,15 @@ desenho novo. Aplica a funcionalidade 16.01 e o protocolo `mudou.md`, em rascunh
   11 do dicionário, todas ou nenhuma, de 15 a 250 cm, com o lado das de um lado só. Na entrega 1, só a cintura
   (DEC-175); o teste da base passou a conferir só o tipo fora do dicionário.
 - **As que a pessoa acompanha:** a cintura, sugerida a todos, e as que ela já registrou, na ordem do dicionário. "Acompanhar
-  outra medida" abre o Registrar medidas com as 11, e a que for salva passa a ser acompanhada. Sem tabela nova.
+  outra medida" abre o Registrar medidas com as 11, e a que for salva passa a ser acompanhada. A primeira vez (nenhuma medida ainda) e o
+  "Acompanhar outra medida" passam antes pelo "Como medir", como na árvore e na prancheta; o guia tem o ponto de cada
+  uma das 11 (`pontos-e-guia.md`). O lado das medidas de um lado só é o guardado (o direito, por padrão); escolher o
+  lado não tem tela ainda (Q-292), e E6 o mostra no "Como medir" e em cada medida. Sem tabela nova.
 - **"Mudou" ou "ficou igual" (DEC-066):** a reta pelas 3 últimas medidas da série (o mesmo tipo e o mesmo lado), a
   mudança entre a primeira e a última data, e "mudou" só acima de 2 cm, com o sentido ("caiu" ou "subiu"); com menos de
-  3, só os números. Trocar de lado começa uma série nova. Com o transtorno alimentar (o alerta ou o histórico da triagem), só os números.
+  3, só os números. Trocar de lado começa uma série nova. Com o transtorno alimentar (o alerta ou o histórico da triagem), os números ficam fechados
+  (`pontos-e-guia.md`, `mudou.md`): E6 mostra só o nome de cada medida, o motivo e o profissional, e E não mostra a
+  cintura. Em E6, cada tipo uma vez por pedido.
 - **De 14 a 17:** só a altura, com a data e a próxima medida (3 meses depois); nenhuma medida se grava. A tela E mostra
   a linha "Altura".
 - **O que fica para as partes seguintes:** a bioimpedância pela foto (E6a) e os testes (E9), no mesmo workflow 64; as

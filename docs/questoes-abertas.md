@@ -31,6 +31,10 @@ Em aberto da entrega 4 (evolução), de 09/12/2026 (reservadas Q-290 a Q-294):
 - **Q-291** (DEC-270) De 14 a 17, o peso sai da evolução (E e E2), como na prancheta aprovada, e não como a árvore dizia
   ("fica só em Peso e cintura")? Sugestão: sim, a mais protetiva; o peso do adolescente fica no Corpo (V2), só para o
   IMC por idade, interno.
+- **Q-292** (DEC-271) Onde a pessoa escolhe o lado das medidas de um lado só (braço, antebraço, coxa e panturrilha)? O
+  banco já guarda o lado e o "Como medir" diz "o lado direito, ou o que você escolher", mas nenhuma prancheta tem a
+  escolha. Sugestão: um campo "Lado" no Registrar medidas, só quando houver uma medida de um lado só, numa rodada de
+  prancheta.
 
 ## Tarefas fora do esqueleto (DEC-031)
 

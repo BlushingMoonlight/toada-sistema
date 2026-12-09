@@ -99,8 +99,9 @@ COMMENT ON FUNCTION toada.mudou_medida(uuid, text, text, numeric) IS 'A regra do
 -- 3. Medidas do corpo (E6, workflow 64: POST /medidas/ver)
 -- ---------------------------------------------------------------------------------------------------------------
 -- De 18 anos em diante: as que a pessoa acompanha (a cintura, sugerida a todos, e as que ela já registrou), na ordem do
--- dicionário, cada uma com a última, as 3 últimas (da mais antiga para a mais nova) e o "mudou"; o lado. Com o alerta
--- de transtorno alimentar, nem "mudou" nem "ficou igual" (mudou.md): só os números. De 14 a 17: só a altura, a data e
+-- dicionário, cada uma com a última, as 3 últimas (da mais antiga para a mais nova) e o "mudou"; o lado. Com o
+-- transtorno alimentar (o alerta ou o histórico da triagem), os números ficam fechados (pontos-e-guia.md; mudou.md):
+-- só o nome de cada uma, e a tela mostra o motivo e o profissional. De 14 a 17: só a altura, a data e
 -- a próxima (3 meses depois), sem mais nada (DEC-066).
 CREATE OR REPLACE FUNCTION toada.medidas_do_corpo(p_pessoa uuid)
 RETURNS jsonb
@@ -140,17 +141,22 @@ BEGIN
       FROM (SELECT m.id, m.valor_cm, m.medido_em FROM toada.medidas m
              WHERE m.pessoa_id = p_pessoa AND m.tipo = v_t AND m.lado IS NOT DISTINCT FROM v_lado
              ORDER BY m.medido_em DESC, m.id DESC LIMIT 3) u;
-    v_lis := v_lis || jsonb_build_object('tipo', v_t, 'lado', v_lado,
-      'ultima', v_ult -> (jsonb_array_length(v_ult) - 1),
-      'ultimas', v_ult,
-      'mudou', CASE WHEN NOT v_ta THEN toada.mudou_medida(p_pessoa, v_t, v_lado) END);
+    -- Com o transtorno alimentar, os números ficam fechados (pontos-e-guia.md; mudou.md): só o nome de cada uma.
+    IF v_ta THEN
+      v_lis := v_lis || jsonb_build_object('tipo', v_t, 'lado', v_lado);
+    ELSE
+      v_lis := v_lis || jsonb_build_object('tipo', v_t, 'lado', v_lado,
+        'ultima', v_ult -> (jsonb_array_length(v_ult) - 1),
+        'ultimas', v_ult,
+        'mudou', toada.mudou_medida(p_pessoa, v_t, v_lado));
+    END IF;
   END LOOP;
   RETURN jsonb_build_object('ok', true, 'faixa_etaria', '18+', 'lado', coalesce(v_c.lado_medida, 'direito'),
     'medidas', v_lis, 'registradas', (SELECT count(*) FROM toada.medidas WHERE pessoa_id = p_pessoa),
     'fechado_por_alerta', v_ta);
 END
 $fn$;
-COMMENT ON FUNCTION toada.medidas_do_corpo(uuid) IS 'Workflow 64 (POST /medidas/ver, E6): de 18 anos em diante, as medidas que a pessoa acompanha (a cintura e as já registradas), cada uma com a última, as 3 últimas da série do lado atual e o "mudou" (fechado com o alerta ou o histórico de transtorno alimentar), e o lado; de 14 a 17, só a altura, a data e a próxima, a cada 3 meses (DEC-066). Recusa sem o consentimento de saúde e com a conta à espera do responsável.';
+COMMENT ON FUNCTION toada.medidas_do_corpo(uuid) IS 'Workflow 64 (POST /medidas/ver, E6): de 18 anos em diante, as medidas que a pessoa acompanha (a cintura e as já registradas), cada uma com a última, as 3 últimas da série do lado atual e o "mudou" (os números fechados com o alerta ou o histórico de transtorno alimentar), e o lado; de 14 a 17, só a altura, a data e a próxima, a cada 3 meses (DEC-066). Recusa sem o consentimento de saúde e com a conta à espera do responsável.';
 
 -- Registrar em E6: grava e devolve a tela.
 CREATE OR REPLACE FUNCTION toada.registrar_medidas_e6(p_pessoa uuid, p_dados jsonb)
@@ -162,6 +168,12 @@ DECLARE v_r jsonb;
 BEGIN
   IF jsonb_typeof(p_dados -> 'medidas') = 'array' AND jsonb_array_length(p_dados -> 'medidas') = 0 THEN
     RETURN jsonb_build_object('ok', false, 'motivo', 'nenhuma_medida');
+  END IF;
+  -- Em E6, cada tipo uma vez por pedido: dois pontos no mesmo instante pesariam na reta das 3 últimas (o V2, no
+  -- workflow 11, continua como estava).
+  IF jsonb_typeof(p_dados -> 'medidas') = 'array'
+     AND (SELECT count(*) <> count(DISTINCT x ->> 'tipo') FROM jsonb_array_elements(p_dados -> 'medidas') x) THEN
+    RETURN jsonb_build_object('ok', false, 'motivo', 'dado_invalido');
   END IF;
   v_r := toada.registrar_medidas(p_pessoa, p_dados);
   IF NOT (v_r ->> 'ok')::boolean THEN RETURN v_r; END IF;

@@ -63,10 +63,27 @@ BEGIN
                  AND (r -> 'medidas' -> 0 -> 'ultimas' -> 2 ->> 'cm')::numeric = 75, 'E6: a última e as 3 últimas, da mais antiga para a mais nova';
   n := n + 1; ASSERT r -> 'medidas' -> 0 -> 'mudou' ->> 'sentido' = 'caiu', 'E6: o "mudou" da cintura';
 
-  -- Com o alerta de transtorno alimentar: só os números.
+  -- As acompanhadas na ordem do dicionário (a cintura primeiro, o braço depois).
+  n := n + 1; ASSERT r -> 'medidas' -> 0 ->> 'tipo' = 'cintura' AND r -> 'medidas' -> (jsonb_array_length(r -> 'medidas') - 1) ->> 'tipo' = 'braco_contraido',
+                 'E6: na ordem do dicionário; veio ' || (r -> 'medidas')::text;
+  -- O mesmo tipo duas vezes no pedido de E6: recusa.
+  n := n + 1; ASSERT toada.registrar_medidas_e6(ana, '{"medidas": [{"tipo": "quadril", "valor_cm": 100}, {"tipo": "quadril", "valor_cm": 101}]}') ->> 'motivo' = 'dado_invalido',
+                 'E6: o mesmo tipo duas vezes, recusa';
+
+  -- O histórico de transtorno alimentar da triagem: os números fechados, só os nomes (pontos-e-guia.md).
+  INSERT INTO toada.saude (pessoa_id, dor_peito, tontura_desmaio, problema_coracao, pressao_sem_controle, medico_evitar, osso_articulacao,
+                           outra_cronica, remedio_cronico, doenca_renal, diabetes_insulina, remedio_emagrecer, historico_ta)
+  VALUES (ana, false, false, false, false, false, false, false, false, false, 'nao', 'nao', 'sim');
+  r := toada.medidas_do_corpo(ana);
+  n := n + 1; ASSERT (r ->> 'fechado_por_alerta')::boolean AND r -> 'medidas' -> 0 ->> 'tipo' = 'cintura' AND NOT (r -> 'medidas' -> 0) ? 'ultima'
+                 AND NOT (r -> 'medidas' -> 0) ? 'ultimas' AND NOT (r -> 'medidas' -> 0) ? 'mudou', 'histórico de transtorno alimentar: só os nomes; veio ' || r::text;
+  n := n + 1; ASSERT toada.evolucao(ana) -> 'medidas' -> 'cintura' = 'null'::jsonb, 'histórico de transtorno alimentar: E sem a cintura';
+  DELETE FROM toada.saude WHERE pessoa_id = ana;
+
+  -- Com o alerta de transtorno alimentar: os números fechados também.
   PERFORM toada.abrir_alerta(ana, 'transtorno_alimentar', 'pessoa');
   r := toada.medidas_do_corpo(ana);
-  n := n + 1; ASSERT r -> 'medidas' -> 0 -> 'mudou' = 'null'::jsonb AND (r -> 'medidas' -> 0 -> 'ultima' ->> 'cm')::numeric = 75, 'transtorno alimentar: sem "mudou"';
+  n := n + 1; ASSERT (r ->> 'fechado_por_alerta')::boolean AND NOT (r -> 'medidas' -> 0) ? 'ultima' AND NOT (r -> 'medidas' -> 0) ? 'mudou', 'transtorno alimentar: só os nomes';
 
   -- De 14 a 17: só a altura, com a próxima em 3 meses; nada se grava.
   r := toada.medidas_do_corpo(lucas);
@@ -74,6 +91,11 @@ BEGIN
                  AND NOT r ? 'medidas', '14 a 17: só a altura e a próxima; veio ' || r::text;
   n := n + 1; ASSERT toada.registrar_medidas_e6(lucas, '{"medidas": [{"tipo": "cintura", "valor_cm": 70}]}') ->> 'motivo' = 'so_18_ou_mais', '14 a 17: não grava medida';
   n := n + 1; ASSERT toada.evolucao(lucas) -> 'altura' ->> 'cm' = '172.0', '14 a 17: E mostra a altura';
+
+  -- A conta à espera do responsável: nada se lê nem se grava.
+  UPDATE toada.pessoas SET estado = 'aguardando_responsavel' WHERE id = lucas;
+  n := n + 1; ASSERT toada.medidas_do_corpo(lucas) ->> 'ok' = 'false' AND toada.registrar_medidas_e6(lucas, '{"medidas": [{"tipo": "cintura", "valor_cm": 70}]}') ->> 'ok' = 'false',
+                 'à espera do responsável: não lê nem grava';
 
   RAISE NOTICE 'ok: % conferências das medidas do corpo', n;
 END
