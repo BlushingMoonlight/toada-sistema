@@ -3,7 +3,23 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-194**.
+Próximo número livre: **DEC-195**.
+
+## DEC-194 — O Jean aprova os textos da Dani: os 4 textos fixos publicados, as instruções em rascunho até o ensaio
+
+09/12/2026. Saiu no PR da aprovação, no `toada-sistema`: o passo 2 do roteiro
+[ligar-dani-e-foto.md](fase3/ligar-dani-e-foto.md) (J8).
+
+- **O Jean leu e aprovou, sem mudar nada,** pelo orquestrador: as instruções da Dani, do resumo e da foto (adulto e 14
+  a 17, como estão no rascunho), os 4 textos fixos (`dani.volta_logo`, `dani.nao_consegui`, `dani.nao_posso` e
+  `dani.onde_doi`) e os textos das telas do limite do dia e da conversa desligada ([voz.md](design/voz.md), seção 6.5).
+- **Os 4 textos fixos foram publicados pelo `sql/034`,** no lugar dos 5 toques em Textos fixos (o Jean não usa o
+  administrador para isso): cada um passa a `publicada` e o registro do administrador guarda `texto_publicado` com a
+  chave, a versão, quem aprovou (o Jean) e a data. O SQL só publica o texto exato que o Jean aprovou: se o rascunho
+  tiver mudado, ele para e não publica nenhum.
+- **As instruções seguem em rascunho:** o ensaio (passo 3) roda sobre o rascunho, e as de adulto são publicadas no
+  passo 4, também por PR, com o ok do Jean depois do ensaio e da escolha do modelo (o roteiro passa a dizer isso). As de 14 a 17 seguem fechadas até a segurança infantil da
+  Anthropic (`ia_14_a_17`).
 
 ## DEC-193 — A credencial da Anthropic ligada, as fotos do ensaio no repositório público e o reenvio sem dobro
 

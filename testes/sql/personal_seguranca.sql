@@ -44,7 +44,7 @@ BEGIN
   t := toada.texto_fixo('seguranca.7_1', 'adulto');
   n := n + 1; ASSERT t ->> 'texto' LIKE 'Pare o treino e sente-se.%SAMU, 192.%' AND NOT (t ->> 'rascunho')::boolean, '7.1 publicada; veio ' || t::text;
   n := n + 1; ASSERT (toada.texto_fixo('seguranca.7_4', 'adulto') ->> 'rascunho')::boolean, '7.4 em rascunho, com rascunho: true';
-  n := n + 1; ASSERT (SELECT count(*) FROM toada.textos_fixos WHERE estado = 'publicada') = 1, 'só a 7.1 publicada';
+  n := n + 1; ASSERT (SELECT count(*) FROM toada.textos_fixos WHERE estado = 'publicada' AND chave NOT LIKE 'dani.%') = 1, 'das mensagens de segurança, só a 7.1 publicada (os 4 textos da Dani saíram publicados no sql/034)';
   n := n + 1; ASSERT (SELECT count(DISTINCT chave) FROM toada.textos_fixos WHERE tipo = 'palavras_risco') = 9, 'nove listas de palavras de risco';
   -- A faixa: 14 a 17 vence todas; o adulto cai para todas; a que é só de 14 a 17 não existe para o adulto.
   n := n + 1; ASSERT toada.texto_fixo('ia.9_3', '14_17') ->> 'texto' LIKE '%pediatra%' AND toada.texto_fixo('ia.9_3', '14_17') ->> 'faixa' = '14_17', '9.3: a versão de 14 a 17';

@@ -33,23 +33,21 @@ flowchart TD
 - **Antes do passo 3, no Console da Anthropic:** confira que a chave "Toada n8n" tem crédito. Sem crédito, o ensaio
   mostra a falha e nada quebra.
 
-## 2. Ler os textos fixos e as instruções da Dani (J8)
+## 2. Ler os textos fixos e as instruções da Dani (J8; concluído em 09/12/2026)
 
-- **Quem:** o Jean, no administrador do Toada, em Textos fixos (1 toque).
-- **O quê:**
-  - as instruções da Dani e as do resumo, de adulto e de 14 a 17 (tipo `instrucoes`), e as da foto: estão em rascunho
-    e **só valem depois de publicadas**;
-  - os textos fixos da Dani ("a Dani volta logo", "não consegui", "não posso ajudar com isso aqui" e "onde dói"): já
-    valem em rascunho, porque são a segurança de uso quando a IA não responde; publicar só registra a aprovação.
-- **Fora do administrador:** os textos das telas da conversa (o limite do dia e a conversa desligada pelo responsável,
-  DEC-192) ficam no app. O Jean os aprova na [voz.md](../design/voz.md), seção 6.5, respondendo ao orquestrador.
-- **Como:** ler cada um, corrigir no próprio rascunho se quiser. **Ainda não publicar as instruções**: o ensaio (passo 3)
-  roda sobre o rascunho. Os textos fixos podem ser publicados já (5 toques: Textos fixos, o texto, "Nova versão",
-  digitar o nome e "Publicar").
+- **Feito (DEC-194):** o Jean leu e aprovou, pelo orquestrador, sem mudar nada:
+  - os 4 textos fixos da Dani ("a Dani volta logo", "não consegui", "não posso ajudar com isso aqui" e "onde dói"),
+    publicados pelo `sql/034`, com o registro de quem aprovou e quando;
+  - as instruções da Dani, do resumo e da foto, de adulto e de 14 a 17, que **seguem em rascunho**: o ensaio (passo 3)
+    roda sobre o rascunho, e as de adulto são publicadas no passo 4;
+  - os textos das telas da conversa (o limite do dia e a conversa desligada pelo responsável, DEC-192), na
+    [voz.md](../design/voz.md), seção 6.5.
+- **Se um texto mudar depois:** a mudança volta ao Jean e é publicada de novo, por PR ou em Textos fixos (5 toques: o
+  texto, "Nova versão", digitar o nome e "Publicar").
 
 ## 3. Ensaio da Dani (J10)
 
-- **Quem:** o Jean, no GitHub, pelo iPad.
+- **Quem:** o orquestrador, que dispara pelo GitHub e traz o resultado (ou o Jean, pelo iPad).
 - **Onde:** no `toada-sistema`, aba Actions › "Publicar no banco e no n8n" › "Run workflow", na `main`, com a caixa
   "Ensaio da Dani" marcada (só roda da `main`).
 - **O que faz:** os 7 cenários inventados de `cenarios/dani.json` (a Ana, o Lucas, a Bia, a Carla e o Rui) vão aos dois
@@ -63,9 +61,10 @@ flowchart TD
 
 ## 4. Publicar as instruções de adulto
 
-- **Quem:** o Jean, em Textos fixos.
-- **O quê:** publicar as instruções da Dani e do resumo de **adulto**. As de 14 a 17 podem ser publicadas também, mas a
-  Dani continua fechada nessa faixa até o passo 9.
+- **Quem:** um PR, como o `sql/034` fez com os textos fixos (DEC-194), com o ok do Jean trazido pelo orquestrador depois
+  do ensaio e da escolha do modelo.
+- **O quê:** publicar as instruções da Dani e do resumo de **adulto**. As de 14 a 17 seguem em rascunho: a Dani continua
+  fechada nessa faixa até o passo 9.
 - **Depois:** a Dani sai de `em_preparo` para adultos. A conversa só aparece para as pessoas com a tela do PR 20, que
   espera a Q-016 e a Q-064 ([plano.md](plano.md), grupo 4).
 
@@ -117,7 +116,7 @@ flowchart TD
 
 - **Quem:** o Jean publica; o orquestrador abre o PR.
 - **O quê:**
-  1. o Jean publica as instruções da foto de adulto, em Textos fixos;
+  1. as instruções da foto de adulto são publicadas por PR, com o ok do Jean, como no passo 4;
   2. um PR com um SQL novo liga a `foto_credencial` e liga o workflow 31 (DEC-192);
   3. a chave `foto_prato` (Sistema › Chaves) já vem ligada e é o botão de emergência: desligada, C2 volta à busca.
 - **Depois:** em C2, a pessoa adulta com o consentimento das fotos vê "Autorizo e tirar a foto".
