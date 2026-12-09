@@ -19,8 +19,8 @@ Política se ela disser o contrário."
 - **Ler não é conversar:** a IA lê o laudo só para tirar os valores (marcador, valor, unidade, faixa), que a pessoa
   confere antes de qualquer número entrar. A Dani continua sem conversar sobre o exame de 14 a 17: os resultados não
   entram no contexto da conversa ([ia.md](fluxo/ia.md), seção 2), e os dois veem só os textos fixos por marcador, que
-  não passam pela IA (DEC-069, DEC-206). É esse o sentido do "a Dani não lê o exame" da Q-123 e da Q-149 (DEC-064,
-  DEC-065), que fica; só a leitura do laudo, que nenhum documento fechava de 14 a 17, fica escrita.
+  não passam pela IA (DEC-069, DEC-206). Substitui em parte a DEC-064 (a Q-149, "A Dani não lê exame nessa faixa"):
+  de 14 a 17, o laudo vai à IA só para ser lido, e a Dani continua sem conversar sobre o exame.
 - **Nada muda no ar agora:** de 14 a 17, tudo o que vai à Anthropic passa pela mesma porta (`toada.pode_ir_a_ia`, com
   as duas autorizações da IA fora do Brasil, DEC-173), que fica fechada até a segurança infantil da Anthropic
   (DEC-198, a chave `ia_14_a_17`). O envio de exames é da entrega 4. Nenhum SQL nem workflow muda neste PR.
@@ -36,9 +36,15 @@ do Jean, pelo orquestrador: "DEC-207 muda: o adolescente pode trocar o e-mail do
 depois do vínculo confirmado (decisão do Jean; registre que ele escolheu a simplicidade sabendo que o adolescente pode
 pôr um e-mail dele). Ajuste o fluxo, as telas e a Política no mesmo par."
 
-- **O que o Jean decidiu:** o "Trocar e-mail" fica em V12, com o adolescente, a qualquer hora, antes ou depois do
-  vínculo confirmado. O Jean escolheu a simplicidade sabendo que o adolescente pode pôr um e-mail dele mesmo no lugar
-  do responsável: é o mesmo risco da autodeclaração que a DEC-137 e a DEC-202 já aceitam no primeiro convite.
+- **O que o Jean decidiu:** o adolescente pode trocar o e-mail do responsável a qualquer hora, antes ou depois do
+  vínculo confirmado. O Jean escolheu a simplicidade sabendo que o adolescente pode pôr um e-mail dele mesmo.
+- **O efeito que o Jean aceitou, por extenso:** com um e-mail dele mesmo, o adolescente confirma como responsável e
+  reabre o que o responsável anterior fechou: dá de novo a autorização dos dados de saúde que o anterior retirou,
+  religa a conversa com a Dani que ele desligou, tira os limites (os avisos e o tempo de uso) e libera as fotos à IA; e
+  os avisos de segurança passam a ir para o e-mail dele, não mais para o do adulto. O responsável de antes fica
+  sabendo só pelo aviso ao e-mail antigo.
+- **O desenho, onde fica:** o "Trocar e-mail" fica em V12, com o adolescente. É o mesmo risco da autodeclaração que a
+  DEC-137 e a DEC-202 já aceitam no primeiro convite.
 - **O desenho, antes do vínculo confirmado** (como a DEC-137 já permitia): o convite novo, com o código, vai ao e-mail
   novo e substitui o antigo, e o código do antigo deixa de valer.
 - **O desenho, depois do vínculo confirmado** (o padrão de mercado que a DEC-207 trazia, agora com o adolescente):
@@ -46,18 +52,23 @@ pôr um e-mail dele). Ajuste o fluxo, as telas e a Política no mesmo par."
     (R1), como num primeiro convite. Até lá, o responsável de antes continua o responsável, com tudo o que deu e
     ajustou; um convite novo, para outro e-mail, substitui o que espera;
   - ao confirmar, a pessoa do e-mail novo passa a ser o responsável, e o de antes perde o acesso à área do responsável;
-  - um aviso vai ao e-mail antigo quando a troca vale, sem conteúdo de saúde: diz só que outro responsável confirmou o
-    acompanhamento da conta e que, se ele não reconhece a troca, fale com o adolescente;
+  - um aviso vai ao e-mail antigo quando a troca vale, sem conteúdo de saúde: diz que outro responsável confirmou o
+    acompanhamento da conta, que ele não recebe mais os avisos de segurança e, se não reconhece a troca, que fale com o
+    adolescente ou com o Toada pelo e-mail de privacidade (`voz.md`, 6.9). Em aberto, como desenho: avisar o e-mail
+    antigo já quando o convite sai, para o adulto saber antes de a troca valer (fica para o Jean, no PR dos textos);
   - **as autorizações são do responsável** (DEC-145): as que o de antes deu deixam de valer na troca, e o novo dá as
     dele na confirmação (a de saúde, obrigatória para confirmar, DEC-091; a da IA fora do Brasil e a das fotos,
     opcionais). Enquanto o novo não dá uma autorização, vale o mais protetivo: o que ela abre fica fechado. Os ajustes
     que só deixam mais protegido (a conversa desligada, os avisos, o limite do tempo de uso) continuam como estavam,
     até o novo mudar em R3 e R4. O que o adolescente retirou continua retirado, e só ele libera (DEC-145);
-  - os limites do convite (até 5 por dia por adolescente e o limite da rede, DEC-137) valem igual.
+  - os limites do convite (até 5 por dia por adolescente e o limite da rede, DEC-137) valem igual;
+  - enquanto corre a exclusão da conta pedida pelo responsável (R5, DEC-140), não há "Trocar e-mail": a conta sendo
+    excluída só mostra a data e o "Mandar o e-mail de novo", e o "Desfazer" é de quem pediu (DEC-141, DEC-142); trocar
+    o responsável ali tiraria o "Desfazer" de quem o tem.
 - **Toques:** de V12, 3, antes ou depois do vínculo confirmado ("Trocar e-mail", escrever o e-mail novo e "Mandar
-  convite"; escrever conta 1 toque, DEC-089). O responsável não tem "Trocar e-mail" na área dele.
+  convite"; escrever conta 1 toque, DEC-089). O responsável não tem "Trocar e-mail" na área dele (o desenho).
 - **Na Política:** a 2026-12-v6 diz que o adolescente pode trocar o responsável, como a troca vale e o aviso ao e-mail
-  antigo.
+  antigo, e que a troca ainda não está aberta no app.
 - **No fluxo:** `arvore.md` (V12 e a área do responsável), `funcionalidades.md` (11.05; a 11.08 saiu) e o `voz.md`
   (V12 e o aviso ao e-mail antigo, em 6.9, rascunho para o Jean revisar). Os textos de V12, o SQL e o workflow 15
   entram num PR próprio, sobre uma cópia nova do n8n; até lá, a tela real de V12 segue só com "Reenviar convite".
@@ -85,7 +96,8 @@ entra no banco nem nas telas reais.
   DEC-138 e a DEC-200 (o "Trocar e-mail" que esperava).
 
 **Substituída pela DEC-208:** o Jean escolheu outra forma. O adolescente troca o e-mail do responsável em V12 a
-qualquer hora, antes ou depois do vínculo confirmado, e o responsável não tem "Trocar e-mail" na área dele.
+qualquer hora, antes ou depois do vínculo confirmado (decisão do Jean), e o responsável não tem "Trocar e-mail" na área
+dele (o desenho).
 
 ## DEC-206 — O responsável de 14 a 17 vê os exames
 
@@ -1798,6 +1810,7 @@ os avisos de segurança.
 Substituída em parte pela DEC-207: o "Trocar e-mail" fica em V12 só enquanto o convite espera; depois da
 confirmação, é do próprio responsável, na área dele (o código no e-mail novo e o aviso no antigo), a confirmar pelo
 Jean.
+
 Substituída em parte pela DEC-208: o "Trocar e-mail" fica em V12 a qualquer hora, antes ou depois do vínculo
 confirmado, com o convite e o código ao e-mail novo (a DEC-207 saiu).
 
@@ -3236,6 +3249,9 @@ Propostas aceitas pelo Jean em 19/11/2026.
 
 Substituída em parte pela DEC-200: de 14 a 17, o responsável não vê os grupos, nem se o adolescente quiser (a parte
 "salvo se o adolescente quiser" da Q-149).
+
+Substituída em parte pela DEC-209: de 14 a 17, o laudo vai à IA só para ser lido, como o de adulto; a Dani não
+conversa sobre o exame.
 
 ## DEC-063 — As informações novas
 

@@ -136,7 +136,7 @@ o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 - **DEC-067** Os cenários de personas
 - **DEC-066** Medidas corporais
 - **DEC-065** A área de exames (em parte: DEC-186)
-- **DEC-064** Micronutrientes, por grupos (em parte: DEC-200)
+- **DEC-064** Micronutrientes, por grupos (em parte: DEC-200, DEC-209)
 - **DEC-063** As informações novas
 - **DEC-062** Inferir em vez de perguntar, e os campos novos da avaliação
 - **DEC-061** O começo novo

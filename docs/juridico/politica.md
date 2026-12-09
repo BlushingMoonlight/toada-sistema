@@ -15,7 +15,8 @@ página `privacidade/` do site mostra o texto aprovado.
 
 **Versão:** 2026-12-v6. **Data:** 09/12/2026. **Muda:** em "O que o responsável vê, de 14 a 17 anos", entra que o
 adolescente pode trocar o responsável a qualquer hora, com o convite ao e-mail novo, a troca só quando a pessoa do
-e-mail novo confirma, as autorizações dadas de novo por ela e o aviso ao e-mail antigo (DEC-208); e o exame de 14 a 17
+e-mail novo confirma, as autorizações dadas de novo por ela e o aviso ao e-mail antigo, que ainda não está aberta no
+app (DEC-208); e o exame de 14 a 17
 vai à Anthropic para ser lido, como o de adulto, e a Dani não conversa sobre ele (DEC-209), em "O que o responsável
 vê" e em "A Dani, uma IA da Anthropic". A 2026-12-v5, também de 09/12/2026, trouxe "Quem cuida dos seus dados", com o controlador e o
 encarregado como "Admin" e o contato de privacidade (DEC-204), e "O que o responsável vê, de 14 a 17 anos": o vínculo,
@@ -108,6 +109,9 @@ quando a pessoa do e-mail novo confirma: até lá, o responsável de antes conti
 responsável e dá as autorizações dela; as que o responsável de antes deu deixam de valer, e o que ela não autorizar fica
 fechado. O responsável de antes recebe um e-mail dizendo que a troca foi feita, sem nada da saúde do adolescente, e deixa
 de entrar na área do responsável.
+
+**Hoje:** a troca do e-mail do responsável ainda não está aberta no app. Enquanto o convite espera a resposta, o
+adolescente pode mandá-lo de novo ao mesmo e-mail.
 
 **Hoje:** o envio de exames ainda não está aberto no app.
 
