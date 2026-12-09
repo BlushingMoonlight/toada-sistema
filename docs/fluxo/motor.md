@@ -451,7 +451,8 @@ para a idade; se o peso cai, o motor não comemora e a IA olha os sinais da seç
   (motivo "exame crítico"), mensagem fixa de valor crítico, e pausa de calorias, déficit, sal e progressão de treino. O
   alerta sai quando a pessoa diz que foi atendida, ou com um exame novo, confirmado, sem o valor crítico.
 - **Fora da faixa, não crítico:** não pausa; mostra e indica o profissional (os casos da peça 3 tiram o déficit).
-- **14 a 17:** só o responsável envia, e a Dani não lê o exame (DEC-065).
+- **14 a 17:** só o responsável envia, e a Dani não conversa sobre o exame (DEC-065); o laudo é lido pela IA como o de
+  adulto, só para tirar os valores que o responsável confere (DEC-209).
 
 ### 12. IMC por idade — fórmula fixa, só de 14 a 17 (DEC-066)
 

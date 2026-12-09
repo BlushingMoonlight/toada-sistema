@@ -3,8 +3,98 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-208**.
+Próximo número livre: **DEC-210**.
 
+## DEC-209 — O laudo de 14 a 17 vai à IA para ser lido, como o de adulto
+
+09/12/2026. Saiu no PR das respostas do Jean de 09/12 (a terceira rodada), no `toada-sistema` e no `toada`. Decisão
+do Jean, pelo orquestrador: "O laudo de 14 a 17 pode ir à IA, como o de adulto (decisão do Jean). Registre a DEC; a
+faixa de 14 a 17 continua fechada até o trabalho de segurança para menores, então nada muda no ar agora. Ajuste a
+Política se ela disser o contrário."
+
+- **O que vale:** o exame que o responsável envia (R7) é lido como o de adulto, pelo workflow 65: do PDF, o texto sem
+  IA de visão, e só as linhas de resultado vão à IA (sem o cabeçalho com nome, CPF e nascimento); da foto, só a tabela
+  ([arquitetura.md](fluxo/arquitetura.md)). O responsável confere cada valor e confirma, e o arquivo é apagado
+  (DEC-065), como no adulto.
+- **Ler não é conversar:** a IA lê o laudo só para tirar os valores (marcador, valor, unidade, faixa), que a pessoa
+  confere antes de qualquer número entrar. A Dani continua sem conversar sobre o exame de 14 a 17: os resultados não
+  entram no contexto da conversa ([ia.md](fluxo/ia.md), seção 2), e os dois veem só os textos fixos por marcador, que
+  não passam pela IA (DEC-069, DEC-206). Substitui em parte a DEC-064 (a Q-149, "A Dani não lê exame nessa faixa"):
+  de 14 a 17, o laudo vai à IA só para ser lido, e a Dani continua sem conversar sobre o exame.
+- **Nada muda no ar agora:** de 14 a 17, tudo o que vai à Anthropic passa pela mesma porta (`toada.pode_ir_a_ia`, com
+  as duas autorizações da IA fora do Brasil, DEC-173), que fica fechada até a segurança infantil da Anthropic
+  (DEC-198, a chave `ia_14_a_17`). O envio de exames é da entrega 4. Nenhum SQL nem workflow muda neste PR.
+- **Na Política:** a 2026-12-v6 diz que o exame de 14 a 17 também vai à Anthropic para ser lido, como o de adulto, e
+  que a Dani não conversa sobre ele.
+- **No fluxo:** `dados.md` (seção 11), `motor.md` (exames), `arvore.md` (R7), `arquitetura.md` (exames) e
+  `funcionalidades.md` (16.07) dizem o mesmo.
+
+## DEC-208 — O adolescente troca o e-mail do responsável a qualquer hora
+
+09/12/2026. Saiu no PR das respostas do Jean de 09/12 (a terceira rodada), no `toada-sistema` e no `toada`. Decisão
+do Jean, pelo orquestrador: "DEC-207 muda: o adolescente pode trocar o e-mail do responsável a qualquer hora, antes ou
+depois do vínculo confirmado (decisão do Jean; registre que ele escolheu a simplicidade sabendo que o adolescente pode
+pôr um e-mail dele). Ajuste o fluxo, as telas e a Política no mesmo par."
+
+- **O que o Jean decidiu:** o adolescente pode trocar o e-mail do responsável a qualquer hora, antes ou depois do
+  vínculo confirmado. O Jean escolheu a simplicidade sabendo que o adolescente pode pôr um e-mail dele mesmo.
+- **O efeito que o Jean aceitou, por extenso:** com um e-mail dele mesmo, o adolescente confirma como responsável e
+  reabre o que o responsável anterior fechou: dá de novo a autorização dos dados de saúde que o anterior retirou,
+  religa a conversa com a Dani que ele desligou, tira os limites (os avisos e o tempo de uso) e libera as fotos à IA; e
+  os avisos de segurança passam a ir para o e-mail dele, não mais para o do adulto. O responsável de antes fica
+  sabendo só pelo aviso ao e-mail antigo.
+- **O desenho, onde fica:** o "Trocar e-mail" fica em V12, com o adolescente. É o mesmo risco da autodeclaração que a
+  DEC-137 e a DEC-202 já aceitam no primeiro convite.
+- **O desenho, antes do vínculo confirmado** (como a DEC-137 já permitia): o convite novo, com o código, vai ao e-mail
+  novo e substitui o antigo, e o código do antigo deixa de valer.
+- **O desenho, depois do vínculo confirmado** (o padrão de mercado que a DEC-207 trazia, agora com o adolescente):
+  - o convite, com o código, vai ao e-mail novo, e a troca só vale quando a pessoa do e-mail novo confirma o vínculo
+    (R1), como num primeiro convite. Até lá, o responsável de antes continua o responsável, com tudo o que deu e
+    ajustou; um convite novo, para outro e-mail, substitui o que espera;
+  - ao confirmar, a pessoa do e-mail novo passa a ser o responsável, e o de antes perde o acesso à área do responsável;
+  - um aviso vai ao e-mail antigo quando a troca vale, sem conteúdo de saúde: diz que outro responsável confirmou o
+    acompanhamento da conta, que ele não recebe mais os avisos de segurança e, se não reconhece a troca, que fale com o
+    adolescente ou com o Toada pelo e-mail de privacidade (`voz.md`, 6.9). Em aberto, como desenho: avisar o e-mail
+    antigo já quando o convite sai, para o adulto saber antes de a troca valer (fica para o Jean, no PR dos textos);
+  - **as autorizações são do responsável** (DEC-145): as que o de antes deu deixam de valer na troca, e o novo dá as
+    dele na confirmação (a de saúde, obrigatória para confirmar, DEC-091; a da IA fora do Brasil e a das fotos,
+    opcionais). Enquanto o novo não dá uma autorização, vale o mais protetivo: o que ela abre fica fechado. Os ajustes
+    que só deixam mais protegido (a conversa desligada, os avisos, o limite do tempo de uso) continuam como estavam,
+    até o novo mudar em R3 e R4. O que o adolescente retirou continua retirado, e só ele libera (DEC-145);
+  - os limites do convite (até 5 por dia por adolescente e o limite da rede, DEC-137) valem igual;
+  - enquanto corre a exclusão da conta pedida pelo responsável (R5, DEC-140), não há "Trocar e-mail": a conta sendo
+    excluída só mostra a data e o "Mandar o e-mail de novo", e o "Desfazer" é de quem pediu (DEC-141, DEC-142); trocar
+    o responsável ali tiraria o "Desfazer" de quem o tem.
+- **Toques:** de V12, 3, antes ou depois do vínculo confirmado ("Trocar e-mail", escrever o e-mail novo e "Mandar
+  convite"; escrever conta 1 toque, DEC-089). O responsável não tem "Trocar e-mail" na área dele (o desenho).
+- **Na Política:** a 2026-12-v6 diz que o adolescente pode trocar o responsável, como a troca vale e o aviso ao e-mail
+  antigo, e que a troca ainda não está aberta no app.
+- **No fluxo:** `arvore.md` (V12 e a área do responsável), `funcionalidades.md` (11.05; a 11.08 saiu) e o `voz.md`
+  (V12 e o aviso ao e-mail antigo, em 6.9, rascunho para o Jean revisar). Os textos de V12, o SQL e o workflow 15
+  entram num PR próprio, sobre uma cópia nova do n8n; até lá, a tela real de V12 segue só com "Reenviar convite".
+- Substitui a DEC-207 por inteiro. Marca em parte a DEC-137 (o responsável confirmado não era trocado por outro
+  convite), a DEC-138 e a DEC-200 (o "Trocar e-mail" só enquanto o convite espera).
+
+## DEC-310 — Os testes de ponta a ponta da entrega de sexta
+
+09/12/2026. Saiu no PR da sessão G (os testes), no `toada-sistema`. A entrega de sexta, 11/12, é feita em paralelo
+pelas sessões A a F; a sessão G confere o todo.
+
+- **O roteiro do Jean:** [`docs/testes/roteiro-sexta.md`](testes/roteiro-sexta.md), o caminho de um amigo do pedido
+  no site até cada seção, no iPhone e no iPad, com o que deve aparecer em cada passo e a sessão que conserta. O Jean faz
+  na quinta, 10/12, às 18h40.
+- **As jornadas automáticas:** `testes/jornadas/jornadas.mjs` abre a página publicada em 390 px e 820 px, clica o
+  Começo da Ana (32 anos) e do Lucas (15 anos) e passa por cada seção, e acusa erro de JavaScript, arquivo que não
+  carrega, página que rola para o lado, tela sem título e mais de uma ação principal. **O servidor é simulado:** toda
+  chamada a `/webhook/` é respondida pelo próprio teste, com dados inventados; o endereço da API vira um que não existe
+  (`api.exemplo.test`), o service worker fica bloqueado e nenhuma outra chamada sai do site, então nada chega ao n8n
+  nem ao banco, e nenhum e-mail sai. O que depende do servidor de verdade (o código no e-mail, a Dani, a foto) fica para o teste do Jean.
+- **O WebKit (o motor do Safari)** roda na Action "Jornadas do app", com o Chromium ao lado: no PR que mexe nas
+  jornadas e pelo "Run workflow", que o orquestrador dispara depois de cada Merge no `toada` até sexta. Sem rotina
+  agendada (ADR 0016). Na quinta e na sexta, com "estrito": seção que falta na barra (Hoje, Treino, Evolução) é
+  quebra, não nota.
+- **O registro:** cada rodada entra em [`docs/testes/jornadas.md`](testes/jornadas.md), com o que passou e o que
+  quebrou, por sessão. Conserto pequeno e óbvio é PR da sessão G; o resto vai ao orquestrador, que repassa.
 ## DEC-293 — A chamada única da página inicial continua "Pedir para entrar"
 
 09/12/2026. Saiu no PR do Pulso (DEC-290), no `toada-sistema` e no `toada`. O pedido do orquestrador dizia "uma
@@ -262,6 +352,10 @@ entra no banco nem nas telas reais.
   marcam "a confirmar pelo Jean". Os textos e o SQL entram num PR próprio, depois da confirmação. Marca em parte a
   DEC-138 e a DEC-200 (o "Trocar e-mail" que esperava).
 
+**Substituída pela DEC-208:** o Jean escolheu outra forma. O adolescente troca o e-mail do responsável em V12 a
+qualquer hora, antes ou depois do vínculo confirmado (decisão do Jean), e o responsável não tem "Trocar e-mail" na área
+dele (o desenho).
+
 ## DEC-206 — O responsável de 14 a 17 vê os exames
 
 09/12/2026. Saiu no PR das respostas do Jean de 09/12 (a segunda rodada), no `toada-sistema` e no `toada`. Responde
@@ -408,6 +502,9 @@ adolescente.
 
 Substituída em parte pela DEC-207: o "Trocar e-mail", que esperava a Q-272, fica com o adolescente só enquanto o
 convite espera, e, depois da confirmação, só com o próprio responsável (a confirmar pelo Jean).
+
+Substituída em parte pela DEC-208: o "Trocar e-mail" fica com o adolescente, em V12, a qualquer hora, antes ou depois
+do vínculo confirmado (a DEC-207 saiu).
 
 ## DEC-199 — O encarregado de dados do Toada é o próprio Jean
 
@@ -1971,6 +2068,9 @@ Substituída em parte pela DEC-207: o "Trocar e-mail" fica em V12 só enquanto o
 confirmação, é do próprio responsável, na área dele (o código no e-mail novo e o aviso no antigo), a confirmar pelo
 Jean.
 
+Substituída em parte pela DEC-208: o "Trocar e-mail" fica em V12 a qualquer hora, antes ou depois do vínculo
+confirmado, com o convite e o código ao e-mail novo (a DEC-207 saiu).
+
 ## DEC-137 — O responsável de 14 a 17 no servidor: o convite, a entrada e a confirmação
 
 05/12/2026. O PR 10 da entrega 1 (DEC-123): o `010_responsavel` e a primeira metade do workflow 15, sobre as tabelas
@@ -2021,7 +2121,9 @@ para um par só, e foi dividido em dois pares (o plano diz quais).
   e a data de nascimento; esta decisão acrescenta o primeiro nome, no vínculo).
 - **Confirmar:** a autorização dos dados de saúde é obrigatória e a das fotos, opcional (DEC-091), cada uma com a versão
   do texto e "por responsável". A confirmação anota a aferição da idade como autodeclaração pendente, até a Q-064.
-  O responsável já confirmado não é trocado por outro convite; o e-mail convidado pode mudar enquanto ninguém confirmou.
+  O responsável já confirmado não é trocado por outro convite (substituída em parte pela DEC-208: o adolescente troca
+  o e-mail a qualquer hora, e a troca vale quando a pessoa do e-mail novo confirma); o e-mail convidado pode mudar
+  enquanto ninguém confirmou.
 - **O risco da autodeclaração, às claras:** a confirmação só pede o código no e-mail do convite. Um adolescente pode
   convidar outro e-mail dele mesmo, ou de um amigo, e confirmar sozinho, abrindo a Dani e as fotos. É a Q-064 (tarefa
   jurídica do Jean): o ECA Digital e a LGPD (art. 14, § 5º) pedem um esforço razoável de verificação, e ela fecha antes
@@ -3404,6 +3506,9 @@ Propostas aceitas pelo Jean em 19/11/2026.
 
 Substituída em parte pela DEC-200: de 14 a 17, o responsável não vê os grupos, nem se o adolescente quiser (a parte
 "salvo se o adolescente quiser" da Q-149).
+
+Substituída em parte pela DEC-209: de 14 a 17, o laudo vai à IA só para ser lido, como o de adulto; a Dani não
+conversa sobre o exame.
 
 ## DEC-063 — As informações novas
 
