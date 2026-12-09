@@ -22,6 +22,65 @@ const PASTA = path.join(RAIZ, 'cenarios', 'fotos');
 const TIPOS = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
 const MAX = 1500000;   // o mesmo do workflow 31 e da ia_config.foto_bytes
 
+// Os metadados de uma imagem (DEC-193). Na dúvida, recusa: só passa o arquivo que a conferência lê inteiro e que só
+// tem os pedaços da própria imagem. JPEG: começa no SOI, cada segmento com o tamanho certo, só APP0 (JFIF) e os da
+// imagem (nada de APP1 a APP15, que levam EXIF, XMP e IPTC, nem COM), e nada depois do EOI. PNG: a assinatura, só os
+// pedaços da imagem (nada de eXIf, tEXt, iTXt, zTXt, tIME) e o IEND no fim. WebP: RIFF…WEBP, só VP8, VP8L, VP8X,
+// ALPH e ICCP, com os tamanhos certos.
+function temMetadados(b, ext) {
+  try {
+    if (ext === '.jpg' || ext === '.jpeg') return !jpegLimpo(b);
+    if (ext === '.png') return !pngLimpo(b);
+    if (ext === '.webp') return !webpLimpo(b);
+  } catch (e) { return true; }
+  return true;
+}
+function jpegLimpo(b) {
+  if (b.length < 4 || b[0] !== 0xFF || b[1] !== 0xD8) return false;
+  const DA_IMAGEM = new Set([0xE0, 0xDB, 0xC4, 0xDD, 0xC0, 0xC1, 0xC2]);
+  let i = 2;
+  for (;;) {
+    if (i + 2 > b.length || b[i] !== 0xFF) return false;
+    const m = b[i + 1];
+    if (m === 0xD9) return i + 2 === b.length;                 // o EOI, e nada depois
+    if (i + 4 > b.length) return false;
+    if (!DA_IMAGEM.has(m) && m !== 0xDA) return false;          // APP1 a APP15, COM ou outro: recusa
+    const tam = b.readUInt16BE(i + 2);
+    if (tam < 2 || i + 2 + tam > b.length) return false;
+    i += 2 + tam;
+    if (m !== 0xDA) continue;
+    // Os dados da imagem depois do SOS: FF00 e RST0 a RST7 fazem parte deles; outro marcador encerra.
+    while (i + 1 < b.length && !(b[i] === 0xFF && b[i + 1] !== 0x00 && !(b[i + 1] >= 0xD0 && b[i + 1] <= 0xD7))) i++;
+    if (i + 1 >= b.length) return false;
+  }
+}
+function pngLimpo(b) {
+  const ASSINATURA = '89504e470d0a1a0a';
+  if (b.length < 8 || b.toString('hex', 0, 8) !== ASSINATURA) return false;
+  const DA_IMAGEM = new Set(['IHDR', 'PLTE', 'IDAT', 'tRNS', 'gAMA', 'cHRM', 'sRGB', 'iCCP', 'sBIT', 'pHYs', 'bKGD']);
+  for (let i = 8; ;) {
+    if (i + 12 > b.length) return false;
+    const tam = b.readUInt32BE(i), tipo = b.toString('latin1', i + 4, i + 8);
+    if (i + 12 + tam > b.length) return false;
+    if (tipo === 'IEND') return tam === 0 && i + 12 === b.length;
+    if (!DA_IMAGEM.has(tipo)) return false;
+    i += 12 + tam;
+  }
+}
+function webpLimpo(b) {
+  if (b.length < 12 || b.toString('latin1', 0, 4) !== 'RIFF' || b.toString('latin1', 8, 12) !== 'WEBP') return false;
+  if (b.readUInt32LE(4) + 8 !== b.length) return false;
+  const DA_IMAGEM = new Set(['VP8 ', 'VP8L', 'VP8X', 'ALPH', 'ICCP']);
+  for (let i = 12; i < b.length;) {
+    if (i + 8 > b.length) return false;
+    const tipo = b.toString('latin1', i, i + 4), tam = b.readUInt32LE(i + 4);
+    if (!DA_IMAGEM.has(tipo)) return false;
+    i += 8 + tam + (tam % 2);
+    if (i > b.length) return false;
+  }
+  return true;
+}
+
 // O formato (o 79 e a toada.gravar_ensaio_fotos conferem de novo).
 const erros = [];
 if (!Array.isArray(fotos) || fotos.length > 60) erros.push('fotos: uma lista de até 60');
@@ -43,12 +102,21 @@ for (const f of fotos || []) {
   if (!ext) { erros.push(`${onde}: falta cenarios/fotos/${f.id}.jpg (ou .png, .webp)`); continue; }
   const dados = fs.readFileSync(path.join(PASTA, f.id + ext));
   if (dados.length > MAX) erros.push(`${onde}: a imagem passa de 1,5 MB (reduza a 1024 px, como o app)`);
+  // O repositório é público (DEC-193): nenhuma imagem leva metadados. A foto do iPhone guarda no EXIF o lugar onde foi
+  // tirada (o GPS da casa), o aparelho e a hora; o PR que traz as fotos as regrava sem eles.
+  if (temMetadados(dados, ext)) erros.push(`${onde}: a imagem tem metadados (EXIF, XMP, IPTC, o lugar da foto) ou um formato que a conferência não lê inteiro: regrave sem eles (ImageMagick com -strip) antes do commit`);
   prontas.push({ id: f.id, titulo: String(f.titulo), nao_e_comida: f.nao_e_comida === true, itens, tipo: TIPOS[ext], imagem: dados.toString('base64') });
 }
-// Toda imagem da pasta tem a sua linha (uma foto sem linha nunca seria conferida).
-if (fs.existsSync(PASTA)) for (const nome of fs.readdirSync(PASTA)) {
-  const ext = path.extname(nome).toLowerCase();
-  if (TIPOS[ext] && !ids.has(path.basename(nome, path.extname(nome)))) erros.push(`cenarios/fotos/${nome}: sem linha em cenarios/fotos.json`);
+// Na pasta, só <id>.<jpg, jpeg, png ou webp em minúsculas> de uma linha de cenarios/fotos.json, um arquivo por id:
+// qualquer outro arquivo (.JPG, .heic, .tif, uma segunda versão da mesma foto) nunca seria conferido (DEC-193).
+if (fs.existsSync(PASTA)) {
+  const porId = {};
+  for (const nome of fs.readdirSync(PASTA)) {
+    const ext = path.extname(nome), id = path.basename(nome, ext);
+    if (!TIPOS[ext] || !ids.has(id)) { erros.push(`cenarios/fotos/${nome}: só entra <id>.jpg, .jpeg, .png ou .webp (minúsculas) de uma linha de cenarios/fotos.json`); continue; }
+    porId[id] = (porId[id] || 0) + 1;
+    if (porId[id] === 2) erros.push(`cenarios/fotos/${id}: mais de um arquivo para a mesma foto`);
+  }
 }
 if (erros.length) { for (const e of erros) console.log('::error title=cenarios/fotos.json::' + e); process.exit(1); }
 console.log(`cenarios/fotos.json: ${prontas.length} foto(s) no formato.`);

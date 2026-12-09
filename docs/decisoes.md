@@ -3,7 +3,27 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-193**.
+Próximo número livre: **DEC-194**.
+
+## DEC-193 — A credencial da Anthropic ligada, as fotos do ensaio no repositório público e o reenvio sem dobro
+
+09/12/2026. Saiu no PR da credencial, no `toada-sistema`: o passo 1 do roteiro
+[ligar-dani-e-foto.md](fase3/ligar-dani-e-foto.md). Responde a Q-268.
+
+- **O id da credencial "Anthropic (Toada)"** entrou no `scripts/credenciais.json` no lugar de `pendente` (o Jean criou
+  a credencial no n8n; o id não é segredo, a chave fica só lá). O workflow 20 (a conversa) e o 79 (o ensaio) ligaram; o
+  31 (a foto) segue desligado até o ensaio das 50 fotos e o SQL da `foto_credencial` (DEC-192). Para as pessoas, nada
+  abre ainda: a Dani fica `em_preparo` até o Jean publicar as instruções, e de 14 a 17 fechada até a `ia_14_a_17`.
+- **As fotos do ensaio ficam no repositório, que é público de vez** (decisão do Jean de 06/12/2026; responde a Q-268,
+  cuja sugestão esperava o repositório voltar a ser privado). O ensaio só roda pela Action, da `main`, e se repete com
+  as mesmas fotos a cada mudança das instruções; um caminho sem commit seria uma função nova, com as fotos guardadas no
+  servidor, ou um repositório privado só para elas. Por isso: só o prato, de cima, com o fundo neutro, sem pessoas, mãos,
+  rótulos com nome nem nada da casa; as fotos chegam pelo app do Claude, nunca pelo site do GitHub; e o PR as regrava
+  sem metadados e as confere antes do primeiro commit. O `ensaio_foto.mjs --conferir` (em todo PR) recusa, na dúvida, o
+  que não for imagem limpa: metadados (EXIF, XMP, IPTC, o lugar da foto, o GPS do iPhone), formato que ele não lê
+  inteiro, arquivo fora do padrão `<id>.jpg` e mais de um arquivo por foto.
+- **O "Tentar de novo" não grava a mensagem em dobro:** o PR 20 reenvia com o mesmo identificador da mensagem e traz o
+  SQL do `id_local` em `toada.mensagens`, único por pessoa ([plano.md](fase3/plano.md), item 6 das travas do PR 20).
 
 ## DEC-192 — A conversa quando a Dani não responde, os tetos do dia e a ordem para ligar a Dani e a foto
 

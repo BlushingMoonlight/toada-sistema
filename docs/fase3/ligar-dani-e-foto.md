@@ -23,19 +23,15 @@ flowchart TD
   I --> J
 ```
 
-## 1. O id da credencial no repositório
+## 1. O id da credencial no repositório (concluído em 09/12/2026)
 
-- **Quem:** o orquestrador (e o Jean, se o conector não ler).
-- **O quê:** o id da credencial "Anthropic (Toada)" entra no `scripts/credenciais.json`, no lugar de `pendente`, num
-  PR. O id não é segredo; a chave continua só no n8n.
-- **Se o conector "n8n Toada" não ler:** o Jean abre a credencial no n8n do Toada (Credentials › "Anthropic (Toada)");
-  o id é o último pedaço do endereço da página, depois de `/credentials/`. Ele manda só esse id ao orquestrador, nunca a
-  chave.
-- **O que o PR liga:** o workflow 20 (a conversa) e o 79 (o ensaio). O 31 (a foto) continua desligado (DEC-192).
-- **Depois do Merge:** o ensaio pode chamar a Anthropic. A Dani continua fechada para as pessoas (as instruções estão
+- **Feito:** o id da credencial "Anthropic (Toada)" entrou no `scripts/credenciais.json` no lugar de `pendente`
+  (DEC-193). O id não é segredo; a chave continua só no n8n.
+- **O que ligou:** o workflow 20 (a conversa) e o 79 (o ensaio). O 31 (a foto) continua desligado (DEC-192).
+- **O que isso muda:** o ensaio pode chamar a Anthropic. A Dani continua fechada para as pessoas (as instruções estão
   em rascunho, `em_preparo`) e a foto também (a `foto_credencial` segue falsa).
-- **Antes, no Console da Anthropic:** confira que a chave "Toada n8n" tem crédito. Sem crédito, o ensaio mostra a
-  falha e nada quebra.
+- **Antes do passo 3, no Console da Anthropic:** confira que a chave "Toada n8n" tem crédito. Sem crédito, o ensaio
+  mostra a falha e nada quebra.
 
 ## 2. Ler os textos fixos e as instruções da Dani (J8)
 
@@ -81,15 +77,31 @@ flowchart TD
 - **Como:** Você › Privacidade e dados: retirar e autorizar de novo a IA fora do Brasil (e, se pedir, a saúde). Ou
   excluir a conta de teste e criar outra.
 
-## 6. As 50 fotos de pratos (Q-268)
+## 6. As 50 fotos de pratos (DEC-193)
 
 - **Quem:** o Jean tira as fotos; um PR as põe em `cenarios/fotos/`.
-- **Antes:** só quando o repositório `toada-sistema` voltar a ser privado (hoje ele está público por um tempo).
+- **O caminho (DEC-193): no repositório, que é público.** Os repositórios ficam públicos de vez (decisão do Jean de
+  06/12/2026), e as fotos ficam lá mesmo assim. É o caminho que já está pronto e se repete igual: o ensaio só roda pela
+  Action, da `main`, lendo `cenarios/fotos/`, e roda de novo com as mesmas 50 fotos a cada mudança das instruções. Um
+  caminho sem commit precisaria de uma tela nova de envio com as fotos guardadas no servidor, ou de um repositório
+  privado só para elas, e os dois contrariam a decisão de tudo público ou são uma função nova (fluxo primeiro). Por
+  isso, a foto tem de poder ser pública.
+- **Antes de tirar:** no iPhone, desligue a localização da Câmera durante a sessão (Ajustes › Privacidade e Segurança ›
+  Serviços de Localização › Câmera › Nunca). É uma camada a mais; quem protege mesmo é a regravação abaixo.
 - **Como tirar:** 50 pratos variados do dia a dia (arroz, feijão, carne, salada, lanche, fruta, café da manhã),
-  **pesando cada alimento na balança** antes, em gramas. Só o prato: sem pessoas, mãos, rostos, documentos nem nada que
-  mostre a casa.
-- **Como entregar:** cada foto com a lista do que tem e os gramas de cada item (por exemplo: "arroz branco 120 g, feijão
-  carioca 140 g, frango grelhado 100 g").
+  **pesando cada alimento na balança** antes, em gramas. **Só o prato, de cima, com o fundo neutro:** sem pessoas,
+  mãos, rostos, documentos, rótulos ou embalagens com nome, nem nada da casa (janela, piso, objeto pessoal).
+- **Como entregar:** pelo app do Claude, na conversa com o orquestrador, como anexo; **nunca pelo site do GitHub**,
+  porque a foto do iPhone leva no arquivo o lugar onde foi tirada (o GPS da casa), e um arquivo enviado ao GitHub fica
+  público na hora e no histórico, mesmo apagado depois. Cada foto vai com a lista do que tem e os gramas de cada item
+  (por exemplo: "arroz branco 120 g, feijão carioca 140 g, frango grelhado 100 g").
+- **Antes das 50, uma de teste:** o Jean manda uma foto só, para conferir que o anexo chega à sessão como arquivo (e não
+  só como imagem para ler). Se não chegar, o orquestrador propõe outro jeito antes da sessão de fotos.
+- **O que o PR das fotos faz:** reduz cada foto a até 1024 px, regrava sem metadados (ImageMagick com `-strip`) e roda
+  o `ensaio_foto.mjs --conferir` **antes do primeiro commit**: nenhuma foto crua entra em commit nenhum, nem num
+  intermediário. A conferência roda de novo em todo PR e recusa, na dúvida, o que não for imagem limpa: metadados (EXIF,
+  XMP, IPTC, o lugar da foto), um formato que ela não lê inteiro (como a foto HEIC do iPhone com outro nome), arquivo
+  fora do padrão `<id>.jpg` e mais de um arquivo para a mesma foto.
 
 ## 7. Ensaio da foto
 
@@ -131,7 +143,7 @@ Todas têm uma sugestão em [questoes-abertas.md](../questoes-abertas.md); "mant
   recusas contadas) e Q-269 (o teto de 200 mensagens por pessoa por dia).
 - **Antes do passo 8:** Q-261 (as 50 fotos por dia), Q-262 (a foto da tabela nutricional depois), Q-263 (a pergunta
   do óleo depois), Q-264 (a linha de C2 de 14 a 17), Q-265 (o esforço e o teto da foto), Q-266 (a confiança ao mudar
-  um item), Q-267 (10 fotos por pedido no ensaio) e Q-268 (as fotos no repositório).
+  um item), Q-267 (10 fotos por pedido no ensaio). A Q-268 (as fotos no repositório) foi respondida pela DEC-193.
 
 ## Questões abertas para o Jean
 
