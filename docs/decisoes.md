@@ -3,40 +3,7 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-212**.
-
-## DEC-211 — O Hoje real vira o Início, e a conversa com a Dani entra no app
-
-09/12/2026. Saiu no PR 20 da entrega 1 (`toada`, com as capturas e este registro no `toada-sistema`). Aplica a DEC-164
-(o PR 20 troca o Início e tira a tela "Sua conta foi criada"), a DEC-193 e o item 6 da seção 6 do
-[plano da Fase 3](fase3/plano.md) (o `id_local` da conversa) e a DEC-198. O fluxo não muda: o Hoje (H) e a conversa (P)
-seguem a [árvore](fluxo/arvore.md); o que fica de fora até o servidor ter está listado abaixo.
-
-- **O Início é o Hoje** (`app/hoje/index.html`): a constante `T.INICIO` do `app.js` aponta para ele, a abertura com a
-  sessão do aparelho abre direto nele, e a `app/pronta.html` saiu (DEC-164). A barra de seções das telas reais passa a
-  ter Hoje, Comida e Você; Treino e Evolução entram com as entregas 2 e 4. A Comida e a Você ganham a entrada da conversa
-  no alto, como nas pranchetas.
-- **O que o Hoje mostra** vem do workflow 23 (o estado, o que espera a pessoa, a proposta da Dani, as metas e a porta da
-  Dani) e, para o que a pessoa comeu e bebeu hoje, do 30, o mesmo da Comida, porque o 23 ainda devolve o consumo e a
-  água vazios (Q-279). Uma coisa espera por vez: o alerta de segurança (com o encerrar de V6 e, na dor no peito e na
-  rabdomiólise, "Ligar para o 192" como ação principal), a conta pausada, o responsável que falta ("Reenviar convite")
-  ou a proposta ("Aplicar", "Agora não" e, depois de aplicar, "Desfazer" pela "Mudar meta"). Sem o treino de hoje (as
-  entregas 2 e 3), a ação principal é "Registrar refeição", e o "+ água" registra o copo da pessoa (com a fila sem
-  internet, como em C7). A mensagem da Dani para hoje fica vazia até a Q-226 (DEC-198); com a Dani fora do ar, aparece
-  o texto fixo de que ela volta logo. De 14 a 17, na gestação e com transtorno alimentar, o lugar das calorias não
-  aparece.
-- **A conversa** (`app/hoje/conversa.html`) lê o histórico e a porta pelo 20 e manda cada mensagem com o `id_local`; o
-  "Tentar de novo" reenvia a mesma mensagem com o mesmo `id_local`, para o servidor não gravar duas vezes; o
-  "Tentar de novo" só aparece quando a mensagem não saiu (sem rede ou erro do servidor), nunca depois da "volta logo"
-  já gravada. Quando o 20 diz que o número já foi com outro texto ou que a mensagem já não é a última
-  (`id_local_repetido`, `reenvio_antigo`), ela vai como mensagem nova, com número novo. A mensagem
-  que não saiu fica só naquela aba do aparelho até o "Tentar de novo". A porta fechada diz o motivo: o limite do dia e
-  a conversa desligada pelo responsável (a mensagem ainda passa pela segurança, DEC-140); a Dani fora do ar ou ainda
-  não publicada; de 14 a 17, a Dani fechada até a segurança infantil (DEC-198); e, sem a autorização da IA fora do
-  Brasil ou com a da versão 1, "Autorizar", que leva a V10 e volta para a conversa (DEC-186).
-- **Fica de fora até o servidor ter:** "Apagar a conversa" (em V7, num PR próprio), o registro de comida pela conversa
-  e o resumo do dia, a pergunta do dia (Q-227, DEC-198), o treino de hoje (entregas 2 e 3) e as mensagens mais antigas
-  que as últimas 50. Os textos que faltavam no `voz.md` entraram provisórios (Q-278).
+Próximo número livre: **DEC-208**.
 
 ## DEC-293 — A chamada única da página inicial continua "Pedir para entrar"
 
@@ -105,6 +72,49 @@ Substitui o visual da página inicial da DEC-151 (o conteúdo, a ordem e a açã
   o ritmo da página, e o rodapé diz que ele não mede nada da pessoa (regulacao.md).
 - **No `toada`:** `index.html`, `assets/design/pulso.css`, `assets/site/pulso.js`, `assets/vendor/three/` e os tokens
   (DEC-292), com o `verificar_design.mjs` (DEC-291). As capturas e o vídeo estão em [telas.md](design/telas.md).
+
+## DEC-211 — O Hoje real vira o Início, e a conversa com a Dani entra no app
+
+09/12/2026. Saiu no PR 20 da entrega 1 (`toada`, com as capturas e este registro no `toada-sistema`). Aplica a DEC-164
+(o PR 20 troca o Início e tira a tela "Sua conta foi criada"), a DEC-193 e o item 6 da seção 6 do
+[plano da Fase 3](fase3/plano.md) (o `id_local` da conversa), a DEC-198 e a DEC-210 (o reenvio da conversa). A
+trava da DEC-201 está cumprida: o Jean aprovou a seção 7 do `voz.md` em 09/12/2026, e a publicação dos textos, sem as
+marcas de rascunho, é o `sql/038` (DEC-215); as telas mostram o texto que o servidor manda. O fluxo não muda: o Hoje (H) e a conversa (P)
+seguem a [árvore](fluxo/arvore.md); o que fica de fora até o servidor ter está listado abaixo.
+
+- **O Início é o Hoje** (`app/hoje/index.html`): a constante `T.INICIO` do `app.js` aponta para ele, a abertura com a
+  sessão do aparelho abre direto nele, e a `app/pronta.html` saiu (DEC-164). A barra de seções das telas reais passa a
+  ter Hoje, Comida e Você; Treino e Evolução entram com as entregas 2 e 4. A Comida e a Você ganham a entrada da conversa
+  no alto, como nas pranchetas.
+- **O que o Hoje mostra** vem do workflow 23 (o estado, o que espera a pessoa, a proposta da Dani, as metas e a porta da
+  Dani) e, para o que a pessoa comeu e bebeu hoje, do 30, o mesmo da Comida, porque o 23 ainda devolve o consumo e a
+  água vazios (Q-279). Uma coisa espera por vez: o alerta de segurança (com o encerrar de V6), a conta pausada, o responsável que falta ("Reenviar convite")
+  ou a proposta ("Aplicar", "Agora não" e, depois de aplicar, "Desfazer" pela "Mudar meta"). Sem o treino de hoje (as
+  entregas 2 e 3), a ação principal é "Registrar refeição", e o "+ água" registra o copo da pessoa (com a fila sem
+  internet, como em C7). A mensagem da Dani para hoje fica vazia até a Q-226 (DEC-198); com a Dani fora do ar, aparece
+  o texto fixo de que ela volta logo. De 14 a 17, na gestação e com transtorno alimentar, o lugar das calorias não
+  aparece.
+- **Com um alerta de segurança aberto, a ação principal é a mais segura:** o primeiro telefone do alerta ("Ligar para
+  o 188" no sofrimento e no transtorno alimentar; "Ligar para o 192" na dor no peito, na rabdomiólise e no exame
+  crítico); na energia baixa, que não tem telefone, não há ação principal. "Registrar refeição" nunca é a principal com
+  um alerta aberto, e fica só como ação rápida. O vermelho segue só na dor no peito e na rabdomiólise (DEC-045). No
+  sofrimento, o resto do Hoje pausa (a 7.5: sem metas e sem ações rápidas); no transtorno alimentar, o alerta vem sem
+  título, como fala da Dani, com "Continuar conversando", e as calorias e o total do dia somem (a 7.4).
+- **A conversa** (`app/hoje/conversa.html`) lê o histórico e a porta pelo 20 e manda cada mensagem com o `id_local`; o
+  "Tentar de novo" reenvia a mesma mensagem com o mesmo `id_local`, para o servidor não gravar duas vezes; o
+  "Tentar de novo" só aparece quando a mensagem não saiu (sem rede ou erro do servidor), nunca depois da "volta logo"
+  já gravada. Quando o 20 diz que o número já foi com outro texto ou que a mensagem já não é a última
+  (`id_local_repetido`), ela vai sozinha como mensagem nova, com número novo, uma vez só. Quando a conversa já seguiu
+  depois dela (`reenvio_antigo`, DEC-210), nada sai sozinho e não aparece erro: a pessoa escolhe "Mandar de novo", e
+  ela vai como mensagem nova, com número novo. Uma mensagem por vez: com uma esperando a Dani ou o "Tentar de novo", o
+  "Enviar" leva ao "Tentar de novo". Ao reabrir a tela, a que não saiu não se repete se o servidor já a tem. A mensagem
+  que não saiu fica só naquela aba do aparelho até o "Tentar de novo". A porta fechada diz o motivo: o limite do dia e
+  a conversa desligada pelo responsável (a mensagem ainda passa pela segurança, DEC-140); a Dani fora do ar ou ainda
+  não publicada; de 14 a 17, a Dani fechada até a segurança infantil (DEC-198); e, sem a autorização da IA fora do
+  Brasil ou com a da versão 1, "Autorizar", que leva a V10 e volta para a conversa (DEC-186).
+- **Fica de fora até o servidor ter:** "Apagar a conversa" (em V7, num PR próprio), o registro de comida pela conversa
+  e o resumo do dia, a pergunta do dia (Q-227, DEC-198), o treino de hoje (entregas 2 e 3) e as mensagens mais antigas
+  que as últimas 50. Os textos que faltavam no `voz.md` entraram provisórios (Q-278).
 
 ## DEC-207 — O "Trocar e-mail" do responsável pelo padrão de mercado (a confirmar pelo Jean)
 
