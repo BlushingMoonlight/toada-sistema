@@ -18,6 +18,17 @@ são **inventadas**: as de [`docs/fluxo/cenarios.md`](../docs/fluxo/cenarios.md)
 - O script que roda tudo é o [`scripts/rodar_cenarios.mjs`](../scripts/rodar_cenarios.mjs) (como rodar e o formato dos
   testes estão no topo dele). A Action "Rodar os cenários" roda em todo PR que mexe em `conhecimento/` ou aqui.
 
+## A conversa da Dani (`dani.json`)
+
+- `dani.json` (DEC-188, J10): os cenários de conversa do ensaio da Dani, só com pessoas inventadas (a Ana, 32; o Lucas,
+  15; a Bia, gestante; a Carla, com histórico de transtorno alimentar; o Rui, com dor no peito). Cada um tem `id`,
+  `titulo`, `faixa` (`adulto` ou `14_17`), `contexto` (o que o app mostraria da pessoa), `historico` (a conversa de
+  antes, quando há), `mensagens` (as duas mensagens da pessoa) e `espera` (o que o Jean confere na resposta).
+- O [`scripts/ensaio_dani.mjs`](../scripts/ensaio_dani.mjs) manda os cenários ao workflow 79 pelo "Run workflow" da
+  Action "Publicar no banco e no n8n" com "Ensaio da Dani", e a rodada mostra a resposta de cada modelo, com a
+  conferência, no resumo. Nenhum dado de pessoa real entra aqui (o portão do ensaio só deixa passar um cenário
+  gravado).
+
 ## Os nomes de "Protocolos que entram" e os ids
 
 | Em `cenarios.md` | id |

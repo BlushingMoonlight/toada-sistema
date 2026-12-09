@@ -6,6 +6,8 @@
 -- Nenhum dado de pessoa real: e-mails @exemplo.test, a Ana (32) e o Lucas (15) de jornadas.md, e a Bia e o Davi, inventados.
 
 ALTER TABLE toada.pessoas DISABLE TRIGGER pessoa_aceita;
+-- As instruções da Dani publicadas (J8, sql/031): sem elas, a porta fica em_preparo (o teste personal_conversa.sql confere).
+UPDATE toada.textos_fixos SET estado = 'publicada', publicado_em = now() WHERE chave = 'dani.instrucoes';
 
 DO $$
 DECLARE

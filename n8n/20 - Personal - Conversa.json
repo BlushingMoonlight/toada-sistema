@@ -1,0 +1,2114 @@
+{
+  "name": "20 - Personal - Conversa",
+  "active": false,
+  "nodes": [
+    {
+      "id": "cf06f1f5-b135-5980-9439-2bf63f9aeb7b",
+      "name": "Leia-me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -900
+      ],
+      "parameters": {
+        "height": 720,
+        "width": 900,
+        "content": "## Conversa com a Dani (C, a conversa)\n\nDois webhooks do app (arquitetura.md, workflow 20; ia.md, seção 1), com o token no cabeçalho Authorization; o **porteiro (03)** diz quem é, e só a própria pessoa segue:\n\n- **POST /conversa** { texto, tela }: a mensagem da pessoa e a resposta da Dani.\n- **POST /conversa/historico** { antes, limite }: as mensagens de antes, a proposta que espera e a porta (toada.conversa_historico).\n\nO caminho da mensagem (DEC-188): a **porta** (toada.porta_dani: o consentimento e as instruções publicadas, J8) → a **segurança antes** (21): com sinal, só os textos fixos, sem IA → a **Base** (24) → **\"Montar o pedido\"**, o **portão** (toada.exigir_ia) e o corpo pronto do banco (toada.pedido_dani: o fixo com o cache primeiro, depois a Base e a pessoa, depois a conversa) → **\"Perguntar à Dani\"**, a API do Claude pela credencial da API do Claude (scripts/credenciais.json) (o modelo da conversa) → cortada, uma vez de novo com o teto maior → a **conferência** (toada.conferir_resposta) → a **segurança depois** (21, com o sinal da Dani) → **gravar** (toada.gravar_conversa: a resposta ou os textos fixos, a proposta em passos fixos, o uso) → responder. Depois de responder, o **resumo** (toada.pedido_resumo, com o portão, e o modelo das tarefas curtas), quando sai mensagem da janela.\n\nQuando a IA não responde (sem crédito, 429, 529, 5xx, 401, 403, tempo esgotado): **toada.registrar_falha_ia**: a pessoa lê \"a Dani volta logo\", o Hoje diz fora do ar por alguns minutos, a falha vai ao administrador só com o tipo, e o resto do app segue sem IA. A recusa do modelo não é falha: a pessoa lê \"não posso ajudar com isso aqui\" e conta só um evento sem pessoa (com sinal de risco, os textos fixos já saíram antes da IA). A resposta cortada duas vezes ou fora da conferência: \"não consegui\".\n\nFica **desligado** até a credencial existir no n8n (o id \"pendente\" em scripts/credenciais.json; a publicação pula este workflow). Nenhuma execução fica guardada: a conversa é dado sensível."
+      }
+    },
+    {
+      "id": "fb1a06a4-1c5e-5f2f-a39f-c2c5a22c62e0",
+      "name": "Receber a mensagem",
+      "webhookId": "1e558662-b4df-5ac9-9c14-4e39c4b24d90",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "conversa",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      }
+    },
+    {
+      "id": "71e06672-55d7-5162-98cc-a3fc5363dfd9",
+      "name": "Ler o pedido",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// { texto (1 a 2000 letras), tela (opcional) } e o token. O texto é da pessoa: vai ao banco como parâmetro, nunca no SQL.\nconst w = $('Receber a mensagem').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\nconst texto = typeof b.texto === 'string' ? b.texto.trim() : '';\nconst tela = typeof b.tela === 'string' && /^[A-Za-z0-9_./-]{1,40}$/.test(b.tela) ? b.tela : '';\nreturn [{ json: { ok: texto.length >= 1 && texto.length <= 2000, token, mensagem: JSON.stringify({ texto, tela }) } }];\n"
+      }
+    },
+    {
+      "id": "f01e1efa-8146-56f9-8f0b-c0f474981a39",
+      "name": "Pedido certo?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6c2ce2e7-90aa-5dd8-8ecf-494e8ad9f939",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "0a06196d-b1e8-5f7a-bdd9-2ba41f369721",
+      "name": "Conferir quem é",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        660,
+        -80
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "nome:03 - Sistema - Porteiro",
+          "mode": "id",
+          "cachedResultName": "03 - Sistema - Porteiro"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "b8efa7a6-6007-5472-b650-6f34ae619ba5",
+      "name": "É a própria pessoa?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        -80
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "5e2846b4-b198-5623-910a-665958c2a3cf",
+              "leftValue": "={{ $json.ok === true && $json.quem === 'pessoa' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "4bc02d0f-a257-58f2-9238-de46e5171cf3",
+      "name": "Abrir a conversa",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1100,
+        -160
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- A porta da Dani: o consentimento (toada.pode_ir_a_ia), a conversa ligada, o teto do dia e as instruções publicadas\n-- (J8, sql/031). Com a conversa desligada pelo responsável ou no teto do dia, a mensagem ainda passa pelo 21: os textos\n-- fixos de segurança continuam (DEC-140); sem sinal, a toada.pedido_dani fecha e nada vai à IA.\nSELECT toada.porta_dani($1::uuid) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.pessoa_id ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "084063ca-7ca2-5509-ac1c-f5d69af81eb3",
+      "name": "Conversa aberta?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        -160
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6167db8d-900d-5a2b-a938-ca7eab51b07d",
+              "leftValue": "={{ $json.r && ($json.r.aberta === true || ['conversa_desligada', 'limite_do_dia'].includes($json.r.motivo)) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "a3a74ec7-17dd-5ed8-891f-619cdabe1530",
+      "name": "Conferir antes da Dani",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        1540,
+        -240
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "nome:21 - Personal - Segurança",
+          "mode": "id",
+          "cachedResultName": "21 - Personal - Segurança"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "pessoa_id": "={{ $('É a própria pessoa?').first().json.pessoa_id }}",
+            "pedido": "={{ ({ tipo: 'mensagem', texto: JSON.parse($('Ler o pedido').first().json.mensagem).texto }) }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "pessoa_id",
+              "displayName": "pessoa_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "pedido",
+              "displayName": "pedido",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "object"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "afd64f42-a487-566c-8dcf-f8bc4e26471a",
+      "name": "Segurança conferida?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1760,
+        -240
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6a9c666d-db7a-50cb-8484-1e0476798071",
+              "leftValue": "={{ $json.ok === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "f145292f-34a7-5237-ac22-f2f9841c5651",
+      "name": "Resposta fixa?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1980,
+        -320
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3e4d4f76-e750-51fa-8fc5-c673f9082e75",
+              "leftValue": "={{ $json.responder_fixo === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "2a48cdc5-325a-5320-a47a-7a0a9acdea0d",
+      "name": "Gravar a resposta fixa",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        2200,
+        -480
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O sinal veio da lista, antes da IA: a pessoa recebe os textos fixos, nunca um texto gerado (DEC-011); \"onde dói\" sem a região.\nSELECT toada.gravar_conversa($1::uuid, $2::jsonb) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $('É a própria pessoa?').first().json.pessoa_id, JSON.stringify(Object.assign({ origem: 'texto_fixo', conferencia: $json }, JSON.parse($('Ler o pedido').first().json.mensagem))) ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "958c939c-b132-5ac0-80a9-d5d67b120ff1",
+      "name": "Buscar na Base",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        2200,
+        -240
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "nome:24 - Personal - Base",
+          "mode": "id",
+          "cachedResultName": "24 - Personal - Base"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "texto": "={{ JSON.parse($('Ler o pedido').first().json.mensagem).texto }}",
+            "faixa": "={{ $('Abrir a conversa').first().json.r.faixa }}",
+            "limite": "={{ 5 }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "texto",
+              "displayName": "texto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "faixa",
+              "displayName": "faixa",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "limite",
+              "displayName": "limite",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "fff9696c-9ef9-5aa0-9023-24cab83a495c",
+      "name": "Montar o pedido",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        2420,
+        -240
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O portão (toada.exigir_ia, sql/019): sem o consentimento, para aqui e nada vai à IA. Depois, o corpo pronto do banco\n-- (toada.pedido_dani, sql/031): o fixo com o cache primeiro, a Base e a pessoa, a conversa; e a mensagem da pessoa gravada.\nSELECT toada.exigir_ia($1::uuid) AS portao, toada.pedido_dani($1::uuid, $2::jsonb, $3::jsonb) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $('É a própria pessoa?').first().json.pessoa_id, $('Ler o pedido').first().json.mensagem, JSON.stringify($('Buscar na Base').first().json || {}) ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "53c54792-e57b-5736-88ce-62c62ae4d062",
+      "name": "Pedido montado?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2640,
+        -240
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1ea767ae-92d6-5a79-b18a-42a4d5ac82e3",
+              "leftValue": "={{ $json.r && $json.r.ok === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "e48f5bcf-4417-5e3e-897b-5ddc8b0c484f",
+      "name": "Perguntar à Dani",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        2860,
+        -320
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "anthropicApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "anthropic-version",
+              "value": "2026-10-21"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $json.r.corpo }}",
+        "options": {
+          "timeout": 90000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "anthropicApi": {
+          "id": "pendente",
+          "name": "Anthropic (Toada)"
+        }
+      }
+    },
+    {
+      "id": "99a881e8-ff80-5bd4-9f42-15501307722f",
+      "name": "Ler a resposta",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3080,
+        -320
+      ],
+      "parameters": {
+        "jsCode": "// Lê a resposta da API do Claude (a resposta inteira, sem erro de HTTP): o status, o stop_reason, o texto da saída\n// estruturada (o bloco de texto; o de raciocínio fica de fora) e o uso em tokens. A falha vira um tipo para a\n// toada.registrar_falha_ia (DEC-188), nunca o texto do erro: 429 limite, 529 sobrecarga, 5xx servidor, 401 chave,\n// 403 permissão, sem crédito (o 400 que diz \"credit balance\"), outro 4xx pedido inválido, sem resposta rede.\n// A recusa vem com 200 e stop_reason \"refusal\": quem diz que não serve é a toada.conferir_resposta.\nconst REPETIDA = false;\nconst j = $input.first().json || {};\nconst status = Number(j.statusCode || 0);\nconst b = j.body && typeof j.body === 'object' ? j.body : {};\nconst u = b.usage || {};\nlet uso = status === 200 ? { modelo: String(b.model || ''), entrada: Number(u.input_tokens) || 0, cache_leitura: Number(u.cache_read_input_tokens) || 0,\n  cache_escrita: Number(u.cache_creation_input_tokens) || 0, saida: Number(u.output_tokens) || 0 } : null;\nlet tipo = '';\nif (!status) tipo = 'rede';\nelse if (status === 429) tipo = 'limite';\nelse if (status === 529) tipo = 'sobrecarga';\nelse if (status >= 500) tipo = 'servidor';\nelse if (status === 401) tipo = 'chave';\nelse if (status === 402 || (status === 400 && /credit balance/i.test(JSON.stringify(b.error || {})))) tipo = 'sem_credito';\nelse if (status === 403) tipo = 'permissao';\nelse if (status !== 200) tipo = 'pedido_invalido';\nconst bloco = Array.isArray(b.content) ? b.content.find(c => c && c.type === 'text') : null;\nconst stop = String(b.stop_reason || '');\nconst estado = tipo ? 'falha' : (stop === 'max_tokens' && !REPETIDA ? 'cortada' : 'ok');\nreturn [{ json: { estado, tipo, saida: { stop_reason: stop, texto: bloco ? String(bloco.text || '') : '' }, uso } }];\n"
+      }
+    },
+    {
+      "id": "859b015e-e8ee-546a-8236-c9df70a213f7",
+      "name": "Cortada?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3300,
+        -320
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "26a98c23-edf7-5b4f-85c5-91afb06da230",
+              "leftValue": "={{ $json.estado === 'cortada' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "25edcee1-9fd4-5eeb-888a-2082562dc5a2",
+      "name": "Perguntar de novo",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        3520,
+        -480
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "anthropicApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "anthropic-version",
+              "value": "2026-10-21"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $('Montar o pedido').first().json.r.corpo_repeticao }}",
+        "options": {
+          "timeout": 90000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "anthropicApi": {
+          "id": "pendente",
+          "name": "Anthropic (Toada)"
+        }
+      }
+    },
+    {
+      "id": "a88705c4-87b8-540a-99b9-a63a8f16fc75",
+      "name": "Ler a repetição",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3740,
+        -480
+      ],
+      "parameters": {
+        "jsCode": "// Lê a resposta da API do Claude (a resposta inteira, sem erro de HTTP): o status, o stop_reason, o texto da saída\n// estruturada (o bloco de texto; o de raciocínio fica de fora) e o uso em tokens. A falha vira um tipo para a\n// toada.registrar_falha_ia (DEC-188), nunca o texto do erro: 429 limite, 529 sobrecarga, 5xx servidor, 401 chave,\n// 403 permissão, sem crédito (o 400 que diz \"credit balance\"), outro 4xx pedido inválido, sem resposta rede.\n// A recusa vem com 200 e stop_reason \"refusal\": quem diz que não serve é a toada.conferir_resposta.\nconst REPETIDA = true;\nconst j = $input.first().json || {};\nconst status = Number(j.statusCode || 0);\nconst b = j.body && typeof j.body === 'object' ? j.body : {};\nconst u = b.usage || {};\nlet uso = status === 200 ? { modelo: String(b.model || ''), entrada: Number(u.input_tokens) || 0, cache_leitura: Number(u.cache_read_input_tokens) || 0,\n  cache_escrita: Number(u.cache_creation_input_tokens) || 0, saida: Number(u.output_tokens) || 0 } : null;\n// A repetição soma o uso da primeira (as duas são cobradas).\nconst antes = $('Ler a resposta').first().json.uso;\nif (uso && antes) for (const k of ['entrada', 'cache_leitura', 'cache_escrita', 'saida']) uso[k] += Number(antes[k]) || 0;\nif (!uso && antes) uso = antes;\nlet tipo = '';\nif (!status) tipo = 'rede';\nelse if (status === 429) tipo = 'limite';\nelse if (status === 529) tipo = 'sobrecarga';\nelse if (status >= 500) tipo = 'servidor';\nelse if (status === 401) tipo = 'chave';\nelse if (status === 402 || (status === 400 && /credit balance/i.test(JSON.stringify(b.error || {})))) tipo = 'sem_credito';\nelse if (status === 403) tipo = 'permissao';\nelse if (status !== 200) tipo = 'pedido_invalido';\nconst bloco = Array.isArray(b.content) ? b.content.find(c => c && c.type === 'text') : null;\nconst stop = String(b.stop_reason || '');\nconst estado = tipo ? 'falha' : (stop === 'max_tokens' && !REPETIDA ? 'cortada' : 'ok');\nreturn [{ json: { estado, tipo, saida: { stop_reason: stop, texto: bloco ? String(bloco.text || '') : '' }, uso } }];\n"
+      }
+    },
+    {
+      "id": "1b060408-95c3-5281-a8de-a21aaa6275ad",
+      "name": "Respondeu?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3960,
+        -320
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "fc171ac0-e23b-572f-abdd-968cc0b24973",
+              "leftValue": "={{ $json.estado === 'ok' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7d2f7253-db07-5af5-a704-b38245d138c2",
+      "name": "Conferir a resposta",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        4180,
+        -400
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- A conferência da resposta no banco (sql/031): a recusa, o corte, o formato, o tamanho, as palavras que a Dani nunca usa\n-- e, sem calorias à vista ou de 14 a 17, nenhuma caloria nem peso.\nSELECT toada.conferir_resposta($1::uuid, $2::jsonb) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $('É a própria pessoa?').first().json.pessoa_id, JSON.stringify($json.saida || {}) ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "fb4c9f5c-389e-5e8c-837e-2826af0734fe",
+      "name": "Resposta conferida?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        4400,
+        -400
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "88fd5b96-b0ca-5a38-ba90-eed061c05149",
+              "leftValue": "={{ $json.r && $json.r.ok === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "c9b2e6e4-ac66-5a9f-a08a-8055c5bd85c6",
+      "name": "Conferir depois da Dani",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        4620,
+        -480
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "nome:21 - Personal - Segurança",
+          "mode": "id",
+          "cachedResultName": "21 - Personal - Segurança"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "pessoa_id": "={{ $('É a própria pessoa?').first().json.pessoa_id }}",
+            "pedido": "={{ ({ tipo: 'resposta', texto: JSON.parse($('Ler o pedido').first().json.mensagem).texto, sinal_ia: $json.r.resposta.sinais || [] }) }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "pessoa_id",
+              "displayName": "pessoa_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "pedido",
+              "displayName": "pedido",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "object"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "312c6505-c483-5206-a542-380b054f7a26",
+      "name": "Segurança depois?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        4840,
+        -480
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "4a74b110-d5b9-5384-b5ca-024c0f49fe3a",
+              "leftValue": "={{ $json.ok === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "2082951a-877b-50c2-b8b7-b505a9b73bc4",
+      "name": "Juntar a resposta",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5060,
+        -560
+      ],
+      "parameters": {
+        "jsCode": "// O que vai à toada.gravar_conversa: a resposta conferida, a conferência do 21 (com sinal, os textos fixos no lugar),\n// o uso da API (a repetição já soma a primeira) e a mensagem da pessoa.\nconst api = $('Ler a repetição').isExecuted ? $('Ler a repetição').first().json : $('Ler a resposta').first().json;\nreturn [{ json: { dados: JSON.stringify({ origem: 'ia', mensagem_id: $('Montar o pedido').first().json.r.mensagem_id,\n  resposta: $('Conferir a resposta').first().json.r.resposta, conferencia: $input.first().json, uso: api.uso || null }) } }];\n"
+      }
+    },
+    {
+      "id": "0e598e0e-c4f0-5c61-a40a-be9f1eee9b4a",
+      "name": "Gravar a conversa",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        5280,
+        -560
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- A resposta (ou os textos fixos), a proposta em passos fixos (J3), o uso e o sucesso da IA (sql/031).\nSELECT toada.gravar_conversa($1::uuid, $2::jsonb) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $('É a própria pessoa?').first().json.pessoa_id, $json.dados ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "a8b1e805-85a5-55d5-a059-5af2832e2320",
+      "name": "Responder a conversa",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        5720,
+        -560
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: $json.r.ok === true, motivo: $json.r.motivo, respostas: $json.r.respostas, proposta: $json.r.proposta }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "5a8b2d8e-307b-53de-967a-878c404f0daa",
+      "name": "Montar a falha",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4620,
+        -160
+      ],
+      "parameters": {
+        "jsCode": "// A IA não respondeu (o tipo da falha do serviço), recusou (não é falha: \"não posso ajudar com isso aqui\") ou a resposta\n// não serviu (cortada duas vezes, fora da conferência): a pessoa nunca fica sem resposta (DEC-188). Só o tipo, nunca o texto.\nconst api = $('Ler a repetição').isExecuted ? $('Ler a repetição').first().json : $('Ler a resposta').first().json;\nconst c = $input.first().json.r;\nconst tipo = c && c.ok === false ? ({ recusa: 'recusa', cortada: 'cortada' }[c.motivo] || 'resposta_invalida') : (api.tipo || 'servidor');\nreturn [{ json: { dados: JSON.stringify({ onde: 'conversa', tipo, mensagem_id: $('Montar o pedido').first().json.r.mensagem_id, uso: api.uso || null }) } }];\n"
+      }
+    },
+    {
+      "id": "15bfaf12-4efc-559a-b5c4-6f6e057e8455",
+      "name": "Registrar a falha",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        4840,
+        -160
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- \"A Dani volta logo\" (o serviço) ou \"não consegui\" (a resposta), a Dani fora do ar por alguns minutos no Hoje e a falha\n-- ao administrador só com o tipo (toada.registrar_falha_ia, sql/031).\nSELECT toada.registrar_falha_ia($1::uuid, $2::jsonb) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $('É a própria pessoa?').first().json.pessoa_id, $json.dados ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "03a4c1d9-3cdc-570d-8759-645fd8dab169",
+      "name": "Responder a falha",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        5060,
+        -160
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, respostas: $json.r.respostas, fora_do_ar: $json.r.fora_do_ar === true }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "f65c5cb1-62bb-5ea1-a51a-0cc2d00a333d",
+      "name": "Responder conversa fechada",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: ($json.r && $json.r.motivo) || 'fechada' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "2ff36b82-70c0-586e-90ea-14fe2efb2cc1",
+      "name": "Responder pedido inválido",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        200
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'pedido_invalido' }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    },
+    {
+      "id": "a8ba22e1-f30f-5d86-b3c6-9e1ac93c17f4",
+      "name": "Responder sem sessão",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        40
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: $json.ok === true ? 'so_a_pessoa' : ($json.motivo || 'sem_sessao') }) }}",
+        "options": {
+          "responseCode": 401
+        }
+      }
+    },
+    {
+      "id": "be82a43d-7075-5b03-a65c-7ddc6cacddf6",
+      "name": "Responder erro do servidor",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        3080,
+        200
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'erro' }) }}",
+        "options": {
+          "responseCode": 500
+        }
+      }
+    },
+    {
+      "id": "2912a510-729d-524c-936f-0c6769f8fcc0",
+      "name": "Precisa de resumo?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        5940,
+        -560
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "116ead81-ab82-5831-b05f-be71eb1eebee",
+              "leftValue": "={{ $('Gravar a conversa').isExecuted && $('Gravar a conversa').first().json.r.precisa_resumo === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "6bb7096b-5020-5eb7-91f7-5479f919c610",
+      "name": "Montar o resumo",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        6160,
+        -640
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O portão (toada.exigir_ia) e o corpo do resumo (toada.pedido_resumo, sql/031): o modelo das tarefas curtas, as\n-- instruções publicadas com o cache e as mensagens que saíram da janela, como dado.\nSELECT toada.exigir_ia($1::uuid) AS portao, toada.pedido_resumo($1::uuid) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $('É a própria pessoa?').first().json.pessoa_id ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "03e30f6a-6da8-55b2-9958-d1f33e5206b8",
+      "name": "Resumo montado?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        6380,
+        -640
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "29018ccb-0242-5eda-ac21-94d2a0884691",
+              "leftValue": "={{ $json.r && $json.r.ok === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "f933d8f8-860f-5299-b2d2-0d947bc8844b",
+      "name": "Resumir a conversa",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        6600,
+        -720
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "anthropicApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "anthropic-version",
+              "value": "2026-10-21"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $json.r.corpo }}",
+        "options": {
+          "timeout": 90000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "anthropicApi": {
+          "id": "pendente",
+          "name": "Anthropic (Toada)"
+        }
+      }
+    },
+    {
+      "id": "ec703b6d-a860-5a80-b271-4251fb3e4581",
+      "name": "Ler o resumo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        6820,
+        -720
+      ],
+      "parameters": {
+        "jsCode": "// Lê a resposta da API do Claude (a resposta inteira, sem erro de HTTP): o status, o stop_reason, o texto da saída\n// estruturada (o bloco de texto; o de raciocínio fica de fora) e o uso em tokens. A falha vira um tipo para a\n// toada.registrar_falha_ia (DEC-188), nunca o texto do erro: 429 limite, 529 sobrecarga, 5xx servidor, 401 chave,\n// 403 permissão, sem crédito (o 400 que diz \"credit balance\"), outro 4xx pedido inválido, sem resposta rede.\n// A recusa vem com 200 e stop_reason \"refusal\": quem diz que não serve é a toada.conferir_resposta.\nconst REPETIDA = true;\nconst j = $input.first().json || {};\nconst status = Number(j.statusCode || 0);\nconst b = j.body && typeof j.body === 'object' ? j.body : {};\nconst u = b.usage || {};\nlet uso = status === 200 ? { modelo: String(b.model || ''), entrada: Number(u.input_tokens) || 0, cache_leitura: Number(u.cache_read_input_tokens) || 0,\n  cache_escrita: Number(u.cache_creation_input_tokens) || 0, saida: Number(u.output_tokens) || 0 } : null;\nlet tipo = '';\nif (!status) tipo = 'rede';\nelse if (status === 429) tipo = 'limite';\nelse if (status === 529) tipo = 'sobrecarga';\nelse if (status >= 500) tipo = 'servidor';\nelse if (status === 401) tipo = 'chave';\nelse if (status === 402 || (status === 400 && /credit balance/i.test(JSON.stringify(b.error || {})))) tipo = 'sem_credito';\nelse if (status === 403) tipo = 'permissao';\nelse if (status !== 200) tipo = 'pedido_invalido';\nconst bloco = Array.isArray(b.content) ? b.content.find(c => c && c.type === 'text') : null;\nconst stop = String(b.stop_reason || '');\nconst estado = tipo ? 'falha' : (stop === 'max_tokens' && !REPETIDA ? 'cortada' : 'ok');\nreturn [{ json: { estado, tipo, saida: { stop_reason: stop, texto: bloco ? String(bloco.text || '') : '' }, uso } }];\n"
+      }
+    },
+    {
+      "id": "4b38ffbb-1e6d-5f99-bae1-2bab4332f3bb",
+      "name": "Resumo veio?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        7040,
+        -720
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "04810ed7-5ccd-5e88-820e-6d0cf80755bf",
+              "leftValue": "={{ $json.estado === 'ok' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "d0995997-bb51-5b55-a859-ffea2ab017cf",
+      "name": "Gravar o resumo",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueRegularOutput",
+      "position": [
+        7260,
+        -800
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O resumo no formato fixo, sem fato de saúde (conferido no banco: com fato, nada se grava), e o uso (sql/031).\nSELECT toada.gravar_resumo($1::uuid, $2::jsonb, $3::bigint, $4::jsonb) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $('É a própria pessoa?').first().json.pessoa_id, JSON.stringify($json.saida || {}), String($('Montar o resumo').first().json.r.ate_mensagem), JSON.stringify($json.uso || null) ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "37d815ed-3f44-5e5c-b5a7-67e1da56efc8",
+      "name": "Registrar a falha do resumo",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueRegularOutput",
+      "position": [
+        7260,
+        -640
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O resumo não veio: a falha ao administrador, só com o tipo; o resumo de antes continua (sql/031).\nSELECT toada.registrar_falha_ia($1::uuid, $2::jsonb) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $('É a própria pessoa?').first().json.pessoa_id, JSON.stringify({ onde: 'resumo', tipo: $json.tipo || 'servidor', uso: $json.uso || null }) ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "14651443-fb77-5202-bb62-4cd579ab7907",
+      "name": "Receber o histórico",
+      "webhookId": "70dc3fea-0d55-5f6f-ba53-e77f0e756ec8",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        600
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "conversa/historico",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      }
+    },
+    {
+      "id": "d5e013fa-6420-534f-8338-7f8201dc020a",
+      "name": "Ler o pedido (histórico)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        600
+      ],
+      "parameters": {
+        "jsCode": "// { antes (o id da mensagem mais antiga que o app já tem, opcional), limite (1 a 100) } e o token.\nconst w = $('Receber o histórico').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\nconst antes = b.antes === undefined || b.antes === null ? '' : String(b.antes);\nconst ok = antes === '' || /^[1-9][0-9]{0,17}$/.test(antes);\nconst limite = Math.min(Math.max(Math.round(Number(b.limite) || 30), 1), 100);\nreturn [{ json: { ok, token, antes, limite } }];\n"
+      }
+    },
+    {
+      "id": "1517e08f-edfb-598b-a52b-c038810442c7",
+      "name": "Pedido certo? (histórico)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        600
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "fc4c87cc-8054-512a-baaa-950930039e4e",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b47d425d-d6e9-59dd-b13a-69a9bb133858",
+      "name": "Conferir quem é (histórico)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        660,
+        520
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "nome:03 - Sistema - Porteiro",
+          "mode": "id",
+          "cachedResultName": "03 - Sistema - Porteiro"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "1dbd7a41-74ba-5c60-bac6-ecc835ac6362",
+      "name": "É a própria pessoa? (histórico)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        520
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1de46141-b104-5468-95f6-9b0de353e7b5",
+              "leftValue": "={{ $json.ok === true && $json.quem === 'pessoa' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "f18d15dc-c8b5-5e1a-8171-3dcd8542b6ae",
+      "name": "Ler a conversa",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1100,
+        440
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- As mensagens de antes (até 100 por vez), a proposta que espera e a porta da Dani (sql/031).\nSELECT toada.conversa_historico($1::uuid, NULLIF($2, '')::bigint, $3::integer) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o pedido (histórico)').first().json.antes, $('Ler o pedido (histórico)').first().json.limite ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "857a736b-0cbf-5e8b-842e-56118bbb0f72",
+      "name": "Responder o histórico",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1320,
+        440
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.r) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "e416a2aa-318c-5587-b401-2c3054faf61a",
+      "name": "Responder pedido inválido (histórico)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        760
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'pedido_invalido' }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    },
+    {
+      "id": "f6350412-6812-5e4a-a20f-bde4a755f4dc",
+      "name": "Responder sem sessão (histórico)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        640
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: $json.ok === true ? 'so_a_pessoa' : ($json.motivo || 'sem_sessao') }) }}",
+        "options": {
+          "responseCode": 401
+        }
+      }
+    },
+    {
+      "id": "c3069094-7f97-5f93-a88a-9da6b55e0709",
+      "name": "Responder erro do servidor (histórico)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1320,
+        760
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'erro' }) }}",
+        "options": {
+          "responseCode": 500
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Receber a mensagem": {
+      "main": [
+        [
+          {
+            "node": "Ler o pedido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o pedido": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo?": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é": {
+      "main": [
+        [
+          {
+            "node": "É a própria pessoa?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É a própria pessoa?": {
+      "main": [
+        [
+          {
+            "node": "Abrir a conversa",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Abrir a conversa": {
+      "main": [
+        [
+          {
+            "node": "Conversa aberta?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conversa aberta?": {
+      "main": [
+        [
+          {
+            "node": "Conferir antes da Dani",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder conversa fechada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir antes da Dani": {
+      "main": [
+        [
+          {
+            "node": "Segurança conferida?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Segurança conferida?": {
+      "main": [
+        [
+          {
+            "node": "Resposta fixa?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resposta fixa?": {
+      "main": [
+        [
+          {
+            "node": "Gravar a resposta fixa",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Buscar na Base",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gravar a resposta fixa": {
+      "main": [
+        [
+          {
+            "node": "Responder a conversa",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar na Base": {
+      "main": [
+        [
+          {
+            "node": "Montar o pedido",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar o pedido": {
+      "main": [
+        [
+          {
+            "node": "Pedido montado?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido montado?": {
+      "main": [
+        [
+          {
+            "node": "Perguntar à Dani",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder conversa fechada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Perguntar à Dani": {
+      "main": [
+        [
+          {
+            "node": "Ler a resposta",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ler a resposta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler a resposta": {
+      "main": [
+        [
+          {
+            "node": "Cortada?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cortada?": {
+      "main": [
+        [
+          {
+            "node": "Perguntar de novo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respondeu?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Perguntar de novo": {
+      "main": [
+        [
+          {
+            "node": "Ler a repetição",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ler a repetição",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler a repetição": {
+      "main": [
+        [
+          {
+            "node": "Respondeu?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respondeu?": {
+      "main": [
+        [
+          {
+            "node": "Conferir a resposta",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Montar a falha",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir a resposta": {
+      "main": [
+        [
+          {
+            "node": "Resposta conferida?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resposta conferida?": {
+      "main": [
+        [
+          {
+            "node": "Conferir depois da Dani",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Montar a falha",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir depois da Dani": {
+      "main": [
+        [
+          {
+            "node": "Segurança depois?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Segurança depois?": {
+      "main": [
+        [
+          {
+            "node": "Juntar a resposta",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Juntar a resposta": {
+      "main": [
+        [
+          {
+            "node": "Gravar a conversa",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gravar a conversa": {
+      "main": [
+        [
+          {
+            "node": "Responder a conversa",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar a falha": {
+      "main": [
+        [
+          {
+            "node": "Registrar a falha",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar a falha": {
+      "main": [
+        [
+          {
+            "node": "Responder a falha",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Responder a conversa": {
+      "main": [
+        [
+          {
+            "node": "Precisa de resumo?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Precisa de resumo?": {
+      "main": [
+        [
+          {
+            "node": "Montar o resumo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar o resumo": {
+      "main": [
+        [
+          {
+            "node": "Resumo montado?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resumo montado?": {
+      "main": [
+        [
+          {
+            "node": "Resumir a conversa",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resumir a conversa": {
+      "main": [
+        [
+          {
+            "node": "Ler o resumo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ler o resumo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o resumo": {
+      "main": [
+        [
+          {
+            "node": "Resumo veio?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resumo veio?": {
+      "main": [
+        [
+          {
+            "node": "Gravar o resumo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar a falha do resumo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber o histórico": {
+      "main": [
+        [
+          {
+            "node": "Ler o pedido (histórico)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o pedido (histórico)": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (histórico)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (histórico)": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é (histórico)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido (histórico)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é (histórico)": {
+      "main": [
+        [
+          {
+            "node": "É a própria pessoa? (histórico)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor (histórico)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É a própria pessoa? (histórico)": {
+      "main": [
+        [
+          {
+            "node": "Ler a conversa",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão (histórico)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler a conversa": {
+      "main": [
+        [
+          {
+            "node": "Responder o histórico",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor (histórico)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "saveManualExecutions": false,
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "errorWorkflow": "nome:01 - Sistema - Falhas",
+    "timezone": "America/Sao_Paulo",
+    "executionOrder": "v1",
+    "availableInMCP": false,
+    "callerPolicy": "workflowsFromSameOwner"
+  }
+}

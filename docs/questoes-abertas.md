@@ -10,7 +10,7 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-252**. (A Q-129, a Q-228 e a Q-229 ficaram sem uso.)
+Próximo número livre: **Q-261**. (A Q-129, a Q-228 e a Q-229 ficaram sem uso.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
@@ -115,10 +115,37 @@ DEC-102, e o artigo (Q-185), a DEC-105. Depois vêm as tarefas do Jean, separada
   chave:** um SQL novo, no mesmo PR que puser esse system prompt nas instruções de 14 a 17; ela não liga pela tela
   Chaves (ia.md).
 - **Q-251** Os consentimentos da IA fora do Brasil e de saúde dados com o texto da versão 1 (o do provedor de
-  antes) nas contas de teste (DEC-186). A porta (`toada.pode_ir_a_ia`) não lê a versão. **Condição do PR 20** (o
-  workflow da conversa): a Dani não abre para quem deu o consentimento da IA fora do Brasil na versão 1, que citava a
-  OpenAI. **Sugestão:** o PR 20 faz a porta pedir a versão 2 (um SQL novo, com o motivo de dar de novo), e o Jean
-  retira e autoriza de novo, em Você › Privacidade e dados, nas contas de teste dele (ou as exclui) (entrada.md).
+  antes) nas contas de teste (DEC-186). A porta já pede a versão 2: com a versão 1, a `toada.pode_ir_a_ia` fecha com
+  `ia_fora_do_brasil_texto_antigo` (`sql/031`, DEC-188). **Sugestão:** o Jean retira e autoriza de novo, em Você ›
+  Privacidade e dados, nas contas de teste dele (ou as exclui), antes do PR 20 (entrada.md).
+- **Q-252** A `memoria` (os fatos curtos que a Dani guarda, com V7 para ver e apagar) não entrou no PR 19b: a Dani
+  conversa com a janela e o resumo, sem guardar fato solto (DEC-188). **Sugestão:** a memória entra num PR próprio,
+  junto com a tela V7, depois da calibração (J10), para a pessoa ver e apagar desde o primeiro fato (ia.md).
+- **Q-253** A credencial `anthropicApi` do n8n põe a chave no cabeçalho `x-api-key` e pode pôr também um
+  `anthropic-version` dela; o workflow 20 manda o `anthropic-version` da DEC-186. Não deu para conferir aqui qual dos
+  dois chega à API. **Sugestão:** o primeiro "Ensaio da Dani" confere; se a da credencial ganhar, um PR pequeno acerta o pedido antes de ligar o 20 (arquitetura.md).
+- **Q-254** Retirar o consentimento de saúde fecha a Dani, mas não apaga a conversa (ela fica até "Apagar tudo" ou a
+  exclusão, J11). **Sugestão:** manter; dizer na tela de retirar que a conversa fica até a pessoa apagar (ia.md).
+- **Q-255** Apagar só a conversa, ou "esquecer isto": o servidor já apaga a conversa inteira (as mensagens, o resumo e
+  as propostas, sem as metas), mas a árvore não tem o lugar, e o resumo não é refeito por pedido. **Sugestão:** um
+  "Apagar a conversa" no fim de V7, no PR da tela; o "esquecer" fato a fato vem com a memória (Q-252), refazendo o
+  resumo como diz o dados.md (arvore.md).
+- **Q-256** A IA recusar o pedido por erro no pedido (o 400, que não é falta de crédito) vai ao 01 como falha, como a
+  falta de crédito, mas a pessoa lê "não consegui", não "a Dani volta logo". **Sugestão:** manter; é erro do Toada, e o
+  aviso ao 01 é o jeito de ver (ia.md).
+- **Q-257** Os números da conversa (`toada.ia_config`: os modelos, a janela, o resumo, os tetos, o esforço e os 10
+  minutos do "fora do ar") só mudam por SQL novo, sem tela. **Sugestão:** manter até a calibração (J10); uma tela no
+  administrador só se a calibração mudar muito (arquitetura.md).
+- **Q-258** O uso do resumo é anotado como `conversa` na `uso_ia`, que não tem a função `resumo`: o Custo de IA soma os
+  dois juntos (o modelo separa). **Sugestão:** um SQL novo acrescenta `resumo` quando o Custo de IA precisar mostrar à
+  parte (arquitetura.md).
+- **Q-259** O ensaio da Dani é o workflow 79, e não o 78 que a DEC-187 cita (J10), para o 78 dos protocolos não sair do
+  ar enquanto a credencial não existe (DEC-188). Cada rodada faz 30 chamadas (15 variantes, em duas mensagens),
+  dentro dos 5 minutos do webhook. **Sugestão:** manter o 79; a DEC-187 passa a citar o 79 quando as duas estiverem na
+  `main` (arquitetura.md).
+- **Q-260** A recusa do modelo é contada em `eventos_seguranca` como `recusa_ia` (sem a pessoa e sem o texto), e a tela
+  Segurança das pessoas conta. **Sugestão:** manter; se as recusas subirem, o ensaio mostra qual cenário recusa e as
+  instruções mudam (administrador.md).
 
 ## Tarefas fora do esqueleto (DEC-031)
 

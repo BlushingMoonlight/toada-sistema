@@ -1,5 +1,6 @@
 // Conversa com a API pública do n8n (Configurações › n8n API). Usa os segredos N8N_URL e N8N_API_KEY (DEC-005).
 // Base: o scripts/n8n_api.mjs do rxsync-sistema. A diferença: o workflow de erro também é referido pelo nome.
+import fs from 'node:fs';
 export const BASE = (process.env.N8N_URL || '').replace(/\/+$/, '');
 const KEY = process.env.N8N_API_KEY || '';
 
@@ -45,6 +46,15 @@ export function corpoWorkflow(w, chaves = SETTINGS_OK) {
   const settings = {};
   for (const k of chaves) if (w.settings && w.settings[k] !== undefined) settings[k] = w.settings[k];
   return { name: w.name, nodes: w.nodes, connections: w.connections || {}, settings };
+}
+
+// As credenciais que o workflow usa e que ainda não existem no n8n (id "pendente" em scripts/credenciais.json, DEC-188).
+// Workflow com alguma delas não é publicado e a cópia diária não apaga o arquivo dele.
+export function esperaCredencial(w) {
+  let lista = [];
+  try { lista = JSON.parse(fs.readFileSync('scripts/credenciais.json', 'utf8')).credenciais.filter(c => c.pendente); } catch (e) { return []; }
+  const usadas = (w.nodes || []).flatMap(n => Object.values(n.credentials || {}).map(c => c && c.name));
+  return lista.filter(c => usadas.includes(c.nome)).map(c => c.nome);
 }
 
 // Nome do arquivo no repositório para um workflow ("4/9 - Teste" -> "4_9 - Teste.json").

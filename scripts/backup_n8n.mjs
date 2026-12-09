@@ -2,7 +2,7 @@
 // Assim, o que for mudado direto na tela do n8n também fica guardado (e aparece no diff do commit [backup]).
 // Uso: node scripts/backup_n8n.mjs (com N8N_URL e N8N_API_KEY)
 import fs from 'node:fs'; import path from 'node:path';
-import { api, listarWorkflows, nomeArquivo, exigirConfig } from './n8n_api.mjs';
+import { api, listarWorkflows, nomeArquivo, exigirConfig, esperaCredencial } from './n8n_api.mjs';
 exigirConfig();
 const PASTA = path.resolve('n8n');
 fs.mkdirSync(PASTA, { recursive: true });
@@ -21,5 +21,7 @@ for (const w of lista) {
   fs.writeFileSync(path.join(PASTA, arq), JSON.stringify(salvar, null, 2) + '\n');
 }
 // Workflow apagado no n8n: tira o arquivo daqui também (fica no histórico do Git). O LEIA-ME.md fica.
-for (const f of fs.readdirSync(PASTA)) if (f.endsWith('.json') && !usados.has(f)) { fs.unlinkSync(path.join(PASTA, f)); console.log('removido do repositório (não existe mais no n8n):', f); }
+// O que espera uma credencial ainda não criada (id "pendente", DEC-188) nunca foi ao n8n: fica.
+const esperando = f => { try { return esperaCredencial(JSON.parse(fs.readFileSync(path.join(PASTA, f), 'utf8'))).length > 0; } catch (e) { return false; } };
+for (const f of fs.readdirSync(PASTA)) if (f.endsWith('.json') && !usados.has(f) && !esperando(f)) { fs.unlinkSync(path.join(PASTA, f)); console.log('removido do repositório (não existe mais no n8n):', f); }
 console.log(`::notice title=Cópia::${lista.length} workflows copiados.`);

@@ -5,12 +5,13 @@
 // --diferentes: só os que faltam no n8n ou estão diferentes do arquivo (DEC-108), mais os da lista de --alterados
 // <arquivo> (os mudados no push), que entram sempre. É o que a Action usa no Merge: o que mudou no push é publicado, e o
 // que ficou para trás numa publicação que falhou entra na próxima.
+// Pula o workflow que usa uma credencial ainda não criada no n8n (id "pendente", DEC-188).
 // Acha o workflow pelo id do arquivo; se não achar, pelo nome; se não existir, cria. Se o arquivo diz "active": true,
 // o workflow fica ativo (e é religado para valer a versão nova).
 // Base: o scripts/publicar_n8n.mjs do rxsync-sistema. A diferença: o workflow de erro ("errorWorkflow": "nome:...")
 // também vira o código real, e quem é o workflow de erro de outro é publicado antes dele.
 import fs from 'node:fs'; import path from 'node:path';
-import { api, listarWorkflows, corpoWorkflow, SETTINGS_BASICAS, exigirConfig, resolverNomes, ordenarPorDependencias, nomesChamados, diferencaDoVivo } from './n8n_api.mjs';
+import { api, listarWorkflows, corpoWorkflow, SETTINGS_BASICAS, exigirConfig, resolverNomes, ordenarPorDependencias, nomesChamados, diferencaDoVivo, esperaCredencial } from './n8n_api.mjs';
 
 // O git escreve nomes com acento entre aspas e com códigos ("n8n/30 - Comida - Refei\303\247\303\243o.json").
 function desfazerAspasDoGit(s) {
@@ -42,6 +43,12 @@ else if (args[0] === '--lista') {
 const filtro = args.includes('--infra') ? 'infra' : (args.includes('--resto') ? 'resto' : '');
 const ehInfra = f => /^0[01] - /.test(path.basename(f));
 if (filtro) arquivos = arquivos.filter(f => (filtro === 'infra') === ehInfra(f));
+// Workflow com uma credencial que o Jean ainda não criou (id "pendente", DEC-188) fica fora do n8n até o PR com o id.
+arquivos = arquivos.filter(f => {
+  const falta = esperaCredencial(JSON.parse(fs.readFileSync(f, 'utf8')));
+  if (falta.length) console.log(`::notice title=n8n::${path.basename(f)}: não publicado, espera a credencial ${falta.map(x => '"' + x + '"').join(', ')} (id pendente em scripts/credenciais.json).`);
+  return !falta.length;
+});
 if (!arquivos.length) { console.log('Nenhum workflow para publicar.'); process.exit(0); }
 exigirConfig();
 const vivos = await listarWorkflows();

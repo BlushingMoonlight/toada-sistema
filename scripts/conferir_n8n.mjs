@@ -26,13 +26,21 @@ const ERRO_DE_TODOS = 'nome:01 - Sistema - Falhas';
 // Toda credencial pelo nome E pelo id de scripts/credenciais.json, e só no serviço dela (DEC-163). Sem o id, o n8n liga
 // o nó à primeira credencial do mesmo tipo: o 16 mandou o "Token do deploy (GitHub)" ao Resend assim.
 const CREDENCIAIS = JSON.parse(fs.readFileSync('scripts/credenciais.json', 'utf8')).credenciais;
-function credencialCerta(f, n, tipo, c) {
+// A credencial "pendente" (ainda não criada no n8n, o id "pendente" em scripts/credenciais.json, DEC-188) só vale num
+// workflow desligado (active: false), com um aviso; o portão do ensaio (toada.exigir_ia com o cenário) só no 79.
+const avisos = [];
+function credencialCerta(f, n, tipo, c, w) {
   if (!c || !c.name) return erro(f, `o nó "${n.name}" usa uma credencial ${tipo} sem nome`);
   const conhecida = CREDENCIAIS.find(x => x.nome === c.name);
   if (!conhecida) return erro(f, `o nó "${n.name}" usa a credencial "${c.name}", que não está em scripts/credenciais.json`);
   if (conhecida.tipo !== tipo) return erro(f, `o nó "${n.name}" usa "${c.name}" como ${tipo}, mas ela é ${conhecida.tipo}`);
   if (!c.id) return erro(f, `o nó "${n.name}" cita "${c.name}" sem o id: o n8n pode ligar outra credencial do mesmo tipo (DEC-163)`);
   if (c.id !== conhecida.id) return erro(f, `o nó "${n.name}" cita "${c.name}" com um id que não é o da lista (scripts/credenciais.json)`);
+  // A credencial que o Jean ainda não criou no n8n (DEC-188): o workflow fica desligado e a publicação o pula.
+  if (conhecida.pendente) {
+    if (w.active !== false) return erro(f, `o nó "${n.name}" usa "${c.name}", que ainda não existe no n8n (id "pendente" em scripts/credenciais.json): o workflow precisa ficar desligado (active: false) até o id de verdade entrar (DEC-188)`);
+    if (!avisos.includes(f)) avisos.push(f);
+  }
   const t = String(n.type || '');
   let onde = '';
   if (t === 'n8n-nodes-base.webhook') onde = 'webhook';
@@ -88,7 +96,10 @@ for (const f of fs.existsSync('n8n') ? fs.readdirSync('n8n').filter(x => x.endsW
   if (!ehErro && !s.errorWorkflow) erro(f, `sem workflow de erro (errorWorkflow: "${ERRO_DE_TODOS}")`);
   if (ehErro && s.errorWorkflow) erro(f, 'o 01 não aponta para si mesmo como workflow de erro');
   for (const n of w.nodes || []) {
-    for (const [tipo, c] of Object.entries(n.credentials || {})) credencialCerta(f, n, tipo, c);
+    for (const [tipo, c] of Object.entries(n.credentials || {})) credencialCerta(f, n, tipo, c, w);
+    // O portão do ensaio (toada.exigir_ia com o cenário, sql/031) deixa passar sem pessoa: só o ensaio (79) o usa.
+    if (/toada\.exigir_ia\s*\([^()]*,/.test(JSON.stringify(n.parameters || {})) && !/^79 - /.test(w.name || ''))
+      erro(f, `o nó "${n.name}" usa o portão do ensaio (toada.exigir_ia com o cenário): fora do 79, só o portão da pessoa (DEC-188)`);
     if (n.type === 'n8n-nodes-base.postgres' && /^=/.test(String(n.parameters?.query || '')))
       erro(f, `o nó "${n.name}" monta a consulta por expressão: passe os valores em "Query Parameters" (DEC-107)`);
     if (n.type === 'n8n-nodes-base.postgres' && /\{\{/.test(String(n.parameters?.query || '')))
@@ -121,6 +132,13 @@ for (const f of fs.existsSync('n8n') ? fs.readdirSync('n8n').filter(x => x.endsW
     if (!a || !b || !a.includes('const DESTINO = X;') || !b.includes('const DESTINO = X;') || a !== b)
       erro('04 - Sistema - Publicar conhecimento.json', 'o "Conferir origem" precisa ser o do 00, só com o destino toada-publicar-conhecimento');
   }
+  // O 79 (o ensaio da Dani, DEC-188) também, com o destino toada-ensaio-dani.
+  const w79 = ler('79 - Admin - Ensaio da Dani.json');
+  if (w00 && w79) {
+    const a = sem(codigo(w00), 'toada-aplicar-sql'), c = sem(codigo(w79), 'toada-ensaio-dani');
+    if (!a || !c || !c.includes('const DESTINO = X;') || a !== c)
+      erro('79 - Admin - Ensaio da Dani.json', 'o "Conferir origem" precisa ser o do 00, só com o destino toada-ensaio-dani');
+  }
   // O 78 (as Amostras, DEC-158) usa a mesma conferência, com o destino toada-amostras.
   const w78 = ler('78 - Admin - Protocolos.json');
   if (w00 && w78) {
@@ -144,4 +162,5 @@ sqls.forEach((f, i) => {
 });
 
 if (erros.length) { for (const e of erros) console.log('::error::' + e); console.log(`\n${erros.length} problema(s).`); process.exit(1); }
+for (const f of avisos) console.log(`::warning title=Credencial pendente::${f}: usa uma credencial que ainda não existe no n8n (id "pendente" em scripts/credenciais.json). Fica desligado e a publicação o pula até o id de verdade entrar (DEC-188).`);
 console.log(`OK n8n e SQL conferidos: ${fs.existsSync('n8n') ? fs.readdirSync('n8n').filter(x => x.endsWith('.json')).length : 0} workflow(s), ${sqls.length} arquivo(s) SQL.`);

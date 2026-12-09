@@ -3,7 +3,72 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-188**.
+Próximo número livre: **DEC-189**.
+
+## DEC-188 — A conversa e as propostas da Dani com o Claude: o servidor (workflows 20, 22 e 79)
+
+09/12/2026. Saiu no PR 19b, no `toada-sistema`: o `sql/031_personal_conversa.sql`, os workflows 20 (a conversa), 22
+(as propostas) e 79 (o ensaio da Dani), os cenários `cenarios/dani.json`, o `scripts/ensaio_dani.mjs` e o teste
+`testes/sql/personal_conversa.sql`. Aplica a DEC-186 (só o Claude) e a DEC-187 (J3, J8, J10 e J11) ao fluxo da
+[ia.md](fluxo/ia.md) (seções 1, 2, 5 e 6) e ao [dados.md](fluxo/dados.md). As telas do app (P1, a conversa, e a
+proposta no Hoje) ficam para o PR do `toada`; o fluxo e os toques não mudam.
+
+- **O pedido ao Claude** sai do banco, pronto (`toada.pedido_dani`): o portão `toada.exigir_ia` primeiro (sem a
+  saúde, a IA fora do Brasil e, de 14 a 17, o responsável e a chave da segurança infantil, nada vai e nada se grava),
+  depois o `system` em dois blocos com o `cache_control`: o fixo (as instruções publicadas da faixa, iguais byte a
+  byte em toda chamada) e o da Base e da pessoa (a segunda marca, no fim da parte 5 da ia.md); depois a janela das
+  últimas 12 mensagens, com o resumo antes. A saída é estruturada (o `output_config` com o esquema da resposta, dos
+  sinais e da proposta), sem `temperature` e sem `fallbacks`. O workflow 20 só leva o corpo à Messages API pelo HTTP
+  Request e devolve a resposta ao banco.
+- **Os números da conversa** ficam na tabela `toada.ia_config` (o modelo da conversa e o do resumo, a janela de 12, o
+  resumo a cada 6, o teto de 1500 tokens e o de 3000 na repetição, a resposta de até 900 letras, o esforço `low` e os
+  10 minutos do "fora do ar") e o teto de 200 mensagens da pessoa por dia, no horário de Brasília (passou, a conversa
+  fecha até o dia seguinte, com o motivo `limite_do_dia`: o gasto de uma conta tem limite), para a calibração (J10)
+  mudar um número sem republicar o workflow. Mudam por SQL novo (Q-257).
+- **A porta da conversa** (`toada.porta_dani`) é a da IA (`toada.pode_ir_a_ia`) mais, de 14 a 17, a conversa ligada
+  pelo responsável (R3, `vinculos.configuracoes.conversa`, DEC-140: desligada, o motivo `conversa_desligada`), o teto
+  do dia e as instruções publicadas. Com a conversa desligada ou no teto do dia, a mensagem ainda passa pelo 21: com
+  sinal de risco, os textos fixos de segurança continuam; sem sinal, a conversa fecha e nada vai à IA. Uma proposta que
+  fica escondida sai (`meta_escondida`) quando a Dani propõe outra, para não travar as outras metas.
+- **A resposta é conferida antes de chegar à pessoa** (`toada.conferir_resposta`): o formato, o tamanho, as palavras
+  que a Dani nunca usa e, de 14 a 17, na gestação e com transtorno alimentar, nenhum número de calorias, nem grudado
+  no número ("135kcal") nem por extenso (de 14 a 17, nenhum peso). Para quem não vê calorias, uma resposta antiga da
+  Dani com calorias também não volta ao Claude na janela (vai só uma marca). Sinal de risco na mensagem ou na resposta: o texto fixo de segurança, como antes (o 21 antes e depois).
+  Resposta cortada (`max_tokens`): uma segunda chamada com o teto da repetição; cortada de novo, o texto fixo "não
+  consegui", sem aviso.
+- **As propostas (J3)** são gravadas em `toada.propostas`, uma esperando por pessoa, com um passo fixo (±100 kcal,
+  ±0,2 g/kg de proteína, ±0,3 L de água), dentro dos limites de "Mudar meta" e nunca com as metas pausadas. O Hoje mostra
+  a que espera; "Aceitar" passa pelo 21 e pela `toada.aplicar_proposta` (o workflow 22); se a meta mudou nesse meio
+  tempo, a proposta cai (`meta_mudou`). A proposta que espera só aparece se a pessoa vê aquela meta hoje: quem passa a
+  não ver calorias (gestação, transtorno alimentar) não vê mais a de calorias, e quem não tem a meta de proteína e água
+  não vê essas.
+- **A falha da IA** (sem crédito, 429, 529, 5xx, 401, 403, tempo esgotado e o pedido recusado pela API, o 400):
+  "a Dani volta logo" (o texto fixo), o aviso ao 01 e o Hoje diz `fora_do_ar` por 10 minutos; o app segue sem a IA. A
+  **recusa do modelo** não é falha: com sinal de risco, o texto fixo de segurança; sem sinal, o texto fixo curto "não
+  posso ajudar com isso aqui", contada em `eventos_seguranca` como `recusa_ia`, sem o texto, sem aviso ao 01.
+- **O resumo** (`toada.pedido_resumo`, pelo modelo das tarefas curtas) roda depois de responder, a cada 6 mensagens,
+  pelo mesmo portão e com a porta aberta, e nunca guarda fato de saúde (o banco recusa o resumo que traga um; o peso
+  do corpo, o quilo, a magreza e a gordura contam; só "o peso do supino" e o "ciclo de treino" passam: na dúvida, recusa). O resumo recusado (fato de saúde ou recusa do modelo)
+  deixa o anterior, mas as mensagens contam como resumidas, para o pedido não crescer a cada mensagem. O uso dele é anotado como
+  `conversa`, porque a `uso_ia` não tem a função `resumo` (Q-258).
+- **Os textos fixos e as instruções (J8)** entram em rascunho, no tipo novo `instrucoes` de Textos fixos: "a Dani
+  volta logo", "não consegui", "não posso" e "onde dói", e as instruções da Dani e do resumo, adulto e 14 a 17. Até o
+  Jean publicar as instruções, a Dani fica `em_preparo` (na porta, no pedido e no Hoje).
+- **O texto da versão 1 da IA fora do Brasil não vale mais** (a condição da Q-251): a `toada.pode_ir_a_ia` volta no
+  `sql/031`, igual à do `sql/030`, mais a versão do texto: quem deu com o texto que citava o provedor de antes (ou o
+  responsável) vê o motivo `ia_fora_do_brasil_texto_antigo` (ou `ia_fora_do_brasil_responsavel_texto_antigo`) e dá de
+  novo.
+- **A conversa fica até a exclusão (J11):** vai em "Baixar meus dados" e sai com "Apagar tudo" (as mensagens, o resumo
+  e as propostas). O servidor também apaga só a conversa (a `toada.apagar_perfil` com `conversa`; as metas ficam); o
+  lugar disso no app é a Q-255. A `memoria` (os fatos soltos, com V7) não entrou (Q-252).
+- **O ensaio (J10) é o workflow 79, e não o 78:** os 7 cenários inventados de `cenarios/dani.json` (a Ana, o Lucas, a
+  Bia, a Carla e o Rui) rodam pelo "Run workflow" da Action com "Ensaio da Dani", em duas mensagens cada, com os dois
+  modelos, sobre as instruções em rascunho. Nada de pessoa vai por ali: o portão do ensaio (`toada.exigir_ia` com o
+  cenário) só deixa passar um cenário gravado. Ficou separado do 78 porque a credencial ainda não existe: o
+  workflow que a usa fica desligado (abaixo), e o 78 dos protocolos sairia do ar junto (Q-259).
+- **A credencial pendente:** "Anthropic (Toada)" entra em `scripts/credenciais.json` com o id `pendente`. O 20 e o 79
+  ficam desligados (o `conferir_n8n.mjs` cobra), a publicação os pula e a cópia diária não os apaga, até o PR que
+  trocar pelo id de verdade e os ligar. O 22 não chama a IA e sai ligado.
 
 ## DEC-187 — Os passos da proposta, os textos fixos da Dani, a calibração pelo 78 e a conversa até a exclusão
 
