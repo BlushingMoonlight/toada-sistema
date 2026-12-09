@@ -16,6 +16,7 @@
     NAVEGADOR=chromium node testes/jornadas/jornadas.mjs   # no Chromium (os tamanhos de tela são os mesmos)
     BASE=http://localhost:8080/ node testes/jornadas/jornadas.mjs   # contra uma cópia local do toada
     CAPTURAS=pasta node testes/jornadas/jornadas.mjs       # grava uma captura de cada tela visitada
+    ESTRITO=1 node testes/jornadas/jornadas.mjs            # seção que falta (Hoje, Treino, Evolução) é quebra
   Sai com 1 se alguma jornada quebrou. O relatório (Markdown) vai para a saída; com RELATORIO=arquivo.md, também
   para o arquivo.
 */
@@ -67,8 +68,8 @@ async function conferirTela(page, jornada, aparelho, problemas, visitadas) {
       return s.display !== 'none' && s.visibility !== 'hidden' && b.width > 0 && b.height > 0 && !el.closest('[hidden]'); };
     return {
       tela: doc.dataset.tela || '',
-      // O título: o h1, ou o nome da seção no cabeçalho das telas de seção (Comida, Você).
-      titulo: (document.querySelector('h1, .cabecalho .saudacao')?.textContent || '').trim().slice(0, 80),
+      // O título: o h1, o nome da seção (Comida, Você) ou o título do cabeçalho das telas de dentro (Água e sal).
+      titulo: (document.querySelector('h1, .cabecalho .saudacao, .cabecalho__titulo')?.textContent || '').trim().slice(0, 80),
       largura: doc.scrollWidth, janela: doc.clientWidth,
       principais: [...document.querySelectorAll('.botao--principal')].filter(visivel).length,
       secoes: [...document.querySelectorAll('nav.secoes a')].map((a) => a.textContent.trim()),
@@ -194,22 +195,31 @@ const JORNADAS = [
       await ctx.ir('app/pronta.html');
       const inicio = await ctx.conferir();
       const portas = ['app/pronta.html', 'app/hoje/index.html', 'app/comida/index.html', 'app/treino/index.html', 'app/evolucao/index.html', 'app/voce/index.html'];
-      const vistas = new Set();
+      const vistas = new Set(), abertas = new Set();
       for (const p of portas) {
         const resp = await ctx.ir(p);
-        if (!resp || resp.status() >= 400) { ctx.nota(`${p}: ainda não publicada (${resp ? resp.status() : 'sem resposta'})`); continue; }
+        if (!resp || resp.status() >= 400) { (process.env.ESTRITO ? ctx.problema : ctx.nota)(`${p}: ainda não publicada (${resp ? resp.status() : 'sem resposta'})`); continue; }
         const r = await ctx.conferir();
         for (const s of r.secoes) vistas.add(s);
         // Cada link da tela que fica dentro do app (um nível), para pegar página que não existe.
         const links = await page.$$eval('a[href]', (as) => [...new Set(as.map((a) => a.href))]);
+        const pasta = new URL('.', page.url()).href;
         for (const l of links) {
           if (!l.startsWith(new URL('app/', ctx.base).href) || l.includes('#') || l.endsWith('/sair')) continue;
           const rr = await page.request.get(l).catch(() => null);
-          if (!rr || rr.status() >= 400) ctx.problema(`link para ${l.replace(ctx.base, '')} não abre (${rr ? rr.status() : 'sem resposta'})`, p);
+          if (!rr || rr.status() >= 400) { ctx.problema(`link para ${l.replace(ctx.base, '')} não abre (${rr ? rr.status() : 'sem resposta'})`, p); continue; }
+          // As telas da própria seção (um nível abaixo) são abertas e conferidas também.
+          if (l.startsWith(pasta) && !portas.some((q) => l.endsWith(q)) && !abertas.has(l) && abertas.size < 60) {
+            abertas.add(l);
+            const t = await ctx.abrir(l);
+            await ctx.conferir();
+            await t.close();
+          }
         }
       }
       ctx.nota(`seções na barra: ${[...vistas].join(', ') || '(nenhuma)'}; o Início é "${inicio.titulo}"`);
-      for (const s of ['Hoje', 'Comida', 'Treino', 'Evolução', 'Você']) if (!vistas.has(s)) ctx.nota(`a seção "${s}" ainda não está na barra`);
+      // ESTRITO=1 (quinta e sexta): seção que falta na barra é quebra, não nota.
+      for (const s of ['Hoje', 'Comida', 'Treino', 'Evolução', 'Você']) if (!vistas.has(s)) (process.env.ESTRITO ? ctx.problema : ctx.nota)(`a seção "${s}" não está na barra`);
     },
   },
 ];
@@ -230,20 +240,34 @@ for (const ap of APARELHOS) {
     const opc = { viewport: ap.viewport, hasTouch: ap.hasTouch, deviceScaleFactor: ap.deviceScaleFactor, userAgent: ap.userAgent, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo' };
     if (tipo !== 'firefox') opc.isMobile = ap.isMobile;
     const context = await browser.newContext(opc);
-    const page = await context.newPage();
+    let page = await context.newPage();
     const erros = [];
+    const ouvir = (page) => {
     page.on('pageerror', (e) => erros.push({ caminho: page.url().replace(BASE, ''), o: `erro de JavaScript: ${String(e.message).split('\n')[0].slice(0, 160)}` }));
     page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) erros.push({ caminho: page.url().replace(BASE, ''), o: `console: ${m.text().slice(0, 160)}` }); });
     page.on('response', (r) => { if (r.url().startsWith(BASE) && r.status() === 404 && r.request().resourceType() !== 'document') erros.push({ caminho: page.url().replace(BASE, ''), o: `não carrega: ${r.url().replace(BASE, '')} (404)` }); });
+    };
+    ouvir(page);
+    // Segunda trava: fora o próprio site e o /webhook/ simulado, nenhuma chamada sai (o Google Analytics, uma fonte).
+    await context.route((u) => !u.href.startsWith(BASE) && !u.pathname.includes('/webhook/'), (route) => route.abort());
     await context.route('**/webhook/**', async (route) => {
       const req = route.request();
+      const cors = { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'POST, OPTIONS',
+        'access-control-allow-headers': 'Authorization, Content-Type' };
+      if (req.method() === 'OPTIONS') { await route.fulfill({ status: 204, headers: cors }); return; }
       const caminho = new URL(req.url()).pathname.replace(/^.*\/webhook\//, '');
       let corpo = {}; try { corpo = JSON.parse(req.postData() || '{}'); } catch {}
-      await route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(resposta(caminho, corpo)) });
+      await route.fulfill({ status: 200, contentType: 'application/json', headers: cors, body: JSON.stringify(resposta(caminho, corpo)) });
     });
     const ctx = {
       base: BASE,
       ir: (c) => page.goto(BASE + c, { waitUntil: 'load' }),
+      // Abre outra tela numa aba à parte (a de cima continua onde estava) e passa a conferir nela até fechar.
+      abrir: async (url) => {
+        const aba = await context.newPage(); ouvir(aba); const anterior = page; page = aba;
+        await aba.goto(url, { waitUntil: 'load' }).catch(() => {});
+        return { close: async () => { await aba.close(); page = anterior; } };
+      },
       conferir: async () => { await page.waitForTimeout(400); return conferirTela(page, j.nome, ap.nome, problemas, visitadas); },
       nota: (t) => notas.push(`${ap.nome} · ${j.nome}: ${t}`),
       problema: (t, c) => problemas.push({ jornada: j.nome, aparelho: ap.nome, caminho: c || page.url().replace(BASE, ''), o: t }),

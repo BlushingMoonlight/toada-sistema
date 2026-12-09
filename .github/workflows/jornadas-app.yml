@@ -13,6 +13,11 @@ on:
       - 'testes/jornadas/**'
       - '.github/workflows/jornadas-app.yml'
   workflow_dispatch:
+    inputs:
+      estrito:
+        description: 'Seção que falta na barra é quebra (quinta e sexta)'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -53,10 +58,13 @@ jobs:
           NAVEGADOR: ${{ matrix.navegador }}
           RELATORIO: relatorio.md
           CAPTURAS: capturas
+          ESTRITO: ${{ inputs.estrito && '1' || '' }}
         run: node testes/jornadas/jornadas.mjs
       - name: O relatório no resumo
         if: always()
-        run: test -f relatorio.md && cat relatorio.md >> "$GITHUB_STEP_SUMMARY" || true
+        run: |
+          if [ -f relatorio.md ]; then cat relatorio.md >> "$GITHUB_STEP_SUMMARY"
+          else echo "As jornadas pararam antes do relatório: veja o passo \"Rodar as jornadas\"." >> "$GITHUB_STEP_SUMMARY"; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -20,7 +20,8 @@ pelas sessões A a F; a sessão G confere o todo.
   e-mail sai. O que depende do servidor de verdade (o código no e-mail, a Dani, a foto) fica para o teste do Jean.
 - **O WebKit (o motor do Safari)** roda na Action "Jornadas do app", com o Chromium ao lado: no PR que mexe nas
   jornadas e pelo "Run workflow", que o orquestrador dispara depois de cada Merge no `toada` até sexta. Sem rotina
-  agendada (ADR 0016).
+  agendada (ADR 0016). Na quinta e na sexta, com "estrito": seção que falta na barra (Hoje, Treino, Evolução) é
+  quebra, não nota.
 - **O registro:** cada rodada entra em [`docs/testes/jornadas.md`](testes/jornadas.md), com o que passou e o que
   quebrou, por sessão. Conserto pequeno e óbvio é PR da sessão G; o resto vai ao orquestrador, que repassa.
 
