@@ -65,6 +65,7 @@ COMMENT ON COLUMN toada.testes_campo.feito_em IS 'Quando a pessoa registrou o re
 COMMENT ON COLUMN toada.testes_campo.distancia_m IS 'A distância em 12 minutos, em metros.';
 COMMENT ON COLUMN toada.testes_campo.caminhou IS '"Precisou caminhar?": true quando caminhou um pouco.';
 COMMENT ON COLUMN toada.testes_campo.nivel IS 'O nível de corrida que o teste deu (os cortes da tabela de Cooper por sexo e idade, DEC-239); vira a experiência de corrida.';
+COMMENT ON COLUMN toada.corpo.sexo_calculo IS 'O sexo usado nas fórmulas de gasto (masculino, feminino ou nao_dizer, que usa a média das duas) e nos cortes do teste de campo (nao_dizer usa os dos homens, DEC-239). Decide também se a pergunta da gestação aparece.';
 COMMENT ON COLUMN toada.testes_campo.nivel_antes IS 'A experiência de corrida antes do teste (para o "continua" ou o "passa para").';
 
 -- ---------------------------------------------------------------------------------------------------------------
