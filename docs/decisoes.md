@@ -3,13 +3,151 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-208**.
+Próximo número livre: **DEC-210**.
+
+## DEC-209 — O laudo de 14 a 17 vai à IA para ser lido, como o de adulto
+
+09/12/2026. Saiu no PR das respostas do Jean de 09/12 (a terceira rodada), no `toada-sistema` e no `toada`. Decisão
+do Jean, pelo orquestrador: "O laudo de 14 a 17 pode ir à IA, como o de adulto (decisão do Jean). Registre a DEC; a
+faixa de 14 a 17 continua fechada até o trabalho de segurança para menores, então nada muda no ar agora. Ajuste a
+Política se ela disser o contrário."
+
+- **O que vale:** o exame que o responsável envia (R7) é lido como o de adulto, pelo workflow 65: do PDF, o texto sem
+  IA de visão, e só as linhas de resultado vão à IA (sem o cabeçalho com nome, CPF e nascimento); da foto, só a tabela
+  ([arquitetura.md](fluxo/arquitetura.md)). O responsável confere cada valor e confirma, e o arquivo é apagado
+  (DEC-065), como no adulto.
+- **Ler não é conversar:** a IA lê o laudo só para tirar os valores (marcador, valor, unidade, faixa), que a pessoa
+  confere antes de qualquer número entrar. A Dani continua sem conversar sobre o exame de 14 a 17: os resultados não
+  entram no contexto da conversa ([ia.md](fluxo/ia.md), seção 2), e os dois veem só os textos fixos por marcador, que
+  não passam pela IA (DEC-069, DEC-206). Substitui em parte a DEC-064 (a Q-149, "A Dani não lê exame nessa faixa"):
+  de 14 a 17, o laudo vai à IA só para ser lido, e a Dani continua sem conversar sobre o exame.
+- **Nada muda no ar agora:** de 14 a 17, tudo o que vai à Anthropic passa pela mesma porta (`toada.pode_ir_a_ia`, com
+  as duas autorizações da IA fora do Brasil, DEC-173), que fica fechada até a segurança infantil da Anthropic
+  (DEC-198, a chave `ia_14_a_17`). O envio de exames é da entrega 4. Nenhum SQL nem workflow muda neste PR.
+- **Na Política:** a 2026-12-v6 diz que o exame de 14 a 17 também vai à Anthropic para ser lido, como o de adulto, e
+  que a Dani não conversa sobre ele.
+- **No fluxo:** `dados.md` (seção 11), `motor.md` (exames), `arvore.md` (R7), `arquitetura.md` (exames) e
+  `funcionalidades.md` (16.07) dizem o mesmo.
+
+## DEC-208 — O adolescente troca o e-mail do responsável a qualquer hora
+
+09/12/2026. Saiu no PR das respostas do Jean de 09/12 (a terceira rodada), no `toada-sistema` e no `toada`. Decisão
+do Jean, pelo orquestrador: "DEC-207 muda: o adolescente pode trocar o e-mail do responsável a qualquer hora, antes ou
+depois do vínculo confirmado (decisão do Jean; registre que ele escolheu a simplicidade sabendo que o adolescente pode
+pôr um e-mail dele). Ajuste o fluxo, as telas e a Política no mesmo par."
+
+- **O que o Jean decidiu:** o adolescente pode trocar o e-mail do responsável a qualquer hora, antes ou depois do
+  vínculo confirmado. O Jean escolheu a simplicidade sabendo que o adolescente pode pôr um e-mail dele mesmo.
+- **O efeito que o Jean aceitou, por extenso:** com um e-mail dele mesmo, o adolescente confirma como responsável e
+  reabre o que o responsável anterior fechou: dá de novo a autorização dos dados de saúde que o anterior retirou,
+  religa a conversa com a Dani que ele desligou, tira os limites (os avisos e o tempo de uso) e libera as fotos à IA; e
+  os avisos de segurança passam a ir para o e-mail dele, não mais para o do adulto. O responsável de antes fica
+  sabendo só pelo aviso ao e-mail antigo.
+- **O desenho, onde fica:** o "Trocar e-mail" fica em V12, com o adolescente. É o mesmo risco da autodeclaração que a
+  DEC-137 e a DEC-202 já aceitam no primeiro convite.
+- **O desenho, antes do vínculo confirmado** (como a DEC-137 já permitia): o convite novo, com o código, vai ao e-mail
+  novo e substitui o antigo, e o código do antigo deixa de valer.
+- **O desenho, depois do vínculo confirmado** (o padrão de mercado que a DEC-207 trazia, agora com o adolescente):
+  - o convite, com o código, vai ao e-mail novo, e a troca só vale quando a pessoa do e-mail novo confirma o vínculo
+    (R1), como num primeiro convite. Até lá, o responsável de antes continua o responsável, com tudo o que deu e
+    ajustou; um convite novo, para outro e-mail, substitui o que espera;
+  - ao confirmar, a pessoa do e-mail novo passa a ser o responsável, e o de antes perde o acesso à área do responsável;
+  - um aviso vai ao e-mail antigo quando a troca vale, sem conteúdo de saúde: diz que outro responsável confirmou o
+    acompanhamento da conta, que ele não recebe mais os avisos de segurança e, se não reconhece a troca, que fale com o
+    adolescente ou com o Toada pelo e-mail de privacidade (`voz.md`, 6.9). Em aberto, como desenho: avisar o e-mail
+    antigo já quando o convite sai, para o adulto saber antes de a troca valer (fica para o Jean, no PR dos textos);
+  - **as autorizações são do responsável** (DEC-145): as que o de antes deu deixam de valer na troca, e o novo dá as
+    dele na confirmação (a de saúde, obrigatória para confirmar, DEC-091; a da IA fora do Brasil e a das fotos,
+    opcionais). Enquanto o novo não dá uma autorização, vale o mais protetivo: o que ela abre fica fechado. Os ajustes
+    que só deixam mais protegido (a conversa desligada, os avisos, o limite do tempo de uso) continuam como estavam,
+    até o novo mudar em R3 e R4. O que o adolescente retirou continua retirado, e só ele libera (DEC-145);
+  - os limites do convite (até 5 por dia por adolescente e o limite da rede, DEC-137) valem igual;
+  - enquanto corre a exclusão da conta pedida pelo responsável (R5, DEC-140), não há "Trocar e-mail": a conta sendo
+    excluída só mostra a data e o "Mandar o e-mail de novo", e o "Desfazer" é de quem pediu (DEC-141, DEC-142); trocar
+    o responsável ali tiraria o "Desfazer" de quem o tem.
+- **Toques:** de V12, 3, antes ou depois do vínculo confirmado ("Trocar e-mail", escrever o e-mail novo e "Mandar
+  convite"; escrever conta 1 toque, DEC-089). O responsável não tem "Trocar e-mail" na área dele (o desenho).
+- **Na Política:** a 2026-12-v6 diz que o adolescente pode trocar o responsável, como a troca vale e o aviso ao e-mail
+  antigo, e que a troca ainda não está aberta no app.
+- **No fluxo:** `arvore.md` (V12 e a área do responsável), `funcionalidades.md` (11.05; a 11.08 saiu) e o `voz.md`
+  (V12 e o aviso ao e-mail antigo, em 6.9, rascunho para o Jean revisar). Os textos de V12, o SQL e o workflow 15
+  entram num PR próprio, sobre uma cópia nova do n8n; até lá, a tela real de V12 segue só com "Reenviar convite".
+- Substitui a DEC-207 por inteiro. Marca em parte a DEC-137 (o responsável confirmado não era trocado por outro
+  convite), a DEC-138 e a DEC-200 (o "Trocar e-mail" só enquanto o convite espera).
+
+## DEC-293 — A chamada única da página inicial continua "Pedir para entrar"
+
+09/12/2026. Saiu no PR do Pulso (DEC-290), no `toada-sistema` e no `toada`. O pedido do orquestrador dizia "uma
+chamada só (entrar no app)".
+
+- **O que vale:** a ação principal da página inicial continua **"Pedir para entrar"** (DEC-151, DEC-150), no começo e
+  no fim, porque é por ela que alguém de fora entra no app: o pedido é a porta (DEC-150) e o app abre pelo e-mail de
+  aceite. "Entrar no app" continua discreto no topo, para quem já tem conta (site.md, parte 1). Trocar a chamada por
+  "Entrar no app" mudaria o fluxo do site e do acesso, e fica como pergunta ao Jean (Q-295), sem mudar nada até ele
+  responder.
+- **No fluxo:** [site.md](fluxo/site.md), seção "O Pulso".
+
+## DEC-292 — A página inicial sempre no escuro, com os tokens do Pulso
+
+09/12/2026. Saiu no PR do Pulso (DEC-290), no `toada`.
+
+- **O que vale:** a página inicial (`index.html`) fica sempre no tema escuro dos tokens (`data-tema="escuro"`),
+  porque as partículas do 3D somam luz e só aparecem bem sobre o fundo escuro. As outras páginas do site (o pedido, os
+  guias, a Política) e o app continuam seguindo o aparelho (DEC-044). O 3D também funciona no claro (as partículas
+  pintam por cima em vez de somar), para o dia em que isso mudar.
+- **Os tokens novos** (`assets/design/tokens.css`, a única fonte, DEC-039): o título e o número grandes do site
+  (`--titulo-site`, `--numero-site`, com `clamp`, nunca abaixo do `--titulo-1`), a altura de linha e o espaço entre
+  letras deles, e **o ritmo de cada fase** (`--pulso-repouso` a `--pulso-recuperacao`, a duração de uma batida, e
+  `--pulso-respiracao`, a do anel da versão leve). O 3D, o som e o anel leem o ritmo daí; nenhum outro arquivo escreve
+  um ritmo.
+- **O contraste:** o texto fica sobre um véu do fundo (84% do `--cor-fundo`), para o contraste não depender do que o
+  3D desenha atrás; os pares do `tokens.css` continuam os mesmos.
+
+## DEC-291 — O 3D do site: o Three.js copiado e enxuto, sem GSAP, e a versão leve como padrão
+
+09/12/2026. Saiu no PR do Pulso (DEC-290), no `toada`. A pesquisa está em [site-3d.md](pesquisa/site-3d.md).
+
+- **O motor:** o Three.js 0.187.0 (MIT), montado só com as peças que o site usa (535 KB, 133 KB comprimido, em vez de
+  2,1 MB), copiado em `assets/vendor/three/` com a licença e o passo a passo para trocar de versão. Sem CDN. **Sem
+  GSAP e sem Lenis:** a rolagem só precisa de um número, e a conta fica no próprio `assets/site/pulso.js`; a rolagem
+  do iPhone continua a nativa. Sem modelo glTF e sem pós-processamento: as partículas saem de uma semente e do tempo,
+  no shader.
+- **A versão leve é o padrão,** também sem JavaScript: o anel em SVG (respirando devagar, parado com "Reduzir
+  movimento") e todo o texto. O 3D só entra por cima quando o aparelho aguenta, e cai para o leve com "Reduzir
+  movimento", "Economia de dados", menos de 4 núcleos ou de 4 GB, sem WebGL, ou abaixo de 25 quadros por segundo; entre
+  45 e 25, ele desenha menos (menos partículas e menos resolução) e não volta a subir. A densidade de pixels do canvas
+  fica em 1,75 no máximo. O Three.js só é baixado quando o 3D vai entrar.
+- **As cores do 3D vêm dos tokens** (`getComputedStyle`), nunca escritas no código; os shaders ficam dentro do
+  `pulso.js`. A exceção mínima no `verificar_design.mjs` (regra 1): os scripts de `assets/site/` (e qualquer arquivo de
+  shader que um dia entrar ali) não podem ter cor escrita (`#hex`, `rgb()`, `hsl()`, `0x...`); os números dos shaders
+  (tamanho, brilho, distância) são conta e ficam livres; a cópia do Three.js (`assets/vendor/`) fica de fora, por não
+  ser código nosso. A cópia do verificador aqui (`scripts/verificar_design.mjs`) muda junto.
+- **Privacidade:** o Pulso não manda nada para fora, não guarda nada no aparelho e não pede nenhum dado; a inclinação
+  e o som só existem depois do toque da pessoa e ficam no aparelho. A Política não muda.
+
+## DEC-290 — O Pulso: a página inicial do site como uma batida, em 3D
+
+09/12/2026. Pedido do Jean, pelo orquestrador ("um site extremamente louco, conceitual, 3D, com muita interatividade,
+que fica marcado na mente das pessoas"), para estar no ar antes de os amigos receberem o app (sexta, 11/12/2026).
+Substitui o visual da página inicial da DEC-151 (o conteúdo, a ordem e a ação ficam).
+
+- **O conceito:** "Toada" é ritmo. A página inicial é uma batida que vai do repouso ao esforço e volta, como um
+  treino: 60 por minuto no começo, acelera com a rolagem até ~158 na parte da Dani, **pausa** em "O que o Toada não é"
+  e recupera até o repouso na chamada final. Um objeto só, o "o" do logotipo feito de partículas, muda de forma com a
+  parte (anel, onda, túnel, esfera). O toque marca o ritmo, o dedo abre uma onda, a inclinação do celular move a cena
+  e o som nasce desligado. O detalhe (as fases, as formas e os gestos, com os toques) está no
+  [site.md](fluxo/site.md), seção "O Pulso"; a pesquisa, em [site-3d.md](pesquisa/site-3d.md).
+- **O que não muda:** as 12 partes, a ordem, o texto (o mesmo da DEC-205), o FAQ e o JSON-LD, o `index, follow`
+  (DEC-205), a ação principal (DEC-293) e os toques. Nenhuma promessa de resultado e nenhum corpo: o número na tela é
+  o ritmo da página, e o rodapé diz que ele não mede nada da pessoa (regulacao.md).
+- **No `toada`:** `index.html`, `assets/design/pulso.css`, `assets/site/pulso.js`, `assets/vendor/three/` e os tokens
+  (DEC-292), com o `verificar_design.mjs` (DEC-291). As capturas e o vídeo estão em [telas.md](design/telas.md).
 
 ## DEC-302 — A Polar: a regra que junta e os dois números das calorias, no banco
 
 09/12/2026. Saiu no PR da regra que junta (a sessão F, o terceiro da pilha da Polar, depois da DEC-301), no
-`toada-sistema`: o `sql/071`. Aplica a DEC-087 (peça 15 de `motor.md`) e a DEC-081 (peça 16), sobre a tabela das
-atividades da corrida, da caminhada e da bike (`sql/053`, da sessão C).
+`toada-sistema`: o `sql/047`. Aplica a DEC-087 (peça 15 de `motor.md`) e a DEC-081 (peça 16), sobre a tabela das
+atividades da corrida, da caminhada e da bike (o SQL das atividades da sessão C, #178).
 
 - **Sem um workflow 47 à parte:** a regra fica no banco, e dois gatilhos a rodam sozinhos. Quando o 45 ou o 49 grava um
   treino da Polar, ele junta com a atividade que a pessoa registrou ou vira uma atividade nova, com a fonte "polar".
@@ -42,7 +180,7 @@ Aplicada em `fluxo/arquitetura.md` e `fluxo/funcionalidades.md`.
 ## DEC-301 — A Polar: o treino importado e a conferência diária
 
 09/12/2026. Saiu no PR do treino importado da Polar (a sessão F, o segundo da pilha, depois da DEC-300), no
-`toada-sistema`: o `sql/070` e os workflows 45 e 49. Aplica a DEC-082 e a DEC-085.
+`toada-sistema`: o `sql/046` e os workflows 45 e 49. Aplica a DEC-082 e a DEC-085.
 
 - **O webhook (45):** a Polar manda um aviso por dado novo ao `/webhook/polar`. O PING responde 200; os outros só valem
   com o HMAC SHA-256 do corpo cru certo (a chave do webhook, cifrada no banco), conferido em tempo constante. O 45
@@ -75,7 +213,7 @@ Aplicada em `fluxo/arquitetura.md`, `fluxo/funcionalidades.md` e `n8n/LEIA-ME.md
 ## DEC-300 — A Polar: conectar e desconectar, com o token cifrado
 
 09/12/2026. Saiu no PR da conexão da Polar (entrega 3, a sessão F, a primeira da pilha), no `toada-sistema`: o
-`sql/069`, o workflow 43 e a Action. O número vem da faixa DEC-300 a DEC-309, que o orquestrador reservou à Polar. Aplica a DEC-086 e o acordo da Polar (3.3); a fila da Polar é só a Polar (DEC-203).
+`sql/045`, o workflow 43 e a Action. O número vem da faixa DEC-300 a DEC-309, que o orquestrador reservou à Polar. Aplica a DEC-086 e o acordo da Polar (3.3); a fila da Polar é só a Polar (DEC-203).
 
 - **As credenciais (o valor nunca entra no repositório):** o client id e o client secret ficam na credencial
   **"Polar AccessLink (Toada)"** do n8n, do tipo Basic Auth, que troca o código pelo token. O client id também fica no
@@ -128,6 +266,10 @@ entra no banco nem nas telas reais.
 - **No fluxo:** `arvore.md` (V12 e a área do responsável), `funcionalidades.md` (11.05 e a 11.08, nova) e o `voz.md` (V12)
   marcam "a confirmar pelo Jean". Os textos e o SQL entram num PR próprio, depois da confirmação. Marca em parte a
   DEC-138 e a DEC-200 (o "Trocar e-mail" que esperava).
+
+**Substituída pela DEC-208:** o Jean escolheu outra forma. O adolescente troca o e-mail do responsável em V12 a
+qualquer hora, antes ou depois do vínculo confirmado (decisão do Jean), e o responsável não tem "Trocar e-mail" na área
+dele (o desenho).
 
 ## DEC-206 — O responsável de 14 a 17 vê os exames
 
@@ -275,6 +417,9 @@ adolescente.
 
 Substituída em parte pela DEC-207: o "Trocar e-mail", que esperava a Q-272, fica com o adolescente só enquanto o
 convite espera, e, depois da confirmação, só com o próprio responsável (a confirmar pelo Jean).
+
+Substituída em parte pela DEC-208: o "Trocar e-mail" fica com o adolescente, em V12, a qualquer hora, antes ou depois
+do vínculo confirmado (a DEC-207 saiu).
 
 ## DEC-199 — O encarregado de dados do Toada é o próprio Jean
 
@@ -1838,6 +1983,9 @@ Substituída em parte pela DEC-207: o "Trocar e-mail" fica em V12 só enquanto o
 confirmação, é do próprio responsável, na área dele (o código no e-mail novo e o aviso no antigo), a confirmar pelo
 Jean.
 
+Substituída em parte pela DEC-208: o "Trocar e-mail" fica em V12 a qualquer hora, antes ou depois do vínculo
+confirmado, com o convite e o código ao e-mail novo (a DEC-207 saiu).
+
 ## DEC-137 — O responsável de 14 a 17 no servidor: o convite, a entrada e a confirmação
 
 05/12/2026. O PR 10 da entrega 1 (DEC-123): o `010_responsavel` e a primeira metade do workflow 15, sobre as tabelas
@@ -1888,7 +2036,9 @@ para um par só, e foi dividido em dois pares (o plano diz quais).
   e a data de nascimento; esta decisão acrescenta o primeiro nome, no vínculo).
 - **Confirmar:** a autorização dos dados de saúde é obrigatória e a das fotos, opcional (DEC-091), cada uma com a versão
   do texto e "por responsável". A confirmação anota a aferição da idade como autodeclaração pendente, até a Q-064.
-  O responsável já confirmado não é trocado por outro convite; o e-mail convidado pode mudar enquanto ninguém confirmou.
+  O responsável já confirmado não é trocado por outro convite (substituída em parte pela DEC-208: o adolescente troca
+  o e-mail a qualquer hora, e a troca vale quando a pessoa do e-mail novo confirma); o e-mail convidado pode mudar
+  enquanto ninguém confirmou.
 - **O risco da autodeclaração, às claras:** a confirmação só pede o código no e-mail do convite. Um adolescente pode
   convidar outro e-mail dele mesmo, ou de um amigo, e confirmar sozinho, abrindo a Dani e as fotos. É a Q-064 (tarefa
   jurídica do Jean): o ECA Digital e a LGPD (art. 14, § 5º) pedem um esforço razoável de verificação, e ela fecha antes
@@ -3271,6 +3421,9 @@ Propostas aceitas pelo Jean em 19/11/2026.
 
 Substituída em parte pela DEC-200: de 14 a 17, o responsável não vê os grupos, nem se o adolescente quiser (a parte
 "salvo se o adolescente quiser" da Q-149).
+
+Substituída em parte pela DEC-209: de 14 a 17, o laudo vai à IA só para ser lido, como o de adulto; a Dani não
+conversa sobre o exame.
 
 ## DEC-063 — As informações novas
 

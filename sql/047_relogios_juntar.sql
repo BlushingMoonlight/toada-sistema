@@ -1,7 +1,7 @@
--- sql/071_relogios_juntar.sql — A regra que junta o treino do relógio com o que a pessoa registrou (peça 15 de motor.md,
+-- sql/047_relogios_juntar.sql — A regra que junta o treino do relógio com o que a pessoa registrou (peça 15 de motor.md,
 -- DEC-087) e os dois números das calorias (peça 16, DEC-081), na entrega 3 (a Polar, a sessão F; DEC-302).
 --
--- O que é: a ligação de cada treino importado (sql/070) com a atividade dela (toada.atividades, sql/053), o número de
+-- O que é: a ligação de cada treino importado (sql/046) com a atividade dela (toada.atividades, o SQL das atividades da sessão C, #178), o número de
 -- calorias do relógio ao lado do do Toada e o combinado. Dois gatilhos fazem tudo sozinhos:
 --   - chegou um treino da Polar (45 ou 49): junta com a atividade que a pessoa registrou, ou cria uma com a fonte
 --     "polar";
@@ -9,7 +9,7 @@
 -- Nunca conta duas vezes: o mesmo treino é um registro só.
 -- Quem usa: os gatilhos (o 45 e o 49 gravam o treino; o 42 grava a atividade); o 43 pelo "apagar" do Desconectar.
 -- Pode rodar de novo: sim (IF NOT EXISTS, CREATE OR REPLACE, DROP TRIGGER IF EXISTS).
--- Esquema: toada. Dono: toada_n8n. Dado de saúde (LGPD, art. 11). Depende do sql/053 (as atividades) e do sql/070.
+-- Esquema: toada. Dono: toada_n8n. Dado de saúde (LGPD, art. 11). Depende do SQL das atividades (sessão C, #178) e do sql/046.
 -- Sem BEGIN/COMMIT: o arquivo inteiro já roda numa transação.
 
 SET LOCAL lock_timeout = '5s';
@@ -254,7 +254,7 @@ BEGIN
       PERFORM toada.relogio_juntar_treino(v_id);
       n := n + 1;
     EXCEPTION WHEN OTHERS THEN
-      PERFORM toada.registrar_falha('sql/071', 'relogio_juntar_pendentes', 'erro_do_banco:' || SQLSTATE);
+      PERFORM toada.registrar_falha('sql/047', 'relogio_juntar_pendentes', 'erro_do_banco:' || SQLSTATE);
     END;
   END LOOP;
   RETURN n;
@@ -274,7 +274,7 @@ BEGIN
   BEGIN
     PERFORM toada.relogio_juntar_treino(NEW.id);
   EXCEPTION WHEN OTHERS THEN
-    PERFORM toada.registrar_falha('sql/071', 'relogio_juntar_treino', 'erro_do_banco:' || SQLSTATE);
+    PERFORM toada.registrar_falha('sql/047', 'relogio_juntar_treino', 'erro_do_banco:' || SQLSTATE);
   END;
   RETURN NULL;
 END
@@ -294,7 +294,7 @@ BEGIN
     BEGIN
       PERFORM toada.relogio_juntar_atividade(NEW.id);
     EXCEPTION WHEN OTHERS THEN
-      PERFORM toada.registrar_falha('sql/071', 'relogio_juntar_atividade', 'erro_do_banco:' || SQLSTATE);
+      PERFORM toada.registrar_falha('sql/047', 'relogio_juntar_atividade', 'erro_do_banco:' || SQLSTATE);
     END;
   END IF;
   RETURN NULL;
@@ -306,7 +306,7 @@ CREATE TRIGGER relogio_atividade_registrada AFTER INSERT ON toada.atividades
 COMMENT ON FUNCTION toada.relogio_atividade_registrada() IS 'Gatilho: a atividade que a pessoa registrou (42) junta com a que já veio da Polar (DEC-302).';
 
 -- ---------------------------------------------------------------------------------------------------------------
--- 5. O "apagar" do Desconectar (substitui o do sql/070): sai o que veio da Polar; o que a pessoa registrou volta aos
+-- 5. O "apagar" do Desconectar (substitui o do sql/046): sai o que veio da Polar; o que a pessoa registrou volta aos
 --    números dela.
 -- ---------------------------------------------------------------------------------------------------------------
 CREATE OR REPLACE FUNCTION toada.relogio_apagar_importados(p_pessoa uuid, p_fabricante text)

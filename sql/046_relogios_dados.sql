@@ -1,10 +1,10 @@
--- 070_relogios_dados.sql — O que chega da Polar: o treino importado, as amostras, a rota e os dados do dia (DEC-301).
+-- 046_relogios_dados.sql — O que chega da Polar: o treino importado, as amostras, a rota e os dados do dia (DEC-301).
 --
 -- O que é: as tabelas do que a Polar manda (dados.md; arquitetura.md, "Relógios"), sempre com a fonte (o fabricante,
 --   DEC-085), e as funções do webhook 45 (conferir a assinatura, anotar o aviso uma vez só, gravar o treino e os dados do
 --   dia) e da conferência diária 49 (cadastrar e religar o webhook na Polar, buscar o treino que o webhook perdeu e
 --   revogar os tokens da fila). A rota nunca vai à IA. O que a pessoa registrou à mão e a regra que junta entram no
---   sql/071 (o 47).
+--   sql/047 (o 47).
 -- Quem usa: os workflows 45 e 49; o 43 (o "apagar" do Desconectar) pela toada.relogio_apagar_importados.
 -- Pode rodar de novo: sim (IF NOT EXISTS, CREATE OR REPLACE).
 -- Esquema: toada. Dono: toada_n8n. Dados de saúde (LGPD, art. 11): só com o consentimento relogio_polar e o de saúde;
@@ -47,7 +47,7 @@ CREATE TABLE IF NOT EXISTS toada.treinos_importados (
   recebido_em      timestamptz NOT NULL DEFAULT now(),
   UNIQUE (pessoa_id, fonte, id_fonte)
 );
-COMMENT ON TABLE  toada.treinos_importados IS 'Cada treino que chegou do relógio, cru (DEC-082, DEC-301). O que a pessoa vê passa pela regra que junta (sql/071, o 47); de 14 a 17, as calorias ficam guardadas e nunca aparecem (DEC-083).';
+COMMENT ON TABLE  toada.treinos_importados IS 'Cada treino que chegou do relógio, cru (DEC-082, DEC-301). O que a pessoa vê passa pela regra que junta (sql/047, o 47); de 14 a 17, as calorias ficam guardadas e nunca aparecem (DEC-083).';
 COMMENT ON COLUMN toada.treinos_importados.id IS 'O número do treino no Toada.';
 COMMENT ON COLUMN toada.treinos_importados.pessoa_id IS 'A pessoa. Apaga em cascata.';
 COMMENT ON COLUMN toada.treinos_importados.fonte IS 'De onde veio: polar (DEC-085: todo número daqui aparece com "Polar").';
@@ -277,7 +277,7 @@ END
 $fn$;
 COMMENT ON FUNCTION toada.relogio_polar_gravar_dia(uuid, text, text, jsonb) IS 'Workflow 45: grava um dado do dia da Polar (sono, recuperação, atividade, FC contínua, físico ou SleepWise), o mais novo por dia (DEC-301).';
 
--- O "apagar" do Desconectar (DEC-086): tudo o que veio do relógio. Os padrões e as análises (sql/071 e 072) acrescentam
+-- O "apagar" do Desconectar (DEC-086): tudo o que veio do relógio. Os padrões e as análises (sql/047 e 072) acrescentam
 -- as tabelas deles aqui.
 CREATE OR REPLACE FUNCTION toada.relogio_apagar_importados(p_pessoa uuid, p_fabricante text)
 RETURNS integer
@@ -370,7 +370,7 @@ AS $fn$
 $fn$;
 COMMENT ON FUNCTION toada.relogio_polar_treinos_faltando(uuid, jsonb) IS 'Workflow 49: dos ids de treino que a Polar lista, os que ainda não chegaram (DEC-301).';
 
--- A fila de revogar (sql/069): o 49 revoga na Polar e anota.
+-- A fila de revogar (sql/045): o 49 revoga na Polar e anota.
 CREATE OR REPLACE FUNCTION toada.relogio_revogar_pendentes()
 RETURNS SETOF jsonb
 LANGUAGE sql STABLE
