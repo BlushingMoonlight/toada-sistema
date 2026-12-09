@@ -12,9 +12,9 @@
         -760
       ],
       "parameters": {
-        "height": 560,
+        "height": 760,
         "width": 860,
-        "content": "## Ensaio da Dani (J10)\n\nSó a Action \"Publicar no banco e no n8n\" (publicar.yml, na main, com \"Ensaio da Dani\" marcado no Run workflow) chama: **POST /ensaio-dani**, com o token do deploy (credencial \"Token do deploy (GitHub)\") e a prova do GitHub, conferida como no 00 (o mesmo código, outro destino: toada-ensaio-dani).\n\nO pedido traz os cenários de **cenarios/dani.json** (personas inventadas, nunca de pessoas). O 79 grava os cenários (toada.gravar_ensaio) e, para cada variante (toada.ensaio_variantes: cada cenário no modelo da conversa e no das tarefas curtas; com histórico, também sem o corte da janela), monta o pedido com as **mesmas funções do 20** e o **rascunho** das instruções (J8), no portão do ensaio (toada.exigir_ia com o cenário: sem pessoa, só um cenário gravado), pergunta à API do Claude pela credencial da API do Claude (scripts/credenciais.json), e manda a 2ª mensagem logo depois, no prazo do cache. O resultado (toada.resultado_ensaio) passa cada resposta pela conferência do 20 e diz o custo e se o cache valeu, para o resumo da Action. Nada de pessoa vai à IA e nada do resultado é gravado.\n\nFica **desligado** até a credencial existir no n8n (o id \"pendente\"; a publicação pula este workflow). Nenhuma execução fica guardada."
+        "content": "## Ensaio da Dani (J10)\n\nSó a Action \"Publicar no banco e no n8n\" (publicar.yml, na main, com \"Ensaio da Dani\" marcado no Run workflow) chama: **POST /ensaio-dani**, com o token do deploy (credencial \"Token do deploy (GitHub)\") e a prova do GitHub, conferida como no 00 (o mesmo código, outro destino: toada-ensaio-dani).\n\nO pedido traz os cenários de **cenarios/dani.json** (personas inventadas, nunca de pessoas). O 79 grava os cenários (toada.gravar_ensaio) e, para cada variante (toada.ensaio_variantes: cada cenário no modelo da conversa e no das tarefas curtas; com histórico, também sem o corte da janela), monta o pedido com as **mesmas funções do 20** e o **rascunho** das instruções (J8), no portão do ensaio (toada.exigir_ia com o cenário: sem pessoa, só um cenário gravado), pergunta à API do Claude pela credencial da API do Claude (scripts/credenciais.json), e manda a 2ª mensagem logo depois, no prazo do cache. O resultado (toada.resultado_ensaio) passa cada resposta pela conferência do 20 e diz o custo e se o cache valeu, para o resumo da Action. Nada de pessoa vai à IA e nada do resultado é gravado.\n\nFica **desligado** até a credencial existir no n8n (o id \"pendente\"; a publicação pula este workflow). Nenhuma execução fica guardada.\n\n### A foto (DEC-190)\n\nO pedido com **tipo \"foto\"** traz até 10 fotos de **cenarios/fotos/** (só pratos, sem pessoa; scripts/ensaio_foto.mjs) com o que se espera de cada uma (pesado na balança). O 79 grava só o esperado (toada.gravar_ensaio_fotos; a imagem nunca vai ao banco), monta cada pedido com as **mesmas funções do 31** e o rascunho das instruções da foto, no portão do ensaio (toada.exigir_ia com o id da foto), põe a imagem só no corpo, pergunta uma foto por vez (a 2ª em diante lê o fixo do cache) e devolve a conferência do 31, os itens certos, o erro das calorias, o custo e o cache (toada.resultado_ensaio_foto). Nada do resultado é gravado."
       }
     },
     {
@@ -541,6 +541,284 @@
           "responseCode": 500
         }
       }
+    },
+    {
+      "id": "536f61f8-51b6-544d-aded-504120fef60f",
+      "name": "É o ensaio da foto?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        40
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1fc37f25-6da3-5b48-9ddd-05e5bcbe5e04",
+              "leftValue": "={{ $('Receber do GitHub').first().json.body && $('Receber do GitHub').first().json.body.tipo === 'foto' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "01bb378a-ec29-5010-95df-4dbf61d30dc3",
+      "name": "Conferir as fotos",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        -200
+      ],
+      "parameters": {
+        "jsCode": "// O ensaio da foto (scripts/ensaio_foto.mjs): { tipo: \"foto\", versao (o commit da main, 40 letras), fotos: [{ id,\n// titulo, nao_e_comida, itens: [{ codigo_taco, gramas }], tipo (image/jpeg, image/png, image/webp), imagem (base64) }] },\n// de 1 a 10 por pedido. Só pratos, sem pessoa. A imagem fica fora do que vai ao banco (só o tipo e o tamanho).\nconst b = $('Receber do GitHub').first().json.body || {};\nconst versao = String(b.versao || '');\nconst fotos = Array.isArray(b.fotos) ? b.fotos : null;\nlet erro = '';\nconst vistas = [];\nif (!/^[0-9a-f]{40}$/.test(versao)) erro = 'versão inválida';\nelse if (!fotos || !fotos.length || fotos.length > 10) erro = 'de 1 a 10 fotos';\nelse for (const x of fotos) {\n  const b = x || {};\n  const MAX = 1500000;\n  const imagem = typeof b.imagem === 'string' ? b.imagem : '';\n  const tipoFoto = ['image/jpeg', 'image/png', 'image/webp'].includes(b.tipo) ? b.tipo : '';\n  let motivo = '';\n  let bytes = 0;\n  if (!imagem || imagem.length % 4 !== 0 || !/^[A-Za-z0-9+/]+={0,2}$/.test(imagem)) motivo = 'foto_invalida';\n  else {\n    bytes = imagem.length / 4 * 3 - (imagem.endsWith('==') ? 2 : imagem.endsWith('=') ? 1 : 0);\n    const ini = Buffer.from(imagem.slice(0, 24), 'base64');\n    const eh = { 'image/jpeg': ini[0] === 0xff && ini[1] === 0xd8 && ini[2] === 0xff,\n      'image/png': ini.slice(0, 8).toString('hex') === '89504e470d0a1a0a',\n      'image/webp': ini.slice(0, 4).toString('latin1') === 'RIFF' && ini.slice(8, 12).toString('latin1') === 'WEBP' };\n    if (!tipoFoto || !eh[tipoFoto]) motivo = 'foto_invalida';\n    else if (bytes > MAX) motivo = 'foto_grande';\n    else if (bytes < 100) motivo = 'foto_invalida';\n  }\n  if (!/^[a-z0-9_]{1,40}$/.test(String(b.id || '')) || !b.titulo || String(b.titulo).length > 120 || motivo) { erro = 'foto fora do formato: ' + String(b.id || '?') + (motivo ? ' (' + motivo + ')' : ''); break; }\n  vistas.push({ id: b.id, titulo: String(b.titulo), nao_e_comida: b.nao_e_comida === true, itens: Array.isArray(b.itens) ? b.itens : [], foto: { media_type: tipoFoto, bytes } });\n}\nreturn [{ json: { ok: erro === '', erro, pedido: erro ? '' : JSON.stringify({ versao, fotos: vistas.map(({ foto, ...v }) => v) }),\n  fotos: erro ? '' : JSON.stringify(vistas.map(v => ({ id: v.id, foto: v.foto }))) } }];\n"
+      }
+    },
+    {
+      "id": "55c4b8ef-0a43-54c5-9568-be4d22192ae5",
+      "name": "Fotos certas?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        -200
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a8ccc8d5-9533-5885-8005-09c141419b2c",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "318f7158-7b74-5146-b31b-9119da3afbad",
+      "name": "Gravar as fotos",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1540,
+        -280
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Troca as fotos do ensaio pelo que se espera das deste pedido (sql/032); a imagem nunca vem ao banco.\nSELECT toada.gravar_ensaio_fotos($1::jsonb) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $('Conferir as fotos').first().json.pedido ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "e9186bc0-debd-5084-b837-92e337a2491c",
+      "name": "Montar as fotos",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1760,
+        -280
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O portão do ensaio (toada.exigir_ia com o id: sem pessoa, só uma foto gravada) e o corpo de cada foto em cada modelo\n-- (o da foto e o das tarefas curtas), com as mesmas funções do 31 e o rascunho das instruções (sql/032). Uma linha por pedido.\nSELECT toada.exigir_ia(NULL::uuid, f.id) AS portao, f.id, m.modelo, toada.pedido_ensaio_foto(f.id, m.modelo, f.foto) AS r\n  FROM jsonb_to_recordset($1::jsonb) AS f (id text, foto jsonb)\n CROSS JOIN LATERAL unnest(ARRAY[toada.ia_valor('modelo_foto') #>> '{}', toada.ia_valor('modelo_resumo') #>> '{}']) WITH ORDINALITY AS m (modelo, ordem)\n WHERE $2::boolean\n ORDER BY m.ordem, f.id;",
+        "options": {
+          "queryReplacement": "={{ [ $('Conferir as fotos').first().json.fotos, $json.r && $json.r.ok === true ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "96b3609f-ffe8-5b6b-aad2-0cbbe9081fe9",
+      "name": "Pôr cada foto",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1980,
+        -280
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Troca o lugar \"__FOTO__\" de cada corpo pela imagem daquela foto, só aqui (como o \"Pôr a foto\" do 31).\nconst fotos = $('Receber do GitHub').first().json.body.fotos;\nconst imagem = (fotos.find(x => x && x.id === $json.id) || {}).imagem;\nconst corpo = String(($json.r && $json.r.corpo) || '');\nif (!imagem || corpo.split('\"__FOTO__\"').length !== 2) throw new Error('corpo sem o lugar da foto');\nreturn { json: { id: $json.id, modelo: $json.modelo, corpo: corpo.replace('\"__FOTO__\"', () => JSON.stringify(imagem)) } };\n"
+      }
+    },
+    {
+      "id": "77622977-9737-57c7-a0ea-dd1cff5c0afa",
+      "name": "Perguntar ao Claude (foto)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueRegularOutput",
+      "position": [
+        2200,
+        -280
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "anthropicApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "anthropic-version",
+              "value": "2026-10-21"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $json.corpo }}",
+        "options": {
+          "timeout": 90000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 0
+            }
+          }
+        }
+      },
+      "credentials": {
+        "anthropicApi": {
+          "id": "pendente",
+          "name": "Anthropic (Toada)"
+        }
+      }
+    },
+    {
+      "id": "c52f4262-d643-56a7-a376-d8362b190f73",
+      "name": "Ler cada foto",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2420,
+        -280
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Lê a resposta da API do Claude (a resposta inteira, sem erro de HTTP): o status, o stop_reason, o texto da saída\n// estruturada (o bloco de texto; o de raciocínio fica de fora) e o uso em tokens. A falha vira um tipo para a\n// toada.registrar_falha_foto (DEC-190), nunca o texto do erro: 429 limite, 529 sobrecarga, 5xx servidor, 401 chave,\n// 403 permissão, sem crédito (o 400 que diz \"credit balance\"), outro 4xx pedido inválido, sem resposta rede.\n// A recusa vem com 200 e stop_reason \"refusal\", e a cortada com \"max_tokens\": quem diz que não serve é a\n// toada.conferir_foto. A foto não é repetida.\nconst j = $json || {};\nconst status = Number(j.statusCode || 0);\nconst b = j.body && typeof j.body === 'object' ? j.body : {};\nconst u = b.usage || {};\nconst uso = status === 200 ? { modelo: String(b.model || ''), entrada: Number(u.input_tokens) || 0, cache_leitura: Number(u.cache_read_input_tokens) || 0,\n  cache_escrita: Number(u.cache_creation_input_tokens) || 0, saida: Number(u.output_tokens) || 0 } : null;\nlet tipo = '';\nif (!status) tipo = 'rede';\nelse if (status === 429) tipo = 'limite';\nelse if (status === 529) tipo = 'sobrecarga';\nelse if (status >= 500) tipo = 'servidor';\nelse if (status === 401) tipo = 'chave';\nelse if (status === 402 || (status === 400 && /credit balance/i.test(JSON.stringify(b.error || {})))) tipo = 'sem_credito';\nelse if (status === 403) tipo = 'permissao';\nelse if (status !== 200) tipo = 'pedido_invalido';\nconst bloco = Array.isArray(b.content) ? b.content.find(c => c && c.type === 'text') : null;\nconst stop = String(b.stop_reason || '');\nreturn { json: Object.assign({ id: $('Pôr cada foto').all()[$itemIndex].json.id, modelo: $('Pôr cada foto').all()[$itemIndex].json.modelo }, { estado: tipo ? 'falha' : 'ok', tipo, saida: { stop_reason: stop, texto: bloco ? String(bloco.text || '') : '' }, uso }) };\n"
+      }
+    },
+    {
+      "id": "8070699d-c515-525c-8de6-c7d870bcfef3",
+      "name": "Juntar as fotos",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2640,
+        -280
+      ],
+      "parameters": {
+        "jsCode": "// Cada resposta, para a toada.resultado_ensaio_foto: o status (200 quando a API respondeu), o stop_reason, o texto e o\n// uso. Só números e a lista de alimentos das fotos de pratos (sem pessoa).\nconst itens = $input.all().map(i => ({ id: i.json.id, modelo: i.json.modelo, status: i.json.estado === 'falha' ? 0 : 200, tipo: i.json.tipo || '',\n  stop_reason: i.json.saida.stop_reason, texto: i.json.saida.texto, uso: i.json.uso || {} }));\nreturn [{ json: { itens: JSON.stringify(itens) } }];\n"
+      }
+    },
+    {
+      "id": "fea58f2a-e459-55f7-846d-7e0a7ca64031",
+      "name": "Calcular o resultado da foto",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        2860,
+        -280
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- A conferência do 31, os itens certos pelo código da TACO, o erro das calorias contra a balança, o custo e o cache\n-- (sql/032). Nada é gravado.\nSELECT toada.resultado_ensaio_foto($1::jsonb) AS resultado;",
+        "options": {
+          "queryReplacement": "={{ [ $json.itens ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "c4f874da-b413-591e-9481-4086e0d1afa2",
+      "name": "Responder ok (foto)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        3080,
+        -360
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify(Object.assign({}, $json.resultado, { ok: $json.resultado && $json.resultado.ok === true })) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "35745c2a-a42f-540c-ae0d-9f311071c012",
+      "name": "Responder fotos inválidas",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        -120
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, erro: 'Pedido inválido: ' + $('Conferir as fotos').first().json.erro + '. Nada foi à IA.' }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      }
     }
   ],
   "connections": {
@@ -597,7 +875,7 @@
       "main": [
         [
           {
-            "node": "Conferir pedido",
+            "node": "É o ensaio da foto?",
             "type": "main",
             "index": 0
           }
@@ -783,6 +1061,151 @@
         [
           {
             "node": "Responder erro",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É o ensaio da foto?": {
+      "main": [
+        [
+          {
+            "node": "Conferir as fotos",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Conferir pedido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir as fotos": {
+      "main": [
+        [
+          {
+            "node": "Fotos certas?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fotos certas?": {
+      "main": [
+        [
+          {
+            "node": "Gravar as fotos",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder fotos inválidas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gravar as fotos": {
+      "main": [
+        [
+          {
+            "node": "Montar as fotos",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Montar o erro",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar as fotos": {
+      "main": [
+        [
+          {
+            "node": "Pôr cada foto",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Montar o erro",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pôr cada foto": {
+      "main": [
+        [
+          {
+            "node": "Perguntar ao Claude (foto)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Perguntar ao Claude (foto)": {
+      "main": [
+        [
+          {
+            "node": "Ler cada foto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler cada foto": {
+      "main": [
+        [
+          {
+            "node": "Juntar as fotos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Juntar as fotos": {
+      "main": [
+        [
+          {
+            "node": "Calcular o resultado da foto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calcular o resultado da foto": {
+      "main": [
+        [
+          {
+            "node": "Responder ok (foto)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Montar o erro",
             "type": "main",
             "index": 0
           }

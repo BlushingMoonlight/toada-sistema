@@ -1,0 +1,4 @@
+{
+  "_leia": "O ensaio da foto da refeição (DEC-190, o teste das 50 fotos de docs/pesquisa/tecnico.md): uma linha por foto de cenarios/fotos/<id>.jpg (ou .png, .webp), só de pratos e bebidas, nunca de pessoa (nem mão, nem rosto, nem reflexo). Em itens, o que tem no prato pesado na balança de cozinha antes da foto: o código da TACO (codigo_taco, o número da TACO, não o id da base) e os gramas. nao_e_comida: true na foto que não é de comida (um copo vazio, uma mesa), para conferir a resposta 'não é comida'. O scripts/ensaio_foto.mjs confere o formato e manda as fotos ao workflow 79.",
+  "fotos": []
+}

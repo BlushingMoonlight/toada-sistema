@@ -22,7 +22,10 @@ autorizações e as salvaguardas da Anthropic para quem atende menores (dizer qu
 segurança infantil dela quando houver); a leitura é tarefa jurídica do Jean (DEC-173, DEC-186). Sem ele, a conversa,
 a foto do prato, a leitura de exames e de bioimpedância e o ajuste da primeira semana ficam fechados, e o resto do app
 funciona. Os modelos estão na DEC-186 (o Sonnet 5.5 na conversa, nas propostas e na foto; o Haiku 5.5 no que é
-simples); não há limite diário de mensagens nem de fotos no grupo convidado (DEC-170).
+simples); não há limite diário de mensagens nem de fotos no grupo convidado (DEC-170), só o teto de 50 fotos por dia,
+o mesmo das refeições, contra um laço (DEC-190, Q-261). A foto da refeição (o 31, DEC-190) não é conversa: o Claude
+devolve só a lista dos alimentos da TACO e as porções, o banco confere e calcula, e nada do que ele escreve chega à
+pessoa como texto.
 
 **Quando a IA falha, a Dani não some calada (DEC-186).** Sem crédito, limite (429), sobrecarga (529), erro da
 Anthropic (5xx), chave recusada (401, 403) ou tempo esgotado: a pessoa vê o texto fixo de que a Dani volta logo, o app

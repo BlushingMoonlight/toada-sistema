@@ -3,7 +3,8 @@ name: Publicar no banco e no n8n
 # No Merge que muda n8n/, sql/, conhecimento/ ou cenarios/ (DEC-005, DEC-124, DEC-158): confere os arquivos, publica o 00 e o 01 (o que falta
 # ou está diferente no n8n, DEC-108), manda os sql/ novos ao 00, que os aplica no banco, publica os outros workflows que
 # faltam ou estão diferentes, manda conhecimento/ ao 04 (o que não mudou o banco reconhece e não regrava) e grava as
-# Amostras dos cenários pelo 78; no Run workflow com "Ensaio da Dani", o ensaio pelo 79 (DEC-188). Base: o
+# Amostras dos cenários pelo 78; no Run workflow com "Ensaio da Dani" ou "Ensaio da foto", o ensaio pelo 79 (DEC-188,
+# DEC-190). Base: o
 # publicar.yml do rxsync-sistema.
 on:
   push:
@@ -17,6 +18,10 @@ on:
         default: false
       ensaio_dani:
         description: 'Ensaio da Dani: os cenários de cenarios/dani.json nos dois modelos (workflow 79, J10; gasta crédito da API do Claude)'
+        type: boolean
+        default: false
+      ensaio_foto:
+        description: 'Ensaio da foto: as fotos de pratos de cenarios/fotos/ nos dois modelos (workflow 79, DEC-190; gasta crédito da API do Claude)'
         type: boolean
         default: false
 
@@ -38,7 +43,8 @@ jobs:
     # toada-backup) com a mensagem começando por [backup].
     if: ${{ !(github.event_name == 'push' && github.event.head_commit.author.name == 'toada-backup' && startsWith(github.event.head_commit.message, '[backup]')) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # O ensaio da foto (passo 7) pergunta uma foto por vez, nos dois modelos: com as 50 fotos, uns 15 minutos.
+    timeout-minutes: 35
     env:
       N8N_URL: ${{ secrets.N8N_URL }}
       N8N_API_KEY: ${{ secrets.N8N_API_KEY }}
@@ -98,3 +104,8 @@ jobs:
       - name: 6. Ensaio da Dani (pelo 79)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.ensaio_dani }}
         run: node scripts/ensaio_dani.mjs
+      # O ensaio da foto (DEC-190, o teste das 50 fotos): só no Run workflow com "Ensaio da foto" marcado. O 79 pergunta à
+      # API do Claude com as fotos de pratos de cenarios/fotos/ (nunca de pessoas) e devolve a tabela para o resumo.
+      - name: 7. Ensaio da foto (pelo 79)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.ensaio_foto }}
+        run: node scripts/ensaio_foto.mjs

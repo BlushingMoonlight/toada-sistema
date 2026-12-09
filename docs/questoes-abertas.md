@@ -10,13 +10,13 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-261**. (A Q-129, a Q-228 e a Q-229 ficaram sem uso.)
+Próximo número livre: **Q-269**. (A Q-129, a Q-228 e a Q-229 ficaram sem uso.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
 ## Em aberto
 
-A Q-223 virou a DEC-176 (07/12/2026). A Q-222 virou a DEC-173 (06/12/2026). As Q-217 a Q-221 e a Q-156 viraram as DEC-165 a DEC-170 (06/12/2026). A Q-215 virou a DEC-160, e a Q-216, a DEC-161 (06/12/2026). As Q-207 a Q-214 viraram as DEC-153 a DEC-155 (06/12/2026). As Q-205 e Q-206 viraram a DEC-148 e a DEC-149 (05/12/2026). As Q-198 a Q-200, a Q-203 e a Q-204 viraram a DEC-145, e as Q-201 e Q-202, a DEC-146 (05/12/2026). As Q-196 e Q-197 viraram a DEC-142, e as Q-189 a Q-195, as DEC-140 e
+A Q-230 virou a DEC-190 (09/12/2026). A Q-223 virou a DEC-176 (07/12/2026). A Q-222 virou a DEC-173 (06/12/2026). As Q-217 a Q-221 e a Q-156 viraram as DEC-165 a DEC-170 (06/12/2026). A Q-215 virou a DEC-160, e a Q-216, a DEC-161 (06/12/2026). As Q-207 a Q-214 viraram as DEC-153 a DEC-155 (06/12/2026). As Q-205 e Q-206 viraram a DEC-148 e a DEC-149 (05/12/2026). As Q-198 a Q-200, a Q-203 e a Q-204 viraram a DEC-145, e as Q-201 e Q-202, a DEC-146 (05/12/2026). As Q-196 e Q-197 viraram a DEC-142, e as Q-189 a Q-195, as DEC-140 e
 DEC-141 (05/12/2026). As da trilha de design viraram decisões: a Q-186, a DEC-112 (substituída
 pela DEC-115); a Q-187 (as ações rápidas do Hoje), a DEC-113; a Q-188 (a tela acesa no treino), a DEC-114. A Q-184 (o e-mail
 dos códigos) virou a DEC-111. A última da Fase 2, a Q-174, virou a DEC-089; as do banco no Supabase (Q-175 a Q-179 e
@@ -41,11 +41,6 @@ DEC-102, e o artigo (Q-185), a DEC-105. Depois vêm as tarefas do Jean, separada
   servidor do Hoje (DEC-181) a deixa de fora. **Sugestão:** regra fixa no servidor, sem IA: o calendário com o texto
   da tela (voz.md) e uma tabela das respostas, num PR próprio depois dos PRs 21 e 22; as confirmações do que foi
   inferido (DEC-062) entram quando houver os registros que elas usam (entrada.md, "Aos poucos").
-- **Q-230** A foto do prato e a da tabela nutricional (o workflow 31) ficaram fora do PR 21a: a `foto_ligada()` é
-  sempre falsa e C2 abre em "Buscar alimento", não na câmera (DEC-182). Vale assim até o 31? **Sugestão:** sim; o 31
-  entra num PR próprio, pela visão do Claude Sonnet 5.5 (DEC-186), depois do teste das 50 fotos de comida brasileira
-  com ele ([tecnico.md](pesquisa/tecnico.md)), e a câmera volta a ser a ação principal de C2 quando ele sair
-  (arquitetura.md).
 - **Q-231** O que a base não marca, por falta de regra escrita: os alergênicos ficam vazios; a origem animal só onde é
   clara (carnes, peixes, ovos, leite, mel e manteiga), e o resto fica "não sabe"; o suco e os temperos (salsa,
   cebolinha) não contam como fruta ou verdura nos grupos da semana; e a lupa de sódio vale também para as preparações
@@ -146,6 +141,27 @@ DEC-102, e o artigo (Q-185), a DEC-105. Depois vêm as tarefas do Jean, separada
 - **Q-260** A recusa do modelo é contada em `eventos_seguranca` como `recusa_ia` (sem a pessoa e sem o texto), e a tela
   Segurança das pessoas conta. **Sugestão:** manter; se as recusas subirem, o ensaio mostra qual cenário recusa e as
   instruções mudam (administrador.md).
+- **Q-261** A foto para em 50 por pessoa por dia (`foto_teto_dia`), o mesmo teto das refeições do dia; a DEC-170
+  não tem limite diário de fotos. **Sugestão:** manter: protege de um laço do app ou de um uso indevido e ninguém
+  registra 50 refeições num dia (arquitetura.md, DEC-190).
+- **Q-262** A foto da tabela nutricional (C4, quando o código não está na base) ficou fora do PR da foto: C4 continua
+  levando a "Buscar pelo nome". **Sugestão:** um PR próprio, com instruções próprias no mesmo caminho do 31, depois do
+  ensaio das 50 fotos (arvore.md).
+- **Q-263** A pergunta do óleo em C3 ("teve óleo ou manteiga?", DEC-027) não entrou: a resposta do Claude ainda não
+  diz se suspeita de gordura escondida. **Sugestão:** um campo novo no esquema da resposta e a pergunta de um toque,
+  depois que o ensaio mostrar se a suspeita acerta (arvore.md).
+- **Q-264** De 14 a 17, sem a autorização das fotos do responsável, C2 abre na busca sem dizer por quê (o motivo
+  `sem_fotos_responsavel` chega ao app). **Sugestão:** uma linha em C2, "As fotos esperam a autorização do
+  responsável.", no PR das telas do responsável (arvore.md).
+- **Q-265** O esforço `medium` e o teto de 4000 tokens da foto. **Sugestão:** manter até o ensaio das 50 fotos, que
+  mostra o custo e se alguma resposta é cortada (arquitetura.md).
+- **Q-266** Mudar um item de uma refeição da foto em C6 recalcula a confiança pela base (média), mesmo com outros itens
+  da foto. **Sugestão:** um SQL novo deixa a confiança baixa enquanto houver item da foto na refeição (dados.md).
+- **Q-267** Cada pedido do ensaio da foto leva 10 fotos nos dois modelos (20 chamadas, uma de cada vez), dentro dos 5
+  minutos do webhook. **Sugestão:** manter; se a Action passar do tempo, baixar para 5 fotos por pedido
+  (arquitetura.md).
+- **Q-268** As 50 fotos do ensaio entram em `cenarios/fotos/` no repositório. **Sugestão:** só pratos, sem pessoas,
+  mãos, rostos, documentos ou o que identifique a casa, e só quando o repositório voltar a ser privado (DEC-190).
 
 ## Tarefas fora do esqueleto (DEC-031)
 
@@ -319,3 +335,4 @@ A lista do que o Jean faz à mão é a [saas-standards#2](https://github.com/Blu
 | Q-219 O responsável e a IA de fora do Brasil | DEC-168 (em parte: DEC-186) |
 | Q-220 O "Healthcare Addendum" | DEC-169 (substituída pela DEC-186) |
 | Q-221 O limite diário de mensagens e fotos | DEC-170 |
+| Q-230 A foto fora do PR 21a | DEC-190 |
