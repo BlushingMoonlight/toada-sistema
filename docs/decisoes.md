@@ -5,6 +5,25 @@ marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
 Próximo número livre: **DEC-208**.
 
+## DEC-310 — Os testes de ponta a ponta da entrega de sexta
+
+09/12/2026. Saiu no PR da sessão G (os testes), no `toada-sistema`. A entrega de sexta, 11/12, é feita em paralelo
+pelas sessões A a F; a sessão G confere o todo.
+
+- **O roteiro do Jean:** [`docs/testes/roteiro-sexta.md`](testes/roteiro-sexta.md), o caminho de um amigo do pedido
+  no site até cada seção, no iPhone e no iPad, com o que deve aparecer em cada passo e a sessão que conserta. O Jean faz
+  na quinta, 10/12, às 18h40.
+- **As jornadas automáticas:** `testes/jornadas/jornadas.mjs` abre a página publicada em 390 px e 820 px, clica o
+  Começo da Ana (32 anos) e do Lucas (15 anos) e passa por cada seção, e acusa erro de JavaScript, arquivo que não
+  carrega, página que rola para o lado, tela sem título e mais de uma ação principal. **O servidor é simulado:** toda
+  chamada a `/webhook/` é respondida pelo próprio teste, com dados inventados; nada chega ao n8n nem ao banco, e nenhum
+  e-mail sai. O que depende do servidor de verdade (o código no e-mail, a Dani, a foto) fica para o teste do Jean.
+- **O WebKit (o motor do Safari)** roda na Action "Jornadas do app", com o Chromium ao lado: no PR que mexe nas
+  jornadas e pelo "Run workflow", que o orquestrador dispara depois de cada Merge no `toada` até sexta. Sem rotina
+  agendada (ADR 0016).
+- **O registro:** cada rodada entra em [`docs/testes/jornadas.md`](testes/jornadas.md), com o que passou e o que
+  quebrou, por sessão. Conserto pequeno e óbvio é PR da sessão G; o resto vai ao orquestrador, que repassa.
+
 ## DEC-207 — O "Trocar e-mail" do responsável pelo padrão de mercado (a confirmar pelo Jean)
 
 09/12/2026. Saiu no PR das respostas do Jean de 09/12 (a segunda rodada), no `toada-sistema`. Responde a Q-272.

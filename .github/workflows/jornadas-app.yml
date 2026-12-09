@@ -1,0 +1,67 @@
+name: Jornadas do app
+
+# As jornadas de ponta a ponta do app (testes/jornadas/jornadas.mjs, DEC-310) contra a página publicada do toada, no
+# WebKit (o motor do Safari) e no Chromium, em 390 px e 820 px, com o servidor simulado: nada chega ao n8n nem ao banco.
+#
+# Econômico (ADR 0016):
+# - no PR, só quando o PR mexe nas jornadas (a pasta testes/jornadas/ ou esta Action);
+# - "Run workflow" (o orquestrador, depois de cada Merge no toada até sexta, 11/12): roda contra o que está publicado;
+# - sem rotina agendada.
+on:
+  pull_request:
+    paths:
+      - 'testes/jornadas/**'
+      - '.github/workflows/jornadas-app.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  jornadas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        navegador: [webkit, chromium]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # A mesma versão do Playwright do toada (package.json de lá).
+      - name: Instalar o Playwright
+        run: npm install --no-save --no-package-lock playwright@1.63.0
+      - uses: actions/cache@v4
+        id: cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-1.63.0-${{ matrix.navegador }}
+      - name: Instalar o navegador
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps ${{ matrix.navegador }}
+      - name: Dependências do navegador
+        if: steps.cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps ${{ matrix.navegador }}
+      - name: Rodar as jornadas
+        env:
+          NAVEGADOR: ${{ matrix.navegador }}
+          RELATORIO: relatorio.md
+          CAPTURAS: capturas
+        run: node testes/jornadas/jornadas.mjs
+      - name: O relatório no resumo
+        if: always()
+        run: test -f relatorio.md && cat relatorio.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jornadas-${{ matrix.navegador }}
+          path: |
+            relatorio.md
+            capturas/
+          retention-days: 3
