@@ -3,7 +3,34 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-192**.
+Próximo número livre: **DEC-193**.
+
+## DEC-192 — A conversa quando a Dani não responde, os tetos do dia e a ordem para ligar a Dani e a foto
+
+09/12/2026. Saiu no par das telas da Dani: no `toada`, as pranchetas `conversa-fora`, `conversa-limite` e
+`conversa-desligada` (`prototipo/hoje/`); aqui, o fluxo de P na [arvore.md](fluxo/arvore.md), os textos na
+[voz.md](design/voz.md) (6.5, rascunho até o Jean aprovar, J8), os tetos na [ia.md](fluxo/ia.md), as capturas na
+[telas.md](design/telas.md) e o roteiro [ligar-dani-e-foto.md](fase3/ligar-dani-e-foto.md). Desenha na tela o que o
+servidor já faz desde a DEC-188 (os motivos `limite_do_dia` e `conversa_desligada` da `toada.porta_dani` e a resposta
+fixa da `toada.registrar_falha_ia`); a tela real entra no PR 20. Substitui em parte a DEC-170 (os tetos) e a DEC-190
+(a ordem da `foto_credencial`).
+
+- **Fora do ar no meio da conversa:** a mensagem da pessoa fica, e a resposta da Dani é o texto fixo `dani.volta_logo`,
+  sem vermelho e sem botão. A voz.md passa a ter o mesmo texto do rascunho do banco (e o do `dani.nao_posso`): um texto
+  só, que o Jean aprova em Textos fixos.
+- **A conversa de hoje no limite e, de 14 a 17, a conversa desligada pelo responsável:** o aviso aparece ao abrir a
+  conversa (a porta vem com o histórico), sem o número do teto e, na desligada, sem o nome do responsável (DEC-144); um
+  responsável do vínculo liga de novo (DEC-145). A mensagem escrita depois não fica guardada.
+- **O campo de escrever continua** nos três casos: quem escreve ainda passa pela segurança (o workflow 21), e com sinal
+  de risco chega o texto fixo de segurança da faixa. Fechar o campo calaria justamente quem precisa dele.
+- **O "Tentar de novo"** fica para a mensagem que não chegou ao servidor (a rede) e para o erro do servidor (DEC-189).
+- **Os tetos do dia (substitui em parte a DEC-170):** a DEC-170 não tinha limite diário; os tetos de cada pessoa por
+  dia, 200 mensagens (DEC-188) e 50 fotos (DEC-190), ficam só contra um laço ou um uso indevido, com o número à espera
+  do Jean (Q-261, Q-269).
+- **A ordem para ligar (substitui em parte a DEC-190):** o PR que troca o id pendente da credencial liga o 20 e o 79 (a
+  Dani segue `em_preparo` até as instruções serem publicadas, e o ensaio já pode rodar); a `foto_credencial` e o 31
+  ligam num SQL próprio, depois do ensaio das 50 fotos, que precisa do 79 com o id. O roteiro do Jean, em ordem, é o
+  [ligar-dani-e-foto.md](fase3/ligar-dani-e-foto.md).
 
 ## DEC-191 — O /metas sem as chaves das calorias e o "Mudar refeição" com a trava da pessoa
 
@@ -61,7 +88,8 @@ Salvar"), a DEC-029 (a foto não fica) e a DEC-019 (o número aproximado, com a 
   pior em itens certos e em erro das calorias por mais de 5 pontos percentuais.
 - **Até a credencial:** a `foto_ligada()` continua falsa (a `foto_credencial` é falsa e as instruções estão em
   rascunho), C2 abre na busca como antes (DEC-182) e o 31 fica desligado, com a credencial pendente. Liga com um SQL
-  novo (a `foto_credencial`) e o PR que troca o id pendente, depois do ensaio das 50 fotos.
+  novo (a `foto_credencial`) e o PR que troca o id pendente, depois do ensaio das 50 fotos. Substituída em parte pela
+  DEC-192: o PR do id liga o 20 e o 79; a `foto_credencial` e o 31 ligam num SQL próprio, depois do ensaio.
 - **Fica de fora** (Q-262 e Q-263): a foto da tabela nutricional (C4 continua levando à busca) e a pergunta do óleo em C3.
 
 ## DEC-189 — O erro do banco que o workflow responde à pessoa vai ao administrador
@@ -712,7 +740,9 @@ Os toques não mudam: 6 do site até o pedido confirmado.
 06/12/2026. Responde a Q-221 ([ia-servidor.md](pesquisa/ia-servidor.md), seção 6). O Toada começa **sem limite
 diário** de mensagens à Dani e de fotos do prato por pessoa, no grupo convidado. O número é decidido depois, pelo custo
 real que a área do administrador mostra. Se um limite vier, ele entra primeiro no fluxo ([ia.md](fluxo/ia.md) e a
-árvore), com o texto que a pessoa vê ao chegar nele, numa DEC nova. Decisão do Jean.
+árvore), com o texto que a pessoa vê ao chegar nele, numa DEC nova. Decisão do Jean. Substituída em parte pela
+DEC-192: os tetos de cada pessoa por dia contra um laço ou um uso indevido (200 mensagens, DEC-188; 50 fotos, DEC-190),
+com o número à espera do Jean (Q-261, Q-269).
 
 ## DEC-169 — O "Healthcare Addendum" da OpenAI não se aplica ao Toada
 

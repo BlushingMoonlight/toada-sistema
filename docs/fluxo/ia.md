@@ -22,8 +22,9 @@ autorizações e as salvaguardas da Anthropic para quem atende menores (dizer qu
 segurança infantil dela quando houver); a leitura é tarefa jurídica do Jean (DEC-173, DEC-186). Sem ele, a conversa,
 a foto do prato, a leitura de exames e de bioimpedância e o ajuste da primeira semana ficam fechados, e o resto do app
 funciona. Os modelos estão na DEC-186 (o Sonnet 5.5 na conversa, nas propostas e na foto; o Haiku 5.5 no que é
-simples); não há limite diário de mensagens nem de fotos no grupo convidado (DEC-170), só o teto de 50 fotos por dia,
-o mesmo das refeições, contra um laço (DEC-190, Q-261). A foto da refeição (o 31, DEC-190) não é conversa: o Claude
+simples). No grupo convidado, os tetos de cada pessoa por dia só protegem de um laço ou de um uso indevido: 200
+mensagens à Dani (DEC-188; no teto, a conversa diz que ela volta amanhã, DEC-192) e 50 fotos, o mesmo das refeições
+(DEC-190). O número de cada um espera o Jean (Q-261, Q-269), e a DEC-170 vale para o resto. A foto da refeição (o 31, DEC-190) não é conversa: o Claude
 devolve só a lista dos alimentos da TACO e as porções, o banco confere e calcula, e nada do que ele escreve chega à
 pessoa como texto.
 

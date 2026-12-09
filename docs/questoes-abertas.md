@@ -10,7 +10,7 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-269**. (A Q-129, a Q-228 e a Q-229 ficaram sem uso.)
+Próximo número livre: **Q-270**. (A Q-129, a Q-228 e a Q-229 ficaram sem uso.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
@@ -162,6 +162,9 @@ DEC-102, e o artigo (Q-185), a DEC-105. Depois vêm as tarefas do Jean, separada
   (arquitetura.md).
 - **Q-268** As 50 fotos do ensaio entram em `cenarios/fotos/` no repositório. **Sugestão:** só pratos, sem pessoas,
   mãos, rostos, documentos ou o que identifique a casa, e só quando o repositório voltar a ser privado (DEC-190).
+- **Q-269** O teto de 200 mensagens à Dani por pessoa por dia (`mensagens_dia`, DEC-188), contra um laço ou um uso
+  indevido; a DEC-170 não tinha limite diário. No teto, a conversa diz que a Dani volta amanhã (DEC-192). **Sugestão:**
+  manter: ninguém conversa 200 vezes num dia, e o número muda por SQL se o custo real pedir (ia.md).
 
 ## Tarefas fora do esqueleto (DEC-031)
 
