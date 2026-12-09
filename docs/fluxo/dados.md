@@ -215,7 +215,8 @@ Quase tudo aqui é calculado a partir dos grupos de cima.
 Seção nova (DEC-065), **entrega 4**. A Dani **nunca pede** exame: a pessoa envia por iniciativa própria. O laudo é lido
 (do PDF, só as linhas de resultados, sem IA de visão; da foto, só a tabela), o servidor confere, a pessoa confirma cada
 valor, e o arquivo é apagado. De 14 a 17, a área fica desenhada e fora da primeira entrega dessa faixa: só o
-responsável envia, sem hormônios, e a Dani não lê o exame (Q-123, DEC-064); o responsável e o adolescente veem
+responsável envia, sem hormônios, e a Dani não conversa sobre o exame (Q-123, DEC-064); o laudo vai à IA só para ser
+lido, como o de adulto (DEC-209); o responsável e o adolescente veem
 os mesmos textos fixos de cada marcador (DEC-069, DEC-206).
 
 | Nome | O que é | Unidade | Obr. | Quando | Origem | Usa | Muda | Sens. |

@@ -56,7 +56,7 @@ objetivos e níveis.
   crescimento".
 - O guia: descalço, de costas na parede, olhar reto, marcar o topo da cabeça (proposta). Em adolescentes a automedição
   erra mais [secundário, Chan 2018]; a Dani sugere pedir ajuda a alguém de casa.
-- O peso não aparece em Evolução (DEC-270): fica só no Corpo (V2), para o IMC por idade, interno, sem peso-alvo e nunca no resumo (`arvore.md`).
+- O peso aparece em Evolução (decisão do Jean, DEC-270): só em "Peso e cintura", sem foco, sem peso-alvo, nunca no resumo (`arvore.md`). A faixa de 14 a 17 segue fechada até o trabalho de segurança, quando isso pode ser revisto.
 
 ### O que não existe de 14 a 17
 

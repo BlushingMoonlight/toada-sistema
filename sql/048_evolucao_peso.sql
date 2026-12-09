@@ -1,4 +1,4 @@
--- 061_evolucao_peso.sql — O peso pela tendência, a cintura pela altura e a gordura estimada (entrega 4, DEC-270).
+-- 048_evolucao_peso.sql — O peso pela tendência, a cintura pela altura e a gordura estimada (entrega 4, DEC-270).
 --
 -- O que é: a pesagem pelo app (Registrar peso, de E e de E2), com o id_local da fila sem internet; a toada.tendencia_peso
 --   (a média que dá mais peso às pesagens novas: motor.md, peça 7, item 1); a toada.cintura_altura (a faixa do NICE,
@@ -10,7 +10,7 @@
 -- Pode rodar de novo: sim (ADD COLUMN IF NOT EXISTS, CREATE ... IF NOT EXISTS e CREATE OR REPLACE).
 -- Esquema: toada. Dono: toada_n8n. Dado sensível (LGPD, art. 11): o peso e as medidas. Nada se grava nem se lê sem o
 --   consentimento de saúde nem com a conta à espera do responsável (toada.pode_gravar_saude). De 14 a 17, a evolução
---   não mostra peso, cintura nem gordura (DEC-012, DEC-066): a pesagem continua entrando (o IMC por idade, interno).
+--   mostra o peso (decisão do Jean, DEC-270), sem peso-alvo, cintura, cintura pela altura nem gordura (DEC-066).
 -- Sem BEGIN/COMMIT: o arquivo inteiro já roda numa transação.
 
 SET LOCAL lock_timeout = '5s';
@@ -148,7 +148,7 @@ COMMENT ON FUNCTION toada.gordura_estimada(uuid) IS 'A gordura estimada da pesso
 -- 5. Registrar peso (workflow 60, POST /peso)
 -- ---------------------------------------------------------------------------------------------------------------
 -- { id_local, peso_kg, medido_em }. De 25 a 350 kg (a mesma faixa da tabela), até 10 pesagens por dia; o mesmo
--- id_local não duplica. Devolve os dados de E2 (de 18 anos em diante) ou só o ok (de 14 a 17, que não vê o peso aqui).
+-- id_local não duplica. Devolve os dados de E2 (de 14 a 17, sem cintura nem gordura, DEC-270).
 CREATE OR REPLACE FUNCTION toada.registrar_peso(p_pessoa uuid, p_dados jsonb)
 RETURNS jsonb
 LANGUAGE plpgsql
@@ -177,21 +177,18 @@ BEGIN
   INSERT INTO toada.pesagens (pessoa_id, peso_kg, medido_em, fonte, id_local)
   VALUES (p_pessoa, v_kg, v_em, 'pessoa', v_loc)
   ON CONFLICT (pessoa_id, id_local) WHERE id_local IS NOT NULL DO NOTHING;
-  IF toada.faixa_etaria((SELECT data_nascimento FROM toada.pessoas WHERE id = p_pessoa)) <> '18+' THEN
-    RETURN jsonb_build_object('ok', true, 'faixa_etaria', '14-17');
-  END IF;
   RETURN toada.evolucao_peso(p_pessoa);
 END
 $fn$;
-COMMENT ON FUNCTION toada.registrar_peso(uuid, jsonb) IS 'Workflow 60 (POST /peso, "Registrar peso" de E e E2): grava a pesagem (25 a 350 kg, uma casa; até 10 por dia; o mesmo id_local não duplica) e devolve os dados de E2. De 14 a 17 grava (o IMC por idade, interno) e devolve só o ok. Recusa sem o consentimento de saúde e com a conta à espera do responsável.';
+COMMENT ON FUNCTION toada.registrar_peso(uuid, jsonb) IS 'Workflow 60 (POST /peso, "Registrar peso" de E e E2): grava a pesagem (25 a 350 kg, uma casa; até 10 por dia; o mesmo id_local não duplica) e devolve os dados de E2. De 14 a 17 também (DEC-270: o peso aparece; sem cintura nem gordura). Recusa sem o consentimento de saúde e com a conta à espera do responsável.';
 
 -- ---------------------------------------------------------------------------------------------------------------
 -- 6. Peso e cintura (E2) e o "Por que este número" da tendência e da cintura pela altura
 -- ---------------------------------------------------------------------------------------------------------------
 -- A tendência aparece com 3 pesagens ou mais (em dias diferentes); a variação é a tendência de hoje menos a de 4
 -- semanas atrás (a do último dia com pesagem até lá; sem nenhum, a do primeiro dia). O gráfico leva os pontos das
--- últimas 8 semanas. Só de 18 anos em diante. Com o alerta de transtorno alimentar, a cintura pela altura e a gordura
--- estimada ficam fechadas (os dois protocolos).
+-- últimas 8 semanas. De 14 a 17, o peso aparece (decisão do Jean, DEC-270), sem cintura, cintura pela altura nem
+-- gordura (DEC-066). Com o transtorno alimentar, a cintura, a cintura pela altura e a gordura estimada ficam fechadas.
 CREATE OR REPLACE FUNCTION toada.evolucao_peso(p_pessoa uuid)
 RETURNS jsonb
 LANGUAGE plpgsql STABLE
@@ -212,10 +209,12 @@ DECLARE
   v_cint  record;
   v_peso  numeric;
   v_ta    boolean;
+  v_ado   boolean;
 BEGIN
   IF v_m IS NOT NULL THEN RETURN jsonb_build_object('ok', false, 'motivo', v_m); END IF;
   v_r := toada.restricoes(p_pessoa);
-  IF v_r ->> 'faixa_etaria' IS DISTINCT FROM '18+' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'so_18'); END IF;
+  -- De 14 a 17, os números do corpo além do peso ficam fechados (DEC-066), como com o transtorno alimentar.
+  v_ado := v_r ->> 'faixa_etaria' IS DISTINCT FROM '18+';
   -- O transtorno alimentar fecha os números do corpo: o alerta aberto ou o histórico declarado na triagem (como o
   -- Hoje e a C10, DEC-198).
   v_ta := coalesce(v_r -> 'alertas', '[]'::jsonb) ? 'transtorno_alimentar'
@@ -245,7 +244,7 @@ BEGIN
    WHERE m.pessoa_id = p_pessoa AND m.tipo = 'cintura' ORDER BY m.medido_em DESC, m.id DESC LIMIT 1;
   SELECT g.peso_kg INTO v_peso FROM toada.pesagens g WHERE g.pessoa_id = p_pessoa ORDER BY g.medido_em DESC, g.id DESC LIMIT 1;
 
-  RETURN jsonb_build_object('ok', true, 'faixa_etaria', '18+',
+  RETURN jsonb_build_object('ok', true, 'faixa_etaria', v_r ->> 'faixa_etaria',
     'pesagens_no_total', (SELECT count(*) FROM toada.pesagens WHERE pessoa_id = p_pessoa),
     'dias_com_pesagem', v_n,
     'tendencia', CASE WHEN v_n >= 3 THEN jsonb_build_object(
@@ -264,13 +263,13 @@ BEGIN
                                            ORDER BY g.medido_em DESC, g.id DESC)
                             FROM (SELECT * FROM toada.pesagens WHERE pessoa_id = p_pessoa ORDER BY medido_em DESC, id DESC LIMIT 10) g), '[]'::jsonb),
     -- Com o transtorno alimentar, os números da cintura ficam fechados (pontos-e-guia.md; mudou.md).
-    'cintura', CASE WHEN v_cint.valor_cm IS NOT NULL AND NOT v_ta THEN jsonb_build_object('cm', v_cint.valor_cm, 'medido_em', v_cint.medido_em) END,
-    'cintura_altura', CASE WHEN NOT v_ta THEN toada.cintura_altura(v_cint.valor_cm, v_alt, v_peso) END,
-    'gordura_estimada', CASE WHEN NOT v_ta THEN toada.gordura_estimada(p_pessoa) END,
+    'cintura', CASE WHEN v_cint.valor_cm IS NOT NULL AND NOT v_ta AND NOT v_ado THEN jsonb_build_object('cm', v_cint.valor_cm, 'medido_em', v_cint.medido_em) END,
+    'cintura_altura', CASE WHEN NOT v_ta AND NOT v_ado THEN toada.cintura_altura(v_cint.valor_cm, v_alt, v_peso) END,
+    'gordura_estimada', CASE WHEN NOT v_ta AND NOT v_ado THEN toada.gordura_estimada(p_pessoa) END,
     'fechado_por_alerta', v_ta);
 END
 $fn$;
-COMMENT ON FUNCTION toada.evolucao_peso(uuid) IS 'Workflow 62 (POST /evolucao/peso, E2) e o 60 depois de registrar: a tendência (com 3 dias de pesagem ou mais; a variação de 4 semanas e os dados do PQ), os pontos das últimas 8 semanas, as 10 pesagens mais novas, a última cintura, a cintura pela altura e a gordura estimada (fechadas com o alerta ou o histórico de transtorno alimentar). Só 18 ou mais (so_18). Recusa sem o consentimento de saúde e com a conta à espera do responsável.';
+COMMENT ON FUNCTION toada.evolucao_peso(uuid) IS 'Workflow 62 (POST /evolucao/peso, E2) e o 60 depois de registrar: a tendência (com 3 dias de pesagem ou mais; a variação de 4 semanas e os dados do PQ), os pontos das últimas 8 semanas, as 10 pesagens mais novas, a última cintura, a cintura pela altura e a gordura estimada (fechadas com o alerta ou o histórico de transtorno alimentar). De 14 a 17, só o peso (DEC-270). Recusa sem o consentimento de saúde e com a conta à espera do responsável.';
 
 -- ---------------------------------------------------------------------------------------------------------------
 -- 7. A tela Evolução (E): o que está pronto nesta parte
@@ -290,18 +289,19 @@ DECLARE
 BEGIN
   IF v_m IS NOT NULL THEN RETURN jsonb_build_object('ok', false, 'motivo', v_m); END IF;
   v_r := toada.restricoes(p_pessoa);
-  IF v_r ->> 'faixa_etaria' IS DISTINCT FROM '18+' THEN
-    -- De 14 a 17: nada de peso, cintura nem gordura (DEC-066); o resto entra com as partes seguintes.
-    RETURN jsonb_build_object('ok', true, 'faixa_etaria', v_r ->> 'faixa_etaria');
-  END IF;
   v_p := toada.evolucao_peso(p_pessoa);
+  IF v_r ->> 'faixa_etaria' IS DISTINCT FROM '18+' THEN
+    -- De 14 a 17: o peso aparece (DEC-270), sem cintura nem gordura (DEC-066); o resto entra com as partes seguintes.
+    RETURN jsonb_build_object('ok', true, 'faixa_etaria', v_r ->> 'faixa_etaria',
+      'peso', jsonb_build_object('tendencia', v_p -> 'tendencia', 'pesagens_no_total', v_p -> 'pesagens_no_total'));
+  END IF;
   RETURN jsonb_build_object('ok', true, 'faixa_etaria', '18+',
     'peso', jsonb_build_object('tendencia', v_p -> 'tendencia', 'pesagens_no_total', v_p -> 'pesagens_no_total'),
     'medidas', jsonb_build_object('cintura', v_p -> 'cintura',
                                   'tipos', (SELECT count(DISTINCT tipo) FROM toada.medidas WHERE pessoa_id = p_pessoa)));
 END
 $fn$;
-COMMENT ON FUNCTION toada.evolucao(uuid) IS 'Workflow 62 (POST /evolucao, E): nesta parte, o peso pela tendência e o resumo das medidas, de 18 anos em diante; de 14 a 17, só a faixa. As outras partes da entrega 4 acrescentam as suas chaves. Recusa sem o consentimento de saúde e com a conta à espera do responsável.';
+COMMENT ON FUNCTION toada.evolucao(uuid) IS 'Workflow 62 (POST /evolucao, E): nesta parte, o peso pela tendência e o resumo das medidas, de 18 anos em diante; de 14 a 17, só o peso (DEC-270). As outras partes da entrega 4 acrescentam as suas chaves. Recusa sem o consentimento de saúde e com a conta à espera do responsável.';
 
 -- ---------------------------------------------------------------------------------------------------------------
 -- 8. Ninguém de fora: o app só chega ao banco pelo n8n (DEC-098)
