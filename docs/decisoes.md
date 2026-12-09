@@ -25,7 +25,9 @@ Salvar"), a DEC-029 (a foto não fica) e a DEC-019 (o número aproximado, com a 
 - **Quem pode** (`toada.pode_foto`): a chave `foto_prato` do administrador, a credencial que já existe, as instruções
   publicadas, a porta da IA (`toada.pode_ir_a_ia`) e o consentimento das fotos à IA, da própria pessoa; de 14 a 17,
   também a autorização das fotos do responsável do vínculo confirmado (DEC-091, DEC-140). O consentimento das fotos é pedido em
-  C2, no mesmo toque que abre a câmera ("Autorizo e tirar a foto", voz.md).
+  C2, no mesmo toque que abre a câmera ("Autorizo e tirar a foto", voz.md). Ele é conferido por último: de 14 a 17, sem a
+  autorização do responsável ou sem as instruções da faixa publicadas, C2 abre na busca e não pede ao adolescente
+  uma autorização que não abriria a foto. O n8n espera a API até 55 segundos, abaixo dos 60 do app.
 - **O teto do dia:** 50 fotos por pessoa por dia, o mesmo teto das refeições do dia. Protege de um laço; não é um
   limite de uso (DEC-170, Q-261).
 - **O resultado:** os itens abrem C3 já marcados como prontos, com a confiança "baixa (pela foto)" e o aviso do que

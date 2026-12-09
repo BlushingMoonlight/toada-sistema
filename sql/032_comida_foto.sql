@@ -121,8 +121,9 @@ COMMENT ON FUNCTION toada.foto_ligada() IS 'Se a foto da refeição está ligada
 
 -- A porta da foto de uma pessoa: { pode, motivo }. Os motivos, nesta ordem: desligada (a chave foto_prato), em_preparo
 -- (a credencial ou as instruções), os da toada.pode_ir_a_ia (a conta, a saúde, a IA fora do Brasil; de 14 a 17, o
--- responsável e a segurança infantil), sem_fotos (o consentimento das fotos à IA, entrada.md, "Antes da primeira foto de
--- refeição") e, de 14 a 17, sem_fotos_responsavel (a autorização das fotos do responsável do vínculo confirmado, DEC-091).
+-- responsável e a segurança infantil), de 14 a 17, sem_fotos_responsavel (a autorização das fotos do responsável do vínculo confirmado,
+-- DEC-091) e em_preparo (as instruções de 14 a 17) e, por último, sem_fotos (o consentimento das fotos à IA, entrada.md,
+-- "Antes da primeira foto de refeição"), o único que a tela pede no mesmo toque.
 CREATE OR REPLACE FUNCTION toada.pode_foto(p_pessoa uuid)
 RETURNS jsonb
 LANGUAGE plpgsql STABLE
@@ -141,11 +142,6 @@ BEGIN
   IF NOT toada.foto_ligada() THEN RETURN jsonb_build_object('pode', false, 'motivo', 'em_preparo'); END IF;
   v_ia := toada.pode_ir_a_ia(p_pessoa);
   IF NOT coalesce((v_ia ->> 'ok')::boolean, false) THEN RETURN jsonb_build_object('pode', false, 'motivo', v_ia ->> 'motivo'); END IF;
-  -- O da própria pessoa (o último dela); o do responsável, de 14 a 17, conta à parte, logo abaixo.
-  IF NOT coalesce((SELECT c.dado FROM toada.consentimentos c WHERE c.pessoa_id = p_pessoa AND c.tipo = 'fotos' AND c.por = 'pessoa'
-                    ORDER BY c.registrado_em DESC, c.id DESC LIMIT 1), false) THEN
-    RETURN jsonb_build_object('pode', false, 'motivo', 'sem_fotos');
-  END IF;
   SELECT * INTO v_p FROM toada.pessoas WHERE id = p_pessoa;
   IF toada.faixa_etaria(v_p.data_nascimento) = '14-17' THEN
     SELECT v.confirmado_em, v.responsavel_id INTO v_vinc, v_resp FROM toada.vinculos v
@@ -155,6 +151,14 @@ BEGIN
        AND c.registrado_em >= v_vinc
      ORDER BY c.registrado_em DESC, c.id DESC LIMIT 1;
     IF NOT coalesce(v_dado, false) THEN RETURN jsonb_build_object('pode', false, 'motivo', 'sem_fotos_responsavel'); END IF;
+    -- As instruções da foto de 14 a 17 também publicadas (a foto_ligada só olha as de adulto).
+    IF toada.instrucoes_dani('foto.instrucoes', '14_17') IS NULL THEN RETURN jsonb_build_object('pode', false, 'motivo', 'em_preparo'); END IF;
+  END IF;
+  -- O da própria pessoa por último (o último dela): é o único que a tela pede no mesmo toque ("Autorizo e tirar a foto");
+  -- de 14 a 17, só depois de o responsável ter autorizado, senão o adolescente autorizaria à toa.
+  IF NOT coalesce((SELECT c.dado FROM toada.consentimentos c WHERE c.pessoa_id = p_pessoa AND c.tipo = 'fotos' AND c.por = 'pessoa'
+                    ORDER BY c.registrado_em DESC, c.id DESC LIMIT 1), false) THEN
+    RETURN jsonb_build_object('pode', false, 'motivo', 'sem_fotos');
   END IF;
   RETURN jsonb_build_object('pode', true, 'motivo', NULL);
 END
@@ -669,7 +673,8 @@ DECLARE
 BEGIN
   IF jsonb_typeof(p_pedido -> 'fotos') IS DISTINCT FROM 'array' OR jsonb_array_length(p_pedido -> 'fotos') NOT BETWEEN 1 AND 60
      OR coalesce(p_pedido ->> 'versao', '') !~ '^[0-9a-f]{40}$' THEN
-    RETURN jsonb_build_object('ok', false, 'motivo', 'pedido_invalido');
+    -- Um erro, e não ok:false: o 79 leva o erro à Action pela saída de erro do nó (senão, ninguém responderia).
+    RAISE EXCEPTION 'ensaio: pedido_invalido' USING ERRCODE = 'P0001';
   END IF;
   DELETE FROM toada.ensaio_fotos;
   FOR v_f IN SELECT jsonb_array_elements(p_pedido -> 'fotos') LOOP

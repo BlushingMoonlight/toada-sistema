@@ -96,6 +96,10 @@ BEGIN
   n := n + 1; ASSERT toada.pode_foto(lucas) ->> 'motivo' = 'sem_fotos_responsavel', '14 a 17 sem as fotos do responsável; veio ' || toada.pode_foto(lucas)::text;
   INSERT INTO toada.consentimentos (pessoa_id, tipo, dado, versao_texto, por, responsavel_id, registrado_em)
   VALUES (lucas, 'fotos', true, 'fotos-resp-v1-rascunho', 'responsavel', mae, now() - interval '40 minutes');
+  -- As instruções de 14 a 17 em rascunho: em_preparo (o adolescente não vê o botão à toa).
+  UPDATE toada.textos_fixos SET estado = 'rascunho' WHERE chave = 'foto.instrucoes' AND faixa = '14_17';
+  n := n + 1; ASSERT toada.pode_foto(lucas) ->> 'motivo' = 'em_preparo', '14 a 17 sem as instruções da faixa: em_preparo; veio ' || toada.pode_foto(lucas)::text;
+  UPDATE toada.textos_fixos SET estado = 'publicada', publicado_em = now() WHERE chave = 'foto.instrucoes' AND faixa = '14_17';
   n := n + 1; ASSERT (toada.pode_foto(lucas) ->> 'pode')::boolean, '14 a 17 com tudo: pode';
   INSERT INTO toada.consentimentos (pessoa_id, tipo, dado, versao_texto, por, responsavel_id, registrado_em)
   VALUES (lucas, 'fotos', false, 'fotos-resp-v1-rascunho', 'responsavel', mae, now() - interval '15 minutes');
@@ -228,7 +232,12 @@ BEGIN
          jsonb_build_object('id', 'pf_arroz_feijao', 'titulo', 'Arroz, feijão e frango', 'itens', '[{"codigo_taco": 3, "gramas": 135}, {"codigo_taco": 561, "gramas": 140}, {"codigo_taco": 410, "gramas": 120}]'::jsonb),
          jsonb_build_object('id', 'copo_vazio', 'titulo', 'Um copo vazio', 'nao_e_comida', true))));
   n := n + 1; ASSERT (r ->> 'fotos')::int = 2 AND toada.exigir_ia(NULL, 'pf_arroz_feijao'), 'as fotos gravadas: o ensaio passa';
-  n := n + 1; ASSERT toada.gravar_ensaio_fotos('{"versao": "x", "fotos": []}') ->> 'motivo' = 'pedido_invalido', 'o pedido do ensaio sem fotos: recusa';
+  BEGIN
+    PERFORM toada.gravar_ensaio_fotos('{"versao": "x", "fotos": []}');
+    RAISE EXCEPTION 'devia recusar';
+  EXCEPTION WHEN OTHERS THEN
+    n := n + 1; ASSERT SQLERRM = 'ensaio: pedido_invalido', 'o pedido do ensaio sem fotos vira erro (o 79 responde); veio ' || SQLERRM;
+  END;
   BEGIN
     PERFORM toada.exigir_ia(ana, 'pf_arroz_feijao');
     RAISE EXCEPTION 'o ensaio com pessoa passou';

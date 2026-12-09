@@ -318,7 +318,7 @@
         "rawContentType": "application/json",
         "body": "={{ $json.corpo }}",
         "options": {
-          "timeout": 90000,
+          "timeout": 55000,
           "response": {
             "response": {
               "fullResponse": true,
