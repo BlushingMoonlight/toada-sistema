@@ -7,7 +7,7 @@ Próximo número livre: **DEC-216**.
 
 ## DEC-215 — A seção 7 do voz.md aprovada e publicada, com as palavras novas das listas de risco
 
-09/12/2026. Saiu no PR da publicação da segurança, no `toada-sistema` (`sql/038`). Aplica a DEC-201. Decisão do Jean,
+09/12/2026. Saiu no PR da publicação da segurança, no `toada-sistema` (`sql/040`). Aplica a DEC-201. Decisão do Jean,
 pelo orquestrador: "o Jean aprovou a seção 7 do voz.md (DEC-201)", com as mensagens 7.2 a 7.15 como estão e as listas
 de palavras de risco com palavras novas.
 
@@ -33,7 +33,7 @@ de palavras de risco com palavras novas.
 
 ## DEC-210 — O "Tentar de novo" da conversa sem mensagem em dobro
 
-09/12/2026. Saiu no PR do reenvio da conversa, no `toada-sistema` (`sql/037` e o workflow 20). Aplica o item 6 da
+09/12/2026. Saiu no PR do reenvio da conversa, no `toada-sistema` (`sql/039` e o workflow 20). Aplica o item 6 da
 seção 6 do [plano.md](fase3/plano.md) e o último ponto da DEC-193.
 
 - **O id_local na mensagem da pessoa:** o app manda em `POST /conversa` um `id_local` (um uuid do aparelho, com ou sem

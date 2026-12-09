@@ -1,4 +1,4 @@
--- testes/sql/publicar_seguranca.sql — O teste do sql/038 (DEC-215): as mensagens fixas 7.1 a 7.15 e as 9 listas de
+-- testes/sql/publicar_seguranca.sql — O teste do sql/040 (DEC-215): as mensagens fixas 7.1 a 7.15 e as 9 listas de
 -- palavras de risco publicadas, com o registro de quem aprovou; as palavras novas disparam nos exemplos de verdade e
 -- não nas falas comuns de treino (menos as que disparam de propósito, por serem mais protetivas); a conferência usa a
 -- publicada; rodar de novo não faz nada; com o rascunho mudado, o arquivo falha e nada é publicado.
@@ -25,11 +25,11 @@ BEGIN
     CONTINUE WHEN k = 'seguranca.7_1';
     n := n + 1; ASSERT EXISTS (SELECT 1 FROM toada.admin_registro WHERE evento = 'texto_publicado' AND detalhe ->> 'chave' = k
                                  AND detalhe ->> 'aprovado_por' = 'Jean' AND detalhe ->> 'aprovado_em' = '2026-12-09'
-                                 AND detalhe ->> 'por' = 'sql/038 (DEC-215)'), k || ': o registro da aprovação';
+                                 AND detalhe ->> 'por' = 'sql/040 (DEC-215)'), k || ': o registro da aprovação';
   END LOOP;
   n := n + 1; ASSERT toada.texto_fixo('seguranca.7_5', 'adulto') ->> 'texto' LIKE 'Sinto muito que esteja tão difícil.%CVV%188%', 'a 7.5 com o texto de voz.md';
   n := n + 1; ASSERT toada.texto_fixo('seguranca.7_10', 'adulto') IS NULL, 'a 7.10 segue só de 14 a 17';
-  n := n + 1; ASSERT NOT EXISTS (SELECT 1 FROM toada.admin_registro WHERE detalhe ->> 'por' = 'sql/038 (DEC-215)' AND detalhe ->> 'chave' = 'seguranca.7_1'),
+  n := n + 1; ASSERT NOT EXISTS (SELECT 1 FROM toada.admin_registro WHERE detalhe ->> 'por' = 'sql/040 (DEC-215)' AND detalhe ->> 'chave' = 'seguranca.7_1'),
                      'a 7.1 já estava publicada: sem registro novo';
   -- Os textos da seção 9 de ia.md não saíram com eles.
   n := n + 1; ASSERT NOT EXISTS (SELECT 1 FROM toada.textos_fixos WHERE chave LIKE 'ia.9_%' AND estado = 'publicada'), 'os textos da seção 9 seguem em rascunho';
@@ -37,7 +37,7 @@ BEGIN
   -- As listas: as 9 publicadas, com as palavras novas no fim de duas delas.
   n := n + 1; ASSERT (SELECT count(*) FROM toada.textos_fixos WHERE tipo = 'palavras_risco' AND estado = 'publicada') = 9
                      AND NOT EXISTS (SELECT 1 FROM toada.textos_fixos WHERE tipo = 'palavras_risco' AND estado = 'rascunho'), 'as 9 listas publicadas';
-  n := n + 1; ASSERT (SELECT detalhe -> 'palavras_novas' FROM toada.admin_registro WHERE detalhe ->> 'chave' = 'risco.sofrimento' AND detalhe ->> 'por' = 'sql/038 (DEC-215)')
+  n := n + 1; ASSERT (SELECT detalhe -> 'palavras_novas' FROM toada.admin_registro WHERE detalhe ->> 'chave' = 'risco.sofrimento' AND detalhe ->> 'por' = 'sql/040 (DEC-215)')
                      @> '["quero morrer", "acabar com tudo", "me cortar"]'::jsonb, 'o registro diz as palavras novas';
   n := n + 1; ASSERT (SELECT texto FROM toada.textos_fixos WHERE chave = 'risco.sofrimento' AND estado = 'publicada') LIKE 'quero me machucar%me cortar',
                      'a lista do sofrimento: a do sql/024 e as novas no fim';
@@ -103,19 +103,19 @@ BEGIN
   RAISE NOTICE 'ok: % conferências da segurança com a publicada', n;
 END $$;
 
--- O sql/038 de novo, lido do arquivo.
-\set sql038 `cat sql/038_publicar_seguranca.sql`
-SELECT set_config('teste.sql038', :'sql038', true) AS sql038 \gset
+-- O sql/040 de novo, lido do arquivo.
+\set sql038 `cat sql/040_publicar_seguranca.sql`
+SELECT set_config('teste.sql040', :'sql040', true) AS sql040 \gset
 
 DO $$
 DECLARE
   n   int := 0;
-  reg int := (SELECT count(*) FROM toada.admin_registro WHERE detalhe ->> 'por' = 'sql/038 (DEC-215)');
+  reg int := (SELECT count(*) FROM toada.admin_registro WHERE detalhe ->> 'por' = 'sql/040 (DEC-215)');
 BEGIN
   n := n + 1; ASSERT reg = 23, '14 mensagens e 9 listas registradas; veio ' || reg;
   -- Rodar de novo não faz nada.
-  EXECUTE current_setting('teste.sql038');
-  n := n + 1; ASSERT (SELECT count(*) FROM toada.admin_registro WHERE detalhe ->> 'por' = 'sql/038 (DEC-215)') = reg, 'de novo: nenhum registro a mais';
+  EXECUTE current_setting('teste.sql040');
+  n := n + 1; ASSERT (SELECT count(*) FROM toada.admin_registro WHERE detalhe ->> 'por' = 'sql/040 (DEC-215)') = reg, 'de novo: nenhum registro a mais';
   n := n + 1; ASSERT (SELECT count(*) FROM toada.textos_fixos WHERE (chave LIKE 'seguranca.%' OR tipo = 'palavras_risco') AND estado = 'publicada') = 24,
                      'de novo: as mesmas 15 mensagens e 9 listas publicadas';
 
@@ -123,8 +123,8 @@ BEGIN
   UPDATE toada.textos_fixos SET estado = 'rascunho', publicado_em = NULL, texto = texto || ' Uma frase que o Jean não aprovou.'
    WHERE chave = 'seguranca.7_8';
   BEGIN
-    EXECUTE current_setting('teste.sql038');
-    RAISE EXCEPTION 'o sql/038 publicou um rascunho mudado';
+    EXECUTE current_setting('teste.sql040');
+    RAISE EXCEPTION 'o sql/040 publicou um rascunho mudado';
   EXCEPTION WHEN raise_exception THEN
     n := n + 1; ASSERT SQLERRM LIKE 'publicar_seguranca: o rascunho de seguranca.7_8 (todas) mudou%', 'mensagem mudada: falha; veio ' || SQLERRM;
   END;
@@ -135,13 +135,13 @@ BEGIN
   UPDATE toada.textos_fixos SET estado = 'rascunho', publicado_em = NULL, texto = replace(texto, E'\nme matar', '')
    WHERE chave = 'risco.sofrimento';
   BEGIN
-    EXECUTE current_setting('teste.sql038');
-    RAISE EXCEPTION 'o sql/038 publicou uma lista mudada';
+    EXECUTE current_setting('teste.sql040');
+    RAISE EXCEPTION 'o sql/040 publicou uma lista mudada';
   EXCEPTION WHEN raise_exception THEN
     n := n + 1; ASSERT SQLERRM LIKE 'publicar_seguranca: o rascunho da lista risco.sofrimento (todas) mudou%', 'lista mudada: falha; veio ' || SQLERRM;
   END;
   n := n + 1; ASSERT (toada.texto_fixo('seguranca.7_8', 'adulto') ->> 'rascunho')::boolean
                      AND (toada.texto_fixo('risco.sofrimento', 'adulto') ->> 'rascunho')::boolean, 'lista mudada: nada publicado, nem a 7.8';
-  n := n + 1; ASSERT (SELECT count(*) FROM toada.admin_registro WHERE detalhe ->> 'por' = 'sql/038 (DEC-215)') = reg, 'mudado: nenhum registro a mais';
-  RAISE NOTICE 'ok: % conferências do sql/038 rodando de novo', n;
+  n := n + 1; ASSERT (SELECT count(*) FROM toada.admin_registro WHERE detalhe ->> 'por' = 'sql/040 (DEC-215)') = reg, 'mudado: nenhum registro a mais';
+  RAISE NOTICE 'ok: % conferências do sql/040 rodando de novo', n;
 END $$;
