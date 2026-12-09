@@ -128,7 +128,8 @@ BEGIN
   n := n + 1; ASSERT r = '{"ok": true, "faixa_etaria": "14-17"}'::jsonb, '14 a 17: grava e devolve só o ok; veio ' || r::text;
   n := n + 1; ASSERT (SELECT count(*) FROM toada.pesagens WHERE pessoa_id = lucas) = 1, '14 a 17: a pesagem entrou';
   n := n + 1; ASSERT toada.evolucao_peso(lucas) ->> 'motivo' = 'so_18', '14 a 17: E2 recusa';
-  n := n + 1; ASSERT toada.evolucao(lucas) = '{"ok": true, "faixa_etaria": "14-17"}'::jsonb, '14 a 17: E sem peso nem medidas';
+  r := toada.evolucao(lucas);
+  n := n + 1; ASSERT r ->> 'faixa_etaria' = '14-17' AND NOT r ? 'peso' AND NOT r ? 'medidas', '14 a 17: E sem peso nem medidas';
 
   -- A conta à espera do responsável: nada.
   UPDATE toada.pessoas SET estado = 'aguardando_responsavel' WHERE id = lucas;

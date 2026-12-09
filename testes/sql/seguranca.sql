@@ -41,8 +41,8 @@ BEGIN
   n := n + 1; ASSERT (r ->> 'ok')::boolean AND (r ->> 'gravadas')::int = 2 AND r ->> 'lado' = 'esquerdo', 'duas cinturas e o lado; veio ' || r::text;
   n := n + 1; ASSERT (SELECT min(valor_cm) FROM toada.medidas WHERE pessoa_id = ana AND tipo = 'cintura') = 78.2, 'a cintura com uma casa';
   n := n + 1; ASSERT NOT EXISTS (SELECT 1 FROM toada.medidas WHERE pessoa_id = ana AND lado IS NOT NULL), 'a cintura sem lado';
-  -- Entrega 1: só a cintura; as outras medidas de E6 abrem na entrega 4 (DEC-175).
-  n := n + 1; ASSERT toada.registrar_medidas(ana, '{"medidas": [{"tipo": "panturrilha", "valor_cm": 36}]}') ->> 'motivo' = 'dado_invalido', 'entrega 1: só a cintura';
+  -- As 11 medidas da fita abriram na entrega 4 (sql/062, DEC-271); um tipo fora do dicionário continua recusado.
+  n := n + 1; ASSERT toada.registrar_medidas(ana, '{"medidas": [{"tipo": "coxa", "valor_cm": 36}]}') ->> 'motivo' = 'dado_invalido', 'tipo fora do dicionário: recusa';
   -- Uma inválida: nenhuma entra, e o lado não muda (todas ou nenhuma).
   r := toada.registrar_medidas(ana, '{"medidas": [{"tipo": "cintura", "valor_cm": 80}, {"tipo": "cintura", "valor_cm": 5}], "lado": "direito"}');
   n := n + 1; ASSERT r ->> 'motivo' = 'dado_invalido' AND (SELECT count(*) FROM toada.medidas WHERE pessoa_id = ana) = 2

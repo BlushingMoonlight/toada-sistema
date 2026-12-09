@@ -5,6 +5,26 @@ marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
 Próximo número livre: **DEC-208**.
 
+## DEC-271 — As medidas do corpo: o servidor (workflow 64) e a tela E6
+
+09/12/2026. Entrega 4 (evolução), segunda parte. Saiu em par: no `toada-sistema`, o `sql/062_medidas.sql`, o workflow
+64 (`POST /medidas` e `POST /medidas/ver`) e o teste `testes/sql/medidas.sql`; no `toada`, as telas reais de E6
+(Medidas do corpo, Registrar medidas e Como medir) e, de 14 a 17, a Altura, da prancheta aprovada (DEC-120), sem
+desenho novo. Aplica a funcionalidade 16.01 e o protocolo `mudou.md`, em rascunho até o CREF e o CRN (Q-155). Sem IA.
+
+- **As 11 medidas da fita abriram:** a `toada.registrar_medidas` (a de V2, no workflow 11, e a de E6, no 64) aceita as
+  11 do dicionário, todas ou nenhuma, de 15 a 250 cm, com o lado das de um lado só. Na entrega 1, só a cintura
+  (DEC-175); o teste da base passou a conferir só o tipo fora do dicionário.
+- **As que a pessoa acompanha:** a cintura, sugerida a todos, e as que ela já registrou, na ordem do dicionário. "Acompanhar
+  outra medida" abre o Registrar medidas com as 11, e a que for salva passa a ser acompanhada. Sem tabela nova.
+- **"Mudou" ou "ficou igual" (DEC-066):** a reta pelas 3 últimas medidas da série (o mesmo tipo e o mesmo lado), a
+  mudança entre a primeira e a última data, e "mudou" só acima de 2 cm, com o sentido ("caiu" ou "subiu"); com menos de
+  3, só os números. Trocar de lado começa uma série nova. Com o transtorno alimentar (o alerta ou o histórico da triagem), só os números.
+- **De 14 a 17:** só a altura, com a data e a próxima medida (3 meses depois); nenhuma medida se grava. A tela E mostra
+  a linha "Altura".
+- **O que fica para as partes seguintes:** a bioimpedância pela foto (E6a) e os testes (E9), no mesmo workflow 64; as
+  dobras uma a uma e a foto do corpo, com o Modo profissional e o fim da entrega. Até lá, E6 não mostra esses blocos.
+
 ## DEC-270 — O peso pela tendência, a cintura pela altura e a gordura estimada: o servidor (workflows 60 e 62) e as telas E e E2
 
 09/12/2026. Entrega 4 (evolução), primeira parte. Saiu em par: no `toada-sistema`, o `sql/061_evolucao_peso.sql`, os
