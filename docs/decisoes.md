@@ -150,7 +150,7 @@ Substitui o visual da página inicial da DEC-151 (o conteúdo, a ordem e a açã
 o resto do rascunho fica substituído pela DEC-300 a DEC-303.
 
 - **O impedimento antes do toque:** a `toada.relogio_estado` devolve `impedimento`: `aguardando_responsavel` (de 14 a
-  17, a conta ainda espera o responsável) ou `sem_consentimento` (falta a permissão dos dados de saúde). V9 mostra o
+  17, a conta ainda espera o responsável), `conta_pausada` (o administrador pausou) ou `sem_consentimento` (falta a permissão dos dados de saúde). V9 mostra o
   motivo ao abrir e esconde "Conectar a Polar", em vez de só recusar depois do "Autorizo". A conexão recusa o mesmo
   de antes; nada muda no servidor além da leitura.
 - **V9a de 14 a 17:** uma frase a mais, só nessa faixa: conecta sozinho, o responsável não vê os dados do relógio
