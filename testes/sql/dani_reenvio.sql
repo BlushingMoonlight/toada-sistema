@@ -1,4 +1,4 @@
--- testes/sql/dani_reenvio.sql — O teste do "Tentar de novo" da conversa sem mensagem em dobro (sql/039, DEC-210): o
+-- testes/sql/dani_reenvio.sql — O teste do "Tentar de novo" da conversa sem mensagem em dobro (sql/041, DEC-210): o
 -- reenvio com o mesmo id_local não grava outra mensagem nem conta de novo no teto do dia; com a resposta já gravada,
 -- devolve a resposta (e a proposta que veio com ela) sem montar o pedido à IA; sem id_local, funciona como antes; o
 -- mesmo id_local de outra pessoa não colide; o texto fixo também não grava em dobro; a mensagem sem resposta que já

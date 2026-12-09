@@ -312,7 +312,7 @@ O detalhe; a lista é a saas-standards#2.
    consentimento da IA fora do Brasil na versão 1, que citava a OpenAI: a porta passa a pedir a versão 2, e a pessoa
    autoriza de novo. De 14 a 17, a Dani segue fechada até a chave `ia_14_a_17` ligar, no PR que puser o system prompt
    de segurança infantil da Anthropic (DEC-198).
-6. **O "Tentar de novo" sem mensagem em dobro (DEC-193, DEC-210):** saiu no PR do reenvio (`sql/039` e o workflow 20).
+6. **O "Tentar de novo" sem mensagem em dobro (DEC-193, DEC-210):** saiu no PR do reenvio (`sql/041` e o workflow 20).
    A `toada.mensagens` tem o `id_local`, único por pessoa, e o app manda o mesmo no reenvio, como as refeições e a água.
    No reenvio, a mensagem já gravada é aproveitada (não se grava outra nem conta de novo no teto do dia); já
    respondida, o 20 devolve a resposta gravada sem chamar a IA; sem resposta, só então chama a IA, e só se ela ainda for a
