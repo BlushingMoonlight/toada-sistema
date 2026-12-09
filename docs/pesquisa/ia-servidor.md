@@ -559,15 +559,15 @@ ao vivo"; a retenção, da Central de Privacidade da Anthropic, consultada em 09
 - **Saída estruturada:** `output_config.format` com `type: "json_schema"` (com `additionalProperties: false` e
   `required`); a resposta vem em `content[0].text`, como JSON.
 - **Recusa:** `stop_reason: "refusal"` chega com HTTP 200; o workflow confere o `stop_reason` antes de ler o conteúdo.
-- **Visão:** a foto vai no `content` da pessoa como `image` em base64 (`image/jpeg`), antes do texto; o PDF do exame,
-  como `document` em base64. Limite de 32 MB por pedido.
+  A recusa não é erro da API.
+- **Visão:** a imagem vai no `content` da pessoa como `image` em base64 (`image/jpeg`), antes do texto; a API aceita
+  também um PDF como `document` em base64. Limite de 32 MB por pedido.
 - **Proibido no pedido:** o preenchimento da resposta pelo assistente e os parâmetros `temperature`, `top_p` e `top_k`
   (dão erro 400 nesta versão).
 - **Erros:** 429 (limite), 529 (sobrecarga), 5xx, 401 (chave), 403 (permissão) e o 400 "credit balance is too low" (sem
   crédito).
-- **Retenção:** entradas e saídas da API apagadas em até 30 dias; mais tempo só com acordo de retenção zero, para
-  aplicar a Política de Uso (conteúdo sinalizado: até 2 anos; notas de classificação: até 7 anos) ou por lei. Sem uso
-  para treino na API comercial.
+- **Retenção:** entradas e saídas da API apagadas em até 30 dias; mais tempo só para aplicar a Política de Uso (conteúdo sinalizado: até 2 anos; notas de classificação: até 7 anos) ou por lei. Sem uso
+  para treino na API comercial. Um acordo de retenção zero (ZDR) encurta esse prazo; o Toada não tem.
 - **O que guarda até alguém apagar:** a Files API, os Message Batches, as threads, os Managed Agents (com os
   `memory_stores`) e as Skills.
 - **Menores:** o artigo "Guidelines for organizations serving minors" (support.claude.com, 9307344) aceita a API em
@@ -580,12 +580,21 @@ ao vivo"; a retenção, da Central de Privacidade da Anthropic, consultada em 09
   fim de cada parte que não muda, e o contexto da pessoa numa mensagem de sistema no meio, depois da marca.
 - Sonnet 5.5 na conversa, nas propostas e na foto; Haiku 5.5 no simples (o resumo, a classificação). Antes do Merge, a
   comparação dos dois nas tarefas simples (DEC-186).
-- Esforço `low` na conversa; `max_tokens` com folga para o raciocínio; `stop_reason` conferido sempre: `refusal` vira a
-  resposta fixa de segurança, e `max_tokens`, uma nova tentativa curta ou a resposta fixa.
+- Esforço `low` na conversa; `max_tokens` com folga para o raciocínio; `stop_reason` conferido sempre. `max_tokens`:
+  uma nova tentativa curta ou o texto fixo de que a Dani volta logo. `refusal` não é falha: com sinal de risco na
+  mensagem (`toada.conferir_seguranca`), o texto fixo de segurança da faixa; sem, o texto fixo curto de que a Dani não
+  pode ajudar com isso ali. Conta como evento, sem o texto, e não vai ao 01.
+- **O que vai na visão:** a foto da refeição, como imagem. Do exame, nunca o laudo inteiro: só as linhas de resultado,
+  sem o cabeçalho (nome, CPF, nascimento), e da bioimpedância só a tabela (DEC-065, DEC-066,
+  [leitura-e-confirmacao.md](../../conhecimento/exames/leitura-e-confirmacao.md)); o PDF inteiro como `document` não
+  é usado.
+- De 14 a 17, a Dani fica fechada até o system prompt de segurança infantil da Anthropic estar nas instruções: a
+  `toada.pode_ir_a_ia` devolve `aguardando_seguranca_infantil` enquanto a chave `ia_14_a_17` (`sql/030`) estiver
+  desligada (Q-250).
 - Nenhum `fallbacks`: o pedido nunca vai a outro modelo sem a conferência. Nenhum dos recursos que guardam dado (Files,
   Batches, threads, Managed Agents, Skills): a `scripts/trava_ia.mjs` recusa todos, e qualquer menção à OpenAI.
-- Qualquer erro da lista acima vira a mensagem fixa "a Dani volta logo": o app segue sem a IA (metas, registros e
-  treino) e o aviso vai ao administrador pelo workflow 01 (DEC-187).
+- Qualquer erro da lista acima (sem crédito, 429, 529, 5xx, 401, 403) ou o tempo esgotado vira a mensagem fixa "a Dani volta logo": o app segue sem a IA (metas, registros e
+  treino) e o aviso vai ao administrador pelo workflow 01 (DEC-186; o texto fixo espera a aprovação do Jean, DEC-187).
 
 ## Questões abertas para o Jean
 

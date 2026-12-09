@@ -328,7 +328,8 @@ Molde: **o que houve + o que fazer**, em uma ou duas frases. Sem culpa ("você d
 | E-mail sem formato | "Confira o e-mail: falta o @ ou o ponto." | — |
 | Código errado | "Esse código não bate. Confira o último e-mail do Toada." | "Reenviar código" |
 | Código vencido | "Esse código venceu (vale 10 minutos)." | "Mandar outro código" |
-| A Dani fora do ar: sem crédito, a Anthropic fora, o limite dela ou a recusa do modelo (DEC-186). Não é erro da pessoa, sem vermelho; o resto do app segue, como o Hoje sem IA. Rascunho, espera a aprovação do Jean (DEC-187, J8) | "A Dani está fora agora e volta logo. Metas, registros e treino continuam funcionando." | — (a mensagem não se perde: a pessoa manda de novo depois) |
+| A Dani fora do ar: sem crédito, a Anthropic fora, o limite dela, a chave recusada ou o tempo esgotado (DEC-186). Não vale para a recusa do modelo (a linha abaixo). Não é erro da pessoa, sem vermelho; o resto do app segue, como o Hoje sem IA. Rascunho, espera a aprovação do Jean (DEC-187, J8) | "A Dani está fora agora e volta logo. Metas, registros e treino continuam funcionando." | — (a mensagem não se perde: a pessoa manda de novo depois) |
+| A Dani não pode ajudar com isso: a recusa do modelo, sem sinal de risco na mensagem (com sinal de risco, vai o texto fixo de segurança da faixa; DEC-186). Não é falha nem erro da pessoa, sem vermelho; não diz "volta logo". Rascunho, sugestão à espera da aprovação do Jean (DEC-187, J8) | "Com isso eu não posso ajudar aqui. Se quiser, me conta de outro jeito ou pergunta outra coisa sobre comida, treino ou rotina." | — |
 | Muitas tentativas | "Muitas tentativas. Espere 15 minutos para tentar de novo." | — |
 | Muitos códigos pedidos (DEC-126) | "Já mandamos muitos códigos para esse e-mail. Espere uma hora e peça outro." | — |
 | Muitos pedidos da mesma rede, 10 minutos (DEC-129) | "Muitos pedidos de código saíram desta rede agora. Espere alguns minutos e tente de novo." | — |

@@ -304,6 +304,10 @@ O detalhe; a lista é a saas-standards#2.
 4. **A Q-016 fechada antes do PR 20.** O PR 20 (as telas do Hoje e da conversa) é o que abre o app: ele não entra
    sem a Q-016 (quem escreve e revisa os textos fixos de segurança e a lista de palavras de risco) fechada. A questão é
    do Jean e fica na lista dele (saas-standards#2); a descrição do PR 20 repete esta trava.
+5. **A versão 2 do consentimento da IA antes da Dani abrir (Q-251, DEC-186).** O PR 20 não abre a Dani para quem deu o
+   consentimento da IA fora do Brasil na versão 1, que citava a OpenAI: a porta passa a pedir a versão 2, e a pessoa
+   autoriza de novo. De 14 a 17, a Dani segue fechada até a chave `ia_14_a_17` ligar, no PR que puser o system prompt
+   de segurança infantil da Anthropic (Q-250).
 
 ## Questões abertas para o Jean
 

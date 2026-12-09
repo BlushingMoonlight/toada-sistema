@@ -355,7 +355,7 @@ e comida; o profissional de educação física recebe o "pode treinar" do médic
   seção 1) [confirmado]. Minimização: tratar só o necessário (art. 6º, III) [não confirmado nesta sessão].
 - O Toada já apaga a foto do prato depois da estimativa (DEC-029) e trata a OpenAI como transferência internacional
   ([tecnico.md](tecnico.md), seção 10).
-- (Depois: a DEC-186 trocou pela Anthropic: a leitura do laudo vai à visão do Claude, e a retenção dela está na
+- (Depois: a DEC-186 trocou pela Anthropic: a leitura vai ao Claude, só com as linhas de resultado (sem o cabeçalho) ou a foto só da tabela, nunca o laudo inteiro, e a retenção dela está na
   DEC-186.) **OpenAI:** a API guarda registros de monitoramento de abuso **por até 30 dias**, que podem conter o que foi enviado;
   clientes aprovados podem ter **retenção zero** [confirmado, documentação via busca]. A residência de dados tem
   regiões (EUA, Europa, Japão, Índia, Austrália e outras); **não achei o Brasil**; custa 10% a mais nos modelos de

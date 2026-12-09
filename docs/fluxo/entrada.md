@@ -325,5 +325,5 @@ Novas:
 12. ~~Q-157 Calorias para quem conta o histórico de transtorno alimentar~~ → somem por padrão (DEC-068).
 13. ~~Q-158 "Prefiro não dizer" no passo 13~~ → ritmo "devagar" e um lembrete (DEC-068).
 14. **Q-251** Os consentimentos dados com o texto da versão 1 nas contas de teste (o do provedor de antes; DEC-186).
-    **Sugestão:** a porta continua sem ler a versão, e o Jean autoriza de novo nas contas de teste dele antes do
-    primeiro usuário de verdade.
+    É condição do PR 20: a Dani não abre para quem deu o consentimento da IA fora do Brasil na versão 1, que citava a
+    OpenAI. **Sugestão:** o PR 20 faz a porta pedir a versão 2, e o Jean autoriza de novo nas contas de teste dele.

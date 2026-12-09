@@ -25,9 +25,20 @@ funciona. Os modelos estão na DEC-186 (o Sonnet 5.5 na conversa, nas propostas 
 simples); não há limite diário de mensagens nem de fotos no grupo convidado (DEC-170).
 
 **Quando a IA falha, a Dani não some calada (DEC-186).** Sem crédito, limite (429), sobrecarga (529), erro da
-Anthropic (5xx), chave recusada (401) ou recusa do modelo: a pessoa vê o texto fixo de que a Dani volta logo, o app
+Anthropic (5xx), chave recusada (401, 403) ou tempo esgotado: a pessoa vê o texto fixo de que a Dani volta logo, o app
 segue sem a IA (como o Hoje sem IA, DEC-181: metas, registros e treino funcionam), e o aviso vai ao workflow 01 e à
 área do administrador. Nada de meia resposta, nada de outro provedor no lugar.
+
+**A recusa do modelo não é falha da IA (DEC-186).** Se o modelo recusa (`stop_reason` "refusal") e a mensagem da
+pessoa tem sinal de risco (a `toada.conferir_seguranca`), vai o texto fixo de segurança da faixa; senão, um texto fixo
+curto de que a Dani não pode ajudar com isso ali (rascunho, DEC-187, J8, em [voz.md](../design/voz.md)). A recusa é
+contada como evento, sem o texto; não vai ao 01 como falha e não mostra "a Dani volta logo".
+
+**De 14 a 17, a Dani espera a segurança infantil da Anthropic (DEC-186, Q-250).** A regra de menores da Anthropic pede
+o system prompt de segurança infantil dela nas instruções. Até ele entrar, a Dani fica fechada de 14 a 17, mesmo com
+as duas autorizações: a `toada.pode_ir_a_ia` devolve o motivo `aguardando_seguranca_infantil` enquanto a chave
+`ia_14_a_17` (`sql/030`) estiver desligada, e ela só liga por um SQL novo, no PR que puser esse system prompt nas
+instruções de 14 a 17.
 
 **A Dani consulta a base (DEC-053).** O que ela explica sobre comida e treino vem dos **protocolos aprovados** da
 pasta `conhecimento/`, assinados por CRN e CREF (DEC-051). Ela não tem opinião própria fora deles: busca, explica,
@@ -116,7 +127,9 @@ flowchart LR
   4 daqui já pede ("até 3 frases; mais só quando a pessoa pergunta"), para cortar só a resposta que dispara, nunca a
   normal. Se a resposta vier cortada (`stop_reason` "max_tokens"), a pessoa não recebe meia frase: o workflow repete o
   mesmo pedido uma vez, com o teto maior e menos esforço, e, se falhar, mostra o texto fixo de que a Dani volta logo.
-  Se vier a recusa do modelo (`stop_reason` "refusal"), vale a resposta fixa de segurança, sem tentar outro modelo.
+  Se vier a recusa do modelo (`stop_reason` "refusal"), vale a regra da recusa (acima): o texto fixo de segurança da
+  faixa, se a mensagem tem sinal de risco, ou o texto fixo curto de que a Dani não pode ajudar com isso ali, sem
+  tentar outro modelo e sem ir ao 01 como falha.
 - **Os números da janela, do resumo e do teto** se calibram antes do PR do workflow 20, com cenários de conversa da
   Dani rodados pelo 78 (os mesmos que comparam o Sonnet 5.5 e o Haiku 5.5 antes de ligar, DEC-186), comparando as
   respostas com e sem o corte. O que mudar o jeito de a Dani responder volta (ADR 0017).
@@ -541,5 +554,5 @@ Respondidas (a última, a Q-223, como o alerta de segurança sai, virou a DEC-17
     vale com as salvaguardas que o Toada já tem (a Dani diz que é uma IA, as duas autorizações e as travas de 14 a
     17); tarefa jurídica do Jean, antes do PR 20.
 14. **Q-250** O system prompt de segurança infantil da Anthropic. **Sugestão:** o Jean confere no artigo da Anthropic
-    onde ele está (ou pede pelo suporte), e ele entra na parte 1 das instruções de 14 a 17 antes de a Dani abrir
-    nessa faixa.
+    onde ele está (ou pede pelo suporte), e ele entra na parte 1 das instruções de 14 a 17. Até lá, a chave
+    `ia_14_a_17` fica desligada e a Dani fechada nessa faixa; o SQL que liga a chave vai no mesmo PR do system prompt.

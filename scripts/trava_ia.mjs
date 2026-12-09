@@ -6,7 +6,8 @@
 //
 // O que conta como falar com a IA: o tipo do nó tem "anthropic" (o nó da Anthropic e o modelo de chat
 // lmChatAnthropic), uma credencial do tipo anthropicApi, ou o texto do nó cita "anthropic" de qualquer jeito (o
-// endereço api.anthropic.com, a credencial pelo nome num Code). Um modelo ligado a um agente conta pelo agente.
+// endereço api.anthropic.com, a credencial pelo nome num Code) ou um modelo "claude-" (claude-sonnet-5-5). Um modelo
+// ligado a um agente conta pelo agente. A nota (stickyNote) não roda: nunca conta, cite o que citar.
 // O que conta como portão: um nó cuja consulta chama toada.exigir_ia(, ligado, sem executeOnce (que confere só o
 // primeiro item), sem o continueOnFail antigo, e que para no erro (onError vazio ou stopWorkflow) ou manda o erro para
 // a saída de erro (continueErrorOutput: só a saída 0 passou pelo portão). O portão vale só dentro do mesmo workflow.
@@ -15,21 +16,25 @@
 // Também recusado em qualquer nó que fala com a Anthropic (DEC-186: nada guardado lá além do prazo dela): os recursos
 // que a Anthropic guarda até alguém apagar (/v1/files, /v1/messages/batches, /v1/agents, /v1/sessions,
 // /v1/environments, /v1/skills, memory_stores e o campo "thread" no corpo) e o parâmetro "fallbacks" (outro modelo
-// responderia sem a conferência; a recusa vira a resposta fixa de segurança).
+// responderia sem a conferência). A recusa do modelo (stop_reason "refusal") não é falha: o workflow manda o texto fixo
+// de segurança da faixa, se a mensagem tem sinal de risco, ou o texto fixo curto de que a Dani não pode ajudar com isso
+// ali, conta o evento sem o texto e não avisa o 01 (DEC-186).
 const OPENAI = /openai|chatgpt|\bgpt-\d/i;
 const texto = n => JSON.stringify(n.parameters || {});
+const nota = n => /stickyNote$/i.test(n.type || '');
 export function sinaisOpenAi(w) {
-  return (w.nodes || []).filter(n => OPENAI.test(n.type || '') || Object.keys(n.credentials || {}).some(t => OPENAI.test(t))
+  return (w.nodes || []).filter(n => !nota(n)).filter(n => OPENAI.test(n.type || '') || Object.keys(n.credentials || {}).some(t => OPENAI.test(t))
     || Object.values(n.credentials || {}).some(c => OPENAI.test(c?.name || '')) || OPENAI.test(texto(n)) || OPENAI.test(n.name || '')).map(n => n.name);
 }
-const falaComAnthropic = n => /anthropic/i.test(n.type || '') || Object.keys(n.credentials || {}).some(t => /anthropic/i.test(t)) || /anthropic/i.test(texto(n));
+const falaComAnthropic = n => !nota(n) && (/anthropic/i.test(n.type || '') || Object.keys(n.credentials || {}).some(t => /anthropic/i.test(t))
+  || /anthropic|\bclaude-/i.test(texto(n)));
 export function recursosGuardados(w) {
   const ruins = /(\/v1\/(files|messages\/batches|agents|sessions|environments|skills)\b|memory_stores|["'\\]*\bthread["'\\]*\s*:|\bfallbacks\b)/i;
   return (w.nodes || []).filter(n => falaComAnthropic(n) && ruins.test(texto(n))).map(n => n.name);
 }
 export function chamadasSemPortao(w) {
   const nos = new Map((w.nodes || []).map(n => [n.name, n]));
-  const falaComIa = n => falaComAnthropic(n) || OPENAI.test(n.type || '') || Object.keys(n.credentials || {}).some(t => OPENAI.test(t)) || OPENAI.test(texto(n));
+  const falaComIa = n => falaComAnthropic(n) || !nota(n) && OPENAI.test(n.type || '') || Object.keys(n.credentials || {}).some(t => OPENAI.test(t)) || OPENAI.test(texto(n));
   const portao = n => /toada\.exigir_ia\s*\(/.test(JSON.stringify(n.parameters || {})) && !n.disabled && !n.executeOnce && !n.continueOnFail && [undefined, 'stopWorkflow', 'continueErrorOutput'].includes(n.onError);
   // Arestas: main segue o fluxo; as ligações de IA (ai_languageModel, ai_tool...) vão do agente para o modelo.
   const saidas = new Map(); const temEntrada = new Set();
@@ -74,6 +79,9 @@ if (process.argv.includes('--testar')) {
     ['portão com o continueOnFail antigo', { nodes: [no('Webhook'), pg('Conferir a autorização', 'SELECT toada.exigir_ia(:p)', { continueOnFail: true }), ia('Perguntar à Dani')], connections: ligar(['Webhook', 'Conferir a autorização'], ['Conferir a autorização', 'Perguntar à Dani']) }, ['Perguntar à Dani']],
     ['portão com executeOnce', { nodes: [no('Webhook'), pg('Conferir a autorização', 'SELECT toada.exigir_ia(:p)', { executeOnce: true }), ia('Perguntar à Dani')], connections: ligar(['Webhook', 'Conferir a autorização'], ['Conferir a autorização', 'Perguntar à Dani']) }, ['Perguntar à Dani']],
     ['Code com a credencial da Anthropic pelo nome', { nodes: [no('Webhook'), no('Montar', { parameters: { jsCode: "return this.helpers.httpRequestWithAuthentication.call(this, 'anthropicApi', {})" } })], connections: ligar(['Webhook', 'Montar']) }, ['Montar']],
+    ['um modelo claude- num Code sem portão', { nodes: [no('Webhook'), no('Montar', { parameters: { jsCode: "const modelo = 'claude-sonnet-5-5';" } })], connections: ligar(['Webhook', 'Montar']) }, ['Montar']],
+    ['um modelo claude- com o portão', { nodes: [no('Webhook'), pg('Conferir a autorização', 'SELECT toada.exigir_ia(:p)'), no('Montar', { parameters: { jsCode: "const modelo = 'claude-haiku-5-5';" } })], connections: ligar(['Webhook', 'Conferir a autorização'], ['Conferir a autorização', 'Montar']) }, []],
+    ['a nota que cita a Anthropic e o Claude não é chamada', { nodes: [no('Leia-me', { type: 'n8n-nodes-base.stickyNote', parameters: { content: 'Chama a Anthropic (claude-sonnet-5-5) depois do portão.' } })] }, []],
     ['a OpenAI sem portão também conta como IA', { nodes: [no('Webhook'), no('Chamar', { type: '@n8n/n8n-nodes-langchain.openAi' })], connections: ligar(['Webhook', 'Chamar']) }, ['Chamar']],
   ];
   const guardados = [
@@ -96,6 +104,7 @@ if (process.argv.includes('--testar')) {
     ['o endereço da OpenAI, mesmo com o portão', { nodes: [pg('Conferir a autorização', 'SELECT toada.exigir_ia(:p)'), no('Chamar', { type: 'n8n-nodes-base.httpRequest', parameters: { url: 'https://api.openai.com/v1/responses' } })], connections: ligar(['Conferir a autorização', 'Chamar']) }, ['Chamar']],
     ['um modelo gpt num Code', { nodes: [no('Montar', { parameters: { jsCode: "const modelo = 'gpt-6-luna';" } })] }, ['Montar']],
     ['a credencial da OpenAI pelo nome', { nodes: [no('Chamar', { type: 'n8n-nodes-base.httpRequest', credentials: { httpHeaderAuth: { id: 'x', name: 'OpenAI (Toada)' } } })] }, ['Chamar']],
+    ['a nota que cita a OpenAI não é erro', { nodes: [no('Leia-me', { type: 'n8n-nodes-base.stickyNote', parameters: { content: 'Antes era a OpenAI; agora é só o Claude.' } })] }, []],
     ['o pedido à Anthropic não tem sinal da OpenAI', { nodes: [http('Perguntar', '{"model": "claude-haiku-5-5"}')] }, []],
   ];
   let falhas = 0;

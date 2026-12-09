@@ -95,8 +95,9 @@ flowchart TD
 - **PDF sem texto (escaneado)**: segue o caminho da foto (proposta; ver "Para o revisor").
 - A IA é só o Claude, da Anthropic (DEC-186), sem pedido de **retenção zero**: a API apaga o que recebe em até 30
   dias, a não ser o conteúdo sinalizado pela política de uso dela ou o que a lei pedir, e não usa para treino
-  [Central de Privacidade da Anthropic, lida em 09/12/2026]. O PDF vai à visão do Claude como documento, sem a Files
-  API (nada guardado lá). A transferência vale só pelo consentimento do art. 33, VIII (DEC-167, DEC-172); sem ele,
+  [Central de Privacidade da Anthropic, lida em 09/12/2026]. Nunca vai o laudo inteiro: do exame, só as linhas de
+  resultado, sem o cabeçalho (nome, CPF, nascimento); da bioimpedância, só a tabela. Nada pela Files API (nada guardado
+  lá). A transferência vale só pelo consentimento do art. 33, VIII (DEC-167, DEC-172); sem ele,
   nada vai à IA.
 
 ### 3. O que a IA devolve

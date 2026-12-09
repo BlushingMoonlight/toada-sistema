@@ -9,9 +9,9 @@
 --   saída × preço; a tela Custo de IA e o "Mudar preço" (toada.admin_tela e toada.admin_acao, as do sql/024) mostram e
 --   aceitam a escrita no cache. Saem os preços do provedor anterior (os gpt-*; não houve uso real) e entram os do claude-sonnet-5-5 e do
 --   claude-haiku-5-5 (o guia da API da Anthropic, lido em 09/12/2026; o Jean confere na página de preços e muda em
---   Custo de IA). Os comentários da porta da IA passam a dizer Anthropic, sem mudar nenhuma regra.
--- Quem usa: os workflows que chamam a IA (toada.anotar_uso_ia; o primeiro é o 20, no PR 19b), o 77
---   (toada.calcular_custo_ia) e o 76 (a tela Custo de IA e a ação mudar_preco). O teste é o testes/sql/ia_claude.sql.
+--   Custo de IA). A porta da IA diz Anthropic e, de 14 a 17, fecha até a chave ia_14_a_17 ligar (seção 5, Q-250).
+-- Quem usa: quem chama a IA (anotar_uso_ia), o 77 (calcular_custo_ia), o 76 (Custo de IA, mudar_preco) e a porta da
+--   IA (pode_ir_a_ia). O teste é o testes/sql/ia_claude.sql.
 -- Pode rodar de novo: sim (IF NOT EXISTS, a troca de nome e de CHECK só quando falta, CREATE OR REPLACE, os preços
 --   só entram onde o modelo ainda não tem preço, para nunca passar por cima do que o Jean mudou na tela).
 -- Esquema: toada. Dono: toada_n8n. Sem dado pessoal novo: a uso_ia continua só com a função, o modelo e os números de
@@ -37,7 +37,9 @@ DELETE FROM toada.precos_ia WHERE modelo LIKE 'gpt-%' OR modelo ~ '^o[0-9]';
 
 -- Os preços do guia da API da Anthropic, lidos em 09/12/2026 (por milhão de tokens, em dólar): o Sonnet 5.5, entrada
 -- 2,00, saída 10,00, leitura do cache 0,10 e escrita (5 min) 2,50; o Haiku 5.5, entrada 0,10, saída 0,50, leitura 0,01
--- e escrita (5 min) 0,125 (até 100 mil tokens de pedido, o caso do Toada). Só entram onde o modelo ainda não tem preço.
+-- e escrita (5 min) 0,125, até 100 mil tokens de pedido (o caso do Toada: o Haiku fica no simples, pedidos curtos).
+-- Acima de 100 mil tokens de pedido, o Haiku 5.5 custa 0,50 de entrada e 2,50 de saída; esta tabela não guarda essa
+-- faixa, e um pedido assim seria contado pelo preço de baixo. Só entram onde o modelo ainda não tem preço.
 INSERT INTO toada.precos_ia (modelo, entrada_por_milhao, saida_por_milhao, cache_por_milhao, cache_escrita_por_milhao)
 VALUES ('claude-sonnet-5-5', 2.00, 10.00, 0.10, 2.50),
        ('claude-haiku-5-5', 0.10, 0.50, 0.01, 0.125)
@@ -453,10 +455,69 @@ $fn$;
 COMMENT ON FUNCTION toada.admin_acao(text, jsonb) IS 'Workflow 76 (POST /admin/acao): as ações do administrador, com o registro (só o evento) e, quando há, o aviso por e-mail que o 76 manda. Só depois da toada.admin_porteiro (DEC-157). O publicar_texto da faixa todas espera a de 14 a 17 da mesma chave (sql/024); o mudar_preco aceita a escrita no cache (sql/030, DEC-186).';
 
 -- ---------------------------------------------------------------------------------------------------------------
--- 5. Os comentários da porta da IA: a Anthropic como destino (a regra não muda)
+-- 5. A porta da IA: a Anthropic como destino e, de 14 a 17, fechada até a segurança infantil (Q-250)
 -- ---------------------------------------------------------------------------------------------------------------
+-- A chave nova ia_14_a_17 começa desligada. Ela não muda pela tela Chaves (o mudar_chave só aceita as duas de antes):
+-- liga num SQL novo, no PR que puser o system prompt de segurança infantil da Anthropic nas instruções de 14 a 17.
+DO $$
+DECLARE c text;
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid = 'toada.admin_chaves'::regclass AND contype = 'c'
+                  AND pg_get_constraintdef(oid) LIKE '%ia_14_a_17%') THEN
+    FOR c IN SELECT conname FROM pg_constraint WHERE conrelid = 'toada.admin_chaves'::regclass AND contype = 'c'
+              AND pg_get_constraintdef(oid) LIKE '%modo_profissional%' LOOP
+      EXECUTE format('ALTER TABLE toada.admin_chaves DROP CONSTRAINT %I', c);
+    END LOOP;
+    ALTER TABLE toada.admin_chaves ADD CONSTRAINT admin_chaves_chave_check
+      CHECK (chave IN ('modo_profissional', 'foto_prato', 'ia_14_a_17'));
+  END IF;
+END $$;
+INSERT INTO toada.admin_chaves (chave, ligada) VALUES ('ia_14_a_17', false) ON CONFLICT (chave) DO NOTHING;
+COMMENT ON COLUMN toada.admin_chaves.chave IS 'modo_profissional (nível 3, começa desligada), foto_prato (nível 2, começa ligada; desligar numa emergência de custo) ou ia_14_a_17 (começa desligada; a Dani de 14 a 17 só abre com ela ligada, e ela só liga por um SQL novo, no PR que puser o system prompt de segurança infantil da Anthropic nas instruções de 14 a 17; DEC-186, Q-250).';
+
+-- A mesma porta do sql/020, com uma regra a mais no fim do caminho de 14 a 17: com tudo dado, fecha com o motivo
+-- aguardando_seguranca_infantil enquanto a chave ia_14_a_17 estiver desligada.
+CREATE OR REPLACE FUNCTION toada.pode_ir_a_ia(p_pessoa uuid)
+RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY INVOKER SET search_path = pg_catalog, toada AS $$
+DECLARE
+  v_p     toada.pessoas;
+  v_faixa text;
+  v_vinc  timestamptz;
+  v_resp  uuid;
+  v_dado  boolean;
+BEGIN
+  SELECT * INTO v_p FROM toada.pessoas WHERE id = p_pessoa;
+  IF NOT FOUND THEN RETURN jsonb_build_object('ok', false, 'motivo', 'sem_pessoa'); END IF;
+  IF v_p.estado <> 'ativa' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'conta_' || v_p.estado); END IF;
+  v_faixa := toada.faixa_etaria(v_p.data_nascimento);
+  IF v_faixa NOT IN ('18+', '14-17') THEN RETURN jsonb_build_object('ok', false, 'motivo', 'menos_de_14'); END IF;
+  IF NOT toada.saude_consentida(p_pessoa) THEN
+    RETURN jsonb_build_object('ok', false, 'motivo', 'sem_saude');
+  END IF;
+  SELECT c.dado INTO v_dado FROM toada.consentimentos c
+   WHERE c.pessoa_id = p_pessoa AND c.tipo = 'ia_fora_do_brasil' AND c.por = 'pessoa'
+   ORDER BY c.registrado_em DESC, c.id DESC LIMIT 1;
+  IF NOT coalesce(v_dado, false) THEN RETURN jsonb_build_object('ok', false, 'motivo', 'sem_ia_fora_do_brasil'); END IF;
+  IF v_faixa = '14-17' THEN
+    SELECT v.confirmado_em, v.responsavel_id INTO v_vinc, v_resp FROM toada.vinculos v
+     WHERE v.adolescente_id = p_pessoa AND v.estado = 'confirmado' ORDER BY v.confirmado_em DESC LIMIT 1;
+    IF v_vinc IS NULL THEN RETURN jsonb_build_object('ok', false, 'motivo', 'sem_responsavel'); END IF;
+    v_dado := NULL;
+    SELECT c.dado INTO v_dado FROM toada.consentimentos c
+     WHERE c.pessoa_id = p_pessoa AND c.tipo = 'ia_fora_do_brasil' AND c.por = 'responsavel'
+       AND c.responsavel_id = v_resp AND c.registrado_em >= v_vinc
+     ORDER BY c.registrado_em DESC, c.id DESC LIMIT 1;
+    IF NOT coalesce(v_dado, false) THEN RETURN jsonb_build_object('ok', false, 'motivo', 'sem_ia_fora_do_brasil_responsavel'); END IF;
+    -- A regra de menores da Anthropic pede o system prompt de segurança infantil dela (Q-250): até ele estar nas
+    -- instruções de 14 a 17 e a chave ligada, a Dani fica fechada nessa faixa, mesmo com tudo dado.
+    IF NOT coalesce((SELECT k.ligada FROM toada.admin_chaves k WHERE k.chave = 'ia_14_a_17'), false) THEN
+      RETURN jsonb_build_object('ok', false, 'motivo', 'aguardando_seguranca_infantil');
+    END IF;
+  END IF;
+  RETURN jsonb_build_object('ok', true);
+END $$;
 COMMENT ON COLUMN toada.consentimentos.tipo IS 'saude, avisos, fotos, integracao, bioimpedancia_ia, exames, relogio_polar, relogio_zepp ou ia_fora_do_brasil (a transferência à Anthropic, nos Estados Unidos, art. 33, VIII; DEC-167, DEC-186). De 14 a 17, o ia_fora_do_brasil vale por quem deu: o do adolescente (por pessoa) e o do responsável (por responsavel), os dois.';
-COMMENT ON FUNCTION toada.pode_ir_a_ia(uuid) IS 'A porta de toda chamada à IA, a API da Anthropic (DEC-167, DEC-172, DEC-173, DEC-186): ok true só com a conta ativa, a saúde e a IA fora do Brasil dadas pela pessoa e, de 14 a 17, também pelo responsável do vínculo confirmado. O motivo diz o que falta.';
+COMMENT ON FUNCTION toada.pode_ir_a_ia(uuid) IS 'A porta de toda chamada à IA, a API da Anthropic (DEC-167, DEC-172, DEC-173, DEC-186): ok true só com a conta ativa, a saúde e a IA fora do Brasil dadas pela pessoa e, de 14 a 17, também pelo responsável do vínculo confirmado e com a chave ia_14_a_17 ligada (a segurança infantil da Anthropic nas instruções, Q-250; senão, aguardando_seguranca_infantil). O motivo diz o que falta.';
 COMMENT ON FUNCTION toada.exigir_ia(uuid) IS 'O portão do workflow antes da Anthropic (DEC-172, DEC-186): devolve true quando a toada.pode_ir_a_ia deixa; senão para com o erro ia_bloqueada e o motivo, e nada segue para a IA.';
 
 -- ---------------------------------------------------------------------------------------------------------------
@@ -464,4 +525,4 @@ COMMENT ON FUNCTION toada.exigir_ia(uuid) IS 'O portão do workflow antes da Ant
 -- ---------------------------------------------------------------------------------------------------------------
 REVOKE ALL ON TABLE toada.precos_ia, toada.uso_ia FROM PUBLIC;
 REVOKE ALL ON FUNCTION toada.anotar_uso_ia(uuid, text, text, integer, integer, integer, integer), toada.calcular_custo_ia(),
-  toada.admin_tela(text, jsonb), toada.admin_acao(text, jsonb) FROM PUBLIC;
+  toada.admin_tela(text, jsonb), toada.admin_acao(text, jsonb), toada.pode_ir_a_ia(uuid) FROM PUBLIC;

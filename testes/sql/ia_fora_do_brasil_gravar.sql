@@ -9,6 +9,9 @@
 -- Sem o gatilho do pedido aceito (as pessoas inventadas não têm pedido); o resto, as chaves e os CHECK, valem.
 -- Dentro da transação que o testar_sql.mjs volta atrás no fim.
 ALTER TABLE toada.pessoas DISABLE TRIGGER pessoa_aceita;
+-- Este teste confere as autorizações; a chave da segurança infantil de 14 a 17 (sql/030, Q-250) fica ligada aqui e é
+-- conferida no testes/sql/ia_claude.sql.
+UPDATE toada.admin_chaves SET ligada = true WHERE chave = 'ia_14_a_17';
 
 DO $$
 DECLARE

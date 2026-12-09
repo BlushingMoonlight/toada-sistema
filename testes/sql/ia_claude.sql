@@ -1,7 +1,7 @@
 -- testes/sql/ia_claude.sql — O teste do custo da IA no jeito da Anthropic (sql/030, DEC-186).
 --
 -- O que é: chamadas inventadas à IA, numa transação que volta atrás no fim (o scripts/testar_sql.mjs roda com
---   ROLLBACK). Cada ASSERT confere uma regra: os preços do Sonnet 5.5 e do Haiku 5.5, nenhum preço do provedor anterior, as
+--   ROLLBACK). Cada ASSERT confere uma regra: de 14 a 17, a Dani fechada até a chave da segurança infantil (Q-250); os preços do Sonnet 5.5 e do Haiku 5.5, nenhum preço do provedor anterior, as
 --   colunas novas, a anotação com as quatro contas (entrada, leitura e escrita no cache, saída), a conta do custo, o
 --   preço vazio que vale o da entrada, a tela Custo de IA com a escrita no cache e o "Mudar preço" com ela.
 -- Nenhum dado de pessoa real: o e-mail é @exemplo.test, e a Ana é a de jornadas.md.
@@ -12,6 +12,9 @@ DO $$
 DECLARE
   hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date;
   ana  uuid := gen_random_uuid();
+  lia  uuid := gen_random_uuid();
+  mae  uuid := gen_random_uuid();
+  m    text;
   n    int := 0;
   r    jsonb;
   c    numeric;
@@ -91,5 +94,34 @@ BEGIN
                      AND obj_description('toada.exigir_ia(uuid)'::regprocedure, 'pg_proc') ILIKE '%anthropic%',
                      'os comentários da IA dizem Anthropic';
 
-  RAISE NOTICE 'ok: % conferências do custo da IA no jeito da Anthropic', n;
+
+  -- De 14 a 17, fechada até a segurança infantil da Anthropic (Q-250): com tudo dado, o motivo diz o que falta.
+  INSERT INTO toada.pessoas (id, email, nome, data_nascimento, estado)
+  VALUES (lia, 'lia-ia@exemplo.test', 'Lia', (hoje - interval '15 years')::date, 'ativa');
+  INSERT INTO toada.responsaveis (id, email) VALUES (mae, 'mae-ia@exemplo.test');
+  INSERT INTO toada.vinculos (adolescente_id, email_convidado, responsavel_id, estado, confirmado_em)
+  VALUES (lia, 'mae-ia@exemplo.test', mae, 'confirmado', now() - interval '30 minutes');
+  INSERT INTO toada.consentimentos (pessoa_id, tipo, dado, versao_texto, por, responsavel_id, registrado_em)
+  VALUES (lia, 'saude', true, 't1', 'pessoa', NULL, now() - interval '40 minutes'),
+         (lia, 'ia_fora_do_brasil', true, 't1', 'pessoa', NULL, now() - interval '20 minutes'),
+         (lia, 'ia_fora_do_brasil', true, 't1', 'responsavel', mae, now() - interval '20 minutes');
+  INSERT INTO toada.consentimentos (pessoa_id, tipo, dado, versao_texto, registrado_em)
+  VALUES (ana, 'saude', true, 't1', now() - interval '1 hour'), (ana, 'ia_fora_do_brasil', true, 't1', now() - interval '1 hour');
+  n := n + 1; ASSERT (SELECT NOT ligada FROM toada.admin_chaves WHERE chave = 'ia_14_a_17'), 'a chave ia_14_a_17 começa desligada';
+  m := toada.pode_ir_a_ia(lia) ->> 'motivo';
+  n := n + 1; ASSERT m = 'aguardando_seguranca_infantil', '14 a 17 com tudo dado, sem a chave: fechada (veio ' || coalesce(m, 'ok') || ')';
+  n := n + 1; ASSERT (toada.pode_ir_a_ia(ana) ->> 'ok')::boolean, 'adulto com tudo dado: a Dani abre, com a chave desligada';
+  BEGIN
+    PERFORM toada.exigir_ia(lia);
+    n := n + 1; ASSERT false, 'o portão devia parar quem tem de 14 a 17 sem a chave';
+  EXCEPTION WHEN raise_exception THEN n := n + 1;
+  END;
+  r := toada.admin_acao('mudar_chave', '{"chave": "ia_14_a_17", "ligar": true}'::jsonb);
+  n := n + 1; ASSERT r ->> 'motivo' = 'chave_invalida' AND (SELECT NOT ligada FROM toada.admin_chaves WHERE chave = 'ia_14_a_17'),
+                     'a chave ia_14_a_17 não liga pela tela Chaves (só por SQL, no PR da segurança infantil)';
+  UPDATE toada.admin_chaves SET ligada = true WHERE chave = 'ia_14_a_17';
+  n := n + 1; ASSERT (toada.pode_ir_a_ia(lia) ->> 'ok')::boolean, '14 a 17 com tudo dado e a chave ligada: a Dani abre';
+  UPDATE toada.admin_chaves SET ligada = false WHERE chave = 'ia_14_a_17';
+
+  RAISE NOTICE 'ok: % conferências da IA no jeito da Anthropic', n;
 END $$;

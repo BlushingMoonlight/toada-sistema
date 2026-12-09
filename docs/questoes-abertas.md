@@ -110,12 +110,15 @@ DEC-102, e o artigo (Q-185), a DEC-105. Depois vêm as tarefas do Jean, separada
 - **Q-250** O system prompt de segurança infantil que a Anthropic fornece a quem atende menores (DEC-186): onde ele
   está e se a conta do Toada precisa pedir. **Sugestão:** o Jean confere no artigo "Guidelines for organizations
   serving minors" e, se for preciso, pede pelo suporte da Anthropic; o texto entra na parte 1 das instruções de 14 a
-  17 (ia.md, seção 1) num PR, antes de a Dani abrir de 14 a 17. Até lá, a Dani continua fechada para essa faixa
-  pelas regras que já existem (ela só abre com o PR 20 e a Q-016) (ia.md).
+  17 (ia.md, seção 1) num PR. Até lá, a Dani fica fechada de 14 a 17 por uma trava: a `toada.pode_ir_a_ia` devolve
+  `aguardando_seguranca_infantil` enquanto a chave `ia_14_a_17` (`sql/030`) estiver desligada. **O que liga a
+  chave:** um SQL novo, no mesmo PR que puser esse system prompt nas instruções de 14 a 17; ela não liga pela tela
+  Chaves (ia.md).
 - **Q-251** Os consentimentos da IA fora do Brasil e de saúde dados com o texto da versão 1 (o do provedor de
-  antes) nas contas de teste (DEC-186). A porta (`toada.pode_ir_a_ia`) não lê a versão. **Sugestão:** não há usuário de verdade,
-  então a porta continua sem ler a versão; o Jean retira e autoriza de novo, em Você › Privacidade e dados, nas contas
-  de teste dele (ou as exclui) antes do primeiro usuário de verdade (entrada.md).
+  antes) nas contas de teste (DEC-186). A porta (`toada.pode_ir_a_ia`) não lê a versão. **Condição do PR 20** (o
+  workflow da conversa): a Dani não abre para quem deu o consentimento da IA fora do Brasil na versão 1, que citava a
+  OpenAI. **Sugestão:** o PR 20 faz a porta pedir a versão 2 (um SQL novo, com o motivo de dar de novo), e o Jean
+  retira e autoriza de novo, em Você › Privacidade e dados, nas contas de teste dele (ou as exclui) (entrada.md).
 
 ## Tarefas fora do esqueleto (DEC-031)
 
@@ -160,7 +163,7 @@ A lista do que o Jean faz à mão é a [saas-standards#2](https://github.com/Blu
   organização tiver salvaguardas: dizer que é uma IA, o system prompt de segurança infantil dela, medidas técnicas, e a
   Anthropic pode auditar. A transferência vai à Anthropic, PBC, nos Estados Unidos, pelo consentimento do art. 33,
   VIII. **Sugestão:** a leitura vale: a Dani diz que é uma IA, as travas de 14 a 17 e as duas autorizações já existem
-  (DEC-173), e o system prompt entra quando houver (Q-250); a Política 2026-12-v4 e os textos v2 do passo 3b e da
+  (DEC-173), e a Dani fica fechada de 14 a 17 até o system prompt entrar (a chave `ia_14_a_17`, Q-250); a Política 2026-12-v4 e os textos v2 do passo 3b e da
   confirmação bastam para o art. 33, VIII. O Jean confirma antes do PR 20 (politica.md, ia.md).
 - **Q-170** Confirmar se o consentimento de conexão do relógio (DEC-086), que cita a Anthropic como destino
   (DEC-186), cumpre o acordo da API da Polar (seção 3.1.1: nada a "fontes externas" sem permissão explícita; lei da Finlândia; a Polar pode

@@ -32,8 +32,9 @@ pela IA (o resumo da conversa, os exames, a bioimpedância). Os fatos da API vê
 (o guia da ferramenta "claude-api", lido em 09/12/2026; os preços pedem conferência na página de preços), e a seção 7
 da [pesquisa da IA](pesquisa/ia-servidor.md) traz o desenho do pedido. Substitui a DEC-016, a DEC-165 e a
 DEC-169 e as partes da DEC-167, da DEC-168, da DEC-172, da DEC-173 e da DEC-178 que falam da OpenAI (cada uma diz qual parte).
-Nada do Toada precisa do que o Claude não faz: o Toada não transcreve áudio, e a foto e o PDF são lidos pela visão do
-Claude.
+Nada do Toada precisa do que o Claude não faz: o Toada não transcreve áudio, a foto da refeição vai à visão do Claude,
+e do exame vão só as linhas de resultado, sem o cabeçalho (nome, CPF, nascimento), e da bioimpedância só a tabela,
+nunca o laudo inteiro (DEC-065, DEC-066).
 
 - **A credencial:** "Anthropic (Toada)", do tipo `anthropicApi` do n8n, para o endereço `api.anthropic.com`: uma chave
   só do Toada, criada pelo Jean no Console da Anthropic e colada direto no n8n (nunca no chat, no GitHub nem num
@@ -57,10 +58,11 @@ Claude.
   conta o raciocínio), a `precos_ia` ganha o preço da escrita no cache, e o custo é entrada × preço + leitura × preço
   da leitura + escrita × preço da escrita + saída × preço. Os preços de partida (por milhão de tokens, em dólar): o
   Sonnet 5.5, entrada 2,00, saída 10,00, leitura 0,10 e escrita 2,50; o Haiku 5.5, entrada 0,10, saída 0,50, leitura
-  0,01 e escrita 0,125. Os preços da OpenAI saíram da tabela (nenhuma chamada de verdade foi feita). A tela Custo de IA
+  0,01 e escrita 0,125 (até 100 mil tokens de pedido; acima disso, o Haiku 5.5 custa 0,50 de entrada e 2,50 de saída,
+  faixa que a tabela não guarda porque o Haiku fica no simples, com pedidos curtos). Os preços da OpenAI saíram da tabela (nenhuma chamada de verdade foi feita). A tela Custo de IA
   mostra a escrita no cache e o cache do mês ([administrador.md](fluxo/administrador.md)).
 - **Nada guardado na Anthropic além do prazo dela:** só a Messages API, sem os `fallbacks` (outro modelo responderia
-  sem a conferência; a recusa vira a resposta fixa de segurança) e sem os recursos que ficam guardados até alguém
+  sem a conferência) e sem os recursos que ficam guardados até alguém
   apagar: a Files API, os Message Batches, as threads, os Managed Agents (agentes, sessões, ambientes e memória) e as
   Skills. O `scripts/trava_ia.mjs` recusa todos eles, e qualquer sinal da OpenAI em qualquer nó é erro.
 - **O que a Anthropic faz com os dados** (a Central de Privacidade dela): apaga as entradas e as saídas da API em até
@@ -70,21 +72,28 @@ Claude.
   zero. A Anthropic, PBC fica nos Estados Unidos: a base da transferência continua só o consentimento do art. 33,
   VIII (DEC-172), com a Anthropic no texto.
 - **Quando a IA falha, a Dani não some calada:** sem crédito (o 400 "credit balance is too low"), o limite (429), a
-  sobrecarga (529), o erro da Anthropic (5xx), a chave recusada (401, 403) ou a recusa do modelo (`stop_reason`
-  "refusal"): a pessoa vê o texto fixo de que a Dani volta logo, o app segue sem a IA (como o Hoje sem IA, DEC-181:
+  sobrecarga (529), o erro da Anthropic (5xx), a chave recusada (401, 403) ou o tempo esgotado: a pessoa vê o texto fixo de que a Dani volta logo, o app segue sem a IA (como o Hoje sem IA, DEC-181:
   metas, registros e treino funcionam), e o aviso vai ao workflow 01 e à área do administrador. Nada de meia resposta,
   nada de outro provedor no lugar. O texto fixo espera a aprovação do Jean (DEC-187, J8).
+- **A recusa do modelo não é falha da IA** (`stop_reason` "refusal", que chega com HTTP 200): se a mensagem da
+  pessoa tem sinal de risco (a `toada.conferir_seguranca`), vai o texto fixo de segurança da faixa; senão, um texto
+  fixo curto de que a Dani não pode ajudar com isso ali (rascunho, DEC-187, J8). A recusa é contada como evento, sem o
+  texto; não vai ao 01 como falha e não mostra "a Dani volta logo". Nunca vai a outro modelo.
 - **De 14 a 17, a regra de menores da Anthropic** (o artigo "Guidelines for organizations serving minors" da central
   de ajuda dela, lido em 09/12/2026) no lugar da leitura da regra da OpenAI que a DEC-172 e a DEC-173 usaram: a API
   pode servir a quem tem menos de 18 se a organização tiver as salvaguardas: a Dani diz que é uma IA, e não uma
-  pessoa; o system prompt de segurança infantil que a Anthropic fornecer entra nas instruções de 14 a 17 quando
-  houver (Q-250); as travas técnicas de 14 a 17 que já existem (as duas autorizações, DEC-173; os textos e os limites
+  pessoa; o system prompt de segurança infantil que a Anthropic fornecer entra nas instruções de 14 a 17, e até lá a
+  Dani fica fechada nessa faixa: a `toada.pode_ir_a_ia` devolve o motivo `aguardando_seguranca_infantil` enquanto a
+  chave `ia_14_a_17` (`toada.admin_chaves`, `sql/030`) estiver desligada, e ela só liga por um SQL novo, no PR que
+  puser esse system prompt nas instruções (Q-250); as travas técnicas de 14 a 17 que já existem (as duas autorizações, DEC-173; os textos e os limites
   da faixa); e a Anthropic pode auditar. Confirmar a leitura e a transferência é a Q-249 (tarefa jurídica do Jean,
   DEC-036). Os serviços de consumo da Anthropic são só para 18 anos ou mais; o Toada usa a API, que é outra coisa.
 - **Os textos do consentimento mudaram de versão** (o mecanismo da DEC-179): o passo 3 passa a `saude-v2-rascunho` e
   a IA fora do Brasil a `ia-fora-v2-rascunho`, `ia-fora-14-v2-rascunho` e `ia-fora-resp-v2-rascunho`, porque o texto
   agora diz Anthropic. Não há usuário de verdade: quem deu a versão 1 (as contas de teste) continua com o registro
-  dela, e a porta (`toada.pode_ir_a_ia`) não lê a versão; o que fazer com elas é a Q-251.
+  dela, e a porta (`toada.pode_ir_a_ia`) não lê a versão. É condição do PR 20 (o workflow da conversa): a Dani não
+  abre para quem deu o consentimento da IA fora do Brasil na versão 1, que citava a OpenAI, até a pessoa dar de novo
+  na versão 2 (Q-251).
 
 ## DEC-185 — Os grupos da semana e o sal pela lupa: o servidor (workflow 36) e a tela C10
 

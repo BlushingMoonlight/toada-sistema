@@ -1,7 +1,8 @@
 # Política de Privacidade: os trechos do pedido de acesso e do tempo de uso
 
-Aprovado pelo Jean em 06/12/2026 (tarefa jurídica, DEC-036; DEC-152 e DEC-159); a versão 2026-12-v4 aplica a decisão
-dele de 09/12/2026 (DEC-186), com a leitura jurídica na Q-249. A Política inteira do Toada
+A versão 2026-12-v3 foi aprovada pelo Jean em 06/12/2026 (tarefa jurídica, DEC-036; DEC-152 e DEC-159). A versão
+2026-12-v4 vem da decisão do Jean de 09/12/2026 (DEC-186: a IA é só o Claude), e o texto dela passa pela leitura
+jurídica dele na Q-249. A Política inteira do Toada
 ainda não existe: este arquivo guarda os dois trechos que precisam estar nela **antes de o site ir ao ar** (o pedido
 de acesso, DEC-150 e DEC-153) e **antes do primeiro usuário de 14 a 17 anos** (o tempo de uso por aparelho, DEC-145).
 Quando a Política inteira for escrita, estes trechos entram nela como estão, com a versão e a data abaixo, e a
@@ -74,8 +75,9 @@ ECA Digital.
 
 A Dani, que conversa com você no Toada, é **uma inteligência artificial, o Claude, da Anthropic** (Anthropic, PBC),
 uma empresa dos Estados Unidos. Quando a conversa com a Dani abrir no app, as mensagens que você manda a ela, os dados
-de saúde que ela usa para responder e, quando você escolher, a foto da refeição para estimar o que tem no prato vão à
-Anthropic, **fora do Brasil**. A Anthropic recebe esses dados só para a Dani responder: ela é operadora, e o Toada
+de saúde que ela usa para responder e, quando você escolher, a foto da refeição para estimar o que tem no prato, do
+exame de sangue só as linhas de resultado (sem o cabeçalho com nome, CPF e nascimento) e da bioimpedância só a tabela
+vão à Anthropic, **fora do Brasil**. A Anthropic recebe esses dados só para a Dani responder: ela é operadora, e o Toada
 decide o que vai.
 
 **Só com a sua autorização própria para isso,** pedida numa tela separada das outras (LGPD, art. 33, VIII). Ela é a
@@ -89,7 +91,7 @@ Anthropic diz na Central de Privacidade dela, consultada em 09/12/2026. O Toada 
 prazo menor, e não usa nenhum recurso dela que guarde os dados até alguém apagar (como arquivos ou conversas
 guardadas lá). Se você retirar a autorização, nada mais vai; o que já foi segue esse prazo da Anthropic.
 
-**Quando a Dani não responde:** se a Anthropic ficar fora do ar, você vê um aviso de que a Dani volta logo, e o resto
+**Quando a Dani não responde:** se a Anthropic ficar fora do ar ou o crédito do Toada com ela acabar, você vê um aviso de que a Dani volta logo, e o resto
 do Toada continua funcionando. Nada vai a outra empresa no lugar.
 
 **O que nunca vai:** a foto do corpo, o nome, o e-mail e a data de nascimento.
