@@ -776,8 +776,8 @@ do Toada e não foram desenhados. "Retirar" uma permissão mostra o caso das fot
 - **Apps conectados: conecta sozinho (DEC-083)** (`voce/apps-adolescente.html`; ação principal "Conectar a Polar"): [390 claro](capturas/voce/apps-adolescente-390-claro.png) · [escuro](capturas/voce/apps-adolescente-390-escuro.png) · [820 claro](capturas/voce/apps-adolescente-820-claro.png) · [escuro](capturas/voce/apps-adolescente-820-escuro.png)
 - **O consentimento de 14 a 17, sem calorias nem peso** (`voce/apps-conectar-adolescente.html`; ação principal "Autorizo e conectar a Polar"): [390 claro](capturas/voce/apps-conectar-adolescente-390-claro.png) · [escuro](capturas/voce/apps-conectar-adolescente-390-escuro.png) · [820 claro](capturas/voce/apps-conectar-adolescente-820-claro.png) · [escuro](capturas/voce/apps-conectar-adolescente-820-escuro.png)
 - **Assinatura: paga pela responsável; "Avisar o responsável"** (`voce/assinatura-adolescente.html`; ação principal "Avisar o responsável"): [390 claro](capturas/voce/assinatura-adolescente-390-claro.png) · [escuro](capturas/voce/assinatura-adolescente-390-escuro.png) · [820 claro](capturas/voce/assinatura-adolescente-820-claro.png) · [escuro](capturas/voce/assinatura-adolescente-820-escuro.png)
-- **Responsável: o que ela vê e o que não vê** (`voce/responsavel.html`; sem ação principal): [390 claro](capturas/voce/responsavel-390-claro.png) · [escuro](capturas/voce/responsavel-390-escuro.png) · [820 claro](capturas/voce/responsavel-820-claro.png) · [escuro](capturas/voce/responsavel-820-escuro.png)
-- **Esperando a confirmação: "Reenviar convite"** (`voce/responsavel-aguardando.html`; ação principal "Reenviar convite"): [390 claro](capturas/voce/responsavel-aguardando-390-claro.png) · [escuro](capturas/voce/responsavel-aguardando-390-escuro.png) · [820 claro](capturas/voce/responsavel-aguardando-820-claro.png) · [escuro](capturas/voce/responsavel-aguardando-820-escuro.png)
+- **Responsável: o que ela vê (o vínculo, os avisos de segurança e os exames) e o que não vê, sem o "Compartilhar com o responsável"** (DEC-200, DEC-206; `voce/responsavel.html`; sem ação principal): [390 claro](capturas/voce/responsavel-390-claro.png) · [escuro](capturas/voce/responsavel-390-escuro.png) · [820 claro](capturas/voce/responsavel-820-claro.png) · [escuro](capturas/voce/responsavel-820-escuro.png)
+- **Esperando a confirmação: "Reenviar convite", sem o "Compartilhar com o responsável"** (DEC-200, DEC-206; `voce/responsavel-aguardando.html`; ação principal "Reenviar convite"): [390 claro](capturas/voce/responsavel-aguardando-390-claro.png) · [escuro](capturas/voce/responsavel-aguardando-390-escuro.png) · [820 claro](capturas/voce/responsavel-aguardando-820-claro.png) · [escuro](capturas/voce/responsavel-aguardando-820-escuro.png)
 
 ### Vazio, carregando e erro
 
@@ -1083,7 +1083,7 @@ corrigido para as trocas fecharem a proteína da refeição (DEC-074).
 
 
 Das seções anteriores: o texto completo do consentimento (passo 3) e o das autorizações do responsável (R1c) são tarefa
-jurídica do Jean (Q-006; o que o responsável vê é a DEC-200); o protótipo usa o resumo da `entrada.md`.
+jurídica do Jean (Q-006; o que o responsável vê é a DEC-200, com os exames pela DEC-206); o protótipo usa o resumo da `entrada.md`.
 
 ## O site de apresentação (DEC-151)
 
@@ -1107,7 +1107,7 @@ Escrito em 06/12/2026. O fluxo está em [site.md](../fluxo/site.md). No `toada`,
 
 **As páginas reais (na raiz do `toada`, sobre o workflow 16, com o servidor simulado; capturas de 06/12/2026):**
 
-- **SI1 Início** (`index.html`; ação principal "Pedir para entrar"): [390 claro](capturas/site/real/inicio-390-claro.png) · [escuro](capturas/site/real/inicio-390-escuro.png) · [820 claro](capturas/site/real/inicio-820-claro.png) · [escuro](capturas/site/real/inicio-820-escuro.png)
+- **SI1 Início** (`index.html`; ação principal "Pedir para entrar"; capturas de 09/12/2026, com o "grupo pequeno, por convite", DEC-205): [390 claro](capturas/site/real/inicio-390-claro.png) · [escuro](capturas/site/real/inicio-390-escuro.png) · [820 claro](capturas/site/real/inicio-820-claro.png) · [escuro](capturas/site/real/inicio-820-escuro.png)
 - **SI2 Pedir para entrar, preenchido** (`pedir/`; ação principal "Pedir para entrar"): [390 claro](capturas/site/real/pedir-390-claro.png) · [escuro](capturas/site/real/pedir-390-escuro.png) · [820 claro](capturas/site/real/pedir-820-claro.png) · [escuro](capturas/site/real/pedir-820-escuro.png)
 - **SI2 Vazio: o botão desligado, e o toque diz o que falta** (`pedir/`): [390 claro](capturas/site/real/pedir-vazio-390-claro.png) · [escuro](capturas/site/real/pedir-vazio-390-escuro.png) · [820 claro](capturas/site/real/pedir-vazio-820-claro.png) · [escuro](capturas/site/real/pedir-vazio-820-escuro.png)
 - **SI2 Erro: o e-mail e menos de 14 (nada é mandado)** (`pedir/`): [390 claro](capturas/site/real/pedir-erro-390-claro.png) · [escuro](capturas/site/real/pedir-erro-390-escuro.png) · [820 claro](capturas/site/real/pedir-erro-820-claro.png) · [escuro](capturas/site/real/pedir-erro-820-escuro.png)
@@ -1121,4 +1121,4 @@ Escrito em 06/12/2026. O fluxo está em [site.md](../fluxo/site.md). No `toada`,
 - **SI4 Servidor fora do ar** (`pedir/confirmar/#código`; ação principal "Confirmar o pedido"): [390 claro](capturas/site/real/confirmar-fora-390-claro.png) · [escuro](capturas/site/real/confirmar-fora-390-escuro.png) · [820 claro](capturas/site/real/confirmar-fora-820-claro.png) · [escuro](capturas/site/real/confirmar-fora-820-escuro.png)
 - **SI5 Pedido confirmado** (`pedir/confirmar/`; sem ação principal): [390 claro](capturas/site/real/confirmado-390-claro.png) · [escuro](capturas/site/real/confirmado-390-escuro.png) · [820 claro](capturas/site/real/confirmado-820-claro.png) · [escuro](capturas/site/real/confirmado-820-escuro.png)
 - **SI6 Guias, sem guia publicado** (`guias/`; sem ação principal): [390 claro](capturas/site/real/guias-390-claro.png) · [escuro](capturas/site/real/guias-390-escuro.png) · [820 claro](capturas/site/real/guias-820-claro.png) · [escuro](capturas/site/real/guias-820-escuro.png)
-- **SI8 Política de Privacidade (2026-12-v3)** (`privacidade/`; sem ação principal): [390 claro](capturas/site/real/privacidade-390-claro.png) · [escuro](capturas/site/real/privacidade-390-escuro.png) · [820 claro](capturas/site/real/privacidade-820-claro.png) · [escuro](capturas/site/real/privacidade-820-escuro.png)
+- **SI8 Política de Privacidade (2026-12-v5, capturas de 09/12/2026)** (`privacidade/`; sem ação principal): [390 claro](capturas/site/real/privacidade-390-claro.png) · [escuro](capturas/site/real/privacidade-390-escuro.png) · [820 claro](capturas/site/real/privacidade-820-claro.png) · [escuro](capturas/site/real/privacidade-820-escuro.png)

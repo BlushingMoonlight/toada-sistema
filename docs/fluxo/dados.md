@@ -215,7 +215,8 @@ Quase tudo aqui é calculado a partir dos grupos de cima.
 Seção nova (DEC-065), **entrega 4**. A Dani **nunca pede** exame: a pessoa envia por iniciativa própria. O laudo é lido
 (do PDF, só as linhas de resultados, sem IA de visão; da foto, só a tabela), o servidor confere, a pessoa confirma cada
 valor, e o arquivo é apagado. De 14 a 17, a área fica desenhada e fora da primeira entrega dessa faixa: só o
-responsável envia, sem hormônios, e a Dani não lê o exame (Q-123, DEC-064).
+responsável envia, sem hormônios, e a Dani não lê o exame (Q-123, DEC-064); o responsável e o adolescente veem
+os mesmos textos fixos de cada marcador (DEC-069, DEC-206).
 
 | Nome | O que é | Unidade | Obr. | Quando | Origem | Usa | Muda | Sens. |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -326,5 +327,6 @@ Todas respondidas:
 4. ~~Ciclo menstrual~~ → opcional, para todas; de 14 a 17, nunca ligado a meta de peso (DEC-021).
 5. ~~Sexo nas fórmulas~~ → "sexo usado nos cálculos", com "prefiro não dizer" (DEC-029).
 6. ~~Passos, frequência cardíaca e voz~~ → tudo desenhado, com a ordem das entregas (DEC-010).
-7. ~~O que o responsável vê~~ → só o vínculo (o `responsavel`, com o que ele controla) e os avisos de segurança; nunca a
+7. ~~O que o responsável vê~~ → o vínculo (o `responsavel`, com o que ele controla), os avisos de segurança e os
+   exames do adolescente (`exame_laboratorial` e os textos fixos de cada marcador, DEC-206); nunca a
    conversa com a Dani, a comida nem o peso (DEC-200).

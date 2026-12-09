@@ -1,15 +1,22 @@
-# Política de Privacidade: os trechos do pedido de acesso e do tempo de uso
+# Política de Privacidade: os trechos do pedido de acesso, do tempo de uso, da Dani e do responsável
 
 A versão 2026-12-v3 foi aprovada pelo Jean em 06/12/2026 (tarefa jurídica, DEC-036; DEC-152 e DEC-159). A versão
 2026-12-v4 vem da decisão do Jean de 09/12/2026 (DEC-186: a IA é só o Claude), e o Jean confirmou a leitura jurídica
-dela no mesmo dia (DEC-198). O trecho do encarregado de dados (DEC-199) entra na próxima versão, num PR do `toada`
-que muda a página do site com a versão e a data novas. A Política inteira do Toada
-ainda não existe: este arquivo guarda os dois trechos que precisam estar nela **antes de o site ir ao ar** (o pedido
+dela no mesmo dia (DEC-198). A versão 2026-12-v5 vem das respostas do Jean de 09/12/2026: o controlador e o
+encarregado como "Admin" (DEC-204) e o que o responsável de 14 a 17 vê, com os exames (DEC-200, DEC-206). O "Admin" é a
+escolha do Jean: a LGPD pede a identidade e o contato do encarregado em público (art. 41, § 1º) e a identificação do
+controlador (art. 9º, III), e a revisão do advogado olha esse ponto na Q-006. A Política inteira do Toada ainda não
+existe: este arquivo guarda os trechos que precisam estar nela **antes de o site ir ao ar** (o pedido
 de acesso, DEC-150 e DEC-153) e **antes do primeiro usuário de 14 a 17 anos** (o tempo de uso por aparelho, DEC-145).
 Quando a Política inteira for escrita, estes trechos entram nela como estão, com a versão e a data abaixo, e a
 página `privacidade/` do site mostra o texto aprovado.
 
-**Versão:** 2026-12-v4. **Data:** 09/12/2026. **Muda:** a IA do Toada passa a ser só o Claude, da Anthropic (DEC-186):
+**Versão:** 2026-12-v5. **Data:** 09/12/2026. **Muda:** entram "Quem cuida dos seus dados", com o controlador e o
+encarregado como "Admin" e o contato de privacidade (DEC-204), e "O que o responsável vê, de 14 a 17 anos": o vínculo,
+os avisos de segurança e os exames, nunca a conversa com a Dani, a comida nem o peso (DEC-200, DEC-206). A Política
+não tem aceite no app (as autorizações têm texto e versão próprios, nos `consentimentos`), e a v5 não muda nenhum
+desses textos: ninguém aceita nada de novo. A 2026-12-v4, também de 09/12/2026, trouxe a IA do Toada como só o
+Claude, da Anthropic (DEC-186):
 a seção "A Dani, uma IA da Anthropic" diz quem recebe os dados, o que vai, por quanto tempo a Anthropic guarda (até 30
 dias, e mais só o conteúdo que ela sinalizar ou o que a lei pedir), que ela não usa os dados para treino, sem
 prometer retenção zero, e que a autorização própria continua a única base da transferência. A 2026-12-v3 dizia o
@@ -72,6 +79,24 @@ confirmado com o responsável, o Toada deixa de contar; o que já foi contado sa
 7º, V), sempre no melhor interesse de quem tem de 14 a 17 anos (art. 14), como orienta o Enunciado CD/ANPD nº 1/2023, e o
 ECA Digital.
 
+## O que o responsável vê, de 14 a 17 anos
+
+Quem tem de 14 a 17 anos usa o Toada com um responsável ligado à conta, que confirma o vínculo pelo código no e-mail.
+O responsável vê:
+
+- **o vínculo:** o adolescente, a idade, o estado da conta e o que ele mesmo ajusta (as permissões, que ele só pode
+  deixar mais protegidas, as autorizações, os avisos e o tempo de uso);
+- **os avisos de segurança:** chegam a ele por um e-mail fixo, que diz que há um aviso e o que fazer, nunca o que o
+  adolescente escreveu, comeu ou pesa;
+- **os exames de sangue:** só o responsável envia o exame do adolescente, e os dois veem os mesmos textos fixos de
+  cada valor, com a indicação ao pediatra ou hebiatra; um valor crítico gera a mesma mensagem para os dois. A Dani
+  não lê o exame do adolescente: os resultados não entram na conversa com ela.
+
+O responsável **não vê** a conversa com a Dani, a comida, o peso nem o que a Dani guarda, e o app não tem como
+compartilhar isso com ele. O que o adolescente baixa do app é dele.
+
+**Hoje:** o envio de exames ainda não está aberto no app.
+
 ## A Dani, uma IA da Anthropic
 
 A Dani, que conversa com você no Toada, é **uma inteligência artificial, o Claude, da Anthropic** (Anthropic, PBC),
@@ -104,12 +129,11 @@ Anthropic, fora do Brasil. A Dani sempre diz que é uma IA, e não uma pessoa.
 
 ## Quem cuida dos seus dados
 
-Este trecho entra na próxima versão da Política (DEC-199); a página do site muda num PR do `toada`.
-
-O encarregado pelo tratamento de dados pessoais do Toada (LGPD, art. 41) é o próprio responsável pelo Toada, Jean
-(o nome completo entra na página do site), pelo contato de privacidade, privacidade@duartecavalheiro.com. É por ele
-que você pede para ver, corrigir, levar ou apagar os seus dados, retira uma autorização ou tira dúvidas, e é ele quem
-fala com a Autoridade Nacional de Proteção de Dados.
+Quem decide o que o Toada faz com os seus dados (o controlador, LGPD, art. 5º, VI) e o encarregado pelo tratamento
+de dados pessoais (art. 41) aparecem aqui como **Admin**, o administrador do Toada. O contato dos dois é o de
+privacidade, privacidade@duartecavalheiro.com. É por ele que você pede para ver, corrigir, levar ou apagar os seus
+dados, retira uma autorização ou tira dúvidas, e é por ele que a Autoridade Nacional de Proteção de Dados fala com o
+Toada.
 
 ---
 
@@ -124,5 +148,6 @@ fala com a Autoridade Nacional de Proteção de Dados.
 
 ## Questões abertas para o Jean
 
-Nenhuma. A leitura da regra de menores da Anthropic e da transferência vale (DEC-198), e o encarregado de dados é o
-próprio Jean (DEC-199).
+Nenhuma. A leitura da regra de menores da Anthropic e da transferência vale (DEC-198); o encarregado de dados é o
+próprio Jean (DEC-199) e aparece na Política como "Admin", junto com o controlador (DEC-204); e o responsável de 14 a
+17 vê o vínculo, os avisos de segurança e os exames (DEC-200, DEC-206).

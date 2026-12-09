@@ -3,7 +3,75 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-204**.
+Próximo número livre: **DEC-208**.
+
+## DEC-207 — O "Trocar e-mail" do responsável pelo padrão de mercado (a confirmar pelo Jean)
+
+09/12/2026. Saiu no PR das respostas do Jean de 09/12 (a segunda rodada), no `toada-sistema`. Responde a Q-272.
+Decisão do Jean, pelo orquestrador: "use o padrão de mercado (código no e-mail novo e aviso no antigo) e deixe como
+sugestão a confirmar pelo Jean no PR." **A confirmar pelo Jean no PR:** até ele confirmar, vale como sugestão, e nada
+entra no banco nem nas telas reais.
+
+- **Enquanto o convite espera a confirmação:** o adolescente troca o e-mail em V12, e o convite novo substitui o
+  antigo, como a DEC-137 já permitia (o e-mail convidado pode mudar enquanto ninguém confirmou). O código vai no
+  convite ao e-mail novo, e o do antigo deixa de valer. De V12, 3 toques ("Trocar e-mail", escrever o e-mail novo e
+  "Mandar convite"; escrever conta 1 toque, DEC-089).
+- **Depois do vínculo confirmado:** o adolescente não troca. O "Trocar e-mail" é só do próprio responsável, na área
+  dele (R): um código vai ao e-mail novo, a troca só vale quando ele volta com o código, e um aviso vai ao e-mail
+  antigo, dizendo que o e-mail foi trocado, sem conteúdo de saúde. O responsável continua o mesmo, com as autorizações
+  que já deu; o responsável confirmado não é trocado por outro convite (DEC-137), e o adolescente não tem como pôr um
+  e-mail dele mesmo no lugar.
+- **No fluxo:** `arvore.md` (V12 e a área do responsável), `funcionalidades.md` (11.05 e a 11.08, nova) e o `voz.md` (V12)
+  marcam "a confirmar pelo Jean". Os textos e o SQL entram num PR próprio, depois da confirmação. Marca em parte a
+  DEC-138 e a DEC-200 (o "Trocar e-mail" que esperava).
+
+## DEC-206 — O responsável de 14 a 17 vê os exames
+
+09/12/2026. Saiu no PR das respostas do Jean de 09/12 (a segunda rodada), no `toada-sistema` e no `toada`. Responde
+a Q-271 (tarefa jurídica do Jean, DEC-036). Decisão do Jean, pelo orquestrador: "o responsável de 14 a 17 VÊ os
+exames (exceção ao "só o básico" da Q-065); ajuste fluxo, Política e telas no mesmo par."
+
+- **O que vale:** o responsável envia os exames do adolescente (R7) e vê os mesmos textos fixos de cada marcador que
+  o adolescente vê, com a indicação ao pediatra ou hebiatra, como a DEC-065 e a DEC-069 já previam. Valor crítico: a
+  mesma mensagem fixa e o mesmo alerta, para os dois.
+- **É uma exceção ao "só o básico" da DEC-200:** o responsável vê o vínculo, os avisos de segurança e os exames; nunca
+  a conversa com a Dani, a comida, o peso nem a memória. A sugestão da Q-271 (só enviar, com os textos só para o
+  adolescente) não foi a escolhida.
+- **Sem mudança no desenho de R7:** as regras da DEC-069 ficam (sem texto da IA, sem "você tem", sem hormônios, sem
+  sugestão de comida, o exame nunca ligado a peso ou corpo). O envio continua na entrega 4.
+- **Na Política:** a 2026-12-v5 diz o que o responsável vê, com os exames (DEC-204).
+- **No fluxo:** `arvore.md` (V12, a área do responsável, R7), `jornadas.md` (o Lucas), `funcionalidades.md` (11.04,
+  11.05 e 16.07) e `dados.md` dizem o mesmo. Marca em parte a DEC-200.
+
+## DEC-205 — O site do Toada continua indexado
+
+09/12/2026. Saiu no PR das respostas do Jean de 09/12 (a segunda rodada), no `toada-sistema` e no `toada`. Responde
+a Q-270. Decisão do Jean, pelo orquestrador: "o site continua indexado."
+
+- **O que vale:** o site fica como está (DEC-151, DEC-155): `index, follow`, o `sitemap.xml` pelo Search Console, o
+  JSON-LD e os guias. O "Pedir para entrar" já filtra quem entra (DEC-150), e os guias servem a quem chega por eles.
+- **O texto da página inicial** (parte 9, "Por que só por convite"), como dizia a sugestão da Q-270: o "está começando
+  e cresce aos poucos" passa a dizer que o Toada é para um grupo pequeno, por convite. Mudou no `index.html` do `toada`
+  (e no protótipo `prototipo/site/`), com o `lastmod` novo.
+- **No fluxo:** `site.md` (a parte 9 e o que os buscadores leem).
+
+## DEC-204 — O controlador e o encarregado aparecem na Política como "Admin"
+
+09/12/2026. Saiu no PR das respostas do Jean de 09/12 (a segunda rodada), no `toada-sistema` e no `toada`. Decisão do
+Jean, pelo orquestrador: "Encarregado e controlador na Política: "Admin", com o e-mail de privacidade como contato."
+
+- **O que vale:** na Política (a página `privacidade/` do `toada`), o controlador e o encarregado pelo tratamento de
+  dados pessoais aparecem como "Admin", o administrador do Toada, com o contato de privacidade que a Política já traz
+  (DEC-159). Quem é o encarregado não muda (o próprio Jean, DEC-199); muda só como ele aparece.
+- **O que a lei pede:** a LGPD pede a identidade e o contato do encarregado em público (art. 41, § 1º), e a
+  identificação do controlador na informação ao titular (art. 9º, III). O Jean sabe disso e escolheu assim. A revisão
+  do advogado olha esse ponto na Q-006, antes do primeiro usuário de verdade.
+- **A Política 2026-12-v5,** de 09/12/2026, traz "Quem cuida dos seus dados" e o que o responsável de 14 a 17 vê
+  (DEC-200, DEC-206). A Política não tem aceite no app (as autorizações têm texto e versão próprios, nos
+  `consentimentos`), e a v5 não muda nenhum desses textos: ninguém aceita nada de novo.
+- **Sai** a tarefa do Jean "o nome do encarregado na Política" (questoes-abertas.md, "Do Jean").
+- **No fluxo:** [politica.md](juridico/politica.md) e `site.md` (a lista das versões). Marca em parte a DEC-199 (a
+  forma de aparecer na Política).
 
 ## DEC-203 — O Toada é só para os amigos do Jean
 
@@ -98,6 +166,12 @@ a conversa com a Dani nem a comida e o peso."
 - **No fluxo:** `arvore.md` (V12, a área do responsável, C10), `dados.md` (`grupos_semana`), `funcionalidades.md`
   (11.04, 11.05 e 3.13) e `jornadas.md` dizem o mesmo. Substitui, na DEC-031, a Q-065 como tarefa do advogado.
 
+Substituída em parte pela DEC-206: o responsável vê também os exames (R7), com os mesmos textos fixos do
+adolescente.
+
+Substituída em parte pela DEC-207: o "Trocar e-mail", que esperava a Q-272, fica com o adolescente só enquanto o
+convite espera, e, depois da confirmação, só com o próprio responsável (a confirmar pelo Jean).
+
 ## DEC-199 — O encarregado de dados do Toada é o próprio Jean
 
 09/12/2026. Saiu no PR das respostas do Jean de 09/12, no `toada-sistema`. Responde a Q-013 (tarefa jurídica do
@@ -111,6 +185,9 @@ Jean, DEC-036). Decisão do Jean: "o encarregado de dados é o próprio Jean, pe
   com a versão e a data novas e o nome completo que o Jean escolher mostrar (a lei pede a identidade e o contato do
   encarregado em público, art. 41, § 1º).
 - Substitui, na DEC-031, a Q-013 como tarefa do advogado.
+
+Substituída em parte pela DEC-204: na Política, o encarregado (e o controlador) aparece como "Admin", com o
+contato de privacidade, e não pelo nome completo.
 
 ## DEC-198 — As Q-224 a Q-269 aceitas como sugeridas
 
@@ -1653,6 +1730,9 @@ sobre o `010_responsavel` e a primeira metade do workflow 15 (DEC-137).
 
 Substituída em parte pela DEC-200: "Compartilhar com o responsável" sai de V12, porque o responsável vê só o vínculo e
 os avisos de segurança.
+Substituída em parte pela DEC-207: o "Trocar e-mail" fica em V12 só enquanto o convite espera; depois da
+confirmação, é do próprio responsável, na área dele (o código no e-mail novo e o aviso no antigo), a confirmar pelo
+Jean.
 
 ## DEC-137 — O responsável de 14 a 17 no servidor: o convite, a entrada e a confirmação
 

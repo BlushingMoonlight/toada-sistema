@@ -283,8 +283,8 @@ profissional (20/11/2026):
 - **Exames (entrega 4):** o Lucas não envia. Só a mãe, pela Área do responsável › Exames do adolescente (R7): 2 toques
   até a tela e o mesmo passo de conferir de E7a; sem hormônios. Depois, o Lucas vê o exame em Evolução › Exames (E7, 2
   toques), com os mesmos textos fixos dos adultos e a indicação ao pediatra ou hebiatra, sem sugestão de comida
-  (DEC-069). Valor crítico: a mensagem fixa, para ele e para a mãe (DEC-065, DEC-069). O que a mãe vê em R7 espera a
-  Q-271 (DEC-200).
+  (DEC-069). Valor crítico: a mensagem fixa, para ele e para a mãe (DEC-065, DEC-069). A mãe vê em R7 os mesmos
+  textos fixos que o Lucas vê, a exceção ao "só o básico" (DEC-206).
 - **Suplementos:** se ele perguntar de creatina ou whey, a resposta fixa indica pediatra ou nutricionista, sem dose,
   mesmo com o Modo profissional ligado (DEC-056, DEC-051).
 

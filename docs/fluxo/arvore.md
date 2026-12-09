@@ -607,7 +607,7 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 | Privacidade e dados (V10) | "Baixar meus dados" | os `consentimentos` (e retirar cada um, inclusive o dos exames e o dos dados de saúde; o de saúde retirado se dá de novo ali mesmo, depois de ler o texto do passo 3, +1 toque, e, de 14 a 17, só se o próprio adolescente retirou, DEC-135, DEC-136; a IA fora do Brasil se dá ou se retira ali, depois de ler o texto do passo 3b, +1 toque, e, de 14 a 17, a do adolescente sozinha não abre a Dani, DEC-167), o que é guardado e onde; no fim e separado, "Excluir conta" | 2 |
 | Excluir conta (V11) | "Excluir conta e dados" | o que será apagado, quando, e o que não dá para desfazer; confirmação escrevendo uma palavra | 3 |
 | Desfazer a exclusão (V11a), tela de passo, fora do app: abre pelo link do e-mail do pedido (DEC-136) | "Desfazer a exclusão" | que a conta volta como estava e que a pessoa entra de novo pelo código no e-mail; feito, "A conta voltou" e "Entrar"; link usado ou vencido, o aviso e "Entrar". Só desfaz com o toque, nunca só por abrir o link. Quem perdeu o e-mail: na entrada, depois do código, a conta sendo excluída mostra "Mandar o e-mail de novo", e o código novo troca o anterior (DEC-141); na exclusão pedida pelo responsável, o e-mail novo vai para ele, que pediu, e o adolescente vê isso (DEC-142) | 1 (do e-mail) |
-| Responsável (V12), só de 14 a 17 | "Reenviar convite" (enquanto não confirmado) | quem é o responsável, o estado do vínculo e o que ele vê e controla: vê só o vínculo e os avisos de segurança, nunca a conversa com a Dani, a comida nem o peso (DEC-200); controla as permissões, os avisos e o tempo de uso (R3, R4); e, na entrega 4, pode enviar exames (R7; o que ele vê ali espera a Q-271). "Trocar e-mail" espera a Q-272 | 2 |
+| Responsável (V12), só de 14 a 17 | "Reenviar convite" (enquanto não confirmado) | quem é o responsável, o estado do vínculo e o que ele vê e controla: vê o vínculo, os avisos de segurança e, na entrega 4, os exames que envia (R7, com os mesmos textos fixos que o adolescente vê; DEC-206), nunca a conversa com a Dani, a comida nem o peso (DEC-200); controla as permissões, os avisos e o tempo de uso (R3, R4). "Trocar e-mail", a confirmar pelo Jean (DEC-207), só enquanto o convite espera: o convite novo, com o código, vai ao e-mail novo e substitui o antigo (3 toques de V12: "Trocar e-mail", escrever o e-mail novo e "Mandar convite"); depois do vínculo confirmado, o adolescente não troca o e-mail, que é do próprio responsável, na área dele | 2 |
 
 ### O que muda de 14 a 17 anos (modo adolescente, DEC-012)
 
@@ -671,11 +671,16 @@ O responsável entra pelo convite (código no e-mail) e vê só o que é dele.
 - **Ação principal:** no primeiro acesso, "Confirmar o vínculo"; depois, abrir o adolescente vinculado.
 - **O que mostra:** o adolescente vinculado (R2), com o estado da conta; as configurações e os consentimentos (R3), que
   ele pode deixar mais restritos; os avisos e o tempo de uso (R4); os exames
-  do adolescente (R7; o que ele vê ali espera a Q-271); e, no fim e separado, encerrar o vínculo ou excluir a conta do adolescente (R5). A área é a
+  do adolescente (R7), que ele envia e vê (DEC-206); e, no fim e separado, encerrar o vínculo ou excluir a conta do adolescente (R5). A área é a
   mesma de 14 a 17 anos (DEC-035).
 - **O que não mostra** (DEC-200): a conversa com a Dani, os registros de comida e de peso e a memória. O responsável
-  vê só o vínculo (com as configurações e os consentimentos que ele controla) e os avisos de segurança, que chegam a
-  ele por um e-mail fixo, sem conteúdo de saúde (DEC-198). Nada disso se compartilha com ele pelo app.
+  vê o vínculo (com as configurações e os consentimentos que ele controla), os avisos de segurança, que chegam a ele
+  por um e-mail fixo, sem conteúdo de saúde (DEC-198), e os exames do adolescente (R7, DEC-206). Nada do resto se
+  compartilha com ele pelo app.
+- **O e-mail do próprio responsável** (a confirmar pelo Jean, DEC-207): depois do vínculo confirmado, só ele troca, em
+  R, com "Trocar e-mail": um código vai ao e-mail novo, a troca só vale com o código, e um aviso vai ao e-mail antigo,
+  sem conteúdo de saúde. Ele continua o mesmo responsável, com as autorizações que já deu; o adolescente não troca
+  (DEC-137). Toques: 4 de R ("Trocar e-mail", escrever o e-mail novo, "Mandar código", digitar o código).
 - **A confirmação do vínculo (R1)** tem duas autorizações separadas, cada uma com a sua caixa desmarcada: a dos dados
   de saúde, obrigatória para confirmar (DEC-091), e a da IA fora do Brasil (DEC-167, DEC-168), que diz que a Dani é uma
   IA da Anthropic, nos Estados Unidos (DEC-186), e o que vai para lá. Sem a segunda, o vínculo é confirmado e a Dani fica fechada
@@ -765,8 +770,8 @@ O responsável entra pelo convite (código no e-mail) e vê só o que é dele.
   responsável e para o adolescente, sem texto gerado pela IA e sem "você tem"; a indicação é o pediatra ou hebiatra;
   sem hormônios; o exame nunca é ligado a peso ou corpo; sem sugestão de comida ou suplemento por causa do exame. Valor
   crítico: a mesma mensagem fixa e o mesmo alerta, para o adolescente e para o responsável.
-- **O que o responsável vê aqui espera a Q-271** (DEC-200): continuar vendo os textos fixos, ou só enviar, com os
-  textos só para o adolescente e o valor crítico chegando ao responsável como aviso de segurança.
+- **O responsável vê os exames** (DEC-206): envia e vê os mesmos textos fixos que o adolescente vê; é a exceção ao
+  "só o vínculo e os avisos de segurança" da DEC-200.
 - **Entrega:** 4.
 
 ## Resumo dos toques (do Início)
@@ -818,15 +823,7 @@ estão aqui, sem redesenhar. A frente profissional (20/11/2026) acrescenta itens
 
 ## Questões abertas para o Jean
 
-Em aberto (da DEC-200; também em [questoes-abertas.md](../questoes-abertas.md)):
-
-- **Q-271** O que o responsável vê em R7: continua vendo os textos fixos dos exames que envia, ou só envia, e os
-  textos ficam só com o adolescente, com o valor crítico chegando a ele como aviso de segurança? **Sugestão:** a
-  segunda. Tarefa jurídica do Jean.
-- **Q-272** "Trocar e-mail" em V12: o adolescente pode trocar o e-mail do responsável depois do convite? A DEC-200 não
-  responde; sem sugestão.
-
-Respondidas:
+Nenhuma em aberto. Respondidas:
 
 1. ~~A conversa como seção ou como companhia~~ → companhia a 1 toque, e o Início é o Hoje (DEC-007).
 2. ~~A ação principal do Início muda com o momento~~ → fica (DEC-027).
@@ -834,8 +831,8 @@ Respondidas:
 4. ~~GPS~~ → sem GPS; registrar depois ou importar (DEC-027).
 5. ~~Nomes das seções~~ → Hoje, Comida, Treino, Evolução, Você (nomes de trabalho, DEC-027).
 6. ~~Ordem de implementação~~ → fica, com o administrador na entrega 1 (DEC-027; a assinatura saiu, DEC-150).
-7. ~~O que o responsável vê~~ → só o vínculo e os avisos de segurança; nunca a conversa com a Dani, a comida nem o
-   peso, e o app não tem como compartilhar isso com ele (DEC-200).
+7. ~~O que o responsável vê~~ → o vínculo e os avisos de segurança (DEC-200) e os exames (DEC-206); nunca a
+   conversa com a Dani, a comida nem o peso, e o app não tem como compartilhar isso com ele (DEC-200).
 8. ~~"Por que este número", gasto visível, retorno do mês, testes, carga, cintura pela altura, Hoje de 14 a 17~~ →
    telas PQ, C8, E8, E9, E4, E2 e H (DEC-063).
 9. ~~Ideias de refeição e nutrientes~~ → C9 e C10, por grupos; o resto no Modo profissional (DEC-063, DEC-064).
@@ -860,3 +857,8 @@ Respondidas:
 18. ~~A foto da tabela, a pergunta do óleo e C2 de 14 a 17~~ → a foto da tabela num PR próprio e a pergunta do óleo
     com um campo novo na resposta, os dois depois do ensaio das 50 fotos; em C2, a linha "As fotos esperam a
     autorização do responsável.", no PR das telas do responsável (DEC-198).
+19. ~~O que o responsável vê nos exames (Q-271)~~ → envia e vê os mesmos textos fixos que o adolescente vê, uma
+    exceção ao "só o básico" (DEC-206).
+20. ~~"Trocar e-mail" em V12 (Q-272)~~ → enquanto o convite espera, o adolescente troca em V12 (o convite novo
+    substitui o antigo); depois do vínculo confirmado, só o próprio responsável troca, na área dele, pelo padrão de
+    mercado (o código no e-mail novo e um aviso no antigo); a confirmar pelo Jean (DEC-207).

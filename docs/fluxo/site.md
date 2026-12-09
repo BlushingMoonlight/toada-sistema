@@ -67,7 +67,7 @@ o Toada não é, de 14 a 17 anos, os dados, por que só por convite, as pergunta
 | 6 | O que o Toada não é | Não é nutricionista nem profissional de educação física; não promete resultado; estima e sugere; nos sinais de atenção, a Dani pausa as metas e indica um profissional; a frase fixa de [regulacao.md](../pesquisa/regulacao.md) | — |
 | 7 | De 14 a 17 anos | O modo próprio: sem meta de perder peso nem déficit, sem fotos do corpo, mais protegido, com um responsável que vê só o que é dele | — |
 | 8 | Seus dados | Dado de saúde é sensível; o Toada pede só o que usa e diz para quê; você vê, corrige, baixa e apaga; o que vai à IA; sem venda de dado nem publicidade | "Política de Privacidade" (link) |
-| 9 | Por que só por convite | O Toada está começando e cresce aos poucos, para acompanhar bem cada pessoa. Gratuito | — |
+| 9 | Por que só por convite | O Toada é para um grupo pequeno, por convite, para acompanhar bem cada pessoa (DEC-205). Gratuito | — |
 | 10 | Perguntas frequentes | As 10 da pesquisa, cada resposta já na primeira frase; abrir uma não leva a outra página | Abrir a pergunta (1 toque cada) |
 | 11 | Chamada final | "Pedir para entrar" e o que acontece depois do pedido | **"Pedir para entrar"** (a mesma ação do topo) |
 | 12 | Rodapé | Guias, Política de Privacidade, o contato de privacidade (`privacidade@duartecavalheiro.com`, DEC-159) e a frase de que o Toada não substitui profissionais | — |
@@ -112,8 +112,9 @@ minutos." em SI2 e SI4, e o pedido fica como estava.
 - **Sem domínio próprio, de vez (DEC-154, DEC-203):** o site fica em `blushingmoonlight.github.io/toada/`, onde o
   `robots.txt` do repositório não vale (os robôs só leem o da raiz do endereço). Valem a meta `robots` de cada página
   e o `sitemap.xml` entregue pelo Search Console (propriedade de prefixo de endereço). O `robots.txt`, com os robôs de
-  IA liberados e só o Bytespider barrado (DEC-155), fica só como registro: não há dia do domínio (DEC-203). Se o site
-  continua aberto aos buscadores, com o Toada só para os amigos do Jean, é a Q-270.
+  IA liberados e só o Bytespider barrado (DEC-155), fica só como registro: não há dia do domínio (DEC-203). O site
+  continua aberto aos buscadores, com o Toada só para os amigos do Jean (DEC-205): o "Pedir para entrar" já filtra
+  quem entra.
 - `sitemap.xml` com o `lastmod`
   de cada página publicada, e o JSON-LD da página inicial: `Organization`, `WebSite`, `SoftwareApplication` (sem
   preço nem nota inventada) e `FAQPage` (as mesmas perguntas visíveis da parte 10).
@@ -141,8 +142,11 @@ No `toada`, em `prototipo/site/` (com `noindex`), com as capturas em [telas.md](
    privacidade ajustados (DEC-152, DEC-159), na página `privacidade/`; a versão 2026-12-v2 trouxe a seção da Dani,
    uma IA de fora do Brasil (DEC-167, DEC-168); a 2026-12-v3, o prazo do provedor (até 30 dias), o "sem treino por
    padrão" e a autorização própria como a única base da transferência, sem prometer retenção zero (DEC-172); e a
-   2026-12-v4, de 09/12/2026, a Dani como uma IA da Anthropic, com o prazo e o que ela guarda mais (DEC-186).
+   2026-12-v4, de 09/12/2026, a Dani como uma IA da Anthropic, com o prazo e o que ela guarda mais (DEC-186); e a
+   2026-12-v5, também de 09/12/2026, "Quem cuida dos seus dados", com o controlador e o encarregado como "Admin" e o
+   contato de privacidade (DEC-204), e o que o responsável de 14 a 17 vê, com os exames (DEC-200, DEC-206).
 
 ## Questões abertas para o Jean
 
-Nenhuma. As do site viraram as DEC-154 e DEC-155, e as do pedido, a DEC-153 (06/12/2026).
+Nenhuma. As do site viraram as DEC-154 e DEC-155, e as do pedido, a DEC-153 (06/12/2026). A Q-270 (o site indexado)
+virou a DEC-205 (09/12/2026).

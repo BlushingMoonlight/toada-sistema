@@ -299,7 +299,7 @@ Nenhuma em aberto. Respondidas:
 2. ~~Entrar com Apple ou Google~~ → desenhado no passo 15, na entrega 5 (DEC-027).
 3. ~~Triagem no começo~~ → fica como está (DEC-027); vira a lista própria com dois itens a mais (DEC-061).
 4. ~~Idade~~ → 14 anos, com o modo adolescente (DEC-012). A aferição é a confirmação do responsável pelo código no
-   e-mail, sem outra conferência (DEC-202); o responsável vê só o vínculo e os avisos de segurança (DEC-200).
+   e-mail, sem outra conferência (DEC-202); o responsável vê o vínculo e os avisos de segurança (DEC-200) e os exames (DEC-206).
 5. ~~Calendário "aos poucos"~~ → fica como está (DEC-027), com o ciclo menstrual (DEC-021) e o tom (DEC-020); com a
    inferência confirmada, o histórico de peso e o teste de campo (DEC-060, DEC-062).
 6. ~~Peso no começo~~ → obrigatório, com "não sei agora" (DEC-027).
