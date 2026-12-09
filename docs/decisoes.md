@@ -75,6 +75,74 @@ pôr um e-mail dele). Ajuste o fluxo, as telas e a Política no mesmo par."
 - Substitui a DEC-207 por inteiro. Marca em parte a DEC-137 (o responsável confirmado não era trocado por outro
   convite), a DEC-138 e a DEC-200 (o "Trocar e-mail" só enquanto o convite espera).
 
+## DEC-293 — A chamada única da página inicial continua "Pedir para entrar"
+
+09/12/2026. Saiu no PR do Pulso (DEC-290), no `toada-sistema` e no `toada`. O pedido do orquestrador dizia "uma
+chamada só (entrar no app)".
+
+- **O que vale:** a ação principal da página inicial continua **"Pedir para entrar"** (DEC-151, DEC-150), no começo e
+  no fim, porque é por ela que alguém de fora entra no app: o pedido é a porta (DEC-150) e o app abre pelo e-mail de
+  aceite. "Entrar no app" continua discreto no topo, para quem já tem conta (site.md, parte 1). Trocar a chamada por
+  "Entrar no app" mudaria o fluxo do site e do acesso, e fica como pergunta ao Jean (Q-295), sem mudar nada até ele
+  responder.
+- **No fluxo:** [site.md](fluxo/site.md), seção "O Pulso".
+
+## DEC-292 — A página inicial sempre no escuro, com os tokens do Pulso
+
+09/12/2026. Saiu no PR do Pulso (DEC-290), no `toada`.
+
+- **O que vale:** a página inicial (`index.html`) fica sempre no tema escuro dos tokens (`data-tema="escuro"`),
+  porque as partículas do 3D somam luz e só aparecem bem sobre o fundo escuro. As outras páginas do site (o pedido, os
+  guias, a Política) e o app continuam seguindo o aparelho (DEC-044). O 3D também funciona no claro (as partículas
+  pintam por cima em vez de somar), para o dia em que isso mudar.
+- **Os tokens novos** (`assets/design/tokens.css`, a única fonte, DEC-039): o título e o número grandes do site
+  (`--titulo-site`, `--numero-site`, com `clamp`, nunca abaixo do `--titulo-1`), a altura de linha e o espaço entre
+  letras deles, e **o ritmo de cada fase** (`--pulso-repouso` a `--pulso-recuperacao`, a duração de uma batida, e
+  `--pulso-respiracao`, a do anel da versão leve). O 3D, o som e o anel leem o ritmo daí; nenhum outro arquivo escreve
+  um ritmo.
+- **O contraste:** o texto fica sobre um véu do fundo (84% do `--cor-fundo`), para o contraste não depender do que o
+  3D desenha atrás; os pares do `tokens.css` continuam os mesmos.
+
+## DEC-291 — O 3D do site: o Three.js copiado e enxuto, sem GSAP, e a versão leve como padrão
+
+09/12/2026. Saiu no PR do Pulso (DEC-290), no `toada`. A pesquisa está em [site-3d.md](pesquisa/site-3d.md).
+
+- **O motor:** o Three.js 0.187.0 (MIT), montado só com as peças que o site usa (535 KB, 133 KB comprimido, em vez de
+  2,1 MB), copiado em `assets/vendor/three/` com a licença e o passo a passo para trocar de versão. Sem CDN. **Sem
+  GSAP e sem Lenis:** a rolagem só precisa de um número, e a conta fica no próprio `assets/site/pulso.js`; a rolagem
+  do iPhone continua a nativa. Sem modelo glTF e sem pós-processamento: as partículas saem de uma semente e do tempo,
+  no shader.
+- **A versão leve é o padrão,** também sem JavaScript: o anel em SVG (respirando devagar, parado com "Reduzir
+  movimento") e todo o texto. O 3D só entra por cima quando o aparelho aguenta, e cai para o leve com "Reduzir
+  movimento", "Economia de dados", menos de 4 núcleos ou de 4 GB, sem WebGL, ou abaixo de 25 quadros por segundo; entre
+  45 e 25, ele desenha menos (menos partículas e menos resolução) e não volta a subir. A densidade de pixels do canvas
+  fica em 1,75 no máximo. O Three.js só é baixado quando o 3D vai entrar.
+- **As cores do 3D vêm dos tokens** (`getComputedStyle`), nunca escritas no código; os shaders ficam dentro do
+  `pulso.js`. A exceção mínima no `verificar_design.mjs` (regra 1): os scripts de `assets/site/` (e qualquer arquivo de
+  shader que um dia entrar ali) não podem ter cor escrita (`#hex`, `rgb()`, `hsl()`, `0x...`); os números dos shaders
+  (tamanho, brilho, distância) são conta e ficam livres; a cópia do Three.js (`assets/vendor/`) fica de fora, por não
+  ser código nosso. A cópia do verificador aqui (`scripts/verificar_design.mjs`) muda junto.
+- **Privacidade:** o Pulso não manda nada para fora, não guarda nada no aparelho e não pede nenhum dado; a inclinação
+  e o som só existem depois do toque da pessoa e ficam no aparelho. A Política não muda.
+
+## DEC-290 — O Pulso: a página inicial do site como uma batida, em 3D
+
+09/12/2026. Pedido do Jean, pelo orquestrador ("um site extremamente louco, conceitual, 3D, com muita interatividade,
+que fica marcado na mente das pessoas"), para estar no ar antes de os amigos receberem o app (sexta, 11/12/2026).
+Substitui o visual da página inicial da DEC-151 (o conteúdo, a ordem e a ação ficam).
+
+- **O conceito:** "Toada" é ritmo. A página inicial é uma batida que vai do repouso ao esforço e volta, como um
+  treino: 60 por minuto no começo, acelera com a rolagem até ~158 na parte da Dani, **pausa** em "O que o Toada não é"
+  e recupera até o repouso na chamada final. Um objeto só, o "o" do logotipo feito de partículas, muda de forma com a
+  parte (anel, onda, túnel, esfera). O toque marca o ritmo, o dedo abre uma onda, a inclinação do celular move a cena
+  e o som nasce desligado. O detalhe (as fases, as formas e os gestos, com os toques) está no
+  [site.md](fluxo/site.md), seção "O Pulso"; a pesquisa, em [site-3d.md](pesquisa/site-3d.md).
+- **O que não muda:** as 12 partes, a ordem, o texto (o mesmo da DEC-205), o FAQ e o JSON-LD, o `index, follow`
+  (DEC-205), a ação principal (DEC-293) e os toques. Nenhuma promessa de resultado e nenhum corpo: o número na tela é
+  o ritmo da página, e o rodapé diz que ele não mede nada da pessoa (regulacao.md).
+- **No `toada`:** `index.html`, `assets/design/pulso.css`, `assets/site/pulso.js`, `assets/vendor/three/` e os tokens
+  (DEC-292), com o `verificar_design.mjs` (DEC-291). As capturas e o vídeo estão em [telas.md](design/telas.md).
+
 ## DEC-207 — O "Trocar e-mail" do responsável pelo padrão de mercado (a confirmar pelo Jean)
 
 09/12/2026. Saiu no PR das respostas do Jean de 09/12 (a segunda rodada), no `toada-sistema`. Responde a Q-272.

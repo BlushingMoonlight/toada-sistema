@@ -1,11 +1,15 @@
 # Índice das decisões que valem
 
-Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 187
+Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 191
 decisões valem; 22 substituídas por inteiro ficam de fora. Para ler uma, busque `## DEC-NNN` no decisoes.md e leia só
 o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 
 - **DEC-209** O laudo de 14 a 17 vai à IA para ser lido, como o de adulto
 - **DEC-208** O adolescente troca o e-mail do responsável a qualquer hora
+- **DEC-293** A chamada única da página inicial continua "Pedir para entrar"
+- **DEC-292** A página inicial sempre no escuro, com os tokens do Pulso
+- **DEC-291** O 3D do site: o Three.js copiado e enxuto, sem GSAP, e a versão leve como padrão
+- **DEC-290** O Pulso: a página inicial do site como uma batida, em 3D
 - **DEC-206** O responsável de 14 a 17 vê os exames
 - **DEC-205** O site do Toada continua indexado
 - **DEC-204** O controlador e o encarregado aparecem na Política como "Admin"
@@ -58,7 +62,7 @@ o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 - **DEC-154** Sem domínio próprio por enquanto (em parte: DEC-203)
 - **DEC-153** O pedido de acesso: confirmação, recusa, prazos e idade
 - **DEC-152** O protótipo do site aprovado
-- **DEC-151** O site de apresentação do Toada, com "Pedir para entrar"
+- **DEC-151** O site de apresentação do Toada, com "Pedir para entrar" (em parte: DEC-290)
 - **DEC-150** O Toada é gratuito e só por convite: sem assinatura, Asaas, preço nem plano pago
 - **DEC-149** O teto do dia na senha nova do administrador
 - **DEC-148** O primeiro acesso do administrador pelo link
