@@ -1,0 +1,138 @@
+# Ligar a Dani e a foto: o que o Jean faz, em ordem
+
+Para o Jean (e para o orquestrador, que passa um passo de cada vez). É a lista única do que falta para a conversa com a
+Dani (DEC-188) e a foto da refeição (DEC-190) funcionarem para as pessoas de verdade. Cada passo diz quem faz, onde e
+como saber que deu certo. A lista oficial das tarefas do Jean continua sendo a
+[saas-standards#2](https://github.com/BlushingMoonlight/saas-standards/issues/2); este documento é o detalhe dela.
+
+Estado em 09/12/2026: o servidor da conversa e o da foto já estão no repositório (`sql/031` e `sql/032`, os workflows
+20, 31 e 79), desligados. A credencial "Anthropic (Toada)" já existe no n8n. Nada vai à
+Anthropic até os passos abaixo.
+
+```mermaid
+flowchart TD
+  A[1. O id da credencial no repositório] --> B[2. Ler os textos e as instruções da Dani]
+  B --> C[3. Ensaio da Dani]
+  C --> D[4. Publicar as instruções de adulto]
+  D --> E[5. Dar de novo os consentimentos nas contas de teste]
+  E --> F[A Dani abre para adultos, com a tela do PR 20]
+  A --> G[6. As 50 fotos de pratos]
+  G --> H[7. Ensaio da foto]
+  H --> I[8. Publicar as instruções da foto e ligar a foto]
+  F --> J[9. De 14 a 17: a segurança infantil da Anthropic]
+  I --> J
+```
+
+## 1. O id da credencial no repositório
+
+- **Quem:** o orquestrador (e o Jean, se o conector não ler).
+- **O quê:** o id da credencial "Anthropic (Toada)" entra no `scripts/credenciais.json`, no lugar de `pendente`, num
+  PR. O id não é segredo; a chave continua só no n8n.
+- **Se o conector "n8n Toada" não ler:** o Jean abre a credencial no n8n do Toada (Credentials › "Anthropic (Toada)");
+  o id é o último pedaço do endereço da página, depois de `/credentials/`. Ele manda só esse id ao orquestrador, nunca a
+  chave.
+- **O que o PR liga:** o workflow 20 (a conversa) e o 79 (o ensaio). O 31 (a foto) continua desligado (DEC-192).
+- **Depois do Merge:** o ensaio pode chamar a Anthropic. A Dani continua fechada para as pessoas (as instruções estão
+  em rascunho, `em_preparo`) e a foto também (a `foto_credencial` segue falsa).
+- **Antes, no Console da Anthropic:** confira que a chave "Toada n8n" tem crédito. Sem crédito, o ensaio mostra a
+  falha e nada quebra.
+
+## 2. Ler os textos fixos e as instruções da Dani (J8)
+
+- **Quem:** o Jean, no administrador do Toada, em Textos fixos (1 toque).
+- **O quê:**
+  - as instruções da Dani e as do resumo, de adulto e de 14 a 17 (tipo `instrucoes`), e as da foto: estão em rascunho
+    e **só valem depois de publicadas**;
+  - os textos fixos da Dani ("a Dani volta logo", "não consegui", "não posso ajudar com isso aqui" e "onde dói"): já
+    valem em rascunho, porque são a segurança de uso quando a IA não responde; publicar só registra a aprovação.
+- **Fora do administrador:** os textos das telas da conversa (o limite do dia e a conversa desligada pelo responsável,
+  DEC-192) ficam no app. O Jean os aprova na [voz.md](../design/voz.md), seção 6.5, respondendo ao orquestrador.
+- **Como:** ler cada um, corrigir no próprio rascunho se quiser. **Ainda não publicar as instruções**: o ensaio (passo 3)
+  roda sobre o rascunho. Os textos fixos podem ser publicados já (5 toques: Textos fixos, o texto, "Nova versão",
+  digitar o nome e "Publicar").
+
+## 3. Ensaio da Dani (J10)
+
+- **Quem:** o Jean, no GitHub, pelo iPad.
+- **Onde:** no `toada-sistema`, aba Actions › "Publicar no banco e no n8n" › "Run workflow", na `main`, com a caixa
+  "Ensaio da Dani" marcada (só roda da `main`).
+- **O que faz:** os 7 cenários inventados de `cenarios/dani.json` (a Ana, o Lucas, a Bia, a Carla e o Rui) vão aos dois
+  modelos (o Sonnet 5.5 e o Haiku 5.5), em duas mensagens cada, sobre as instruções em rascunho. Gasta crédito da API
+  (30 chamadas por rodada). Nenhum dado de pessoa vai: o portão do ensaio só deixa passar um cenário gravado.
+- **Como saber:** o resumo aparece no fim da rodada da Action: por cenário e por modelo, a resposta, se passou na
+  conferência, o custo e se o cache funcionou (o passo 2 lendo mais cache que o passo 1).
+- **O que decidir:** se as respostas estão boas e se o modelo da conversa fica o Sonnet 5.5. A primeira rodada também
+  confere a Q-253 (qual `anthropic-version` chega à API). Se algo precisar mudar, o Jean diz o quê, e um PR ajusta as
+  instruções ou os números (`toada.ia_config`, Q-257); depois, roda o ensaio de novo.
+
+## 4. Publicar as instruções de adulto
+
+- **Quem:** o Jean, em Textos fixos.
+- **O quê:** publicar as instruções da Dani e do resumo de **adulto**. As de 14 a 17 podem ser publicadas também, mas a
+  Dani continua fechada nessa faixa até o passo 9.
+- **Depois:** a Dani sai de `em_preparo` para adultos. A conversa só aparece para as pessoas com a tela do PR 20, que
+  espera a Q-016 e a Q-064 ([plano.md](plano.md), grupo 4).
+
+## 5. Dar de novo os consentimentos nas contas de teste (Q-251)
+
+- **Quem:** o Jean, no app, em cada conta de teste dele.
+- **Por quê:** os consentimentos da IA fora do Brasil dados com o texto da versão 1 (o do provedor de antes) não valem
+  mais; a porta da IA fecha com `ia_fora_do_brasil_texto_antigo`.
+- **Como:** Você › Privacidade e dados: retirar e autorizar de novo a IA fora do Brasil (e, se pedir, a saúde). Ou
+  excluir a conta de teste e criar outra.
+
+## 6. As 50 fotos de pratos (Q-268)
+
+- **Quem:** o Jean tira as fotos; um PR as põe em `cenarios/fotos/`.
+- **Antes:** só quando o repositório `toada-sistema` voltar a ser privado (hoje ele está público por um tempo).
+- **Como tirar:** 50 pratos variados do dia a dia (arroz, feijão, carne, salada, lanche, fruta, café da manhã),
+  **pesando cada alimento na balança** antes, em gramas. Só o prato: sem pessoas, mãos, rostos, documentos nem nada que
+  mostre a casa.
+- **Como entregar:** cada foto com a lista do que tem e os gramas de cada item (por exemplo: "arroz branco 120 g, feijão
+  carioca 140 g, frango grelhado 100 g").
+
+## 7. Ensaio da foto
+
+- **Quem:** o Jean, no GitHub.
+- **Onde:** a mesma Action do passo 3, com a caixa "Ensaio da foto" marcada (só roda da `main`).
+- **O que faz:** cada foto vai aos dois modelos, 10 fotos por pedido (Q-267). O resumo mostra, por modelo, os itens
+  certos, o erro das calorias e o custo.
+- **A regra:** fica o modelo mais barato que não for pior em itens certos e em erro das calorias por mais de 5 pontos
+  percentuais ([tecnico.md](../pesquisa/tecnico.md)). O ensaio também diz se o teto de 4000 tokens e o esforço `medium`
+  bastam (Q-265).
+
+## 8. Publicar as instruções da foto e ligar a foto
+
+- **Quem:** o Jean publica; o orquestrador abre o PR.
+- **O quê:**
+  1. o Jean publica as instruções da foto de adulto, em Textos fixos;
+  2. um PR com um SQL novo liga a `foto_credencial` e liga o workflow 31 (DEC-192);
+  3. a chave `foto_prato` (Sistema › Chaves) já vem ligada e é o botão de emergência: desligada, C2 volta à busca.
+- **Depois:** em C2, a pessoa adulta com o consentimento das fotos vê "Autorizo e tirar a foto".
+
+## 9. De 14 a 17: a segurança infantil da Anthropic (Q-249, Q-250)
+
+- **Quem:** o Jean (tarefa jurídica); depois, um PR.
+- **O quê:**
+  1. ler o artigo da Anthropic "Guidelines for organizations serving minors" e confirmar a leitura da Q-249;
+  2. achar o system prompt de segurança infantil que a Anthropic fornece, ou pedi-lo pelo suporte (Q-250);
+  3. mandar o texto ao orquestrador. Um PR o põe na parte 1 das instruções de 14 a 17 e, no mesmo SQL, liga a chave
+     `ia_14_a_17`. Ela não liga pela tela Chaves.
+- **Até lá:** de 14 a 17, a Dani e a foto ficam fechadas (`aguardando_seguranca_infantil`), mesmo com as duas
+  autorizações. O resto do app funciona.
+
+## 10. As questões que o Jean responde
+
+Todas têm uma sugestão em [questoes-abertas.md](../questoes-abertas.md); "manter a sugestão" basta como resposta.
+
+- **Antes do passo 4:** Q-253 (o ensaio responde), Q-257 (os números da conversa só por SQL) e Q-259 (o ensaio no 79).
+- **Antes do PR 20:** Q-249 e Q-250 (passo 9), Q-251 (passo 5), Q-252 (a memória depois), Q-254 e Q-255 (o que
+  acontece com a conversa ao retirar e apagar), Q-256 (o erro 400), Q-258 (o resumo no Custo de IA) e Q-260 (as
+  recusas contadas) e Q-269 (o teto de 200 mensagens por pessoa por dia).
+- **Antes do passo 8:** Q-261 (as 50 fotos por dia), Q-262 (a foto da tabela nutricional depois), Q-263 (a pergunta
+  do óleo depois), Q-264 (a linha de C2 de 14 a 17), Q-265 (o esforço e o teto da foto), Q-266 (a confiança ao mudar
+  um item), Q-267 (10 fotos por pedido no ensaio) e Q-268 (as fotos no repositório).
+
+## Questões abertas para o Jean
+
+Nenhuma nova: as deste roteiro são as da seção 10.

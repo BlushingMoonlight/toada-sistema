@@ -283,6 +283,8 @@ O detalhe; a lista é a saas-standards#2.
      em `scripts/credenciais.json` (DEC-163).
   4. Confere os preços de partida na tela Custo de IA (o `sql/030`) com a página de preços da Anthropic e muda ali se
      algum estiver diferente (nível 2).
+  A credencial foi criada em 09/12/2026. O que falta para ligar a Dani e a foto, em ordem e passo a passo, está em
+  [ligar-dani-e-foto.md](ligar-dani-e-foto.md).
 - **E-mail de envio (DEC-111):** o Resend, com o domínio **duartecavalheiro.com**, que o Jean já tem verificado, até o
   Toada ter domínio próprio (DEC-103). O Jean criou a chave sozinho no Resend ("Toada n8n (envio)", só envio) e a
   gravou direto no n8n como a credencial "Resend (Toada)" em 05/12/2026, antes do PR 4 da entrega 1 (o workflow 10); ela

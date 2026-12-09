@@ -166,6 +166,18 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 - **Vai para:** qualquer tela que a Dani citar ("abre o treino de hoje"), voltando para a conversa.
 - **Registrar pela conversa:** a pessoa pode escrever "comi um pão com ovo" ou "corri 5 km em 30 min" e a Dani
   registra (com "Desfazer").
+- **Quando a Dani não responde (DEC-188, DEC-192):** a ação principal continua sendo escrever, e o resto do app segue.
+  - **Fora do ar** (sem crédito, a Anthropic fora, o limite dela, a chave recusada ou o tempo esgotado): a resposta da
+    Dani na conversa é o texto fixo de que ela volta logo; a mensagem da pessoa fica na conversa; nada a tocar.
+  - **A conversa de hoje no limite** (`limite_do_dia`, o teto de mensagens do dia): a conversa diz que ela volta
+    amanhã; nada a tocar.
+  - **De 14 a 17, a conversa desligada pelo responsável** (`conversa_desligada`, R3): a conversa diz que foi o
+    responsável (DEC-144) e que um responsável liga de novo (DEC-145); nada a tocar (o adolescente não religa).
+  - Nos dois últimos, o aviso aparece ao abrir a conversa (a porta vem com o histórico), antes de a pessoa escrever. O
+    que ela escrever ainda passa pela segurança (o workflow 21): com sinal de risco, chega o texto fixo de segurança da
+    faixa; sem sinal, nada vai à IA e a mensagem não fica guardada na conversa.
+  - **A mensagem não saiu** (sem resposta do servidor, pela rede, ou um erro dele): a mensagem fica no aparelho, com
+    "Tentar de novo".
 
 ### Por que este número (PQ) — tela de passo, +1 toque a partir do número (DEC-063)
 

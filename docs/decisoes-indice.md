@@ -1,11 +1,12 @@
 # Índice das decisões que valem
 
-Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 170
+Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 171
 decisões valem; 21 substituídas por inteiro ficam de fora. Para ler uma, busque `## DEC-NNN` no decisoes.md e leia só
 o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 
+- **DEC-192** A conversa quando a Dani não responde, os tetos do dia e a ordem para ligar a Dani e a foto
 - **DEC-191** O /metas sem as chaves das calorias e o "Mudar refeição" com a trava da pessoa
-- **DEC-190** A foto da refeição pela visão do Claude: o workflow 31 (responde a Q-230)
+- **DEC-190** A foto da refeição pela visão do Claude: o workflow 31 (responde a Q-230) (em parte: DEC-192)
 - **DEC-189** O erro do banco que o workflow responde à pessoa vai ao administrador
 - **DEC-188** A conversa e as propostas da Dani com o Claude: o servidor (workflows 20, 22 e 79)
 - **DEC-187** Os passos da proposta, os textos fixos da Dani, a calibração pelo 78 e a conversa até a exclusão
@@ -25,7 +26,7 @@ o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 - **DEC-173** A Dani abre de 14 a 17 com as duas autorizações: risco aceito pelo Jean (em parte: DEC-186)
 - **DEC-172** A OpenAI como ela é: sem pedido de retenção zero nem de aditivo; o art. 33, VIII, como base única, com trava (em parte: DEC-186)
 - **DEC-171** O último toque da confirmação do pedido fica óbvio
-- **DEC-170** Sem limite diário de mensagens e de fotos no grupo convidado
+- **DEC-170** Sem limite diário de mensagens e de fotos no grupo convidado (em parte: DEC-192)
 - **DEC-168** O responsável autoriza sabendo que a Dani é uma IA da OpenAI (em parte: DEC-186)
 - **DEC-167** A transferência à OpenAI pelo consentimento do art. 33, VIII, numa tela própria (em parte: DEC-172, DEC-186)
 - **DEC-164** Enquanto o Hoje não existe, o Início é "Sua conta foi criada"
