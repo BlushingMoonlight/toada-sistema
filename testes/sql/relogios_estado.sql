@@ -27,6 +27,10 @@ BEGIN
   ASSERT toada.relogio_estado(bia) #>> '{relogios,0,impedimento}' = 'aguardando_responsavel', 'de 14 a 17, esperando o responsável';
   ASSERT toada.relogio_estado(leo) #>> '{relogios,0,impedimento}' = 'sem_consentimento', 'sem a permissão de saúde';
   ASSERT (toada.relogio_estado(gen_random_uuid()) ->> 'motivo') = 'sem_conta', 'sem conta';
+  UPDATE toada.pessoas SET estado = 'pausada' WHERE id = leo;
+  ASSERT toada.relogio_estado(leo) #>> '{relogios,0,impedimento}' = 'conta_pausada', 'a conta pausada';
+  ASSERT (toada.relogio_polar_conectar(leo, 'relogio-polar-1') ->> 'motivo') = 'sem_conta', 'pausada não conecta';
+  UPDATE toada.pessoas SET estado = 'ativa' WHERE id = leo;
   ASSERT toada.relogio_estado(ana) ? 'ok' AND NOT (toada.relogio_estado(ana)::text ~* 'token'), 'nunca o token';
 
   -- E a conexão recusa o mesmo que o estado mostra.
