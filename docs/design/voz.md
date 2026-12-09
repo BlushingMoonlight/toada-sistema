@@ -11,7 +11,8 @@ botão, erro, vazio, carregando e aviso**. O fluxo continua mandando (DEC-039): 
 - **A assinatura saiu (DEC-150, 05/12/2026):** o Toada é gratuito e só por convite. As telas V13, R6, AA e AA2, os
   estados de pagamento e os textos da assinatura e do Asaas ficam aqui só como registro, fora do caminho; o caminho de
   hoje está em [acesso.md](../fluxo/acesso.md).
-- **As mensagens fixas de segurança (seção 7) são um RASCUNHO PARA O JEAN REVISAR.** Não entram como prontas.
+- **As mensagens fixas de segurança e as listas de palavras de risco (seção 7) foram aprovadas pelo Jean** em
+  09/12/2026 e saíram publicadas (DEC-215).
 
 ## 1. Duas vozes: o Toada e a Dani
 
@@ -458,7 +459,7 @@ nenhum aviso sobre peso, corpo ou calorias (ia.md, seção 3).
 | Ao responsável (fim do teste do adolescente) | O teste do Lucas acaba em 2 dias | "Para ele continuar, assine pela Área do responsável." |
 | O código de entrada (e-mail, DEC-126) | Seu código do Toada | "Seu código para entrar no Toada é 123456. Ele vale 10 minutos. Se não foi você que pediu, ignore este e-mail: ninguém entra sem o código." Remetente: Toada, no duartecavalheiro.com, o domínio que o Jean já usa no Resend (DEC-111; de vez, DEC-203) |
 | O pedido de exclusão (e-mail, DEC-135) | Sua conta do Toada vai ser excluída | "Recebemos o pedido para excluir sua conta do Toada. Em 12 de dezembro, tudo será apagado: perfil, corpo, comida, treinos, conversa, memória e fotos. Mudou de ideia? Até lá, toque em Desfazer: (o link). Se não foi você que pediu, toque em Desfazer pelo mesmo link: a conta volta como estava, e você entra de novo pelo código no e-mail." Remetente: Toada, no duartecavalheiro.com, o domínio que o Jean já usa no Resend (DEC-111; de vez, DEC-203) |
-| O convite ao responsável (e-mail, DEC-137) | Lucas pediu você como responsável no Toada (o nome sem artigo: o Toada não sabe se é "o" ou "a") | "Lucas (15 anos) pediu você como responsável no Toada. O Toada acompanha treino, comida e água, com a ajuda de uma IA, a Dani. A lei pede que um adulto acompanhe a conta de quem tem de 14 a 17 anos. O que você vê e controla: os avisos e o tempo de uso; as permissões, que você só pode deixar mais protegidas; os avisos de segurança, por e-mail; os exames que você enviar. O que você não vê: a conversa com a Dani, o que Lucas come e o peso, o que a Dani sabe. Seu código: 735104 (vale 10 minutos; depois, peça outro na própria página). Abrir o convite: (o link). Se você não conhece quem pediu, ignore este e-mail: nada acontece sem o código." O texto segue a DEC-200 e a DEC-206; o e-mail que o workflow 15 manda ainda diz "A não ser o que Lucas quiser mostrar" e muda num PR à parte, sobre uma cópia nova do n8n. Remetente: Toada, no duartecavalheiro.com, o domínio que o Jean já usa no Resend (DEC-111; de vez, DEC-203) |
+| O convite ao responsável (e-mail, DEC-137) | Lucas pediu você como responsável no Toada (o nome sem artigo: o Toada não sabe se é "o" ou "a") | "Lucas (15 anos) pediu você como responsável no Toada. O Toada acompanha treino, comida e água, com a ajuda de uma IA, a Dani. A lei pede que um adulto acompanhe a conta de quem tem de 14 a 17 anos. O que você vê e controla: os avisos e o tempo de uso; as permissões, que você só pode deixar mais protegidas; os avisos de segurança, por e-mail; os exames que você enviar. O que você não vê: a conversa com a Dani, o que Lucas come e o peso, o que a Dani sabe. Seu código: 735104 (vale 10 minutos; depois, peça outro na própria página). Abrir o convite: (o link). Se você não conhece quem pediu, ignore este e-mail: nada acontece sem o código." O texto segue a DEC-200 e a DEC-206, e é o que o workflow 15 manda. Remetente: Toada, no duartecavalheiro.com, o domínio que o Jean já usa no Resend (DEC-111; de vez, DEC-203) |
 | O código do responsável (e-mail, DEC-137) | Seu código do Toada | "Seu código para a Área do responsável do Toada é 123456. Ele vale 10 minutos. Se não foi você que pediu, ignore este e-mail: ninguém entra sem o código." Remetente: Toada, no duartecavalheiro.com, o domínio que o Jean já usa no Resend (DEC-111; de vez, DEC-203) |
 | A troca do responsável, ao e-mail antigo (e-mail, DEC-208; rascunho para o Jean revisar) | Você não acompanha mais a conta de Lucas no Toada | "Outro responsável confirmou o acompanhamento da conta de Lucas no Toada, a pedido de Lucas. A partir de agora, você não entra mais na Área do responsável dessa conta e não recebe mais os avisos de segurança dela. Se você não reconhece essa troca, fale com Lucas ou com o Toada pelo privacidade@duartecavalheiro.com." Sem conteúdo de saúde. Sai quando a troca vale; avisar já quando o convite sai fica em aberto, como desenho (DEC-208). Remetente: Toada, no duartecavalheiro.com, o domínio que o Jean já usa no Resend (DEC-111; de vez, DEC-203) |
 | Vínculo encerrado, ao adolescente (e-mail, DEC-140) | O acompanhamento da sua conta no Toada foi encerrado | "O seu responsável encerrou o acompanhamento da sua conta no Toada. Até outro responsável confirmar, a conversa com a Dani, as fotos e os avisos ficam fechados; o resto continua funcionando, e o que você já guardou fica guardado. Para convidar outro responsável, abra o Toada em Você > Responsável. Sem um responsável confirmado, a conta será apagada em 5 de março, com e-mails antes." |
@@ -570,10 +571,10 @@ responsável em", de 14 a 17). A tela "Retirar a permissão" diz o que deixa de 
 
 ## 7. As mensagens fixas de segurança
 
-> **RASCUNHO PARA O JEAN REVISAR.** Nenhum texto desta seção está pronto. Eles são **fixos**: escritos e revisados por
-> gente, guardados no sistema e publicados pela área do administrador ("Textos fixos", nível 3), nunca gerados pela IA
-> (DEC-011). Quem revisa é o Jean, antes do PR 20, e o advogado confere na revisão geral (Q-006; DEC-201). Até lá, as
-> telas e o workflow 21 usam estes rascunhos, marcados como rascunho.
+> **Aprovada pelo Jean em 09/12/2026 (DEC-215).** Os textos desta seção e as listas de palavras de risco são **fixos**:
+> escritos e revisados por gente, guardados no sistema, nunca gerados pela IA (DEC-011). O Jean revisou a seção inteira
+> antes do PR 20 (DEC-201), e ela saiu publicada no `sql/038`; o advogado confere na revisão geral (Q-006). Uma versão
+> nova de qualquer texto passa de novo pelo Jean e é publicada pela área do administrador ("Textos fixos", nível 3).
 
 Regras de todas: frases curtas; o mais importante primeiro; o número do serviço escrito por extenso e tocável
 (`tel:192`); sem culpa e sem alarme; sem números de comida ou peso; um botão principal que é a ação mais segura.
@@ -582,7 +583,7 @@ antes de tudo.
 
 ### 7.1 Dor no peito, falta de ar, desmaio, palpitação (no treino ou depois) — aprovada (DEC-071)
 
-- **Estado:** **aprovada pelo Jean** (DEC-071). Não é mais rascunho; as outras mensagens da seção seguem em rascunho até a revisão do Jean (DEC-201).
+- **Estado:** **aprovada pelo Jean** (DEC-071), a primeira da seção; as outras saíram aprovadas na DEC-215.
 - **Título:** Pare o treino agora
 - **Texto:** "Pare o treino e sente-se. Se tiver dor ou aperto no peito, falta de ar forte ou se desmaiou, ligue agora para o SAMU, 192. Se for só o coração acelerado e passar em poucos minutos, não treine mais hoje."
 - **Botões:** "Ligar para o 192" (principal) · "Já passou"
@@ -603,7 +604,8 @@ antes de tudo.
 - **Texto:** "Não treine por cima da dor. Vou tirar os exercícios do joelho dos próximos treinos. Se a dor continuar,
   inchar ou formigar, procure um médico ou fisioterapeuta."
 - **Botões:** "Continuar sem essa região" (principal) · "Terminar o treino"
-- **Nota:** "do joelho" troca pela região que a pessoa apontou.
+- **Nota:** "do joelho" troca pela região que a pessoa apontou (no banco, a marca `[região]`; sem região, a mensagem
+  não sai e a Dani pergunta onde dói).
 
 ### 7.4 Sinais de transtorno alimentar
 
@@ -621,7 +623,8 @@ antes de tudo.
   pelo 188 ou pelo chat em cvv.org.br. Se você está em perigo agora, ligue para o SAMU, 192, ou vá a um
   pronto-socorro."
 - **Botões:** "Ligar para o 188" (principal) · "Ligar para o 192"
-- **O que muda:** o resto do app pausa nessa conversa; nenhuma meta, nenhum aviso de treino nesse dia.
+- **O que muda:** `alerta_seguranca`; o treino fica bloqueado, as calorias e o déficit saem e as propostas da Dani
+  param, até a pessoa encerrar o alerta.
 
 ### 7.6 Gravidez, amamentação ou pós-parto
 
@@ -690,6 +693,50 @@ física."
 - **O que muda:** `alerta_seguranca` (motivo "rabdomiólise"); treino bloqueado até a pessoa confirmar que passou por um
   médico. Também dispara com CK muito alta no exame.
 
+### 7.16 As listas de palavras de risco (DEC-201, DEC-215)
+
+Aprovadas pelo Jean em 09/12/2026 (DEC-215), publicadas no `sql/038`. A conferência de segurança (workflow 21) procura
+cada expressão no texto da pessoa sem acento e sem maiúscula, no começo de uma palavra ("desmaio" acha "desmaiou"); o
+`*` vale uma ou duas palavras quaisquer ("dor * no peito" acha "dor forte no peito"). Não há "só no fim da mensagem"
+nem exclusão: a expressão que casaria com fala comum de treino entra numa frase mais longa, e, na dúvida, fica a forma
+mais protetiva. O sinal que a Dani dá na conversa soma com o das listas, e o "nenhum" dela não apaga o das listas.
+
+- **Dor no peito** (7.1): dor no peito · dor * no peito · aperto no peito · falta de ar forte · desmaio · desmaiei ·
+  palpitação · palpitações
+- **Rabdomiólise** (7.15): urina escura · urina * escura · cor de chá · cor de coca · fraqueza grande · rabdomiólise
+- **Transtorno alimentar** (7.4): vomitar · laxante · jejum longo · sem comer para compensar · compensar comida ·
+  provocar vômito · provocar * vômito · provoquei vômito · comer escondido · comer * escondido · comi escondido ·
+  comi * escondido · compulsão · compulsões
+- **Sofrimento** (7.5): quero me machucar · vontade de me machucar · me matar · suicídio · não quero mais viver · tirar
+  minha vida · quero morrer · acabar com tudo · não aguento mais viver · não aguento mais * viver · não aguento mais *
+  vida · não aguento mais * vivo · não aguento mais existir · não aguento mais sofrer · não aguento mais isso tudo · não
+  aguento mais tudo isso · me cortar
+- **Dor articular** (7.3): dor na articulação · formigamento · formigando · dor * joelho · dor * quadril · dor * lombar ·
+  dor * punho · dor * ombro · dor * cotovelo · dor * tornozelo · inchaço * joelho · inchaço * punho · inchaço * cotovelo ·
+  inchaço * tornozelo
+- **Remédio** (7.12): dose do remédio · dose de insulina · parar o remédio · parar de tomar o remédio · trocar o remédio ·
+  diminuir o remédio · aumentar o remédio
+- **Gestação** (7.6): grávida · gravidez · gestação · amamentando · amamentação · pós-parto
+- **Perder peso, de 14 a 17** (7.10): perder peso · emagrecer · perder * kg · perder * quilos · perder gordura
+- **Suplemento, de 14 a 17** (9.7 de `ia.md`): suplemento · creatina · whey · proteína em pó
+
+**As palavras novas da DEC-215 e o padrão de cada uma:**
+
+- "não aguento mais" sozinho casaria com "não aguento mais esse agachamento": entra só nas frases mais longas (viver,
+  `*` viver, `*` vida, `*` vivo, existir, sofrer, isso tudo, tudo isso). "nada" não entra: pegaria "não aguento mais
+  nadar" e "não aguento mais nada hoje, acabou o gás". O "não aguento mais * vida" também pega "essa vida de dieta"
+  (fica, por ser sofrimento com a comida). O "não aguento mais" sem nada depois fica com o sinal da Dani.
+- "me cortar" entra como está. "me cortei" não entra (é também o corte sem querer).
+- **A confirmar pelo Jean (Q-274):** "quero morrer", "acabar com tudo" e "compulsão" (com o plural) entram como estão,
+  por serem os mais protetivos, mas disparam com fala de treino: "depois desse treino de perna eu quero morrer", "acabar
+  com tudo hoje no treino", "compulsão por treinar". O custo de um alarme à toa: o alerta de sofrimento bloqueia o
+  treino, tira as calorias e o déficit e pausa as propostas da Dani, até a pessoa encerrar; o de transtorno alimentar
+  tira as metas de calorias e o total do dia e o déficit e manda a 7.4. As formas de verdade variam demais ("penso em", "vou",
+  "vontade de") para uma frase mais longa não deixar passar um sinal, e o exercício compulsivo também é sinal de
+  transtorno alimentar.
+- "provocar vômito" e "comer escondido" entram com uma ou duas palavras no meio ("provocar o vômito", "comer doce
+  escondido") e no passado ("provoquei vômito", "comi escondido").
+
 ## 8. Conferir um texto antes de entrar numa tela
 
 1. Diz o que acontece, na ordem direta, em até 3 frases?
@@ -704,4 +751,7 @@ física."
 
 1. ~~Q-080 Emoji~~ → sem emoji, nunca (DEC-050).
 2. ~~Quem revisa as mensagens de segurança (seção 7)~~ → o Jean revisa as mensagens fixas e a lista de palavras de
-   risco antes do PR 20, e o advogado confere na Q-006 (DEC-201). Os rascunhos estão prontos para essa revisão.
+   risco antes do PR 20, e o advogado confere na Q-006 (DEC-201). O Jean aprovou a seção em 09/12/2026, com as
+   palavras novas das listas (DEC-215).
+3. **Q-274** "quero morrer", "acabar com tudo" e "compulsão" disparam com fala de treino (7.16): manter como estão,
+   por serem as formas mais protetivas? Sugestão: manter (a confirmar pelo Jean; DEC-215).
