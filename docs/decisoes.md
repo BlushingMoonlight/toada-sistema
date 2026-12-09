@@ -5,6 +5,41 @@ marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
 Próximo número livre: **DEC-208**.
 
+## DEC-212 — Os avisos no aparelho na entrega 1: a água, o "Avisos ligados" e a chave VAPID no banco
+
+09/12/2026. Saiu nos PRs 25 e 26 da entrega 1 (o grupo 5 do `docs/fase3/plano.md`): o `sql/039` com os workflows 50
+a 52 no `toada-sistema` e Você › Avisos (V8) com o service worker no `toada`. Merge: primeiro o `toada-sistema`, depois
+o `toada`. **A chave VAPID no banco, a confirmar pelo Jean no PR** (o pedido era a credencial do n8n).
+
+- **A chave VAPID é sorteada no banco**, na aplicação do `sql/039` (`toada.vapid`, 32 bytes do `pgcrypto`), e nunca sai
+  dele a não ser para o workflow 51 assinar; a pública é calculada pelo 51 na primeira rodada do 50 (até 15 minutos
+  depois do Merge) e é a que o app usa. Por quê: o Code node, que assina e cifra pelo `crypto` do Node (DEC-108), não lê
+  credencial do n8n, e as variáveis do n8n não estão no plano; é o mesmo caminho da RXSync. O Jean não grava nada.
+  Muda a linha "Chaves só nas credenciais do n8n" do `arquitetura.md` só para a VAPID. Trocar a chave é um SQL novo
+  que apaga a linha da `toada.vapid`: os aparelhos se inscrevem de novo ao abrir V8.
+- **O Web Push cifrado:** o 51 manda o título e o texto cifrados (RFC 8291, aes128gcm) e assinados (VAPID, ES256), só
+  aos serviços de push conhecidos (Apple, Google, Mozilla, Microsoft); 404 ou 410 apaga a inscrição. Nem o texto nem
+  as chaves ficam nas execuções nem no banco (o `avisos_enviados` guarda o tipo, o dia e o título).
+- **Ligar é por aparelho, em V8:** "Ligar os avisos" pede a permissão do aparelho no mesmo toque, inscreve o aparelho,
+  dá o consentimento `avisos` (versão `avisos-v1`) e manda na hora o "Avisos ligados" (voz.md, 6.9), que testa o
+  caminho inteiro e não conta no limite. "Desligar neste aparelho" apaga a inscrição; o consentimento se retira em
+  Privacidade e dados. No iPhone e no iPad, V8 explica a Tela de Início (iOS e iPadOS 16.4 ou mais novo) e, com a
+  permissão negada, o caminho Ajustes › Notificações › Toada. Até 10 aparelhos por pessoa; sair da conta desfaz a
+  inscrição deste aparelho.
+- **Na entrega 1, o único gatilho é a água baixa** (a 9.06 veio da entrega 3): das 14h às 15h59, com menos de 35% da
+  meta do dia, uma vez por dia, com o texto fixo do voz.md (o novo "Ainda não tem água registrada hoje" para quem não
+  registrou nada), sem IA. O lembrete de treino espera o horário do treino (V5, entrega 2); o bom dia, o resumo, a
+  pergunta do dia e o "quem some" entram com as entregas deles.
+- **As regras de ia.md, seção 3, no banco:** silêncio das 21h às 8h para todos (DEC-062); até 2 por dia (a pessoa
+  escolhe 1 ou 2); de 14 a 17, no máximo 1 e o menor com o do responsável (R4), nenhum antes do vínculo confirmado
+  (DEC-035), nenhum sobre peso, corpo ou calorias e sem o bom dia.
+- **O que espera:** o "Como receber" (o e-mail como reserva) e o pedido no Hoje ("Posso te lembrar...", jornada 1,
+  passo 7), que entra com o Hoje (PR 20) usando o mesmo `Toada.avisos.ligar`; a renovação da inscrição pelo próprio
+  aparelho (`pushsubscriptionchange`): até lá, abrir V8 liga de novo. Os registros de envio saem em 90 dias e entram no
+  "Baixar meus dados", sem o endereço nem as chaves do aparelho.
+- **As capturas** de V8 (ligar, ligados, a Tela de Início no iPhone, negados, de 14 a 17 e sem o responsável), em
+  390 e 820 px, claro e escuro, com o servidor simulado: `docs/design/capturas/app/voce/avisos-*.png`.
+
 ## DEC-207 — O "Trocar e-mail" do responsável pelo padrão de mercado (a confirmar pelo Jean)
 
 09/12/2026. Saiu no PR das respostas do Jean de 09/12 (a segunda rodada), no `toada-sistema`. Responde a Q-272.

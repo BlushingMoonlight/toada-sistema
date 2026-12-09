@@ -1,0 +1,139 @@
+{
+  "id": "yUACaG2PPnnDNNnb",
+  "name": "50 - Avisos - Agenda",
+  "active": true,
+  "nodes": [
+    {
+      "id": "93d9c9aa-8d59-4aa6-be79-dabcdd0a731d",
+      "name": "Leia-me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        -380
+      ],
+      "parameters": {
+        "height": 460,
+        "width": 700,
+        "content": "## Avisos - Agenda\n\nA cada 15 minutos. A **toada.avisos_agenda** (sql/039, DEC-212) vê quem tem aviso agora, com as regras de ia.md, seção 3: os avisos fechados (14 a 17 sem o responsável confirmado, sem o consentimento avisos), o silêncio das 21h às 8h (DEC-062), o limite do dia (de 14 a 17, no máximo 1 e o do responsável), o mesmo assunto uma vez por dia e o tipo escolhido em V8. Separa cada aviso (não sai duas vezes) e devolve os envios com o texto fixo do voz.md (6.9), **sem IA**. Também apaga os avisos de mais de 90 dias e marca a rodada (a área do administrador destaca a parada há mais de 26 horas).\n\nNa entrega 1, o gatilho é a água baixa (das 14h às 15h59, menos de 35% da meta). O lembrete de treino espera o horário do treino (V5).\n\nDepois chama o **51** sempre, mesmo com a lista vazia: na primeira rodada, o 51 calcula a chave pública VAPID que o app usa para ligar os avisos."
+      }
+    },
+    {
+      "id": "42bc2b6d-067a-421f-80a6-e386dc0b0d3c",
+      "name": "A cada 15 minutos",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        200
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "733e0739-86d8-4f54-b505-f3fd5ccae408",
+      "name": "Ver quem tem aviso agora",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        220,
+        200
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Quem tem aviso agora, com as regras de ia.md (seção 3); devolve os envios para o 51.\nSELECT toada.avisos_agenda() AS r;",
+        "options": {}
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "9eaa300f-89bf-4502-aefa-ded4d408dac2",
+      "name": "Mandar pelo 51",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        440,
+        200
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "nome:51 - Avisos - Enviar",
+          "mode": "id",
+          "cachedResultName": "51 - Avisos - Enviar"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "envios": "={{ JSON.stringify(($json.r && $json.r.envios) || []) }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "envios",
+              "displayName": "envios",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    }
+  ],
+  "connections": {
+    "A cada 15 minutos": {
+      "main": [
+        [
+          {
+            "node": "Ver quem tem aviso agora",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ver quem tem aviso agora": {
+      "main": [
+        [
+          {
+            "node": "Mandar pelo 51",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "saveManualExecutions": false,
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "errorWorkflow": "gChPluWxeIJwqLg4",
+    "timezone": "America/Sao_Paulo",
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  }
+}

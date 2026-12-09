@@ -145,12 +145,12 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 
 | # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 9.01 | Avisos no aparelho | Web Push com o app na Tela de Início | workflows 50 a 52 | V8 | pessoa, adolescente | 1 | desenhado na Fase 2 | — |
-| 9.02 | Limite e silêncio | Até 2 por dia (adultos), 1 de 14 a 17; nada à noite; das 21h às 8h até os horários serem confirmados | ia.md, seção 3; workflow 50 | V8 | rotina | 1 | desenhado na Fase 2 | DEC-028, DEC-062 |
+| 9.01 | Avisos no aparelho | Web Push com o app na Tela de Início; ligar e desligar por aparelho em V8, com o "Avisos ligados" | workflows 50 a 52 | V8 | pessoa, adolescente | 1 | desenhado na Fase 2; o servidor saiu no PR 25 (`sql/039`, workflows 50 a 52) e a tela no PR 26 (DEC-212) | DEC-212 |
+| 9.02 | Limite e silêncio | Até 2 por dia (adultos), 1 de 14 a 17; nada à noite; das 21h às 8h até os horários serem confirmados | ia.md, seção 3; workflow 50 | V8 | rotina | 1 | desenhado na Fase 2; no ar com os PRs 25 e 26 (DEC-212) | DEC-028, DEC-062, DEC-212 |
 | 9.03 | Lembrete de treino | 1 hora antes do horário de treinar | workflow 50 | V8, H | pessoa, adolescente | 2 | desenhado na Fase 2 | — |
 | 9.04 | Quem some | Mensagem em 2 e 5 dias; silêncio depois de 7; e-mail se a pessoa permitiu | jornadas, jornada 6; workflow 50 | H (a volta) | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-028 |
 | 9.05 | Bom dia | O plano do dia em duas frases; desligado por padrão | workflow 50 | V8, H | pessoa | 1 | desenhado na Fase 2 | DEC-028 |
-| 9.06 | Água baixa, preparo de treino longo | Lembretes ligados ao dia | workflow 50 | V8, C7 | pessoa, adolescente | 3 | desenhado na Fase 2 | — |
+| 9.06 | Água baixa, preparo de treino longo | Lembretes ligados ao dia. A água baixa (das 14h às 15h59, menos de 35% da meta) veio para a entrega 1; o preparo de treino longo continua na 3 | workflow 50 | V8, C7 | pessoa, adolescente | 1 (a água) e 3 | desenhado na Fase 2; a água saiu nos PRs 25 e 26 (DEC-212) | DEC-212 |
 
 ## 10. Você e privacidade
 

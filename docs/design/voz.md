@@ -444,6 +444,8 @@ nenhum aviso sobre peso, corpo ou calorias (ia.md, seção 3).
 | Lembrete de treino | Treino em 1 hora | "Treino A, 50 min. Bora?" |
 | Preparo da véspera | Amanhã tem 15 km | "Hoje à noite, capricha no carboidrato. Amanhã cedo, 500 ml de água antes de sair." |
 | Água baixa | Água | "Até agora foram 600 ml de 2,4 L. Um copo agora ajuda." |
+| Água baixa, sem nada registrado no dia (DEC-212) | Água | "Ainda não tem água registrada hoje. Um copo agora ajuda." |
+| Ligou os avisos neste aparelho (DEC-212) | Avisos ligados | "É por aqui que eu te aviso. Pode deixar o Toada fechado." |
 | Pergunta do dia | Uma pergunta rápida | "Para acertar seus lembretes: que horas você costuma acordar?" |
 | Sumiu, dia 2 | Oi, Ana | "Como estão as coisas? Se a semana apertou, a gente ajusta o plano." |
 | Sumiu, dia 5 | Seu resumo da semana | "Está pronto, com o que deu certo nos últimos dias." |
