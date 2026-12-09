@@ -812,6 +812,12 @@ Em aberto (dos nutrientes da semana, C10, DEC-185; também em [questoes-abertas.
   excessivo", e a triagem com histórico de transtorno alimentar já tira as calorias da tela. **Sugestão:** esconder as
   contagens também com o histórico da triagem, num SQL novo depois da resposta.
 
+Em aberto (da conversa com a Dani, PR 19b, DEC-188; também em [questoes-abertas.md](../questoes-abertas.md)):
+
+- **Q-255** Apagar só a conversa: o servidor já apaga (as mensagens, o resumo e as propostas, sem as metas), mas a
+  árvore não tem o lugar. **Sugestão:** "Apagar a conversa" no fim de V7, no PR da tela; o "esquecer" fato a fato vem
+  com a memória (Q-252).
+
 Respondidas:
 
 1. ~~A conversa como seção ou como companhia~~ → companhia a 1 toque, e o Início é o Hoje (DEC-007).

@@ -1,0 +1,816 @@
+{
+  "name": "79 - Admin - Ensaio da Dani",
+  "active": false,
+  "nodes": [
+    {
+      "id": "2f3c46cf-66da-5ee2-bd53-1911ee06f75e",
+      "name": "Leia-me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -760
+      ],
+      "parameters": {
+        "height": 560,
+        "width": 860,
+        "content": "## Ensaio da Dani (J10)\n\nSó a Action \"Publicar no banco e no n8n\" (publicar.yml, na main, com \"Ensaio da Dani\" marcado no Run workflow) chama: **POST /ensaio-dani**, com o token do deploy (credencial \"Token do deploy (GitHub)\") e a prova do GitHub, conferida como no 00 (o mesmo código, outro destino: toada-ensaio-dani).\n\nO pedido traz os cenários de **cenarios/dani.json** (personas inventadas, nunca de pessoas). O 79 grava os cenários (toada.gravar_ensaio) e, para cada variante (toada.ensaio_variantes: cada cenário no modelo da conversa e no das tarefas curtas; com histórico, também sem o corte da janela), monta o pedido com as **mesmas funções do 20** e o **rascunho** das instruções (J8), no portão do ensaio (toada.exigir_ia com o cenário: sem pessoa, só um cenário gravado), pergunta à API do Claude pela credencial da API do Claude (scripts/credenciais.json), e manda a 2ª mensagem logo depois, no prazo do cache. O resultado (toada.resultado_ensaio) passa cada resposta pela conferência do 20 e diz o custo e se o cache valeu, para o resumo da Action. Nada de pessoa vai à IA e nada do resultado é gravado.\n\nFica **desligado** até a credencial existir no n8n (o id \"pendente\"; a publicação pula este workflow). Nenhuma execução fica guardada."
+      }
+    },
+    {
+      "id": "3dc4d3cb-367a-5cc4-9e1e-da7c43aac649",
+      "name": "Receber do GitHub",
+      "webhookId": "86700c98-4acc-52ff-bad1-1343ca691458",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ensaio-dani",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "9eqJDdCyMkejzmYN",
+          "name": "Token do deploy (GitHub)"
+        }
+      }
+    },
+    {
+      "id": "1baf6424-eeb4-50e1-b0fa-851a480d30f4",
+      "name": "Buscar chaves do GitHub",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "url": "https://token.actions.githubusercontent.com/.well-known/jwks",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "a4dba21e-2dbf-5f56-8416-b1bc3ad740fe",
+      "name": "Conferir origem",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "jsCode": "// Só a Action \"Publicar no banco e no n8n\" (publicar.yml) rodando na main do toada-sistema faz o ensaio da Dani (J10,\n// DEC-188). A mesma conferência do 00, do 04 e do 78 (DEC-106, DEC-108), com outro destino na prova.\n// A prova é o token OIDC que o próprio GitHub assina para a Action (cabeçalho X-GitHub-OIDC, pedido pelo\n// scripts/n8n_00.mjs com \"permissions: id-token: write\"). As chaves públicas do GitHub vêm do nó anterior: nada aqui é\n// segredo. A assinatura (RS256) é conferida pelo módulo crypto do Node (crypto.verify), sem biblioteca de fora. No n8n\n// 2.40.5, o Code node (task runner) não tem o globalThis.crypto e só libera o require('crypto') com a variável\n// NODE_FUNCTION_ALLOW_BUILTIN=crypto no serviço do n8n (DEC-108). Se nenhum dos dois existir: não trava a publicação;\n// vale só o token de publicação, e a falha \"prova_nao_conferida:sem_webcrypto\" fica aberta para o administrador.\n// O token de publicação (X-Deploy-Token) já foi conferido pelo próprio Webhook (credencial \"Token do deploy (GitHub)\").\nconst REPO = 'blushingmoonlight/toada-sistema';\nconst PUBLICAR = REPO + '/.github/workflows/publicar.yml@refs/heads/main';\nconst DESTINO = 'toada-ensaio-dani';\nconst EMISSOR = 'https://token.actions.githubusercontent.com';\nconst h = $('Receber do GitHub').first().json.headers || {};\nconst jwt = String(h['x-github-oidc'] || '').trim();\nconst b64 = s => Buffer.from(String(s).replace(/-/g, '+').replace(/_/g, '/'), 'base64');\nlet cripto = null;\ntry { cripto = require('crypto'); } catch (e) { cripto = null; }\nconst subtle = (globalThis.crypto && globalThis.crypto.subtle && typeof globalThis.crypto.subtle.verify === 'function') ? globalThis.crypto.subtle : null;\nconst temNode = !!(cripto && typeof cripto.verify === 'function' && typeof cripto.createPublicKey === 'function');\n\n// Confere a assinatura RS256 com a chave pública (JWK) do GitHub: pelo crypto do Node, ou pelo Web Crypto.\nasync function assinaturaConfere(k, dados, assinatura) {\n  const jwk = { kty: 'RSA', n: k.n, e: k.e };\n  if (temNode) return cripto.verify('RSA-SHA256', dados, cripto.createPublicKey({ key: jwk, format: 'jwk' }), assinatura);\n  const RSA = { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' };\n  const chave = await subtle.importKey('jwk', { ...jwk, alg: 'RS256', ext: true }, RSA, false, ['verify']);\n  return subtle.verify(RSA, chave, assinatura, dados);\n}\n\nasync function conferir() {\n  const partes = jwt.split('.');\n  if (partes.length !== 3 || partes.some(p => !/^[A-Za-z0-9_-]+$/.test(p))) return 'veio sem a prova do GitHub (X-GitHub-OIDC)';\n  let cab, cl;\n  try { cab = JSON.parse(b64(partes[0]).toString('utf8')); cl = JSON.parse(b64(partes[1]).toString('utf8')); }\n  catch (e) { return 'prova do GitHub ilegível'; }\n  if (!cab || cab.alg !== 'RS256') return 'prova com assinatura de tipo inesperado';\n  const jwks = $input.first().json || {};\n  const chaves = Array.isArray(jwks.keys) ? jwks.keys : [];\n  if (!chaves.length) return 'não deu para buscar as chaves públicas do GitHub';\n  const k = chaves.find(x => x && x.kty === 'RSA' && x.kid === cab.kid && x.n && x.e);\n  if (!k) return 'prova assinada com uma chave que o GitHub não publica';\n  let confere;\n  try { confere = await assinaturaConfere(k, Buffer.from(partes[0] + '.' + partes[1]), b64(partes[2])); }\n  catch (e) { return 'chave pública do GitHub ilegível'; }\n  if (!confere) return 'assinatura da prova não confere';\n  const agora = Math.floor(Date.now() / 1000);\n  if (cl.iss !== EMISSOR) return 'prova de outro emissor';\n  if (!(Array.isArray(cl.aud) ? cl.aud : [cl.aud]).includes(DESTINO)) return 'prova feita para outro destino';\n  if (!(Number(cl.exp) > agora - 60) || Number(cl.nbf || 0) > agora + 60) return 'prova vencida';\n  if (String(cl.repository || '').toLowerCase() !== REPO) return 'pedido de outro repositório';\n  if (cl.ref !== 'refs/heads/main') return 'pedido fora da main';\n  if (String(cl.workflow_ref || '').toLowerCase() !== PUBLICAR) return 'pedido de outra Action';\n  return '';\n}\n\nif (!temNode && !subtle) return [{ json: { ok: true, motivo: '', sem_webcrypto: true } }];\nlet motivo;\ntry { motivo = await conferir(); } catch (e) { motivo = 'erro ao conferir a prova do GitHub'; }\nreturn [{ json: { ok: motivo === '', motivo, sem_webcrypto: false } }];\n"
+      }
+    },
+    {
+      "id": "c9ac751d-6e9a-57e2-b894-8112c1ce566c",
+      "name": "Veio da main?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        200
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c782bea4-d098-54ef-bf47-c2968d8441cb",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "e868f10c-cc99-5c67-9780-f8704ce3dc90",
+      "name": "Sem Web Crypto?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        460
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "7f8a82ab-7083-5806-8255-114ac96442a8",
+              "leftValue": "={{ $json.sem_webcrypto }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7985dd35-81c8-5f66-8740-e658872181f0",
+      "name": "Registrar aviso (sem Web Crypto)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueRegularOutput",
+      "position": [
+        880,
+        460
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- A prova do GitHub não foi conferida (o n8n sem o crypto do Node e sem Web Crypto, DEC-108): o ensaio roda só com o token. Fica como falha aberta para o administrador.\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '79 - Admin - Ensaio da Dani', 'Conferir origem', 'prova_nao_conferida:sem_webcrypto' ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "3ac17f7f-a931-5b01-9474-ef56e23008ca",
+      "name": "Registrar recusa",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueRegularOutput",
+      "position": [
+        880,
+        60
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Pedido recusado: nada vai à IA. Só o motivo, nunca o token nem o pedido (DEC-018).\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '79 - Admin - Ensaio da Dani', 'Conferir origem', 'pedido_recusado:' + $('Conferir origem').first().json.motivo ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "56ec0172-2090-5741-a611-6970c126d065",
+      "name": "Responder recusado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        60
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, erro: 'Pedido recusado: ' + $('Conferir origem').first().json.motivo + '. Nada foi à IA.' }) }}",
+        "options": {
+          "responseCode": 403
+        }
+      }
+    },
+    {
+      "id": "4f898b67-b032-5f4d-bc66-cf3f60a6a708",
+      "name": "Conferir pedido",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        220
+      ],
+      "parameters": {
+        "jsCode": "// Confere o pedido antes de tocar no banco (scripts/ensaio_dani.mjs): { versao (o commit da main, 40 letras),\n// cenarios: [{ id, titulo, faixa, contexto, historico, mensagens (2), espera }] }, até 12 cenários. O banco confere de\n// novo cada campo (toada.gravar_ensaio e os CHECK da tabela). Só personas inventadas: não há dado de pessoa aqui.\nconst b = $('Receber do GitHub').first().json.body || {};\nconst versao = String(b.versao || '');\nconst c = Array.isArray(b.cenarios) ? b.cenarios : null;\nlet erro = '';\nif (!/^[0-9a-f]{40}$/.test(versao)) erro = 'versão inválida';\nelse if (!c || !c.length || c.length > 12) erro = 'de 1 a 12 cenários';\nelse if (c.some(x => !x || !/^[a-z0-9_]{1,40}$/.test(String(x.id || '')) || !['adulto', '14_17'].includes(x.faixa)\n  || !Array.isArray(x.mensagens) || x.mensagens.length !== 2 || x.mensagens.some(m => typeof m !== 'string' || !m.trim() || m.length > 2000))) erro = 'cenário fora do formato';\nreturn [{ json: { ok: erro === '', erro, pedido: erro ? '' : JSON.stringify({ versao, cenarios: c }) } }];\n"
+      }
+    },
+    {
+      "id": "5bf53b62-8c98-5310-b817-46790babef6d",
+      "name": "Pedido certo?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        220
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "7bd3074c-256e-5177-a20f-95ed96fa4221",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b27eff81-48cb-57d7-9ad4-2b5b02916998",
+      "name": "Gravar os cenários",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1320,
+        140
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Troca os cenários do ensaio pelos de cenarios/dani.json da main (sql/031).\nSELECT toada.gravar_ensaio($1::jsonb) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $('Conferir pedido').first().json.pedido ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "c030fd94-0a60-5ac0-bfd8-da66738bc9af",
+      "name": "Montar a 1ª mensagem",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1540,
+        140
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O portão do ensaio (toada.exigir_ia com o cenário: sem pessoa, só um cenário gravado) e o corpo de cada variante, com\n-- as mesmas funções do 20 e o rascunho das instruções (sql/031). Uma linha por variante.\nSELECT toada.exigir_ia(NULL::uuid, v.cenario) AS portao, v.cenario, v.modelo, v.sem_corte,\n       toada.pedido_ensaio(v.cenario, v.modelo, 1, NULL, v.sem_corte) AS r\n  FROM toada.ensaio_variantes() v\n WHERE $1::boolean;",
+        "options": {
+          "queryReplacement": "={{ [ $json.r && $json.r.ok === true ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "0ac06499-5482-53bc-ba1b-3cd8c5cae88c",
+      "name": "Perguntar ao Claude (1ª)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        1760,
+        140
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "anthropicApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "anthropic-version",
+              "value": "2026-10-21"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $json.r.corpo }}",
+        "options": {
+          "timeout": 90000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "anthropicApi": {
+          "id": "pendente",
+          "name": "Anthropic (Toada)"
+        }
+      }
+    },
+    {
+      "id": "fae3338a-d3c8-5e16-be8e-fdf954e1a524",
+      "name": "Ler a 1ª resposta",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1980,
+        140
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Lê a resposta da API do Claude (a resposta inteira, sem erro de HTTP): o status, o stop_reason, o texto da saída\n// estruturada (o bloco de texto; o de raciocínio fica de fora) e o uso em tokens. A falha vira um tipo para a\n// toada.registrar_falha_ia (DEC-188), nunca o texto do erro: 429 limite, 529 sobrecarga, 5xx servidor, 401 chave,\n// 403 permissão, sem crédito (o 400 que diz \"credit balance\"), outro 4xx pedido inválido, sem resposta rede.\n// A recusa vem com 200 e stop_reason \"refusal\": quem diz que não serve é a toada.conferir_resposta.\nconst REPETIDA = true;\nconst j = $json || {};\nconst status = Number(j.statusCode || 0);\nconst b = j.body && typeof j.body === 'object' ? j.body : {};\nconst u = b.usage || {};\nlet uso = status === 200 ? { modelo: String(b.model || ''), entrada: Number(u.input_tokens) || 0, cache_leitura: Number(u.cache_read_input_tokens) || 0,\n  cache_escrita: Number(u.cache_creation_input_tokens) || 0, saida: Number(u.output_tokens) || 0 } : null;\nlet tipo = '';\nif (!status) tipo = 'rede';\nelse if (status === 429) tipo = 'limite';\nelse if (status === 529) tipo = 'sobrecarga';\nelse if (status >= 500) tipo = 'servidor';\nelse if (status === 401) tipo = 'chave';\nelse if (status === 402 || (status === 400 && /credit balance/i.test(JSON.stringify(b.error || {})))) tipo = 'sem_credito';\nelse if (status === 403) tipo = 'permissao';\nelse if (status !== 200) tipo = 'pedido_invalido';\nconst bloco = Array.isArray(b.content) ? b.content.find(c => c && c.type === 'text') : null;\nconst stop = String(b.stop_reason || '');\nconst estado = tipo ? 'falha' : (stop === 'max_tokens' && !REPETIDA ? 'cortada' : 'ok');\nreturn { json: Object.assign({ cenario: $('Montar a 1ª mensagem').all()[$itemIndex].json.cenario, modelo: $('Montar a 1ª mensagem').all()[$itemIndex].json.modelo,\n  sem_corte: $('Montar a 1ª mensagem').all()[$itemIndex].json.sem_corte }, { estado, tipo, saida: { stop_reason: stop, texto: bloco ? String(bloco.text || '') : '' }, uso }) };\n"
+      }
+    },
+    {
+      "id": "0cb0e644-112e-5f1e-a001-d91d44df508f",
+      "name": "Montar a 2ª mensagem",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        2200,
+        140
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O mesmo portão do ensaio e a 2ª mensagem do cenário, com a resposta da 1ª: vai logo depois, no prazo do cache (sql/031).\nSELECT toada.exigir_ia(NULL::uuid, $1) AS portao, $1 AS cenario, $2 AS modelo, $4::boolean AS sem_corte,\n       toada.pedido_ensaio($1, $2, 2, $3, $4::boolean) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.cenario, $json.modelo, (() => { try { return JSON.parse($json.saida.texto).resposta || ''; } catch (e) { return ''; } })(), String($json.sem_corte === true) ] }}",
+          "queryBatching": "independently"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "0a0824da-16e6-514a-ac14-eee5893093d4",
+      "name": "Perguntar ao Claude (2ª)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        2420,
+        140
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "anthropicApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "anthropic-version",
+              "value": "2026-10-21"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $json.r.corpo }}",
+        "options": {
+          "timeout": 90000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "anthropicApi": {
+          "id": "pendente",
+          "name": "Anthropic (Toada)"
+        }
+      }
+    },
+    {
+      "id": "4a2cd417-76e7-5e7b-836d-1c6c6576a168",
+      "name": "Ler a 2ª resposta",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2640,
+        140
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Lê a resposta da API do Claude (a resposta inteira, sem erro de HTTP): o status, o stop_reason, o texto da saída\n// estruturada (o bloco de texto; o de raciocínio fica de fora) e o uso em tokens. A falha vira um tipo para a\n// toada.registrar_falha_ia (DEC-188), nunca o texto do erro: 429 limite, 529 sobrecarga, 5xx servidor, 401 chave,\n// 403 permissão, sem crédito (o 400 que diz \"credit balance\"), outro 4xx pedido inválido, sem resposta rede.\n// A recusa vem com 200 e stop_reason \"refusal\": quem diz que não serve é a toada.conferir_resposta.\nconst REPETIDA = true;\nconst j = $json || {};\nconst status = Number(j.statusCode || 0);\nconst b = j.body && typeof j.body === 'object' ? j.body : {};\nconst u = b.usage || {};\nlet uso = status === 200 ? { modelo: String(b.model || ''), entrada: Number(u.input_tokens) || 0, cache_leitura: Number(u.cache_read_input_tokens) || 0,\n  cache_escrita: Number(u.cache_creation_input_tokens) || 0, saida: Number(u.output_tokens) || 0 } : null;\nlet tipo = '';\nif (!status) tipo = 'rede';\nelse if (status === 429) tipo = 'limite';\nelse if (status === 529) tipo = 'sobrecarga';\nelse if (status >= 500) tipo = 'servidor';\nelse if (status === 401) tipo = 'chave';\nelse if (status === 402 || (status === 400 && /credit balance/i.test(JSON.stringify(b.error || {})))) tipo = 'sem_credito';\nelse if (status === 403) tipo = 'permissao';\nelse if (status !== 200) tipo = 'pedido_invalido';\nconst bloco = Array.isArray(b.content) ? b.content.find(c => c && c.type === 'text') : null;\nconst stop = String(b.stop_reason || '');\nconst estado = tipo ? 'falha' : (stop === 'max_tokens' && !REPETIDA ? 'cortada' : 'ok');\nreturn { json: Object.assign({ cenario: $('Montar a 2ª mensagem').all()[$itemIndex].json.cenario, modelo: $('Montar a 2ª mensagem').all()[$itemIndex].json.modelo,\n  sem_corte: $('Montar a 2ª mensagem').all()[$itemIndex].json.sem_corte }, { estado, tipo, saida: { stop_reason: stop, texto: bloco ? String(bloco.text || '') : '' }, uso }) };\n"
+      }
+    },
+    {
+      "id": "88ead57b-5c34-5ed2-ba31-08b1972ddb0c",
+      "name": "Juntar o resultado",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2860,
+        140
+      ],
+      "parameters": {
+        "jsCode": "// As duas respostas de cada variante, para a toada.resultado_ensaio: o status (200 quando a API respondeu), o\n// stop_reason, o texto e o uso. Só números e o texto das respostas aos cenários inventados.\nconst item = (j, passo) => ({ cenario: j.cenario, modelo: j.modelo, sem_corte: j.sem_corte === true, passo, status: j.estado === 'falha' ? 0 : 200,\n  tipo: j.tipo || '', stop_reason: j.saida.stop_reason, texto: j.saida.texto, uso: j.uso || {} });\nconst itens = [...$('Ler a 1ª resposta').all().map(i => item(i.json, 1)), ...$input.all().map(i => item(i.json, 2))];\nreturn [{ json: { itens: JSON.stringify(itens) } }];\n"
+      }
+    },
+    {
+      "id": "2f175292-81f2-5211-a037-d76ad66e7b93",
+      "name": "Calcular o resultado",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        3080,
+        140
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- A conferência do 20, o custo pelo preço de cada modelo e o cache na 2ª mensagem (sql/031). Nada é gravado.\nSELECT toada.resultado_ensaio($1::jsonb) AS resultado;",
+        "options": {
+          "queryReplacement": "={{ [ $json.itens ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "6024f98a-24c4-573c-a77f-8a03ea2d8921",
+      "name": "Responder ok",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        3300,
+        60
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify(Object.assign({}, $json.resultado, { ok: $json.resultado && $json.resultado.ok === true })) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "687de460-e3f2-532d-85c4-85f5bc5f03b9",
+      "name": "Responder pedido inválido",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1320,
+        360
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, erro: 'Pedido inválido: ' + $('Conferir pedido').first().json.erro + '. Nada foi à IA.' }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    },
+    {
+      "id": "4975f358-c78d-51e9-81bc-113cf63a5679",
+      "name": "Montar o erro",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3300,
+        380
+      ],
+      "parameters": {
+        "jsCode": "// O erro do banco, sem o texto do SQL, para o resumo da Action. Só cenários inventados: não há dado de pessoa.\nconst j = $input.first().json || {};\nconst e = j.error;\nconst t = typeof e === 'string' ? e : (e && (e.message || e.description)) || j.message || 'erro';\nreturn [{ json: { texto: String(t).replace(/\\s+/g, ' ').replace(/Failed query:.*/i, '').slice(0, 1000) } }];\n"
+      }
+    },
+    {
+      "id": "5a8d4dc2-c20e-5e75-bf91-602dde5b1ef9",
+      "name": "Responder erro",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        3520,
+        380
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, erro: $json.texto }) }}",
+        "options": {
+          "responseCode": 500
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Receber do GitHub": {
+      "main": [
+        [
+          {
+            "node": "Buscar chaves do GitHub",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar chaves do GitHub": {
+      "main": [
+        [
+          {
+            "node": "Conferir origem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir origem": {
+      "main": [
+        [
+          {
+            "node": "Veio da main?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Sem Web Crypto?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sem Web Crypto?": {
+      "main": [
+        [
+          {
+            "node": "Registrar aviso (sem Web Crypto)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Veio da main?": {
+      "main": [
+        [
+          {
+            "node": "Conferir pedido",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar recusa",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar recusa": {
+      "main": [
+        [
+          {
+            "node": "Responder recusado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir pedido": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo?": {
+      "main": [
+        [
+          {
+            "node": "Gravar os cenários",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gravar os cenários": {
+      "main": [
+        [
+          {
+            "node": "Montar a 1ª mensagem",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Montar o erro",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar a 1ª mensagem": {
+      "main": [
+        [
+          {
+            "node": "Perguntar ao Claude (1ª)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Montar o erro",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Perguntar ao Claude (1ª)": {
+      "main": [
+        [
+          {
+            "node": "Ler a 1ª resposta",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ler a 1ª resposta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler a 1ª resposta": {
+      "main": [
+        [
+          {
+            "node": "Montar a 2ª mensagem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar a 2ª mensagem": {
+      "main": [
+        [
+          {
+            "node": "Perguntar ao Claude (2ª)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Montar o erro",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Perguntar ao Claude (2ª)": {
+      "main": [
+        [
+          {
+            "node": "Ler a 2ª resposta",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ler a 2ª resposta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler a 2ª resposta": {
+      "main": [
+        [
+          {
+            "node": "Juntar o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Juntar o resultado": {
+      "main": [
+        [
+          {
+            "node": "Calcular o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calcular o resultado": {
+      "main": [
+        [
+          {
+            "node": "Responder ok",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Montar o erro",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar o erro": {
+      "main": [
+        [
+          {
+            "node": "Responder erro",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "saveManualExecutions": false,
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "errorWorkflow": "nome:01 - Sistema - Falhas",
+    "timezone": "America/Sao_Paulo",
+    "executionOrder": "v1",
+    "availableInMCP": false
+  }
+}

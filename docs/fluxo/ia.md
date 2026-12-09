@@ -175,6 +175,18 @@ Toda proposta tem: o que muda (o antes e o depois), o porquê em uma frase, e "A
 respondida expira em 7 dias e pode voltar no resumo da semana. **Uma proposta por vez**: enquanto uma espera, não
 chega outra, a não ser que a primeira seja de segurança.
 
+**Como a proposta sai (DEC-187, DEC-188):** a Dani só diz qual meta e para que lado (subir ou descer) e por quê; o
+número quem calcula é o servidor, num passo fixo (±100 kcal, ±0,2 g/kg de proteína, ±0,3 L de água, J3), dentro dos
+limites de "Mudar meta" e nunca com as metas pausadas. Se a meta mudar enquanto a proposta espera, ela cai. Por
+enquanto, só as metas; as do plano de treino entram com a entrega 2.
+
+**Quando a IA não responde (DEC-186, DEC-188):** sem crédito, no limite, na sobrecarga, com erro do serviço, com a
+chave recusada ou no tempo esgotado, a pessoa lê o texto fixo de que a Dani volta logo, o aviso vai ao administrador e o
+Hoje diz que ela está fora do ar por alguns minutos; o resto do app segue. Quando o modelo recusa a pergunta, não é
+falha: com sinal de risco, vai o texto fixo de segurança; sem sinal, um texto fixo curto de que ela não pode ajudar com
+aquilo ali. Resposta cortada no meio é pedida de novo uma vez, com mais espaço; cortada de novo, a Dani diz que não
+conseguiu e pede para perguntar de outro jeito. Nada de meia resposta.
+
 ## 3. Quando ela fala sem ser chamado
 
 ### Os gatilhos
@@ -247,6 +259,9 @@ fica mais duro do que o parceiro sem a pessoa pedir.
   esquecer.
 - A conversa antiga vira resumo: entram as últimas 12 mensagens, e as mais antigas, num resumo curto, refeito a cada 6
   mensagens que saem da janela (seção 1, DEC-178); o detalhe não fica no contexto para sempre.
+- A conversa (as mensagens e o resumo) fica até a exclusão da conta, vai em "Baixar meus dados" e sai com "Apagar
+  tudo" (DEC-187, J11). A `memoria` ainda não existe no servidor: entra com a tela O que a Dani sabe (Q-252); até lá, a
+  Dani lembra só pela janela e pelo resumo, que nunca guarda fato de saúde (DEC-188).
 
 ## 6. O que ela nunca faz
 
@@ -533,6 +548,15 @@ Em aberto (do PR 19a, DEC-180; também em [questoes-abertas.md](../questoes-aber
   da 7.3 sai do texto inteiro. **Sugestão:** sim.
 - **Q-225** O aviso ao responsável de 14 a 17 (a 9.6 e a 9.8) ainda não sai. **Sugestão:** e-mail fixo pelo Resend,
   sem conteúdo, no padrão do `sql/018`, ligado à Q-065.
+
+Em aberto (do PR 19b, DEC-188):
+
+- **Q-252** A `memoria` não entrou; a Dani lembra pela janela e pelo resumo. **Sugestão:** entra com V7, num PR
+  próprio, depois da calibração.
+- **Q-254** Retirar a saúde fecha a Dani, mas a conversa fica até "Apagar tudo" ou a exclusão. **Sugestão:** manter e
+  dizer isso na tela de retirar.
+- **Q-256** O pedido recusado pela API por erro do Toada (o 400) vai ao administrador como falha, e a pessoa lê "não
+  consegui". **Sugestão:** manter.
 
 Respondidas (a última, a Q-223, como o alerta de segurança sai, virou a DEC-176):
 

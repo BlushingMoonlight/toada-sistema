@@ -339,3 +339,8 @@ DEC-036); os textos novos de exame e de micronutrientes passam também pelo CRN 
 - ~~Q-202 Como a primeira senha é criada~~ → por um código no e-mail, como na Central da RXSync (DEC-146).
 - ~~Q-174 Digitar o nome conta como toque?~~ → conta sempre (DEC-089).
 - ~~Q-162 Ao desligar o Modo profissional~~ → volta na próxima abertura, com uma mensagem da Dani (DEC-068).
+
+Em aberto (do PR 19b, DEC-188; também em [questoes-abertas.md](../questoes-abertas.md)):
+
+- **Q-260** A recusa do modelo conta em Segurança como `recusa_ia`, sem a pessoa e sem o texto. **Sugestão:** manter;
+  se as recusas subirem, o "Ensaio da Dani" mostra qual cenário recusa.
