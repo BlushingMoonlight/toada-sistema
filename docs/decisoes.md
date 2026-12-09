@@ -3,7 +3,24 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-208**.
+Próximo número livre: **DEC-211**.
+
+## DEC-210 — O "Tentar de novo" da conversa sem mensagem em dobro
+
+09/12/2026. Saiu no PR do reenvio da conversa, no `toada-sistema` (`sql/037` e o workflow 20). Aplica o item 6 da
+seção 6 do [plano.md](fase3/plano.md) e o último ponto da DEC-193.
+
+- **O id_local na mensagem da pessoa:** o app manda em `POST /conversa` um `id_local` (um uuid do aparelho, com ou sem
+  os hífens), o mesmo no "Tentar de novo", como nas refeições e na água (DEC-182). A coluna `id_local` de
+  `toada.mensagens` é única por pessoa; o mesmo número de outra pessoa não colide.
+- **No reenvio:** a mensagem já gravada é aproveitada: não se grava outra, não conta de novo no teto do dia
+  (`mensagens_dia`, nem quando ela foi a última do dia) e a Dani a lê uma vez só. Se ela já tem resposta, o 20 devolve
+  a resposta gravada (e a proposta que veio com ela, se ainda espera), sem a porta, a segurança nem a IA; senão, chama a
+  IA de novo. O mesmo `id_local` com outro texto não é reenvio (`id_local_repetido`). Vale também para o texto fixo de
+  segurança, que não sai em dobro.
+- **Sem id_local** (o app antigo), tudo segue como antes.
+- **A resposta da falha conta como resposta:** se o servidor gravou "a Dani volta logo" e a resposta se perdeu na rede,
+  o reenvio devolve essa mesma resposta; a pessoa manda de novo como mensagem nova.
 
 ## DEC-207 — O "Trocar e-mail" do responsável pelo padrão de mercado (a confirmar pelo Jean)
 
