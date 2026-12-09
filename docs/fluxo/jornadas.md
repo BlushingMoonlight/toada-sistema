@@ -278,12 +278,13 @@ profissional (20/11/2026):
   não vê os grupos (DEC-200).
 - **Medidas (E6):** só a altura, a cada 3 meses. O IMC por idade é calculado só para segurança e nunca aparece; abaixo
   de −2 desvios, a Dani pausa e indica o pediatra (DEC-066).
-- **Testes (E9):** não aparecem. **Retorno do mês (E8):** igual, sem peso nem corpo; no "Levar ao profissional", ele
-  escolhe o que vai, e a mãe não vê sem ele querer.
+- **Testes (E9):** não aparecem. **Retorno do mês (E8):** igual, sem peso nem corpo; no "Levar ao profissional", o
+  adolescente escolhe; o responsável não vê, e o que o adolescente baixa é dele (DEC-200).
 - **Exames (entrega 4):** o Lucas não envia. Só a mãe, pela Área do responsável › Exames do adolescente (R7): 2 toques
   até a tela e o mesmo passo de conferir de E7a; sem hormônios. Depois, o Lucas vê o exame em Evolução › Exames (E7, 2
   toques), com os mesmos textos fixos dos adultos e a indicação ao pediatra ou hebiatra, sem sugestão de comida
-  (DEC-069). Valor crítico: a mensagem fixa, para ele e para a mãe (DEC-065, DEC-069).
+  (DEC-069). Valor crítico: a mensagem fixa, para ele e para a mãe (DEC-065, DEC-069). O que a mãe vê em R7 espera a
+  Q-271 (DEC-200).
 - **Suplementos:** se ele perguntar de creatina ou whey, a resposta fixa indica pediatra ou nutricionista, sem dose,
   mesmo com o Modo profissional ligado (DEC-056, DEC-051).
 
@@ -521,7 +522,8 @@ do aviso (1).
 - **Mês sem medidas:** o retorno mostra o que há (força, corrida, constância) e não cobra as que faltam.
 - **Sem proposta no mês:** a ação principal passa a ser "Baixar para o profissional".
 - **O relatório tem dado sensível:** só vai o que ela escolheu, e nada sai do Toada sem o "Baixar" dela.
-- **De 14 a 17:** sem peso nem corpo; o adolescente escolhe o que vai, e o responsável não vê sem ele querer.
+- **De 14 a 17:** sem peso nem corpo; o adolescente escolhe; o responsável não vê, e o que o adolescente baixa é dele
+  (DEC-200).
 
 ## 20. O Modo profissional ligado
 

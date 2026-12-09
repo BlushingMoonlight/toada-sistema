@@ -15,9 +15,8 @@ outra conferência de idade."
   entra pelo código no e-mail e confirma, com as autorizações. Nenhuma outra conferência de idade entra (nem serviço de
   aferição, nem documento): quem confirma é tratado como adulto, e a idade de quem usa o app é a data que a pessoa
   digitou no começo.
-- **O risco, aceito:** um adolescente pode convidar outro e-mail dele mesmo, ou de um amigo, e confirmar sozinho
-  (DEC-137). O Jean aceita esse risco como o esforço razoável de verificação do Toada (ECA Digital e LGPD, art. 14,
-  § 5º); o advogado confere na revisão geral (Q-006).
+- **O risco:** um adolescente pode convidar outro e-mail dele mesmo, ou de um amigo, e confirmar sozinho
+  (DEC-137). O risco descrito na DEC-137 fica; a Q-006 cobre a revisão geral.
 - **No banco:** nada muda. A confirmação segue anotando a aferição como `autodeclaracao` com o resultado `pendente` na
   `toada.afericoes_idade` (`sql/010`, `sql/012` e `sql/023`); o `pendente` passa a querer dizer "sem outra
   conferência". Trocar o nome do resultado, se um dia valer, é um SQL novo.
@@ -53,12 +52,13 @@ a conversa com a Dani nem a comida e o peso."
 - **O que ele não vê:** a conversa com a Dani, a comida (registros, metas e grupos da semana), o peso e a memória da
   Dani. Nem compartilhados: "Compartilhar com o responsável" sai de V12 (DEC-138), e os grupos da semana deixam de
   abrir para ele "se o adolescente quiser" (DEC-064). O que o adolescente baixa do app ("Baixar meus dados", "Levar ao
-  profissional") é dele.
+  profissional") é dele: o adolescente escolhe, e o responsável não vê.
+- **"Trocar e-mail" em V12** (que a DEC-138 deixou junto com o "Compartilhar" para depois da Q-065): a decisão do Jean
+  não responde. Fica esperando a Q-272.
 - **Os avisos de segurança:** chegam por um e-mail fixo pelo Resend, sem conteúdo de saúde (a Q-225, aceita na
   DEC-198). As duas respostas se encaixam: o e-mail diz que há um aviso de segurança e o que fazer, nunca o que o
   adolescente escreveu, comeu ou pesa.
-- **Os exames (R7, entrega 4):** o responsável segue sendo quem envia os exames de 14 a 17 e vê os textos fixos deles
-  (DEC-065, DEC-069), porque é ele quem os traz; o valor crítico é um aviso de segurança.
+- **Os exames (R7, entrega 4):** o que o responsável vê em R7 espera a Q-271.
 - **No fluxo:** `arvore.md` (V12, a área do responsável, C10), `dados.md` (`grupos_semana`), `funcionalidades.md`
   (11.04, 11.05 e 3.13) e `jornadas.md` dizem o mesmo. Substitui, na DEC-031, a Q-065 como tarefa do advogado.
 
@@ -85,9 +85,9 @@ DEC-193. O que vale, uma linha por questão, e onde entra:
 - **Q-224** Até a revisão do Jean (DEC-201), o workflow 21 usa os rascunhos dos textos fixos e das palavras de risco do
   `sql/024`, com `rascunho: true`; os falsos positivos mais seguros ficam, e os limites da dor articular também.
 - **Q-225** O aviso ao responsável de 14 a 17 (a 9.6 e a 9.8 do `ia.md`) é um e-mail fixo pelo Resend, sem conteúdo
-  de saúde, no padrão do `sql/018`, num PR próprio do 21 (coerente com a DEC-200).
+  de saúde, no padrão do `sql/018` (coerente com a DEC-200).
 - **Q-226** A mensagem da Dani para hoje é gerada pela IA, uma vez por dia, ao abrir o Hoje, sem a pessoa esperar;
-  sem a Dani aberta (`pode_ir_a_ia`), nada. Entra num PR próprio do 23, com a Dani aberta.
+  sem a Dani aberta (`pode_ir_a_ia`), nada.
 - **Q-227** A pergunta do dia é regra fixa no servidor, sem IA (o calendário com o texto do `voz.md` e uma tabela das
   respostas), num PR próprio, agora que os PRs 21 e 22 saíram; as confirmações do que foi inferido vêm com os
   registros que elas usam.
@@ -97,15 +97,16 @@ DEC-193. O que vale, uma linha por questão, e onde entra:
 - **Q-232** As faixas do número aproximado (base 20%, código 10%, foto 40%) ficam até o ensaio das 50 fotos e a
   revisão do CRN.
 - **Q-233** O piso da gordura de 0,5 g/kg fica, e o CRN confirma ou troca na revisão dos protocolos.
-- **Q-234** Sem internet, só o que já estava na tela entra na fila, com o `id_local`; nada novo é buscado.
+- **Q-234** Sem internet, só o que já estava na tela entra na fila, com o `id_local`; nada novo é buscado, e o mesmo
+  `id_local` nunca grava duas vezes.
 - **Q-235** De 14 a 17, à espera do responsável, a comida e a água não gravam nada, e o app explica por quê.
-- **Q-236** A busca por nome nunca vai ao Open Food Facts; ele fica só no código de barras (o 32).
+- **Q-236** A busca por nome nunca vai ao Open Food Facts; ele fica só no código de barras (o 32), que manda só o
+  código, nunca o que a pessoa digitou.
 - **Q-237** As medidas caseiras do IBGE ficam, citadas em cada linha (tarefa jurídica do Jean, confirmada).
 - **Q-238** Em "Baixar meus dados", de 14 a 17, na gestação e com transtorno alimentar, os itens saem sem as calorias,
   o carboidrato e a gordura, e o sódio em mg não sai fora do Modo profissional; o dado fica no banco.
 - **Q-239** Os textos novos das telas da comida ficam e entram no `voz.md` num PR de texto.
-- **Q-240** As restrições de V4 ganham ovo e castanhas, no próximo PR de V4; a restrição por religião fica para a
-  conversa com a Dani.
+- **Q-240** As restrições de V4 ganham ovo e castanhas; a restrição por religião fica para a conversa com a Dani.
 - **Q-241** Os alergênicos do Open Food Facts ficam fora (a coluna `contem` vazia) até a regra do CRN, antes do 35.
 - **Q-242** O produto do Open Food Facts vale 90 dias, o código sem produto 7, e no máximo 60 perguntas por minuto.
 - **Q-243** O crédito da ODbL em C4 e na busca basta, com a base sem publicar (tarefa jurídica do Jean, confirmada).
@@ -126,7 +127,7 @@ DEC-193. O que vale, uma linha por questão, e onde entra:
   20 (o passo 5 do roteiro).
 - **Q-252** A `memoria` entra num PR próprio, com a tela V7, depois da calibração (J10).
 - **Q-253** O "Ensaio da Dani" confere qual `anthropic-version` chega à API; se for o da credencial, um PR pequeno
-  acerta o pedido.
+  acerta o pedido antes de ligar o 20.
 - **Q-254** Retirar o consentimento de saúde fecha a Dani e a conversa fica até a pessoa apagar; a tela de retirar diz
   isso, no PR da tela.
 - **Q-255** "Apagar a conversa" fica no fim de V7, no PR da tela; o "esquecer" fato a fato vem com a memória,
@@ -138,7 +139,8 @@ DEC-193. O que vale, uma linha por questão, e onde entra:
 - **Q-259** O ensaio da Dani é o workflow 79; a DEC-187 fica substituída em parte (a calibração pelo 79, não pelo 78).
 - **Q-260** A recusa do modelo conta em `eventos_seguranca` como `recusa_ia`, sem a pessoa e sem o texto.
 - **Q-261** A foto para em 50 por pessoa por dia (`foto_teto_dia`).
-- **Q-262** A foto da tabela nutricional (C4) entra num PR próprio, depois do ensaio das 50 fotos.
+- **Q-262** A foto da tabela nutricional (C4) entra num PR próprio, com instruções próprias no mesmo caminho do 31,
+  depois do ensaio das 50 fotos.
 - **Q-263** A pergunta do óleo em C3 entra com um campo novo na resposta da foto, depois do ensaio.
 - **Q-264** De 14 a 17, sem a autorização das fotos, C2 mostra "As fotos esperam a autorização do responsável.", no
   PR das telas do responsável.
@@ -1678,7 +1680,7 @@ para um par só, e foi dividido em dois pares (o plano diz quais).
   caminhos do 15, inclusive as falhas do e-mail.
 
 Substituída em parte pela DEC-202: a Q-064 fechou. A confirmação fica só com o código no e-mail, sem outra conferência
-de idade, e quem confirma pelo adolescente é tratado como adulto; o risco da autodeclaração, descrito acima, fica aceito.
+de idade, e quem confirma pelo adolescente é tratado como adulto; o risco da autodeclaração, descrito acima, fica.
 
 ## DEC-136 — As telas reais de Privacidade e dados, Excluir conta e o "Desfazer"
 
@@ -3324,7 +3326,7 @@ viram tarefas em `docs/questoes-abertas.md` ("Tarefas fora do esqueleto"):
 
 A Q-010 (subtítulo de loja) sai da lista: o Toada é um site.
 
-Substituída em parte pela DEC-199: o Jean decidiu em 09/12/2026 o encarregado de dados (DEC-199), o que o responsável
+Substituída em parte pelas DEC-199 a DEC-202: o Jean decidiu em 09/12/2026 o encarregado de dados (DEC-199), o que o responsável
 vê (DEC-200), quem revisa as mensagens de segurança (DEC-201) e a aferição da idade (DEC-202); o advogado confere na
 revisão geral (Q-006).
 

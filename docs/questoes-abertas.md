@@ -10,7 +10,7 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-270**. (A Q-129, a Q-228 e a Q-229 ficaram sem uso.)
+Próximo número livre: **Q-273**. (A Q-129, a Q-228 e a Q-229 ficaram sem uso; a Q-270 é do PR da marca.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
@@ -23,7 +23,9 @@ dos códigos) virou a DEC-111. A última da Fase 2, a Q-174, virou a DEC-089; as
 Q-181) viraram as DEC-095 a DEC-099 e a DEC-101, e a Q-180 saiu com o Supabase (DEC-110); o nome do app (Q-182) virou a
 DEC-102, e o artigo (Q-185), a DEC-105. Depois vêm as tarefas do Jean, separadas: não mudam o fluxo nem o desenho.
 
-Nenhuma em aberto no momento.
+- **Q-272** "Trocar e-mail" em V12: o adolescente pode trocar o e-mail do responsável depois do convite? A DEC-138 o
+  deixou para depois da Q-065, junto com o "Compartilhar com o responsável", e a DEC-200 não responde. Sem sugestão; o
+  Jean decide (arvore.md, V12).
 
 ## Tarefas fora do esqueleto (DEC-031)
 
@@ -61,7 +63,12 @@ A lista do que o Jean faz à mão é a [saas-standards#2](https://github.com/Blu
 
 **Tarefas jurídicas do Jean (DEC-036)**
 - **Q-006** Revisão geral de proteção de dados e saúde antes do lançamento (fortemente recomendada pelos 14 anos),
-  incluindo o texto da devolução (DEC-034). Vai a um advogado (DEC-110).
+  incluindo o texto da devolução (DEC-034). Vai a um advogado (DEC-110). Junto com a DEC-202 (só o código no e-mail),
+  o advogado olha o Decreto 12.880/2026, que veda a "mera autodeclaração" onde a verificação de idade é exigida
+  ([pesquisa/regulacao.md](pesquisa/regulacao.md), seção 5).
+- **Q-271** Os exames de 14 a 17 (R7, entrega 4): o responsável continua enviando os exames e vendo os textos fixos,
+  ou só envia, e os textos ficam só com o adolescente, com o valor crítico chegando ao responsável como aviso de
+  segurança? **Sugestão:** a segunda (DEC-200; arvore.md, R7).
 - **Q-018** A vigência da Res. CFN 856/2026 e o PL 2338/2023.
 - **Q-011** O pedido da marca no INPI (pessoa física ou CNPJ; com ou sem agente), e a busca de "Dani" (o nome da IA,
   DEC-041) nas classes 9, 41 e 44.

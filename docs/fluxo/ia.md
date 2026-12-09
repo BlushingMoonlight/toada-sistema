@@ -570,7 +570,7 @@ Nenhuma em aberto. Respondidas (as últimas, as do PR 19a e do PR 19b, viraram a
     treinar", "fiz jejum longo de 16h" e "não tenho dor no peito" ficam, por serem mais seguros, e "dor joelho" e "o
     joelho está doendo" não acendem (DEC-198).
 16. ~~O aviso ao responsável de 14 a 17 (a 9.6 e a 9.8)~~ → um e-mail fixo pelo Resend, sem conteúdo de saúde, no
-    padrão do `sql/018`, num PR próprio do 21 (DEC-198, DEC-200).
+    padrão do `sql/018` (DEC-198, DEC-200).
 17. ~~A memória, a conversa ao retirar a saúde e o erro 400~~ → a `memoria` entra com V7, num PR próprio, depois da
     calibração; retirar a saúde fecha a Dani e a conversa fica até a pessoa apagar, como a tela de retirar diz; o 400
     vai ao administrador como falha, e a pessoa lê "não consegui" (DEC-198).

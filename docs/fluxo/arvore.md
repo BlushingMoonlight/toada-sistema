@@ -566,8 +566,8 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 - **Dados:** `retorno_mes` (workflow 66), `resumo_semana`, `marcos`, `peso_tendencia`, `recordes`, `constancia`,
   `teste_fisico`, `relatorio_profissional`.
 - **Vai para:** conversa (falar da proposta), E6, E9.
-- **De 14 a 17:** igual, sem peso nem corpo; no "Levar ao profissional", o adolescente escolhe, e o responsável não
-  vê sem ele querer.
+- **De 14 a 17:** igual, sem peso nem corpo; no "Levar ao profissional", o adolescente escolhe; o responsável
+  não vê, e o que o adolescente baixa é dele (DEC-200).
 - **Entrega:** 4.
 
 #### Testes (E9) — 2 toques, só 18 ou mais (DEC-063)
@@ -607,7 +607,7 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 | Privacidade e dados (V10) | "Baixar meus dados" | os `consentimentos` (e retirar cada um, inclusive o dos exames e o dos dados de saúde; o de saúde retirado se dá de novo ali mesmo, depois de ler o texto do passo 3, +1 toque, e, de 14 a 17, só se o próprio adolescente retirou, DEC-135, DEC-136; a IA fora do Brasil se dá ou se retira ali, depois de ler o texto do passo 3b, +1 toque, e, de 14 a 17, a do adolescente sozinha não abre a Dani, DEC-167), o que é guardado e onde; no fim e separado, "Excluir conta" | 2 |
 | Excluir conta (V11) | "Excluir conta e dados" | o que será apagado, quando, e o que não dá para desfazer; confirmação escrevendo uma palavra | 3 |
 | Desfazer a exclusão (V11a), tela de passo, fora do app: abre pelo link do e-mail do pedido (DEC-136) | "Desfazer a exclusão" | que a conta volta como estava e que a pessoa entra de novo pelo código no e-mail; feito, "A conta voltou" e "Entrar"; link usado ou vencido, o aviso e "Entrar". Só desfaz com o toque, nunca só por abrir o link. Quem perdeu o e-mail: na entrada, depois do código, a conta sendo excluída mostra "Mandar o e-mail de novo", e o código novo troca o anterior (DEC-141); na exclusão pedida pelo responsável, o e-mail novo vai para ele, que pediu, e o adolescente vê isso (DEC-142) | 1 (do e-mail) |
-| Responsável (V12), só de 14 a 17 | "Reenviar convite" (enquanto não confirmado) | quem é o responsável, o estado do vínculo e o que ele vê e controla: vê só o vínculo e os avisos de segurança, nunca a conversa com a Dani, a comida nem o peso (DEC-200); controla as permissões, os avisos e o tempo de uso (R3, R4); e, na entrega 4, pode enviar exames (R7) | 2 |
+| Responsável (V12), só de 14 a 17 | "Reenviar convite" (enquanto não confirmado) | quem é o responsável, o estado do vínculo e o que ele vê e controla: vê só o vínculo e os avisos de segurança, nunca a conversa com a Dani, a comida nem o peso (DEC-200); controla as permissões, os avisos e o tempo de uso (R3, R4); e, na entrega 4, pode enviar exames (R7; o que ele vê ali espera a Q-271). "Trocar e-mail" espera a Q-272 | 2 |
 
 ### O que muda de 14 a 17 anos (modo adolescente, DEC-012)
 
@@ -671,7 +671,7 @@ O responsável entra pelo convite (código no e-mail) e vê só o que é dele.
 - **Ação principal:** no primeiro acesso, "Confirmar o vínculo"; depois, abrir o adolescente vinculado.
 - **O que mostra:** o adolescente vinculado (R2), com o estado da conta; as configurações e os consentimentos (R3), que
   ele pode deixar mais restritos; os avisos e o tempo de uso (R4); os exames
-  do adolescente (R7); e, no fim e separado, encerrar o vínculo ou excluir a conta do adolescente (R5). A área é a
+  do adolescente (R7; o que ele vê ali espera a Q-271); e, no fim e separado, encerrar o vínculo ou excluir a conta do adolescente (R5). A área é a
   mesma de 14 a 17 anos (DEC-035).
 - **O que não mostra** (DEC-200): a conversa com a Dani, os registros de comida e de peso e a memória. O responsável
   vê só o vínculo (com as configurações e os consentimentos que ele controla) e os avisos de segurança, que chegam a
@@ -765,6 +765,8 @@ O responsável entra pelo convite (código no e-mail) e vê só o que é dele.
   responsável e para o adolescente, sem texto gerado pela IA e sem "você tem"; a indicação é o pediatra ou hebiatra;
   sem hormônios; o exame nunca é ligado a peso ou corpo; sem sugestão de comida ou suplemento por causa do exame. Valor
   crítico: a mesma mensagem fixa e o mesmo alerta, para o adolescente e para o responsável.
+- **O que o responsável vê aqui espera a Q-271** (DEC-200): continuar vendo os textos fixos, ou só enviar, com os
+  textos só para o adolescente e o valor crítico chegando ao responsável como aviso de segurança.
 - **Entrega:** 4.
 
 ## Resumo dos toques (do Início)
@@ -816,7 +818,15 @@ estão aqui, sem redesenhar. A frente profissional (20/11/2026) acrescenta itens
 
 ## Questões abertas para o Jean
 
-Nenhuma em aberto. Respondidas:
+Em aberto (da DEC-200; também em [questoes-abertas.md](../questoes-abertas.md)):
+
+- **Q-271** O que o responsável vê em R7: continua vendo os textos fixos dos exames que envia, ou só envia, e os
+  textos ficam só com o adolescente, com o valor crítico chegando a ele como aviso de segurança? **Sugestão:** a
+  segunda. Tarefa jurídica do Jean.
+- **Q-272** "Trocar e-mail" em V12: o adolescente pode trocar o e-mail do responsável depois do convite? A DEC-200 não
+  responde; sem sugestão.
+
+Respondidas:
 
 1. ~~A conversa como seção ou como companhia~~ → companhia a 1 toque, e o Início é o Hoje (DEC-007).
 2. ~~A ação principal do Início muda com o momento~~ → fica (DEC-027).

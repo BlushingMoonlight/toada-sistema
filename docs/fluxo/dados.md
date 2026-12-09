@@ -106,7 +106,7 @@ O Modo profissional (`modo_profissional`) não é um dado da pessoa: é uma chav
 
 | Nome | O que é | Unidade | Obr. | Quando | Origem | Usa | Muda | Sens. |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `restricoes` | O que não pode comer: alergia, intolerância (lactose, glúten), outra. Em V4, as opções são lactose, glúten, amendoim, frutos do mar, ovo e castanhas (ovo e castanhas entram no próximo PR de V4, DEC-198); a restrição por religião fica para a conversa com a Dani | lista | N | Antes do uso (antes da primeira sugestão de comida) | Pessoa | Motor, Personal | S | S |
+| `restricoes` | O que não pode comer: alergia, intolerância (lactose, glúten), outra. Em V4, as opções são lactose, glúten, amendoim, frutos do mar, ovo e castanhas (ovo e castanhas pela DEC-198); a restrição por religião fica para a conversa com a Dani | lista | N | Antes do uso (antes da primeira sugestão de comida) | Pessoa | Motor, Personal | S | S |
 | `escolhas_alimentares` | Vegetariano, vegano, sem carne vermelha, religião | lista | N | Antes do uso | Pessoa | Personal | S | S |
 | `nao_gosta` | O que a pessoa não come por gosto (até 30 itens, na `preferencias_comida`, mudados em V4, DEC-182) | lista | N | Aos poucos | Pessoa | Personal | S | N |
 | `como_come_hoje` | Quantas refeições, em que horários, o que é típico, onde come (casa, marmita, restaurante). Deduzido dos registros da primeira semana e confirmado no dia 8 (DEC-062) | texto e horários | N | Inferido e confirmado | IA e Pessoa (confirma) | Personal | S | S |
