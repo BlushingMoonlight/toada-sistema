@@ -1,4 +1,4 @@
--- 062_medidas.sql — As medidas do corpo (Medidas do corpo, E6; entrega 4, DEC-271).
+-- 049_medidas.sql — As medidas do corpo (Medidas do corpo, E6; entrega 4, DEC-271).
 --
 -- O que é: as 11 medidas da fita abertas em Registrar medidas (na entrega 1, só a cintura, DEC-175); a toada.mudou_medida
 --   (a reta pelas 3 últimas medidas da mesma série, conhecimento/medidas/mudou.md: "mudou" só acima de 2 cm, DEC-066); e
@@ -63,7 +63,7 @@ BEGIN
   RETURN jsonb_build_object('ok', true, 'gravadas', v_n, 'lado', v_lado);
 END
 $fn$;
-COMMENT ON FUNCTION toada.registrar_medidas(uuid, jsonb) IS 'Workflow 11 (POST /perfil/medidas, a cintura de V2) e 64 (POST /medidas, E6): grava as medidas da fita (as 11 do dicionário, até 11 por pedido; 15 a 250 cm, uma casa), todas ou nenhuma, e o lado das medidas de um lado só. Só 18 ou mais (DEC-066), com o consentimento de saúde (sql/062, DEC-271).';
+COMMENT ON FUNCTION toada.registrar_medidas(uuid, jsonb) IS 'Workflow 11 (POST /perfil/medidas, a cintura de V2) e 64 (POST /medidas, E6): grava as medidas da fita (as 11 do dicionário, até 11 por pedido; 15 a 250 cm, uma casa), todas ou nenhuma, e o lado das medidas de um lado só. Só 18 ou mais (DEC-066), com o consentimento de saúde (sql/049, DEC-271).';
 
 -- ---------------------------------------------------------------------------------------------------------------
 -- 2. "Mudou" ou "ficou igual" (conhecimento/medidas/mudou.md; DEC-066)
@@ -128,7 +128,7 @@ BEGIN
       'altura', CASE WHEN v_c.altura_cm IS NOT NULL THEN jsonb_build_object('cm', v_c.altura_cm, 'medida_em', v_c.altura_em,
                        'proxima', ((coalesce(v_c.altura_em, v_c.atualizado_em) AT TIME ZONE 'America/Sao_Paulo')::date + interval '3 months')::date) END);
   END IF;
-  -- O alerta aberto ou o histórico declarado na triagem (como o sql/061, DEC-270).
+  -- O alerta aberto ou o histórico declarado na triagem (como o sql/048, DEC-270).
   v_ta := coalesce(v_r -> 'alertas', '[]'::jsonb) ? 'transtorno_alimentar'
           OR coalesce(v_r -> 'motivos', '[]'::jsonb) ? 'historico_ta';
   FOREACH v_t IN ARRAY v_ord LOOP
@@ -197,19 +197,20 @@ DECLARE
 BEGIN
   IF v_m IS NOT NULL THEN RETURN jsonb_build_object('ok', false, 'motivo', v_m); END IF;
   v_r := toada.restricoes(p_pessoa);
-  IF v_r ->> 'faixa_etaria' IS DISTINCT FROM '18+' THEN
-    -- De 14 a 17: nada de peso, cintura nem gordura (DEC-066); só a altura, com a próxima medida.
-    RETURN jsonb_build_object('ok', true, 'faixa_etaria', v_r ->> 'faixa_etaria',
-                              'altura', toada.medidas_do_corpo(p_pessoa) -> 'altura');
-  END IF;
   v_p := toada.evolucao_peso(p_pessoa);
+  IF v_r ->> 'faixa_etaria' IS DISTINCT FROM '18+' THEN
+    -- De 14 a 17: o peso (DEC-270) e a altura com a próxima medida; sem cintura nem gordura (DEC-066).
+    RETURN jsonb_build_object('ok', true, 'faixa_etaria', v_r ->> 'faixa_etaria',
+      'peso', jsonb_build_object('tendencia', v_p -> 'tendencia', 'pesagens_no_total', v_p -> 'pesagens_no_total'),
+      'altura', toada.medidas_do_corpo(p_pessoa) -> 'altura');
+  END IF;
   RETURN jsonb_build_object('ok', true, 'faixa_etaria', '18+',
     'peso', jsonb_build_object('tendencia', v_p -> 'tendencia', 'pesagens_no_total', v_p -> 'pesagens_no_total'),
     'medidas', jsonb_build_object('cintura', v_p -> 'cintura',
                                   'tipos', (SELECT count(DISTINCT tipo) FROM toada.medidas WHERE pessoa_id = p_pessoa)));
 END
 $fn$;
-COMMENT ON FUNCTION toada.evolucao(uuid) IS 'Workflow 62 (POST /evolucao, E): o peso pela tendência e o resumo das medidas, de 18 anos em diante; de 14 a 17, a altura com a próxima medida. As outras partes da entrega 4 acrescentam as suas chaves. Recusa sem o consentimento de saúde e com a conta à espera do responsável.';
+COMMENT ON FUNCTION toada.evolucao(uuid) IS 'Workflow 62 (POST /evolucao, E): o peso pela tendência e o resumo das medidas, de 18 anos em diante; de 14 a 17, o peso (DEC-270) e a altura com a próxima medida. As outras partes da entrega 4 acrescentam as suas chaves. Recusa sem o consentimento de saúde e com a conta à espera do responsável.';
 
 -- ---------------------------------------------------------------------------------------------------------------
 -- 5. Ninguém de fora: o app só chega ao banco pelo n8n (DEC-098)

@@ -14,7 +14,7 @@
       "parameters": {
         "height": 520,
         "width": 680,
-        "content": "## Evolução - Dados (o app: E e E2)\n\nDois webhooks do app (arvore.md, E e E2). Os dois leem o token do cabeçalho Authorization e chamam o **porteiro (workflow 03)**: só a própria pessoa (`quem` = pessoa) segue. POST (DEC-174).\n\n1. **/evolucao** {}: a **toada.evolucao** (sql/061, DEC-270): o que a seção Evolução mostra. Nesta parte, o peso pela tendência e o resumo das medidas, de 18 anos em diante; de 14 a 17, só a faixa (sem peso nem corpo, DEC-066). As partes seguintes da entrega 4 acrescentam o resumo da semana, a constância, a força, a corrida, os marcos, os exames e os testes.\n2. **/evolucao/peso** {}: a **toada.evolucao_peso** (E2): a tendência e o gráfico das 8 semanas, as pesagens, a cintura, a cintura pela altura e a gordura estimada (as duas fechadas com o alerta de transtorno alimentar), com os dados do \"Por que este número\". Só 18 ou mais.\n\nSem o consentimento de saúde, ou com a conta à espera do responsável, nada. Sem IA. Nenhuma execução fica guardada."
+        "content": "## Evolução - Dados (o app: E e E2)\n\nDois webhooks do app (arvore.md, E e E2). Os dois leem o token do cabeçalho Authorization e chamam o **porteiro (workflow 03)**: só a própria pessoa (`quem` = pessoa) segue. POST (DEC-174).\n\n1. **/evolucao** {}: a **toada.evolucao** (sql/048, DEC-270): o que a seção Evolução mostra. Nesta parte, o peso pela tendência e o resumo das medidas, de 18 anos em diante; de 14 a 17, só a faixa (sem peso nem corpo, DEC-066). As partes seguintes da entrega 4 acrescentam o resumo da semana, a constância, a força, a corrida, os marcos, os exames e os testes.\n2. **/evolucao/peso** {}: a **toada.evolucao_peso** (E2): a tendência e o gráfico das 8 semanas, as pesagens, a cintura, a cintura pela altura e a gordura estimada (as duas fechadas com o alerta de transtorno alimentar), com os dados do \"Por que este número\". Só 18 ou mais.\n\nSem o consentimento de saúde, ou com a conta à espera do responsável, nada. Sem IA. Nenhuma execução fica guardada."
       }
     },
     {
@@ -172,7 +172,7 @@
       ],
       "parameters": {
         "operation": "executeQuery",
-        "query": "-- E: o que a seção Evolução mostra (sql/061).\nSELECT toada.evolucao($1::uuid) AS r;",
+        "query": "-- E: o que a seção Evolução mostra (sql/048).\nSELECT toada.evolucao($1::uuid) AS r;",
         "options": {
           "queryReplacement": "={{ [ $json.pessoa_id ] }}"
         }

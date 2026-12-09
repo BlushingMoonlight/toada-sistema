@@ -1,4 +1,4 @@
--- testes/sql/evolucao_peso.sql — O teste do peso pela tendência, da cintura pela altura e da gordura estimada (sql/061,
+-- testes/sql/evolucao_peso.sql — O teste do peso pela tendência, da cintura pela altura e da gordura estimada (sql/048,
 -- DEC-270).
 --
 -- O que é: pessoas inventadas, numa transação que volta atrás no fim (o scripts/testar_sql.mjs roda com ROLLBACK).
@@ -123,13 +123,14 @@ BEGIN
   n := n + 1; ASSERT r -> 'gordura_estimada' = 'null'::jsonb AND r -> 'cintura_altura' = 'null'::jsonb AND r -> 'cintura' = 'null'::jsonb AND (r ->> 'fechado_por_alerta')::boolean,
                  'histórico de transtorno alimentar: fechadas também; veio ' || r::text;
 
-  -- De 14 a 17: a pesagem entra (o IMC por idade, interno), mas a evolução não mostra peso, cintura nem gordura.
+  -- De 14 a 17: o peso aparece (decisão do Jean, DEC-270), sem cintura, cintura pela altura nem gordura (DEC-066).
   r := toada.registrar_peso(lucas, '{"id_local": "lucas-0001", "peso_kg": 58}');
-  n := n + 1; ASSERT r = '{"ok": true, "faixa_etaria": "14-17"}'::jsonb, '14 a 17: grava e devolve só o ok; veio ' || r::text;
-  n := n + 1; ASSERT (SELECT count(*) FROM toada.pesagens WHERE pessoa_id = lucas) = 1, '14 a 17: a pesagem entrou';
-  n := n + 1; ASSERT toada.evolucao_peso(lucas) ->> 'motivo' = 'so_18', '14 a 17: E2 recusa';
+  n := n + 1; ASSERT r ->> 'ok' = 'true' AND r ->> 'faixa_etaria' = '14-17' AND (r ->> 'pesagens_no_total')::int = 1, '14 a 17: grava e devolve E2; veio ' || r::text;
+  n := n + 1; ASSERT r -> 'cintura' = 'null'::jsonb AND r -> 'cintura_altura' = 'null'::jsonb AND r -> 'gordura_estimada' = 'null'::jsonb,
+                 '14 a 17: sem cintura, cintura pela altura nem gordura';
+  n := n + 1; ASSERT toada.evolucao_peso(lucas) ->> 'ok' = 'true', '14 a 17: E2 abre';
   r := toada.evolucao(lucas);
-  n := n + 1; ASSERT r ->> 'faixa_etaria' = '14-17' AND NOT r ? 'peso' AND NOT r ? 'medidas', '14 a 17: E sem peso nem medidas';
+  n := n + 1; ASSERT r ->> 'faixa_etaria' = '14-17' AND r ? 'peso' AND NOT r ? 'medidas', '14 a 17: E com o peso e sem as medidas; veio ' || r::text;
 
   -- A conta à espera do responsável: nada.
   UPDATE toada.pessoas SET estado = 'aguardando_responsavel' WHERE id = lucas;

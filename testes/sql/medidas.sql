@@ -1,4 +1,4 @@
--- testes/sql/medidas.sql — O teste das medidas do corpo (sql/062, DEC-271).
+-- testes/sql/medidas.sql — O teste das medidas do corpo (sql/049, DEC-271).
 --
 -- O que é: pessoas inventadas, numa transação que volta atrás no fim (o scripts/testar_sql.mjs roda com ROLLBACK).
 -- Nenhum dado de pessoa real: e-mails @exemplo.test, a Ana e o Lucas de jornadas.md.
