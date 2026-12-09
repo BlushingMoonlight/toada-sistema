@@ -9,7 +9,7 @@
 // As regras da família e das marcas (fonte de ferro, de cálcio, leguminosa, fruta ou verdura, tempero, origem animal)
 // ficam aqui, escritas a partir de conhecimento/nutricao/ideias-refeicao.md (seção 2) e
 // conhecimento/micronutrientes/grupos-semana.md ("Os grupos que o app conta" e "Como cada registro conta"). O que não
-// está escrito lá fica vazio, nunca inventado. Os alergênicos (contem) ficam vazios: nenhuma regra escrita (Q-231).
+// está escrito lá fica vazio, nunca inventado. Os alergênicos (contem) ficam vazios: nenhuma regra escrita (DEC-198: o CRN escreve).
 import fs from 'node:fs'; import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 

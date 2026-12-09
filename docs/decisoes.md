@@ -3,7 +3,153 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-198**.
+Próximo número livre: **DEC-203**.
+
+## DEC-202 — Quem confirma pelo adolescente é tratado como adulto: só o código no e-mail
+
+09/12/2026. Saiu no PR das respostas do Jean de 09/12, no `toada-sistema`. Responde a Q-064 (tarefa jurídica do
+Jean, DEC-036). Decisão do Jean: "quem confirma pelo adolescente é tratado como adulto; fica só o código no e-mail, sem
+outra conferência de idade."
+
+- **O que vale:** a confirmação do vínculo de 14 a 17 continua como a DEC-137 a fez: o responsável recebe o convite,
+  entra pelo código no e-mail e confirma, com as autorizações. Nenhuma outra conferência de idade entra (nem serviço de
+  aferição, nem documento): quem confirma é tratado como adulto, e a idade de quem usa o app é a data que a pessoa
+  digitou no começo.
+- **O risco, aceito:** um adolescente pode convidar outro e-mail dele mesmo, ou de um amigo, e confirmar sozinho
+  (DEC-137). O Jean aceita esse risco como o esforço razoável de verificação do Toada (ECA Digital e LGPD, art. 14,
+  § 5º); o advogado confere na revisão geral (Q-006).
+- **No banco:** nada muda. A confirmação segue anotando a aferição como `autodeclaracao` com o resultado `pendente` na
+  `toada.afericoes_idade` (`sql/010`, `sql/012` e `sql/023`); o `pendente` passa a querer dizer "sem outra
+  conferência". Trocar o nome do resultado, se um dia valer, é um SQL novo.
+- **No fluxo:** `entrada.md` (passo 17), `dados.md` (`afericao_idade`) e `jornadas.md` (a data que parece falsa) dizem
+  o mesmo. A DEC-137 e a DEC-012 ficam substituídas em parte (a aferição em aberto). Substitui, na DEC-031, a Q-064
+  como tarefa do advogado.
+- **O PR 20** deixa de esperar a Q-064; espera a revisão da seção 7 do `voz.md` (DEC-201).
+
+## DEC-201 — O Jean revisa as mensagens fixas de segurança e a lista de palavras de risco
+
+09/12/2026. Saiu no PR das respostas do Jean de 09/12, no `toada-sistema`. Responde a Q-016. Decisão do Jean: "o Jean
+revisa as mensagens fixas de segurança e a lista de palavras de risco (seção 7 do voz.md); o advogado confere na
+Q-006."
+
+- **Quem revisa:** o Jean, as mensagens fixas de segurança e a lista de palavras de risco da seção 7 do
+  [voz.md](design/voz.md) (a 7.1 já aprovada, DEC-071); o advogado confere na revisão geral de dados e saúde (Q-006),
+  antes do lançamento. Os textos novos de exame e de micronutrientes passam também pelo CRN ou pelo médico (DEC-058).
+- **Quando:** antes do PR 20, que abre o app (DEC-134). Fica como tarefa do Jean, sem número, em
+  [questoes-abertas.md](questoes-abertas.md) ("Do Jean") e na saas-standards#2. Revisado, cada texto é publicado pela
+  área do administrador (Textos, "Publicar", nível 3), e o workflow 21 deixa de responder `rascunho: true` nele
+  (DEC-180, DEC-198).
+- **No fluxo:** `ia.md`, `motor.md`, `administrador.md`, `voz.md`, `telas.md`, `funcionalidades.md` e o plano da
+  Fase 3 citam esta decisão. Substitui, na DEC-031, a Q-016 como tarefa do advogado.
+
+## DEC-200 — O responsável de 14 a 17 vê só o vínculo e os avisos de segurança
+
+09/12/2026. Saiu no PR das respostas do Jean de 09/12, no `toada-sistema`. Responde a Q-065 (tarefa jurídica do
+Jean, DEC-036). Decisão do Jean: "o responsável de 14 a 17 vê só o básico (o vínculo e os avisos de segurança); não vê
+a conversa com a Dani nem a comida e o peso."
+
+- **O que o responsável vê:** o vínculo (o adolescente, a idade, o estado da conta e o que ele mesmo controla: as
+  permissões, os consentimentos, os avisos e o tempo de uso, R2 a R5, DEC-035, DEC-140) e os avisos de segurança.
+- **O que ele não vê:** a conversa com a Dani, a comida (registros, metas e grupos da semana), o peso e a memória da
+  Dani. Nem compartilhados: "Compartilhar com o responsável" sai de V12 (DEC-138), e os grupos da semana deixam de
+  abrir para ele "se o adolescente quiser" (DEC-064). O que o adolescente baixa do app ("Baixar meus dados", "Levar ao
+  profissional") é dele.
+- **Os avisos de segurança:** chegam por um e-mail fixo pelo Resend, sem conteúdo de saúde (a Q-225, aceita na
+  DEC-198). As duas respostas se encaixam: o e-mail diz que há um aviso de segurança e o que fazer, nunca o que o
+  adolescente escreveu, comeu ou pesa.
+- **Os exames (R7, entrega 4):** o responsável segue sendo quem envia os exames de 14 a 17 e vê os textos fixos deles
+  (DEC-065, DEC-069), porque é ele quem os traz; o valor crítico é um aviso de segurança.
+- **No fluxo:** `arvore.md` (V12, a área do responsável, C10), `dados.md` (`grupos_semana`), `funcionalidades.md`
+  (11.04, 11.05 e 3.13) e `jornadas.md` dizem o mesmo. Substitui, na DEC-031, a Q-065 como tarefa do advogado.
+
+## DEC-199 — O encarregado de dados do Toada é o próprio Jean
+
+09/12/2026. Saiu no PR das respostas do Jean de 09/12, no `toada-sistema`. Responde a Q-013 (tarefa jurídica do
+Jean, DEC-036). Decisão do Jean: "o encarregado de dados é o próprio Jean, pelo e-mail de privacidade."
+
+- **Quem:** o encarregado pelo tratamento de dados pessoais do Toada (LGPD, art. 41) é o Jean, pelo contato de
+  privacidade que a Política já traz (DEC-159). Ele atende os pedidos das pessoas (ver, corrigir, levar, apagar,
+  retirar uma autorização) e fala com a ANPD.
+- **A Política:** a página do site (`privacidade/` do `toada`, versão 2026-12-v4) ainda não nomeia o encarregado. O
+  trecho "Quem cuida dos seus dados" está em [politica.md](juridico/politica.md) e entra na página num PR do `toada`,
+  com a versão e a data novas e o nome completo que o Jean escolher mostrar (a lei pede a identidade e o contato do
+  encarregado em público, art. 41, § 1º).
+- Substitui, na DEC-031, a Q-013 como tarefa do advogado.
+
+## DEC-198 — As Q-224 a Q-269 aceitas como sugeridas
+
+09/12/2026. Saiu no PR das respostas do Jean de 09/12, no `toada-sistema`. Decisão do Jean: "As Q-224 a Q-269 estão
+aceitas como sugeridas." No intervalo, a Q-228 e a Q-229 nunca foram usadas, a Q-230 já era a DEC-190 e a Q-268, a
+DEC-193. O que vale, uma linha por questão, e onde entra:
+
+- **Q-224** Até a revisão do Jean (DEC-201), o workflow 21 usa os rascunhos dos textos fixos e das palavras de risco do
+  `sql/024`, com `rascunho: true`; os falsos positivos mais seguros ficam, e os limites da dor articular também.
+- **Q-225** O aviso ao responsável de 14 a 17 (a 9.6 e a 9.8 do `ia.md`) é um e-mail fixo pelo Resend, sem conteúdo
+  de saúde, no padrão do `sql/018`, num PR próprio do 21 (coerente com a DEC-200).
+- **Q-226** A mensagem da Dani para hoje é gerada pela IA, uma vez por dia, ao abrir o Hoje, sem a pessoa esperar;
+  sem a Dani aberta (`pode_ir_a_ia`), nada. Entra num PR próprio do 23, com a Dani aberta.
+- **Q-227** A pergunta do dia é regra fixa no servidor, sem IA (o calendário com o texto do `voz.md` e uma tabela das
+  respostas), num PR próprio, agora que os PRs 21 e 22 saíram; as confirmações do que foi inferido vêm com os
+  registros que elas usam.
+- **Q-231** A base não marca o que não tem regra escrita: alergênicos vazios, origem animal só onde é clara, suco e
+  temperos fora das frutas e verduras, a lupa de sódio também nas preparações da TACO. O CRN escreve a regra dos
+  alergênicos antes de o 35 usar `restricoes`.
+- **Q-232** As faixas do número aproximado (base 20%, código 10%, foto 40%) ficam até o ensaio das 50 fotos e a
+  revisão do CRN.
+- **Q-233** O piso da gordura de 0,5 g/kg fica, e o CRN confirma ou troca na revisão dos protocolos.
+- **Q-234** Sem internet, só o que já estava na tela entra na fila, com o `id_local`; nada novo é buscado.
+- **Q-235** De 14 a 17, à espera do responsável, a comida e a água não gravam nada, e o app explica por quê.
+- **Q-236** A busca por nome nunca vai ao Open Food Facts; ele fica só no código de barras (o 32).
+- **Q-237** As medidas caseiras do IBGE ficam, citadas em cada linha (tarefa jurídica do Jean, confirmada).
+- **Q-238** Em "Baixar meus dados", de 14 a 17, na gestação e com transtorno alimentar, os itens saem sem as calorias,
+  o carboidrato e a gordura, e o sódio em mg não sai fora do Modo profissional; o dado fica no banco.
+- **Q-239** Os textos novos das telas da comida ficam e entram no `voz.md` num PR de texto.
+- **Q-240** As restrições de V4 ganham ovo e castanhas, no próximo PR de V4; a restrição por religião fica para a
+  conversa com a Dani.
+- **Q-241** Os alergênicos do Open Food Facts ficam fora (a coluna `contem` vazia) até a regra do CRN, antes do 35.
+- **Q-242** O produto do Open Food Facts vale 90 dias, o código sem produto 7, e no máximo 60 perguntas por minuto.
+- **Q-243** O crédito da ODbL em C4 e na busca basta, com a base sem publicar (tarefa jurídica do Jean, confirmada).
+- **Q-244** Os textos novos de C10 ficam; a frase de incentivo do protocolo entra com a Dani.
+- **Q-245** A "comida de verdade no dia" entra depois, quando o CRN marcar a base pela classificação NOVA.
+- **Q-246** Os produtos do código passam a contar como fonte de cálcio e de ferro quando o rótulo declara o nutriente,
+  pela regra que o CRN escrever.
+- **Q-247** O "Por que este número" dos grupos abre quando `grupos-semana.md` for aprovado, com as fontes do
+  protocolo.
+- **Q-248** C10 esconde as contagens também com o histórico de transtorno alimentar da triagem, num SQL novo.
+- **Q-249** A leitura da regra de menores da Anthropic e da transferência aos Estados Unidos (art. 33, VIII) vale com
+  as salvaguardas que o Toada já tem; a Política 2026-12-v4 e os textos v2 bastam (tarefa jurídica do Jean,
+  confirmada).
+- **Q-250** O Jean acha no artigo da Anthropic o system prompt de segurança infantil (ou pede pelo suporte); ele entra
+  na parte 1 das instruções de 14 a 17, e o mesmo SQL liga a chave `ia_14_a_17`. Até lá, a Dani fica fechada de 14 a
+  17. Fica como tarefa do Jean (o passo 9 do [roteiro](fase3/ligar-dani-e-foto.md)).
+- **Q-251** O Jean retira e autoriza de novo a IA fora do Brasil nas contas de teste dele (ou as exclui) antes do PR
+  20 (o passo 5 do roteiro).
+- **Q-252** A `memoria` entra num PR próprio, com a tela V7, depois da calibração (J10).
+- **Q-253** O "Ensaio da Dani" confere qual `anthropic-version` chega à API; se for o da credencial, um PR pequeno
+  acerta o pedido.
+- **Q-254** Retirar o consentimento de saúde fecha a Dani e a conversa fica até a pessoa apagar; a tela de retirar diz
+  isso, no PR da tela.
+- **Q-255** "Apagar a conversa" fica no fim de V7, no PR da tela; o "esquecer" fato a fato vem com a memória,
+  refazendo o resumo.
+- **Q-256** O 400 da API vai ao 01 como falha, e a pessoa lê "não consegui".
+- **Q-257** Os números da conversa (`toada.ia_config`) só mudam por SQL novo, sem tela, até a calibração.
+- **Q-258** O resumo segue contado como `conversa` na `uso_ia`; um SQL novo acrescenta `resumo` quando o Custo de IA
+  precisar separar.
+- **Q-259** O ensaio da Dani é o workflow 79; a DEC-187 fica substituída em parte (a calibração pelo 79, não pelo 78).
+- **Q-260** A recusa do modelo conta em `eventos_seguranca` como `recusa_ia`, sem a pessoa e sem o texto.
+- **Q-261** A foto para em 50 por pessoa por dia (`foto_teto_dia`).
+- **Q-262** A foto da tabela nutricional (C4) entra num PR próprio, depois do ensaio das 50 fotos.
+- **Q-263** A pergunta do óleo em C3 entra com um campo novo na resposta da foto, depois do ensaio.
+- **Q-264** De 14 a 17, sem a autorização das fotos, C2 mostra "As fotos esperam a autorização do responsável.", no
+  PR das telas do responsável.
+- **Q-265** O esforço `medium` e o teto de 4000 tokens da foto ficam até o ensaio das 50 fotos.
+- **Q-266** Mudar um item de uma refeição da foto deixa a confiança baixa enquanto houver item da foto, num SQL novo.
+- **Q-267** O ensaio da foto leva 10 fotos por pedido; se a Action passar do tempo, 5.
+- **Q-269** O teto de 200 mensagens à Dani por pessoa por dia fica; o número muda por SQL se o custo real pedir.
+
+Nenhum SQL nem workflow muda neste PR: cada item entra no PR que ele cita. Os documentos (`ia.md`, `arvore.md`,
+`arquitetura.md`, `dados.md`, `entrada.md`, `administrador.md`, `motor.md`, `funcionalidades.md`, o roteiro e o plano
+da Fase 3) passam a citar esta decisão.
 
 ## DEC-197 — As instruções da Dani sem nenhuma caloria para quem não vê calorias
 
@@ -283,6 +429,8 @@ propostas). O que muda no fluxo está no [ia.md](fluxo/ia.md) (seções 1, 5 e 6
 - **J11, quanto tempo a conversa fica:** as mensagens e o resumo da conversa ficam até a exclusão da conta, sem
   prazo menor, e vão em "Baixar meus dados". "Apagar tudo" apaga também a conversa (as mensagens e o resumo), além do
   perfil; a memória já sai por V7 e pela exclusão.
+
+Substituída em parte pela DEC-198: a calibração roda pelo workflow 79 (o ensaio da Dani), não pelo 78 (Q-259).
 
 ## DEC-186 — A IA do Toada é só o Claude (a API da Anthropic)
 
@@ -1459,6 +1607,9 @@ sobre o `010_responsavel` e a primeira metade do workflow 15 (DEC-137).
 - **Testado** no Chromium com as respostas do servidor simuladas, em 390 e 820 px, claro e escuro, com as capturas em
   `docs/design/capturas/app/responsavel/`.
 
+Substituída em parte pela DEC-200: "Compartilhar com o responsável" sai de V12, porque o responsável vê só o vínculo e
+os avisos de segurança.
+
 ## DEC-137 — O responsável de 14 a 17 no servidor: o convite, a entrada e a confirmação
 
 05/12/2026. O PR 10 da entrega 1 (DEC-123): o `010_responsavel` e a primeira metade do workflow 15, sobre as tabelas
@@ -1525,6 +1676,9 @@ para um par só, e foi dividido em dois pares (o plano diz quais).
   pelo 15).
 - **Testado** no Postgres local, com o Lucas (15 anos), a Ana adulta e a mãe, todos inventados: as funções do 010 e os
   caminhos do 15, inclusive as falhas do e-mail.
+
+Substituída em parte pela DEC-202: a Q-064 fechou. A confirmação fica só com o código no e-mail, sem outra conferência
+de idade, e quem confirma pelo adolescente é tratado como adulto; o risco da autodeclaração, descrito acima, fica aceito.
 
 ## DEC-136 — As telas reais de Privacidade e dados, Excluir conta e o "Desfazer"
 
@@ -2877,6 +3031,9 @@ Propostas aceitas pelo Jean em 19/11/2026.
   número, até um CRN assinar o protocolo.
 - **Q-151:** a conferência das fontes foi tentada com a rede liberada (20/11/2026).
 
+Substituída em parte pela DEC-200: de 14 a 17, o responsável não vê os grupos, nem se o adolescente quiser (a parte
+"salvo se o adolescente quiser" da Q-149).
+
 ## DEC-063 — As informações novas
 
 20/11/2026. Responde às Q-108 a Q-117 (`docs/pesquisa/informacoes-uteis.md`). Propostas aceitas pelo Jean em
@@ -3167,6 +3324,10 @@ viram tarefas em `docs/questoes-abertas.md` ("Tarefas fora do esqueleto"):
 
 A Q-010 (subtítulo de loja) sai da lista: o Toada é um site.
 
+Substituída em parte pela DEC-199: o Jean decidiu em 09/12/2026 o encarregado de dados (DEC-199), o que o responsável
+vê (DEC-200), quem revisa as mensagens de segurança (DEC-201) e a aferição da idade (DEC-202); o advogado confere na
+revisão geral (Q-006).
+
 ## DEC-030 — Técnica: Strava, bases de alimentos, exclusão e faixas dos workflows
 
 19/11/2026. Propostas do revisor, aceitas pelo Jean.
@@ -3327,6 +3488,9 @@ guarda nada. De **14 a 17 anos**, a conta fica no **modo adolescente**:
 
 O detalhe está em `docs/pesquisa/regulacao.md` (seção 5) e nos documentos de `docs/fluxo/`. O revisor recomenda
 fortemente levar este ponto ao advogado (Q-006). Decisão do Jean.
+
+Substituída em parte pela DEC-202: a aferição da idade fica na confirmação do responsável pelo código no e-mail,
+sem outra conferência; quem confirma é tratado como adulto.
 
 ## DEC-011 — Profissionais responsáveis: sim, mas o desenho não depende deles
 

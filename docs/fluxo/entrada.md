@@ -194,9 +194,9 @@ O começo é o mesmo, com estas diferenças:
   (DEC-063). A primeira semana de treino usa o modelo pronto para adolescentes (sem teste de carga máxima, progressão
   mais lenta).
 - **Passo 17 (de 14 a 17, DEC-035):** o e-mail do responsável. O responsável recebe um convite, cria a própria conta de
-  responsável (código no e-mail) e confirma o vínculo e os consentimentos. A confirmação dele também serve de
-  conferência da idade; o método para adultos com sinais de ser mais novos é a tarefa Q-064 (tarefa jurídica do Jean,
-  DEC-036).
+  responsável (código no e-mail) e confirma o vínculo e os consentimentos. Quem confirma pelo adolescente é tratado
+  como adulto: a confirmação pede só o código no e-mail do convite, sem outra conferência de idade, e a idade de quem
+  usa o app segue a data digitada (DEC-202).
 - **Até o responsável confirmar ("aguardando o responsável"):** a conta existe, mas só com o e-mail, a data de nascimento (de
   onde sai a faixa etária e o dia dos 18) e, no vínculo, o e-mail do responsável e o primeiro nome escrito no convite
   (para o responsável saber de quem é o pedido); o nome passa para a conta quando ele confirma (DEC-126, DEC-137). O app funciona com o que é calculado no aparelho (metas, modelo de treino,
@@ -293,22 +293,13 @@ Se a pessoa contar algo na conversa antes da hora ("sou vegetariano"), a Dani gu
 
 ## Questões abertas para o Jean
 
-Em aberto (do PR 19c, DEC-181; também em [questoes-abertas.md](../questoes-abertas.md)):
-
-- **Q-227** A pergunta do dia no Hoje (o "Aos poucos"): o calendário e as regras estão desenhados, mas não o servidor
-  (onde ficam as respostas e o "Agora não", que volta em 7 dias; quem escolhe a pergunta do dia; em que PR entra). O
-  servidor do Hoje (PR 19c, DEC-181) a deixa de fora. **Sugestão:** regra fixa no servidor, sem IA: o calendário daqui
-  com o texto da tela ([voz.md](../design/voz.md)) e uma tabela das respostas, num PR próprio depois dos PRs 21 e 22
-  (a cidade e o copo entram com a água); as confirmações do que foi inferido (DEC-062) entram quando houver os
-  registros que elas usam.
-
-Respondidas:
+Nenhuma em aberto. Respondidas:
 
 1. ~~Conta no fim ou no começo~~ → no fim, pelo código por e-mail (DEC-027).
 2. ~~Entrar com Apple ou Google~~ → desenhado no passo 15, na entrega 5 (DEC-027).
 3. ~~Triagem no começo~~ → fica como está (DEC-027); vira a lista própria com dois itens a mais (DEC-061).
-4. ~~Idade~~ → 14 anos, com o modo adolescente (DEC-012). Aferição e vínculo: tarefas jurídicas do Jean (DEC-031,
-   DEC-036).
+4. ~~Idade~~ → 14 anos, com o modo adolescente (DEC-012). A aferição é a confirmação do responsável pelo código no
+   e-mail, sem outra conferência (DEC-202); o responsável vê só o vínculo e os avisos de segurança (DEC-200).
 5. ~~Calendário "aos poucos"~~ → fica como está (DEC-027), com o ciclo menstrual (DEC-021) e o tom (DEC-020); com a
    inferência confirmada, o histórico de peso e o teste de campo (DEC-060, DEC-062).
 6. ~~Peso no começo~~ → obrigatório, com "não sei agora" (DEC-027).
@@ -324,6 +315,9 @@ Novas:
 
 12. ~~Q-157 Calorias para quem conta o histórico de transtorno alimentar~~ → somem por padrão (DEC-068).
 13. ~~Q-158 "Prefiro não dizer" no passo 13~~ → ritmo "devagar" e um lembrete (DEC-068).
-14. **Q-251** Os consentimentos dados com o texto da versão 1 nas contas de teste (o do provedor de antes; DEC-186).
-    É condição do PR 20: a Dani não abre para quem deu o consentimento da IA fora do Brasil na versão 1, que citava a
-    OpenAI. **Sugestão:** o PR 20 faz a porta pedir a versão 2, e o Jean autoriza de novo nas contas de teste dele.
+14. ~~Os consentimentos dados com o texto da versão 1 nas contas de teste~~ → a porta pede a versão 2, e o Jean
+    autoriza de novo nas contas de teste dele antes do PR 20 (DEC-198).
+15. ~~A pergunta do dia no Hoje~~ → regra fixa no servidor, sem IA: o calendário daqui com o texto da tela
+    ([voz.md](../design/voz.md)) e uma tabela das respostas, num PR próprio, agora que os PRs 21 e 22 saíram (a cidade
+    e o copo entram com a água); as confirmações do que foi inferido (DEC-062) entram quando houver os registros que
+    elas usam (DEC-198).

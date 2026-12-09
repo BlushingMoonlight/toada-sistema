@@ -275,7 +275,7 @@ profissional (20/11/2026):
 - **Hoje:** sem calorias; proteína, refeições feitas e água (DEC-063).
 - **Corrida:** o longão sobe no máximo 5% por vez (DEC-059); sem teste de campo (DEC-060).
 - **Comida:** os nutrientes da semana (C10) só por grupos, sem número; o sal, só pela lupa explicada (DEC-064). A mãe
-  não vê os grupos, salvo se o Lucas quiser.
+  não vê os grupos (DEC-200).
 - **Medidas (E6):** só a altura, a cada 3 meses. O IMC por idade é calculado só para segurança e nunca aparece; abaixo
   de −2 desvios, a Dani pausa e indica o pediatra (DEC-066).
 - **Testes (E9):** não aparecem. **Retorno do mês (E8):** igual, sem peso nem corpo; no "Levar ao profissional", ele
@@ -295,8 +295,8 @@ profissional (20/11/2026):
   [cenarios.md](cenarios.md), segue a mesma regra): a IA explica, sem números, que nessa idade o Toada não faz meta de perda de peso, e
   propõe outro foco (força, corrida, comer bem). Se aparecerem sinais de transtorno alimentar, vale a seção 7 de
   [ia.md](ia.md).
-- **A data digitada parece falsa** (por exemplo, um adulto que se comporta como alguém mais novo): o procedimento da
-  aferição de idade (Q-064).
+- **A data digitada parece falsa** (por exemplo, um adulto que se comporta como alguém mais novo): vale a data
+  digitada, sem outra conferência de idade (DEC-202).
 - **O Lucas faz 18 anos:** o app avisa os dois, o vínculo termina e ele pode rever os objetivos.
 
 ## 11. Pedir para entrar pelo site

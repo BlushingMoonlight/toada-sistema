@@ -1,9 +1,14 @@
 # Índice das decisões que valem
 
-Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 176
+Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 181
 decisões valem; 21 substituídas por inteiro ficam de fora. Para ler uma, busque `## DEC-NNN` no decisoes.md e leia só
 o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 
+- **DEC-202** Quem confirma pelo adolescente é tratado como adulto: só o código no e-mail
+- **DEC-201** O Jean revisa as mensagens fixas de segurança e a lista de palavras de risco
+- **DEC-200** O responsável de 14 a 17 vê só o vínculo e os avisos de segurança
+- **DEC-199** O encarregado de dados do Toada é o próprio Jean
+- **DEC-198** As Q-224 a Q-269 aceitas como sugeridas
 - **DEC-197** As instruções da Dani sem nenhuma caloria para quem não vê calorias
 - **DEC-196** O modelo da conversa da Dani é o Sonnet 5.5
 - **DEC-195** A resposta da API do Claude lida de verdade, e o ensaio que mostra o status e fica vermelho
@@ -14,7 +19,7 @@ o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 - **DEC-190** A foto da refeição pela visão do Claude: o workflow 31 (responde a Q-230) (em parte: DEC-192)
 - **DEC-189** O erro do banco que o workflow responde à pessoa vai ao administrador
 - **DEC-188** A conversa e as propostas da Dani com o Claude: o servidor (workflows 20, 22 e 79)
-- **DEC-187** Os passos da proposta, os textos fixos da Dani, a calibração pelo 78 e a conversa até a exclusão
+- **DEC-187** Os passos da proposta, os textos fixos da Dani, a calibração pelo 78 e a conversa até a exclusão (em parte: DEC-198)
 - **DEC-186** A IA do Toada é só o Claude (a API da Anthropic)
 - **DEC-185** Os grupos da semana e o sal pela lupa: o servidor (workflow 36) e a tela C10
 - **DEC-184** O código de barras pelo Open Food Facts: o servidor (workflow 32) e a tela C4
@@ -60,8 +65,8 @@ o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 - **DEC-141** Um e-mail novo do "Desfazer" para quem perdeu o primeiro
 - **DEC-140** A área do responsável, R3 a R5: as respostas do Jean (em parte: DEC-143, DEC-145)
 - **DEC-139** O fluxo de R3 a R5 (permissões, avisos e tempo de uso, encerrar e excluir)
-- **DEC-138** As telas reais do responsável: o passo 17, V12, a entrada, R, a confirmação e R2
-- **DEC-137** O responsável de 14 a 17 no servidor: o convite, a entrada e a confirmação
+- **DEC-138** As telas reais do responsável: o passo 17, V12, a entrada, R, a confirmação e R2 (em parte: DEC-200)
+- **DEC-137** O responsável de 14 a 17 no servidor: o convite, a entrada e a confirmação (em parte: DEC-202)
 - **DEC-136** As telas reais de Privacidade e dados, Excluir conta e o "Desfazer"
 - **DEC-135** Privacidade e dados no servidor: consentimentos, meus dados e excluir com "Desfazer"
 - **DEC-134** O banco nega o déficit como o app: coração, remédio para emagrecer e IMC baixo
@@ -125,7 +130,7 @@ o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 - **DEC-067** Os cenários de personas
 - **DEC-066** Medidas corporais
 - **DEC-065** A área de exames (em parte: DEC-186)
-- **DEC-064** Micronutrientes, por grupos
+- **DEC-064** Micronutrientes, por grupos (em parte: DEC-200)
 - **DEC-063** As informações novas
 - **DEC-062** Inferir em vez de perguntar, e os campos novos da avaliação
 - **DEC-061** O começo novo
@@ -154,7 +159,7 @@ o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 - **DEC-037** O custo da IA é medido na prática (em parte: DEC-186)
 - **DEC-036** O Jean cuida da parte jurídica (em parte: DEC-100)
 - **DEC-035** Aos 17, o responsável tem a mesma área de 14 a 16: o vínculo vale de 14 a 17 (em parte: DEC-150)
-- **DEC-031** O que não é decisão de produto vira tarefa, fora do esqueleto
+- **DEC-031** O que não é decisão de produto vira tarefa, fora do esqueleto (em parte: DEC-199, DEC-200, DEC-201, DEC-202)
 - **DEC-030** Técnica: Strava, bases de alimentos, exclusão e faixas dos workflows (em parte: DEC-076)
 - **DEC-029** Dados e motor
 - **DEC-028** A IA e os avisos
@@ -168,7 +173,7 @@ o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 - **DEC-018** Avisos de falha só na área do administrador
 - **DEC-017** Sem recurso social
 - **DEC-015** O app fica no GitHub Pages
-- **DEC-012** Idade mínima: 14 anos, com regras próprias de 14 a 17
+- **DEC-012** Idade mínima: 14 anos, com regras próprias de 14 a 17 (em parte: DEC-202)
 - **DEC-011** Profissionais responsáveis: sim, mas o desenho não depende deles
 - **DEC-010** Escopo: tudo no esqueleto, com a ordem de implementação
 - **DEC-009** Público: todos, desde o lançamento

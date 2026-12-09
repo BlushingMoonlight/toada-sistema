@@ -225,7 +225,7 @@ flowchart TD
   - a energia disponível baixa (DEC-055);
   - a mensagem do passo "Antes do déficit" do começo (DEC-061) e a resposta fixa de suplementos de 14 a 17 (DEC-056).
 - **Texto e versões (2 toques):** a versão em uso, as anteriores (com data) e "Nova versão". A versão nova fica como
-  **rascunho** até "Publicar" (nível 3); quem revisa o texto antes de publicar é a tarefa Q-016 (e, nos textos acima, o
+  **rascunho** até "Publicar" (nível 3); quem revisa os textos fixos de segurança antes de publicar é o Jean (DEC-201; e, nos textos acima, o
   CRN ou o médico, DEC-058). Publicar grava no registro quem e quando.
 
 ### Protocolos — 1 toque
@@ -328,8 +328,9 @@ Detalhe em [arquitetura.md](arquitetura.md) (faixa 70–79, DEC-030):
 
 ## Questões abertas para o Jean
 
-Quem revisa os textos fixos de segurança antes de "Publicar" é a tarefa Q-016, tarefa jurídica do Jean (DEC-031,
-DEC-036); os textos novos de exame e de micronutrientes passam também pelo CRN ou pelo médico (DEC-058).
+Quem revisa os textos fixos de segurança e a lista de palavras de risco antes de "Publicar" é o Jean, e o advogado
+confere na revisão geral (DEC-201); os textos novos de exame e de micronutrientes passam também pelo CRN ou pelo médico
+(DEC-058). Nenhuma em aberto.
 
 - ~~Q-215 Pausa e reativação de 14 a 17~~ → o responsável confirmado recebe o mesmo aviso, sem o motivo (DEC-160).
 - ~~Q-207 a Q-209 O pedido de acesso~~ → a confirmação, a recusa, os prazos e a idade (DEC-153).
@@ -339,8 +340,5 @@ DEC-036); os textos novos de exame e de micronutrientes passam também pelo CRN 
 - ~~Q-202 Como a primeira senha é criada~~ → por um código no e-mail, como na Central da RXSync (DEC-146).
 - ~~Q-174 Digitar o nome conta como toque?~~ → conta sempre (DEC-089).
 - ~~Q-162 Ao desligar o Modo profissional~~ → volta na próxima abertura, com uma mensagem da Dani (DEC-068).
-
-Em aberto (do PR 19b, DEC-188; também em [questoes-abertas.md](../questoes-abertas.md)):
-
-- **Q-260** A recusa do modelo conta em Segurança como `recusa_ia`, sem a pessoa e sem o texto. **Sugestão:** manter;
-  se as recusas subirem, o "Ensaio da Dani" mostra qual cenário recusa.
+- ~~Q-260 A recusa do modelo em Segurança~~ → conta como `recusa_ia`, sem a pessoa e sem o texto; se as recusas
+  subirem, o "Ensaio da Dani" mostra qual cenário recusa (DEC-198).
