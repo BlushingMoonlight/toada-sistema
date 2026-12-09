@@ -54,11 +54,13 @@ COMMENT ON FUNCTION toada.relogio_decifrar(text) IS 'Decifra o que a toada.relog
 CREATE TABLE IF NOT EXISTS toada.relogio_cliente (
   fabricante   text PRIMARY KEY CHECK (fabricante IN ('polar')),
   client_id    text NOT NULL CHECK (client_id ~ '^[A-Za-z0-9-]{8,64}$'),
+  webhook_url  text NOT NULL CHECK (webhook_url ~ '^https://[a-z0-9.-]+/webhook/polar$'),
   gravado_em   timestamptz NOT NULL DEFAULT now()
 );
 COMMENT ON TABLE  toada.relogio_cliente IS 'O cliente da Polar AccessLink: só o client id, que monta o endereço de autorização (DEC-300). O client secret nunca vem ao banco: fica na credencial "Polar AccessLink (Toada)" do n8n.';
 COMMENT ON COLUMN toada.relogio_cliente.fabricante IS 'polar (a Zepp saiu, DEC-203).';
 COMMENT ON COLUMN toada.relogio_cliente.client_id IS 'O client id da Polar, do segredo POLAR_CLIENT_ID, gravado pela Action no Merge. Não é segredo: aparece no endereço de autorização.';
+COMMENT ON COLUMN toada.relogio_cliente.webhook_url IS 'O endereço do webhook 45 (o N8N_URL da Action seguido de /webhook/polar), que o 49 cadastra na Polar.';
 COMMENT ON COLUMN toada.relogio_cliente.gravado_em IS 'Quando foi gravado ou trocado.';
 
 CREATE TABLE IF NOT EXISTS toada.relogio_webhook (
@@ -218,25 +220,27 @@ CREATE TRIGGER relogio_consentimento_mudou AFTER INSERT ON toada.consentimentos 
 -- ---------------------------------------------------------------------------------------------------------------
 
 -- O client id do segredo POLAR_CLIENT_ID (a Action, pelo 43, no Merge). Devolve só se mudou; nunca o valor.
-CREATE OR REPLACE FUNCTION toada.relogio_definir_cliente(p_fabricante text, p_client_id text)
+CREATE OR REPLACE FUNCTION toada.relogio_definir_cliente(p_fabricante text, p_client_id text, p_webhook_url text)
 RETURNS jsonb
 LANGUAGE plpgsql
 SET search_path = toada, public
 AS $fn$
 DECLARE
   v_id    text := trim(coalesce(p_client_id, ''));
-  v_antes text;
+  v_url   text := trim(coalesce(p_webhook_url, ''));
+  v_antes record;
 BEGIN
   IF p_fabricante IS DISTINCT FROM 'polar' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'fabricante_invalido'); END IF;
   IF v_id !~ '^[A-Za-z0-9-]{8,64}$' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'client_id_invalido'); END IF;
-  SELECT c.client_id INTO v_antes FROM toada.relogio_cliente c WHERE c.fabricante = p_fabricante;
-  IF v_antes IS NOT DISTINCT FROM v_id THEN RETURN jsonb_build_object('ok', true, 'mudou', false); END IF;
-  INSERT INTO toada.relogio_cliente (fabricante, client_id) VALUES (p_fabricante, v_id)
-  ON CONFLICT (fabricante) DO UPDATE SET client_id = EXCLUDED.client_id, gravado_em = now();
+  IF v_url !~ '^https://[a-z0-9.-]+/webhook/polar$' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'webhook_url_invalido'); END IF;
+  SELECT c.client_id, c.webhook_url INTO v_antes FROM toada.relogio_cliente c WHERE c.fabricante = p_fabricante;
+  IF FOUND AND v_antes.client_id = v_id AND v_antes.webhook_url = v_url THEN RETURN jsonb_build_object('ok', true, 'mudou', false); END IF;
+  INSERT INTO toada.relogio_cliente (fabricante, client_id, webhook_url) VALUES (p_fabricante, v_id, v_url)
+  ON CONFLICT (fabricante) DO UPDATE SET client_id = EXCLUDED.client_id, webhook_url = EXCLUDED.webhook_url, gravado_em = now();
   RETURN jsonb_build_object('ok', true, 'mudou', true);
 END
 $fn$;
-COMMENT ON FUNCTION toada.relogio_definir_cliente(text, text) IS 'Workflow 43 (a Action, com o segredo POLAR_CLIENT_ID): grava o client id da Polar. Devolve só se mudou (DEC-300).';
+COMMENT ON FUNCTION toada.relogio_definir_cliente(text, text, text) IS 'Workflow 43 (a Action, com o segredo POLAR_CLIENT_ID): grava o client id da Polar e o endereço do webhook 45. Devolve só se mudou (DEC-300).';
 
 -- O estado dos relógios da pessoa (V9 e V9b). Sem token, sem id na Polar.
 CREATE OR REPLACE FUNCTION toada.relogio_estado(p_pessoa uuid)
@@ -409,7 +413,7 @@ $fn$;
 COMMENT ON FUNCTION toada.relogio_polar_desconectado(uuid, boolean, boolean) IS 'Workflow 43: apaga o token na hora, marca desconectada, retira o consentimento relogio_polar e apaga os dados importados se a pessoa escolheu (DEC-086). Se a Polar não revogou, o token vai à fila do 49.';
 
 REVOKE ALL ON FUNCTION toada.relogio_cifrar(text), toada.relogio_decifrar(text), toada.relogio_token_saiu(),
-  toada.relogio_apagar_importados(uuid, text), toada.relogio_consentimento_mudou(), toada.relogio_definir_cliente(text, text),
+  toada.relogio_apagar_importados(uuid, text), toada.relogio_consentimento_mudou(), toada.relogio_definir_cliente(text, text, text),
   toada.relogio_estado(uuid), toada.relogio_polar_conectar(uuid, text), toada.relogio_polar_volta(text),
   toada.relogio_polar_gravar(uuid, bigint, text, integer), toada.relogio_polar_para_desconectar(uuid),
   toada.relogio_polar_desconectado(uuid, boolean, boolean) FROM PUBLIC;

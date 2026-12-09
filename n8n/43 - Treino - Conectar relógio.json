@@ -13,7 +13,7 @@
       "parameters": {
         "width": 700,
         "height": 640,
-        "content": "## Treino - Relógios: conexão (V9, V9a, V9b; DEC-086, DEC-300)\n\nSó a Polar (a Zepp saiu, DEC-203). Cinco webhooks:\n\n1. **/relogios** (o token no cabeçalho): o estado da Polar da pessoa (**toada.relogio_estado**), sem token nem id.\n2. **/relogio/polar/conectar** { versao }: \"Autorizo e conectar a Polar\" (V9a). Grava o consentimento relogio_polar com a versão do texto e devolve o endereço de autorização da Polar com um state de uso único (**toada.relogio_polar_conectar**).\n3. **GET /relogio/polar/volta** (o endereço de retorno cadastrado na Polar, sem sessão): confere o state (**toada.relogio_polar_volta**), troca o código pelo token (credencial **\"Polar AccessLink (Toada)\"**, Basic com o client id e o client secret), registra a pessoa na Polar (POST /v3/users, 409 = já registrada) e grava o token **cifrado** (**toada.relogio_polar_gravar**). Volta ao app em Você › Apps conectados com ?polar=conectada, recusou ou erro.\n4. **/relogio/polar/desconectar** { apagar }: revoga na Polar (DELETE /v3/users/{id}), apaga o token na hora e, se a pessoa escolheu, os dados importados (**toada.relogio_polar_desconectado**). A Polar fora do ar: o token vai à fila que o 49 revoga.\n5. **/relogio/polar/cliente** { client_id } (só a Action, credencial \"Token do deploy (GitHub)\"): grava o client id do segredo POLAR_CLIENT_ID.\n\nO token nunca vai à resposta, a log nem à IA. Não guarda execução, nem a com erro."
+        "content": "## Treino - Relógios: conexão (V9, V9a, V9b; DEC-086, DEC-300)\n\nSó a Polar (a Zepp saiu, DEC-203). Cinco webhooks:\n\n1. **/relogios** (o token no cabeçalho): o estado da Polar da pessoa (**toada.relogio_estado**), sem token nem id.\n2. **/relogio/polar/conectar** { versao }: \"Autorizo e conectar a Polar\" (V9a). Grava o consentimento relogio_polar com a versão do texto e devolve o endereço de autorização da Polar com um state de uso único (**toada.relogio_polar_conectar**).\n3. **GET /relogio/polar/volta** (o endereço de retorno cadastrado na Polar, sem sessão): confere o state (**toada.relogio_polar_volta**), troca o código pelo token (credencial **\"Polar AccessLink (Toada)\"**, Basic com o client id e o client secret), registra a pessoa na Polar (POST /v3/users, 409 = já registrada) e grava o token **cifrado** (**toada.relogio_polar_gravar**). Volta ao app em Você › Apps conectados com ?polar=conectada, recusou ou erro.\n4. **/relogio/polar/desconectar** { apagar }: revoga na Polar (DELETE /v3/users/{id}), apaga o token na hora e, se a pessoa escolheu, os dados importados (**toada.relogio_polar_desconectado**). A Polar fora do ar: o token vai à fila que o 49 revoga.\n5. **/relogio/polar/cliente** { client_id, webhook_url } (só a Action, credencial \"Token do deploy (GitHub)\"): grava o client id do segredo POLAR_CLIENT_ID e o endereço do webhook 45 (o N8N_URL seguido de /webhook/polar), que o 49 cadastra na Polar.\n\nO token nunca vai à resposta, a log nem à IA. Não guarda execução, nem a com erro."
       }
     },
     {
@@ -1153,9 +1153,9 @@
       ],
       "parameters": {
         "operation": "executeQuery",
-        "query": "-- O client id do segredo POLAR_CLIENT_ID (não é segredo: vai no endereço de autorização). Devolve só se mudou.\nSELECT toada.relogio_definir_cliente('polar', $1) AS r;",
+        "query": "-- O client id do segredo POLAR_CLIENT_ID (não é segredo: vai no endereço de autorização). Devolve só se mudou.\nSELECT toada.relogio_definir_cliente('polar', $1, $2) AS r;",
         "options": {
-          "queryReplacement": "={{ [ String(($json.body && $json.body.client_id) || '') ] }}"
+          "queryReplacement": "={{ [ String(($json.body && $json.body.client_id) || ''), String(($json.body && $json.body.webhook_url) || '') ] }}"
         }
       },
       "credentials": {

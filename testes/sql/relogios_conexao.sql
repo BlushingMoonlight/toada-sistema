@@ -27,9 +27,10 @@ BEGIN
   ASSERT r -> 'relogios' -> 0 ->> 'estado' = 'desconectada', 'nunca conectou: desconectada';
   ASSERT (toada.relogio_polar_conectar(ana, 'relogio-polar-1') ->> 'motivo') = 'polar_indisponivel', 'sem client id, recusa';
 
-  ASSERT (toada.relogio_definir_cliente('polar', 'abc 123') ->> 'motivo') = 'client_id_invalido', 'client id com espaço recusado';
-  ASSERT (toada.relogio_definir_cliente('polar', '1a2b3c4d-0000-4000-8000-aaaabbbbcccc') ->> 'mudou')::boolean, 'grava o client id';
-  ASSERT NOT (toada.relogio_definir_cliente('polar', '1a2b3c4d-0000-4000-8000-aaaabbbbcccc') ->> 'mudou')::boolean, 'o mesmo não muda';
+  ASSERT (toada.relogio_definir_cliente('polar', 'abc 123', 'https://exemplo.test/webhook/polar') ->> 'motivo') = 'client_id_invalido', 'client id com espaço recusado';
+  ASSERT (toada.relogio_definir_cliente('polar', '1a2b3c4d-0000-4000-8000-aaaabbbbcccc', 'https://exemplo.test/webhook/polar') ->> 'mudou')::boolean, 'grava o client id';
+  ASSERT NOT (toada.relogio_definir_cliente('polar', '1a2b3c4d-0000-4000-8000-aaaabbbbcccc', 'https://exemplo.test/webhook/polar') ->> 'mudou')::boolean, 'o mesmo não muda';
+  ASSERT (toada.relogio_definir_cliente('polar', '1a2b3c4d-0000-4000-8000-aaaabbbbcccc', 'http://exemplo.test/webhook/polar') ->> 'motivo') = 'webhook_url_invalido', 'só https';
   RAISE NOTICE 'ok: o client id';
 
   -- Sem o consentimento dos dados de saúde, não conecta.

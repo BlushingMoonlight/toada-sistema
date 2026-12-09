@@ -13,7 +13,7 @@ Próximo número livre: **DEC-208**.
 - **As credenciais (o valor nunca entra no repositório):** o client id e o client secret ficam na credencial
   **"Polar AccessLink (Toada)"** do n8n, do tipo Basic Auth, que troca o código pelo token. O client id também fica no
   segredo **`POLAR_CLIENT_ID`** do `toada-sistema`, porque monta o endereço de autorização (ele não é segredo: aparece
-  no endereço); a Action o grava no banco pelo 43 a cada Merge (`scripts/polar_cliente.mjs`). Até a credencial existir,
+  no endereço); a Action o grava no banco pelo 43 a cada Merge (`scripts/polar_cliente.mjs`), junto com o endereço do webhook 45 (o `N8N_URL` seguido de `/webhook/polar`), que o 49 cadastra na Polar. Até a credencial existir,
   ela fica "pendente" (DEC-188): o 43 fica desligado e a Polar aparece indisponível em Apps conectados.
 - **O endereço de retorno:** `<API>/webhook/relogio/polar/volta` (o `N8N_URL`), o padrão cadastrado na Polar. A volta
   leva a pessoa a Você › Apps conectados com `?polar=conectada`, `recusou` ou `erro`.
