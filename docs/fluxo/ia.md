@@ -420,6 +420,8 @@ no lugar marcado:
   atrapalhar o treino e a saúde. Tirei o déficit por enquanto. Vale conversar com um nutricionista ou um médico."
 - **De 14 a 17:** "...Vou avisar o seu responsável, e vale conversar com o seu pediatra."
 - **Ações:** "Entendi" · "Já falei com um profissional"
+- **"Entendi":** tira o aviso do Hoje; o alerta continua valendo (sem déficit) e fica em "Saúde e segurança" (V6) até
+  sair pela pessoa, pela regra ou pelo prazo. Um alerta novo de energia baixa volta ao Hoje (DEC-216).
 
 ### 9.7 Suplemento de 14 a 17 (DEC-056)
 
