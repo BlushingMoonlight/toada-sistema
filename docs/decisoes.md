@@ -3,8 +3,24 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-189**.
+Próximo número livre: **DEC-190**.
 
+## DEC-189 — O erro do banco que o workflow responde à pessoa vai ao administrador
+
+09/12/2026. Os nós Postgres dos workflows tratam o erro pela saída de erro (`continueErrorOutput`) e respondem "erro" à
+pessoa; como o workflow não para, o 01 (que só recebe a execução que falhou) nunca sabia. Agora:
+
+- **Antes da resposta "erro", o registro:** em cada workflow que responde ao app (10, 11, 12, 13, 14, 15, 16, 23, 30,
+  32, 33, 34, 36, 75, 76 e 78, e os novos 20 e 22 da conversa), a saída de erro de cada nó Postgres passa pelo "Registrar falha do banco", que grava
+  pela `toada.registrar_falha` (a mesma do 01) só o workflow, o nó (`$prevNode.name`) e o tipo (`erro_do_banco` com o
+  código do Postgres, como `erro_do_banco:57014`). Nunca a mensagem, o pedido nem o texto da pessoa: podem ter dado de
+  saúde (DEC-018). A resposta à pessoa não muda, saia ou não o registro, e o aviso aparece só na área do administrador.
+- **O que não é falha:** as recusas das funções (`sem_conta`, `sem_consentimento`, `refeicao_invalida`...) voltam pela
+  saída normal e continuam sem registro. O erro do porteiro (03) para o próprio 03, que já vai ao 01.
+- **No 76, o "Encerrar as sessões"** depois da exclusão pedida pelo administrador também registra a falha
+  (`sessoes_nao_sairam`), como no 14; antes, seguia calado.
+- **A trava:** o `scripts/conferir_n8n.mjs` acusa o nó Postgres cuja saída de erro vai direto a uma resposta ao app,
+  sem o registro (menos no 00, que devolve o erro à Action que o chamou, DEC-107).
 ## DEC-188 — A conversa e as propostas da Dani com o Claude: o servidor (workflows 20, 22 e 79)
 
 09/12/2026. Saiu no PR 19b, no `toada-sistema`: o `sql/031_personal_conversa.sql`, os workflows 20 (a conversa), 22

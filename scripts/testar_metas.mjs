@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Toada — testar_metas.mjs (DEC-174): a conta das metas do servidor (toada.calcular_metas, sql/021) dá o mesmo número
-// que o motor do app (app/motor.js do toada) em cada cenário de cenarios/cenarios.json.
+// que o motor do app (app/motor.js do toada) em cada cenário de cenarios/cenarios.json e em cada caso de borda de
+// cenarios/bordas.json (os 18 anos de hoje e de amanhã, o modo cuidado).
 //
 // O que faz: para cada cenário, grava a pessoa inventada no banco de teste numa transação que volta atrás, chama a
 //   toada.calcular_metas e compara o gasto, as calorias, a proteína, a água e as refeições com o que o motor devolve
@@ -24,7 +25,13 @@ vm.runInNewContext(fs.readFileSync(ARQ_MOTOR, 'utf8'), { module: modulo, exports
 const Motor = modulo.exports;
 
 const bruto = JSON.parse(fs.readFileSync(path.join(RAIZ, 'cenarios', 'cenarios.json'), 'utf8'));
-const cenarios = Array.isArray(bruto) ? bruto : bruto.cenarios;
+// Os casos de borda: a data de nascimento sai de hoje em Brasília (a mesma data da toada.faixa_etaria e do motor), menos
+// os anos e os dias de cada caso, para ele ficar na borda em qualquer dia (cenarios/bordas.json).
+const hoje = new Date(Date.now() - 3 * 3600 * 1000);
+const nascimento = ({ anos, dias }) => new Date(Date.UTC(hoje.getUTCFullYear() - anos, hoje.getUTCMonth(), hoje.getUTCDate() - dias)).toISOString().slice(0, 10);
+const bordas = JSON.parse(fs.readFileSync(path.join(RAIZ, 'cenarios', 'bordas.json'), 'utf8')).bordas
+  .map(b => ({ cenario: b.borda, titulo: b.titulo, entrada: { ...b.entrada, data_nascimento: nascimento(b.idade) } }));
+const cenarios = [...(Array.isArray(bruto) ? bruto : bruto.cenarios), ...bordas];
 
 const lit = v => v === null || v === undefined ? 'NULL' : typeof v === 'number' ? String(v) : typeof v === 'boolean' ? String(v)
   : `'${String(v).replace(/'/g, "''")}'`;
@@ -36,7 +43,7 @@ cenarios.forEach((c, n) => {
   const e = c.entrada, corpo = e.corpo || {}, s = e.saude || {}, a = e.antes || {};
   const id = `00000000-0000-4000-8000-${String(n + 1).padStart(12, '0')}`;
   const mods = (e.modalidades || ['musculacao']).filter(m => MODALIDADES.includes(m));
-  sql += `INSERT INTO toada.pessoas (id, email, nome, data_nascimento, estado, rotina_trabalho) VALUES ('${id}', 'cenario${c.cenario}@exemplo.test', 'Cenário ${c.cenario}', ${lit(e.data_nascimento)}, 'ativa', ${lit(e.rotina_trabalho)});\n`;
+  sql += `INSERT INTO toada.pessoas (id, email, nome, data_nascimento, estado, rotina_trabalho) VALUES ('${id}', 'cenario${String(c.cenario).toLowerCase()}@exemplo.test', 'Cenário ${c.cenario}', ${lit(e.data_nascimento)}, 'ativa', ${lit(e.rotina_trabalho)});\n`;
   sql += `INSERT INTO toada.corpo (pessoa_id, sexo_calculo, altura_cm) VALUES ('${id}', ${lit(corpo.sexo_calculo)}, ${lit(corpo.altura_cm)});\n`;
   if (corpo.peso_kg && !corpo.sem_peso) sql += `INSERT INTO toada.pesagens (pessoa_id, peso_kg) VALUES ('${id}', ${lit(corpo.peso_kg)});\n`;
   if (s.respondida !== false && e.saude) {
@@ -55,6 +62,7 @@ try {
 const doBanco = Object.fromEntries(saida.split('\n').filter(l => l.includes('|')).map(l => { const k = l.indexOf('|'); return [l.slice(0, k), JSON.parse(l.slice(k + 1))]; }));
 
 const CAMPOS = ['gasto', 'calorias', 'proteina', 'agua', 'refeicoes'];
+const RESTRICOES = ['faixa_etaria', 'modo_cuidado'];
 let falhas = 0;
 for (const c of cenarios) {
   const app = Motor.metas(c.entrada, new Date());
@@ -68,12 +76,14 @@ for (const c of cenarios) {
     if (app.proteina !== null) esperado.proteina = Math.round(1.6 * Number(c.entrada.corpo.peso_kg));
   }
   const dif = CAMPOS.filter(k => (esperado[k] ?? null) !== (srv[k] === undefined ? null : srv[k] === null ? null : Number(srv[k])));
+  // A faixa e o modo cuidado também batem: é o que decide a conta na borda dos 18 anos e no modo cuidado.
+  for (const k of RESTRICOES) if ((app.restricoes || {})[k] !== (srv.restricoes || {})[k]) dif.push(`restricoes.${k}`);
   if (dif.length) {
     falhas++;
-    console.log(`✗ ${c.cenario} ${c.titulo}: ` + dif.map(k => `${k} app ${esperado[k]} × servidor ${srv[k]}`).join('; '));
+    console.log(`✗ ${c.cenario} ${c.titulo}: ` + dif.map(k => k.startsWith('restricoes.') ? `${k} app ${app.restricoes[k.slice(11)]} × servidor ${(srv.restricoes || {})[k.slice(11)]}` : `${k} app ${esperado[k]} × servidor ${srv[k]}`).join('; '));
   } else {
     console.log(`✓ ${c.cenario} ${c.titulo}` + (cuidado ? ' (modo cuidado: sem déficit no servidor)' : ''));
   }
 }
 if (falhas) { console.log(`::error::${falhas} cenário(s) com a conta do servidor diferente da do app.`); process.exit(1); }
-console.log(`A conta das metas do servidor bate com a do app nos ${cenarios.length} cenários.`);
+console.log(`A conta das metas do servidor bate com a do app nos ${cenarios.length - bordas.length} cenários e nos ${bordas.length} casos de borda.`);

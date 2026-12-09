@@ -466,7 +466,7 @@
       "name": "Encerrar as sessões",
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.6,
-      "onError": "continueRegularOutput",
+      "onError": "continueErrorOutput",
       "position": [
         2200,
         200
@@ -880,6 +880,54 @@
           "responseCode": 500
         }
       }
+    },
+    {
+      "id": "9071cea4-f93d-4e01-bf52-4db394a0c632",
+      "name": "Registrar falha do banco",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        880,
+        1100
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O banco falhou de verdade (as recusas das funções, como sem_conta, voltam pela saída normal): vai ao administrador\n-- só o workflow, o nó e o tipo (o código do Postgres), nunca a mensagem nem o pedido, que podem ter dado de saúde\n-- (DEC-018). A pessoa vê a mesma resposta de erro, saia ou não o registro.\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '76 - Admin - Telas e ações', $prevNode.name, 'erro_do_banco' + (c => /^[0-9A-Z_]{4,20}$/.test(c) ? ':' + c : '')(String(($json.error && ($json.error.code || ($json.error.cause && $json.error.cause.code) || ($json.error.context && $json.error.context.code))) || '')) ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "4a838a40-abde-4ee7-853b-724334b97cb2",
+      "name": "Registrar falha das sessões",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        2420,
+        360
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- A exclusão saiu, mas os aparelhos não: o porteiro já recusa a conta bloqueada (DEC-135, como no 14).\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '76 - Admin - Telas e ações', 'Encerrar as sessões', 'sessoes_nao_sairam' ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
     }
   ],
   "connections": {
@@ -934,7 +982,7 @@
         ],
         [
           {
-            "node": "Responder erro do servidor",
+            "node": "Registrar falha do banco",
             "type": "main",
             "index": 0
           }
@@ -1010,7 +1058,7 @@
         ],
         [
           {
-            "node": "Responder erro do servidor",
+            "node": "Registrar falha do banco",
             "type": "main",
             "index": 0
           }
@@ -1278,6 +1326,13 @@
             "type": "main",
             "index": 0
           }
+        ],
+        [
+          {
+            "node": "Registrar falha das sessões",
+            "type": "main",
+            "index": 0
+          }
         ]
       ]
     },
@@ -1297,6 +1352,42 @@
         [
           {
             "node": "É pausa ou volta?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar falha do banco": {
+      "main": [
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar falha das sessões": {
+      "main": [
+        [
+          {
+            "node": "Responder decidido",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder decidido",
             "type": "main",
             "index": 0
           }
