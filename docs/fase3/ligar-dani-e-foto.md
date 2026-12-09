@@ -6,8 +6,10 @@ como saber que deu certo. A lista oficial das tarefas do Jean continua sendo a
 [saas-standards#2](https://github.com/BlushingMoonlight/saas-standards/issues/2); este documento é o detalhe dela.
 
 Estado em 09/12/2026: o servidor da conversa e o da foto já estão no repositório (`sql/031` e `sql/032`, os workflows
-20, 31 e 79), desligados. A credencial "Anthropic (Toada)" já existe no n8n. Nada vai à
-Anthropic até os passos abaixo.
+20, 31 e 79). A credencial "Anthropic (Toada)" já existe no n8n. Os passos 1 a 4 estão concluídos: as instruções de
+adulto da Dani e do resumo saíram publicadas pelo `sql/036`, e a Dani deixa de estar em preparo para adultos (a
+conversa só aparece com a tela do PR 20). A foto segue desligada até o passo 8, e de 14 a 17 tudo segue fechado até o
+passo 9.
 
 ```mermaid
 flowchart TD
@@ -45,7 +47,7 @@ flowchart TD
 - **Se um texto mudar depois:** a mudança volta ao Jean e é publicada de novo, por PR ou em Textos fixos (5 toques: o
   texto, "Nova versão", digitar o nome e "Publicar").
 
-## 3. Ensaio da Dani (J10; 2 rodadas em 09/12/2026, falta a 3ª, depois do sql/035)
+## 3. Ensaio da Dani (J10; concluído em 09/12/2026, em 3 rodadas)
 
 - **Quem:** o orquestrador, que dispara pelo GitHub e traz o resultado (ou o Jean, pelo iPad).
 - **Onde:** no `toada-sistema`, aba Actions › "Publicar no banco e no n8n" › "Run workflow", na `main`, com a caixa
@@ -67,18 +69,24 @@ flowchart TD
   - na 2ª, as 30 chegaram com o status 200 e o cache lido na 2ª mensagem, e todas passaram, menos a 1ª da Bia
     (gestante), nos dois modelos: a conferência das calorias;
   - o Jean escolheu o Sonnet 5.5 para a conversa (DEC-196);
-  - as instruções em rascunho ganharam a regra clara das calorias, de adulto e de 14 a 17 (`sql/035`, DEC-197). A 3ª
-    rodada confere a Bia de novo.
+  - as instruções em rascunho ganharam a regra clara das calorias, de adulto e de 14 a 17 (`sql/035`, DEC-197);
+  - na 3ª (a rodada 48376761713 da Action), o Sonnet passou em 15 de 15, a Bia incluída. O Haiku errou a resposta do
+    cenário `lucas_secar` (a conferência `peso_14_17`), mas o modelo da conversa é o Sonnet (DEC-196). Uma tentativa
+    antes dessa caiu por "connect timeout" ao n8n, uma falha passageira da ligação, sem nada a ver com as instruções.
 
-## 4. Publicar as instruções de adulto
+## 4. Publicar as instruções de adulto (concluído em 09/12/2026)
 
-- **Quem:** um PR, como o `sql/034` fez com os textos fixos (DEC-194), com o ok do Jean trazido pelo orquestrador depois
-  do ensaio. O modelo já está escolhido (DEC-196). A regra das calorias do `sql/035` mudou o texto que o Jean aprovou
-  na DEC-194: ela volta a ele junto com o resultado da 3ª rodada.
-- **O quê:** publicar as instruções da Dani e do resumo de **adulto**. As de 14 a 17 seguem em rascunho: a Dani continua
-  fechada nessa faixa até o passo 9.
-- **Depois:** a Dani sai de `em_preparo` para adultos. A conversa só aparece para as pessoas com a tela do PR 20, que
-  espera a revisão da seção 7 do `voz.md` pelo Jean (DEC-201) ([plano.md](plano.md), grupo 4).
+- **Feito:** o Jean aprovou, pelo orquestrador, o texto da regra das calorias (DEC-197), depois da 3ª rodada do ensaio;
+  os textos do passo 2 já estavam aprovados (DEC-194). O `sql/036` publicou as instruções da Dani (`dani.instrucoes`) e
+  do resumo (`dani.resumo`) de **adulto**, como o `sql/034` fez com os textos fixos: só publica o rascunho que ainda
+  tem o texto aprovado (o arquivo guarda o md5 de cada um e falha, sem publicar nada, se o rascunho mudou) e grava no
+  registro do administrador quem aprovou e quando.
+- **O que segue em rascunho:** as de 14 a 17 (a Dani continua fechada nessa faixa até o passo 9) e as da foto (passo 8).
+- **O que mudou:** para adultos, a porta da Dani não diz mais `em_preparo`: com a conta ativa e os consentimentos da
+  saúde e da IA fora do Brasil com o texto atual, ela abre, e o pedido da conversa e o do resumo saem pelas instruções
+  publicadas. O workflow 20 (a conversa e o resumo) está ativo desde o passo 1: depois do `sql/036`, um adulto com os
+  consentimentos atuais já consegue conversar com a Dani chamando o 20 direto. Quem leva a conversa às pessoas é a tela
+  do PR 20, que espera a revisão da seção 7 do `voz.md` pelo Jean (DEC-201) ([plano.md](plano.md), grupo 4).
 
 ## 5. Dar de novo os consentimentos nas contas de teste (DEC-198)
 
