@@ -263,7 +263,8 @@ BEGIN
     'pesagens', coalesce((SELECT jsonb_agg(jsonb_build_object('id', g.id, 'kg', round(g.peso_kg, 1), 'medido_em', g.medido_em, 'fonte', g.fonte)
                                            ORDER BY g.medido_em DESC, g.id DESC)
                             FROM (SELECT * FROM toada.pesagens WHERE pessoa_id = p_pessoa ORDER BY medido_em DESC, id DESC LIMIT 10) g), '[]'::jsonb),
-    'cintura', CASE WHEN v_cint.valor_cm IS NOT NULL THEN jsonb_build_object('cm', v_cint.valor_cm, 'medido_em', v_cint.medido_em) END,
+    -- Com o transtorno alimentar, os números da cintura ficam fechados (pontos-e-guia.md; mudou.md).
+    'cintura', CASE WHEN v_cint.valor_cm IS NOT NULL AND NOT v_ta THEN jsonb_build_object('cm', v_cint.valor_cm, 'medido_em', v_cint.medido_em) END,
     'cintura_altura', CASE WHEN NOT v_ta THEN toada.cintura_altura(v_cint.valor_cm, v_alt, v_peso) END,
     'gordura_estimada', CASE WHEN NOT v_ta THEN toada.gordura_estimada(p_pessoa) END,
     'fechado_por_alerta', v_ta);

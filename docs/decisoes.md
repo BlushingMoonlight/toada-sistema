@@ -35,7 +35,8 @@ valem como regra fixa do Toada. Sem IA.
   "prefiro não dizer": a média das duas, com as quatro medidas), o número inteiro com ±4 pontos, sempre "Estimativa".
   Sem as medidas, não estima. As medidas que faltam se registram em Medidas do corpo (E6, a parte seguinte).
 - **Com o transtorno alimentar (o alerta aberto ou o histórico declarado na triagem, como o Hoje e a C10, DEC-198):**
-  a cintura pela altura e a gordura estimada ficam fechadas (os dois protocolos). O peso continua (Q-290).
+  a cintura, a cintura pela altura e a gordura estimada ficam fechadas (os protocolos de medidas). O peso continua
+  (Q-290).
 - **O "Por que este número":** os dados da tendência e da cintura pela altura vêm no próprio `/evolucao/peso`; as duas
   telas de PQ ficam em `app/evolucao/`, sem mexer no workflow 34 nem na `toada.por_que`.
 - **A tela E nesta parte:** o peso pela tendência; o atalho de Medidas entra com E6 (DEC-271); o resumo da semana, a constância, a força, a
