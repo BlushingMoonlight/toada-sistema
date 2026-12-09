@@ -1,9 +1,11 @@
 # Índice das decisões que valem
 
-Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 191
+Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 193
 decisões valem; 22 substituídas por inteiro ficam de fora. Para ler uma, busque `## DEC-NNN` no decisoes.md e leia só
 o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 
+- **DEC-215** A seção 7 do voz.md aprovada e publicada, com as palavras novas das listas de risco
+- **DEC-210** O "Tentar de novo" da conversa sem mensagem em dobro
 - **DEC-209** O laudo de 14 a 17 vai à IA para ser lido, como o de adulto
 - **DEC-208** O adolescente troca o e-mail do responsável a qualquer hora
 - **DEC-293** A chamada única da página inicial continua "Pedir para entrar"

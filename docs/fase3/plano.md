@@ -312,13 +312,12 @@ O detalhe; a lista é a saas-standards#2.
    consentimento da IA fora do Brasil na versão 1, que citava a OpenAI: a porta passa a pedir a versão 2, e a pessoa
    autoriza de novo. De 14 a 17, a Dani segue fechada até a chave `ia_14_a_17` ligar, no PR que puser o system prompt
    de segurança infantil da Anthropic (DEC-198).
-6. **O "Tentar de novo" sem mensagem em dobro (DEC-193).** O workflow 20 grava a mensagem da pessoa (a
-   `toada.pedido_dani`) antes de chamar a IA; se ele responde com erro do servidor depois disso, o "Tentar de novo"
-   grava a mesma mensagem outra vez. O dobro conta duas vezes no teto do dia (`mensagens_dia`) e a janela junta as duas
-   num turno só, e a Dani lê o texto repetido. O PR 20 traz: no app, o reenvio com o mesmo identificador da mensagem (o
-   `id_local`, como as refeições e a água); e um SQL novo, com a coluna `id_local` em `toada.mensagens`, única por
-   pessoa, e a `toada.pedido_dani` que, no reenvio, aproveita a mensagem já gravada em vez de gravar outra e só chama a
-   IA de novo se ela ainda não tiver resposta. A descrição do PR 20 repete este item.
+6. **O "Tentar de novo" sem mensagem em dobro (DEC-193, DEC-210):** saiu no PR do reenvio (`sql/037` e o workflow 20).
+   A `toada.mensagens` tem o `id_local`, único por pessoa, e o app manda o mesmo no reenvio, como as refeições e a água.
+   No reenvio, a mensagem já gravada é aproveitada (não se grava outra nem conta de novo no teto do dia); já
+   respondida, o 20 devolve a resposta gravada sem chamar a IA; sem resposta, só então chama a IA, e só se ela ainda for a
+   última mensagem da pessoa (senão, `reenvio_antigo`, e o app oferece mandar como mensagem nova). A tela da
+   conversa (o PR 20) manda o `id_local`, e a descrição do PR 20 repete este item.
 
 ## Questões abertas para o Jean
 
