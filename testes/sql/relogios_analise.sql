@@ -13,7 +13,7 @@ DECLARE
   bia  uuid := gen_random_uuid();
   atv  uuid;
   atb  uuid;
-  r jsonb; i integer;
+  r jsonb; i integer; h text;
   boa  jsonb := jsonb_build_object('stop_reason', 'end_turn', 'texto', '{"o_que_foi": "Corrida leve de 8 km, a 6:00/km (Polar).", "mudou": ["No mesmo ritmo das últimas corridas leves, a sua FC ficou 8 bpm mais alta (Polar)."], "explica": "", "fazer": "Nada muda no plano."}');
   uso  jsonb := '{"modelo": "claude-sonnet-5-5", "entrada": 1000, "cache_leitura": 0, "cache_escrita": 900, "saida": 200}';
 BEGIN
@@ -51,19 +51,28 @@ BEGIN
   ASSERT (r ->> 'ok')::boolean AND (r ->> 'corpo')::jsonb ->> 'model' = 'claude-sonnet-5-5', 'o pedido: ' || left(r::text, 300);
   ASSERT (r ->> 'corpo')::jsonb #>> '{messages,0,content}' LIKE '%fc_media_mesmo_ritmo%', 'a regra vai na mensagem';
   ASSERT (r ->> 'corpo')::jsonb #>> '{system,0,text}' NOT LIKE '%Ana%', 'nada da pessoa no fixo';
+  h := r ->> 'regras_hash';
+  ASSERT h ~ '^[0-9a-f]{32}$', 'o resumo da regra';
   RAISE NOTICE 'ok: o portão e o pedido';
 
   -- A conferência: o que não serve não grava; o bom grava, e a segunda vez vem pronta.
-  ASSERT toada.conferir_analise(ana, atv, '{"stop_reason": "refusal", "texto": ""}', uso, 1) ->> 'motivo' = 'recusa', 'recusa';
-  ASSERT toada.conferir_analise(ana, atv, '{"stop_reason": "end_turn", "texto": "não é json"}', uso, 1) ->> 'motivo' = 'json_invalido', 'json inválido';
+  ASSERT toada.conferir_analise(ana, atv, '{"stop_reason": "refusal", "texto": ""}', uso, 1, h) ->> 'motivo' = 'recusa', 'recusa';
+  ASSERT toada.conferir_analise(ana, atv, '{"stop_reason": "end_turn", "texto": "não é json"}', uso, 1, h) ->> 'motivo' = 'json_invalido', 'json inválido';
   ASSERT NOT EXISTS (SELECT 1 FROM toada.analises_sessao WHERE atividade_id = atv), 'nada gravado';
-  r := toada.conferir_analise(ana, atv, boa, uso, 1);
+  ASSERT toada.conferir_analise(ana, atv, boa, uso, 1, 'outra-regra') ->> 'motivo' = 'mudou', 'a regra mudou durante a chamada: não grava';
+  ASSERT toada.conferir_analise(ana, atv, jsonb_build_object('stop_reason', 'end_turn', 'texto',
+    '{"o_que_foi": "Corrida leve.", "mudou": [], "explica": "", "fazer": "Siga esta dieta."}'), uso, 1, h) ->> 'motivo' = 'palavra_proibida', 'a palavra que a Dani nunca usa';
+  r := toada.conferir_analise(ana, atv, boa, uso, 1, h);
   ASSERT r #>> '{pronta,texto,o_que_foi}' LIKE 'Corrida leve%' AND r #> '{pronta,texto,explica}' = 'null'::jsonb, 'gravou: ' || r;
-  ASSERT (toada.pedido_analise(ana, atv) -> 'pronta') IS NOT NULL, 'a segunda vez vem pronta';
+  ASSERT (toada.pedido_analise(ana, atv) #>> '{pronta,regras,sessao,calorias,toada}')::int = 600, 'a segunda vez vem pronta, com a sessão';
   ASSERT (SELECT count(*) FROM toada.uso_ia WHERE pessoa_id = ana) >= 3, 'o uso anotado';
   -- A pessoa corrigiu a atividade: a análise antiga sai.
   UPDATE toada.atividades SET esforco = 7 WHERE id = atv;
   ASSERT NOT EXISTS (SELECT 1 FROM toada.analises_sessao WHERE atividade_id = atv), 'a atividade mudou: a análise sai';
+  -- A observação com dor no peito: nada vai ao Claude, vale o texto fixo.
+  UPDATE toada.atividades SET observacao = 'senti dor no peito no fim' WHERE id = atv;
+  r := toada.pedido_analise(ana, atv);
+  ASSERT r ->> 'motivo' = 'sinal_de_risco' AND r ->> 'texto' LIKE '%SAMU, 192%' AND NOT r ? 'corpo', 'sinal de risco: o texto fixo; veio ' || r;
   RAISE NOTICE 'ok: a conferência e a gravação';
 
   -- De 14 a 17: sem calorias na regra, e um texto que fale delas não serve.
@@ -72,7 +81,9 @@ BEGIN
   ASSERT toada.analise_sessao_regras(bia, atb) #> '{sessao,calorias}' IS NULL, '14 a 17: sem calorias';
   ASSERT (toada.analise_sessao_regras(bia, atb) #>> '{sessao,velocidade_kmh}')::numeric = 20, 'a bike: a velocidade';
   ASSERT toada.conferir_analise(bia, atb, jsonb_build_object('stop_reason', 'end_turn', 'texto',
-    '{"o_que_foi": "Pedalada de 20 km.", "mudou": [], "explica": "", "fazer": "Você gastou 400 calorias."}'), uso, 1) ->> 'motivo' = 'fora_da_faixa', '14 a 17: calorias não';
+    '{"o_que_foi": "Pedalada de 20 km.", "mudou": [], "explica": "", "fazer": "Você gastou 400 calorias."}'), uso, 1, h) ->> 'motivo' = 'calorias', '14 a 17: calorias não';
+  ASSERT toada.conferir_analise(bia, atb, jsonb_build_object('stop_reason', 'end_turn', 'texto',
+    '{"o_que_foi": "Pedalada de 20 km.", "mudou": ["Você perdeu 1 kg."], "explica": "", "fazer": "Nada muda."}'), uso, 1, h) ->> 'motivo' = 'peso_14_17', '14 a 17: peso não';
   RAISE NOTICE 'ok: de 14 a 17';
 END
 $$;

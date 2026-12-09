@@ -162,7 +162,15 @@ workflow 48. Aplica a DEC-088 (peça 18 de `motor.md`, seção 10 de `ia.md`). A
   (J8): até lá, `em_preparo`. A porta da IA é a de sempre (`toada.pode_ir_a_ia` e o portão `toada.exigir_ia`). Sem
   ela, a pessoa lê "A análise do treino usa a IA…" e nada vai ao Claude.
 - **A conferência:** recusa, resposta cortada ou fora do formato não gravam nada, e a pessoa lê "Não consegui escrever a
-  análise…". De 14 a 17, a regra não manda calorias, e um texto que fale de calorias, peso ou emagrecer não serve.
+  análise…". Cada parte passa pela mesma conferência da conversa (`toada.conferir_resposta_texto`): as palavras que a
+  Dani nunca usa e, sem calorias à vista (14 a 17, gestação, transtorno alimentar, alerta; `toada.sem_calorias`),
+  nenhuma caloria, nem na regra que vai ao Claude; de 14 a 17, nada de peso, déficit nem emagrecer. A análise só é
+  guardada se a porta da IA continua aberta e a regra é a mesma que foi ao Claude (a atividade pode mudar durante a
+  chamada); qualquer mudança na atividade, a observação inclusive, apaga a análise antiga.
+- **Sinal de risco na observação** (dor no peito, urina escura, sofrimento, transtorno alimentar, pelas listas da
+  seção 7 de `ia.md`): nada vai ao Claude, e a pessoa lê o texto fixo da faixa, com o SAMU, 192.
+- **De 14 a 17 e a segurança infantil (Q-250):** a chave `ia_14_a_17` vale também para a análise; o PR que a ligar põe
+  o prompt de segurança infantil também nas instruções da análise de 14 a 17.
 - **O uso da IA** entra como "outra" na lista do `uso_ia` (a lista do `sql/016` é comum); separar a análise no
   administrador fica para quem mexe nele.
 

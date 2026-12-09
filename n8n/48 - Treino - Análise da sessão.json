@@ -321,9 +321,9 @@
       ],
       "parameters": {
         "operation": "executeQuery",
-        "query": "-- Anota o uso, confere e guarda (sql/050); devolve a análise pronta.\nSELECT toada.conferir_analise($1::uuid, $2::uuid, $3::jsonb, $4::jsonb, $5::int) AS r;",
+        "query": "-- Anota o uso, confere e guarda só se a regra for a mesma que foi ao Claude (sql/050); devolve a análise pronta.\nSELECT toada.conferir_analise($1::uuid, $2::uuid, $3::jsonb, $4::jsonb, $5::int, $6) AS r;",
         "options": {
-          "queryReplacement": "={{ [ $('Conferir quem é').first().json.pessoa_id, $('Ler o pedido').first().json.atividade, JSON.stringify($json.saida || {}), JSON.stringify($json.uso || null), Number($('Montar o pedido').first().json.r.instrucoes_versao) || null ] }}"
+          "queryReplacement": "={{ [ $('Conferir quem é').first().json.pessoa_id, $('Ler o pedido').first().json.atividade, JSON.stringify($json.saida || {}), JSON.stringify($json.uso || null), Number($('Montar o pedido').first().json.r.instrucoes_versao) || null, String($('Montar o pedido').first().json.r.regras_hash || '') ] }}"
         }
       },
       "credentials": {
@@ -424,19 +424,6 @@
           "id": "LXuazMbC2K8NLMJo",
           "name": "Banco do Toada"
         }
-      }
-    },
-    {
-      "id": "f0f119ea-e4f9-5e3e-8d3e-880b87ea4050",
-      "name": "Falha sem a resposta",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1760,
-        80
-      ],
-      "parameters": {
-        "jsCode": "// A chamada nem saiu (a rede do n8n): o mesmo caminho da falha.\nreturn [{ json: { estado: 'falha', tipo: 'rede' } }];\n"
       }
     },
     {
@@ -654,7 +641,7 @@
         ],
         [
           {
-            "node": "Falha sem a resposta",
+            "node": "Ler a resposta",
             "type": "main",
             "index": 0
           }
@@ -681,17 +668,6 @@
             "index": 0
           }
         ],
-        [
-          {
-            "node": "Montar a falha",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Falha sem a resposta": {
-      "main": [
         [
           {
             "node": "Montar a falha",

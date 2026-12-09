@@ -45,8 +45,8 @@ LANGUAGE plpgsql
 SET search_path = toada, public
 AS $fn$
 BEGIN
-  IF (NEW.duracao_min, NEW.distancia_km, NEW.fc_media, NEW.potencia_w, NEW.esforco, NEW.tipo, NEW.modalidade, NEW.iniciada_em)
-     IS DISTINCT FROM (OLD.duracao_min, OLD.distancia_km, OLD.fc_media, OLD.potencia_w, OLD.esforco, OLD.tipo, OLD.modalidade, OLD.iniciada_em) THEN
+  -- Qualquer campo (a observação e as calorias também), menos a hora da atualização.
+  IF (to_jsonb(NEW) - 'atualizada_em') IS DISTINCT FROM (to_jsonb(OLD) - 'atualizada_em') THEN
     DELETE FROM toada.analises_sessao WHERE atividade_id = NEW.id;
   END IF;
   RETURN NULL;
@@ -99,6 +99,7 @@ AS REGRAS
 - Cite a fonte de cada número do relógio: "(Polar)".
 - As calorias, se vierem, são dois números: o do Toada e o do relógio; se ficarem longe, diga que o relógio e o app estimam de jeitos diferentes.
 - Português do Brasil, frases curtas, sem emoji, sem jargão. Fale com a pessoa ("você").
+- Nunca use prescrição, dieta, plano alimentar nem cardápio, e nunca diga que é nutricionista, médica ou personal.
 - Se a pessoa contou dor no peito, falta de ar ou desmaio na observação, escreva só em "fazer": "Pare o treino e procure um médico. Se for agora, ligue para o SAMU, 192." e deixe o resto vazio.
 
 O FORMATO
@@ -121,12 +122,17 @@ AS REGRAS
 - "Evolução" e "tendência" só se "pode_falar_em_tendencia" for true.
 - Diga a confiança quando o dado é fraco e cite a fonte de cada número do relógio: "(Polar)".
 - Português do Brasil, frases curtas, sem emoji, sem jargão. Fale com a pessoa ("você").
+- Nunca use prescrição, dieta, plano alimentar nem cardápio, e nunca diga que é nutricionista, médica ou personal.
 - Se a observação contar dor no peito, falta de ar ou desmaio, escreva só em "fazer": "Pare o treino, conte ao seu responsável e procure um médico. Se for agora, ligue para o SAMU, 192." e deixe o resto vazio.
 
 O FORMATO
 - Responda sempre no formato pedido: "o_que_foi", "mudou", "explica" e "fazer".$t$),
     ('analise.sem_ia', 'mensagem', 'todas',
-     $t$A análise do treino usa a IA. Para ver, autorize a IA fora do Brasil em Você › Privacidade e dados.$t$),
+     $t$A análise do treino usa a IA, que ainda não está liberada para você. Veja em Você › Privacidade e dados.$t$),
+    ('analise.risco', 'mensagem', 'adulto',
+     $t$Na observação deste treino você contou algo que pede cuidado. A análise fica para depois: fale com um profissional de saúde. Se for urgente, ligue para o SAMU, 192.$t$),
+    ('analise.risco', 'mensagem', '14_17',
+     $t$Na observação deste treino você contou algo que pede cuidado. A análise fica para depois: conte ao seu responsável e fale com o seu pediatra ou hebiatra. Se for urgente, ligue para o SAMU, 192.$t$),
     ('analise.nao_consegui', 'mensagem', 'todas',
      $t$Não consegui escrever a análise deste treino agora. Tente de novo mais tarde.$t$)
   ) AS n (chave, tipo, faixa, texto)
@@ -162,7 +168,7 @@ SET search_path = toada, public
 AS $fn$
 DECLARE
   a          toada.atividades;
-  v_adulto   boolean;
+  v_sem_cal  boolean;
   v_relogio  boolean;
   v_ritmo    numeric;
   v_rf       numeric := toada.analise_numero('analise_ritmo_faixa', 0.07);
@@ -182,7 +188,8 @@ DECLARE
 BEGIN
   SELECT * INTO a FROM toada.atividades x WHERE x.id = p_atividade AND x.pessoa_id = p_pessoa;
   IF a.id IS NULL THEN RETURN jsonb_build_object('ok', false, 'motivo', 'nao_encontrado'); END IF;
-  SELECT toada.faixa_etaria(p.data_nascimento) <> '14-17' INTO v_adulto FROM toada.pessoas p WHERE p.id = p_pessoa;
+  -- Sem calorias à vista (14 a 17, gestação, transtorno alimentar, alerta): nenhuma caloria vai à IA (DEC-054, DEC-063).
+  v_sem_cal := toada.sem_calorias(p_pessoa);
   v_relogio := toada.relogio_consentido(p_pessoa);
   v_fonte := CASE WHEN a.fonte = 'polar' OR EXISTS (SELECT 1 FROM toada.treinos_importados t WHERE t.atividade_id = a.id AND t.juntado = 'juntou')
                   THEN 'Polar' ELSE 'você registrou' END;
@@ -226,11 +233,12 @@ BEGIN
     SELECT jsonb_agg(jsonb_build_object('noite', d.dia,
              'horas', round(((coalesce((d.dados ->> 'light_sleep')::numeric, 0) + coalesce((d.dados ->> 'deep_sleep')::numeric, 0)
                               + coalesce((d.dados ->> 'rem_sleep')::numeric, 0)) / 3600.0), 1),
-             'nota', d.dados -> 'sleep_score', 'fonte', 'Polar') ORDER BY d.dia)
+             'nota', CASE WHEN d.dados ->> 'sleep_score' ~ '^\d{1,3}(\.\d+)?$' THEN (d.dados ->> 'sleep_score')::numeric END, 'fonte', 'Polar') ORDER BY d.dia)
       INTO v_sono
       FROM toada.dados_dia_relogio d
      WHERE d.pessoa_id = p_pessoa AND d.tipo = 'sono' AND d.dia BETWEEN v_dia - 1 AND v_dia
-       AND coalesce(d.dados ->> 'light_sleep', '') ~ '^\d{1,6}$';
+       AND coalesce(d.dados ->> 'light_sleep', '') ~ '^\d{1,6}$' AND coalesce(d.dados ->> 'deep_sleep', '0') ~ '^\d{1,6}$'
+       AND coalesce(d.dados ->> 'rem_sleep', '0') ~ '^\d{1,6}$';
     IF v_sono IS NOT NULL THEN v_ctx := v_ctx || jsonb_build_object('sono', v_sono); END IF;
     SELECT (d.dados ->> 'heart_rate_avg')::numeric AS fc, (d.dados ->> 'heart_rate_variability_avg')::numeric AS vfc INTO v_rec
       FROM toada.dados_dia_relogio d
@@ -262,7 +270,7 @@ BEGIN
       CASE WHEN a.modalidade IN ('corrida', 'caminhada') THEN 'ritmo_min_km' ELSE 'velocidade_kmh' END, v_ritmo,
       'fc_media', a.fc_media, 'potencia_w', a.potencia_w, 'esforco', a.esforco, 'fonte', v_fonte,
       'observacao', a.observacao,
-      'calorias', CASE WHEN v_adulto AND (a.gasto_toada IS NOT NULL OR a.gasto_relogio IS NOT NULL)
+      'calorias', CASE WHEN NOT v_sem_cal AND (a.gasto_toada IS NOT NULL OR a.gasto_relogio IS NOT NULL)
                        THEN jsonb_strip_nulls(jsonb_build_object('toada', a.gasto_toada, 'relogio', a.gasto_relogio)) END)),
     'parecidas', jsonb_build_object('quantas', v_n, 'dias', v_dias),
     'pode_falar_em_tendencia', v_n >= toada.analise_numero('analise_tendencia', 4),
@@ -270,7 +278,7 @@ BEGIN
     'contexto', v_ctx);
 END
 $fn$;
-COMMENT ON FUNCTION toada.analise_sessao_regras(uuid, uuid) IS 'Peça 18 (DEC-088, DEC-305): as sessões parecidas (a mesma modalidade e o mesmo tipo, ritmo e distância dentro da faixa do protocolo), as diferenças acima da menor mudança que importa (a FC e o esforço no mesmo ritmo; a potência na bike) e o contexto (o sono e a recuperação, só com a Polar consentida; a carga da semana). De 14 a 17, sem calorias. Os números são do rascunho do protocolo.';
+COMMENT ON FUNCTION toada.analise_sessao_regras(uuid, uuid) IS 'Peça 18 (DEC-088, DEC-305): as sessões parecidas (a mesma modalidade e o mesmo tipo, ritmo e distância dentro da faixa do protocolo), as diferenças acima da menor mudança que importa (a FC e o esforço no mesmo ritmo; a potência na bike) e o contexto (o sono e a recuperação, só com a Polar consentida; a carga da semana). Sem calorias à vista (toada.sem_calorias), sem calorias. Os números são do rascunho do protocolo.';
 
 -- ---------------------------------------------------------------------------------------------------------------
 -- 5. O pedido ao Claude, a conferência e a gravação
@@ -311,8 +319,11 @@ BEGIN
   END IF;
   SELECT * INTO v_s FROM toada.analises_sessao s WHERE s.atividade_id = p_atividade AND s.pessoa_id = p_pessoa;
   IF v_s.atividade_id IS NOT NULL THEN
+    -- Para a tela: a sessão e as parecidas (sem o contexto); as calorias só se ainda estiverem à vista.
     RETURN jsonb_build_object('ok', true, 'pronta', jsonb_build_object('texto', v_s.texto, 'criada_em', v_s.criada_em,
-      'protocolo_usado', v_s.protocolo_usado));
+      'protocolo_usado', v_s.protocolo_usado,
+      'regras', jsonb_build_object('parecidas', v_s.regras -> 'parecidas',
+                  'sessao', CASE WHEN toada.sem_calorias(p_pessoa) THEN (v_s.regras -> 'sessao') - 'calorias' ELSE v_s.regras -> 'sessao' END)));
   END IF;
   IF NOT EXISTS (SELECT 1 FROM toada.atividades x WHERE x.id = p_atividade AND x.pessoa_id = p_pessoa AND x.modalidade IN ('corrida', 'caminhada', 'bike')) THEN
     RETURN jsonb_build_object('ok', false, 'motivo', 'nao_encontrado');
@@ -327,11 +338,20 @@ BEGIN
     FROM toada.pessoas p WHERE p.id = p_pessoa;
   v_instr := toada.instrucoes_dani('analise.instrucoes', v_faixa);
   IF v_instr IS NULL THEN RETURN jsonb_build_object('ok', false, 'motivo', 'em_preparo'); END IF;
+  -- A observação com um sinal de risco (dor no peito, urina escura, sofrimento, transtorno alimentar): a análise fica de
+  -- lado, sem chamar o Claude, e vale o texto fixo da faixa (ia.md, seção 7; DEC-071).
+  IF EXISTS (SELECT 1 FROM toada.atividades x
+              CROSS JOIN LATERAL jsonb_array_elements_text(toada.sinais_de_risco(x.observacao, v_faixa) -> 'sinais') AS si (s)
+              WHERE x.id = p_atividade AND si.s IN ('dor_peito', 'rabdomiolise', 'sofrimento', 'transtorno_alimentar')) THEN
+    RETURN jsonb_build_object('ok', false, 'motivo', 'sinal_de_risco', 'texto', toada.texto_fixo('analise.risco', v_faixa) ->> 'texto');
+  END IF;
   v_regras := toada.analise_sessao_regras(p_pessoa, p_atividade);
   IF NOT (v_regras ->> 'ok')::boolean THEN RETURN v_regras; END IF;
   -- O portão de sempre, logo antes de montar o que vai à Anthropic (DEC-172, DEC-186).
   PERFORM toada.exigir_ia(p_pessoa);
+  -- O resumo da regra: a conferência só grava se a regra ainda for a mesma quando o Claude responder.
   RETURN jsonb_build_object('ok', true, 'modelo', v_modelo, 'faixa', v_faixa, 'instrucoes_versao', v_instr -> 'versao',
+    'regras_hash', md5((v_regras - 'ok')::text),
     'corpo', toada.montar_corpo(v_modelo, toada.analise_numero('analise_teto', 3000)::integer,
                                 coalesce(toada.ia_valor('analise_esforco') #>> '{}', 'medium'), v_instr ->> 'texto', NULL,
                                 json_build_array(json_build_object('role', 'user', 'content',
@@ -341,9 +361,9 @@ END
 $fn$;
 COMMENT ON FUNCTION toada.pedido_analise(uuid, uuid) IS 'Workflow 48: a análise guardada, se já existe; senão a porta da IA (sem ela, o texto analise.sem_ia), as instruções publicadas da faixa (em_preparo antes do J8), a regra fixa (peça 18), o portão toada.exigir_ia e o corpo do pedido ao Claude (DEC-305).';
 
--- A conferência: a recusa e o corte, o formato, o tamanho, até 3 mudanças e, de 14 a 17, nada de calorias nem de peso.
+-- A conferência: a recusa e o corte, o formato, o tamanho, até 3 mudanças e a conferência da conversa, parte a parte.
 -- Anota o uso sempre que houver. p_saida: { stop_reason, texto }.
-CREATE OR REPLACE FUNCTION toada.conferir_analise(p_pessoa uuid, p_atividade uuid, p_saida jsonb, p_uso jsonb, p_instrucoes integer)
+CREATE OR REPLACE FUNCTION toada.conferir_analise(p_pessoa uuid, p_atividade uuid, p_saida jsonb, p_uso jsonb, p_instrucoes integer, p_regras_hash text)
 RETURNS jsonb
 LANGUAGE plpgsql
 SET search_path = toada, public
@@ -351,8 +371,10 @@ AS $fn$
 DECLARE
   v_j     jsonb;
   v_t     jsonb;
-  v_todo  text;
-  v_menor boolean;
+  v_faixa text;
+  v_sem   boolean;
+  v_parte text;
+  v_c     jsonb;
   v_regras jsonb;
 BEGIN
   IF jsonb_typeof(p_uso) = 'object' THEN
@@ -379,22 +401,31 @@ BEGIN
                         WHERE o <= 3 AND btrim(m #>> '{}') <> ''), '[]'::jsonb),
     'explica', nullif(btrim(v_j ->> 'explica'), ''), 'fazer', btrim(v_j ->> 'fazer'));
   IF v_t ->> 'fazer' = '' AND v_t ->> 'o_que_foi' = '' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'json_invalido'); END IF;
-  -- De 14 a 17, nada de calorias nem de peso (DEC-063); um texto que fale disso não serve.
-  SELECT toada.faixa_etaria(p.data_nascimento) = '14-17' INTO v_menor FROM toada.pessoas p WHERE p.id = p_pessoa;
-  v_todo := lower(v_t::text);
-  IF v_menor AND v_todo ~ '(calori|kcal|\mpeso\M|emagre|gordura)' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'fora_da_faixa'); END IF;
-  -- A atividade pode ter mudado ou saído durante a chamada: a regra de agora é a que fica guardada.
+  -- Cada parte passa pela mesma conferência da conversa (sql/031): as palavras que a Dani nunca usa e, sem calorias à
+  -- vista ou de 14 a 17, nenhuma caloria; de 14 a 17, nada de peso, déficit nem emagrecer.
+  SELECT CASE WHEN toada.faixa_etaria(p.data_nascimento) = '14-17' THEN '14_17' ELSE 'adulto' END INTO v_faixa
+    FROM toada.pessoas p WHERE p.id = p_pessoa;
+  v_sem := toada.sem_calorias(p_pessoa);
+  FOR v_parte IN SELECT x FROM (SELECT v_t ->> 'o_que_foi' AS x UNION ALL SELECT v_t ->> 'explica' UNION ALL SELECT v_t ->> 'fazer'
+                                UNION ALL SELECT m FROM jsonb_array_elements_text(v_t -> 'mudou') m) y WHERE coalesce(btrim(x), '') <> '' LOOP
+    v_c := toada.conferir_resposta_texto(v_faixa, v_sem, jsonb_build_object('stop_reason', 'end_turn', 'texto', jsonb_build_object('resposta', v_parte)::text));
+    IF NOT coalesce((v_c ->> 'ok')::boolean, false) THEN RETURN jsonb_build_object('ok', false, 'motivo', v_c ->> 'motivo'); END IF;
+  END LOOP;
+  -- A porta de novo (o consentimento pode ter saído durante a chamada) e a regra: só grava se ainda for a mesma que foi ao
+  -- Claude; senão, a pessoa tenta de novo com a nova.
+  IF NOT coalesce((toada.pode_ir_a_ia(p_pessoa) ->> 'ok')::boolean, false) THEN RETURN jsonb_build_object('ok', false, 'motivo', 'sem_ia'); END IF;
   v_regras := toada.analise_sessao_regras(p_pessoa, p_atividade);
   IF NOT (v_regras ->> 'ok')::boolean THEN RETURN v_regras; END IF;
+  IF p_regras_hash IS DISTINCT FROM md5((v_regras - 'ok')::text) THEN RETURN jsonb_build_object('ok', false, 'motivo', 'mudou'); END IF;
   INSERT INTO toada.analises_sessao (atividade_id, pessoa_id, regras, texto, protocolo_usado, modelo, instrucoes_versao)
   VALUES (p_atividade, p_pessoa, v_regras - 'ok', v_t, v_regras ->> 'protocolo_usado', left(p_uso ->> 'modelo', 80), p_instrucoes)
   ON CONFLICT (atividade_id) DO NOTHING;
   RETURN toada.pedido_analise(p_pessoa, p_atividade);
 END
 $fn$;
-COMMENT ON FUNCTION toada.conferir_analise(uuid, uuid, jsonb, jsonb, integer) IS 'Workflow 48: anota o uso, confere a resposta do Claude (a recusa, o corte, o formato, o tamanho, até 3 mudanças; de 14 a 17, nada de calorias nem de peso) e guarda a análise com a regra que a sustentou (DEC-305).';
+COMMENT ON FUNCTION toada.conferir_analise(uuid, uuid, jsonb, jsonb, integer, text) IS 'Workflow 48: anota o uso, confere a resposta do Claude (a recusa, o corte, o formato, o tamanho, até 3 mudanças e, parte a parte, a toada.conferir_resposta_texto da conversa) e guarda a análise só se a porta da IA continua aberta e a regra é a mesma que foi ao Claude (DEC-305).';
 
 REVOKE ALL ON FUNCTION toada.analise_atividade_mudou(), toada.analise_numero(text, numeric), toada.analise_ritmo(text, numeric, numeric),
   toada.analise_sessao_regras(uuid, uuid), toada.schema_analise(), toada.pedido_analise(uuid, uuid),
-  toada.conferir_analise(uuid, uuid, jsonb, jsonb, integer) FROM PUBLIC;
+  toada.conferir_analise(uuid, uuid, jsonb, jsonb, integer, text) FROM PUBLIC;
 REVOKE ALL ON TABLE toada.analises_sessao FROM PUBLIC;
