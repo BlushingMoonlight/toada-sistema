@@ -1,9 +1,14 @@
 # Índice das decisões que valem
 
-Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 186
+Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 191
 decisões valem; 21 substituídas por inteiro ficam de fora. Para ler uma, busque `## DEC-NNN` no decisoes.md e leia só
 o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 
+- **DEC-234** O "Senti dor" no treino, com texto fixo e sem IA
+- **DEC-233** O esforço da musculação é o "como foi" vezes 2
+- **DEC-232** A musculação usa o catálogo e os protocolos em rascunho até o CREF assinar
+- **DEC-231** O plano de musculação por regra fixa, sem IA
+- **DEC-230** A entrega 2 (musculação) em PRs empilhados
 - **DEC-207** O "Trocar e-mail" do responsável pelo padrão de mercado (a confirmar pelo Jean)
 - **DEC-206** O responsável de 14 a 17 vê os exames
 - **DEC-205** O site do Toada continua indexado
