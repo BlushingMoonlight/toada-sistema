@@ -1,0 +1,817 @@
+{
+  "name": "48 - Treino - Análise da sessão",
+  "nodes": [
+    {
+      "id": "d6de64d0-8b7d-5984-9237-0a26d3c19ad5",
+      "name": "Leia-me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -460,
+        -260
+      ],
+      "parameters": {
+        "width": 700,
+        "height": 560,
+        "content": "## Treino - Análise da sessão (T11; DEC-088, DEC-305)\n\n**/treino/analise** { atividade_id } (o token no cabeçalho): a análise de uma corrida, caminhada ou pedalada da pessoa.\n\n1. **toada.pedido_analise**: se a análise já existe, volta pronta. Senão: a porta da IA (sem ela, o texto analise.sem_ia), as instruções publicadas da faixa (em_preparo antes do J8), a regra fixa da peça 18 (as parecidas, as diferenças acima da menor mudança que importa, o contexto) e o portão **toada.exigir_ia**.\n2. O Claude escreve só com o que a regra passou (credencial **\"Anthropic (Toada)\"**, saída estruturada).\n3. **toada.conferir_analise**: anota o uso, confere (a recusa, o corte, o formato; de 14 a 17, nada de calorias nem de peso) e guarda.\n\nA IA que falha ou não serve: a pessoa recebe analise.nao_consegui, e o administrador só o tipo (DEC-018). Não guarda execução, nem a com erro: o pedido tem dado de saúde."
+      }
+    },
+    {
+      "id": "869fe6ee-6c3e-5d62-a3bb-7638eef8505e",
+      "name": "Receber o pedido",
+      "webhookId": "8691935f-54ce-5a5a-ad00-2b4e28644902",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "treino/analise",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      }
+    },
+    {
+      "id": "fae90472-9614-51f8-9c0e-4824ffbcbcf2",
+      "name": "Ler o pedido",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// { atividade_id }: o uuid da atividade. Quem é a pessoa diz o porteiro, nunca o pedido.\nconst w = $('Receber o pedido').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\nconst atividade = typeof b.atividade_id === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(b.atividade_id) ? b.atividade_id : '';\nreturn [{ json: { ok: token !== '' && atividade !== '', token, atividade } }];\n"
+      }
+    },
+    {
+      "id": "406630c5-3e13-5a73-b0cf-19cb6a6c70e7",
+      "name": "Pedido certo?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "2be4c264-7cfe-55b8-beab-1c7d2877e423",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "76b02e9d-10fd-5e85-b345-883ea3126e7d",
+      "name": "Conferir quem é",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "D12Ei2v8sUdg56VG",
+          "mode": "id",
+          "cachedResultName": "03 - Sistema - Porteiro"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "cf8e3d44-442e-53c7-a794-8b4ea4b8a79c",
+      "name": "É a própria pessoa?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "de33fc91-ba71-5f5c-8397-f6493dd52812",
+              "leftValue": "={{ $json.ok === true && $json.quem === 'pessoa' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "8359f27e-f27c-5a3f-af01-f41cb2c67478",
+      "name": "Montar o pedido",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O portão (toada.exigir_ia, sql/019) quando a porta da IA está aberta; fechada, a toada.pedido_analise devolve o texto\n-- analise.sem_ia (não é falha) e nada vai ao Claude. Depois, a análise pronta ou o corpo do pedido (sql/050).\nSELECT CASE WHEN (toada.pode_ir_a_ia($1::uuid) ->> 'ok')::boolean THEN toada.exigir_ia($1::uuid) END AS portao,\n       toada.pedido_analise($1::uuid, $2::uuid) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o pedido').first().json.atividade ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "b952ec3c-ea62-586a-9735-0da28e34b8d8",
+      "name": "Vai ao Claude?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "5958963f-a5d5-52ea-805c-260b7800dc21",
+              "leftValue": "={{ $json.r && $json.r.ok === true && typeof $json.r.corpo === 'string' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "36535e5e-f842-55f1-a61e-506570bea510",
+      "name": "Escrever a análise",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        1540,
+        -120
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "anthropicApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "anthropic-version",
+              "value": "2026-10-21"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $json.r.corpo }}",
+        "options": {
+          "timeout": 55000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "credentials": {
+        "anthropicApi": {
+          "id": "ADvqsb6vqG9F9uK0",
+          "name": "Anthropic (Toada)"
+        }
+      }
+    },
+    {
+      "id": "c5b297cc-ae8c-5fa9-a4eb-66b08fbef3f6",
+      "name": "Ler a resposta",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        -120
+      ],
+      "parameters": {
+        "jsCode": "// Lê a resposta da API do Claude (a resposta inteira, sem erro de HTTP): o status, o stop_reason, o texto da saída\n// estruturada (o bloco de texto; o de raciocínio fica de fora) e o uso em tokens. A falha vira um tipo para a\n// toada.registrar_falha (DEC-018), nunca o texto do erro: 429 limite, 529 sobrecarga, 5xx servidor, 401 chave,\n// 403 permissão, sem crédito (o 400 que diz \"credit balance\"), outro 4xx pedido inválido, sem resposta rede.\n// Um 200 que não traz a mensagem da API (sem o tipo \"message\") é falha do servidor, nunca uma resposta vazia\n// (DEC-195: o n8n 2.40 não lia a resposta com o formato \"JSON\" fixo, e o ensaio saiu todo \"json_invalido\" com 0 tokens).\n// A recusa vem com 200 e stop_reason \"refusal\", e a cortada com \"max_tokens\": quem diz que não serve é a\n// toada.conferir_analise.\nconst j = $input.first().json || {};\nconst status = Number(j.statusCode || 0);\nconst b = j.body && typeof j.body === 'object' ? j.body : {};\nconst u = b.usage || {};\nconst uso = status === 200 && b.type === 'message' ? { modelo: String(b.model || ''), entrada: Number(u.input_tokens) || 0, cache_leitura: Number(u.cache_read_input_tokens) || 0,\n  cache_escrita: Number(u.cache_creation_input_tokens) || 0, saida: Number(u.output_tokens) || 0 } : null;\nlet tipo = '';\nif (!status) tipo = 'rede';\nelse if (status === 429) tipo = 'limite';\nelse if (status === 529) tipo = 'sobrecarga';\nelse if (status >= 500) tipo = 'servidor';\nelse if (status === 401) tipo = 'chave';\nelse if (status === 402 || (status === 400 && /credit balance/i.test(JSON.stringify(b.error || {})))) tipo = 'sem_credito';\nelse if (status === 403) tipo = 'permissao';\nelse if (status !== 200) tipo = 'pedido_invalido';\nelse if (b.type !== 'message') tipo = 'servidor';\nconst bloco = Array.isArray(b.content) ? b.content.find(c => c && c.type === 'text') : null;\nconst stop = String(b.stop_reason || '');\nreturn [{ json: { estado: tipo ? 'falha' : 'ok', tipo, saida: { stop_reason: stop, texto: bloco ? String(bloco.text || '') : '' }, uso } }];\n"
+      }
+    },
+    {
+      "id": "c8d1ecaf-3f34-5c1d-8b22-c1280b29e83e",
+      "name": "Respondeu?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1980,
+        -120
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "4e1a7fd1-14ff-5228-9418-c7f40b6c5390",
+              "leftValue": "={{ $json.estado === 'ok' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "417e2cdd-b919-57e5-a907-4023f4c25b88",
+      "name": "Conferir a análise",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        2200,
+        -200
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Anota o uso, confere e guarda (sql/050); devolve a análise pronta.\nSELECT toada.conferir_analise($1::uuid, $2::uuid, $3::jsonb, $4::jsonb, $5::int) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $('Conferir quem é').first().json.pessoa_id, $('Ler o pedido').first().json.atividade, JSON.stringify($json.saida || {}), JSON.stringify($json.uso || null), Number($('Montar o pedido').first().json.r.instrucoes_versao) || null ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "0326ad16-578c-553d-acc1-997f5fea23e4",
+      "name": "Serviu?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2420,
+        -200
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cedfa51d-44e7-53d9-b32a-91ac7131a5f1",
+              "leftValue": "={{ $json.r && $json.r.ok === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "2b3233c5-d0d4-521f-9442-0ba16a2da47c",
+      "name": "Montar a falha",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2640,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// A IA não respondeu (o tipo da falha do serviço) ou a resposta não serviu (recusa, cortada, fora do formato, fora da\n// faixa): só o tipo vai ao administrador (DEC-018), nunca o texto. O uso já foi anotado quando houve.\nconst api = $('Ler a resposta').first().json;\nconst c = ($input.first().json || {}).r;\nconst tipo = c && c.ok === false ? String(c.motivo || 'resposta_invalida') : (api.tipo || 'servidor');\nreturn [{ json: { tipo: 'ia_' + tipo.replace(/[^a-z_]/g, '').slice(0, 30) } }];\n"
+      }
+    },
+    {
+      "id": "cc1a6f07-e3ea-58a2-8f94-da117ac0766f",
+      "name": "Registrar a falha",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        2860,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Só o workflow, o nó e o tipo (DEC-018).\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '48 - Treino - Análise da sessão', 'Escrever a análise', $json.tipo ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "73ace678-2ab3-5aac-8264-3f403003f55d",
+      "name": "Texto da falha",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        3080,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O que a pessoa lê quando a análise não sai (voz.md).\nSELECT jsonb_build_object('ok', false, 'motivo', 'nao_consegui', 'texto', toada.texto_fixo('analise.nao_consegui', 'todas') ->> 'texto') AS r;",
+        "options": {}
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "f0f119ea-e4f9-5e3e-8d3e-880b87ea4050",
+      "name": "Falha sem a resposta",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        80
+      ],
+      "parameters": {
+        "jsCode": "// A chamada nem saiu (a rede do n8n): o mesmo caminho da falha.\nreturn [{ json: { estado: 'falha', tipo: 'rede' } }];\n"
+      }
+    },
+    {
+      "id": "8ba286b5-41de-5c3e-96be-e515d0651964",
+      "name": "Responder o resultado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        3300,
+        400
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.r) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "136742ca-18b6-5253-adb7-5baf7f86adaf",
+      "name": "Responder pedido inválido",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        3300,
+        560
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'pedido_invalido' }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    },
+    {
+      "id": "3ea27bbc-0f94-5f39-a1b5-3417118e7442",
+      "name": "Responder sem sessão",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        3300,
+        720
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: $json.ok === true ? 'so_a_pessoa' : ($json.motivo || 'sem_sessao') }) }}",
+        "options": {
+          "responseCode": 401
+        }
+      }
+    },
+    {
+      "id": "ee494d87-b390-597c-ac16-f1d6225488a4",
+      "name": "Responder erro do servidor",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        3300,
+        880
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'erro' }) }}",
+        "options": {
+          "responseCode": 500
+        }
+      }
+    },
+    {
+      "id": "ef7b38fe-8cc5-50ea-a5c7-f1c58f8d71b6",
+      "name": "Registrar falha do banco",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        3080,
+        880
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O banco falhou de verdade (as recusas das funções, como sem_conta, voltam pela saída normal): vai ao administrador\n-- só o workflow, o nó e o tipo (o código do Postgres), nunca a mensagem nem o pedido, que podem ter dado de saúde\n-- (DEC-018). A pessoa vê a mesma resposta de erro, saia ou não o registro.\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '48 - Treino - Análise da sessão', $prevNode.name, 'erro_do_banco' + (c => /^[0-9A-Z_]{4,20}$/.test(c) ? ':' + c : '')(String(($json.error && ($json.error.code || ($json.error.cause && $json.error.cause.code) || ($json.error.context && $json.error.context.code))) || '')) ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Receber o pedido": {
+      "main": [
+        [
+          {
+            "node": "Ler o pedido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o pedido": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo?": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é": {
+      "main": [
+        [
+          {
+            "node": "É a própria pessoa?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É a própria pessoa?": {
+      "main": [
+        [
+          {
+            "node": "Montar o pedido",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar o pedido": {
+      "main": [
+        [
+          {
+            "node": "Vai ao Claude?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vai ao Claude?": {
+      "main": [
+        [
+          {
+            "node": "Escrever a análise",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Escrever a análise": {
+      "main": [
+        [
+          {
+            "node": "Ler a resposta",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Falha sem a resposta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler a resposta": {
+      "main": [
+        [
+          {
+            "node": "Respondeu?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respondeu?": {
+      "main": [
+        [
+          {
+            "node": "Conferir a análise",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Montar a falha",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Falha sem a resposta": {
+      "main": [
+        [
+          {
+            "node": "Montar a falha",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir a análise": {
+      "main": [
+        [
+          {
+            "node": "Serviu?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Serviu?": {
+      "main": [
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Montar a falha",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar a falha": {
+      "main": [
+        [
+          {
+            "node": "Registrar a falha",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar a falha": {
+      "main": [
+        [
+          {
+            "node": "Texto da falha",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Texto da falha",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Texto da falha": {
+      "main": [
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar falha do banco": {
+      "main": [
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "saveManualExecutions": false,
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "errorWorkflow": "nome:01 - Sistema - Falhas",
+    "timezone": "America/Sao_Paulo",
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  }
+}

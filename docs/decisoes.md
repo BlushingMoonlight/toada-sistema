@@ -143,6 +143,31 @@ Substitui o visual da página inicial da DEC-151 (o conteúdo, a ordem e a açã
 - **No `toada`:** `index.html`, `assets/design/pulso.css`, `assets/site/pulso.js`, `assets/vendor/three/` e os tokens
   (DEC-292), com o `verificar_design.mjs` (DEC-291). As capturas e o vídeo estão em [telas.md](design/telas.md).
 
+## DEC-305 — A Polar: a análise da sessão, com a regra fixa e o Claude
+
+09/12/2026. Saiu no PR da análise da sessão (a sessão F, depois da DEC-304), no `toada-sistema`: o `sql/050` e o
+workflow 48. Aplica a DEC-088 (peça 18 de `motor.md`, seção 10 de `ia.md`). A tela T11 entra num PR no `toada`.
+
+- **Quando:** quando a pessoa abre a análise de uma corrida, caminhada ou pedalada (`POST /treino/analise`). A análise
+  fica guardada, uma por atividade, e sai quando a atividade muda ou sai. O aviso "Sua corrida chegou da Polar" e o
+  clima ficam para depois.
+- **A regra fixa escolhe e mede (peça 18):** as parecidas são da mesma modalidade e do mesmo tipo, nos últimos 120 dias,
+  com o ritmo (ou a velocidade, na bike) a até 7% e a distância a até 30%. As diferenças só passam com 2 parecidas ou
+  mais e acima da menor mudança que importa: a FC média no mesmo ritmo (3 bpm), o esforço (2 pontos) e a potência na
+  bike (5%). "Evolução" e "tendência" só com 4 parecidas. O contexto é o sono das duas noites, a FC de repouso e a VFC
+  contra a linha de base (só com a Polar consentida) e a carga da semana. Os números ficam no `ia_config` e são do
+  rascunho do protocolo `treino.analise-corrida-bike`, para o CREF.
+- **O Claude só escreve** com o que a regra passou, na ordem de `ia.md` (o que foi, o que mudou, o que explica, o que
+  fazer), com a fonte de cada número. As instruções da Dani nascem em rascunho e só valem depois que o Jean publicar
+  (J8): até lá, `em_preparo`. A porta da IA é a de sempre (`toada.pode_ir_a_ia` e o portão `toada.exigir_ia`). Sem
+  ela, a pessoa lê "A análise do treino usa a IA…" e nada vai ao Claude.
+- **A conferência:** recusa, resposta cortada ou fora do formato não gravam nada, e a pessoa lê "Não consegui escrever a
+  análise…". De 14 a 17, a regra não manda calorias, e um texto que fale de calorias, peso ou emagrecer não serve.
+- **O uso da IA** entra como "outra" na lista do `uso_ia` (a lista do `sql/016` é comum); separar a análise no
+  administrador fica para quem mexe nele.
+
+Aplicada em `fluxo/arquitetura.md`, `fluxo/funcionalidades.md` e `n8n/LEIA-ME.md`.
+
 ## DEC-304 — A Polar: Apps conectados diz o que impede conectar antes do toque
 
 09/12/2026. Saiu no par de PRs do estado da Polar (a sessão F), no `toada-sistema` (`sql/049`) e no `toada` (V9, V9a e
