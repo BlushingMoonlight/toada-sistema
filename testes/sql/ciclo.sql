@@ -91,6 +91,7 @@ BEGIN
   n := n + 1; ASSERT (toada.treino_semana(ana) -> 'plano' ->> 'semana_leve')::boolean AND (toada.treino_semana(ana) -> 'plano' ->> 'rascunho')::boolean, 'a tela T diz semana leve';
   r := toada.treino_hoje(ana, '{"treino": "ci_a"}');
   n := n + 1; ASSERT (r ->> 'semana_leve')::boolean, 'o treino de hoje diz semana leve';
+  n := n + 1; ASSERT NOT EXISTS (SELECT 1 FROM jsonb_array_elements(r -> 'exercicios') x WHERE x ->> 'porque' IS DISTINCT FROM 'sem_subir' OR x ->> 'antes_kg' IS NOT NULL), 'na semana leve, a carga não sobe';
   ex1 := r -> 'exercicios' -> 0 ->> 'exercicio_id';
   n := n + 1; ASSERT toada.trocas_exercicio(ana, ex1) -> 'trocas' -> 0 ? 'tem_carga' AND toada.trocas_exercicio(ana, ex1) -> 'trocas' -> 0 ? 'regiao_carga', 'as trocas trazem a carga e a região';
   r := toada.comecar_treino(ana, '{"id_local": "ci-ana-c0001", "treino": "ci_a"}');
@@ -101,6 +102,7 @@ BEGIN
 
   -- De 14 a 17, nunca até a falha: o "0" é recusado também no servidor.
   n := n + 1; ASSERT toada.registrar_serie(lucas, '{"id_local": "ci-luc-r0001", "sessao": "ci-luc-s0001", "exercicio_id": "agachamento-livre", "ordem": 1, "numero": 1, "repeticoes": 10, "rir": 0}') ->> 'motivo' = 'dado_invalido', 'de 14 a 17, sem rir 0';
+  n := n + 1; ASSERT toada.registrar_serie(lucas, '{"id_local": "ci-luc-r0002", "sessao": "ci-luc-s0001", "exercicio_id": "agachamento-livre", "ordem": 1, "numero": 1, "repeticoes": 10, "rir": "00"}') ->> 'motivo' = 'dado_invalido', 'de 14 a 17, nem "00"';
 
   -- O Caio: a carga da semana 30% acima das 4 anteriores, as repetições caindo com a mesma carga e a dor.
   FOR k IN 1..4 LOOP

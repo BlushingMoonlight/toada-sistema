@@ -31,10 +31,10 @@ CREATE TABLE IF NOT EXISTS toada.semanas_leves (
   estado         text         NOT NULL DEFAULT 'proposta' CHECK (estado IN ('proposta', 'aceita', 'recusada')),
   criada_em      timestamptz  NOT NULL DEFAULT now(),
   respondida_em  timestamptz,
-  UNIQUE (plano_id, semana)
+  UNIQUE (pessoa_id, semana)
 );
 CREATE INDEX IF NOT EXISTS semanas_leves_pessoa ON toada.semanas_leves (pessoa_id, semana);
-COMMENT ON TABLE  toada.semanas_leves IS 'A semana leve pelos sinais (DEC-235): a proposta para a semana seguinte e a resposta. Uma por semana do plano; a recusada não volta naquela semana. A semana leve pelo calendário não entra aqui (é a última do ciclo). Dado sensível.';
+COMMENT ON TABLE  toada.semanas_leves IS 'A semana leve pelos sinais (DEC-235): a proposta para a semana seguinte e a resposta. Uma por semana da pessoa (mesmo que o plano se monte de novo); a recusada não volta naquela semana. A semana leve pelo calendário não entra aqui (é a última do ciclo). Dado sensível.';
 COMMENT ON COLUMN toada.semanas_leves.id IS 'A proposta.';
 COMMENT ON COLUMN toada.semanas_leves.pessoa_id IS 'A pessoa.';
 COMMENT ON COLUMN toada.semanas_leves.plano_id IS 'O plano em uso quando a proposta nasceu.';
@@ -134,7 +134,7 @@ BEGIN
   -- 2. A carga da semana (esforço × minutos) 30% ou mais acima da média das 4 anteriores, com pelo menos 3 delas com treino.
   SELECT coalesce(sum(carga_sessao), 0) INTO v_atual FROM toada.sessoes_treino
    WHERE pessoa_id = p_pessoa AND estado = 'feita' AND dia > v_hoje - 7;
-  SELECT coalesce(sum(carga_sessao), 0) / 4.0, count(DISTINCT (v_hoje - 1 - dia) / 7) INTO v_antes, v_semanas FROM toada.sessoes_treino
+  SELECT coalesce(sum(carga_sessao), 0) / 4.0, count(DISTINCT (v_hoje - 7 - dia) / 7) INTO v_antes, v_semanas FROM toada.sessoes_treino
    WHERE pessoa_id = p_pessoa AND estado = 'feita' AND dia > v_hoje - 35 AND dia <= v_hoje - 7 AND carga_sessao IS NOT NULL;
   IF v_semanas >= 3 AND v_antes > 0 AND v_atual >= v_antes * 1.3 THEN
     v_s := v_s || jsonb_build_object('sinal', 'carga', 'texto',
@@ -257,7 +257,7 @@ BEGIN
   -- A proposta da semana leve pelos sinais (DEC-235): para a semana seguinte, uma vez por semana, quando a pessoa pode
   -- registrar, o treino não está pausado, esta semana e a seguinte não são leves e a leve do calendário não está a menos
   -- de 2 semanas. A recusada não volta naquela semana.
-  SELECT * INTO v_prop FROM toada.semanas_leves WHERE plano_id = v_p.id AND semana = v_seg + 7;
+  SELECT * INTO v_prop FROM toada.semanas_leves WHERE pessoa_id = p_pessoa AND semana = v_seg + 7;
   IF v_prop.id IS NULL AND (v_est ->> 'pode_registrar')::boolean AND NOT (v_est ->> 'treino_pausado')::boolean
      AND NOT coalesce((toada.restricoes(p_pessoa) ->> 'pausa_propostas')::boolean, false)
      AND v_sc <= v_p.ciclo_semanas - 2
@@ -266,7 +266,7 @@ BEGIN
     v_sin := toada.sinais_deload(p_pessoa);
     IF jsonb_array_length(v_sin) > 0 THEN
       INSERT INTO toada.semanas_leves (pessoa_id, plano_id, semana, motivos) VALUES (p_pessoa, v_p.id, v_seg + 7, v_sin)
-      ON CONFLICT (plano_id, semana) DO NOTHING
+      ON CONFLICT (pessoa_id, semana) DO NOTHING
       RETURNING * INTO v_prop;
     END IF;
   END IF;
@@ -288,7 +288,8 @@ BEGIN
     'ciclo', jsonb_build_object('semana', v_sc, 'semanas', v_p.ciclo_semanas, 'adolescente', v_fe = '14-17',
                                 'semana_leve', toada.semana_leve(p_pessoa), 'proxima_leve', toada.proxima_semana_leve(p_pessoa),
                                 'troca_em', v_p.ciclo_inicio + (v_volta + 1) * v_p.ciclo_semanas * 7),
-    'proposta', CASE WHEN v_prop.estado = 'proposta' THEN jsonb_build_object('semana', v_prop.semana, 'motivos', v_prop.motivos) END,
+    'proposta', CASE WHEN v_prop.estado = 'proposta' AND (v_est ->> 'pode_registrar')::boolean AND NOT (v_est ->> 'treino_pausado')::boolean
+                          AND NOT coalesce((toada.restricoes(p_pessoa) ->> 'pausa_propostas')::boolean, false) THEN jsonb_build_object('semana', v_prop.semana, 'motivos', v_prop.motivos) END,
     'musculos', v_grupos,
     'rascunho', EXISTS (SELECT 1 FROM jsonb_array_elements(toada.protocolos_treino()) p WHERE p ->> 'estado' <> 'aprovado'));
 END
@@ -309,6 +310,10 @@ BEGIN
   IF NOT (v_est ->> 'pode_ver')::boolean THEN RETURN jsonb_build_object('ok', false, 'motivo', v_est ->> 'motivo'); END IF;
   IF NOT (v_est ->> 'pode_registrar')::boolean THEN RETURN jsonb_build_object('ok', false, 'motivo', 'conta_pausada'); END IF;
   IF jsonb_typeof(p_dados -> 'aceita') IS DISTINCT FROM 'boolean' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'dado_invalido'); END IF;
+  IF (v_est ->> 'treino_pausado')::boolean OR (v_est ->> 'modo_cuidado')::boolean
+     OR coalesce((toada.restricoes(p_pessoa) ->> 'pausa_propostas')::boolean, false) THEN
+    RETURN jsonb_build_object('ok', false, 'motivo', 'treino_pausado');
+  END IF;
   SELECT id INTO v_id FROM toada.semanas_leves WHERE pessoa_id = p_pessoa AND semana = v_prox AND estado = 'proposta' FOR UPDATE;
   IF v_id IS NULL THEN RETURN jsonb_build_object('ok', false, 'motivo', 'sem_proposta'); END IF;
   UPDATE toada.semanas_leves SET estado = CASE WHEN (p_dados ->> 'aceita')::boolean THEN 'aceita' ELSE 'recusada' END, respondida_em = now()
@@ -368,13 +373,26 @@ LANGUAGE plpgsql
 SET search_path = toada, public
 AS $fn$
 DECLARE
-  v_r jsonb := toada.treino_hoje_045(p_pessoa, p_dados);
+  v_r   jsonb := toada.treino_hoje_045(p_pessoa, p_dados);
+  v_fe  text;
+  v_vol jsonb;
+  v_ex  jsonb;
 BEGIN
   IF NOT coalesce((v_r ->> 'ok')::boolean, false) OR jsonb_typeof(v_r -> 'exercicios') IS DISTINCT FROM 'array' THEN RETURN v_r; END IF;
-  RETURN v_r || jsonb_build_object('semana_leve', (toada.semana_leve(p_pessoa) ->> 'leve')::boolean);
+  IF NOT (toada.semana_leve(p_pessoa) ->> 'leve')::boolean THEN RETURN v_r || '{"semana_leve": false}'::jsonb; END IF;
+  -- Na semana leve, a carga não sobe (a mesma conta do "Começar" na versão mais leve, sql/045).
+  SELECT toada.faixa_etaria(p.data_nascimento), toada.volume_treino(toada.faixa_etaria(p.data_nascimento), e.experiencia) INTO v_fe, v_vol
+    FROM toada.pessoas p LEFT JOIN toada.experiencias e ON e.pessoa_id = p.id AND e.modalidade = 'musculacao' WHERE p.id = p_pessoa;
+  SELECT coalesce(jsonb_agg(x || jsonb_build_object('carga_kg', c -> 'carga_kg', 'porque', 'sem_subir', 'antes_kg', NULL)
+                              || CASE WHEN x ->> 'repeticoes' IS NOT NULL THEN jsonb_build_object('repeticoes', c -> 'repeticoes') ELSE '{}'::jsonb END
+                            ORDER BY o), '[]'::jsonb)
+    INTO v_ex FROM (SELECT v_r AS r) z
+    CROSS JOIN LATERAL jsonb_array_elements(v_r -> 'exercicios') WITH ORDINALITY e(x, o)
+    CROSS JOIN LATERAL toada.carga_sugerida(p_pessoa, x ->> 'exercicio_id', (v_vol ->> 'rep_min')::int, (v_vol ->> 'rep_max')::int, v_fe = '14-17', true) c;
+  RETURN jsonb_set(v_r, '{exercicios}', v_ex) || '{"semana_leve": true}'::jsonb;
 END
 $fn$;
-COMMENT ON FUNCTION toada.treino_hoje(uuid, jsonb) IS 'Workflow 41 (POST /treino/hoje), a tela T2: a do sql/045 (toada.treino_hoje_045) com semana_leve: na semana leve, a tela já abre na versão mais leve (DEC-236).';
+COMMENT ON FUNCTION toada.treino_hoje(uuid, jsonb) IS 'Workflow 41 (POST /treino/hoje), a tela T2: a do sql/045 (toada.treino_hoje_045) com semana_leve: na semana leve, a carga sugerida não sobe e a tela já abre na versão mais leve (DEC-236).';
 
 CREATE OR REPLACE FUNCTION toada.comecar_treino(p_pessoa uuid, p_dados jsonb)
 RETURNS jsonb
@@ -396,10 +414,17 @@ RETURNS jsonb
 LANGUAGE plpgsql
 SET search_path = toada, public
 AS $fn$
+DECLARE
+  v_rir smallint;
 BEGIN
-  IF jsonb_typeof(p_dados) = 'object' AND p_dados ->> 'rir' = '0'
-     AND (SELECT toada.faixa_etaria(data_nascimento) FROM toada.pessoas WHERE id = p_pessoa) = '14-17' THEN
-    RETURN jsonb_build_object('ok', false, 'motivo', 'dado_invalido');
+  IF jsonb_typeof(p_dados) = 'object' AND (SELECT toada.faixa_etaria(data_nascimento) FROM toada.pessoas WHERE id = p_pessoa) = '14-17' THEN
+    -- A mesma conversão do sql/045 ("00", " 0" e "+0" também são zero).
+    BEGIN
+      v_rir := nullif(p_dados ->> 'rir', '')::smallint;
+    EXCEPTION WHEN invalid_text_representation OR numeric_value_out_of_range THEN
+      RETURN jsonb_build_object('ok', false, 'motivo', 'dado_invalido');
+    END;
+    IF v_rir = 0 THEN RETURN jsonb_build_object('ok', false, 'motivo', 'dado_invalido'); END IF;
   END IF;
   RETURN toada.registrar_serie_045(p_pessoa, p_dados);
 END
@@ -540,10 +565,11 @@ BEGIN
   IF NOT toada.teste_campo_cabe(p_pessoa) THEN RETURN jsonb_build_object('ok', false, 'motivo', 'teste_nao_cabe'); END IF;
   SELECT * INTO v_t FROM toada.testes_campo WHERE pessoa_id = p_pessoa FOR UPDATE;
   IF v_t.feito_em IS NOT NULL THEN RETURN jsonb_build_object('ok', false, 'motivo', 'ja_feito'); END IF;
+  IF v_t.resposta = 'recusado' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'recusado'); END IF;
   BEGIN
     v_m := round((p_dados ->> 'distancia_km')::numeric * 1000);
     v_cam := coalesce((p_dados ->> 'caminhou')::boolean, false);
-  EXCEPTION WHEN invalid_text_representation OR numeric_value_out_of_range THEN
+  EXCEPTION WHEN invalid_text_representation OR numeric_value_out_of_range OR feature_not_supported THEN
     RETURN jsonb_build_object('ok', false, 'motivo', 'dado_invalido');
   END;
   IF v_m IS NULL OR v_m < 200 OR v_m > 5000 THEN RETURN jsonb_build_object('ok', false, 'motivo', 'distancia_fora'); END IF;
@@ -554,11 +580,14 @@ BEGIN
   UPDATE toada.testes_campo SET resposta = 'aceito', respondido_em = coalesce(respondido_em, now()), feito_em = now(),
          distancia_m = v_m, caminhou = v_cam, nivel = v_nivel, nivel_antes = v_antes
    WHERE pessoa_id = p_pessoa;
-  IF v_antes IS DISTINCT FROM v_nivel THEN
+  IF v_antes IS NULL THEN
+    -- Sem a experiência de corrida (não deveria acontecer: o teste só cabe com corrida), o nível não muda nada.
+    NULL;
+  ELSIF v_antes <> v_nivel THEN
     -- O gatilho do perfil guarda a experiência antiga no histórico (sql/007).
     UPDATE toada.experiencias SET experiencia = v_nivel, atualizada_em = now() WHERE pessoa_id = p_pessoa AND modalidade = 'corrida';
   END IF;
-  RETURN jsonb_build_object('ok', true, 'distancia_m', v_m, 'nivel', v_nivel, 'nivel_antes', v_antes, 'mudou', v_antes IS DISTINCT FROM v_nivel);
+  RETURN jsonb_build_object('ok', true, 'distancia_m', v_m, 'nivel', v_nivel, 'nivel_antes', v_antes, 'mudou', v_antes IS NOT NULL AND v_antes <> v_nivel);
 END
 $fn$;
 COMMENT ON FUNCTION toada.registrar_teste_campo(uuid, jsonb) IS 'Workflow 44 (POST /treino/teste-campo/resultado): o resultado dos 12 minutos (0,2 a 5 km); o nível sai da toada.nivel_teste_campo e vira a experiência de corrida (DEC-237). Uma vez só.';

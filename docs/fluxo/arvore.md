@@ -377,7 +377,8 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
   plano assinado. De 14 a 17, o longão sobe no máximo 5% por vez. O longão nunca passa muito do maior treino dos
   últimos 30 dias (`maior_treino_recente`).
 - **O teste de campo (DEC-060):** depois de 2 semanas, só 18 ou mais e sem triagem positiva, a Dani oferece uma vez
-  (pergunta do dia no Hoje) um teste confortável de 12 minutos; aceito, ele vira a atividade do dia aqui.
+  (pergunta do dia no Hoje) um teste confortável de 12 minutos; aceito, ele vira a atividade do dia aqui (com a
+  corrida, entrega 3; até lá, a tela do teste fica em Treino, DEC-237).
 
 #### Registrar atividade (T6) — 2 toques
 
@@ -407,6 +408,9 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
      alta);
   3. a data da troca do treino;
   4. as séries por músculo na semana contra a faixa do protocolo; cada número abre PQ.
+- **A proposta da semana leve pelos sinais (DEC-235):** aparece no alto de T10, para a semana seguinte, com os sinais
+  escritos; "Aplicar" (1 toque) deixa a semana seguinte leve, "Agora não" (1 toque) a tira daquela semana. Toques do
+  início: Treino › "O ciclo do treino" › "Aplicar", 3.
 - **Dados:** `fase_treino` (workflow 44), `plano_musculacao`, `serie`, `carga_semana`.
 - **Vai para:** T9 (a próxima semana), conversa (pedir mudança).
 - **De 14 a 17:** igual, com a progressão mais lenta do modelo para adolescentes.

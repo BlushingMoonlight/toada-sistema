@@ -18,6 +18,12 @@ Próximo número livre: **DEC-208**.
 - **O resultado:** abaixo de 1,6 km, "começando"; abaixo de 2,2 km, ou se caminhou, "voltando"; a partir de 2,2 km,
   "já treina". O nível vira a experiência de corrida (o plano se monta de novo, com o ciclo mantido). Os cortes estão
   em rascunho até o CREF (Q-284). Os testes repetidos de Evolução (E9) só comparam (DEC-063).
+- **O que muda no entrada.md:** o teste era 1 km com o tempo, gravado em `teste_fisico`; passa a ser 12 minutos com a
+  distância, gravado em `testes_campo`, como na prancheta aprovada (`prototipo/treino/teste-campo.html`).
+- **O que ainda não sai:** a oferta chega pela pergunta do dia no Hoje, que é da sessão da base (o 23 chama a
+  `toada.teste_campo_oferta`); até lá, a tela do teste existe, mas nada leva a ela. O teste aceito não vira a atividade
+  do dia em T5 (isso entra com a corrida, entrega 3). Depois de "apagar a saúde", a linha do teste sai, e a oferta
+  pode voltar uma vez (a pessoa pediu para apagar).
 
 ## DEC-236 — Na semana leve, o treino é a versão mais leve
 
@@ -46,7 +52,10 @@ Próximo número livre: **DEC-208**.
 - **Onde fica:** na tabela `semanas_leves`, e não nas propostas da Dani (sql/031), que só aceitam meta; juntar as duas
   fica para quando a Dani puder propor treino.
 - **As séries por grupo em T10:** peito, costas, pernas e ombros, contra a faixa do nível (começando 4 a 8, voltando
-  6 a 10, já treina 10 a 20, de 14 a 17 4 a 8), em rascunho até o CREF (DEC-232).
+  6 a 10, já treina 10 a 20, de 14 a 17 4 a 8), em rascunho até o CREF (DEC-232). A série conta inteira em cada grupo
+  que o exercício trabalha (o supino entra em peito e em ombros), e a do treino em andamento já conta.
+- **Quando a proposta some:** com o treino pausado, o modo cuidado ou as propostas pausadas, a proposta que já existia
+  não aparece e não pode ser respondida.
 
 ## DEC-234 — O "Senti dor" no treino, com texto fixo e sem IA
 

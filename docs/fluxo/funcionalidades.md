@@ -113,7 +113,7 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 | 6.04 | Importar | Da Polar (entrega 3); os dados só para a própria pessoa; ver a seção 17 | T6, T11, V9; workflows 43, 45, 47 a 49 | T6, T11, V9 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-075 a DEC-088 |
 | 6.05 | Zonas pela fala e pelo esforço | As zonas pela fala e pelo esforço percebido; a frequência cardíaca por fórmula é opcional, com aviso | T5, PQ; workflow 40 | T5, PQ | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-059 |
 | 6.06 | Longão de 14 a 17 | O treino longo sobe no máximo 5% por vez | motor.md; workflow 40 | T5 (14 a 17) | adolescente | 3 | desenhado na Fase 2 | DEC-059 |
-| 6.07 | Teste de campo | Oferta única e opcional depois de 2 semanas: correr ou caminhar 12 minutos em ritmo confortável; só 18 ou mais e sem triagem positiva | entrada, "Aos poucos"; T5 | T5 | pessoa | 2 | desenhado na Fase 2; o servidor saiu na entrega 2 (`sql/046`, workflow 44: `/treino/teste-campo`, `/responder`, `/resultado`; a oferta para o Hoje pela `toada.teste_campo_oferta`), com o resultado virando a experiência de corrida | DEC-060, DEC-237 |
+| 6.07 | Teste de campo | Oferta única e opcional depois de 2 semanas: correr ou caminhar 12 minutos em ritmo confortável; só 18 ou mais e sem triagem positiva | entrada, "Aos poucos"; T5 | T5 | pessoa | 2 | desenhado na Fase 2; o servidor saiu na entrega 2 (`sql/046`, workflow 44: `/treino/teste-campo`, `/responder`, `/resultado`; a tela no `toada`); a oferta no Hoje espera a sessão da base chamar a `toada.teste_campo_oferta`, com o resultado virando a experiência de corrida | DEC-060, DEC-237 |
 
 ## 7. Bike
 
