@@ -20,7 +20,7 @@ Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas qu
   tudo" e "compulsão" entraram nas listas como estão, por serem as formas mais protetivas, mas disparam com fala comum
   de treino: "depois desse treino de perna eu quero morrer", "acabar com tudo hoje no treino", "compulsão por treinar".
   O custo de um alarme à toa: o alerta de sofrimento bloqueia o treino, tira as calorias e o déficit e pausa as
-  propostas da Dani, até a pessoa encerrar; o de transtorno alimentar tira as metas de calorias e o total do dia e manda
+  propostas da Dani, até a pessoa encerrar; o de transtorno alimentar tira as metas de calorias e o total do dia e o déficit e manda
   a 7.4. Trocar por frases mais longas deixaria passar sinais de verdade ("penso em acabar com tudo", "tive compulsão"),
   que ficariam só com o sinal da Dani. **Sugestão:** manter como estão.
 

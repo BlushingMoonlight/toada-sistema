@@ -27,7 +27,7 @@ de palavras de risco com palavras novas.
   estão, por serem os mais protetivos, mas disparam com fala de treino ("depois desse treino de perna eu quero morrer",
   "compulsão por treinar"). O custo de um alarme à toa: o alerta de sofrimento bloqueia o treino, tira as calorias e o
   déficit e pausa as propostas da Dani, até a pessoa encerrar; o de transtorno alimentar tira as metas de calorias e o
-  total do dia e manda a 7.4.
+  total do dia e o déficit e manda a 7.4.
 - **Onde:** `voz.md` (seção 7, sem as marcas de rascunho, e a 7.16 com as listas), `plano.md` (a trava 4 da seção 6,
   concluída) e `ligar-dani-e-foto.md`. O advogado confere na revisão geral (Q-006).
 

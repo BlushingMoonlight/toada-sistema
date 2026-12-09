@@ -713,7 +713,7 @@ mais protetiva. O sinal que a Dani dá na conversa soma com o das listas, e o "n
   por serem os mais protetivos, mas disparam com fala de treino: "depois desse treino de perna eu quero morrer", "acabar
   com tudo hoje no treino", "compulsão por treinar". O custo de um alarme à toa: o alerta de sofrimento bloqueia o
   treino, tira as calorias e o déficit e pausa as propostas da Dani, até a pessoa encerrar; o de transtorno alimentar
-  tira as metas de calorias e o total do dia e manda a 7.4. As formas de verdade variam demais ("penso em", "vou",
+  tira as metas de calorias e o total do dia e o déficit e manda a 7.4. As formas de verdade variam demais ("penso em", "vou",
   "vontade de") para uma frase mais longa não deixar passar um sinal, e o exercício compulsivo também é sinal de
   transtorno alimentar.
 - "provocar vômito" e "comer escondido" entram com uma ou duas palavras no meio ("provocar o vômito", "comer doce
