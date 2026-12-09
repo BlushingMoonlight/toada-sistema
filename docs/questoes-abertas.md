@@ -49,6 +49,13 @@ dos códigos) virou a DEC-111. A última da Fase 2, a Q-174, virou a DEC-089; as
 Q-181) viraram as DEC-095 a DEC-099 e a DEC-101, e a Q-180 saiu com o Supabase (DEC-110); o nome do app (Q-182) virou a
 DEC-102, e o artigo (Q-185), a DEC-105. Depois vêm as tarefas do Jean, separadas: não mudam o fluxo nem o desenho.
 
+### O teste do Jean na quinta, 10/12 ([testes/roteiro-sexta.md](testes/roteiro-sexta.md), DEC-310)
+
+- **Q-305:** com que e-mail o Jean testa: o do administrador ou um segundo? Sugestão: um segundo e-mail (um apelido do
+  Gmail ou do iCloud), para a sessão do administrador e a da conta de teste não se misturarem no iPad.
+- **Q-306:** a conta de teste fica depois de sexta? Sugestão: fica até segunda, para comparar com o que os amigos
+  virem, e depois sai por Você › Privacidade e dados › "Excluir conta" (testa a exclusão também).
+
 ## Tarefas fora do esqueleto (DEC-031)
 
 Não mudam o fluxo; são coisas a fazer.

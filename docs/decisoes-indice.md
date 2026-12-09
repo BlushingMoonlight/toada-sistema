@@ -1,6 +1,6 @@
 # Índice das decisões que valem
 
-Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 195
+Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 196
 decisões valem; 22 substituídas por inteiro ficam de fora. Para ler uma, busque `## DEC-NNN` no decisoes.md e leia só
 o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 
@@ -10,6 +10,7 @@ o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 - **DEC-210** O "Tentar de novo" da conversa sem mensagem em dobro
 - **DEC-209** O laudo de 14 a 17 vai à IA para ser lido, como o de adulto
 - **DEC-208** O adolescente troca o e-mail do responsável a qualquer hora
+- **DEC-310** Os testes de ponta a ponta da entrega de sexta
 - **DEC-293** A chamada única da página inicial continua "Pedir para entrar"
 - **DEC-292** A página inicial sempre no escuro, com os tokens do Pulso
 - **DEC-291** O 3D do site: o Three.js copiado e enxuto, sem GSAP, e a versão leve como padrão
