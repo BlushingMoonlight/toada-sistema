@@ -1,6 +1,6 @@
 {
   "name": "79 - Admin - Ensaio da Dani",
-  "active": false,
+  "active": true,
   "nodes": [
     {
       "id": "2f3c46cf-66da-5ee2-bd53-1911ee06f75e",
@@ -339,7 +339,7 @@
       },
       "credentials": {
         "anthropicApi": {
-          "id": "pendente",
+          "id": "ADvqsb6vqG9F9uK0",
           "name": "Anthropic (Toada)"
         }
       }
@@ -424,7 +424,7 @@
       },
       "credentials": {
         "anthropicApi": {
-          "id": "pendente",
+          "id": "ADvqsb6vqG9F9uK0",
           "name": "Anthropic (Toada)"
         }
       }
@@ -732,7 +732,7 @@
       },
       "credentials": {
         "anthropicApi": {
-          "id": "pendente",
+          "id": "ADvqsb6vqG9F9uK0",
           "name": "Anthropic (Toada)"
         }
       }

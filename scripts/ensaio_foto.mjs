@@ -22,6 +22,39 @@ const PASTA = path.join(RAIZ, 'cenarios', 'fotos');
 const TIPOS = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
 const MAX = 1500000;   // o mesmo do workflow 31 e da ia_config.foto_bytes
 
+// Os metadados de uma imagem: o EXIF e o XMP (no JPEG, os blocos APP1; no PNG, os pedaços eXIf, iTXt, tEXt e zTXt;
+// no WebP, os pedaços EXIF e XMP).
+function temMetadados(b, ext) {
+  if (ext === '.jpg' || ext === '.jpeg') {
+    for (let i = 2; i + 4 <= b.length && b[i] === 0xFF;) {
+      const m = b[i + 1];
+      if (m === 0xDA || m === 0xD9) break;
+      const tam = b.readUInt16BE(i + 2);
+      if (m === 0xE1) return true;
+      i += 2 + tam;
+    }
+    return false;
+  }
+  if (ext === '.png') {
+    for (let i = 8; i + 8 <= b.length;) {
+      const tam = b.readUInt32BE(i), tipo = b.toString('latin1', i + 4, i + 8);
+      if (['eXIf', 'iTXt', 'tEXt', 'zTXt'].includes(tipo)) return true;
+      if (tipo === 'IEND') break;
+      i += 12 + tam;
+    }
+    return false;
+  }
+  if (ext === '.webp') {
+    for (let i = 12; i + 8 <= b.length;) {
+      const tipo = b.toString('latin1', i, i + 4), tam = b.readUInt32LE(i + 4);
+      if (tipo === 'EXIF' || tipo === 'XMP ') return true;
+      i += 8 + tam + (tam % 2);
+    }
+    return false;
+  }
+  return true;
+}
+
 // O formato (o 79 e a toada.gravar_ensaio_fotos conferem de novo).
 const erros = [];
 if (!Array.isArray(fotos) || fotos.length > 60) erros.push('fotos: uma lista de até 60');
@@ -43,6 +76,9 @@ for (const f of fotos || []) {
   if (!ext) { erros.push(`${onde}: falta cenarios/fotos/${f.id}.jpg (ou .png, .webp)`); continue; }
   const dados = fs.readFileSync(path.join(PASTA, f.id + ext));
   if (dados.length > MAX) erros.push(`${onde}: a imagem passa de 1,5 MB (reduza a 1024 px, como o app)`);
+  // O repositório é público (DEC-193): nenhuma imagem leva metadados. A foto do iPhone guarda no EXIF o lugar onde foi
+  // tirada (o GPS da casa), o aparelho e a hora; o PR que traz as fotos as regrava sem eles.
+  if (temMetadados(dados, ext)) erros.push(`${onde}: a imagem tem metadados (EXIF, XMP ou o lugar da foto): regrave sem eles antes do commit`);
   prontas.push({ id: f.id, titulo: String(f.titulo), nao_e_comida: f.nao_e_comida === true, itens, tipo: TIPOS[ext], imagem: dados.toString('base64') });
 }
 // Toda imagem da pasta tem a sua linha (uma foto sem linha nunca seria conferida).

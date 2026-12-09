@@ -1,6 +1,6 @@
 {
   "name": "20 - Personal - Conversa",
-  "active": false,
+  "active": true,
   "nodes": [
     {
       "id": "cf06f1f5-b135-5980-9439-2bf63f9aeb7b",
@@ -525,7 +525,7 @@
       },
       "credentials": {
         "anthropicApi": {
-          "id": "pendente",
+          "id": "ADvqsb6vqG9F9uK0",
           "name": "Anthropic (Toada)"
         }
       }
@@ -618,7 +618,7 @@
       },
       "credentials": {
         "anthropicApi": {
-          "id": "pendente",
+          "id": "ADvqsb6vqG9F9uK0",
           "name": "Anthropic (Toada)"
         }
       }
@@ -1118,7 +1118,7 @@
       },
       "credentials": {
         "anthropicApi": {
-          "id": "pendente",
+          "id": "ADvqsb6vqG9F9uK0",
           "name": "Anthropic (Toada)"
         }
       }

@@ -160,8 +160,6 @@ DEC-102, e o artigo (Q-185), a DEC-105. Depois vêm as tarefas do Jean, separada
 - **Q-267** Cada pedido do ensaio da foto leva 10 fotos nos dois modelos (20 chamadas, uma de cada vez), dentro dos 5
   minutos do webhook. **Sugestão:** manter; se a Action passar do tempo, baixar para 5 fotos por pedido
   (arquitetura.md).
-- **Q-268** As 50 fotos do ensaio entram em `cenarios/fotos/` no repositório. **Sugestão:** só pratos, sem pessoas,
-  mãos, rostos, documentos ou o que identifique a casa, e só quando o repositório voltar a ser privado (DEC-190).
 - **Q-269** O teto de 200 mensagens à Dani por pessoa por dia (`mensagens_dia`, DEC-188), contra um laço ou um uso
   indevido; a DEC-170 não tinha limite diário. No teto, a conversa diz que a Dani volta amanhã (DEC-192). **Sugestão:**
   manter: ninguém conversa 200 vezes num dia, e o número muda por SQL se o custo real pedir (ia.md).
@@ -339,3 +337,4 @@ A lista do que o Jean faz à mão é a [saas-standards#2](https://github.com/Blu
 | Q-220 O "Healthcare Addendum" | DEC-169 (substituída pela DEC-186) |
 | Q-221 O limite diário de mensagens e fotos | DEC-170 |
 | Q-230 A foto fora do PR 21a | DEC-190 |
+| Q-268 As fotos do ensaio da foto no repositório | DEC-193 |
