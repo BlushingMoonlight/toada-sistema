@@ -1,4 +1,4 @@
--- 069_relogios_conexao.sql — Conectar e desconectar a Polar: a conexão, o token cifrado e o estado do OAuth (DEC-300).
+-- 045_relogios_conexao.sql — Conectar e desconectar a Polar: a conexão, o token cifrado e o estado do OAuth (DEC-300).
 --
 -- O que é: a parte da conexão da Polar (entrega 3, workflow 43; V9, V9a e V9b): a conexão de cada pessoa, o token da
 --   Polar cifrado numa tabela separada (pgp_sym_encrypt, AES-256, com uma chave que nasce aqui e nunca sai do banco), o
@@ -183,8 +183,8 @@ COMMENT ON FUNCTION toada.relogio_token_saiu() IS 'Gatilho: o token apagado fora
 DROP TRIGGER IF EXISTS relogio_token_saiu ON toada.tokens_relogio;
 CREATE TRIGGER relogio_token_saiu AFTER DELETE ON toada.tokens_relogio FOR EACH ROW EXECUTE FUNCTION toada.relogio_token_saiu();
 
--- O que veio da Polar: as tabelas dos dados entram com o 45 (sql/070). Aqui, a função que o "Desconectar" chama quando
--- a pessoa escolhe apagar; o sql/070 a troca pela que apaga de verdade.
+-- O que veio da Polar: as tabelas dos dados entram com o 45 (sql/046). Aqui, a função que o "Desconectar" chama quando
+-- a pessoa escolhe apagar; o sql/046 a troca pela que apaga de verdade.
 CREATE OR REPLACE FUNCTION toada.relogio_apagar_importados(p_pessoa uuid, p_fabricante text)
 RETURNS integer
 LANGUAGE sql VOLATILE
@@ -192,7 +192,7 @@ SET search_path = toada, public
 AS $fn$
   SELECT 0;
 $fn$;
-COMMENT ON FUNCTION toada.relogio_apagar_importados(uuid, text) IS 'Apaga os dados que vieram do relógio (o "apagar" do Desconectar, DEC-086). Até o sql/070, não há o que apagar.';
+COMMENT ON FUNCTION toada.relogio_apagar_importados(uuid, text) IS 'Apaga os dados que vieram do relógio (o "apagar" do Desconectar, DEC-086). Até o sql/046, não há o que apagar.';
 
 -- Retirar o consentimento relogio_polar ou o dos dados de saúde (em Privacidade e dados, pelo 12, ou o responsável, de 14
 -- a 17, pelo 15) desconecta: o token sai na hora e vai à fila de revogar; os dados importados ficam (a pessoa apaga em

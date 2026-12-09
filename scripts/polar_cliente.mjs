@@ -1,7 +1,7 @@
 // polar_cliente.mjs — Grava no banco o client id da Polar, que vem do segredo POLAR_CLIENT_ID do GitHub (DEC-300).
 //
 // Roda só na Action "Publicar no banco e no n8n" (publicar.yml), depois dos workflows (o 43 precisa estar no ar) e dos
-// SQL (a tabela vem do sql/069). Manda { client_id, webhook_url } ao 43 (/webhook/relogio/polar/cliente, com o DEPLOY_TOKEN) e o banco
+// SQL (a tabela vem do sql/045). Manda { client_id, webhook_url } ao 43 (/webhook/relogio/polar/cliente, com o DEPLOY_TOKEN) e o banco
 // (toada.relogio_definir_cliente) responde só se mudou. O client id não é segredo (vai no endereço de autorização da
 // Polar), mas fica fora do repositório; o client secret nunca passa por aqui: fica só na credencial
 // "Polar AccessLink (Toada)" do n8n.
