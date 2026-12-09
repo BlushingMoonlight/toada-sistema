@@ -107,6 +107,14 @@ BEGIN
   n := n + 1; ASSERT (r -> 'grupos' -> 2 ->> 'dias')::int = 1 AND NOT EXISTS (SELECT 1 FROM jsonb_array_elements(r -> 'grupos') x WHERE x ? 'referencia' OR x ? 'referencia_por_dia'),
                      'de 14 a 17: a contagem sem a referência da semana, veio ' || r::text;
 
+  -- A janela anda: com o fim 8 dias atrás, nada desta semana entra.
+  r := toada.grupos_semana(lucas, (hoje - 8)::text);
+  n := n + 1; ASSERT (r ->> 'dias_com_registro')::int = 0 AND (r ->> 'fim')::date = hoje - 8, 'o fim no passado: a janela anda, veio ' || r::text;
+  -- A conta à espera do responsável: nada.
+  UPDATE toada.pessoas SET estado = 'aguardando_responsavel' WHERE id = lucas;
+  n := n + 1; ASSERT NOT (toada.grupos_semana(lucas) ->> 'ok')::boolean, 'à espera do responsável: nada';
+  UPDATE toada.pessoas SET estado = 'ativa' WHERE id = lucas;
+
   -- A Bia (gestante): o 9.4 uma vez.
   r := toada.grupos_semana(bia);
   n := n + 1; ASSERT r -> 'avisos' -> 0 ->> 'chave' = 'ia.9_4' AND jsonb_array_length(toada.grupos_semana(bia) -> 'avisos') = 0, 'gestante: o texto do pré-natal, uma vez';

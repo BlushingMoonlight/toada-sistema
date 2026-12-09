@@ -33,7 +33,7 @@ rascunho até o CRN (DEC-051, Q-155): até lá, valem como fórmula fixa (`motor
 - **O que fica de fora, com questão:** a "comida de verdade no dia" (o item não tem a marca de in natura ou
   ultraprocessado, Q-245), os grupos dos produtos lidos pelo código (o Open Food Facts não marca grupo, Q-246), o
   lado a lado com o exame (E7, entrega 4) e os miligramas do Modo profissional (entrega 4). Os textos novos da tela
-  esperam o Jean (Q-244).
+  esperam o Jean (Q-244); o histórico de transtorno alimentar da triagem, também (Q-248).
 
 ## DEC-184 — O código de barras pelo Open Food Facts: o servidor (workflow 32) e a tela C4
 

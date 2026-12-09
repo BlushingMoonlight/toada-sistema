@@ -10,7 +10,7 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-248**. (A Q-129, a Q-228 e a Q-229 ficaram sem uso.)
+Próximo número livre: **Q-249**. (A Q-129, a Q-228 e a Q-229 ficaram sem uso.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
@@ -103,6 +103,9 @@ DEC-102, e o artigo (Q-185), a DEC-105. Depois vêm as tarefas do Jean, separada
   nutriente, pela regra que o CRN escrever, como diz o protocolo (arvore.md).
 - **Q-247** O "Por que este número" de cada linha de C10 ainda não abre: a explicação fica na própria linha.
   **Sugestão:** abrir o PQ dos grupos quando `grupos-semana.md` for aprovado, com as fontes do protocolo (arvore.md).
+- **Q-248** C10 esconde as contagens só com o alerta de transtorno alimentar aberto. O protocolo também fala em "sinal
+  de controle excessivo", e a triagem com histórico de transtorno alimentar já tira as calorias da tela. **Sugestão:**
+  esconder as contagens também com o histórico da triagem, num SQL novo depois da resposta (arvore.md).
 
 ## Tarefas fora do esqueleto (DEC-031)
 
