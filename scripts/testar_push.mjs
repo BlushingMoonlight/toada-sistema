@@ -82,6 +82,11 @@ ok(p1.headers['Content-Encoding'] === 'aes128gcm' && p1.headers.TTL === '3600' &
 ok(abrir(pedidos[2].body, a3).url === '', 'um endereço fora do app não vai no aviso');
 const r2 = await rodar({ privada: priv, publica }, [], () => ({ statusCode: 201 }));
 ok(r2.saida.publica_nova === '' && r2.pedidos.length === 0 && r2.saida.resultados.length === 0, 'com a pública no banco e sem envios: nada a mandar nem a gravar');
+const muitos = [{ aviso_id: 9, tipo: 'agua', titulo: 'Água', texto: 'x', url: 'comida/agua.html', destinos: Array.from({ length: 302 }, (_, i) =>
+  ({ inscricao_id: 100 + i, endpoint: 'https://fcm.googleapis.com/fcm/send/e' + i, p256dh: a1.p256dh, auth: a1.auth.toString('base64url') })) }];
+const r3 = await rodar({ privada: priv, publica }, muitos, () => ({ statusCode: 201 }));
+ok(r3.pedidos.length === 300 && r3.saida.resultados.filter(x => x.status === -1).length === 2,
+  'o teto de 300 aparelhos por rodada (o mesmo da agenda): o que passa volta como -1, não tentado');
 let recusou = false; try { await rodar({ privada: 'abc', publica: null }, [], () => ({})); } catch (e) { recusou = /chave_vapid_invalida/.test(e.message); }
 ok(recusou, 'sem a chave privada no formato, o nó para com o erro (vai ao 01)');
 

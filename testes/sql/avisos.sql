@@ -2,7 +2,9 @@
 -- com o consentimento e a confirmação, os serviços de push aceitos, o responsável que retirou, a agenda da água (a
 -- janela da tarde, o silêncio das 21h às 8h, o limite do dia, o nada repetido, o tipo desligado, sem o consentimento de
 -- saúde, a doença renal, de 14 a 17 com o limite do responsável e sem o vínculo), a anotação (2xx, 404 e 410, outra
--- pessoa), os 90 dias, os meus dados sem as chaves e o apagar com a conta.
+-- pessoa, o não tentado do teto), os 90 dias, os meus dados sem as chaves, o apagar com a conta, e as inscrições que
+-- saem com o "Sair de todos os aparelhos" e com o consentimento retirado (pela pessoa e pelo responsável), o "Nenhum"
+-- do responsável que não deixa ligar e o avisos_dia ruim que não derruba a rodada.
 --
 -- O que é: pessoas inventadas, numa transação que volta atrás no fim (o scripts/testar_sql.mjs roda com ROLLBACK).
 --   Cada ASSERT confere uma regra. Nenhum dado de pessoa real: e-mails @exemplo.test, a Ana, o Lucas e a Bia de
@@ -31,6 +33,7 @@ DECLARE
   ep    text := 'https://web.push.apple.com/QGuQyavXutnMPa-exemplo';
   e     jsonb;
   ids   bigint[];
+  aid   bigint;
 BEGIN
   -- A chave VAPID: sorteada uma vez, a pública gravada uma vez só e nunca nos meus dados.
   n := n + 1; ASSERT (SELECT count(*) FROM toada.vapid) = 1 AND (SELECT privada ~ '^[0-9a-f]{64}$' FROM toada.vapid), 'a chave privada foi sorteada (64 dígitos hex)';
@@ -85,6 +88,7 @@ BEGIN
   n := n + 1; ASSERT toada.avisos_inscrever(ana, jsonb_build_object('endpoint', 'https://push.exemplo.test/x', 'p256dh', k64, 'auth', a22, 'versao', 'avisos-v1')) ->> 'motivo' = 'inscricao_invalida', 'só os serviços de push conhecidos';
   n := n + 1; ASSERT toada.avisos_inscrever(ana, jsonb_build_object('endpoint', ep, 'p256dh', 'curta', 'auth', a22, 'versao', 'avisos-v1')) ->> 'motivo' = 'inscricao_invalida', 'a chave do aparelho no formato';
   n := n + 1; ASSERT toada.avisos_inscrever(ana, jsonb_build_object('endpoint', ep, 'p256dh', k64, 'auth', a22)) ->> 'motivo' = 'versao_invalida', 'ligar sem a versão do texto não dá o consentimento';
+  n := n + 1; ASSERT toada.avisos_inscrever(ana, jsonb_build_object('endpoint', ep, 'p256dh', k64, 'auth', a22, 'versao', 'avisos-v2')) ->> 'motivo' = 'versao_invalida', 'só a versão do texto de V8 (avisos-v1)';
   n := n + 1; ASSERT NOT EXISTS (SELECT 1 FROM toada.inscricoes_push WHERE pessoa_id = ana), 'nada gravado nas recusas';
   ins := toada.avisos_inscrever(ana, jsonb_build_object('endpoint', ep, 'p256dh', k64, 'auth', a22, 'versao', 'avisos-v1'));
   n := n + 1; ASSERT (ins ->> 'ok')::boolean AND ins -> 'estado' ->> 'fechados' IS NULL AND (ins -> 'estado' ->> 'aparelhos')::int = 1, 'ligar: inscrito e aberto';
@@ -101,6 +105,13 @@ BEGIN
   INSERT INTO toada.consentimentos (pessoa_id, tipo, dado, versao_texto, por, responsavel_id, registrado_em)
   VALUES (lucas, 'avisos', true, 'avisos-v1', 'responsavel', resp, clock_timestamp());
   n := n + 1; ASSERT toada.avisos_inscrever(lucas, jsonb_build_object('endpoint', 'https://fcm.googleapis.com/fcm/send/lucas', 'p256dh', k64, 'auth', a22, 'versao', 'avisos-v1')) ->> 'ok' = 'true', 'dado de novo pelo responsável, liga';
+  -- O responsável retira em R3: as inscrições saem na hora.
+  INSERT INTO toada.consentimentos (pessoa_id, tipo, dado, versao_texto, por, responsavel_id, registrado_em)
+  VALUES (lucas, 'avisos', false, 'avisos-v1', 'responsavel', resp, clock_timestamp());
+  n := n + 1; ASSERT NOT EXISTS (SELECT 1 FROM toada.inscricoes_push WHERE pessoa_id = lucas), 'retirado pelo responsável: as inscrições saem';
+  INSERT INTO toada.consentimentos (pessoa_id, tipo, dado, versao_texto, por, responsavel_id, registrado_em)
+  VALUES (lucas, 'avisos', true, 'avisos-v1', 'responsavel', resp, clock_timestamp());
+  PERFORM toada.avisos_inscrever(lucas, jsonb_build_object('endpoint', 'https://fcm.googleapis.com/fcm/send/lucas', 'p256dh', k64, 'auth', a22, 'versao', 'avisos-v1'));
   -- O mesmo aparelho em outra conta passa para ela.
   PERFORM toada.avisos_inscrever(rui, jsonb_build_object('endpoint', 'https://updates.push.services.mozilla.com/wpush/v2/rui', 'p256dh', k64, 'auth', a22, 'versao', 'avisos-v1'));
   PERFORM toada.avisos_inscrever(bia, jsonb_build_object('endpoint', 'https://updates.push.services.mozilla.com/wpush/v2/rui', 'p256dh', k64, 'auth', a22, 'versao', 'avisos-v1'));
@@ -154,7 +165,8 @@ BEGIN
   -- Sem o consentimento avisos (retirado em V10): nada.
   PERFORM toada.mudar_consentimento(ana, 'avisos', false, NULL);
   n := n + 1; ASSERT jsonb_array_length(toada.avisos_agenda(tarde) -> 'envios') = 0, 'retirado o consentimento avisos: nada';
-  PERFORM toada.mudar_consentimento(ana, 'avisos', true, 'avisos-v1');
+  n := n + 1; ASSERT NOT EXISTS (SELECT 1 FROM toada.inscricoes_push WHERE pessoa_id = ana), 'retirado pela pessoa em V10: as inscrições saem';
+  PERFORM toada.avisos_inscrever(ana, jsonb_build_object('endpoint', ep, 'p256dh', k64, 'auth', a22, 'versao', 'avisos-v1'));
 
   -- De 14 a 17: o Lucas com pouca água recebe; com o responsável em "Nenhum", nada.
   DELETE FROM toada.registros_agua WHERE pessoa_id = lucas;
@@ -165,6 +177,18 @@ BEGIN
   n := n + 1; ASSERT toada.avisos_limite(lucas) = 0, 'o responsável em "Nenhum": limite 0';
   r := toada.avisos_agenda(tarde);
   n := n + 1; ASSERT NOT EXISTS (SELECT 1 FROM toada.avisos_enviados WHERE pessoa_id = lucas AND tipo = 'agua'), 'de 14 a 17 com "Nenhum" do responsável: nada';
+  n := n + 1; ASSERT toada.avisos_inscrever(lucas, jsonb_build_object('endpoint', 'https://fcm.googleapis.com/fcm/send/lucas-2', 'p256dh', k64, 'auth', a22, 'versao', 'avisos-v1')) ->> 'motivo' = 'responsavel_nenhum'
+              AND NOT EXISTS (SELECT 1 FROM toada.inscricoes_push WHERE endpoint LIKE '%lucas-2')
+              AND (SELECT count(*) FROM toada.avisos_enviados WHERE pessoa_id = lucas AND tipo = 'confirmacao') = 2, 'com "Nenhum" do responsável: não liga nem manda o "Avisos ligados"';
+  -- Um avisos_dia ruim vale 1 (o padrão protetor) e não derruba a rodada.
+  UPDATE toada.vinculos SET configuracoes = '{"avisos_dia": "muitos"}' WHERE adolescente_id = lucas;
+  n := n + 1; ASSERT toada.avisos_limite(lucas) = 1, 'avisos_dia fora do esperado (texto): vale 1';
+  UPDATE toada.vinculos SET configuracoes = '{"avisos_dia": 7}' WHERE adolescente_id = lucas;
+  n := n + 1; ASSERT toada.avisos_limite(lucas) = 1, 'avisos_dia fora do esperado (7): vale 1';
+  UPDATE toada.vinculos SET configuracoes = '{"avisos_dia": 1.5}' WHERE adolescente_id = lucas;
+  r := toada.avisos_agenda(tarde);
+  n := n + 1; ASSERT toada.avisos_limite(lucas) = 1 AND EXISTS (SELECT 1 FROM toada.avisos_enviados WHERE pessoa_id = lucas AND tipo = 'agua'), 'avisos_dia ruim: a rodada segue e o Lucas recebe 1';
+  DELETE FROM toada.avisos_enviados WHERE tipo = 'agua';
   -- O vínculo encerrado: fechado.
   UPDATE toada.vinculos SET configuracoes = '{}', estado = 'encerrado', encerrado_em = now() WHERE adolescente_id = lucas;
   n := n + 1; ASSERT toada.avisos_fechados(lucas) = 'aguardando_responsavel', 'de 14 a 17 sem o vínculo confirmado: fechado';
@@ -187,6 +211,11 @@ BEGIN
   n := n + 1; ASSERT (SELECT estado = 'falhou' FROM toada.avisos_enviados WHERE id = (e ->> 'aviso_id')::bigint)
               AND (SELECT falhas FROM toada.inscricoes_push WHERE endpoint LIKE '%token=rui') = 1, 'nenhum recebeu: falhou, e a falha conta';
   n := n + 1; ASSERT toada.avisos_anotar('{}') ->> 'motivo' = 'pedido_invalido', 'a anotação só aceita uma lista';
+  -- O que passou do teto do 51 (-1, não tentado) sai, e a rodada seguinte separa de novo.
+  INSERT INTO toada.avisos_enviados (pessoa_id, tipo, dia, titulo) VALUES (bia, 'agua', hoje, 'Água') RETURNING id INTO aid;
+  PERFORM toada.avisos_anotar(jsonb_build_array(jsonb_build_object('aviso_id', aid, 'inscricao_id', (SELECT min(id) FROM toada.inscricoes_push WHERE pessoa_id = bia), 'status', -1)));
+  n := n + 1; ASSERT NOT EXISTS (SELECT 1 FROM toada.avisos_enviados WHERE id = aid)
+              AND (SELECT falhas FROM toada.inscricoes_push WHERE id = (SELECT min(id) FROM toada.inscricoes_push WHERE pessoa_id = bia)) = 0, 'o não tentado não vira falhou nem conta falha';
 
   -- O pendente de mais de 1 hora vira falhou; os de mais de 90 dias saem.
   INSERT INTO toada.avisos_enviados (pessoa_id, tipo, dia, titulo, criado_em) VALUES (ana, 'pergunta_dia', hoje - 1, 'Uma pergunta rápida', now() - interval '2 hours');
@@ -209,6 +238,15 @@ BEGIN
               AND position((SELECT privada FROM toada.vapid) IN r::text) = 0, 'os meus dados: o serviço, sem o endereço, as chaves do aparelho nem a do servidor';
   n := n + 1; ASSERT jsonb_array_length(r -> 'avisos' -> 'enviados') >= 1 AND r -> 'avisos' -> 'preferencias' ->> 'limite_avisos' = '1', 'os meus dados: as preferências e os avisos mandados';
   n := n + 1; ASSERT toada.meus_dados(gen_random_uuid()) IS NULL, 'sem conta, nada';
+
+  -- "Sair" deste aparelho não mexe nas inscrições; "Sair de todos os aparelhos" apaga as da pessoa.
+  INSERT INTO toada.sessoes (pessoa_id, hash_token, vale_ate) VALUES (bia, toada.hash_hex(repeat('s', 43)), now() + interval '1 day'),
+                                                                     (bia, toada.hash_hex(repeat('t', 43)), now() + interval '1 day');
+  PERFORM toada.sair(repeat('s', 43), false);
+  n := n + 1; ASSERT (SELECT count(*) FROM toada.inscricoes_push WHERE pessoa_id = bia) = 10, 'sair só deste aparelho: as inscrições ficam';
+  n := n + 1; ASSERT toada.sair(repeat('t', 43), true) = 1, 'sair de todos encerra a outra sessão';
+  n := n + 1; ASSERT NOT EXISTS (SELECT 1 FROM toada.inscricoes_push WHERE pessoa_id = bia)
+              AND EXISTS (SELECT 1 FROM toada.inscricoes_push WHERE pessoa_id = rui), 'sair de todos os aparelhos: as inscrições da pessoa saem, só as dela';
 
   -- A conta apagada leva tudo.
   DELETE FROM toada.pessoas WHERE id = ana;

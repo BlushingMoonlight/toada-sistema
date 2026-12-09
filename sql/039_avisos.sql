@@ -2,9 +2,10 @@
 --
 -- O que é: as inscrições de Web Push de cada aparelho (inscricoes_push), as preferências dos avisos de V8
 --   (preferencias_avisos), o registro dos avisos mandados (avisos_enviados) e a chave VAPID do servidor (vapid); as
---   funções que o workflow 52 (a inscrição e V8), o 50 (a agenda, a cada 15 minutos) e o 51 (o envio) chamam; e os
---   meus dados com os avisos.
--- Quem usa: os workflows 50, 51 e 52 e o 13 (meus dados). O teste é o testes/sql/avisos.sql.
+--   funções que o workflow 52 (a inscrição e V8), o 50 (a agenda, a cada 15 minutos) e o 51 (o envio) chamam; os
+--   meus dados com os avisos; e as inscrições que saem com o "Sair de todos os aparelhos" (a toada.sair de novo) e com
+--   o consentimento avisos retirado (um gatilho).
+-- Quem usa: os workflows 50, 51 e 52, o 13 (meus dados) e o 10 (sair). O teste é o testes/sql/avisos.sql.
 -- Pode rodar de novo: sim. CREATE TABLE IF NOT EXISTS, CREATE OR REPLACE, a chave VAPID só é sorteada uma vez
 --   (ON CONFLICT DO NOTHING) e a troca dos meus dados só renomeia a função anterior na primeira vez.
 -- Esquema: toada. Dono: toada_n8n. Sem BEGIN/COMMIT: o arquivo inteiro já roda numa transação.
@@ -151,8 +152,10 @@ SET search_path = toada, public
 AS $fn$
   SELECT CASE WHEN toada.faixa_etaria(p.data_nascimento) = '14-17'
     THEN least(1, coalesce(pa.limite_avisos, 1),
-               coalesce((SELECT (v.configuracoes ->> 'avisos_dia')::smallint FROM toada.vinculos v
-                          WHERE v.adolescente_id = p.id AND v.estado = 'confirmado'), 1))::smallint
+               -- Convertido com segurança: o que não for 0 ou 1 vale 1, o padrão protetor (uma configuração ruim não
+               -- derruba a rodada do 50).
+               coalesce((SELECT CASE WHEN v.configuracoes ->> 'avisos_dia' IN ('0', '1') THEN (v.configuracoes ->> 'avisos_dia')::smallint ELSE 1::smallint END
+                           FROM toada.vinculos v WHERE v.adolescente_id = p.id AND v.estado = 'confirmado' LIMIT 1), 1))::smallint
     ELSE coalesce(pa.limite_avisos, 2)
   END
   FROM toada.pessoas p LEFT JOIN toada.preferencias_avisos pa ON pa.pessoa_id = p.id
@@ -278,12 +281,19 @@ BEGIN
   PERFORM 1 FROM toada.pessoas WHERE id = p_pessoa FOR UPDATE;
   v_f := toada.avisos_fechados(p_pessoa);
   IF v_f IN ('sem_conta', 'aguardando_responsavel') THEN RETURN jsonb_build_object('ok', false, 'motivo', v_f); END IF;
+  -- De 14 a 17, com o "Nenhum" do responsável (R4), não liga nem manda o "Avisos ligados".
+  IF toada.avisos_limite(p_pessoa) = 0
+     AND (SELECT toada.faixa_etaria(data_nascimento) FROM toada.pessoas WHERE id = p_pessoa) = '14-17' THEN
+    RETURN jsonb_build_object('ok', false, 'motivo', 'responsavel_nenhum');
+  END IF;
   IF p_dados IS NULL OR jsonb_typeof(p_dados) <> 'object' OR v_end IS NULL OR length(v_end) > 1000
      OR v_end !~ '^https://(web\.push\.apple\.com|fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|[a-z0-9-]+\.notify\.windows\.com)/'
      OR coalesce(p_dados ->> 'p256dh', '') !~ '^[A-Za-z0-9_-]{87}$' OR coalesce(p_dados ->> 'auth', '') !~ '^[A-Za-z0-9_-]{22}$' THEN
     RETURN jsonb_build_object('ok', false, 'motivo', 'inscricao_invalida');
   END IF;
   IF v_f = 'sem_consentimento' THEN
+    -- O texto do consentimento é o de V8 (avisos-v1, o mesmo do voz.md e da Política v7).
+    IF p_dados ->> 'versao' IS DISTINCT FROM 'avisos-v1' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'versao_invalida'); END IF;
     v_c := toada.mudar_consentimento(p_pessoa, 'avisos', true, p_dados ->> 'versao');
     IF NOT (v_c ->> 'ok')::boolean THEN RETURN jsonb_build_object('ok', false, 'motivo', v_c ->> 'motivo'); END IF;
   END IF;
@@ -342,6 +352,8 @@ DECLARE
   v_meta   numeric;
   v_texto  text;
   v_id     bigint;
+  v_n      integer;
+  v_total  integer := 0;
 BEGIN
   DELETE FROM toada.avisos_enviados WHERE criado_em < p_agora - interval '90 days';
   UPDATE toada.avisos_enviados SET estado = 'falhou', anotado_em = p_agora
@@ -364,6 +376,10 @@ BEGIN
        ORDER BY p.id
        LIMIT 500
     LOOP
+      -- O teto de 300 aparelhos por rodada, o mesmo do nó "Mandar os avisos" do 51: quem não coube fica para a rodada
+      -- seguinte (15 minutos depois, ainda na janela), sem nada separado.
+      SELECT count(*) INTO v_n FROM toada.inscricoes_push i WHERE i.pessoa_id = v_p.id;
+      EXIT WHEN v_total + v_n > 300;
       BEGIN
         -- A água do dia pela mesma função de C7: sem o consentimento de saúde ou com doença renal (sem meta), nada.
         v_a := toada.agua_do_dia(v_p.id, v_dia::text);
@@ -375,6 +391,7 @@ BEGIN
                         ELSE 'Até agora foram ' || toada.avisos_litros(v_ml) || ' de ' || replace(to_char(round(v_meta, 1), 'FM990.0'), '.', ',') || ' L. Um copo agora ajuda.' END;
         INSERT INTO toada.avisos_enviados (pessoa_id, tipo, dia, titulo, criado_em) VALUES (v_p.id, 'agua', v_dia, 'Água', p_agora)
         RETURNING id INTO v_id;
+        v_total := v_total + v_n;
         v_envios := v_envios || jsonb_build_object('aviso_id', v_id, 'tipo', 'agua', 'titulo', 'Água', 'texto', v_texto,
                                                    'url', 'comida/agua.html', 'destinos', toada.avisos_destinos(v_p.id));
       EXCEPTION WHEN OTHERS THEN
@@ -407,8 +424,10 @@ BEGIN
     SELECT * INTO v_aviso FROM toada.avisos_enviados WHERE id = (v_r ->> 'aviso_id')::bigint;
     CONTINUE WHEN NOT FOUND;
     v_status := coalesce((v_r ->> 'status')::integer, 0);
-    -- Só a inscrição da mesma pessoa do aviso.
-    IF v_status BETWEEN 200 AND 299 THEN
+    -- Só a inscrição da mesma pessoa do aviso. -1: o 51 não tentou (passou do teto), e nada conta.
+    IF v_status = -1 THEN
+      NULL;
+    ELSIF v_status BETWEEN 200 AND 299 THEN
       UPDATE toada.inscricoes_push SET ultimo_envio_em = now(), falhas = 0
        WHERE id = (v_r ->> 'inscricao_id')::bigint AND pessoa_id = v_aviso.pessoa_id;
       UPDATE toada.avisos_enviados SET entregues = entregues + 1 WHERE id = v_aviso.id;
@@ -422,7 +441,11 @@ BEGIN
   END LOOP;
   UPDATE toada.avisos_enviados SET estado = CASE WHEN entregues > 0 THEN 'enviado' ELSE 'falhou' END, anotado_em = now()
    WHERE estado = 'pendente' AND id IN (SELECT (x ->> 'aviso_id')::bigint FROM jsonb_array_elements(p_resultados) x
-                                          WHERE jsonb_typeof(x -> 'aviso_id') = 'number');
+                                          WHERE jsonb_typeof(x -> 'aviso_id') = 'number' AND coalesce((x ->> 'status')::integer, 0) <> -1);
+  -- O aviso que o 51 não chegou a tentar em nenhum aparelho sai: a rodada seguinte o separa de novo (não fica travado
+  -- pelo "uma vez por dia").
+  DELETE FROM toada.avisos_enviados WHERE estado = 'pendente' AND id IN (SELECT (x ->> 'aviso_id')::bigint FROM jsonb_array_elements(p_resultados) x
+                                          WHERE jsonb_typeof(x -> 'aviso_id') = 'number' AND (x ->> 'status')::integer = -1);
   RETURN jsonb_build_object('ok', true, 'inscricoes_apagadas', v_apagadas);
 END
 $fn$;
@@ -462,10 +485,58 @@ COMMENT ON FUNCTION toada.meus_dados(uuid) IS 'Workflow 13: tudo o que o Toada g
 COMMENT ON FUNCTION toada.meus_dados_antes_dos_avisos(uuid) IS 'A meus_dados de antes do sql/039 (conta, perfil, consentimentos, responsável, tempo de uso, metas, segurança, comida e água, conversa e aparelhos). A toada.meus_dados a chama e acrescenta os avisos (DEC-212).';
 
 -- ---------------------------------------------------------------------------------------------------------------
+-- 6b. Quando as inscrições saem junto: "Sair de todos os aparelhos" e o consentimento avisos retirado
+-- ---------------------------------------------------------------------------------------------------------------
+-- A toada.sair do sql/005, igual, mais: "Sair de todos os aparelhos" apaga as inscrições de Web Push da pessoa (os
+-- aparelhos param de receber; quem entrar de novo liga em V8).
+CREATE OR REPLACE FUNCTION toada.sair(p_token text, p_todas boolean)
+RETURNS integer
+LANGUAGE plpgsql
+SET search_path = toada, public
+AS $fn$
+DECLARE
+  v_s record;
+  v_n integer;
+BEGIN
+  IF p_token IS NULL OR p_token !~ '^[A-Za-z0-9_-]{43,128}$' THEN RETURN 0; END IF;
+  SELECT s.id, s.pessoa_id, s.responsavel_id INTO v_s FROM toada.sessoes s
+   WHERE s.hash_token = toada.hash_hex(p_token) AND s.encerrada_em IS NULL;
+  IF NOT FOUND THEN RETURN 0; END IF;
+  UPDATE toada.sessoes SET encerrada_em = now()
+   WHERE encerrada_em IS NULL
+     AND (id = v_s.id OR (coalesce(p_todas, false)
+          AND (pessoa_id = v_s.pessoa_id OR responsavel_id = v_s.responsavel_id)));
+  GET DIAGNOSTICS v_n = ROW_COUNT;
+  IF coalesce(p_todas, false) AND v_s.pessoa_id IS NOT NULL THEN
+    DELETE FROM toada.inscricoes_push WHERE pessoa_id = v_s.pessoa_id;
+  END IF;
+  RETURN v_n;
+END
+$fn$;
+COMMENT ON FUNCTION toada.sair(text, boolean) IS 'Workflow 10: encerra a sessão do token ou todas as da mesma pessoa ("Sair de todos os aparelhos", que também apaga as inscrições de Web Push dela, DEC-212).';
+
+-- O consentimento avisos retirado (pela pessoa em V10 ou pelo responsável em R3, por qualquer caminho que grave na
+-- toada.consentimentos): as inscrições da pessoa saem na hora.
+CREATE OR REPLACE FUNCTION toada.avisos_retirados()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path = toada, public
+AS $fn$
+BEGIN
+  DELETE FROM toada.inscricoes_push WHERE pessoa_id = NEW.pessoa_id;
+  RETURN NULL;
+END
+$fn$;
+COMMENT ON FUNCTION toada.avisos_retirados() IS 'Gatilho: o consentimento avisos retirado apaga as inscrições de Web Push da pessoa (DEC-212).';
+DROP TRIGGER IF EXISTS avisos_retirados ON toada.consentimentos;
+CREATE TRIGGER avisos_retirados AFTER INSERT ON toada.consentimentos
+  FOR EACH ROW WHEN (NEW.tipo = 'avisos' AND NOT NEW.dado) EXECUTE FUNCTION toada.avisos_retirados();
+
+-- ---------------------------------------------------------------------------------------------------------------
 -- 7. Permissões: só o dono (toada_n8n) usa
 -- ---------------------------------------------------------------------------------------------------------------
 REVOKE ALL ON TABLE toada.vapid, toada.inscricoes_push, toada.preferencias_avisos, toada.avisos_enviados FROM PUBLIC;
 REVOKE ALL ON FUNCTION toada.vapid_chave(), toada.vapid_publica_gravar(text), toada.avisos_fechados(uuid), toada.avisos_limite(uuid),
   toada.avisos_silencio(timestamptz), toada.avisos_litros(numeric), toada.avisos_destinos(uuid), toada.avisos_estado(uuid),
   toada.avisos_salvar(uuid, jsonb), toada.avisos_inscrever(uuid, jsonb), toada.avisos_desinscrever(uuid, text),
-  toada.avisos_agenda(timestamptz), toada.avisos_anotar(jsonb), toada.meus_dados(uuid), toada.meus_dados_antes_dos_avisos(uuid) FROM PUBLIC;
+  toada.avisos_agenda(timestamptz), toada.avisos_anotar(jsonb), toada.meus_dados(uuid), toada.meus_dados_antes_dos_avisos(uuid), toada.sair(text, boolean), toada.avisos_retirados() FROM PUBLIC;
