@@ -107,20 +107,20 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 
 | # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 6.01 | Plano de corrida | Sessões da semana; nenhum treino muito maior que o mais longo dos últimos 30 dias; começa do maior treino recente; até 21 km (maratona e ultra só no Modo profissional, 15.12) | T, T5; workflow 42 (DEC-250) | T, T5 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-059, DEC-061, DEC-250, DEC-251 |
-| 6.02 | Preparo do dia | Comida, água e sal (se cabe) antes de um treino longo | T5 | T5 | pessoa, adolescente | 3 | desenhado na Fase 2 | — |
-| 6.03 | Registrar como foi | Distância, tempo, esforço; sem GPS | T6; workflow 42 | T6 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-027 |
+| 6.01 | Plano de corrida | Sessões da semana; nenhum treino muito maior que o mais longo dos últimos 30 dias; começa do maior treino recente; até 21 km (maratona e ultra só no Modo profissional, 15.12) | T, T5; workflow 42 (DEC-250) | T, T5 | pessoa, adolescente | 3 | desenhado na Fase 2; o servidor saiu no PR E3-2 (`sql/053`, workflow 42, DEC-251) | DEC-059, DEC-061, DEC-250, DEC-251 |
+| 6.02 | Preparo do dia | Comida, água e sal (se cabe) antes de um treino longo | T5 | T5 | pessoa, adolescente | 3 | desenhado na Fase 2; o servidor saiu no PR E3-2 (`sql/053`, workflow 42, DEC-251) | DEC-251 |
+| 6.03 | Registrar como foi | Distância, tempo, esforço; sem GPS | T6; workflow 42 | T6 | pessoa, adolescente | 3 | desenhado na Fase 2; o servidor saiu no PR E3-2 (`sql/053`, workflow 42, DEC-251) | DEC-027 |
 | 6.04 | Importar | Da Polar (entrega 3); os dados só para a própria pessoa; ver a seção 17 | T6, T11, V9; workflows 43, 45, 47 a 49 | T6, T11, V9 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-075 a DEC-088 |
-| 6.05 | Zonas pela fala e pelo esforço | As zonas pela fala e pelo esforço percebido; a frequência cardíaca por fórmula é opcional, com aviso | T5, PQ; workflow 40 | T5, PQ | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-059 |
-| 6.06 | Longão de 14 a 17 | O treino longo sobe no máximo 5% por vez | motor.md; workflow 40 | T5 (14 a 17) | adolescente | 3 | desenhado na Fase 2 | DEC-059 |
+| 6.05 | Zonas pela fala e pelo esforço | As zonas pela fala e pelo esforço percebido; a frequência cardíaca por fórmula é opcional, com aviso | T5, PQ; workflow 42 | T5, PQ | pessoa, adolescente | 3 | desenhado na Fase 2; o servidor saiu no PR E3-2 (`sql/053`, workflow 42, DEC-251) | DEC-059 |
+| 6.06 | Longão de 14 a 17 | O treino longo sobe no máximo 5% por vez | motor.md; workflow 42 | T5 (14 a 17) | adolescente | 3 | desenhado na Fase 2; o servidor saiu no PR E3-2 (`sql/053`, workflow 42, DEC-251) | DEC-059 |
 | 6.07 | Teste de campo | Oferta única e opcional depois de 2 semanas: correr ou caminhar 12 minutos em ritmo confortável; só 18 ou mais e sem triagem positiva | entrada, "Aos poucos"; T5 | T5 | pessoa | 2 | desenhado na Fase 2 | DEC-060 |
 
 ## 7. Bike
 
 | # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 7.01 | Plano de bike | Sessões da semana: tipo, tempo, intensidade; começa do maior treino recente | T, T5; workflow 42 (DEC-250) | T, T5 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-061, DEC-250, DEC-251 |
-| 7.02 | Registrar o pedal | Rua, estrada, trilha, ergométrica, aula; distância, tempo, esforço | T6; workflow 42 | T6 | pessoa, adolescente | 3 | desenhado na Fase 2 | — |
+| 7.01 | Plano de bike | Sessões da semana: tipo, tempo, intensidade; começa do maior treino recente | T, T5; workflow 42 (DEC-250) | T, T5 | pessoa, adolescente | 3 | desenhado na Fase 2; o servidor saiu no PR E3-2 (`sql/053`, workflow 42, DEC-251) | DEC-061, DEC-250, DEC-251 |
+| 7.02 | Registrar o pedal | Rua, estrada, trilha, ergométrica, aula; distância, tempo, esforço | T6; workflow 42 | T6 | pessoa, adolescente | 3 | desenhado na Fase 2; o servidor saiu no PR E3-2 (`sql/053`, workflow 42, DEC-251) | DEC-251 |
 | 7.03 | Importar | Da Polar (entrega 3), com a potência na bike; ver a seção 17 | T6, T11, V9; workflows 43, 45, 47 a 49 | T6, T11, V9 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-075 a DEC-088 |
 
 ## 8. Evolução
