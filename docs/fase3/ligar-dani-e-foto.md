@@ -115,10 +115,12 @@ flowchart TD
 
 ## 7. Ensaio da foto
 
-- **Quem:** o Jean, no GitHub.
+- **Quem:** o orquestrador, que dispara pelo GitHub e traz o resultado (ou o Jean, pelo iPad).
 - **Onde:** a mesma Action do passo 3, com a caixa "Ensaio da foto" marcada (só roda da `main`).
 - **O que faz:** cada foto vai aos dois modelos, 10 fotos por pedido (Q-267). O resumo mostra, por modelo, os itens
-  certos, o erro das calorias e o custo.
+  certos, o erro das calorias e o custo. O log do passo "7. Ensaio da foto (pelo 79)" traz uma linha por resposta, sem o
+  texto: a foto, o modelo, o status HTTP (e o tipo e a mensagem do erro da API, quando houver), a conferência, os tokens
+  e o custo. Se nenhuma chamada à API deu certo, a rodada termina vermelha, como no ensaio da Dani (DEC-195).
 - **A regra:** fica o modelo mais barato que não for pior em itens certos e em erro das calorias por mais de 5 pontos
   percentuais ([tecnico.md](../pesquisa/tecnico.md)). O ensaio também diz se o teto de 4000 tokens e o esforço `medium`
   bastam (Q-265).

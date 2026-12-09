@@ -11,7 +11,10 @@
 //   node scripts/ensaio_foto.mjs              (o ensaio de verdade: só na main, pela Action "Publicar no banco e no n8n"
 //                                              com "Ensaio da foto" marcado no Run workflow; precisa de N8N_URL,
 //                                              DEPLOY_TOKEN e da prova OIDC, e da credencial da API do Claude no n8n)
-// Sai com 1 se um pedido falhar. Uma foto que o modelo erra não derruba o passo: ela aparece na tabela.
+// Escreve também no log da Action uma linha por resposta (a foto, o modelo, o status HTTP, a conferência, os tokens e
+// o custo; nunca o texto da resposta), para ler sem abrir a página, como o ensaio da Dani (DEC-195).
+// Sai com 1 se um pedido falhar ou se nenhuma chamada à API deu certo (todas sem status 200 ou sem tokens): a Action
+// termina vermelha. Uma foto que o modelo erra não derruba o passo: ela aparece na tabela e no log.
 import fs from 'node:fs'; import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -130,6 +133,7 @@ const { BASE, TOKEN, pedirWebhook } = await import('./n8n_00.mjs');
 if (!BASE || !TOKEN) { console.log('::error::Faltam os segredos N8N_URL e/ou DEPLOY_TOKEN.'); process.exit(1); }
 
 const linhas = [];
+const chamadas = new Map();
 const porModelo = {};
 for (let i = 0; i < prontas.length; i += 10) {
   let r;
@@ -141,6 +145,7 @@ for (let i = 0; i < prontas.length; i += 10) {
     process.exit(1);
   }
   linhas.push(...r.j.linhas);
+  for (const c of Array.isArray(r.j.chamadas) ? r.j.chamadas : []) chamadas.set(c.id + '|' + c.modelo, c);
   for (const [m, v] of Object.entries(r.j.por_modelo || {})) {
     const s = porModelo[m] ??= { fotos: 0, tipo_certo: 0, itens_certos: 0, itens_esperados: 0, custo_usd: 0, com_cache: 0, erros: [] };
     for (const k of ['fotos', 'tipo_certo', 'itens_certos', 'itens_esperados', 'custo_usd', 'com_cache']) s[k] += Number(v[k]) || 0;
@@ -161,4 +166,20 @@ for (const l of linhas) md.push(`| ${cel(l.titulo)} | ${cel(l.modelo)} | ${cel(l
 md.push('', 'Como decidir (tecnico.md, o teste das 50 fotos): o modelo mais barato que não for pior em itens certos e em erro das calorias por mais de 5 pontos percentuais. Sem leitura do cache da 2ª foto em diante, algo que muda entrou antes da marca do cache (toada.corpo_foto).');
 const texto = md.join('\n') + '\n';
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, texto); else console.log(texto);
-console.log(`::notice title=Ensaio da foto::${linhas.length} resposta(s); a tabela está no resumo da Action.`);
+// O log da Action: uma linha por resposta. O status HTTP e o erro da API vêm do 79 ("chamadas"); sem eles (um 79
+// antigo), o status sai como "?".
+const tokens = u => ['entrada', 'cache_leitura', 'cache_escrita', 'saida'].reduce((s, k) => s + (Number((u || {})[k]) || 0), 0);
+let deram = 0;
+for (const l of linhas) {
+  const c = chamadas.get(l.id + '|' + l.modelo) || {};
+  const u = l.uso || {};
+  if (tokens(u) > 0 && (c.status_http === undefined || (c.status_http === 200 && !c.tipo))) deram++;
+  const erro = c.erro ? ` erro=${JSON.stringify(String(c.erro).slice(0, 200))}` : '';
+  console.log(`ensaio ${l.id} | ${l.modelo} | http ${c.status_http ?? '?'}${c.tipo ? ' ' + c.tipo : ''} | ${l.conferencia} | `
+    + `tokens ${u.entrada ?? 0}/${u.cache_leitura ?? 0}/${u.cache_escrita ?? 0}/${u.saida ?? 0} | US$ ${num(l.custo_usd, 5)}${erro}`);
+}
+if (!linhas.length || deram === 0) {
+  console.log(`::error title=Ensaio da foto::Nenhuma das ${linhas.length} chamada(s) à API do Claude deu certo (veja o status HTTP e o erro de cada linha acima).`);
+  process.exit(1);
+}
+console.log(`::notice title=Ensaio da foto::${linhas.length} resposta(s), ${deram} com a API respondendo; a tabela está no resumo da Action.`);
