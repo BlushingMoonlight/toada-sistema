@@ -1450,6 +1450,54 @@
           "responseCode": 500
         }
       }
+    },
+    {
+      "id": "b38ad30a-261a-4fc2-92fa-f6a7cbab9122",
+      "name": "Registrar falha do banco",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        2860,
+        360
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O banco falhou de verdade (as recusas das funções, como sem_conta, voltam pela saída normal): vai ao administrador\n-- só o workflow, o nó e o tipo (o código do Postgres), nunca a mensagem nem o pedido, que podem ter dado de saúde\n-- (DEC-018). A pessoa vê a mesma resposta de erro, saia ou não o registro.\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '20 - Personal - Conversa', $prevNode.name, 'erro_do_banco' + (c => /^[0-9A-Z_]{4,20}$/.test(c) ? ':' + c : '')(String(($json.error && ($json.error.code || ($json.error.cause && $json.error.cause.code) || ($json.error.context && $json.error.context.code))) || '')) ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "aecbdd24-f5f7-4662-a63c-922f425e069c",
+      "name": "Registrar falha do banco (histórico)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1100,
+        920
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O banco falhou de verdade (as recusas das funções, como sem_conta, voltam pela saída normal): vai ao administrador\n-- só o workflow, o nó e o tipo (o código do Postgres), nunca a mensagem nem o pedido, que podem ter dado de saúde\n-- (DEC-018). A pessoa vê a mesma resposta de erro, saia ou não o registro.\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '20 - Personal - Conversa', $prevNode.name, 'erro_do_banco' + (c => /^[0-9A-Z_]{4,20}$/.test(c) ? ':' + c : '')(String(($json.error && ($json.error.code || ($json.error.cause && $json.error.cause.code) || ($json.error.context && $json.error.context.code))) || '')) ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
     }
   ],
   "connections": {
@@ -1540,7 +1588,7 @@
         ],
         [
           {
-            "node": "Responder erro do servidor",
+            "node": "Registrar falha do banco",
             "type": "main",
             "index": 0
           }
@@ -1630,7 +1678,7 @@
         ],
         [
           {
-            "node": "Responder erro do servidor",
+            "node": "Registrar falha do banco",
             "type": "main",
             "index": 0
           }
@@ -1666,7 +1714,7 @@
         ],
         [
           {
-            "node": "Responder erro do servidor",
+            "node": "Registrar falha do banco",
             "type": "main",
             "index": 0
           }
@@ -1796,7 +1844,7 @@
         ],
         [
           {
-            "node": "Responder erro do servidor",
+            "node": "Registrar falha do banco",
             "type": "main",
             "index": 0
           }
@@ -1879,7 +1927,7 @@
         ],
         [
           {
-            "node": "Responder erro do servidor",
+            "node": "Registrar falha do banco",
             "type": "main",
             "index": 0
           }
@@ -1908,7 +1956,7 @@
         ],
         [
           {
-            "node": "Responder erro do servidor",
+            "node": "Registrar falha do banco",
             "type": "main",
             "index": 0
           }
@@ -2087,6 +2135,42 @@
         [
           {
             "node": "Responder o histórico",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do banco (histórico)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar falha do banco": {
+      "main": [
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar falha do banco (histórico)": {
+      "main": [
+        [
+          {
+            "node": "Responder erro do servidor (histórico)",
             "type": "main",
             "index": 0
           }

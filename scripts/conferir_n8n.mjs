@@ -12,7 +12,8 @@
 //   do 04 igual ao do 00, menos o destino da prova e o comentário do começo (DEC-124); todo e-mail pelo Resend que não
 //   sai chega a um registro para o administrador, sem filtro pelo código HTTP (DEC-018, DEC-162); nenhum nó que fala com
 //   a IA (a Anthropic) sem passar antes pelo portão toada.exigir_ia, e nenhum sinal da OpenAI (scripts/trava_ia.mjs,
-//   DEC-172, DEC-186).
+//   DEC-172, DEC-186); nenhum nó Postgres cuja saída
+//   de erro vá direto a uma resposta ao app: o erro do banco passa antes pelo registro da falha (DEC-189).
 //   sql/: o nome NNN_assunto.sql, sem número repetido nem pulado; o cabeçalho (o que é, quem usa, pode rodar de novo);
 //   os dois SET LOCAL do começo; nenhum BEGIN/COMMIT; nenhum $1, $2... (o arquivo roda pelo EXECUTE da toada.aplicar_sql,
 //   sem parâmetros).
@@ -111,6 +112,14 @@ for (const f of fs.existsSync('n8n') ? fs.readdirSync('n8n').filter(x => x.endsW
         const t = trecho(ini, fim);
         if (!t || !String(n.parameters?.query || '').includes(t)) erro(f, `o "Criar o aplicador" não tem o mesmo texto do 001 (${ini.split(' ').slice(-1)[0]})`);
       }
+    }
+    // O erro de verdade do banco (a saída de erro) chega ao administrador antes da resposta "erro" à pessoa (DEC-018,
+    // DEC-189); as recusas das funções voltam pela saída normal. O próprio registro da falha pode responder direto, e o 00
+    // devolve o erro à Action que o chamou, que fica vermelha (DEC-107).
+    if (!/^00 - /.test(w.name || '') && n.type === 'n8n-nodes-base.postgres' && n.onError === 'continueErrorOutput' && !REGISTRA.test(JSON.stringify(n.parameters || {}))) {
+      const porErro = (((w.connections || {})[n.name]?.main || [])[1] || []).map(c => (w.nodes || []).find(x => x.name === c.node)).filter(Boolean);
+      if (porErro.some(x => x.type === 'n8n-nodes-base.respondToWebhook'))
+        erro(f, `o nó "${n.name}" responde o erro do banco sem registrar a falha: ligue a saída de erro ao "Registrar falha do banco" (DEC-189)`);
     }
     const txt = JSON.stringify(n.parameters || {});
     if (/api\.resend\.com/.test(JSON.stringify(n.parameters || {}))) emailNaoSaiu(f, w, n);
