@@ -1,4 +1,5 @@
 {
+  "id": "TQOsaTR4bQJZvwRb",
   "name": "20 - Personal - Conversa",
   "active": true,
   "nodes": [
@@ -97,7 +98,7 @@
         "source": "database",
         "workflowId": {
           "__rl": true,
-          "value": "nome:03 - Sistema - Porteiro",
+          "value": "D12Ei2v8sUdg56VG",
           "mode": "id",
           "cachedResultName": "03 - Sistema - Porteiro"
         },
@@ -232,7 +233,7 @@
         "source": "database",
         "workflowId": {
           "__rl": true,
-          "value": "nome:21 - Personal - Segurança",
+          "value": "MBvXUHLtNrjxjPur",
           "mode": "id",
           "cachedResultName": "21 - Personal - Segurança"
         },
@@ -377,7 +378,7 @@
         "source": "database",
         "workflowId": {
           "__rl": true,
-          "value": "nome:24 - Personal - Base",
+          "value": "phSj5gcAogBTH0j9",
           "mode": "id",
           "cachedResultName": "24 - Personal - Base"
         },
@@ -740,7 +741,7 @@
         "source": "database",
         "workflowId": {
           "__rl": true,
-          "value": "nome:21 - Personal - Segurança",
+          "value": "MBvXUHLtNrjxjPur",
           "mode": "id",
           "cachedResultName": "21 - Personal - Segurança"
         },
@@ -1295,7 +1296,7 @@
         "source": "database",
         "workflowId": {
           "__rl": true,
-          "value": "nome:03 - Sistema - Porteiro",
+          "value": "D12Ei2v8sUdg56VG",
           "mode": "id",
           "cachedResultName": "03 - Sistema - Porteiro"
         },
@@ -2186,10 +2187,10 @@
     "saveManualExecutions": false,
     "saveDataErrorExecution": "none",
     "saveDataSuccessExecution": "none",
-    "errorWorkflow": "nome:01 - Sistema - Falhas",
+    "errorWorkflow": "gChPluWxeIJwqLg4",
     "timezone": "America/Sao_Paulo",
     "executionOrder": "v1",
-    "availableInMCP": false,
-    "callerPolicy": "workflowsFromSameOwner"
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
   }
 }
