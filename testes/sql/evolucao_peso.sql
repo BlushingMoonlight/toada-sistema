@@ -120,7 +120,7 @@ BEGIN
                            outra_cronica, remedio_cronico, doenca_renal, diabetes_insulina, remedio_emagrecer, historico_ta)
   VALUES (davi, false, false, false, false, false, false, false, false, false, 'nao', 'nao', 'sim');
   r := toada.evolucao_peso(davi);
-  n := n + 1; ASSERT r -> 'gordura_estimada' = 'null'::jsonb AND r -> 'cintura_altura' = 'null'::jsonb AND (r ->> 'fechado_por_alerta')::boolean,
+  n := n + 1; ASSERT r -> 'gordura_estimada' = 'null'::jsonb AND r -> 'cintura_altura' = 'null'::jsonb AND r -> 'cintura' = 'null'::jsonb AND (r ->> 'fechado_por_alerta')::boolean,
                  'histórico de transtorno alimentar: fechadas também; veio ' || r::text;
 
   -- De 14 a 17: a pesagem entra (o IMC por idade, interno), mas a evolução não mostra peso, cintura nem gordura.
