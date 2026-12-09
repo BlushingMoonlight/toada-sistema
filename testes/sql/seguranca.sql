@@ -83,7 +83,7 @@ BEGIN
   n := n + 1; ASSERT (r ->> 'sem_deficit')::boolean AND (r ->> 'sem_calorias_a_vista')::boolean AND r -> 'motivos' ? 'alerta_transtorno_alimentar',
                      'transtorno alimentar: sem déficit e sem calorias à vista; veio ' || r::text;
   r := toada.metas_do_dia(ana);
-  n := n + 1; ASSERT (r -> 'metas' -> 'calorias') = 'null'::jsonb AND (r -> 'metas' -> 'gasto') = 'null'::jsonb, 'com o alerta, as metas não mostram calorias; veio ' || r::text;
+  n := n + 1; ASSERT NOT (r -> 'metas' ? 'calorias') AND NOT (r -> 'metas' ? 'gasto'), 'com o alerta, as metas não mostram calorias; veio ' || r::text;
   n := n + 1; ASSERT NOT (toada.por_que(ana, 'proteina') -> 'conta' ? 'deficit'), 'com o alerta, o PQ não fala de déficit';
   n := n + 1; ASSERT toada.abrir_alerta(ana, 'dor_peito', 'pessoa', 3) ->> 'motivo' = 'dado_invalido', 'dor no peito não tem prazo';
   PERFORM toada.abrir_alerta(ana, 'dor_peito', 'pessoa');
