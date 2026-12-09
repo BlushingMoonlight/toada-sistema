@@ -608,7 +608,7 @@ BEGIN
   IF v_ult IS NULL THEN
     RETURN jsonb_build_object('carga_kg', NULL, 'repeticoes', p_rep_max, 'porque', 'primeira_vez', 'ultima', '[]'::jsonb);
   END IF;
-  SELECT max(carga_kg), min(repeticoes), max(repeticoes), bool_and(CASE WHEN p_adol THEN rir >= 3 ELSE rir IS NULL OR rir >= 1 END), max(feita_em),
+  SELECT max(carga_kg), min(repeticoes), max(repeticoes), bool_and(CASE WHEN p_adol THEN coalesce(rir >= 3, false) ELSE rir IS NULL OR rir >= 1 END), max(feita_em),
          jsonb_agg(jsonb_build_object('numero', numero, 'carga_kg', carga_kg, 'repeticoes', repeticoes, 'segundos', segundos) ORDER BY numero)
     INTO v_carga, v_minrep, v_maxrep, v_rir_ok, v_quando, v_series
     FROM toada.series_treino WHERE sessao_id = v_ult AND exercicio_id = p_exercicio AND NOT pulada;

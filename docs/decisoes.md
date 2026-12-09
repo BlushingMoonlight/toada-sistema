@@ -29,6 +29,8 @@ Próximo número livre: **DEC-208**.
 - O fim do treino (T4) pergunta "Como foi?" de 1 a 5. O esforço da sessão é esse número vezes 2 (de 2 a 10, a escala
   da percepção de esforço da sessão), e a carga da sessão é o esforço vezes os minutos (motor.md, peça 13; a coluna
   `carga_sessao`, gerada no banco). O histórico mostra "esforço 8 × 52 min".
+- A sessão esquecida aberta (mais de 12 horas) fecha sozinha quando a pessoa começa outra, sem o "como foi": a
+  carga dela fica vazia e não entra na soma da semana.
 
 ## DEC-232 — A musculação usa o catálogo e os protocolos em rascunho até o CREF assinar
 
