@@ -1,0 +1,189 @@
+{
+  "sobre": "Os casos de borda da conta das metas (DEC-174), sem persona: não são cenários de docs/fluxo/cenarios.md e não vão às Amostras. A data de nascimento sai da data do dia em que o teste roda (no fuso de Brasília): hoje menos `idade.anos` anos e menos `idade.dias` dias (negativo: dias depois). Assim o caso fica na mesma borda em qualquer dia. O scripts/testar_metas.mjs roda estes junto com os cenários; o toada tem a cópia em scripts/motor_cenarios.json (\"bordas\"), conferida pelo conferir_motor.mjs.",
+  "bordas": [
+    {
+      "borda": "B1",
+      "titulo": "Faz 18 anos hoje: já é adulto (perder gordura, com déficit)",
+      "idade": {
+        "anos": 18,
+        "dias": 0
+      },
+      "entrada": {
+        "objetivo": "perder_gordura",
+        "modalidades": [
+          "musculacao"
+        ],
+        "experiencias": {
+          "musculacao": {
+            "experiencia": "comecando"
+          }
+        },
+        "local_treino": "academia_completa",
+        "dias_treino": 3,
+        "corpo": {
+          "sexo_calculo": "masculino",
+          "altura_cm": 178,
+          "peso_kg": 82,
+          "sem_peso": false
+        },
+        "rotina_trabalho": "sentado",
+        "saude": {
+          "respondida": true,
+          "dor_peito": false,
+          "tontura_desmaio": false,
+          "problema_coracao": false,
+          "pressao_sem_controle": false,
+          "medico_evitar": false,
+          "osso_articulacao": false,
+          "outra_cronica": false,
+          "remedio_cronico": false,
+          "doenca_renal": false,
+          "gestacao": "nao"
+        },
+        "antes": {
+          "diabetes_insulina": "nao",
+          "remedio_emagrecer": "nao",
+          "historico_ta": "nao"
+        }
+      }
+    },
+    {
+      "borda": "B2",
+      "titulo": "Faz 18 anos amanhã: ainda de 14 a 17 (ganhar massa: sem calorias à vista; perder gordura nem existe nessa faixa)",
+      "idade": {
+        "anos": 18,
+        "dias": -1
+      },
+      "entrada": {
+        "objetivo": "ganhar_massa",
+        "modalidades": [
+          "musculacao"
+        ],
+        "experiencias": {
+          "musculacao": {
+            "experiencia": "comecando"
+          }
+        },
+        "local_treino": "academia_completa",
+        "dias_treino": 3,
+        "corpo": {
+          "sexo_calculo": "masculino",
+          "altura_cm": 178,
+          "peso_kg": 82,
+          "sem_peso": false
+        },
+        "rotina_trabalho": "sentado",
+        "saude": {
+          "respondida": true,
+          "dor_peito": false,
+          "tontura_desmaio": false,
+          "problema_coracao": false,
+          "pressao_sem_controle": false,
+          "medico_evitar": false,
+          "osso_articulacao": false,
+          "outra_cronica": false,
+          "remedio_cronico": false,
+          "doenca_renal": false,
+          "gestacao": "nao"
+        }
+      }
+    },
+    {
+      "borda": "B3",
+      "titulo": "Modo cuidado: pressão sem controle, sem a liberação, quer perder gordura (o servidor fica sem déficit)",
+      "idade": {
+        "anos": 41,
+        "dias": 120
+      },
+      "entrada": {
+        "objetivo": "perder_gordura",
+        "modalidades": [
+          "caminhada",
+          "musculacao"
+        ],
+        "experiencias": {
+          "caminhada": {
+            "experiencia": "comecando"
+          },
+          "musculacao": {
+            "experiencia": "comecando"
+          }
+        },
+        "local_treino": "academia_pequena",
+        "dias_treino": 3,
+        "corpo": {
+          "sexo_calculo": "feminino",
+          "altura_cm": 163,
+          "peso_kg": 78,
+          "sem_peso": false
+        },
+        "rotina_trabalho": "em_pe",
+        "saude": {
+          "respondida": true,
+          "dor_peito": false,
+          "tontura_desmaio": false,
+          "problema_coracao": false,
+          "pressao_sem_controle": true,
+          "medico_evitar": false,
+          "osso_articulacao": false,
+          "outra_cronica": false,
+          "remedio_cronico": false,
+          "doenca_renal": false,
+          "gestacao": "nao",
+          "liberacao_medica": "ainda_nao"
+        },
+        "antes": {
+          "diabetes_insulina": "nao",
+          "remedio_emagrecer": "nao",
+          "historico_ta": "nao"
+        }
+      }
+    },
+    {
+      "borda": "B4",
+      "titulo": "Modo cuidado: problema no coração, sem a liberação, quer ganhar massa",
+      "idade": {
+        "anos": 29,
+        "dias": 200
+      },
+      "entrada": {
+        "objetivo": "ganhar_massa",
+        "modalidades": [
+          "musculacao"
+        ],
+        "experiencias": {
+          "musculacao": {
+            "experiencia": "voltando"
+          }
+        },
+        "local_treino": "academia_completa",
+        "dias_treino": 4,
+        "corpo": {
+          "sexo_calculo": "masculino",
+          "altura_cm": 175,
+          "peso_kg": 70,
+          "sem_peso": false
+        },
+        "rotina_trabalho": "sentado",
+        "saude": {
+          "respondida": true,
+          "dor_peito": false,
+          "tontura_desmaio": false,
+          "problema_coracao": true,
+          "pressao_sem_controle": false,
+          "medico_evitar": false,
+          "osso_articulacao": false,
+          "outra_cronica": false,
+          "remedio_cronico": false,
+          "doenca_renal": false,
+          "gestacao": "nao"
+        },
+        "antes": {
+          "diabetes_insulina": "nao",
+          "remedio_emagrecer": "nao",
+          "historico_ta": "nao"
+        }
+      }
+    }
+  ]
+}

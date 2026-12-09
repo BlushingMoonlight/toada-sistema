@@ -15,6 +15,13 @@ são **inventadas**: as de [`docs/fluxo/cenarios.md`](../docs/fluxo/cenarios.md)
     "Como ler" (calorias e gasto ±2%, proteína ±3 g, água dentro da faixa; os `limite: true` sem tolerância);
   - `fora`: o que o cenário pede e o motor ainda não faz, com o grupo ou a entrega em que entra;
   - `suposicoes` (quando há): o que o cenário não diz e o motor precisa para rodar.
+- `bordas.json`: os casos de borda da conta das metas, sem persona (não são cenários de `cenarios.md` e não vão às
+  Amostras): os 18 anos feitos hoje e feitos amanhã e o modo cuidado (sem a liberação, perder gordura e ganhar massa).
+  Cada um tem a `idade` (`anos` e `dias`) no lugar da data de nascimento: ela sai do dia em que o teste roda, em
+  Brasília, para o caso ficar na borda em qualquer dia. O `scripts/testar_metas.mjs` roda estes junto com os cenários
+  (a conta, a faixa e o modo cuidado iguais no app e no servidor), e o `toada` tem a cópia no
+  `scripts/motor_cenarios.json` ("bordas"), conferida pelo `conferir_motor.mjs` de lá: mudou aqui, copie para lá no
+  mesmo par e grave a conta (`node scripts/conferir_motor.mjs --gravar`).
 - O script que roda tudo é o [`scripts/rodar_cenarios.mjs`](../scripts/rodar_cenarios.mjs) (como rodar e o formato dos
   testes estão no topo dele). A Action "Rodar os cenários" roda em todo PR que mexe em `conhecimento/` ou aqui.
 

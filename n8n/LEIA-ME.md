@@ -12,6 +12,12 @@ Os workflows do n8n, um arquivo por workflow (`id`, `name`, `active`, `nodes`, `
   diária não o apaga, até o PR que troca pelo id de verdade e o liga. Hoje: a credencial da API do Claude, no 20, no 31 e no 79.
 - **Em todo workflow:** "não guardar execuções que dão certo" (`saveDataSuccessExecution: none`), o fuso de Brasília,
   o 01 como workflow de erro (menos no próprio 01) e nunca "Available in MCP" (`availableInMCP: false`).
+- **O erro do banco chega ao administrador** (DEC-018, DEC-189): a saída de erro de cada nó Postgres que responde
+  "erro" ao app passa antes pelo "Registrar falha do banco", que grava pela `toada.registrar_falha` (a mesma do 01) só o
+  workflow, o nó (`$prevNode.name`) e o tipo (`erro_do_banco` com o código do Postgres), nunca a mensagem nem o pedido.
+  A resposta à pessoa não muda, saia ou não o registro. As recusas das funções (`sem_conta`, `sem_consentimento`...)
+  voltam pela saída normal e não são falha. O 01 continua recebendo o erro que para o workflow; o `conferir_n8n.mjs`
+  acusa saída de erro do banco que vai direto à resposta (menos no 00, que devolve o erro à Action).
 - **A regra fica no banco** (DEC-106): o workflow chama uma função do esquema `toada` e devolve o resultado.
 - **Referência pelo nome:** o workflow de erro se escreve `"errorWorkflow": "nome:01 - Sistema - Falhas"`, e um
   sub-workflow, `"nome:NN - Área - Nome"` no `workflowId`. Na publicação, o nome vira o código do n8n.
@@ -36,7 +42,7 @@ Os workflows do n8n, um arquivo por workflow (`id`, `name`, `active`, `nodes`, `
 | Workflow | Disparo | O que faz |
 | --- | --- | --- |
 | 00 - Sistema - Aplicar SQL (GitHub) | Webhook `POST /aplicar-sql`, só a Action | Confere o token (credencial "Token do deploy (GitHub)") e a prova do GitHub; aplica o SQL pela `toada.aplicar_sql` e grava o e-mail do administrador do segredo `ADMIN_EMAIL` pela `toada.admin_definir_email`. Não guarda execução, nem as com erro (DEC-147) |
-| 01 - Sistema - Falhas | Erro em qualquer workflow | Grava em `toada.falhas` só o workflow, o nó e o tipo do erro (DEC-018) |
+| 01 - Sistema - Falhas | Erro em qualquer workflow | Grava em `toada.falhas` só o workflow, o nó e o tipo do erro (DEC-018); o erro do banco que o workflow responde à pessoa vai à mesma tabela pelo "Registrar falha do banco" de cada um (DEC-189) |
 | 02 - Sistema - Limpeza | Todo dia às 3h30 | Chama `toada.limpeza_diaria()` e marca a rodada |
 | 03 - Sistema - Porteiro | Chamado pelos webhooks do app | Chama `toada.porteiro(token)` e devolve a pessoa ou a recusa |
 | 04 - Sistema - Publicar conhecimento | Webhook `POST /conhecimento`, só a Action | Confere o token e a prova do GitHub como o 00 (o mesmo código, outro destino); grava `conhecimento/` pela `toada.publicar_conhecimento` (DEC-124) |

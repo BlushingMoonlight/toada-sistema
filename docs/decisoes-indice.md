@@ -1,10 +1,11 @@
 # Índice das decisões que valem
 
-Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 168
+Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 169
 decisões valem; 21 substituídas por inteiro ficam de fora. Para ler uma, busque `## DEC-NNN` no decisoes.md e leia só
 o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 
 - **DEC-190** A foto da refeição pela visão do Claude: o workflow 31 (responde a Q-230)
+- **DEC-189** O erro do banco que o workflow responde à pessoa vai ao administrador
 - **DEC-188** A conversa e as propostas da Dani com o Claude: o servidor (workflows 20, 22 e 79)
 - **DEC-187** Os passos da proposta, os textos fixos da Dani, a calibração pelo 78 e a conversa até a exclusão
 - **DEC-186** A IA do Toada é só o Claude (a API da Anthropic)
