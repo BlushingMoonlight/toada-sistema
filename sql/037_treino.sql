@@ -603,10 +603,10 @@ SET search_path = toada, public
 AS $fn$
   SELECT coalesce(max(n), 0)::int FROM (
     SELECT count(*) AS n FROM toada.series_treino s JOIN toada.sessoes_treino t ON t.id = s.sessao_id
-     WHERE s.pessoa_id = p_pessoa AND s.exercicio_id = p_exercicio AND t.estado = 'feita'
+     WHERE s.pessoa_id = p_pessoa AND s.exercicio_id = p_exercicio AND t.estado = 'feita' AND NOT s.pulada
      GROUP BY s.sessao_id) x;
 $fn$;
-COMMENT ON FUNCTION toada.series_adolescente(uuid, text) IS 'O maior número de séries (feitas ou puladas) que a pessoa já registrou de um exercício numa sessão feita: de 14 a 17, a terceira série, depois de conquistada, fica (DEC-238).';
+COMMENT ON FUNCTION toada.series_adolescente(uuid, text) IS 'O maior número de séries feitas (as puladas não contam) que a pessoa já registrou de um exercício numa sessão feita: de 14 a 17, a terceira série, depois de conquistada, fica (DEC-238).';
 
 CREATE OR REPLACE FUNCTION toada.carga_sugerida(p_pessoa uuid, p_exercicio text, p_rep_min int, p_rep_max int, p_adol boolean,
                                                 p_sem_subir boolean DEFAULT false)
@@ -652,7 +652,10 @@ BEGIN
   v_degrau := toada.degrau_carga(v_e.equipamento);
   -- Sem carga (peso do corpo, elástico): as repetições sobem até 20 (30 no peso do corpo); depois a troca vem por proposta.
   IF v_carga IS NULL OR v_degrau IS NULL THEN
-    IF p_adol AND NOT v_tres AND NOT p_sem_subir AND v_minrep >= p_rep_max AND v_rir_ok THEN
+    IF p_adol AND NOT v_tres AND NOT p_sem_subir AND v_minrep >= p_rep_max AND v_rir_ok
+       -- A técnica antes nas 3 primeiras semanas do exercício, como no caminho com carga.
+       AND (SELECT min(x.feita_em) FROM toada.series_treino x WHERE x.pessoa_id = p_pessoa AND x.exercicio_id = p_exercicio
+              AND NOT x.pulada) <= now() - interval '21 days' THEN
       RETURN jsonb_build_object('carga_kg', v_carga, 'repeticoes', p_rep_min, 'porque', 'serie_a_mais', 'series', 3, 'ultima', v_series);
     END IF;
     -- De 14 a 17, as repetições ficam até o topo da faixa (15, treino.adolescentes).
@@ -763,7 +766,9 @@ BEGIN
     v_series := (v_vol ->> 'series')::int;
     IF p_perna_leve AND v_padrao IN ('agachamento', 'unilateral_pernas') THEN v_series := least(v_series, 2); END IF;
     v_desc := CASE WHEN v_e.varias_articulacoes THEN 90 ELSE 60 END;
-    v_cs := toada.carga_sugerida(p_pessoa, v_id, (v_vol ->> 'rep_min')::int, (v_vol ->> 'rep_max')::int, v_adol, v_sub);
+    -- Na perna leve, o agachamento e o unilateral repetem a carga e as repetições (não gastam a progressão).
+    v_cs := toada.carga_sugerida(p_pessoa, v_id, (v_vol ->> 'rep_min')::int, (v_vol ->> 'rep_max')::int, v_adol,
+                                 v_sub OR (p_perna_leve AND v_padrao IN ('agachamento', 'unilateral_pernas')));
     -- De 14 a 17, a terceira série: a que a carga sugerida pediu agora, ou a que já foi conquistada (DEC-238).
     IF v_adol AND NOT (p_perna_leve AND v_padrao IN ('agachamento', 'unilateral_pernas'))
        AND (v_cs ? 'series' OR toada.series_adolescente(p_pessoa, v_id) >= 3) THEN
@@ -1180,7 +1185,12 @@ BEGIN
                                        'tem_carga', toada.degrau_carga(v_e.equipamento) IS NOT NULL,
                                        'por_halter', v_e.equipamento && ARRAY['halteres'] AND NOT v_e.equipamento && ARRAY['barra', 'maquina', 'polia'])
                  || (SELECT jsonb_build_object('carga_kg', c -> 'carga_kg', 'ultima', c -> 'ultima', 'porque', c -> 'porque',
-                                               'repeticoes', CASE WHEN toada.exercicio_de_tempo(v_e.id) THEN NULL ELSE c -> 'repeticoes' END)
+                                               'repeticoes', CASE WHEN toada.exercicio_de_tempo(v_e.id) THEN NULL ELSE c -> 'repeticoes' END,
+                                               -- De 14 a 17, a terceira série é do exercício, não da troca (DEC-238).
+                                               'series', CASE WHEN v_fe = '14-17' THEN
+                                                           CASE WHEN c ? 'series' OR toada.series_adolescente(p_pessoa, v_e.id) >= 3 THEN 3
+                                                                ELSE least((v_x ->> 'series')::int, (v_vol ->> 'series')::int) END
+                                                         ELSE (v_x -> 'series') END)
                        FROM toada.carga_sugerida(p_pessoa, v_e.id, (v_vol ->> 'rep_min')::int, (v_vol ->> 'rep_max')::int, v_fe = '14-17',
                                                  v_leve OR coalesce((v_est ->> 'sem_progressao')::boolean, false)) c);
     END IF;
@@ -1336,8 +1346,11 @@ BEGIN
     -- A dor no peito (7.1): abre o alerta (mesmo sem o consentimento de saúde, DEC-175), o treino fica pausado até a
     -- pessoa dizer que foi atendida, e a sessão termina ali.
     v_a := toada.abrir_alerta(p_pessoa, 'dor_peito', 'pessoa');
-    -- Conta na tela Segurança das pessoas do administrador, sem pessoa nem texto (DEC-238).
-    INSERT INTO toada.eventos_seguranca (tipo, origem) VALUES ('dor_peito', 'pessoa');
+    -- Conta na tela Segurança das pessoas do administrador, sem pessoa nem texto (DEC-238); só quando o alerta é novo
+    -- (a fila que manda a mesma dor de novo não conta duas vezes).
+    IF coalesce((v_a ->> 'novo')::boolean, false) THEN
+      INSERT INTO toada.eventos_seguranca (tipo, origem) VALUES ('dor_peito', 'pessoa');
+    END IF;
     IF v_s.id IS NOT NULL THEN
       UPDATE toada.sessoes_treino SET estado = 'feita', fim = greatest(now(), inicio),
              duracao_min = least(600, greatest(1, round(extract(epoch FROM (now() - inicio)) / 60)))::smallint, atualizada_em = now()
