@@ -1,9 +1,12 @@
 # Índice das decisões que valem
 
-Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 191
+Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 194
 decisões valem; 21 substituídas por inteiro ficam de fora. Para ler uma, busque `## DEC-NNN` no decisoes.md e leia só
 o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 
+- **DEC-237** O teste de campo: uma oferta, o resultado vira o nível de corrida
+- **DEC-236** Na semana leve, o treino é a versão mais leve
+- **DEC-235** A semana leve pelo calendário e pelos sinais, como proposta
 - **DEC-234** O "Senti dor" no treino, com texto fixo e sem IA
 - **DEC-233** O esforço da musculação é o "como foi" vezes 2
 - **DEC-232** A musculação usa o catálogo e os protocolos em rascunho até o CREF assinar

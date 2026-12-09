@@ -28,6 +28,9 @@ Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas qu
 - **Q-283** O "Senti dor" no peito (DEC-234) abre o mesmo alerta da conversa, mas com a origem `pessoa`: não entra na
   contagem de eventos de segurança do administrador. Sugestão: contar, com a origem `pessoa` no evento, num SQL
   próximo. (decisoes.md, DEC-234)
+- **Q-284** Os cortes do teste de campo (DEC-237): abaixo de 1,6 km "começando", abaixo de 2,2 km ou caminhando
+  "voltando", a partir de 2,2 km "já treina". São de opinião, sem protocolo assinado. Sugestão: manter em rascunho e
+  levar ao CREF junto com o catálogo (Q-155). (decisoes.md, DEC-237)
 
 Nenhuma questão do fluxo nem do desenho está em aberto. A Q-270 virou a DEC-205, a Q-271, a DEC-206, e a Q-272, a DEC-207 (a confirmar pelo Jean) (09/12/2026). A Q-011 e a Q-183 viraram a DEC-203 (09/12/2026). As Q-224 a Q-227, a Q-231 a Q-267 e a Q-269 viraram a DEC-198, a Q-013 a DEC-199, a Q-065 a DEC-200, a Q-016 a DEC-201 e a Q-064 a DEC-202 (09/12/2026). A Q-268 virou a DEC-193, e a Q-230, a DEC-190 (09/12/2026). A Q-223 virou a DEC-176 (07/12/2026). A Q-222 virou a DEC-173 (06/12/2026). As Q-217 a Q-221 e a Q-156 viraram as DEC-165 a DEC-170 (06/12/2026). A Q-215 virou a DEC-160, e a Q-216, a DEC-161 (06/12/2026). As Q-207 a Q-214 viraram as DEC-153 a DEC-155 (06/12/2026). As Q-205 e Q-206 viraram a DEC-148 e a DEC-149 (05/12/2026). As Q-198 a Q-200, a Q-203 e a Q-204 viraram a DEC-145, e as Q-201 e Q-202, a DEC-146 (05/12/2026). As Q-196 e Q-197 viraram a DEC-142, e as Q-189 a Q-195, as DEC-140 e
 DEC-141 (05/12/2026). As da trilha de design viraram decisões: a Q-186, a DEC-112 (substituída
