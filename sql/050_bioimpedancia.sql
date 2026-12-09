@@ -658,177 +658,56 @@ COMMENT ON FUNCTION toada.medidas_do_corpo(uuid) IS 'Workflow 64 (POST /medidas/
 -- ---------------------------------------------------------------------------------------------------------------
 -- 7. Baixar meus dados, apagar e a tela Chaves
 -- ---------------------------------------------------------------------------------------------------------------
--- A do sql/031, com a bioimpedância ao lado das medidas. O resto igual.
+-- A meus_dados e a apagar_perfil de antes (a do último SQL que as mudou: 031, ou 037 e 038 da musculação, ou 043 dos
+-- avisos, na ordem em que entrarem) passam a se chamar *_antes_da_bio, e as novas as chamam e acrescentam a
+-- bioimpedância. Assim nada do que outro SQL pôs nelas se perde. Pode rodar de novo: o nome só muda uma vez.
+DO $$
+BEGIN
+  IF to_regprocedure('toada.meus_dados_antes_da_bio(uuid)') IS NULL THEN
+    ALTER FUNCTION toada.meus_dados(uuid) RENAME TO meus_dados_antes_da_bio;
+  END IF;
+  IF to_regprocedure('toada.apagar_perfil_antes_da_bio(uuid, text)') IS NULL THEN
+    ALTER FUNCTION toada.apagar_perfil(uuid, text) RENAME TO apagar_perfil_antes_da_bio;
+  END IF;
+END $$;
+
 CREATE OR REPLACE FUNCTION toada.meus_dados(p_pessoa uuid)
 RETURNS jsonb
 LANGUAGE sql STABLE
 SET search_path = toada, public
 AS $fn$
-  SELECT jsonb_build_object(
-    'formato', 'toada-meus-dados-1',
-    'gerado_em', now(),
-    'conta', jsonb_build_object('email', p.email, 'nome', p.nome, 'data_nascimento', p.data_nascimento,
-                                'faixa_etaria', toada.faixa_etaria(p.data_nascimento), 'estado', p.estado,
-                                'criada_em', p.criada_em, 'atualizada_em', p.atualizada_em),
-    'perfil', toada.ver_perfil(p.id),
-    'consentimentos', coalesce((SELECT jsonb_agg(jsonb_build_object('tipo', c.tipo, 'dado', c.dado, 'versao_texto', c.versao_texto,
-                                                                     'por', c.por, 'registrado_em', c.registrado_em) ORDER BY c.registrado_em, c.id)
-                                  FROM toada.consentimentos c WHERE c.pessoa_id = p.id), '[]'::jsonb),
-    'responsavel', coalesce((SELECT jsonb_agg(jsonb_build_object('email_convidado', v.email_convidado, 'nome_convite', v.nome_convite, 'estado', v.estado,
-                                                                  'convidado_em', v.convidado_em, 'confirmado_em', v.confirmado_em,
-                                                                  'encerrado_em', v.encerrado_em, 'configuracoes', v.configuracoes,
-                                                                  'autorizacao_saude_versao', v.autorizacao_saude_versao, 'autorizacao_saude_em', v.autorizacao_saude_em,
-                                                                  'afericoes_idade', coalesce((SELECT jsonb_agg(jsonb_build_object('metodo', a.metodo, 'resultado', a.resultado, 'feita_em', a.feita_em) ORDER BY a.feita_em)
-                                                                                                 FROM toada.afericoes_idade a WHERE a.vinculo_id = v.id), '[]'::jsonb))
-                                               ORDER BY v.convidado_em)
-                               FROM toada.vinculos v WHERE v.adolescente_id = p.id), '[]'::jsonb),
-    'tempo_uso', coalesce((SELECT jsonb_agg(jsonb_build_object('dia', t.dia, 'aparelho', t.aparelho, 'minutos', t.minutos) ORDER BY t.dia, t.aparelho)
-                             FROM toada.tempo_uso t WHERE t.pessoa_id = p.id), '[]'::jsonb),
-    'metas', jsonb_build_object(
-      'dias', coalesce((SELECT jsonb_agg(jsonb_build_object('dia', d.dia, 'gasto', d.gasto, 'repouso', d.repouso, 'calorias', d.calorias,
-                                                             'proteina', d.proteina, 'agua', d.agua, 'refeicoes', d.refeicoes,
-                                                             'conta', d.conta, 'protocolo_usado', d.protocolo_usado)
-                                         -- O carboidrato e a gordura (sql/026) só saem para quem os vê (Q-238).
-                                         || CASE WHEN vis.sem THEN '{}'::jsonb
-                                                 ELSE jsonb_build_object('carboidrato', d.carboidrato, 'gordura', d.gordura) END ORDER BY d.dia)
-                          FROM toada.metas_dia d WHERE d.pessoa_id = p.id), '[]'::jsonb),
-      'escolhidas', coalesce((SELECT jsonb_agg(jsonb_build_object('meta', e.meta, 'valor', e.valor, 'escolhida_em', e.escolhida_em) ORDER BY e.meta)
-                                FROM toada.metas_escolhidas e WHERE e.pessoa_id = p.id), '[]'::jsonb),
-      'historico', coalesce((SELECT jsonb_agg(jsonb_build_object('meta', h.meta, 'antes', h.antes, 'depois', h.depois, 'quem', h.quem,
-                                                                  'motivo', h.motivo, 'protocolo_usado', h.protocolo_usado, 'em', h.em) ORDER BY h.em, h.id)
-                               FROM toada.historico_metas h WHERE h.pessoa_id = p.id), '[]'::jsonb)),
-    'seguranca', jsonb_build_object(
-      'medidas', coalesce((SELECT jsonb_agg(jsonb_build_object('tipo', m.tipo, 'valor_cm', m.valor_cm, 'lado', m.lado, 'medido_em', m.medido_em) ORDER BY m.medido_em, m.id)
-                             FROM toada.medidas m WHERE m.pessoa_id = p.id), '[]'::jsonb),
-      -- A bioimpedância (sql/050): só os números que a pessoa confirmou; a foto nunca ficou.
-      'bioimpedancia', coalesce((SELECT jsonb_agg(jsonb_build_object('medido_em', b.medido_em, 'marca', b.marca, 'modelo', b.modelo,
-                                                                     'gordura_pct', b.gordura_pct, 'massa_gordura_kg', b.massa_gordura_kg,
-                                                                     'massa_muscular_kg', b.massa_muscular_kg, 'agua_l', b.agua_l,
-                                                                     'criado_em', b.criado_em) ORDER BY b.medido_em, b.id)
-                                   FROM toada.bioimpedancia b WHERE b.pessoa_id = p.id), '[]'::jsonb),
-      'lesoes', coalesce((SELECT jsonb_agg(to_jsonb(l) - 'pessoa_id' - 'id' ORDER BY l.registrada_em) FROM toada.lesoes l WHERE l.pessoa_id = p.id), '[]'::jsonb),
-      'historico_peso', (SELECT to_jsonb(h) - 'pessoa_id' FROM toada.historico_peso h WHERE h.pessoa_id = p.id),
-      -- O alerta de IMC por idade nunca aparece ao adolescente (DEC-066, Q-223).
-      -- O que passou do prazo e ainda não foi fechado aparece como saído pelo tempo.
-      'alertas', coalesce((SELECT jsonb_agg(jsonb_build_object('motivo', a.motivo, 'origem', a.origem, 'aberto_em', a.aberto_em, 'sai_em', a.sai_em,
-                                                               'encerrado_em', coalesce(a.encerrado_em, CASE WHEN a.sai_em <= now() THEN a.sai_em END),
-                                                               'encerrado_como', coalesce(a.encerrado_como, CASE WHEN a.sai_em <= now() THEN 'tempo' END))
-                                            ORDER BY a.aberto_em) FROM toada.alertas_seguranca a
-                            WHERE a.pessoa_id = p.id AND a.motivo <> 'imc_idade'), '[]'::jsonb),
-      -- Os textos fixos de uma vez que a pessoa já viu (sql/024).
-      'textos_mostrados', coalesce((SELECT jsonb_agg(jsonb_build_object('chave', x.chave, 'mostrado_em', x.mostrado_em) ORDER BY x.mostrado_em, x.chave)
-                                      FROM toada.textos_mostrados x WHERE x.pessoa_id = p.id), '[]'::jsonb)),
-    -- A comida e a água (sql/026): as preferências, cada refeição com os itens e cada registro de água.
-    'comida', jsonb_build_object(
-      'preferencias', (SELECT to_jsonb(c) - 'pessoa_id' FROM toada.preferencias_comida c WHERE c.pessoa_id = p.id),
-      'refeicoes', coalesce((SELECT jsonb_agg(jsonb_build_object('tipo', r.tipo, 'comida_em', r.comida_em, 'dia', r.dia, 'origem', r.origem,
-                                                                  'criada_em', r.criada_em, 'atualizada_em', r.atualizada_em,
-                                                                  -- Sem calorias à vista, os itens saem sem as calorias, o carboidrato e
-                                                                  -- a gordura; o sódio em mg nunca (o Modo profissional ainda não existe
-                                                                  -- no servidor). O dado fica no banco (Q-238).
-                                                                  'itens', (SELECT jsonb_agg(CASE WHEN vis.sem THEN to_jsonb(i) - 'kcal' - 'carboidrato' - 'gordura'
-                                                                                                  ELSE to_jsonb(i) END
-                                                                                             - 'id' - 'refeicao_id' - 'pessoa_id' - 'alimento_id' - 'sodio' ORDER BY i.ordem)
-                                                                              FROM toada.itens_refeicao i WHERE i.refeicao_id = r.id))
-                                              ORDER BY r.comida_em, r.criada_em)
-                               FROM toada.refeicoes r WHERE r.pessoa_id = p.id), '[]'::jsonb),
-      'agua', coalesce((SELECT jsonb_agg(jsonb_build_object('ml', a.ml, 'bebido_em', a.bebido_em) ORDER BY a.bebido_em, a.id)
-                          FROM toada.registros_agua a WHERE a.pessoa_id = p.id), '[]'::jsonb)),
-    -- A conversa com a Dani (sql/031, J11): cada mensagem e resposta, o resumo da conversa antiga e as propostas.
-    'conversa', jsonb_build_object(
-      'mensagens', coalesce((SELECT jsonb_agg(jsonb_build_object('papel', m.papel, 'texto', m.texto, 'origem', m.origem, 'chave_texto', m.chave_texto,
-                                                                  'tela', m.tela, 'em', m.em) ORDER BY m.id)
-                               FROM toada.mensagens m WHERE m.pessoa_id = p.id), '[]'::jsonb),
-      'resumo', (SELECT jsonb_build_object('pediu', r.pediu, 'combinado', r.combinado, 'aberto', r.aberto, 'feito_em', r.feito_em)
-                   FROM toada.resumo_conversa r WHERE r.pessoa_id = p.id AND r.modelo <> 'nenhum'),
-      'propostas', coalesce((SELECT jsonb_agg(jsonb_build_object('meta', x.meta, 'direcao', x.direcao, 'antes', x.antes, 'depois', x.depois,
-                                                                  'porque', x.porque, 'protocolo_usado', x.protocolo_usado, 'estado', x.estado,
-                                                                  'criada_em', x.criada_em, 'respondida_em', x.respondida_em) ORDER BY x.criada_em)
-                               FROM toada.propostas x WHERE x.pessoa_id = p.id), '[]'::jsonb)),
-    'aparelhos', coalesce((SELECT jsonb_agg(jsonb_build_object('aparelho', s.aparelho, 'criada_em', s.criada_em, 'ultimo_uso_em', s.ultimo_uso_em,
-                                                                'vale_ate', s.vale_ate, 'encerrada_em', s.encerrada_em) ORDER BY s.criada_em DESC)
-                             FROM toada.sessoes s WHERE s.pessoa_id = p.id), '[]'::jsonb))
-  FROM toada.pessoas p
-  CROSS JOIN LATERAL (SELECT coalesce((toada.restricoes(p.id) ->> 'sem_calorias_a_vista')::boolean,
-                                      toada.faixa_etaria(p.data_nascimento) = '14-17') AS sem) vis
- WHERE p.id = p_pessoa
-   AND (p.estado <> 'excluindo'
-        OR EXISTS (SELECT 1 FROM toada.exclusoes e WHERE e.pessoa_id = p.id AND e.pedida_por = 'responsavel'
-                    AND e.desfeita_em IS NULL AND e.apagada_em IS NULL AND e.apagar_em > now()));
+  -- A bioimpedância (sql/050) entra ao lado das medidas: só os números que a pessoa confirmou; a foto nunca ficou.
+  SELECT CASE WHEN d.r ? 'seguranca' THEN jsonb_set(d.r, '{seguranca,bioimpedancia}',
+           coalesce((SELECT jsonb_agg(jsonb_build_object('medido_em', b.medido_em, 'marca', b.marca, 'modelo', b.modelo,
+                                                         'gordura_pct', b.gordura_pct, 'massa_gordura_kg', b.massa_gordura_kg,
+                                                         'massa_muscular_kg', b.massa_muscular_kg, 'agua_l', b.agua_l,
+                                                         'criado_em', b.criado_em) ORDER BY b.medido_em, b.id)
+                       FROM toada.bioimpedancia b WHERE b.pessoa_id = p_pessoa), '[]'::jsonb))
+              ELSE d.r END
+    FROM (SELECT toada.meus_dados_antes_da_bio(p_pessoa) AS r) d;
 $fn$;
-COMMENT ON FUNCTION toada.meus_dados(uuid) IS 'Workflow 13: tudo o que o Toada guarda da pessoa (conta, perfil com o histórico, consentimentos com o histórico, o vínculo com o responsável e a autorização que ele aceitou, o tempo de uso por aparelho, as metas com o histórico, as medidas, a bioimpedância, as lesões, o histórico de peso, os alertas de segurança, os textos fixos de uma vez já vistos, a comida e a água, a conversa com a Dani, o resumo e as propostas, e os aparelhos), para baixar. Sem hash de token nem de código. Cada grupo acrescenta as suas tabelas (DEC-135, DEC-137, DEC-140, DEC-145, DEC-174, DEC-175, DEC-180, DEC-182, DEC-188; sql/050).';
+COMMENT ON FUNCTION toada.meus_dados(uuid) IS 'Workflow 13: tudo o que o Toada guarda da pessoa (a toada.meus_dados_antes_da_bio) e a bioimpedância, ao lado das medidas (sql/050, DEC-272).';
+COMMENT ON FUNCTION toada.meus_dados_antes_da_bio(uuid) IS 'A meus_dados de antes do sql/050. A toada.meus_dados a chama e acrescenta a bioimpedância.';
 
--- A do sql/031: o corpo leva também a bioimpedância. O resto igual.
 CREATE OR REPLACE FUNCTION toada.apagar_perfil(p_pessoa uuid, p_o_que text)
 RETURNS jsonb
 LANGUAGE plpgsql
 SET search_path = toada, public
 AS $fn$
 DECLARE
-  v_n integer := 0;
+  v_r jsonb := toada.apagar_perfil_antes_da_bio(p_pessoa, p_o_que);
   v_k integer;
-  v_mantidos integer := 0;
 BEGIN
-  IF p_o_que IS NULL OR p_o_que NOT IN ('saude', 'pesagens', 'corpo', 'objetivos', 'metas', 'comida', 'conversa', 'tudo') THEN
-    RETURN jsonb_build_object('ok', false, 'motivo', 'dado_invalido');
+  -- A bioimpedância vai com o corpo, como as medidas (sql/050).
+  IF coalesce((v_r ->> 'ok')::boolean, false) AND p_o_que IN ('corpo', 'tudo') THEN
+    DELETE FROM toada.bioimpedancia WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT;
+    v_r := jsonb_set(v_r, '{apagados}', to_jsonb(coalesce((v_r ->> 'apagados')::integer, 0) + v_k));
   END IF;
-  -- A conversa com a Dani (sql/031, J11): as mensagens, o resumo e as propostas. Só ela não mexe nas metas.
-  IF p_o_que IN ('conversa', 'tudo') THEN
-    DELETE FROM toada.propostas WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
-    DELETE FROM toada.resumo_conversa WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
-    DELETE FROM toada.mensagens WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
-    IF p_o_que = 'conversa' THEN RETURN jsonb_build_object('ok', true, 'apagados', v_n, 'alertas_mantidos', 0); END IF;
-  END IF;
-  PERFORM toada.encerrar_alertas_vencidos(p_pessoa);
-  -- O histórico da parte sai junto (a pessoa pediu para apagar).
-  DELETE FROM toada.historico_perfil h WHERE h.pessoa_id = p_pessoa
-     AND (p_o_que = 'tudo' OR h.parte = p_o_que OR (p_o_que = 'objetivos' AND h.parte = 'experiencias'));
-  GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
-  IF p_o_que IN ('saude', 'tudo') THEN
-    DELETE FROM toada.saude WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
-    DELETE FROM toada.lesoes WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
-    DELETE FROM toada.historico_peso WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
-    -- Os textos de uma vez já vistos (o da gestação diz que a pessoa contou da gestação; sql/024).
-    DELETE FROM toada.textos_mostrados WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
-    -- O alerta que vale fica até sair (é a trava que protege a pessoa; sai com a conta, Q-223); o que já saiu, apaga.
-    DELETE FROM toada.alertas_seguranca WHERE pessoa_id = p_pessoa AND encerrado_em IS NOT NULL; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
-    -- Para a tela dizer que algo ficou (o IMC por idade não conta: nunca aparece à pessoa).
-    SELECT count(*) INTO v_mantidos FROM toada.alertas_seguranca WHERE pessoa_id = p_pessoa AND encerrado_em IS NULL AND motivo <> 'imc_idade';
-  END IF;
-  IF p_o_que IN ('pesagens', 'tudo') THEN DELETE FROM toada.pesagens WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k; END IF;
-  IF p_o_que IN ('corpo', 'tudo') THEN
-    DELETE FROM toada.medidas WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
-    -- A bioimpedância vai com o corpo, como as medidas (sql/050).
-    DELETE FROM toada.bioimpedancia WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
-    DELETE FROM toada.corpo WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
-  END IF;
-  IF p_o_que IN ('objetivos', 'tudo') THEN
-    DELETE FROM toada.experiencias WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
-    DELETE FROM toada.objetivos WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
-  END IF;
-  -- A comida e a água (sql/026): as refeições (os itens vão junto), os registros de água e as preferências de V4.
-  IF p_o_que IN ('comida', 'tudo') THEN
-    DELETE FROM toada.refeicoes WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
-    DELETE FROM toada.registros_agua WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
-    DELETE FROM toada.preferencias_comida WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
-  END IF;
-  -- As metas do dia e o histórico delas são contas feitas com o peso, o corpo, a saúde e o objetivo (a proteína em g/kg
-  -- devolve o peso): apagar qualquer parte leva os dois, e as metas se calculam de novo no próximo pedido. A meta que a
-  -- pessoa escolheu é dela e só sai com "metas" ou "tudo"; as propostas da Dani (sql/031) saem com ela.
-  DELETE FROM toada.metas_dia WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
-  DELETE FROM toada.historico_metas WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
-  IF p_o_que IN ('metas', 'tudo') THEN
-    DELETE FROM toada.metas_escolhidas WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
-    DELETE FROM toada.propostas WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
-  END IF;
-  IF p_o_que = 'tudo' THEN
-    UPDATE toada.pessoas SET rotina_trabalho = NULL, atualizada_em = now() WHERE id = p_pessoa AND rotina_trabalho IS NOT NULL;
-    DELETE FROM toada.historico_perfil WHERE pessoa_id = p_pessoa;  -- o histórico da rotina, que o gatilho acabou de guardar
-  END IF;
-  RETURN jsonb_build_object('ok', true, 'apagados', v_n, 'alertas_mantidos', v_mantidos);
+  RETURN v_r;
 END
 $fn$;
-COMMENT ON FUNCTION toada.apagar_perfil(uuid, text) IS 'Workflow 11: apaga, a pedido da pessoa, a saúde, as pesagens, o corpo, os objetivos (com as experiências), as metas (com as escolhidas, o histórico e as propostas da Dani), a comida (as refeições, a água e as preferências de V4, sql/026), a conversa com a Dani (as mensagens, o resumo e as propostas, sql/031, J11) ou tudo isso, sempre com o histórico da parte. A saúde leva também as lesões, o histórico de peso, os textos de uma vez já vistos (sql/024) e os alertas que já saíram (o que vale fica até sair, contado em alertas_mantidos); o corpo leva as medidas e a bioimpedância (sql/050). Qualquer parte, menos a conversa, leva junto as metas do dia e o histórico delas (contas feitas com ela). A conta continua; a exclusão da conta inteira é o workflow 14.';
+COMMENT ON FUNCTION toada.apagar_perfil(uuid, text) IS 'Workflow 11: o da toada.apagar_perfil_antes_da_bio; o corpo e o tudo levam também a bioimpedância (sql/050, DEC-272).';
+COMMENT ON FUNCTION toada.apagar_perfil_antes_da_bio(uuid, text) IS 'A apagar_perfil de antes do sql/050. A toada.apagar_perfil a chama e apaga também a bioimpedância.';
 
 -- As ações do administrador (a do sql/030): o mudar_chave aceita a foto_bioimpedancia (nível 2, como a foto_prato). O
 -- resto igual.
@@ -997,4 +876,5 @@ REVOKE ALL ON FUNCTION toada.pessoas_faixa_corpo(), toada.texto_bio(text), toada
   toada.pedido_bio_foto(uuid, jsonb), toada.bio_numero(jsonb, numeric, numeric), toada.bio_texto(text), toada.bio_data(text),
   toada.conferir_bio_texto(jsonb), toada.conferir_bio_foto(uuid, jsonb, jsonb), toada.registrar_falha_bio(uuid, jsonb),
   toada.mudou_bio(uuid), toada.salvar_bio(uuid, jsonb), toada.medidas_do_corpo(uuid), toada.meus_dados(uuid),
-  toada.apagar_perfil(uuid, text), toada.admin_acao(text, jsonb) FROM PUBLIC;
+  toada.meus_dados_antes_da_bio(uuid), toada.apagar_perfil(uuid, text), toada.apagar_perfil_antes_da_bio(uuid, text),
+  toada.admin_acao(text, jsonb) FROM PUBLIC;

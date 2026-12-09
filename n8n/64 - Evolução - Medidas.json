@@ -965,7 +965,7 @@
         1280
       ],
       "parameters": {
-        "jsCode": "// A IA não respondeu (o tipo da falha do serviço), recusou (não é falha: \"não consegui usar esta foto\") ou a resposta\n// não serviu (cortada, fora do formato): a pessoa nunca fica sem resposta, e E6a volta para digitar (sql/050). Só o tipo.\nconst api = $('Ler a resposta do relatório').first().json;\nconst c = $input.first().json.r;\nconst tipo = c && c.ok === false ? ({ recusa: 'recusa', cortada: 'cortada', json_invalido: 'json_invalido' }[c.motivo] || 'resposta_invalida') : (api.tipo || 'servidor');\nreturn [{ json: { dados: JSON.stringify({ tipo }) } }];\n"
+        "jsCode": "// A IA não respondeu (o tipo da falha do serviço), recusou (não é falha: \"não consegui usar esta foto\") ou a resposta\n// não serviu (cortada, fora do formato): a pessoa nunca fica sem resposta, e E6a pede outra foto (sql/050). Só o tipo.\nconst api = $('Ler a resposta do relatório').first().json;\nconst c = $input.first().json.r;\nconst tipo = c && c.ok === false ? ({ recusa: 'recusa', cortada: 'cortada', json_invalido: 'json_invalido' }[c.motivo] || 'resposta_invalida') : (api.tipo || 'servidor');\nreturn [{ json: { dados: JSON.stringify({ tipo }) } }];\n"
       }
     },
     {

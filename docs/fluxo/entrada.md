@@ -244,7 +244,7 @@ Regras:
 | Antes de ligar os avisos | Se autoriza o Toada a mandar mensagens fora do app, por qual canal e em que horários | `consentimentos` (avisos), `canal_aviso` |
 | Antes de conectar um relógio (a Polar; a Zepp saiu, DEC-203) | O consentimento do relógio (DEC-086): todos os dados que entram, para quê, a fonte, a Anthropic como destino (DEC-186) e o que acontece ao desconectar. Um botão só, "Autorizo e conectar a Polar". De 14 a 17, o adolescente autoriza sozinho (DEC-083) | `consentimentos` (cada relógio), `conexao_relogio` |
 | Antes do primeiro exame enviado (por iniciativa da pessoa, 18 ou mais) | O consentimento próprio dos exames: o que é lido, o que vai à IA (só as linhas dos resultados), que o arquivo é apagado depois da confirmação e o que fica guardado (DEC-065). De 14 a 17, só o responsável envia | `consentimentos` (exames) |
-| Antes da primeira bioimpedância importada (18 ou mais) | Se autoriza mandar a foto do relatório à IA para ler os números (a foto é apagada depois) (DEC-066) | `consentimentos` (fotos à IA) |
+| Antes da primeira bioimpedância importada (18 ou mais) | Se autoriza mandar a foto da tabela de números do relatório à IA para ler os números (a foto nunca fica no Toada; a Anthropic apaga em até 30 dias) (DEC-066, DEC-272) | `consentimentos` (`bioimpedancia_ia`) |
 | Antes da primeira sugestão de comida | O que não pode comer; escolhas (vegetariano, vegano, outras) | `restricoes`, `escolhas_alimentares` |
 | Antes da primeira dica de sal | Se tem pressão alta, doença renal, diabetes ou problema no coração (o que já veio do passo 13 não é perguntado de novo) | `condicoes_saude` |
 | No primeiro registro de água | O tamanho do copo ou da garrafa que mais usa | `recipiente_padrao` |

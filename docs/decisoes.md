@@ -199,6 +199,15 @@ tela de passo E6a (`app/evolucao/bio-foto.html`) e o bloco "Bioimpedância" em M
 - **"Mudou" (DEC-066):** só contra a anterior do mesmo aparelho (marca e modelo), e só acima de 2 pontos de % de
   gordura; de outro aparelho, só os números.
 - **De 14 a 17:** não existe (só a altura, DEC-066).
+- **O que vai na foto:** a tela pede a foto só da tabela de números, sem o nome; o Toada não corta a imagem, e o que o
+  papel fotografado mostrar (o nome, a idade, a altura) vai junto. Por isso a Política de Privacidade (versão
+  2026-12-v7, no `toada`) diz isso com todas as letras, e o pedido de consentimento (`bioimpedancia-v2-rascunho`) diz
+  que a foto nunca fica no Toada e que a Anthropic apaga em até 30 dias. A Anthropic devolve só os números da tabela.
+- **Baixar meus dados e apagar:** o `sql/050` não reescreve a `meus_dados` nem a `apagar_perfil`: renomeia a de antes
+  (`*_antes_da_bio`, a do último SQL que as mudou, como as da musculação) e a nova a chama e acrescenta a
+  bioimpedância. Assim a ordem em que os PRs entram não apaga o que outro SQL pôs nelas.
+- **A chave na tela Chaves:** Admin › Sistema › Chaves mostra a "Foto da bioimpedância" ao lado da "Foto do prato",
+  com a mesma janela de nível 2 para desligar e ligar; desligada, o "Importar relatório" some de Medidas do corpo.
 - **O que o Jean publica:** a `bio.instrucoes` e os textos `bio.nao_e_relatorio`, `bio.sem_gordura`, `bio.nao_posso`,
   `bio.nao_consegui` e `bio.limite_dia` (em Admin › Textos fixos). A leitura abre junto com a foto da refeição, quando a
   credencial da foto estiver pronta.
