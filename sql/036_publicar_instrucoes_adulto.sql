@@ -8,7 +8,7 @@
 --   sql/031). As instruções são longas, então o arquivo guarda o md5 do texto aprovado de cada uma: se o rascunho mudou
 --   depois da aprovação, o arquivo falha e nada é publicado. As de 14 a 17 seguem em rascunho (a conversa de 14 a 17
 --   também espera a chave ia_14_a_17), e as da foto (foto.instrucoes, sql/032) ficam para o passo 8.
--- Quem usa: o 20 e o 21, pela toada.instrucoes_dani (só a publicada vale, J8) e pela toada.porta_dani: com a de adulto
+-- Quem usa: o 20 (a conversa e o resumo), pela toada.instrucoes_dani (só a publicada vale, J8) e pela toada.porta_dani: com a de adulto
 --   publicada, a porta do adulto deixa de dizer em_preparo. O teste é o testes/sql/publicar_instrucoes_adulto.sql.
 -- Pode rodar de novo: sim (o que já está publicado com o texto aprovado fica; o registro entra uma vez).
 -- Esquema: toada. Dono: toada_n8n. Sem BEGIN/COMMIT: o arquivo inteiro já roda numa transação.

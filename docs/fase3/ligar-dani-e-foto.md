@@ -84,8 +84,9 @@ flowchart TD
 - **O que segue em rascunho:** as de 14 a 17 (a Dani continua fechada nessa faixa até o passo 9) e as da foto (passo 8).
 - **O que mudou:** para adultos, a porta da Dani não diz mais `em_preparo`: com a conta ativa e os consentimentos da
   saúde e da IA fora do Brasil com o texto atual, ela abre, e o pedido da conversa e o do resumo saem pelas instruções
-  publicadas. A conversa só aparece para as pessoas com a tela do PR 20, que espera a revisão da seção 7 do `voz.md`
-  pelo Jean (DEC-201) ([plano.md](plano.md), grupo 4).
+  publicadas. O workflow 20 (a conversa e o resumo) está ativo desde o passo 1: depois do `sql/036`, um adulto com os
+  consentimentos atuais já consegue conversar com a Dani chamando o 20 direto. Quem leva a conversa às pessoas é a tela
+  do PR 20, que espera a revisão da seção 7 do `voz.md` pelo Jean (DEC-201) ([plano.md](plano.md), grupo 4).
 
 ## 5. Dar de novo os consentimentos nas contas de teste (DEC-198)
 
