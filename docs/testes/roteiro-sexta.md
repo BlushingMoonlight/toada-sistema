@@ -1,9 +1,9 @@
 # Roteiro do teste do Jean: quinta, 10/12/2026, às 18h40
 
-Escrito em 09/12/2026 (DEC-310; o e-mail e a conta de teste, DEC-311). Antes de os amigos receberem o app na sexta, 11/12, de manhã, o Jean faz o caminho
-de um amigo do começo ao fim, no iPhone e depois no iPad. Leva uns 40 minutos. Em cada passo, o que fazer e o que deve
-aparecer. **Deu diferente:** anote o número do passo e o que apareceu (uma captura de tela ajuda) e mande ao
-orquestrador; a sessão G repassa a quem cuida daquela parte.
+Escrito em 09/12/2026 (DEC-310; o e-mail e a conta de teste, DEC-311). Antes de os amigos receberem o app na sexta,
+11/12, de manhã, o Jean faz o caminho de um amigo do começo ao fim, no iPhone e depois no iPad. Leva uns 40 minutos.
+Em cada passo, o que fazer e o que deve aparecer. **Deu diferente:** anote o número do passo e o que apareceu (uma
+captura de tela ajuda) e mande ao orquestrador; a sessão G repassa a quem cuida daquela parte.
 
 O endereço do app: `https://blushingmoonlight.github.io/toada/app/`. O do site: `https://blushingmoonlight.github.io/toada/`.
 
