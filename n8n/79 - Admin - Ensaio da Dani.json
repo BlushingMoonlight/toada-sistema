@@ -1,4 +1,5 @@
 {
+  "id": "Bdk5JXF7coPGYU5o",
   "name": "79 - Admin - Ensaio da Dani",
   "active": true,
   "nodes": [
@@ -1214,7 +1215,7 @@
     "saveManualExecutions": false,
     "saveDataErrorExecution": "none",
     "saveDataSuccessExecution": "none",
-    "errorWorkflow": "nome:01 - Sistema - Falhas",
+    "errorWorkflow": "gChPluWxeIJwqLg4",
     "timezone": "America/Sao_Paulo",
     "executionOrder": "v1",
     "availableInMCP": false
