@@ -315,7 +315,8 @@ O detalhe; a lista é a saas-standards#2.
 6. **O "Tentar de novo" sem mensagem em dobro (DEC-193, DEC-210):** saiu no PR do reenvio (`sql/037` e o workflow 20).
    A `toada.mensagens` tem o `id_local`, único por pessoa, e o app manda o mesmo no reenvio, como as refeições e a água.
    No reenvio, a mensagem já gravada é aproveitada (não se grava outra nem conta de novo no teto do dia); já
-   respondida, o 20 devolve a resposta gravada sem chamar a IA; sem resposta, só então chama a IA. A tela da
+   respondida, o 20 devolve a resposta gravada sem chamar a IA; sem resposta, só então chama a IA, e só se ela ainda for a
+   última mensagem da pessoa (senão, `reenvio_antigo`, e o app oferece mandar como mensagem nova). A tela da
    conversa (o PR 20) manda o `id_local`, e a descrição do PR 20 repete este item.
 
 ## Questões abertas para o Jean

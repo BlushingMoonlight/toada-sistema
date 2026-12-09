@@ -1,7 +1,9 @@
 -- testes/sql/dani_reenvio.sql — O teste do "Tentar de novo" da conversa sem mensagem em dobro (sql/037, DEC-210): o
 -- reenvio com o mesmo id_local não grava outra mensagem nem conta de novo no teto do dia; com a resposta já gravada,
 -- devolve a resposta (e a proposta que veio com ela) sem montar o pedido à IA; sem id_local, funciona como antes; o
--- mesmo id_local de outra pessoa não colide; o texto fixo também não grava em dobro.
+-- mesmo id_local de outra pessoa não colide; o texto fixo também não grava em dobro; a mensagem sem resposta que já
+-- não é a última da pessoa não vai à IA (reenvio_antigo); o reenvio já respondido depois de a pessoa retirar o
+-- consentimento devolve o que já está no histórico; a conta em exclusão não lê nada.
 --
 -- O que é: pessoas inventadas, numa transação que volta atrás no fim (o scripts/testar_sql.mjs roda com ROLLBACK).
 --   As instruções de adulto já estão publicadas (sql/036, DEC-197). A corrida entre dois pedidos ao mesmo tempo não cabe
@@ -18,6 +20,10 @@ DECLARE
   u1    uuid := gen_random_uuid();
   u2    uuid := gen_random_uuid();
   u3    uuid := gen_random_uuid();
+  u4    uuid := gen_random_uuid();
+  u5    uuid := gen_random_uuid();
+  ma    bigint;
+  mb    bigint;
   n     int := 0;
   r     jsonb;
   m1    bigint;
@@ -133,6 +139,31 @@ BEGIN
                      'sem id_local: grava cada uma, sem o id_local';
   n := n + 1; ASSERT toada.reenvio_dani(ana, '{"texto": "Oi"}') = '{"ok": true, "repetida": false, "respondida": false}', 'sem id_local: nunca é reenvio';
 
+  -- 7b. A mensagem sem resposta que já não é a última (reenvio_antigo): a falha na rede em A, a pessoa manda B, que é
+  --     respondida, e toca "Tentar de novo" em A. A não vai à IA nem recebe resposta gravada, e B continua com a dela.
+  ma := (toada.pedido_dani(ana, jsonb_build_object('texto', 'Mensagem A', 'id_local', u4), '{}') ->> 'mensagem_id')::bigint;
+  mb := (toada.pedido_dani(ana, jsonb_build_object('texto', 'Mensagem B', 'id_local', u5), '{}') ->> 'mensagem_id')::bigint;
+  r := toada.gravar_conversa(ana, jsonb_build_object('origem', 'ia', 'mensagem_id', mb, 'resposta', '{"texto": "Resposta de B."}'::jsonb, 'conferencia', '{}'::jsonb));
+  n := n + 1; ASSERT (r ->> 'ok')::boolean AND mb > ma, 'B respondida; veio ' || r::text;
+  qtd := (SELECT count(*) FROM toada.mensagens WHERE pessoa_id = ana);
+  r := toada.reenvio_dani(ana, jsonb_build_object('id_local', u4));
+  n := n + 1; ASSERT NOT (r ->> 'ok')::boolean AND r ->> 'motivo' = 'reenvio_antigo' AND NOT (r ->> 'respondida')::boolean,
+                     'o 20 já para o reenvio de A antes da porta; veio ' || r::text;
+  r := toada.pedido_dani(ana, jsonb_build_object('texto', 'Mensagem A', 'id_local', u4), '{}');
+  n := n + 1; ASSERT NOT (r ->> 'ok')::boolean AND r ->> 'motivo' = 'reenvio_antigo' AND NOT r ? 'corpo' AND NOT r ? 'corpo_repeticao'
+                     AND (SELECT count(*) FROM toada.mensagens WHERE pessoa_id = ana) = qtd, 'o reenvio de A volta sem o corpo e sem gravar nada; veio ' || left(r::text, 200);
+  usos := (SELECT count(*) FROM toada.uso_ia WHERE pessoa_id = ana);
+  r := toada.gravar_conversa(ana, jsonb_build_object('origem', 'ia', 'mensagem_id', ma, 'resposta', '{"texto": "Resposta atrasada de A."}'::jsonb, 'conferencia', '{}'::jsonb, 'uso', uso));
+  n := n + 1; ASSERT r ->> 'motivo' = 'reenvio_antigo' AND (SELECT count(*) FROM toada.mensagens WHERE pessoa_id = ana) = qtd
+                     AND (SELECT count(*) FROM toada.uso_ia WHERE pessoa_id = ana) = usos + 1,
+                     'a resposta da IA a A, que já não é a última, só anota o uso; veio ' || r::text;
+  r := toada.reenvio_dani(ana, jsonb_build_object('id_local', u5));
+  n := n + 1; ASSERT (r ->> 'respondida')::boolean AND r -> 'respostas' = '[{"texto": "Resposta de B.", "origem": "ia"}]'::jsonb,
+                     'o reenvio de B devolve só a resposta de B; veio ' || r::text;
+  n := n + 1; ASSERT toada.gravar_conversa(ana, jsonb_build_object('origem', 'texto_fixo', 'texto', 'Mensagem A', 'id_local', u4,
+                       'conferencia', '{"responder_fixo": true, "textos": [{"texto": "Pare o treino.", "chave": "seguranca.7_1"}]}'::jsonb)) ->> 'motivo' = 'reenvio_antigo'
+                     AND (SELECT count(*) FROM toada.mensagens WHERE pessoa_id = ana) = qtd, 'o texto fixo de A, que já não é a última, também não grava';
+
   -- 8. O mesmo id_local de outra pessoa não colide.
   n := n + 1; ASSERT NOT (toada.reenvio_dani(bia, jsonb_build_object('id_local', u1)) ->> 'repetida')::boolean, 'o id_local da Ana não é da Bia';
   r := toada.pedido_dani(bia, jsonb_build_object('texto', 'Quanta água eu bebo hoje?', 'id_local', u1), '{}');
@@ -165,6 +196,22 @@ BEGIN
     RAISE EXCEPTION 'devia recusar';
   EXCEPTION WHEN check_violation THEN n := n + 1;
   END;
+
+  -- 11. A pessoa retirou o consentimento da IA depois da resposta: o reenvio já respondido devolve o que já está no
+  --     histórico (nada vai à IA, e o histórico ela continua vendo); um pedido novo para no portão.
+  INSERT INTO toada.consentimentos (pessoa_id, tipo, dado, versao_texto, registrado_em) VALUES (ana, 'ia_fora_do_brasil', false, 't1', now());
+  r := toada.reenvio_dani(ana, jsonb_build_object('id_local', u5));
+  n := n + 1; ASSERT (r ->> 'respondida')::boolean AND r -> 'respostas' -> 0 ->> 'texto' = 'Resposta de B.', 'sem o consentimento, o já respondido volta do histórico; veio ' || r::text;
+  BEGIN
+    PERFORM toada.pedido_dani(ana, jsonb_build_object('texto', 'Mensagem C', 'id_local', gen_random_uuid()), '{}');
+    RAISE EXCEPTION 'devia barrar';
+  EXCEPTION WHEN OTHERS THEN
+    n := n + 1; ASSERT SQLERRM LIKE 'ia_bloqueada:%', 'sem o consentimento, a mensagem nova para no portão; veio ' || SQLERRM;
+  END;
+
+  -- 12. A conta em exclusão não lê nada, como na toada.conversa_historico.
+  UPDATE toada.pessoas SET estado = 'excluindo' WHERE id = bia;
+  n := n + 1; ASSERT toada.reenvio_dani(bia, jsonb_build_object('id_local', u3)) = '{"ok": false, "motivo": "sem_conta"}', 'a conta em exclusão: sem_conta';
 
   RAISE NOTICE 'ok: % conferências do reenvio da conversa', n;
 END

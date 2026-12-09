@@ -18,6 +18,13 @@ seção 6 do [plano.md](fase3/plano.md) e o último ponto da DEC-193.
   a resposta gravada (e a proposta que veio com ela, se ainda espera), sem a porta, a segurança nem a IA; senão, chama a
   IA de novo. O mesmo `id_local` com outro texto não é reenvio (`id_local_repetido`). Vale também para o texto fixo de
   segurança, que não sai em dobro.
+- **Só a última mensagem da pessoa é respondida:** se a mensagem sem resposta já não é a última (a pessoa mandou
+  outra depois), o reenvio não vai à IA e volta `{ ok: false, motivo: 'reenvio_antigo' }`, sem gravar nada; o app
+  oferece mandar o texto como mensagem nova. A resposta da IA a uma mensagem que já não é a última também não é
+  gravada (o uso fica anotado). Assim a resposta atrasada nunca entra depois da conversa nova nem conta como resposta
+  da outra mensagem.
+- **O que já está no histórico volta sem o portão:** o reenvio já respondido devolve a resposta gravada mesmo depois de
+  a pessoa retirar o consentimento da IA (é o que ela já vê no histórico); a conta em exclusão não lê nada (`sem_conta`).
 - **Sem id_local** (o app antigo), tudo segue como antes.
 - **A resposta da falha conta como resposta:** se o servidor gravou "a Dani volta logo" e a resposta se perdeu na rede,
   o reenvio devolve essa mesma resposta; a pessoa manda de novo como mensagem nova.

@@ -3,14 +3,11 @@
 --
 -- O que é: a coluna id_local em toada.mensagens (o número que o aparelho dá à mensagem da pessoa, único por pessoa, como
 --   nas refeições e na água do sql/026) e as funções que o usam. No reenvio com o mesmo id_local, a mensagem já gravada
---   é aproveitada: não se grava outra, não conta de novo no teto do dia (mensagens_dia) e a IA só é chamada de novo se a
---   mensagem ainda não tiver resposta; com a resposta já gravada, ela volta como está, sem a IA. Sem id_local (o app
---   antigo), tudo segue como no sql/031.
---   - toada.id_local_dani: lê o id_local do pedido (vazio, válido ou inválido);
---   - toada.respostas_da_mensagem: a resposta já gravada de uma mensagem da pessoa (as da Dani depois dela, até a
---     próxima da pessoa) e a proposta que veio com ela, se ainda espera;
---   - toada.reenvio_dani (nova): o 20 pergunta logo depois do porteiro se o reenvio já tem resposta;
---   - toada.pedido_dani e toada.gravar_conversa de novo (as do sql/031, mais o id_local; o resto igual).
+--   é aproveitada (não se grava outra nem conta de novo no teto do dia); já respondida, a resposta volta como está, sem
+--   a IA; sem resposta, a IA é chamada de novo, mas só se ela ainda for a última mensagem da pessoa (senão, o motivo
+--   reenvio_antigo, e a resposta atrasada da IA não é gravada). Sem id_local (o app antigo), como no sql/031. Funções:
+--   id_local_dani, respostas_da_mensagem, tem_mensagem_depois, reenvio_dani (novas); pedido_dani e gravar_conversa
+--   (as do sql/031, mais o id_local; o resto igual).
 -- Quem usa: o workflow 20 (a conversa). O teste é o testes/sql/dani_reenvio.sql.
 -- Pode rodar de novo: sim (ADD COLUMN IF NOT EXISTS, CREATE INDEX IF NOT EXISTS, CREATE OR REPLACE).
 -- Esquema: toada. Dono: toada_n8n. O id_local não diz nada da pessoa (é um número aleatório do aparelho) e sai com a
@@ -71,9 +68,23 @@ AS $fn$
 $fn$;
 COMMENT ON FUNCTION toada.respostas_da_mensagem(uuid, bigint) IS 'A resposta já gravada de uma mensagem da pessoa (DEC-210): as mensagens da Dani depois dela até a próxima da pessoa e a proposta que veio com elas, se ainda espera. Vazia: a mensagem ainda não tem resposta.';
 
+-- A pessoa já mandou outra mensagem depois desta: a desta não é mais a última. Uma resposta a ela entraria depois da
+-- conversa nova (e seria lida como resposta da outra), e o pedido à IA terminaria numa fala da Dani. Por isso ela não
+-- vai à IA nem recebe resposta gravada (reenvio_antigo, DEC-210).
+CREATE OR REPLACE FUNCTION toada.tem_mensagem_depois(p_pessoa uuid, p_mensagem bigint)
+RETURNS boolean
+LANGUAGE sql STABLE
+SET search_path = toada, public
+AS $fn$
+  SELECT EXISTS (SELECT 1 FROM toada.mensagens m WHERE m.pessoa_id = p_pessoa AND m.papel = 'pessoa' AND m.id > p_mensagem);
+$fn$;
+COMMENT ON FUNCTION toada.tem_mensagem_depois(uuid, bigint) IS 'Se a pessoa já mandou outra mensagem depois desta (DEC-210): a desta deixa de ser a última, e o reenvio sem resposta volta com reenvio_antigo, sem a IA.';
+
 -- O reenvio (workflow 20, logo depois do porteiro): com um id_local já gravado e a resposta já gravada, o 20 devolve a
 -- resposta sem passar pela porta, pela segurança nem pela IA. { ok, respondida, repetida, mensagem_id, respostas,
--- proposta }; sem id_local ou sem a mensagem, respondida falso e o caminho de sempre.
+-- proposta }; sem id_local ou sem a mensagem, respondida falso e o caminho de sempre. Sem resposta e com outra mensagem
+-- da pessoa depois, reenvio_antigo (o 20 responde sem a IA). A conta que está sendo excluída não lê nada (sem_conta),
+-- como na toada.conversa_historico. Sem o portão: só devolve o que já está no histórico da pessoa.
 CREATE OR REPLACE FUNCTION toada.reenvio_dani(p_pessoa uuid, p_mensagem jsonb)
 RETURNS jsonb
 LANGUAGE plpgsql STABLE
@@ -84,12 +95,16 @@ DECLARE
   v_id  bigint;
   v_r   jsonb;
 BEGIN
+  IF NOT EXISTS (SELECT 1 FROM toada.pessoas WHERE id = p_pessoa AND estado <> 'excluindo') THEN RETURN jsonb_build_object('ok', false, 'motivo', 'sem_conta'); END IF;
   IF NOT (v_loc ->> 'ok')::boolean THEN RETURN jsonb_build_object('ok', false, 'motivo', 'pedido_invalido'); END IF;
   IF v_loc ->> 'id_local' IS NULL THEN RETURN jsonb_build_object('ok', true, 'respondida', false, 'repetida', false); END IF;
   SELECT m.id INTO v_id FROM toada.mensagens m
    WHERE m.pessoa_id = p_pessoa AND m.id_local = (v_loc ->> 'id_local')::uuid AND m.papel = 'pessoa';
   IF v_id IS NULL THEN RETURN jsonb_build_object('ok', true, 'respondida', false, 'repetida', false); END IF;
   v_r := toada.respostas_da_mensagem(p_pessoa, v_id);
+  IF jsonb_array_length(v_r -> 'respostas') = 0 AND toada.tem_mensagem_depois(p_pessoa, v_id) THEN
+    RETURN jsonb_build_object('ok', false, 'motivo', 'reenvio_antigo', 'respondida', false, 'repetida', true, 'mensagem_id', v_id);
+  END IF;
   IF jsonb_array_length(v_r -> 'respostas') = 0 THEN
     RETURN jsonb_build_object('ok', true, 'respondida', false, 'repetida', true, 'mensagem_id', v_id);
   END IF;
@@ -97,7 +112,7 @@ BEGIN
                             'respostas', v_r -> 'respostas', 'proposta', v_r -> 'proposta');
 END
 $fn$;
-COMMENT ON FUNCTION toada.reenvio_dani(uuid, jsonb) IS 'Workflow 20, logo depois do porteiro (DEC-210): o reenvio com um id_local já gravado e já respondido devolve a resposta gravada, sem a porta, a segurança nem a IA; senão, o caminho de sempre.';
+COMMENT ON FUNCTION toada.reenvio_dani(uuid, jsonb) IS 'Workflow 20, logo depois do porteiro (DEC-210): o reenvio com um id_local já gravado e já respondido devolve a resposta gravada, sem a porta, a segurança nem a IA; sem resposta e com outra mensagem da pessoa depois, reenvio_antigo; senão, o caminho de sempre. A conta em exclusão: sem_conta.';
 
 -- ---------------------------------------------------------------------------------------------------------------
 -- 3. O pedido da conversa com o id_local (a do sql/031, mais o reenvio; o resto igual)
@@ -141,6 +156,10 @@ BEGIN
       RETURN jsonb_build_object('ok', true, 'respondida', true, 'repetida', true, 'mensagem_id', v_antigo.id,
                                 'respostas', v_resp -> 'respostas', 'proposta', v_resp -> 'proposta');
     END IF;
+    -- Sem resposta, mas a pessoa já mandou outra depois: não vai à IA (o app oferece mandar como mensagem nova).
+    IF toada.tem_mensagem_depois(p_pessoa, v_antigo.id) THEN
+      RETURN jsonb_build_object('ok', false, 'motivo', 'reenvio_antigo', 'mensagem_id', v_antigo.id);
+    END IF;
   END IF;
   v_porta := toada.porta_dani(p_pessoa);
   -- No reenvio, a mensagem já está contada no teto do dia: o limite_do_dia não a barra (as instruções ainda valem).
@@ -171,7 +190,7 @@ BEGIN
     'corpo_repeticao', toada.montar_corpo(v_modelo, coalesce((toada.ia_valor('teto_repeticao'))::text::integer, 3000), v_esf, v_instr ->> 'texto', v_var, v_msgs, toada.schema_dani(v_faixa)));
 END
 $fn$;
-COMMENT ON FUNCTION toada.pedido_dani(uuid, jsonb, jsonb) IS 'Workflow 20: o portão (toada.exigir_ia) e a porta (as instruções publicadas), grava a mensagem da pessoa e monta o corpo do pedido ao Claude na ordem estável (o fixo com o cache_control, a Base e a pessoa, a janela com o resumo), com o teto e o da repetição (DEC-178, DEC-188). No reenvio com o mesmo id_local (DEC-210), aproveita a mensagem gravada, sem contar de novo no teto do dia, e, já respondida, devolve a resposta gravada sem o corpo.';
+COMMENT ON FUNCTION toada.pedido_dani(uuid, jsonb, jsonb) IS 'Workflow 20: o portão (toada.exigir_ia) e a porta (as instruções publicadas), grava a mensagem da pessoa e monta o corpo do pedido ao Claude na ordem estável (o fixo com o cache_control, a Base e a pessoa, a janela com o resumo), com o teto e o da repetição (DEC-178, DEC-188). No reenvio com o mesmo id_local (DEC-210), aproveita a mensagem gravada, sem contar de novo no teto do dia, e, já respondida, devolve a resposta gravada sem o corpo; sem resposta e com outra mensagem da pessoa depois, reenvio_antigo, sem o corpo.';
 
 -- ---------------------------------------------------------------------------------------------------------------
 -- 4. A gravação com o id_local (a do sql/031, mais o reenvio; o resto igual)
@@ -179,7 +198,8 @@ COMMENT ON FUNCTION toada.pedido_dani(uuid, jsonb, jsonb) IS 'Workflow 20: o por
 -- p_dados: { origem: texto_fixo, texto, tela, id_local, conferencia } (o sinal veio da lista, antes da IA) ou
 --   { origem: ia, mensagem_id, resposta, conferencia, uso }. No reenvio do texto fixo (o mesmo id_local), a mensagem
 --   da pessoa não é gravada de novo e, já respondida, volta a resposta gravada. A resposta da IA a uma mensagem que já
---   tem resposta (dois reenvios ao mesmo tempo) anota o uso e devolve a resposta gravada, sem gravar outra.
+--   tem resposta (dois reenvios ao mesmo tempo) anota o uso e devolve a resposta gravada, sem gravar outra; a uma
+--   mensagem que já não é a última da pessoa, anota o uso e volta com reenvio_antigo, sem gravar nada.
 CREATE OR REPLACE FUNCTION toada.gravar_conversa(p_pessoa uuid, p_dados jsonb)
 RETURNS jsonb
 LANGUAGE plpgsql
@@ -218,6 +238,7 @@ BEGIN
         RETURN jsonb_build_object('ok', true, 'repetida', true, 'respostas', v_resp -> 'respostas', 'proposta', v_resp -> 'proposta',
                                   'proposta_recusada', NULL, 'precisa_resumo', false);
       END IF;
+      IF toada.tem_mensagem_depois(p_pessoa, v_antigo.id) THEN RETURN jsonb_build_object('ok', false, 'motivo', 'reenvio_antigo'); END IF;
     ELSE
       INSERT INTO toada.mensagens (pessoa_id, papel, texto, origem, tela, id_local)
       VALUES (p_pessoa, 'pessoa', v_texto, 'pessoa', CASE WHEN v_d ->> 'tela' ~ '^[A-Za-z0-9_./-]{1,40}$' THEN v_d ->> 'tela' END,
@@ -239,6 +260,9 @@ BEGIN
       RETURN jsonb_build_object('ok', true, 'repetida', true, 'respostas', v_resp -> 'respostas', 'proposta', v_resp -> 'proposta',
                                 'proposta_recusada', NULL, 'precisa_resumo', false);
     END IF;
+    -- Só a última mensagem da pessoa recebe resposta: a de uma mensagem que já não é a última entraria depois da conversa
+    -- nova e seria lida como resposta da outra. O uso fica anotado; nada se grava.
+    IF toada.tem_mensagem_depois(p_pessoa, v_msg) THEN RETURN jsonb_build_object('ok', false, 'motivo', 'reenvio_antigo'); END IF;
   ELSE
     RETURN jsonb_build_object('ok', false, 'motivo', 'pedido_invalido');
   END IF;
@@ -281,4 +305,4 @@ BEGIN
     'precisa_resumo', toada.precisa_resumo(p_pessoa));
 END
 $fn$;
-COMMENT ON FUNCTION toada.gravar_conversa(uuid, jsonb) IS 'Workflow 20: grava a resposta (a do Claude conferida ou, com sinal, os textos fixos no lugar, DEC-011), a pergunta "onde dói" quando falta a região, a proposta (toada.criar_proposta), o uso (tokens de entrada, de cache lido e escrito e de saída) e o sucesso da IA; devolve o que a pessoa lê e se o resumo precisa ser refeito. No reenvio com o mesmo id_local, ou com a mensagem já respondida, não grava de novo e devolve a resposta gravada (DEC-210).';
+COMMENT ON FUNCTION toada.gravar_conversa(uuid, jsonb) IS 'Workflow 20: grava a resposta (a do Claude conferida ou, com sinal, os textos fixos no lugar, DEC-011), a pergunta "onde dói" quando falta a região, a proposta (toada.criar_proposta), o uso (tokens de entrada, de cache lido e escrito e de saída) e o sucesso da IA; devolve o que a pessoa lê e se o resumo precisa ser refeito. No reenvio com o mesmo id_local, ou com a mensagem já respondida, não grava de novo e devolve a resposta gravada; a mensagem sem resposta que já não é a última da pessoa não recebe resposta (reenvio_antigo; a da IA só anota o uso) (DEC-210).';
