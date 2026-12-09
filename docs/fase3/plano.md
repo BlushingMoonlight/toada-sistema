@@ -300,26 +300,24 @@ O detalhe; a lista é a saas-standards#2.
    duartecavalheiro.com (DEC-111).
 3. As tarefas jurídicas de `questoes-abertas.md` que valem antes do primeiro usuário de verdade: a revisão geral de dados e saúde (Q-006)
    com um advogado (DEC-110); o Resend na Política de Privacidade e, se for o caso, nas cláusulas-padrão (DEC-111);
-   a Política que nomeia o encarregado de dados, o próprio Jean (DEC-199); a revisão dos textos fixos de segurança
-   pelo Jean (DEC-201), que o advogado confere na Q-006; e a licença do n8n para os tokens dos relógios (Q-173, antes
+   a Política que nomeia o encarregado de dados, o próprio Jean (DEC-199); a conferência, pelo advogado na Q-006, dos
+   textos fixos de segurança que o Jean aprovou (DEC-201, DEC-215); e a licença do n8n para os tokens dos relógios (Q-173, antes
    da entrega 3). A aferição de idade (só o código no e-mail, DEC-202) e o que o responsável vê (DEC-200) já estão
    decididos.
-4. **A seção 7 do `voz.md` revisada antes do PR 20 (DEC-201; cumprida: o Jean aprovou em 09/12/2026, e a publicação é o
-   `sql/038`, DEC-215).** O PR 20 (as telas do Hoje e da conversa) é o que
-   abre o app: ele não entra antes de o Jean revisar as mensagens fixas de segurança e a lista de palavras de risco
-   (a seção 7 do `voz.md`) e publicá-las. A tarefa é do Jean e fica na lista dele (saas-standards#2); a descrição do
-   PR 20 repete esta trava, e o Merge dele vem depois do PR do `sql/038`.
+4. ~~**A seção 7 do `voz.md` revisada antes do PR 20 (DEC-201).**~~ Concluída: o Jean aprovou em 09/12/2026 as
+   mensagens fixas de segurança (7.2 a 7.15; a 7.1 já estava, DEC-071) e as listas de palavras de risco, com palavras
+   novas no sofrimento e no transtorno alimentar, e elas saíram publicadas no `sql/038` (DEC-215). O PR 20 (as telas
+   do Hoje e da conversa) não espera mais por esta trava.
 5. **A versão 2 do consentimento da IA antes da Dani abrir (DEC-186, DEC-198).** O PR 20 não abre a Dani para quem deu o
    consentimento da IA fora do Brasil na versão 1, que citava a OpenAI: a porta passa a pedir a versão 2, e a pessoa
    autoriza de novo. De 14 a 17, a Dani segue fechada até a chave `ia_14_a_17` ligar, no PR que puser o system prompt
    de segurança infantil da Anthropic (DEC-198).
-6. **O "Tentar de novo" sem mensagem em dobro (DEC-193).** O workflow 20 grava a mensagem da pessoa (a
-   `toada.pedido_dani`) antes de chamar a IA; se ele responde com erro do servidor depois disso, o "Tentar de novo"
-   grava a mesma mensagem outra vez. O dobro conta duas vezes no teto do dia (`mensagens_dia`) e a janela junta as duas
-   num turno só, e a Dani lê o texto repetido. O PR 20 traz: no app, o reenvio com o mesmo identificador da mensagem (o
-   `id_local`, como as refeições e a água); e um SQL novo, com a coluna `id_local` em `toada.mensagens`, única por
-   pessoa, e a `toada.pedido_dani` que, no reenvio, aproveita a mensagem já gravada em vez de gravar outra e só chama a
-   IA de novo se ela ainda não tiver resposta. A descrição do PR 20 repete este item.
+6. **O "Tentar de novo" sem mensagem em dobro (DEC-193, DEC-210):** saiu no PR do reenvio (`sql/037` e o workflow 20).
+   A `toada.mensagens` tem o `id_local`, único por pessoa, e o app manda o mesmo no reenvio, como as refeições e a água.
+   No reenvio, a mensagem já gravada é aproveitada (não se grava outra nem conta de novo no teto do dia); já
+   respondida, o 20 devolve a resposta gravada sem chamar a IA; sem resposta, só então chama a IA, e só se ela ainda for a
+   última mensagem da pessoa (senão, `reenvio_antigo`, e o app oferece mandar como mensagem nova). A tela da
+   conversa (o PR 20) manda o `id_local`, e a descrição do PR 20 repete este item.
 
 ## Questões abertas para o Jean
 

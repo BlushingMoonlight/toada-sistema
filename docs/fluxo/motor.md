@@ -451,7 +451,8 @@ para a idade; se o peso cai, o motor não comemora e a IA olha os sinais da seç
   (motivo "exame crítico"), mensagem fixa de valor crítico, e pausa de calorias, déficit, sal e progressão de treino. O
   alerta sai quando a pessoa diz que foi atendida, ou com um exame novo, confirmado, sem o valor crítico.
 - **Fora da faixa, não crítico:** não pausa; mostra e indica o profissional (os casos da peça 3 tiram o déficit).
-- **14 a 17:** só o responsável envia, e a Dani não lê o exame (DEC-065).
+- **14 a 17:** só o responsável envia, e a Dani não conversa sobre o exame (DEC-065); o laudo é lido pela IA como o de
+  adulto, só para tirar os valores que o responsável confere (DEC-209).
 
 ### 12. IMC por idade — fórmula fixa, só de 14 a 17 (DEC-066)
 
@@ -589,8 +590,8 @@ Respondidas:
 2. ~~Fator da rotina~~ → 1,2 a 1,4, corrigido pelo ajuste da semana (DEC-029).
 3. ~~Gasto real~~ → depois de 3 semanas, no máximo 150 kcal por semana (DEC-029).
 4. ~~Calorias da foto~~ → a IA só reconhece; a base calcula (DEC-029).
-5. ~~Lista de palavras de risco~~ → o Jean revisa, e o advogado confere na revisão geral (DEC-201); publicada pela área do
-   administrador ([administrador.md](administrador.md)).
+5. ~~Lista de palavras de risco~~ → o Jean revisa, e o advogado confere na revisão geral (DEC-201); aprovada e publicada
+   (DEC-215, seção 7.16 do [voz.md](../design/voz.md)); a versão nova, pela área do administrador ([administrador.md](administrador.md)).
 6. ~~Segunda rodada~~ → sim, como tarefa (Q-032, DEC-031).
 7. ~~Adolescentes~~ → sem sal (DEC-029); a proteína e o NASEM 2023 entram na segunda rodada (DEC-031).
 8. ~~Gestação e lactação~~ → sem meta de calorias fora do Modo profissional; acréscimo por regra dentro dele (DEC-054).

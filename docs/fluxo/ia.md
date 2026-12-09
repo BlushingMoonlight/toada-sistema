@@ -72,7 +72,7 @@ serve para aquela situação: o contexto de um aviso de água não leva a conver
 | Conversa | as últimas mensagens; as mais antigas, em resumo | Na conversa |
 | Onde a pessoa está | a tela de onde ela abriu a conversa | Na conversa |
 | Base | os trechos dos protocolos aprovados que tocam o assunto (`trecho_protocolo`, com o id e a versão do protocolo) e o estado do Modo profissional (ligado ou não, e quais itens têm protocolo aprovado) (DEC-052, DEC-053) | Sempre que ela explica, propõe ou responde |
-| Exames | os resultados confirmados que tocam o assunto (marcador, valor, unidade, faixa do laudo, data da coleta), nunca o arquivo do laudo; de 14 a 17, nunca (DEC-065): o adolescente vê os textos fixos por marcador, que não passam
+| Exames | os resultados confirmados que tocam o assunto (marcador, valor, unidade, faixa do laudo, data da coleta), nunca o arquivo do laudo; de 14 a 17, nunca (DEC-065; o laudo vai à IA só para ser lido, no workflow 65, fora da conversa, DEC-209): o adolescente vê os textos fixos por marcador, que não passam
 pela IA (DEC-069) | Quando o assunto é exame |
 | Medidas | as medidas confirmadas e a cintura pela altura; nunca a foto do corpo (DEC-066) | Quando o assunto é corpo ou evolução |
 | Relógio | com a Polar conectada: o treino importado e a `analise_sessao`, o sono, a VFC, a FC de repouso, a recuperação, os passos e o resto da seção 15 de [dados.md](dados.md), **sempre com a `fonte`** (DEC-085); a rota nunca (só "mesmo percurso: sim ou não"); o traçado do ECG nunca (DEC-082) | Quando o assunto é treino, sono, recuperação ou o dia |
@@ -355,8 +355,8 @@ pessoa: a pessoa não liga nem desliga.
 - **O que não muda:** ela continua a Dani. Não se apresenta como nutricionista nem como profissional de educação
   física, não diz que um profissional aprovou aquela sugestão para aquela pessoa, não diagnostica, não diz "você tem".
   Os limites fixos, as mensagens fixas e as regras de 14 a 17 ficam por cima (DEC-051).
-- **De 14 a 17:** nenhum item do Modo profissional muda as regras da faixa: sem dose de suplemento, sem leitura de
-  exame pela Dani, sem miligramas, sem dobras, sem déficit.
+- **De 14 a 17:** nenhum item do Modo profissional muda as regras da faixa: sem dose de suplemento, sem a Dani
+  conversar sobre o exame (DEC-209), sem miligramas, sem dobras, sem déficit.
 - **A chave desligada de novo:** os itens somem e volta o comportamento de fora do Modo profissional; o que a pessoa
   registrou fica.
 
@@ -552,8 +552,8 @@ Nenhuma em aberto. Respondidas (as últimas, as do PR 19a e do PR 19b, viraram a
 5. ~~Registrar o que a pessoa conta~~ → registra, com "Desfazer" (DEC-028).
 6. ~~Tom~~ → parceiro, ajustável, e a IA se adapta com o tempo, sem forçar (DEC-020).
 7. ~~Quem revisa as mensagens de segurança~~ → o Jean revisa as mensagens fixas e a lista de palavras de risco (a
-   seção 7 do [voz.md](../design/voz.md)) antes do PR 20, e o advogado confere na revisão geral (DEC-201); a versão
-   nova é publicada pela área do administrador ([administrador.md](administrador.md)).
+   seção 7 do [voz.md](../design/voz.md)) antes do PR 20, e o advogado confere na revisão geral (DEC-201); aprovadas e publicadas
+   em 09/12/2026 (DEC-215); a versão nova é publicada pela área do administrador ([administrador.md](administrador.md)).
 8. ~~De onde vem o que a Dani explica~~ → dos protocolos aprovados, com citação, sem sair deles (DEC-053).
 9. ~~Modo profissional~~ → chave geral, só o Jean liga; cada item só com protocolo aprovado (DEC-052).
 10. ~~Suplementos~~ → evidência sim; dose só no Modo profissional; de 14 a 17, resposta fixa (DEC-056).

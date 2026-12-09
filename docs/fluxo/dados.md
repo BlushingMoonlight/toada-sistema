@@ -215,7 +215,8 @@ Quase tudo aqui é calculado a partir dos grupos de cima.
 Seção nova (DEC-065), **entrega 4**. A Dani **nunca pede** exame: a pessoa envia por iniciativa própria. O laudo é lido
 (do PDF, só as linhas de resultados, sem IA de visão; da foto, só a tabela), o servidor confere, a pessoa confirma cada
 valor, e o arquivo é apagado. De 14 a 17, a área fica desenhada e fora da primeira entrega dessa faixa: só o
-responsável envia, sem hormônios, e a Dani não lê o exame (Q-123, DEC-064); o responsável e o adolescente veem
+responsável envia, sem hormônios, e a Dani não conversa sobre o exame (Q-123, DEC-064); o laudo vai à IA só para ser
+lido, como o de adulto (DEC-209); o responsável e o adolescente veem
 os mesmos textos fixos de cada marcador (DEC-069, DEC-206).
 
 | Nome | O que é | Unidade | Obr. | Quando | Origem | Usa | Muda | Sens. |
@@ -229,7 +230,7 @@ Grupo a mais, que não estava no pedido, mas a Dani e a exclusão de dados preci
 
 | Nome | O que é | Unidade | Obr. | Quando | Origem | Usa | Muda | Sens. |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `mensagem` | Cada mensagem da conversa: quem falou, texto, hora, se foi a Dani que começou e, na resposta, de onde veio (a IA, um texto fixo ou a segurança). Fica até a exclusão da conta, vai em "Baixar meus dados" e sai com "Apagar tudo" (DEC-187, J11; `sql/031`, DEC-188) | registro | — | A cada vez | Pessoa ou IA | Personal, Telas | S | S |
+| `mensagem` | Cada mensagem da conversa: quem falou, texto, hora, se foi a Dani que começou e, na resposta, de onde veio (a IA, um texto fixo ou a segurança). Na mensagem da pessoa, o `id_local` do aparelho faz o "Tentar de novo" aproveitar a mensagem já gravada, sem gravar outra nem contar de novo no teto do dia (`sql/037`, DEC-210). Fica até a exclusão da conta, vai em "Baixar meus dados" e sai com "Apagar tudo" (DEC-187, J11; `sql/031`, DEC-188) | registro | — | A cada vez | Pessoa ou IA | Personal, Telas | S | S |
 | `memoria` | Fatos curtos que a Dani guardou ("odeia esteira", "treina às 6h") com a data e a mensagem de origem; a pessoa vê e apaga. Ainda não existe: entra com V7, num PR próprio, depois da calibração (DEC-198) | lista | — | Nunca | IA | Personal, Telas | S | S |
 | `resumo_conversa` | O resumo curto da conversa que saiu da janela das últimas 12 mensagens: o que a pessoa pediu, o que ficou combinado e o que ficou aberto; nunca fato de saúde, que vai para o campo certo ou para a `memoria` (ia.md, seção 1, DEC-178). Refeito na hora quando a pessoa apaga algo em V7 ou pede para esquecer; sai na exclusão da conta e vai em "Baixar meus dados" | texto | — | Nunca | IA | Personal | S | S |
 | `proposta` | Uma mudança que a Dani sugeriu e espera confirmação (meta, treino): o que muda, em um passo fixo (±100 kcal, ±0,2 g/kg de proteína, ±0,3 L de água; DEC-187, J3), por quê, estado (esperando, aceita, recusada ou cancelada, quando a meta mudou, as metas pausaram ou passaram 7 dias), uma esperando por vez, e o `protocolo_usado`. Por enquanto só as metas; as de treino entram com a entrega 2 (`sql/031`, DEC-188) | registro | — | Nunca | IA | Telas, Motor | S | S |

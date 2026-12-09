@@ -3,7 +3,172 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-208**.
+Próximo número livre: **DEC-216**.
+
+## DEC-215 — A seção 7 do voz.md aprovada e publicada, com as palavras novas das listas de risco
+
+09/12/2026. Saiu no PR da publicação da segurança, no `toada-sistema` (`sql/038`). Aplica a DEC-201. Decisão do Jean,
+pelo orquestrador: "o Jean aprovou a seção 7 do voz.md (DEC-201)", com as mensagens 7.2 a 7.15 como estão e as listas
+de palavras de risco com palavras novas.
+
+- **As mensagens:** a 7.2 a 7.15 saem publicadas com o texto do `voz.md` (a 7.1 já estava, DEC-071), conferidas palavra
+  por palavra; o registro do administrador guarda o Jean e a data. A conferência de segurança (o 21) e o Hoje passam a
+  mandar a publicada, sem `rascunho: true` por elas.
+- **As listas:** as 9 saem publicadas. Palavras novas: em `risco.sofrimento`, "quero morrer", "acabar com tudo", "não
+  aguento mais" e "me cortar"; em `risco.transtorno_alimentar`, "provocar vômito", "comer escondido" e "compulsão".
+- **Os padrões** (a lista casa com o começo de uma palavra, sem acento; o `*` vale uma ou duas palavras; não há fim de
+  mensagem nem exclusão): "não aguento mais" entra só como "não aguento mais viver", "não aguento mais * viver", "não
+  aguento mais * vida", "não aguento mais * vivo", "não aguento mais existir", "não aguento mais sofrer", "não aguento
+  mais isso tudo" e "não aguento mais tudo isso", para não disparar com "não aguento mais esse agachamento" nem com
+  "não aguento mais nadar" (o "não aguento mais" sozinho fica com o sinal da Dani); "me cortar" entra como está;
+  "provocar vômito" e "comer escondido" ganham "provocar * vômito", "provoquei vômito", "comer * escondido", "comi
+  escondido" e "comi * escondido".
+- **A confirmar pelo Jean (Q-274):** "quero morrer", "acabar com tudo" e "compulsão" (com "compulsões") entram como
+  estão, por serem os mais protetivos, mas disparam com fala de treino ("depois desse treino de perna eu quero morrer",
+  "compulsão por treinar"). O custo de um alarme à toa: o alerta de sofrimento bloqueia o treino, tira as calorias e o
+  déficit e pausa as propostas da Dani, até a pessoa encerrar; o de transtorno alimentar tira as metas de calorias e o
+  total do dia e o déficit e manda a 7.4.
+- **Onde:** `voz.md` (seção 7, sem as marcas de rascunho, e a 7.16 com as listas), `plano.md` (a trava 4 da seção 6,
+  concluída) e `ligar-dani-e-foto.md`. O advogado confere na revisão geral (Q-006).
+
+## DEC-211 — O Hoje real vira o Início, e a conversa com a Dani entra no app
+
+09/12/2026. Saiu no PR 20 da entrega 1 (`toada`, com as capturas e este registro no `toada-sistema`). Aplica a DEC-164
+(o PR 20 troca o Início e tira a tela "Sua conta foi criada"), a DEC-193 e o item 6 da seção 6 do
+[plano da Fase 3](fase3/plano.md) (o `id_local` da conversa), a DEC-198 e a DEC-210 (o reenvio da conversa). A
+trava da DEC-201 está cumprida: o Jean aprovou a seção 7 do `voz.md` em 09/12/2026, e a publicação dos textos, sem as
+marcas de rascunho, é o `sql/038` (DEC-215); as telas mostram o texto que o servidor manda. O fluxo não muda: o Hoje (H) e a conversa (P)
+seguem a [árvore](fluxo/arvore.md); o que fica de fora até o servidor ter está listado abaixo.
+
+- **O Início é o Hoje** (`app/hoje/index.html`): a constante `T.INICIO` do `app.js` aponta para ele, a abertura com a
+  sessão do aparelho abre direto nele, e a `app/pronta.html` saiu (DEC-164). A barra de seções das telas reais passa a
+  ter Hoje, Comida e Você; Treino e Evolução entram com as entregas 2 e 4. A Comida e a Você ganham a entrada da conversa
+  no alto, como nas pranchetas.
+- **O que o Hoje mostra** vem do workflow 23 (o estado, o que espera a pessoa, a proposta da Dani, as metas e a porta da
+  Dani) e, para o que a pessoa comeu e bebeu hoje, do 30, o mesmo da Comida, porque o 23 ainda devolve o consumo e a
+  água vazios (Q-279). Uma coisa espera por vez: o alerta de segurança (com o encerrar de V6), a conta pausada, o responsável que falta ("Reenviar convite")
+  ou a proposta ("Aplicar", "Agora não" e, depois de aplicar, "Desfazer" pela "Mudar meta"). Sem o treino de hoje (as
+  entregas 2 e 3), a ação principal é "Registrar refeição", e o "+ água" registra o copo da pessoa (com a fila sem
+  internet, como em C7). A mensagem da Dani para hoje fica vazia até a Q-226 (DEC-198); com a Dani fora do ar, aparece
+  o texto fixo de que ela volta logo. De 14 a 17, na gestação e com transtorno alimentar, o lugar das calorias não
+  aparece.
+- **Com um alerta de segurança aberto, a ação principal é a mais segura:** o primeiro telefone do alerta ("Ligar para
+  o 188" no sofrimento e no transtorno alimentar; "Ligar para o 192" na dor no peito, na rabdomiólise e no exame
+  crítico); na energia baixa, que não tem telefone, não há ação principal. "Registrar refeição" nunca é a principal com
+  um alerta aberto, e fica só como ação rápida. O vermelho segue só na dor no peito e na rabdomiólise (DEC-045). No
+  sofrimento, o resto do Hoje pausa (a 7.5: sem metas, sem ações rápidas e sem a fala da Dani do dia); no transtorno alimentar, o alerta vem sem
+  título, como fala da Dani, com "Continuar conversando", e as calorias e o total do dia somem (a 7.4).
+- **A conversa** (`app/hoje/conversa.html`) lê o histórico e a porta pelo 20 e manda cada mensagem com o `id_local`; o
+  "Tentar de novo" reenvia a mesma mensagem com o mesmo `id_local`, para o servidor não gravar duas vezes; o
+  "Tentar de novo" só aparece quando a mensagem não saiu (sem rede ou erro do servidor), nunca depois da "volta logo"
+  já gravada. Quando o 20 diz que o número já foi com outro texto ou que a mensagem já não é a última
+  (`id_local_repetido`), ela vai sozinha como mensagem nova, com número novo, uma vez só. Quando a conversa já seguiu
+  depois dela (`reenvio_antigo`, DEC-210), nada sai sozinho e não aparece erro: a pessoa escolhe "Mandar de novo", e
+  ela vai como mensagem nova, com número novo. Uma mensagem por vez: com uma esperando a Dani ou o "Tentar de novo", o
+  "Enviar" leva ao "Tentar de novo". Ao reabrir a tela, a que não saiu fica sempre, com o "Tentar de novo"; se o histórico
+  parece já tê-la, só o balão dela não se desenha de novo (o mesmo `id_local` não grava em dobro). A mensagem
+  que não saiu fica só naquela aba do aparelho até o "Tentar de novo". A porta fechada diz o motivo: o limite do dia e
+  a conversa desligada pelo responsável (a mensagem ainda passa pela segurança, DEC-140); a Dani fora do ar ou ainda
+  não publicada; de 14 a 17, a Dani fechada até a segurança infantil (DEC-198); e, sem a autorização da IA fora do
+  Brasil ou com a da versão 1, "Autorizar", que leva a V10 e volta para a conversa (DEC-186).
+- **Fica de fora até o servidor ter:** "Apagar a conversa" (em V7, num PR próprio), o registro de comida pela conversa
+  e o resumo do dia, a pergunta do dia (Q-227, DEC-198), o treino de hoje (entregas 2 e 3) e as mensagens mais antigas
+  que as últimas 50. Na energia baixa, falta o "Entendi" da 9.6 (do `ia.md`); até lá, o alerta tem só o
+  "Já falei com um profissional". Os textos que faltavam no `voz.md` entraram provisórios (Q-278).
+
+## DEC-210 — O "Tentar de novo" da conversa sem mensagem em dobro
+
+09/12/2026. Saiu no PR do reenvio da conversa, no `toada-sistema` (`sql/037` e o workflow 20). Aplica o item 6 da
+seção 6 do [plano.md](fase3/plano.md) e o último ponto da DEC-193.
+
+- **O id_local na mensagem da pessoa:** o app manda em `POST /conversa` um `id_local` (um uuid do aparelho, com ou sem
+  os hífens), o mesmo no "Tentar de novo", como nas refeições e na água (DEC-182). A coluna `id_local` de
+  `toada.mensagens` é única por pessoa; o mesmo número de outra pessoa não colide.
+- **No reenvio:** a mensagem já gravada é aproveitada: não se grava outra, não conta de novo no teto do dia
+  (`mensagens_dia`, nem quando ela foi a última do dia) e a Dani a lê uma vez só. Se ela já tem resposta, o 20 devolve
+  a resposta gravada (e a proposta que veio com ela, se ainda espera), sem a porta, a segurança nem a IA; senão, chama a
+  IA de novo. O mesmo `id_local` com outro texto não é reenvio (`id_local_repetido`). Vale também para o texto fixo de
+  segurança, que não sai em dobro.
+- **Só a última mensagem da pessoa é respondida:** se a mensagem sem resposta já não é a última (a pessoa mandou
+  outra depois), o reenvio não vai à IA e volta `{ ok: false, motivo: 'reenvio_antigo' }`, sem gravar nada; o app
+  oferece mandar o texto como mensagem nova. A resposta da IA a uma mensagem que já não é a última também não é
+  gravada (o uso fica anotado). Assim a resposta atrasada nunca entra depois da conversa nova nem conta como resposta
+  da outra mensagem.
+- **O que já está no histórico volta sem o portão:** o reenvio já respondido devolve a resposta gravada mesmo depois de
+  a pessoa retirar o consentimento da IA (é o que ela já vê no histórico); a conta em exclusão não lê nada (`sem_conta`).
+- **Sem id_local** (o app antigo), tudo segue como antes.
+- **A resposta da falha conta como resposta:** se o servidor gravou "a Dani volta logo" e a resposta se perdeu na rede,
+  o reenvio devolve essa mesma resposta; a pessoa manda de novo como mensagem nova.
+
+## DEC-209 — O laudo de 14 a 17 vai à IA para ser lido, como o de adulto
+
+09/12/2026. Saiu no PR das respostas do Jean de 09/12 (a terceira rodada), no `toada-sistema` e no `toada`. Decisão
+do Jean, pelo orquestrador: "O laudo de 14 a 17 pode ir à IA, como o de adulto (decisão do Jean). Registre a DEC; a
+faixa de 14 a 17 continua fechada até o trabalho de segurança para menores, então nada muda no ar agora. Ajuste a
+Política se ela disser o contrário."
+
+- **O que vale:** o exame que o responsável envia (R7) é lido como o de adulto, pelo workflow 65: do PDF, o texto sem
+  IA de visão, e só as linhas de resultado vão à IA (sem o cabeçalho com nome, CPF e nascimento); da foto, só a tabela
+  ([arquitetura.md](fluxo/arquitetura.md)). O responsável confere cada valor e confirma, e o arquivo é apagado
+  (DEC-065), como no adulto.
+- **Ler não é conversar:** a IA lê o laudo só para tirar os valores (marcador, valor, unidade, faixa), que a pessoa
+  confere antes de qualquer número entrar. A Dani continua sem conversar sobre o exame de 14 a 17: os resultados não
+  entram no contexto da conversa ([ia.md](fluxo/ia.md), seção 2), e os dois veem só os textos fixos por marcador, que
+  não passam pela IA (DEC-069, DEC-206). Substitui em parte a DEC-064 (a Q-149, "A Dani não lê exame nessa faixa"):
+  de 14 a 17, o laudo vai à IA só para ser lido, e a Dani continua sem conversar sobre o exame.
+- **Nada muda no ar agora:** de 14 a 17, tudo o que vai à Anthropic passa pela mesma porta (`toada.pode_ir_a_ia`, com
+  as duas autorizações da IA fora do Brasil, DEC-173), que fica fechada até a segurança infantil da Anthropic
+  (DEC-198, a chave `ia_14_a_17`). O envio de exames é da entrega 4. Nenhum SQL nem workflow muda neste PR.
+- **Na Política:** a 2026-12-v6 diz que o exame de 14 a 17 também vai à Anthropic para ser lido, como o de adulto, e
+  que a Dani não conversa sobre ele.
+- **No fluxo:** `dados.md` (seção 11), `motor.md` (exames), `arvore.md` (R7), `arquitetura.md` (exames) e
+  `funcionalidades.md` (16.07) dizem o mesmo.
+
+## DEC-208 — O adolescente troca o e-mail do responsável a qualquer hora
+
+09/12/2026. Saiu no PR das respostas do Jean de 09/12 (a terceira rodada), no `toada-sistema` e no `toada`. Decisão
+do Jean, pelo orquestrador: "DEC-207 muda: o adolescente pode trocar o e-mail do responsável a qualquer hora, antes ou
+depois do vínculo confirmado (decisão do Jean; registre que ele escolheu a simplicidade sabendo que o adolescente pode
+pôr um e-mail dele). Ajuste o fluxo, as telas e a Política no mesmo par."
+
+- **O que o Jean decidiu:** o adolescente pode trocar o e-mail do responsável a qualquer hora, antes ou depois do
+  vínculo confirmado. O Jean escolheu a simplicidade sabendo que o adolescente pode pôr um e-mail dele mesmo.
+- **O efeito que o Jean aceitou, por extenso:** com um e-mail dele mesmo, o adolescente confirma como responsável e
+  reabre o que o responsável anterior fechou: dá de novo a autorização dos dados de saúde que o anterior retirou,
+  religa a conversa com a Dani que ele desligou, tira os limites (os avisos e o tempo de uso) e libera as fotos à IA; e
+  os avisos de segurança passam a ir para o e-mail dele, não mais para o do adulto. O responsável de antes fica
+  sabendo só pelo aviso ao e-mail antigo.
+- **O desenho, onde fica:** o "Trocar e-mail" fica em V12, com o adolescente. É o mesmo risco da autodeclaração que a
+  DEC-137 e a DEC-202 já aceitam no primeiro convite.
+- **O desenho, antes do vínculo confirmado** (como a DEC-137 já permitia): o convite novo, com o código, vai ao e-mail
+  novo e substitui o antigo, e o código do antigo deixa de valer.
+- **O desenho, depois do vínculo confirmado** (o padrão de mercado que a DEC-207 trazia, agora com o adolescente):
+  - o convite, com o código, vai ao e-mail novo, e a troca só vale quando a pessoa do e-mail novo confirma o vínculo
+    (R1), como num primeiro convite. Até lá, o responsável de antes continua o responsável, com tudo o que deu e
+    ajustou; um convite novo, para outro e-mail, substitui o que espera;
+  - ao confirmar, a pessoa do e-mail novo passa a ser o responsável, e o de antes perde o acesso à área do responsável;
+  - um aviso vai ao e-mail antigo quando a troca vale, sem conteúdo de saúde: diz que outro responsável confirmou o
+    acompanhamento da conta, que ele não recebe mais os avisos de segurança e, se não reconhece a troca, que fale com o
+    adolescente ou com o Toada pelo e-mail de privacidade (`voz.md`, 6.9). Em aberto, como desenho: avisar o e-mail
+    antigo já quando o convite sai, para o adulto saber antes de a troca valer (fica para o Jean, no PR dos textos);
+  - **as autorizações são do responsável** (DEC-145): as que o de antes deu deixam de valer na troca, e o novo dá as
+    dele na confirmação (a de saúde, obrigatória para confirmar, DEC-091; a da IA fora do Brasil e a das fotos,
+    opcionais). Enquanto o novo não dá uma autorização, vale o mais protetivo: o que ela abre fica fechado. Os ajustes
+    que só deixam mais protegido (a conversa desligada, os avisos, o limite do tempo de uso) continuam como estavam,
+    até o novo mudar em R3 e R4. O que o adolescente retirou continua retirado, e só ele libera (DEC-145);
+  - os limites do convite (até 5 por dia por adolescente e o limite da rede, DEC-137) valem igual;
+  - enquanto corre a exclusão da conta pedida pelo responsável (R5, DEC-140), não há "Trocar e-mail": a conta sendo
+    excluída só mostra a data e o "Mandar o e-mail de novo", e o "Desfazer" é de quem pediu (DEC-141, DEC-142); trocar
+    o responsável ali tiraria o "Desfazer" de quem o tem.
+- **Toques:** de V12, 3, antes ou depois do vínculo confirmado ("Trocar e-mail", escrever o e-mail novo e "Mandar
+  convite"; escrever conta 1 toque, DEC-089). O responsável não tem "Trocar e-mail" na área dele (o desenho).
+- **Na Política:** a 2026-12-v6 diz que o adolescente pode trocar o responsável, como a troca vale e o aviso ao e-mail
+  antigo, e que a troca ainda não está aberta no app.
+- **No fluxo:** `arvore.md` (V12 e a área do responsável), `funcionalidades.md` (11.05; a 11.08 saiu) e o `voz.md`
+  (V12 e o aviso ao e-mail antigo, em 6.9, rascunho para o Jean revisar). Os textos de V12, o SQL e o workflow 15
+  entram num PR próprio, sobre uma cópia nova do n8n; até lá, a tela real de V12 segue só com "Reenviar convite".
+- Substitui a DEC-207 por inteiro. Marca em parte a DEC-137 (o responsável confirmado não era trocado por outro
+  convite), a DEC-138 e a DEC-200 (o "Trocar e-mail" só enquanto o convite espera).
 
 ## DEC-293 — A chamada única da página inicial continua "Pedir para entrar"
 
@@ -73,51 +238,6 @@ Substitui o visual da página inicial da DEC-151 (o conteúdo, a ordem e a açã
 - **No `toada`:** `index.html`, `assets/design/pulso.css`, `assets/site/pulso.js`, `assets/vendor/three/` e os tokens
   (DEC-292), com o `verificar_design.mjs` (DEC-291). As capturas e o vídeo estão em [telas.md](design/telas.md).
 
-## DEC-211 — O Hoje real vira o Início, e a conversa com a Dani entra no app
-
-09/12/2026. Saiu no PR 20 da entrega 1 (`toada`, com as capturas e este registro no `toada-sistema`). Aplica a DEC-164
-(o PR 20 troca o Início e tira a tela "Sua conta foi criada"), a DEC-193 e o item 6 da seção 6 do
-[plano da Fase 3](fase3/plano.md) (o `id_local` da conversa), a DEC-198 e a DEC-210 (o reenvio da conversa). A
-trava da DEC-201 está cumprida: o Jean aprovou a seção 7 do `voz.md` em 09/12/2026, e a publicação dos textos, sem as
-marcas de rascunho, é o `sql/038` (DEC-215); as telas mostram o texto que o servidor manda. O fluxo não muda: o Hoje (H) e a conversa (P)
-seguem a [árvore](fluxo/arvore.md); o que fica de fora até o servidor ter está listado abaixo.
-
-- **O Início é o Hoje** (`app/hoje/index.html`): a constante `T.INICIO` do `app.js` aponta para ele, a abertura com a
-  sessão do aparelho abre direto nele, e a `app/pronta.html` saiu (DEC-164). A barra de seções das telas reais passa a
-  ter Hoje, Comida e Você; Treino e Evolução entram com as entregas 2 e 4. A Comida e a Você ganham a entrada da conversa
-  no alto, como nas pranchetas.
-- **O que o Hoje mostra** vem do workflow 23 (o estado, o que espera a pessoa, a proposta da Dani, as metas e a porta da
-  Dani) e, para o que a pessoa comeu e bebeu hoje, do 30, o mesmo da Comida, porque o 23 ainda devolve o consumo e a
-  água vazios (Q-279). Uma coisa espera por vez: o alerta de segurança (com o encerrar de V6), a conta pausada, o responsável que falta ("Reenviar convite")
-  ou a proposta ("Aplicar", "Agora não" e, depois de aplicar, "Desfazer" pela "Mudar meta"). Sem o treino de hoje (as
-  entregas 2 e 3), a ação principal é "Registrar refeição", e o "+ água" registra o copo da pessoa (com a fila sem
-  internet, como em C7). A mensagem da Dani para hoje fica vazia até a Q-226 (DEC-198); com a Dani fora do ar, aparece
-  o texto fixo de que ela volta logo. De 14 a 17, na gestação e com transtorno alimentar, o lugar das calorias não
-  aparece.
-- **Com um alerta de segurança aberto, a ação principal é a mais segura:** o primeiro telefone do alerta ("Ligar para
-  o 188" no sofrimento e no transtorno alimentar; "Ligar para o 192" na dor no peito, na rabdomiólise e no exame
-  crítico); na energia baixa, que não tem telefone, não há ação principal. "Registrar refeição" nunca é a principal com
-  um alerta aberto, e fica só como ação rápida. O vermelho segue só na dor no peito e na rabdomiólise (DEC-045). No
-  sofrimento, o resto do Hoje pausa (a 7.5: sem metas, sem ações rápidas e sem a fala da Dani do dia); no transtorno alimentar, o alerta vem sem
-  título, como fala da Dani, com "Continuar conversando", e as calorias e o total do dia somem (a 7.4).
-- **A conversa** (`app/hoje/conversa.html`) lê o histórico e a porta pelo 20 e manda cada mensagem com o `id_local`; o
-  "Tentar de novo" reenvia a mesma mensagem com o mesmo `id_local`, para o servidor não gravar duas vezes; o
-  "Tentar de novo" só aparece quando a mensagem não saiu (sem rede ou erro do servidor), nunca depois da "volta logo"
-  já gravada. Quando o 20 diz que o número já foi com outro texto ou que a mensagem já não é a última
-  (`id_local_repetido`), ela vai sozinha como mensagem nova, com número novo, uma vez só. Quando a conversa já seguiu
-  depois dela (`reenvio_antigo`, DEC-210), nada sai sozinho e não aparece erro: a pessoa escolhe "Mandar de novo", e
-  ela vai como mensagem nova, com número novo. Uma mensagem por vez: com uma esperando a Dani ou o "Tentar de novo", o
-  "Enviar" leva ao "Tentar de novo". Ao reabrir a tela, a que não saiu fica sempre, com o "Tentar de novo"; se o histórico
-  parece já tê-la, só o balão dela não se desenha de novo (o mesmo `id_local` não grava em dobro). A mensagem
-  que não saiu fica só naquela aba do aparelho até o "Tentar de novo". A porta fechada diz o motivo: o limite do dia e
-  a conversa desligada pelo responsável (a mensagem ainda passa pela segurança, DEC-140); a Dani fora do ar ou ainda
-  não publicada; de 14 a 17, a Dani fechada até a segurança infantil (DEC-198); e, sem a autorização da IA fora do
-  Brasil ou com a da versão 1, "Autorizar", que leva a V10 e volta para a conversa (DEC-186).
-- **Fica de fora até o servidor ter:** "Apagar a conversa" (em V7, num PR próprio), o registro de comida pela conversa
-  e o resumo do dia, a pergunta do dia (Q-227, DEC-198), o treino de hoje (entregas 2 e 3) e as mensagens mais antigas
-  que as últimas 50. Na energia baixa, falta o "Entendi" da 9.6 (do `ia.md`); até lá, o alerta tem só o
-  "Já falei com um profissional". Os textos que faltavam no `voz.md` entraram provisórios (Q-278).
-
 ## DEC-207 — O "Trocar e-mail" do responsável pelo padrão de mercado (a confirmar pelo Jean)
 
 09/12/2026. Saiu no PR das respostas do Jean de 09/12 (a segunda rodada), no `toada-sistema`. Responde a Q-272.
@@ -137,6 +257,10 @@ entra no banco nem nas telas reais.
 - **No fluxo:** `arvore.md` (V12 e a área do responsável), `funcionalidades.md` (11.05 e a 11.08, nova) e o `voz.md` (V12)
   marcam "a confirmar pelo Jean". Os textos e o SQL entram num PR próprio, depois da confirmação. Marca em parte a
   DEC-138 e a DEC-200 (o "Trocar e-mail" que esperava).
+
+**Substituída pela DEC-208:** o Jean escolheu outra forma. O adolescente troca o e-mail do responsável em V12 a
+qualquer hora, antes ou depois do vínculo confirmado (decisão do Jean), e o responsável não tem "Trocar e-mail" na área
+dele (o desenho).
 
 ## DEC-206 — O responsável de 14 a 17 vê os exames
 
@@ -284,6 +408,9 @@ adolescente.
 
 Substituída em parte pela DEC-207: o "Trocar e-mail", que esperava a Q-272, fica com o adolescente só enquanto o
 convite espera, e, depois da confirmação, só com o próprio responsável (a confirmar pelo Jean).
+
+Substituída em parte pela DEC-208: o "Trocar e-mail" fica com o adolescente, em V12, a qualquer hora, antes ou depois
+do vínculo confirmado (a DEC-207 saiu).
 
 ## DEC-199 — O encarregado de dados do Toada é o próprio Jean
 
@@ -1847,6 +1974,9 @@ Substituída em parte pela DEC-207: o "Trocar e-mail" fica em V12 só enquanto o
 confirmação, é do próprio responsável, na área dele (o código no e-mail novo e o aviso no antigo), a confirmar pelo
 Jean.
 
+Substituída em parte pela DEC-208: o "Trocar e-mail" fica em V12 a qualquer hora, antes ou depois do vínculo
+confirmado, com o convite e o código ao e-mail novo (a DEC-207 saiu).
+
 ## DEC-137 — O responsável de 14 a 17 no servidor: o convite, a entrada e a confirmação
 
 05/12/2026. O PR 10 da entrega 1 (DEC-123): o `010_responsavel` e a primeira metade do workflow 15, sobre as tabelas
@@ -1897,7 +2027,9 @@ para um par só, e foi dividido em dois pares (o plano diz quais).
   e a data de nascimento; esta decisão acrescenta o primeiro nome, no vínculo).
 - **Confirmar:** a autorização dos dados de saúde é obrigatória e a das fotos, opcional (DEC-091), cada uma com a versão
   do texto e "por responsável". A confirmação anota a aferição da idade como autodeclaração pendente, até a Q-064.
-  O responsável já confirmado não é trocado por outro convite; o e-mail convidado pode mudar enquanto ninguém confirmou.
+  O responsável já confirmado não é trocado por outro convite (substituída em parte pela DEC-208: o adolescente troca
+  o e-mail a qualquer hora, e a troca vale quando a pessoa do e-mail novo confirma); o e-mail convidado pode mudar
+  enquanto ninguém confirmou.
 - **O risco da autodeclaração, às claras:** a confirmação só pede o código no e-mail do convite. Um adolescente pode
   convidar outro e-mail dele mesmo, ou de um amigo, e confirmar sozinho, abrindo a Dani e as fotos. É a Q-064 (tarefa
   jurídica do Jean): o ECA Digital e a LGPD (art. 14, § 5º) pedem um esforço razoável de verificação, e ela fecha antes
@@ -3280,6 +3412,9 @@ Propostas aceitas pelo Jean em 19/11/2026.
 
 Substituída em parte pela DEC-200: de 14 a 17, o responsável não vê os grupos, nem se o adolescente quiser (a parte
 "salvo se o adolescente quiser" da Q-149).
+
+Substituída em parte pela DEC-209: de 14 a 17, o laudo vai à IA só para ser lido, como o de adulto; a Dani não
+conversa sobre o exame.
 
 ## DEC-063 — As informações novas
 

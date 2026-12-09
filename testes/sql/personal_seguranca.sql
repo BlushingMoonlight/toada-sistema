@@ -8,6 +8,11 @@
 
 ALTER TABLE toada.pessoas DISABLE TRIGGER pessoa_aceita;
 
+-- O sql/038 publicou as mensagens 7.2 a 7.15 e as listas (DEC-215; o testes/sql/publicar_seguranca.sql confere). Este
+-- teste confere a regra do rascunho e da publicada: volta ao rascunho o que o sql/038 publicou (a 7.1 fica publicada).
+UPDATE toada.textos_fixos SET estado = 'rascunho', publicado_em = NULL
+ WHERE (chave LIKE 'seguranca.%' OR tipo = 'palavras_risco') AND chave <> 'seguranca.7_1' AND estado = 'publicada';
+
 DO $$
 DECLARE
   hoje  date := (now() AT TIME ZONE 'America/Sao_Paulo')::date;
@@ -40,7 +45,7 @@ BEGIN
          (duda, 'perder_gordura', ARRAY['caminhada'], NULL, 3);
   INSERT INTO toada.consentimentos (pessoa_id, tipo, dado, versao_texto) VALUES (ana, 'saude', true, 't1'), (lucas, 'saude', true, 't1'), (duda, 'saude', true, 't1');
 
-  -- Os textos e as listas no banco: a 7.1 publicada (DEC-071), o resto em rascunho (Q-016, Q-224).
+  -- Os textos e as listas no banco: a 7.1 publicada (DEC-071), o resto de volta ao rascunho (acima).
   t := toada.texto_fixo('seguranca.7_1', 'adulto');
   n := n + 1; ASSERT t ->> 'texto' LIKE 'Pare o treino e sente-se.%SAMU, 192.%' AND NOT (t ->> 'rascunho')::boolean, '7.1 publicada; veio ' || t::text;
   n := n + 1; ASSERT (toada.texto_fixo('seguranca.7_4', 'adulto') ->> 'rascunho')::boolean, '7.4 em rascunho, com rascunho: true';
