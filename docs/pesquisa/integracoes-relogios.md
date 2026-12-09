@@ -231,7 +231,7 @@ Fonte: [Polar API Limited License Agreement](https://www.polar.com/en/legal/pola
   2.2).
 - **Os dados (seção 3):**
   - só com a **autorização explícita** da pessoa;
-  - nenhum dado vai para "fontes externas" sem permissão explícita. Isso alcança a OpenAI, que lê o treino para a Dani;
+  - nenhum dado vai para "fontes externas" sem permissão explícita. Isso alcança a OpenAI, que lê o treino para a Dani (depois: a DEC-186 trocou pela Anthropic);
   - o app diz com clareza quais dados busca e se guarda;
   - tem política de privacidade;
   - **cita a Polar como fonte** sempre que mostra um dado, ou um dado derivado dele, como mandam as diretrizes de marca
@@ -334,7 +334,7 @@ O acordo da parceria não é público. O que perguntar à Zepp está na seção 
   2. Se o FIT traz a dinâmica de corrida (tempo de contato, oscilação vertical, passada).
   3. Quanto histórico vem na conexão.
   4. Os limites de uso.
-  5. Se é permitido mandar os dados a um serviço de IA (a OpenAI) para responder à própria pessoa.
+  5. Se é permitido mandar os dados a um serviço de IA (a OpenAI; depois, a DEC-186 trocou pela Anthropic) para responder à própria pessoa.
   6. O que fazer com os dados quando a pessoa desconecta.
   7. As exigências de marca.
   8. Prazo e custo.
@@ -670,7 +670,7 @@ Todas consultadas em 20/11/2026.
   como na DEC-075? E quando pedir: proponho junto com o servidor da Fase 3, com o site e a política de privacidade
   prontos.
 - **Q-170** Tarefa jurídica do Jean: o acordo da Polar exige permissão explícita para mandar dados a "fontes externas".
-  A OpenAI, que lê o treino para a Dani, é uma delas. Basta pôr no consentimento de conexão do relógio que a Dani usa
+  A OpenAI, que lê o treino para a Dani, é uma delas (depois: a DEC-186 trocou pela Anthropic). Basta pôr no consentimento de conexão do relógio que a Dani usa
   a OpenAI? O acordo também segue a lei da Finlândia e deixa a Polar cortar o acesso a qualquer momento.
 - **Q-171** De 14 a 17: o responsável precisa autorizar a conexão do relógio, ou basta o consentimento do adolescente?
   Proponho que o responsável autorize, porque são dados de saúde (DEC-012).

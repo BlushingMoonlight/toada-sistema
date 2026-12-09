@@ -1,16 +1,21 @@
 # Política de Privacidade: os trechos do pedido de acesso e do tempo de uso
 
-Aprovado pelo Jean em 06/12/2026 (tarefa jurídica, DEC-036; DEC-152 e DEC-159). A Política inteira do Toada
+A versão 2026-12-v3 foi aprovada pelo Jean em 06/12/2026 (tarefa jurídica, DEC-036; DEC-152 e DEC-159). A versão
+2026-12-v4 vem da decisão do Jean de 09/12/2026 (DEC-186: a IA é só o Claude), e o texto dela passa pela leitura
+jurídica dele na Q-249. A Política inteira do Toada
 ainda não existe: este arquivo guarda os dois trechos que precisam estar nela **antes de o site ir ao ar** (o pedido
 de acesso, DEC-150 e DEC-153) e **antes do primeiro usuário de 14 a 17 anos** (o tempo de uso por aparelho, DEC-145).
 Quando a Política inteira for escrita, estes trechos entram nela como estão, com a versão e a data abaixo, e a
 página `privacidade/` do site mostra o texto aprovado.
 
-**Versão:** 2026-12-v3. **Data:** 06/12/2026. **Muda:** a seção "A Dani, uma IA da OpenAI" diz por quanto tempo a
-OpenAI guarda os dados e se ela os usa para treino, pela documentação dela, sem prometer retenção zero, e que a
-autorização própria é a única base da transferência (DEC-172). A 2026-12-v2 trouxe essa seção, pelas respostas do
-Jean às Q-156 e Q-219 (DEC-167, DEC-168). A 2026-12-v1, aprovada pelo Jean em 06/12/2026 com a base legal do tempo de
-uso e o contato de privacidade ajustados (DEC-159), trouxe o pedido de acesso e o tempo de uso.
+**Versão:** 2026-12-v4. **Data:** 09/12/2026. **Muda:** a IA do Toada passa a ser só o Claude, da Anthropic (DEC-186):
+a seção "A Dani, uma IA da Anthropic" diz quem recebe os dados, o que vai, por quanto tempo a Anthropic guarda (até 30
+dias, e mais só o conteúdo que ela sinalizar ou o que a lei pedir), que ela não usa os dados para treino, sem
+prometer retenção zero, e que a autorização própria continua a única base da transferência. A 2026-12-v3 dizia o
+mesmo do provedor anterior (DEC-172); a 2026-12-v2 trouxe essa seção, pelas respostas do Jean às Q-156 e Q-219
+(DEC-167, DEC-168). A 2026-12-v1, aprovada pelo Jean em 06/12/2026 com a base legal do tempo de uso e o contato de
+privacidade ajustados (DEC-159), trouxe o pedido de acesso e o tempo de uso. A leitura da regra de menores da
+Anthropic e da transferência é a Q-249 (tarefa jurídica do Jean).
 
 O texto abaixo é o que a pessoa lê, em primeira pessoa do Toada.
 
@@ -66,29 +71,35 @@ confirmado com o responsável, o Toada deixa de contar; o que já foi contado sa
 7º, V), sempre no melhor interesse de quem tem de 14 a 17 anos (art. 14), como orienta o Enunciado CD/ANPD nº 1/2023, e o
 ECA Digital.
 
-## A Dani, uma IA da OpenAI
+## A Dani, uma IA da Anthropic
 
-A Dani, que conversa com você no Toada, é **uma inteligência artificial da OpenAI**, uma empresa dos Estados Unidos.
-Quando a conversa com a Dani abrir no app, as mensagens que você manda a ela e os dados de saúde que ela usa para
-responder vão à OpenAI, **fora do Brasil**.
+A Dani, que conversa com você no Toada, é **uma inteligência artificial, o Claude, da Anthropic** (Anthropic, PBC),
+uma empresa dos Estados Unidos. Quando a conversa com a Dani abrir no app, as mensagens que você manda a ela, os dados
+de saúde que ela usa para responder e, quando você escolher, a foto da refeição para estimar o que tem no prato, do
+exame de sangue só as linhas de resultado (sem o cabeçalho com nome, CPF e nascimento) e da bioimpedância só a tabela
+vão à Anthropic, **fora do Brasil**. A Anthropic recebe esses dados só para a Dani responder: ela é operadora, e o Toada
+decide o que vai.
 
 **Só com a sua autorização própria para isso,** pedida numa tela separada das outras (LGPD, art. 33, VIII). Ela é a
-base dessa transferência: sem ela, nada vai à OpenAI, e o Toada funciona sem a Dani (as metas, o treino e os
+base dessa transferência: sem ela, nada vai à Anthropic, e o Toada funciona sem a Dani (as metas, o treino e os
 registros continuam). Quando a conversa abrir, você autoriza ou retira depois em Você, na parte de privacidade.
 
-**O que a OpenAI faz com esses dados:** guarda o que recebe por até 30 dias, para prestar o serviço e identificar uso
-abusivo, ou por mais tempo quando a lei exigir; e, por padrão, não usa o que recebe para treinar os modelos dela. É o
-que a OpenAI diz na documentação dela, consultada em 06/12/2026
-([seus dados na API](https://developers.openai.com/api/docs/guides/your-data) e
-[privacidade para empresas](https://openai.com/enterprise-privacy/)). O Toada não tem com a OpenAI um acordo de prazo
-menor. Se você retirar a autorização, nada mais vai; o que já foi segue esse prazo da OpenAI.
+**O que a Anthropic faz com esses dados:** apaga o que recebe pela API em até 30 dias. Guarda por mais tempo só
+quando a lei exigir ou quando o conteúdo for sinalizado por desrespeitar a política de uso dela (até 2 anos, e as
+notas dessa classificação até 7 anos). E não usa o que recebe pela API para treinar os modelos dela. É o que a
+Anthropic diz na Central de Privacidade dela, consultada em 09/12/2026. O Toada não tem com a Anthropic um acordo de
+prazo menor, e não usa nenhum recurso dela que guarde os dados até alguém apagar (como arquivos ou conversas
+guardadas lá). Se você retirar a autorização, nada mais vai; o que já foi segue esse prazo da Anthropic.
+
+**Quando a Dani não responde:** se a Anthropic ficar fora do ar ou o crédito do Toada com ela acabar, você vê um aviso de que a Dani volta logo, e o resto
+do Toada continua funcionando. Nada vai a outra empresa no lugar.
 
 **O que nunca vai:** a foto do corpo, o nome, o e-mail e a data de nascimento.
 
 **De 14 a 17 anos:** o responsável também autoriza, ao confirmar o vínculo. A confirmação diz que a Dani é uma IA da
-OpenAI, fora do Brasil.
+Anthropic, fora do Brasil. A Dani sempre diz que é uma IA, e não uma pessoa.
 
-**Hoje:** a conversa com a Dani ainda não está aberta, e nada de quem usa o Toada vai à OpenAI.
+**Hoje:** a conversa com a Dani ainda não está aberta, e nada de quem usa o Toada vai à Anthropic.
 
 ---
 
@@ -100,3 +111,8 @@ OpenAI, fora do Brasil.
 3. A versão e a data entram assim na Política inteira.
 4. O prazo de 15 dias para atender o pedido de apagar (hoje feito à mão, no banco; uma ação no administrador entra se
    os pedidos aparecerem).
+
+## Questões abertas para o Jean
+
+- **Q-249** A IA da Anthropic de 14 a 17 e a transferência aos Estados Unidos. **Sugestão:** a leitura vale com as
+  salvaguardas que o Toada já tem; o Jean confirma antes do PR 20 ([questoes-abertas.md](../questoes-abertas.md)).

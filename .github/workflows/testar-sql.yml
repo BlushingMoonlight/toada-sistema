@@ -1,8 +1,8 @@
 name: Testar o SQL
 
 # Em todo PR que mexe em sql/ ou nos testes: aplica todos os sql/ num Postgres vazio, como o toada_n8n, e roda os
-# testes de testes/sql/ (scripts/testar_sql.mjs). O primeiro é a trava da IA fora do Brasil (DEC-172): nada vai à
-# OpenAI sem o consentimento do art. 33, VIII. Depois, a conta das metas do servidor contra o motor do app nos cenários
+# testes de testes/sql/ (scripts/testar_sql.mjs). Entre eles, a trava da IA fora do Brasil (DEC-172): nada vai à
+# Anthropic (DEC-186) sem o consentimento do art. 33, VIII. Depois, a conta das metas do servidor contra o motor do app nos cenários
 # (scripts/testar_metas.mjs, DEC-174). Nunca toca o banco de produção.
 on:
   pull_request:

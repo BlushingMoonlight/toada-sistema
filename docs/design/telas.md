@@ -688,7 +688,7 @@ conta. Cada linha mostra o estado ("Teste: dia 5 de 7", "12 lembranças"). É um
 - **Cancelar sem insistir:** a tela diz o que acontece (vale até o fim do período pago, 90 dias de dados, devolução nos
   7 dias), tem uma pergunta opcional e nenhuma oferta para ficar (assinatura.md).
 - **Pagamento:** o CPF e o cartão vão direto ao Asaas; o Toada não guarda nenhum dos dois.
-- **O consentimento do relógio:** o texto de [voz.md](voz.md), 6.10, sem a frase sobre treinar os modelos da OpenAI,
+- **O consentimento do relógio:** o texto de [voz.md](voz.md), 6.10, sem a frase sobre treinar os modelos da Anthropic,
   que espera a conferência da Q-170.
 - **Palavras:** a confirmação de um objetivo novo se chama "Confirmar a mudança"; "antes e depois" é bloqueado pelo
   verificador (fala de foto do corpo), e as linhas dizem "Antes:" e "Depois:".
@@ -735,7 +735,7 @@ do Toada e não foram desenhados. "Retirar" uma permissão mostra o caso das fot
 ### V9. Apps conectados (DEC-075, DEC-083 a DEC-086)
 
 - **Polar e Zepp** (`voce/apps.html`; ação principal "Conectar a Polar"): [390 claro](capturas/voce/apps-390-claro.png) · [escuro](capturas/voce/apps-390-escuro.png) · [820 claro](capturas/voce/apps-820-claro.png) · [escuro](capturas/voce/apps-820-escuro.png)
-- **O consentimento: todos os dados, para quê, a fonte e a OpenAI; "Autorizo e conectar a Polar"** (`voce/apps-conectar.html`; ação principal "Autorizo e conectar a Polar"): [390 claro](capturas/voce/apps-conectar-390-claro.png) · [escuro](capturas/voce/apps-conectar-390-escuro.png) · [820 claro](capturas/voce/apps-conectar-820-claro.png) · [escuro](capturas/voce/apps-conectar-820-escuro.png)
+- **O consentimento: todos os dados, para quê, a fonte e a Anthropic (DEC-186); "Autorizo e conectar a Polar"** (`voce/apps-conectar.html`; ação principal "Autorizo e conectar a Polar"): [390 claro](capturas/voce/apps-conectar-390-claro.png) · [escuro](capturas/voce/apps-conectar-390-escuro.png) · [820 claro](capturas/voce/apps-conectar-820-claro.png) · [escuro](capturas/voce/apps-conectar-820-escuro.png)
 - **Polar conectada** (`voce/apps-conectada.html`; ação principal "Conectar a Zepp"): [390 claro](capturas/voce/apps-conectada-390-claro.png) · [escuro](capturas/voce/apps-conectada-390-escuro.png) · [820 claro](capturas/voce/apps-conectada-820-claro.png) · [escuro](capturas/voce/apps-conectada-820-escuro.png)
 - **A Polar conectada: o que chega; "Desconectar" no fim** (`voce/apps-polar.html`; sem ação principal): [390 claro](capturas/voce/apps-polar-390-claro.png) · [escuro](capturas/voce/apps-polar-390-escuro.png) · [820 claro](capturas/voce/apps-polar-820-claro.png) · [escuro](capturas/voce/apps-polar-820-escuro.png)
 - **Desconectar: manter ou apagar os dados** (`voce/apps-desconectar.html`; sem ação principal): [390 claro](capturas/voce/apps-desconectar-390-claro.png) · [escuro](capturas/voce/apps-desconectar-390-escuro.png) · [820 claro](capturas/voce/apps-desconectar-820-claro.png) · [escuro](capturas/voce/apps-desconectar-820-escuro.png)

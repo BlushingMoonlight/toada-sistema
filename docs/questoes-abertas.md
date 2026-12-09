@@ -10,7 +10,7 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-249**. (A Q-129, a Q-228 e a Q-229 ficaram sem uso.)
+Próximo número livre: **Q-252**. (A Q-129, a Q-228 e a Q-229 ficaram sem uso.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
@@ -43,8 +43,9 @@ DEC-102, e o artigo (Q-185), a DEC-105. Depois vêm as tarefas do Jean, separada
   inferido (DEC-062) entram quando houver os registros que elas usam (entrada.md, "Aos poucos").
 - **Q-230** A foto do prato e a da tabela nutricional (o workflow 31) ficaram fora do PR 21a: a `foto_ligada()` é
   sempre falsa e C2 abre em "Buscar alimento", não na câmera (DEC-182). Vale assim até o 31? **Sugestão:** sim; o 31
-  entra num PR próprio, depois do teste das 50 fotos ([tecnico.md](pesquisa/tecnico.md)), e a câmera volta a ser a
-  ação principal de C2 quando ele sair (arquitetura.md).
+  entra num PR próprio, pela visão do Claude Sonnet 5.5 (DEC-186), depois do teste das 50 fotos de comida brasileira
+  com ele ([tecnico.md](pesquisa/tecnico.md)), e a câmera volta a ser a ação principal de C2 quando ele sair
+  (arquitetura.md).
 - **Q-231** O que a base não marca, por falta de regra escrita: os alergênicos ficam vazios; a origem animal só onde é
   clara (carnes, peixes, ovos, leite, mel e manteiga), e o resto fica "não sabe"; o suco e os temperos (salsa,
   cebolinha) não contam como fruta ou verdura nos grupos da semana; e a lupa de sódio vale também para as preparações
@@ -106,6 +107,18 @@ DEC-102, e o artigo (Q-185), a DEC-105. Depois vêm as tarefas do Jean, separada
 - **Q-248** C10 esconde as contagens só com o alerta de transtorno alimentar aberto. O protocolo também fala em "sinal
   de controle excessivo", e a triagem com histórico de transtorno alimentar já tira as calorias da tela. **Sugestão:**
   esconder as contagens também com o histórico da triagem, num SQL novo depois da resposta (arvore.md).
+- **Q-250** O system prompt de segurança infantil que a Anthropic fornece a quem atende menores (DEC-186): onde ele
+  está e se a conta do Toada precisa pedir. **Sugestão:** o Jean confere no artigo "Guidelines for organizations
+  serving minors" e, se for preciso, pede pelo suporte da Anthropic; o texto entra na parte 1 das instruções de 14 a
+  17 (ia.md, seção 1) num PR. Até lá, a Dani fica fechada de 14 a 17 por uma trava: a `toada.pode_ir_a_ia` devolve
+  `aguardando_seguranca_infantil` enquanto a chave `ia_14_a_17` (`sql/030`) estiver desligada. **O que liga a
+  chave:** um SQL novo, no mesmo PR que puser esse system prompt nas instruções de 14 a 17; ela não liga pela tela
+  Chaves (ia.md).
+- **Q-251** Os consentimentos da IA fora do Brasil e de saúde dados com o texto da versão 1 (o do provedor de
+  antes) nas contas de teste (DEC-186). A porta (`toada.pode_ir_a_ia`) não lê a versão. **Condição do PR 20** (o
+  workflow da conversa): a Dani não abre para quem deu o consentimento da IA fora do Brasil na versão 1, que citava a
+  OpenAI. **Sugestão:** o PR 20 faz a porta pedir a versão 2 (um SQL novo, com o motivo de dar de novo), e o Jean
+  retira e autoriza de novo, em Você › Privacidade e dados, nas contas de teste dele (ou as exclui) (entrada.md).
 
 ## Tarefas fora do esqueleto (DEC-031)
 
@@ -145,8 +158,15 @@ A lista do que o Jean faz à mão é a [saas-standards#2](https://github.com/Blu
 - **Q-018** A vigência da Res. CFN 856/2026 e o PL 2338/2023.
 - **Q-011** O pedido da marca no INPI (pessoa física ou CNPJ; com ou sem agente), e a busca de "Dani" (o nome da IA,
   DEC-041) nas classes 9, 41 e 44.
-- **Q-170** Confirmar se o consentimento de conexão do relógio (DEC-086), que cita a OpenAI como destino, cumpre o
-  acordo da API da Polar (seção 3.1.1: nada a "fontes externas" sem permissão explícita; lei da Finlândia; a Polar pode
+- **Q-249** A IA da Anthropic de 14 a 17 e a transferência aos Estados Unidos (DEC-186). O artigo "Guidelines for
+  organizations serving minors" da Anthropic (lido em 09/12/2026) deixa usar a API num produto com menores de 18 se a
+  organização tiver salvaguardas: dizer que é uma IA, o system prompt de segurança infantil dela, medidas técnicas, e a
+  Anthropic pode auditar. A transferência vai à Anthropic, PBC, nos Estados Unidos, pelo consentimento do art. 33,
+  VIII. **Sugestão:** a leitura vale: a Dani diz que é uma IA, as travas de 14 a 17 e as duas autorizações já existem
+  (DEC-173), e a Dani fica fechada de 14 a 17 até o system prompt entrar (a chave `ia_14_a_17`, Q-250); a Política 2026-12-v4 e os textos v2 do passo 3b e da
+  confirmação bastam para o art. 33, VIII. O Jean confirma antes do PR 20 (politica.md, ia.md).
+- **Q-170** Confirmar se o consentimento de conexão do relógio (DEC-086), que cita a Anthropic como destino
+  (DEC-186), cumpre o acordo da API da Polar (seção 3.1.1: nada a "fontes externas" sem permissão explícita; lei da Finlândia; a Polar pode
   cortar o acesso a qualquer momento).
 - **Q-173** A licença do n8n: guardar os tokens OAuth das pessoas pode exigir a licença Embed. Perguntar a
   `license@n8n.io` antes da entrega 3.
@@ -155,7 +175,7 @@ A lista do que o Jean faz à mão é a [saas-standards#2](https://github.com/Blu
 
 **De pesquisa** (trabalho das sessões do Claude, não do Jean)
 - **Q-032** Segunda rodada para conferir os números marcados [não confirmado], incluindo o NASEM 2023. Uma rodada foi
-  feita em 20/11/2026 (DEC-057); o NASEM 2023 e os coeficientes da Marinha seguem sem abrir. O preço da OpenAI
+  feita em 20/11/2026 (DEC-057); o NASEM 2023 e os coeficientes da Marinha seguem sem abrir. O preço da IA
   não entra: o custo real é medido na prática pela área do administrador (DEC-037).
 
 ## Respondidas
@@ -264,11 +284,11 @@ A lista do que o Jean faz à mão é a [saas-standards#2](https://github.com/Blu
 | Q-214 Quem assina os guias | DEC-155 |
 | Q-215 O responsável e a pausa | DEC-160 |
 | Q-216 A primeira semana de treino | DEC-161 |
-| Q-156 A transferência internacional para a OpenAI | DEC-167 |
-| Q-222 A regra da OpenAI para menores | DEC-173 |
+| Q-156 A transferência internacional para o provedor de IA | DEC-167 (em parte: DEC-186) |
+| Q-222 A regra do provedor de IA para menores | DEC-173 (em parte: DEC-186) |
 | Q-223 Como o alerta de segurança sai | DEC-176 |
-| Q-217 Os modelos da OpenAI | DEC-165 |
-| Q-218 A retenção zero na OpenAI | DEC-166 (substituída pela DEC-172) |
-| Q-219 O responsável e a IA da OpenAI | DEC-168 |
-| Q-220 O "Healthcare Addendum" | DEC-169 |
+| Q-217 Os modelos da IA | DEC-165 (substituída pela DEC-186) |
+| Q-218 A retenção zero no provedor de IA | DEC-166 (substituída pela DEC-172) |
+| Q-219 O responsável e a IA de fora do Brasil | DEC-168 (em parte: DEC-186) |
+| Q-220 O "Healthcare Addendum" | DEC-169 (substituída pela DEC-186) |
 | Q-221 O limite diário de mensagens e fotos | DEC-170 |

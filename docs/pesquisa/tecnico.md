@@ -13,7 +13,7 @@ Consultado em 19/11/2026.
 - Notificação: Web Push no iPhone/iPad só funciona com o app na Tela de Início (iOS 16.4+). Como reserva: e-mail e Telegram (grátis). WhatsApp oficial custa por mensagem fora da janela.
 - Código de barras: o Safari não tem `BarcodeDetector` ativado. Recomendo o polyfill **`barcode-detector`** (ZXing em WebAssembly, MIT, atualizado em 15/11/2026).
 - Foto do prato: erro típico de **30–50%** nas calorias, só com a foto. Melhora muito quando o peso ou a porção é confirmado.
-- IA pela OpenAI (DEC-016; os modelos de agora estão na DEC-165, que substitui os desta linha): texto com o **`gpt-5.6-luna`** (o que a RXSync usa) e foto com o modelo que vencer o teste de 50 fotos (`gpt-5.4-mini` contra o `gpt-5.6-luna`). Custo por foto: de **US$ 0,001 a US$ 0,005**. Por usuário/mês: de **US$ 0,35 a US$ 1,74**, conforme o preço do Luna, que diverge entre as fontes. Isso dá de 10% a 48% da mensalidade de R$ 19,90, mais a tarifa do Asaas por cobrança (seção 8).
+- **Depois: a DEC-186 trocou pela Anthropic (09/12/2026).** IA pela OpenAI (DEC-016; os modelos de agora estão na DEC-165, que substitui os desta linha): texto com o **`gpt-5.6-luna`** (o que a RXSync usa) e foto com o modelo que vencer o teste de 50 fotos (`gpt-5.4-mini` contra o `gpt-5.6-luna`). Custo por foto: de **US$ 0,001 a US$ 0,005**. Por usuário/mês: de **US$ 0,35 a US$ 1,74**, conforme o preço do Luna, que diverge entre as fontes. Isso dá de 10% a 48% da mensalidade de R$ 19,90, mais a tarifa do Asaas por cobrança (seção 8). A IA do Toada passou a ser só o Claude.
 - Relógios: só a Polar e a Zepp (DEC-075); a Strava, o Atalho do iPhone e o Apple Saúde saíram (DEC-076, DEC-077). Ver [integracoes-relogios.md](integracoes-relogios.md).
 
 > **Limite desta pesquisa.** Nesta sessão, o acesso direto a vários sites oficiais ficou bloqueado pela rede (webkit.org, docs.github.com, docs.n8n.io, strava.com, ai.google.dev, developers.openai.com, openfoodfacts.org). Usei buscas na web, que leem trechos dessas páginas. A cota de buscas acabou antes do fim. Onde não confirmei, escrevi **"não confirmado"**. Onde uso conhecimento anterior sem conferir hoje, escrevi **"conhecimento prévio, não reconferido"**.
@@ -251,6 +251,8 @@ Fonte: [registro npm](https://www.npmjs.com/) (metadados de cada pacote).
 
 ### Custo por foto: OpenAI (DEC-016, refeito em 19/11/2026)
 
+Depois: a DEC-186 trocou pela Anthropic; a foto vai à visão do Claude Sonnet 5.5, e os preços estão na DEC-186.
+
 Os preços e os modelos foram conferidos de novo em 06/12/2026, com o `gpt-6-luna` e os modelos que vão desligar, em
 [ia-servidor.md](ia-servidor.md), seção 1. Os modelos escolhidos estão na DEC-165.
 
@@ -289,6 +291,8 @@ Suposições: foto reduzida no celular para 1000 × 1000 px; instruções do sis
 Valores em dólar (as contas estão por milhão de tokens). Converta pela cotação do dia.
 
 ### O teste das 50 fotos (DEC-016)
+
+Depois: a DEC-186 trocou pela Anthropic; o teste das 50 fotos roda com o Claude Sonnet 5.5.
 
 Antes de escolher o modelo das fotos, um teste com **50 fotos de comida brasileira** entre dois modelos da OpenAI:
 
@@ -343,6 +347,8 @@ Com cache: 80% da entrada da conversa e 3.000 tokens das proativas lidos do cach
 
 ### A conta com a OpenAI (DEC-016, refeita em 19/11/2026)
 
+Depois: a DEC-186 trocou pela Anthropic; o custo real sai da tela Custo de IA (`sql/030`).
+
 O mesmo cenário de 30 dias acima. Texto (conversa, resumo, avisos) com o `gpt-5.6-luna`; fotos com o `gpt-5.6-luna`
 ou com o `gpt-5.4-mini`. O cache da OpenAI é automático para a parte repetida do começo do pedido; a conta usa 80% da
 entrada da conversa e 3.000 tokens das proativas lidos do cache, com o preço de entrada em cache da tabela da seção 6.
@@ -381,6 +387,8 @@ Os preços da Anthropic que estavam aqui (Claude Haiku 5.5 e Sonnet 5.5) saíram
 
 ### Efeito do cache (OpenAI)
 
+Depois: a DEC-186 trocou pela Anthropic; o cache é pedido com o `cache_control` ([ia-servidor.md](ia-servidor.md), seção 7).
+
 - Na OpenAI, o cache é **automático**: a parte repetida do começo do pedido (as regras, o perfil) sai mais barata na
   segunda vez, sem precisar marcar nada. A conta acima já usa o preço de entrada em cache da tabela da seção 6 (10% do
   preço de entrada, nas fontes secundárias; **não confirmado** na página oficial, que não abriu nesta sessão).
@@ -409,7 +417,7 @@ Os preços da Anthropic que estavam aqui (Claude Haiku 5.5 e Sonnet 5.5) saíram
    (`https://blushingmoonlight.github.io`). Essa origem é a mesma de outros sites da conta sem domínio próprio, e o CORS
    não separa o `/toada/`: quem protege é o token (DEC-103).
 4. Código de barras: `barcode-detector` + Open Food Facts + campo para digitar o número.
-5. Foto do prato: o modelo da OpenAI que vencer o teste das 50 fotos (seção 6), em dois passos (a IA sugere, o usuário confirma), com porções em medida caseira e a TACO para os gramas. Não guardar a foto (DEC-029).
+5. Foto do prato: o modelo da OpenAI que vencer o teste das 50 fotos (seção 6; depois, a DEC-186 trocou pela Anthropic: o Claude Sonnet 5.5), em dois passos (a IA sugere, o usuário confirma), com porções em medida caseira e a TACO para os gramas. Não guardar a foto (DEC-029).
 6. Notificação: Web Push no app instalado (VAPID e cifragem, como na RXSync), com e-mail de reserva.
 7. Medir: latência do n8n, taxa de confirmação das fotos e custo real por usuário (a resposta da API traz os tokens usados).
 8. Ligação do n8n com o GitHub (DEC-005) antes do primeiro workflow.
@@ -426,6 +434,9 @@ Os preços da Anthropic que estavam aqui (Claude Haiku 5.5 e Sonnet 5.5) saíram
 ---
 
 ## 10. A OpenAI e a LGPD (DEC-016)
+
+Depois: a DEC-186 trocou pela Anthropic; a transferência continua pelo consentimento do art. 33, VIII, e a retenção
+da Anthropic está na DEC-186 e na [Política](../juridico/politica.md).
 
 ### Fatos
 

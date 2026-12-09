@@ -1,9 +1,11 @@
 # Índice das decisões que valem
 
-Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 167
-decisões valem; 18 substituídas por inteiro ficam de fora. Para ler uma, busque `## DEC-NNN` no decisoes.md e leia só
+Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 166
+decisões valem; 21 substituídas por inteiro ficam de fora. Para ler uma, busque `## DEC-NNN` no decisoes.md e leia só
 o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 
+- **DEC-187** Os passos da proposta, os textos fixos da Dani, a calibração pelo 78 e a conversa até a exclusão
+- **DEC-186** A IA do Toada é só o Claude (a API da Anthropic)
 - **DEC-185** Os grupos da semana e o sal pela lupa: o servidor (workflow 36) e a tela C10
 - **DEC-184** O código de barras pelo Open Food Facts: o servidor (workflow 32) e a tela C4
 - **DEC-183** As telas da comida e da água no app (C, C2, C3, C6, C7 e V4)
@@ -11,19 +13,17 @@ o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 - **DEC-181** O Hoje no servidor, sem IA (workflow 23)
 - **DEC-180** A conferência de segurança e a busca na base no servidor (workflows 21 e 24)
 - **DEC-179** A IA fora do Brasil gravada: o passo 3b, a V10 e a caixa própria do responsável em R1 e em R3
-- **DEC-178** A Dani nasce com o cache de verdade, a conversa em janela com resumo e a resposta com teto
+- **DEC-178** A Dani nasce com o cache de verdade, a conversa em janela com resumo e a resposta com teto (em parte: DEC-186)
 - **DEC-177** As telas do PR 18 antes da Comida, da conversa e da correção da saúde
 - **DEC-176** Como o alerta de segurança sai e o que dele a pessoa vê e apaga (Q-223)
 - **DEC-175** O PR 17b só com o que a entrega 1 usa: a cintura, as lesões, o histórico de peso e o alerta de segurança
 - **DEC-174** As metas no servidor: a conta do Começo, "Mudar meta" com limites e o PR 17 só com as metas
-- **DEC-173** A Dani abre de 14 a 17 com as duas autorizações: risco aceito pelo Jean
-- **DEC-172** A OpenAI como ela é: sem pedido de retenção zero nem de aditivo; o art. 33, VIII, como base única, com trava
+- **DEC-173** A Dani abre de 14 a 17 com as duas autorizações: risco aceito pelo Jean (em parte: DEC-186)
+- **DEC-172** A OpenAI como ela é: sem pedido de retenção zero nem de aditivo; o art. 33, VIII, como base única, com trava (em parte: DEC-186)
 - **DEC-171** O último toque da confirmação do pedido fica óbvio
 - **DEC-170** Sem limite diário de mensagens e de fotos no grupo convidado
-- **DEC-169** O "Healthcare Addendum" da OpenAI não se aplica ao Toada
-- **DEC-168** O responsável autoriza sabendo que a Dani é uma IA da OpenAI
-- **DEC-167** A transferência à OpenAI pelo consentimento do art. 33, VIII, numa tela própria (em parte: DEC-172)
-- **DEC-165** Os modelos da OpenAI: o `gpt-6-luna` na conversa, comparado pelos cenários
+- **DEC-168** O responsável autoriza sabendo que a Dani é uma IA da OpenAI (em parte: DEC-186)
+- **DEC-167** A transferência à OpenAI pelo consentimento do art. 33, VIII, numa tela própria (em parte: DEC-172, DEC-186)
 - **DEC-164** Enquanto o Hoje não existe, o Início é "Sua conta foi criada"
 - **DEC-163** Toda credencial pelo nome e pelo id, e só no serviço dela
 - **DEC-162** Todo e-mail que não sai aparece na área do administrador
@@ -76,7 +76,7 @@ o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 - **DEC-115** O design em HTML: fluxo, pesquisa, prancheta e código
 - **DEC-114** A tela não fica acesa sozinha no treino
 - **DEC-113** No Hoje, "Falar com a Dani" fica só no botão do topo
-- **DEC-111** Os e-mails do código saem do duartecavalheiro.com, pelo Resend
+- **DEC-111** Os e-mails do código saem do duartecavalheiro.com, pelo Resend (em parte: DEC-186)
 - **DEC-110** O Supabase sai: o banco do Toada fica no Postgres do Dokploy
 - **DEC-108** A prova do GitHub pelo crypto do Node, e a publicação compara com o n8n
 - **DEC-107** O primeiro arquivo passa pelo aplicador, e o SQL nunca vai por expressão
@@ -93,13 +93,13 @@ o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 - **DEC-089** "Digitar o nome" conta como toque (Q-174)
 - **DEC-088** A análise da sessão e a evolução da corrida e da bike
 - **DEC-087** A regra que junta os treinos repetidos
-- **DEC-086** O consentimento de cada relógio e a desconexão
+- **DEC-086** O consentimento de cada relógio e a desconexão (em parte: DEC-186)
 - **DEC-085** Todo dado da Polar cita a Polar
 - **DEC-084** A Polar agora; a Zepp desenhada e implementada por último
 - **DEC-083** De 14 a 17, o adolescente conecta o relógio sozinho
 - **DEC-082** Entra tudo o que o relógio dá, e a Dani cruza sem diagnosticar
 - **DEC-081** As calorias do treino: os dois números juntos
-- **DEC-080** As tarefas dos relógios para o Jean
+- **DEC-080** As tarefas dos relógios para o Jean (em parte: DEC-186)
 - **DEC-079** O encaixe dos relógios, um PR por documento
 - **DEC-078** Cada dado do relógio tem um uso, e a Dani analisa o treino como um profissional
 - **DEC-077** O Atalho do iPhone e o Apple Saúde saem, sem plano B
@@ -114,7 +114,7 @@ o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 - **DEC-068** As respostas do encaixe (Q-157 a Q-164)
 - **DEC-067** Os cenários de personas
 - **DEC-066** Medidas corporais
-- **DEC-065** A área de exames
+- **DEC-065** A área de exames (em parte: DEC-186)
 - **DEC-064** Micronutrientes, por grupos
 - **DEC-063** As informações novas
 - **DEC-062** Inferir em vez de perguntar, e os campos novos da avaliação
@@ -141,7 +141,7 @@ o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 - **DEC-041** A IA se chama Dani
 - **DEC-040** Direção visual A, "Painel calmo"
 - **DEC-039** As regras da Fase 2 e os links de Merge no fim de toda entrega
-- **DEC-037** O custo da IA é medido na prática
+- **DEC-037** O custo da IA é medido na prática (em parte: DEC-186)
 - **DEC-036** O Jean cuida da parte jurídica (em parte: DEC-100)
 - **DEC-035** Aos 17, o responsável tem a mesma área de 14 a 16: o vínculo vale de 14 a 17 (em parte: DEC-150)
 - **DEC-031** O que não é decisão de produto vira tarefa, fora do esqueleto
@@ -157,7 +157,6 @@ o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 - **DEC-019** Calorias da foto: número com "aprox.", e a faixa ao tocar
 - **DEC-018** Avisos de falha só na área do administrador
 - **DEC-017** Sem recurso social
-- **DEC-016** IA pela OpenAI, como na RXSync (em parte: DEC-165)
 - **DEC-015** O app fica no GitHub Pages
 - **DEC-012** Idade mínima: 14 anos, com regras próprias de 14 a 17
 - **DEC-011** Profissionais responsáveis: sim, mas o desenho não depende deles

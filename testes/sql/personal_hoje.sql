@@ -137,7 +137,9 @@ BEGIN
   n := n + 1; ASSERT toada.hoje(lucas) -> 'ia' ->> 'motivo' = 'sem_ia_fora_do_brasil_responsavel', 'ia: sem_ia_fora_do_brasil_responsavel';
   INSERT INTO toada.consentimentos (pessoa_id, tipo, dado, versao_texto, por, responsavel_id, registrado_em)
   VALUES (lucas, 'ia_fora_do_brasil', true, 't1', 'responsavel', mae, now() - interval '20 minutes');
-  n := n + 1; ASSERT (toada.hoje(lucas) -> 'ia' ->> 'aberta')::boolean, 'ia: 14 a 17 com as duas autorizações, aberta';
+  n := n + 1; ASSERT toada.hoje(lucas) -> 'ia' ->> 'motivo' = 'aguardando_seguranca_infantil', 'ia: 14 a 17 com as duas, fechada até a segurança infantil (sql/030, Q-250)';
+  UPDATE toada.admin_chaves SET ligada = true WHERE chave = 'ia_14_a_17';
+  n := n + 1; ASSERT (toada.hoje(lucas) -> 'ia' ->> 'aberta')::boolean, 'ia: 14 a 17 com as duas autorizações e a chave ligada, aberta';
   -- Esperando o responsável: o Hoje explica, as metas ficam no aparelho e a Dani fecha.
   UPDATE toada.pessoas SET estado = 'aguardando_responsavel' WHERE id = lucas;
   r := toada.hoje(lucas);

@@ -175,8 +175,12 @@ flowchart TD
   resumo da semana, avisos e, na entrega 4, a leitura de laudos de exame e de relatórios de bioimpedância e o retorno
   do mês, DEC-065 e DEC-066); por modelo; a média por pessoa ativa; a evolução por semana.
 - **Por pessoa (2 toques):** as que mais gastaram no mês, com o número de fotos e de mensagens (só a contagem).
-- **Preço por milhão de tokens** de cada modelo (entrada, em cache e saída): um ajuste que o Jean muda quando a OpenAI
-  muda o preço (nível 2). A conta usa os tokens que a OpenAI devolve em cada resposta, com o preço do dia (DEC-157).
+- **O cache do mês:** quantos tokens vieram do cache, quantos foram escritos nele e quantos entraram sem cache, só a
+  soma (DEC-178, DEC-186). É o jeito de ver que o cache está funcionando.
+- **Preço por milhão de tokens** de cada modelo (entrada, leitura do cache, escrita no cache e saída): um ajuste que o
+  Jean muda quando a Anthropic muda o preço (nível 2). A conta usa os tokens que a Anthropic devolve em cada resposta
+  (a entrada, a leitura e a escrita no cache e a saída vêm separadas), com o preço do dia (DEC-157, DEC-186); sem o
+  preço da leitura ou da escrita, vale o da entrada.
 - **O dólar em real:** outro ajuste do Jean (nível 2); sem ele, o custo aparece só em dólar.
 
 ### Falhas — 1 toque

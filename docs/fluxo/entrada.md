@@ -31,8 +31,8 @@ novos e só aparecem em certos casos.
 | --- | --- | --- | --- | --- |
 | 1 (1) | O que é o Toada, em uma frase, e que leva uns 2 minutos. **Pelo e-mail de aceite** (DEC-150, [acesso.md](acesso.md)), a ação principal é "Começar". **Sem o link do aceite** (quem abre o app direto), a ação principal é "Pedir para entrar" (abre o pedido no site de apresentação, DEC-151), com "Já fui aceito" (segue como "Começar") e "Já tenho conta" | "Começar" | — | 1 |
 | 2 (2) | Data de nascimento. **Menos de 14 anos:** o Toada é a partir de 14, e o app não segue (não guarda nada). **De 14 a 17:** segue no modo adolescente (DEC-012; ver abaixo) | Escreve a data, "Continuar" | `data_nascimento`, `faixa_etaria` | 2 |
-| 3 (3) | O consentimento essencial, em poucas linhas: o Toada usa dados de saúde (corpo, comida, treino) para calcular metas e para a IA conversar; quem recebe os dados (o servidor do Toada e o provedor de IA, a OpenAI, fora do Brasil; DEC-016); a pessoa vê, corrige e apaga tudo; o texto completo a um toque. Uma caixa, **desmarcada**, para essa finalidade só | Marca a caixa, "Continuar" | `consentimentos` (saúde) | 2 |
-| 3b (novo, DEC-167) | **A IA fora do Brasil**, numa tela só para isso (LGPD, art. 33, VIII): a Dani é uma IA da OpenAI, nos Estados Unidos; o que vai para lá (as mensagens à Dani e os dados de saúde que ela usa para responder; nunca a foto do corpo, o nome, o e-mail nem a data de nascimento); o que fica fechado sem a autorização (a conversa, a foto do prato, a leitura de exames e de bioimpedância); que dá para autorizar ou retirar depois, em Você › Privacidade e dados. Uma caixa, **desmarcada**. No número do passo, conta junto com o passo 3 | Marca a caixa, "Continuar"; ou "Agora não" | `consentimentos` (IA fora do Brasil) | 2 (1 com "Agora não") |
+| 3 (3) | O consentimento essencial, em poucas linhas: o Toada usa dados de saúde (corpo, comida, treino) para calcular metas e para a IA conversar; quem recebe os dados (o servidor do Toada e o provedor de IA, a Anthropic, fora do Brasil; DEC-186); a pessoa vê, corrige e apaga tudo; o texto completo a um toque. Uma caixa, **desmarcada**, para essa finalidade só | Marca a caixa, "Continuar" | `consentimentos` (saúde) | 2 |
+| 3b (novo, DEC-167) | **A IA fora do Brasil**, numa tela só para isso (LGPD, art. 33, VIII): a Dani é uma IA da Anthropic (o Claude), nos Estados Unidos (DEC-186); o que vai para lá (as mensagens à Dani e os dados de saúde que ela usa para responder; nunca a foto do corpo, o nome, o e-mail nem a data de nascimento); o que fica fechado sem a autorização (a conversa, a foto do prato, a leitura de exames e de bioimpedância); que dá para autorizar ou retirar depois, em Você › Privacidade e dados. Uma caixa, **desmarcada**. No número do passo, conta junto com o passo 3 | Marca a caixa, "Continuar"; ou "Agora não" | `consentimentos` (IA fora do Brasil) | 2 (1 com "Agora não") |
 | 4 (4) | Como quer ser chamado. O nome fica aqui (DEC-061, Q-104): custa pouco e faz a Dani soar pessoal desde a proposta | Escreve, "Continuar" | `nome` | 2 |
 | 5 (5) | O que quer agora: ser mais saudável, perder gordura (só para 18 ou mais), ganhar massa, melhorar na corrida ou na bike, manter | Escolhe um | `objetivo` | 1 |
 | 6 (6) | O que faz ou quer fazer: musculação, corrida, caminhada, bike (mais de um) | Marca, "Continuar" | `modalidades` | 1 por modalidade marcada, +1 ("Continuar") |
@@ -242,7 +242,7 @@ Regras:
 | Quando a pessoa muda o objetivo para "perder gordura" (V3) | As três perguntas do passo "Antes do déficit" (DEC-061) | `condicoes_saude`, `medicamentos_relevantes`, `historico_ta` |
 | Antes da primeira foto de refeição | Se autoriza mandar a foto à IA para estimar a refeição (quem recebe e em que país; a foto é apagada depois) | `consentimentos` (fotos) |
 | Antes de ligar os avisos | Se autoriza o Toada a mandar mensagens fora do app, por qual canal e em que horários | `consentimentos` (avisos), `canal_aviso` |
-| Antes de conectar um relógio (Polar ou Zepp, um de cada vez) | O consentimento do relógio (DEC-086): todos os dados que entram, para quê, a fonte, a OpenAI como destino e o que acontece ao desconectar. Um botão só, "Autorizo e conectar a Polar". De 14 a 17, o adolescente autoriza sozinho (DEC-083) | `consentimentos` (cada relógio), `conexao_relogio` |
+| Antes de conectar um relógio (Polar ou Zepp, um de cada vez) | O consentimento do relógio (DEC-086): todos os dados que entram, para quê, a fonte, a Anthropic como destino (DEC-186) e o que acontece ao desconectar. Um botão só, "Autorizo e conectar a Polar". De 14 a 17, o adolescente autoriza sozinho (DEC-083) | `consentimentos` (cada relógio), `conexao_relogio` |
 | Antes do primeiro exame enviado (por iniciativa da pessoa, 18 ou mais) | O consentimento próprio dos exames: o que é lido, o que vai à IA (só as linhas dos resultados), que o arquivo é apagado depois da confirmação e o que fica guardado (DEC-065). De 14 a 17, só o responsável envia | `consentimentos` (exames) |
 | Antes da primeira bioimpedância importada (18 ou mais) | Se autoriza mandar a foto do relatório à IA para ler os números (a foto é apagada depois) (DEC-066) | `consentimentos` (fotos à IA) |
 | Antes da primeira sugestão de comida | O que não pode comer; escolhas (vegetariano, vegano, outras) | `restricoes`, `escolhas_alimentares` |
@@ -313,8 +313,8 @@ Respondidas:
    inferência confirmada, o histórico de peso e o teste de campo (DEC-060, DEC-062).
 6. ~~Peso no começo~~ → obrigatório, com "não sei agora" (DEC-027).
 7. ~~Primeira semana sem IA~~ → modelo pronto, calculado no aparelho (DEC-027).
-8. ~~Provedor de IA no consentimento~~ → a OpenAI, fora do Brasil (DEC-016); a transferência vale pelo consentimento do
-   art. 33, VIII, no passo 3b, sem as cláusulas-padrão (DEC-167, DEC-172).
+8. ~~Provedor de IA no consentimento~~ → a Anthropic (o Claude), fora do Brasil (DEC-186, que substituiu a DEC-016);
+   a transferência vale pelo consentimento do art. 33, VIII, no passo 3b, sem as cláusulas-padrão (DEC-167, DEC-172).
 9. ~~PAR-Q+ completa~~ → só com a licença; até lá, a lista própria (DEC-061; a licença é a tarefa Q-152).
 10. ~~Segurança antes do primeiro déficit, SCOFF, onde treina, maior treino recente, experiência por modalidade, nome~~
     → o passo 13, o SCOFF só com sinal, o passo 8, o passo 7 e o nome no passo 4 (DEC-061).
@@ -324,3 +324,6 @@ Novas:
 
 12. ~~Q-157 Calorias para quem conta o histórico de transtorno alimentar~~ → somem por padrão (DEC-068).
 13. ~~Q-158 "Prefiro não dizer" no passo 13~~ → ritmo "devagar" e um lembrete (DEC-068).
+14. **Q-251** Os consentimentos dados com o texto da versão 1 nas contas de teste (o do provedor de antes; DEC-186).
+    É condição do PR 20: a Dani não abre para quem deu o consentimento da IA fora do Brasil na versão 1, que citava a
+    OpenAI. **Sugestão:** o PR 20 faz a porta pedir a versão 2, e o Jean autoriza de novo nas contas de teste dele.

@@ -577,7 +577,7 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 | O que a Dani sabe (V7) | "Apagar" (em cada item) | a `memoria`, item por item, com a data; apagar um item ou tudo | 2 |
 | Avisos (V8) | "Salvar" | `canal_aviso`, `limite_avisos`, horários de silêncio (de `horario_dormir` a `horario_acordar`; das 21h às 8h até a pessoa confirmar os horários, DEC-062), quais tipos de aviso receber | 2 |
 | Apps conectados (V9) | "Conectar a Polar" (ou a Zepp, a que não estiver conectada) | Polar e Zepp, cada uma com o estado (conectada, a conexão venceu, desconectada) e a última vez que mandou dados; abrir uma conectada vai a V9b (DEC-075, DEC-084) | 2 |
-| Conectar um relógio (V9a), tela de passo | "Autorizo e conectar a Polar" | o consentimento (DEC-086): todos os dados que entram, para quê, a fonte e a OpenAI como destino; "Agora não". O botão leva à conta da Polar (fora do Toada: entrar e aceitar) e volta a V9 com "Polar conectada". De 14 a 17, o adolescente conecta sozinho (DEC-083) | 3 (+ os toques no site da Polar) |
+| Conectar um relógio (V9a), tela de passo | "Autorizo e conectar a Polar" | o consentimento (DEC-086): todos os dados que entram, para quê, a fonte e a Anthropic como destino (DEC-186); "Agora não". O botão leva à conta da Polar (fora do Toada: entrar e aceitar) e volta a V9 com "Polar conectada". De 14 a 17, o adolescente conecta sozinho (DEC-083) | 3 (+ os toques no site da Polar) |
 | Um relógio conectado (V9b) | nenhuma (é leitura) | o que chega e desde quando, a versão do consentimento, a última sincronização; no fim e separado, "Desconectar", com a escolha entre manter ou apagar os dados que vieram dele (DEC-086) | 3 (desconectar: 5; 6 para apagar os dados, com a confirmação de nível 2) |
 | Aparência (V14) | "Salvar" (salva ao escolher) | o tema: "Como o aparelho" (padrão), "Claro" ou "Escuro" (DEC-044) | 2 |
 | Privacidade e dados (V10) | "Baixar meus dados" | os `consentimentos` (e retirar cada um, inclusive o dos exames e o dos dados de saúde; o de saúde retirado se dá de novo ali mesmo, depois de ler o texto do passo 3, +1 toque, e, de 14 a 17, só se o próprio adolescente retirou, DEC-135, DEC-136; a IA fora do Brasil se dá ou se retira ali, depois de ler o texto do passo 3b, +1 toque, e, de 14 a 17, a do adolescente sozinha não abre a Dani, DEC-167), o que é guardado e onde; no fim e separado, "Excluir conta" | 2 |
@@ -653,7 +653,7 @@ O responsável entra pelo convite (código no e-mail) e vê só o que é dele.
   adolescente compartilhar.
 - **A confirmação do vínculo (R1)** tem duas autorizações separadas, cada uma com a sua caixa desmarcada: a dos dados
   de saúde, obrigatória para confirmar (DEC-091), e a da IA fora do Brasil (DEC-167, DEC-168), que diz que a Dani é uma
-  IA da OpenAI, nos Estados Unidos, e o que vai para lá. Sem a segunda, o vínculo é confirmado e a Dani fica fechada
+  IA da Anthropic, nos Estados Unidos (DEC-186), e o que vai para lá. Sem a segunda, o vínculo é confirmado e a Dani fica fechada
   para o adolescente; o responsável dá depois em Permissões e limites (R3), e retira ali.
 - **Toques:** confirmar o vínculo, 4 (abrir o convite, digitar o código, marcar a autorização, confirmar; DEC-091),
   5 com a IA fora do Brasil (DEC-167); qualquer tela, até 2.
@@ -678,9 +678,9 @@ O responsável entra pelo convite (código no e-mail) e vê só o que é dele.
     Dani, a comida, o treino e a evolução; ficam ver, baixar e apagar); o adolescente é avisado, e só um responsável dá
     de novo (ele ou o responsável novo, DEC-145); a saúde que o próprio adolescente retirou, só o adolescente libera,
     nem na confirmação de um responsável novo (DEC-145);
-  - a IA fora do Brasil (DEC-167): o consentimento da transferência à OpenAI, que o responsável dá aqui se não deu na
+  - a IA fora do Brasil (DEC-167): o consentimento da transferência à Anthropic, que o responsável dá aqui se não deu na
     confirmação, ou retira, com "por responsável"; a do responsável é a trilha dele: começa vazia em cada confirmação, ele dá sempre que ela não vale e nunca liga a do adolescente (DEC-179). Retirada, a Dani
-    fica fechada como com a conversa desligada (sem a IA, nada vai à OpenAI; os textos fixos de segurança, que não
+    fica fechada como com a conversa desligada (sem a IA, nada vai à Anthropic; os textos fixos de segurança, que não
     passam pela IA, continuam); ligar a conversa não abre a Dani sem ela;
   - o que vale sempre de 14 a 17, só para ler: nada sobre peso ou corpo, sem fotos do corpo e sem meta de perder peso;
     o relógio sem calorias nem peso (DEC-083).
