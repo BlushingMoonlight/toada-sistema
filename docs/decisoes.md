@@ -75,6 +75,26 @@ pôr um e-mail dele). Ajuste o fluxo, as telas e a Política no mesmo par."
 - Substitui a DEC-207 por inteiro. Marca em parte a DEC-137 (o responsável confirmado não era trocado por outro
   convite), a DEC-138 e a DEC-200 (o "Trocar e-mail" só enquanto o convite espera).
 
+## DEC-310 — Os testes de ponta a ponta da entrega de sexta
+
+09/12/2026. Saiu no PR da sessão G (os testes), no `toada-sistema`. A entrega de sexta, 11/12, é feita em paralelo
+pelas sessões A a F; a sessão G confere o todo.
+
+- **O roteiro do Jean:** [`docs/testes/roteiro-sexta.md`](testes/roteiro-sexta.md), o caminho de um amigo do pedido
+  no site até cada seção, no iPhone e no iPad, com o que deve aparecer em cada passo e a sessão que conserta. O Jean faz
+  na quinta, 10/12, às 18h40.
+- **As jornadas automáticas:** `testes/jornadas/jornadas.mjs` abre a página publicada em 390 px e 820 px, clica o
+  Começo da Ana (32 anos) e do Lucas (15 anos) e passa por cada seção, e acusa erro de JavaScript, arquivo que não
+  carrega, página que rola para o lado, tela sem título e mais de uma ação principal. **O servidor é simulado:** toda
+  chamada a `/webhook/` é respondida pelo próprio teste, com dados inventados; o endereço da API vira um que não existe
+  (`api.exemplo.test`), o service worker fica bloqueado e nenhuma outra chamada sai do site, então nada chega ao n8n
+  nem ao banco, e nenhum e-mail sai. O que depende do servidor de verdade (o código no e-mail, a Dani, a foto) fica para o teste do Jean.
+- **O WebKit (o motor do Safari)** roda na Action "Jornadas do app", com o Chromium ao lado: no PR que mexe nas
+  jornadas e pelo "Run workflow", que o orquestrador dispara depois de cada Merge no `toada` até sexta. Sem rotina
+  agendada (ADR 0016). Na quinta e na sexta, com "estrito": seção que falta na barra (Hoje, Treino, Evolução) é
+  quebra, não nota.
+- **O registro:** cada rodada entra em [`docs/testes/jornadas.md`](testes/jornadas.md), com o que passou e o que
+  quebrou, por sessão. Conserto pequeno e óbvio é PR da sessão G; o resto vai ao orquestrador, que repassa.
 ## DEC-293 — A chamada única da página inicial continua "Pedir para entrar"
 
 09/12/2026. Saiu no PR do Pulso (DEC-290), no `toada-sistema` e no `toada`. O pedido do orquestrador dizia "uma
