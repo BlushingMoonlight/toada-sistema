@@ -166,6 +166,11 @@ com os textos fixos 9.9 a 9.11 de `ia.md`.
   Polar é a mesma que você registrou às 7h30?", com "É a mesma" (junta, como na regra) e "São duas" (o treino da Polar
   vira uma atividade dela). A pergunta é um texto fixo, sem IA; só vale para o treino e a atividade da própria pessoa,
   com o consentimento ainda dado.
+  A frase usa a modalidade que a Polar mandou. Se a atividade já recebeu outro treino da Polar, "É a mesma" também vira
+  uma atividade da Polar (são dois trechos diferentes do relógio), e a resposta diz o motivo. Sem resposta em 7 dias,
+  a pergunta sai do Hoje e conta só a atividade da pessoa, como na regra.
+- **O "apagar" do Desconectar** leva também os padrões de risco da Polar (a `toada.relogio_apagar_importados` do
+  `sql/047` passa a ser a do `sql/048`). Do mesmo padrão, o Hoje mostra só o mais novo.
 - **"Deixar o treino de hoje mais leve"** fica gravado como resposta; a proposta do treino mais leve é da entrega do
   treino (a musculação e a corrida), que lê a resposta do dia. Nada muda sozinho no treino.
 

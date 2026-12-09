@@ -59,6 +59,9 @@ BEGIN
   -- De 14 a 17, o texto da faixa (pediatra ou hebiatra).
   INSERT INTO toada.padroes_risco_relogio (pessoa_id, padrao, dia) VALUES (bia, 'fc_repouso_alta', hoje);
   ASSERT toada.relogio_hoje(bia, '14_17') -> 0 ->> 'texto' LIKE '%hebiatra%', 'de 14 a 17, o texto da faixa';
+  -- Piorou dentro dos 14 dias: só o mais novo do padrão aparece.
+  INSERT INTO toada.padroes_risco_relogio (pessoa_id, padrao, dia, criado_em) VALUES (bia, 'fc_repouso_alta', hoje - 1, now() - interval '1 day');
+  ASSERT jsonb_array_length(toada.relogio_hoje(bia, '14_17')) = 1, 'só o mais novo de cada padrão';
   -- Sem o consentimento da Polar, nada.
   PERFORM toada.relogio_polar_desconectado(bia, false, true);
   ASSERT jsonb_array_length(toada.relogio_hoje(bia, '14_17')) = 0, 'desconectada: nada';
@@ -88,6 +91,13 @@ BEGIN
   ASSERT (toada.relogio_responder(ana, jsonb_build_object('tipo', 'duvida_relogio', 'id', 999999, 'resposta', 'outro')) ->> 'motivo') = 'nao_encontrado', 'sem dúvida: nada';
   ASSERT (toada.relogio_responder(ana, '{"tipo": "x", "id": "1", "resposta": "y"}') ->> 'motivo') = 'pedido_invalido', 'pedido inválido';
   RAISE NOTICE 'ok: a pergunta da dúvida e as duas respostas';
+
+  -- O "apagar" do Desconectar leva também os padrões de risco da Polar.
+  ASSERT EXISTS (SELECT 1 FROM toada.padroes_risco_relogio WHERE pessoa_id = ana), 'a Ana tem o padrão';
+  PERFORM toada.relogio_polar_desconectado(ana, true, true);
+  ASSERT NOT EXISTS (SELECT 1 FROM toada.padroes_risco_relogio WHERE pessoa_id = ana), 'o apagar leva os padrões';
+  ASSERT EXISTS (SELECT 1 FROM toada.padroes_risco_relogio WHERE pessoa_id = bia), 'os da Bia, que só desconectou, ficam';
+  RAISE NOTICE 'ok: o apagar leva os padrões de risco';
 END
 $$;
 

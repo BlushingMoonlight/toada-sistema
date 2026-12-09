@@ -264,7 +264,7 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
 | `POST /polar` | 45 | Webhook da Polar (não é chamado pelo app) |
 | `POST /relogio/avisos`, `POST /relogio/avisos/responder` { tipo, id, resposta } | 47 | Hoje (o padrão de risco do relógio e a pergunta da Dani na dúvida; DEC-303) |
 | ~~`POST /zepp`~~ | ~~46~~ | Saiu com a Zepp (DEC-203) |
-| `GET /treino/analise/:id`, `POST /treino/mesmo` | 48, 47 | A análise da sessão (T11) e a resposta a "É o mesmo?" |
+| `GET /treino/analise/:id` | 48 | A análise da sessão (T11); a resposta a "É o mesmo?" é o `POST /relogio/avisos/responder` do 47 (DEC-303) |
 | `POST /peso`, `GET /evolucao` | 60, 62 | Evolução |
 | `POST /medidas`, `POST /medidas/bioimpedancia`, `POST /medidas/bioimpedancia/confirmar`, `POST /teste` | 64 | Medidas do corpo (E6, E6a) e testes (E9) |
 | `POST /exame`, `POST /exame/confirmar`, `GET /exames` | 65 | Exames (E7, E7a, E7b); o responsável usa os mesmos, de 14 a 17 |
