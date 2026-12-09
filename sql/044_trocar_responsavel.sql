@@ -393,6 +393,9 @@ DECLARE
   v_a    record;
   v_c    record;
   v_aviso jsonb;
+  -- O que o próprio adolescente retirou, lido antes de qualquer registro novo: só ele dá de novo (DEC-145).
+  v_tirou_saude boolean;
+  v_tirou_fotos boolean;
   v_t    timestamptz := clock_timestamp();
 BEGIN
   SELECT v.id, v.adolescente_id, v.nome_convite, v.estado, toada.faixa_etaria(p.data_nascimento) AS faixa, p.estado AS conta, p.nome INTO v_v
@@ -407,6 +410,9 @@ BEGIN
     RETURN jsonb_build_object('ok', false, 'motivo', 'versao_invalida');
   END IF;
 
+  v_tirou_saude := toada.adolescente_retirou(v_v.adolescente_id, 'saude');
+  v_tirou_fotos := toada.adolescente_retirou(v_v.adolescente_id, 'fotos');
+
   IF v_v.estado = 'trocando' THEN
     SELECT v.id, v.responsavel_id, v.configuracoes, r.email INTO v_a
       FROM toada.vinculos v LEFT JOIN toada.responsaveis r ON r.id = v.responsavel_id
@@ -416,12 +422,15 @@ BEGIN
       -- logo abaixo); os ajustes dele ficam.
       UPDATE toada.vinculos SET estado = 'encerrado', encerrado_em = now() WHERE id = v_a.id;
       UPDATE toada.vinculos SET configuracoes = v_a.configuracoes WHERE id = v_v.id;
-      -- As autorizações que o de antes deu deixam de valer: vale o mais protetivo até o novo dar as dele.
-      FOR v_c IN SELECT DISTINCT ON (c.tipo) c.tipo, c.dado, c.por FROM toada.consentimentos c
-                  WHERE c.pessoa_id = v_v.adolescente_id AND c.tipo IN ('saude', 'fotos')
+      -- As autorizações que o de antes deu deixam de valer: vale o mais protetivo até o novo dar as dele. Conta o
+      -- último registro de responsável de cada tipo, mesmo que o adolescente tenha registrado algo depois (deu as
+      -- fotos dele, por exemplo). Só quando a última palavra é a retirada do próprio adolescente nada é gravado: ela
+      -- já fechou o que o responsável deu, e um registro depois dela tiraria dele o "só ele dá de novo" (DEC-145).
+      FOR v_c IN SELECT DISTINCT ON (c.tipo) c.tipo, c.dado FROM toada.consentimentos c
+                  WHERE c.pessoa_id = v_v.adolescente_id AND c.tipo IN ('saude', 'fotos') AND c.por = 'responsavel'
                   ORDER BY c.tipo, c.registrado_em DESC, c.id
       LOOP
-        IF v_c.dado AND v_c.por = 'responsavel' THEN
+        IF v_c.dado AND NOT (CASE v_c.tipo WHEN 'saude' THEN v_tirou_saude ELSE v_tirou_fotos END) THEN
           INSERT INTO toada.consentimentos (pessoa_id, tipo, dado, versao_texto, por, responsavel_id, registrado_em)
           VALUES (v_v.adolescente_id, v_c.tipo, false, 'troca-de-responsavel', 'responsavel', v_a.responsavel_id, v_t);
         END IF;
@@ -440,11 +449,11 @@ BEGIN
   UPDATE toada.pessoas SET estado = 'ativa', nome = coalesce(nome, v_v.nome_convite), atualizada_em = now()
    WHERE id = v_v.adolescente_id AND estado = 'aguardando_responsavel';
   -- A saúde e as fotos que o próprio adolescente retirou continuam desligadas até ele dar de novo (Q-199, DEC-145).
-  IF NOT toada.adolescente_retirou(v_v.adolescente_id, 'saude') THEN
+  IF NOT v_tirou_saude THEN
     INSERT INTO toada.consentimentos (pessoa_id, tipo, dado, versao_texto, por, responsavel_id, registrado_em)
     VALUES (v_v.adolescente_id, 'saude', true, p_versao, 'responsavel', p_resp, v_t);
   END IF;
-  IF p_fotos IS TRUE AND NOT toada.adolescente_retirou(v_v.adolescente_id, 'fotos') THEN
+  IF p_fotos IS TRUE AND NOT v_tirou_fotos THEN
     INSERT INTO toada.consentimentos (pessoa_id, tipo, dado, versao_texto, por, responsavel_id, registrado_em)
     VALUES (v_v.adolescente_id, 'fotos', true, p_versao, 'responsavel', p_resp, v_t);
   END IF;

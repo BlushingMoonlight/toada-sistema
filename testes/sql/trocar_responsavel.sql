@@ -3,7 +3,8 @@
 -- tudo, o código e a entrada da pessoa nova, a área dela, a confirmação com o aviso ao e-mail antigo, os ajustes que
 -- ficam, as autorizações do de antes que deixam de valer e o que o adolescente retirou que continua retirado), o
 -- reenviar e a troca para outro e-mail, o e-mail do responsável atual, o limite de 5 por dia somando a troca, o
--- convite que não saiu, a exclusão em andamento, o vínculo de antes que acaba enquanto a troca espera e a limpeza.
+-- convite que não saiu, a exclusão em andamento, a retirada do de antes com o adolescente por último (as fotos que
+-- ele deu e a saúde que ele retirou), o vínculo de antes que acaba enquanto a troca espera e a limpeza.
 --
 -- O que é: pessoas inventadas, numa transação que volta atrás no fim (o scripts/testar_sql.mjs roda com ROLLBACK).
 --   Cada ASSERT confere uma regra. Nenhum dado de pessoa real: e-mails @exemplo.test, o Lucas e a mãe dele de
@@ -140,6 +141,35 @@ BEGIN
   n := n + 1; ASSERT (SELECT NOT dado AND responsavel_id = pai FROM toada.consentimentos WHERE pessoa_id = caio AND tipo = 'fotos' ORDER BY registrado_em DESC, id LIMIT 1),
               'as fotos dadas pelo pai fecham até a mãe dar as dela';
   n := n + 1; ASSERT toada.responsavel_pode_dar(mae, caio, 'fotos'), 'e a mãe pode dar as fotos depois, em R3';
+
+  -- O último registro das fotos é do próprio adolescente (ele deu as dele depois do pai): a retirada das fotos do pai
+  -- é gravada mesmo assim.
+  INSERT INTO toada.pessoas (id, email, nome, data_nascimento, estado) VALUES (bia, 'bia2@exemplo.test', 'Bia', (hoje - interval '16 years')::date, 'ativa')
+  ON CONFLICT (id) DO UPDATE SET estado = 'ativa', nome = 'Bia';
+  DELETE FROM toada.vinculos WHERE adolescente_id = bia;
+  INSERT INTO toada.responsaveis (email) VALUES ('pai.bia@exemplo.test') RETURNING id INTO pai;
+  INSERT INTO toada.vinculos (adolescente_id, email_convidado, responsavel_id, estado, confirmado_em)
+  VALUES (bia, 'pai.bia@exemplo.test', pai, 'confirmado', now() - interval '20 days');
+  INSERT INTO toada.consentimentos (pessoa_id, tipo, dado, versao_texto, por, responsavel_id, registrado_em)
+  VALUES (bia, 'saude', true, 'responsavel-v3-rascunho', 'responsavel', pai, now() - interval '10 days'),
+         (bia, 'fotos', true, 'responsavel-v3-rascunho', 'responsavel', pai, now() - interval '10 days');
+  INSERT INTO toada.consentimentos (pessoa_id, tipo, dado, versao_texto, por, registrado_em)
+  VALUES (bia, 'fotos', true, 'fotos-v1-rascunho', 'pessoa', now() - interval '5 days'),
+  -- e retirou a saúde depois do pai.
+         (bia, 'saude', false, 'saude-v2-rascunho', 'pessoa', now() - interval '3 days');
+  PERFORM toada.convidar_responsavel(bia, 'tia2.bia@exemplo.test', '');
+  INSERT INTO toada.responsaveis (email) VALUES ('tia2.bia@exemplo.test') RETURNING id INTO tia;
+  UPDATE toada.vinculos SET responsavel_id = tia WHERE adolescente_id = bia AND estado = 'trocando' RETURNING id INTO v_novo;
+  r := toada.confirmar_vinculo(tia, v_novo, true, true, 'responsavel-v3-rascunho', false, NULL);
+  n := n + 1; ASSERT (r ->> 'ok')::boolean, 'a troca da Bia vale (veio ' || r::text || ')';
+  n := n + 1; ASSERT (SELECT count(*) FROM toada.consentimentos WHERE pessoa_id = bia AND tipo = 'fotos' AND NOT dado AND versao_texto = 'troca-de-responsavel' AND responsavel_id = pai) = 1,
+              'com as fotos do adolescente por último, a retirada das fotos do pai é gravada';
+  n := n + 1; ASSERT (SELECT dado AND responsavel_id = tia FROM toada.consentimentos WHERE pessoa_id = bia AND tipo = 'fotos' ORDER BY registrado_em DESC, id LIMIT 1),
+              'e as fotos da tia entram depois';
+  n := n + 1; ASSERT toada.adolescente_retirou(bia, 'saude'), 'a saúde que a Bia retirou depois do pai continua retirada por ela';
+  n := n + 1; ASSERT NOT EXISTS (SELECT 1 FROM toada.consentimentos WHERE pessoa_id = bia AND tipo = 'saude' AND registrado_em > now() - interval '1 day'),
+              'nem a retirada do pai nem a saúde da tia passam por cima da retirada da Bia';
+  n := n + 1; ASSERT NOT toada.responsavel_pode_dar(tia, bia, 'saude'), 'e a tia não pode dar a saúde que a Bia retirou';
 
   -- O vínculo de antes acaba enquanto a troca espera: ela vira o convite.
   PERFORM toada.convidar_responsavel(caio, 'avo.caio@exemplo.test', '');

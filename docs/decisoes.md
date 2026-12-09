@@ -40,14 +40,18 @@ qualquer hora, antes ou depois do vínculo confirmado"), sem decisão nova dele:
 - **Antes do vínculo confirmado:** como já era (DEC-137): o convite novo, com o código, substitui o que espera.
 - **Depois:** a troca espera num vínculo próprio, no estado `trocando`, ao lado do confirmado (um por adolescente). O
   convite vai ao e-mail novo, a pessoa entra pelo código como num primeiro convite e vê o adolescente na área dela como
-  um convite, sem os ajustes nem as permissões do responsável de antes. Até ela confirmar (R1), o responsável de antes
+  um convite, sem os ajustes nem as permissões do responsável de antes; vê o estado da conta (`conta` e, com a exclusão
+  em andamento, `apagar_em`), como no primeiro convite. Até ela confirmar (R1), o responsável de antes
   continua com tudo. "Reenviar convite" manda de novo ao e-mail novo; outro e-mail substitui a troca; o e-mail do
   responsável de agora é recusado (`ja_e_o_responsavel`).
 - **Quando a troca vale:** na confirmação, o vínculo de antes é encerrado (o responsável de antes perde a área), os
   ajustes dele (a conversa, os avisos por dia e o limite diário) passam ao novo, e as autorizações que ele deu (a
   saúde e as fotos) ficam registradas como retiradas, com a versão `troca-de-responsavel`, antes das do novo. A IA fora
   do Brasil já é só do responsável do vínculo confirmado, desde a confirmação (DEC-179). O que o adolescente retirou
-  continua retirado (DEC-145); o que o de antes deu e o novo não der fica fechado, e o novo pode dar depois em R3.
+  continua retirado (DEC-145); o que o de antes deu e o novo não der fica fechado, e o novo pode dar depois em R3. A
+  retirada vale para o último registro de responsável de cada tipo, mesmo com um registro do adolescente depois dele
+  (as fotos que ele mesmo deu, por exemplo). Quando a última palavra é a retirada do próprio adolescente, nada é
+  gravado: ela já fechou o que o responsável deu, e um registro depois dela tiraria dele o "só ele dá de novo".
 - **O aviso ao e-mail antigo:** o workflow 15 manda o texto do `voz.md` (6.9) quando a troca vale, sem conteúdo de
   saúde, com o contato de privacidade; o e-mail antigo nunca volta ao app. Avisar já quando o convite sai fica em
   aberto (Q-281).
@@ -56,7 +60,8 @@ qualquer hora, antes ou depois do vínculo confirmado"), sem decisão nova dele:
 - **O vínculo de antes acaba enquanto a troca espera** (o responsável encerrou, saiu ou a conta foi apagada pela
   limpeza): a troca vira o convite de um primeiro responsável, para o mesmo e-mail; aos 18, acaba junto. A limpeza
   guarda quem espera uma troca como guarda quem espera um convite.
-- **O limite:** 5 convites por dia por adolescente, somando o vínculo e a troca, e o limite da rede (DEC-137).
+- **O limite:** 5 convites por dia por adolescente, somando o vínculo e a troca, e o limite da rede (DEC-137). A troca
+  não vence sozinha, como o convite (Q-282).
 - **As telas:** V12 mostra a troca que espera ("E-mail do novo responsável", com o e-mail escondido e a data, e a frase
   do `voz.md`), "Trocar e-mail" sempre que há convite ou vínculo, e "Reenviar convite" também com a troca esperando; a
   tela "Trocar e-mail" tem o campo "E-mail do novo responsável" e "Mandar convite" (3 toques de V12). As peças são as
