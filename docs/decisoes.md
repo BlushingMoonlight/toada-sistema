@@ -5,6 +5,99 @@ marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
 Próximo número livre: **DEC-208**.
 
+## DEC-254 — A entrega 3 sai sem a Polar se ela não fechar até quinta
+
+09/12/2026. Saiu no PR 1 da entrega 3 (os documentos), no `toada-sistema`. Pedido do Jean, pelo orquestrador.
+
+- **A ordem da entrega 3:** primeiro o que não depende de ninguém (os planos até 21 km, o preparo do dia, registrar a
+  atividade à mão e o clima), depois a Polar (DEC-084).
+- **Se a Polar não fechar até quinta, 11/12, à noite**, a entrega sai sem ela: os amigos registram à mão, como quem
+  não tem relógio (DEC-077), e a Polar entra depois, em PRs próprios, sem travar o resto. O passo a passo do que o Jean
+  faz para ela está em [fase3/ligar-polar.md](fase3/ligar-polar.md).
+
+## DEC-253 — A Polar: as credenciais, a chave do webhook e o token cifrado no banco
+
+09/12/2026. Saiu no PR 1 da entrega 3 (os documentos), no `toada-sistema`. Encaixe técnico da DEC-086 e da DEC-084,
+sem mudar o fluxo.
+
+- **A credencial do n8n:** uma só, do tipo Basic Auth, com o nome exato **"Polar AccessLink (Toada)"** (o Client ID e o
+  Client secret do cliente da AccessLink). O 43 troca o código pelo token com ela, e o 49 cria e religa o webhook. Até o
+  Jean criar, o id fica `pendente` no `scripts/credenciais.json` e os workflows que a usam ficam desligados (DEC-188).
+- **O Client ID na página de autorização:** o botão de V9a leva a pessoa a `flow.polar.com/oauth2/authorization`, que
+  pede o Client ID. Ele vai no segredo **`POLAR_CLIENT_ID`** do `toada`, gravado pela Action "Publicar o site" só no que
+  vai para o Pages, como o `N8N_URL` (DEC-128). O Client ID não é segredo (aparece no endereço para quem conecta), mas
+  não fica escrito no repositório.
+- **O `state`:** o 43 cria um `state` aleatório de uso único, guardado só como resumo (SHA-256), que vale 10 minutos e
+  diz de quem é a volta; a volta sem `state` válido não grava nada.
+- **A chave de assinatura do webhook:** a Polar a devolve uma vez, quando o webhook é criado (`POST /v3/webhooks`). O 49
+  cria o webhook na primeira rodada e grava a chave numa tabela própria do banco, que nenhuma tela lê; o 45 confere o
+  HMAC SHA-256 de cada aviso pelo banco, com ela.
+- **O token da pessoa:** cifrado no banco (`pgp_sym_encrypt` do pgcrypto), numa tabela separada da conexão, com uma
+  chave aleatória criada pelo próprio SQL e guardada numa tabela que só as funções dos relógios leem. Protege o token de
+  uma cópia de tabela, de um log e de uma tela; não protege de quem tem o banco inteiro (Q-285). O token nunca sai do
+  banco a não ser para o nó que chama a Polar, e nunca vai a log, tela ou IA (DEC-085).
+
+## DEC-252 — O clima pela cidade, no Open-Meteo
+
+09/12/2026. Saiu no PR 1 da entrega 3 (os documentos), no `toada-sistema`. Encaixe do workflow 63 (`clima_dia`).
+
+- **De onde:** o Open-Meteo (sem chave, gratuito para uso não comercial, que é o do Toada, DEC-203): a busca da cidade
+  (geocoding) e a previsão do dia (a temperatura máxima e a da hora do treino, a umidade). Só o nome da cidade e as
+  coordenadas dela saem do Toada; nenhum dado da pessoa.
+- **A cidade (`cidade`, dados.md):** a pessoa diz uma vez, no próprio T5, quando ela falta e o clima ajudaria (o
+  "Aos poucos" do dicionário): uma linha "Clima: diga a sua cidade" no "Antes de sair", que abre um passo com o campo e
+  "Salvar" (2 toques e a digitação). Sem cidade, T5 não mostra o clima e nada mais muda. Ela muda ou apaga a cidade no
+  mesmo passo. A cidade entra na Política no PR que a coleta.
+- **Quando:** o 63 roda todo dia às 5h (Brasília) para as cidades das pessoas com corrida, caminhada ou bike, e guarda
+  um dia por cidade (`clima_dia`), sem `pessoa_id`. A cidade que ninguém usa sai na limpeza.
+- **Para que serve agora:** o "Antes de sair" de T5 (o calor muda a água e o sal) e o contexto da análise da sessão
+  (peça 18). A meta de água do dia com o treino e o calor (peça 3) é do 34 (entrega 1): o `sql` da entrega 3 deixa
+  pronta a conta (`toada.agua_treino_calor`), e o 34 passa a somá-la num PR da base.
+
+## DEC-251 — Os planos até 21 km por regra fixa, até os protocolos aprovados
+
+09/12/2026. Saiu no PR 1 da entrega 3 (os documentos), no `toada-sistema`. Os protocolos `treino.corrida`,
+`treino.bike` e `nutricao.hidratacao-sodio` seguem em rascunho para o CREF e o CRN (Q-155); até a aprovação, o motor
+usa só os **limites fixos** e os modelos já citados nos protocolos, com `protocolo_usado` = "regra fixa", como as metas
+(DEC-174).
+
+- **Os modelos:** corrida do zero aos 5 km (9 semanas, 3 vezes, caminhada e corrida alternadas, o Couch to 5K do NHS,
+  Q-286); de 5 a 10 km (8 semanas); de 10 a 21 km (14 semanas, o longão até 18 km); manter, para quem já passa dos 21
+  km. Caminhada por tempo, de 5 em 5 minutos por semana, até 150 a 300 minutos na semana. Bike por tempo, como a
+  corrida. Escolhido pelo `maior_treino_recente` e pela `experiencia` de cada modalidade.
+- **Por cima de tudo (limite 9):** nenhuma sessão passa de 10% acima do maior treino dos últimos 30 dias (na primeira
+  semana, o começo da faixa, DEC-068); de 14 a 17, 5% e no máximo 10 km (limite 14). Acima de 21,1 km, nunca fora do
+  Modo profissional. A conta é feita na hora de mostrar T5, com os registros do dia.
+- **A semana mais leve:** a cada 4 semanas, 25% a menos, sem tiros. Tiros só depois de 4 semanas de base, uma sessão
+  por semana.
+- **As zonas:** pela fala e pelo esforço (leve 2 a 4, moderada 5 a 6, forte 7 a 9). A FC por fórmula fica para
+  quando a pessoa pedir (não sai nesta entrega).
+- **O gasto (peça 2):** o MET do Compendium 2024 pela velocidade (corrida, caminhada, bike) e pelos minutos; com o
+  peso da última pesagem. De 14 a 17, nenhuma caloria sai (DEC-063).
+- **O preparo do dia (peça 3, só a parte de antes de sair):** a água antes (até 500 ml até 30 minutos antes) e, em
+  treino de mais de 1 hora, levar água; o sal só quando o treino passa de 2 horas, ou de 1 hora com 30 °C ou mais, e
+  só com 18 ou mais, `condicoes_saude` respondido sem pressão alta, doença renal nem coração, sem gestação e sem alerta
+  (limite 8, DEC-029); o que comer antes, em treino longo, como texto fixo (sem número de caloria).
+
+## DEC-250 — O plano de corrida, caminhada e bike no workflow 42, sem esperar o 40
+
+09/12/2026. Saiu no PR 1 da entrega 3 (os documentos), no `toada-sistema`. A entrega 3 corre em paralelo com a 2
+(musculação), que é dona do 40, do 41 e do 44 e do plano da semana; para as duas não mexerem no mesmo lugar:
+
+- **O plano de corrida, caminhada e bike** (`plano_corrida`, `plano_bike`) fica numa tabela própria
+  (`planos_cardio`, uma linha por pessoa e modalidade: o modelo, a semana 1 e o `protocolo_usado`) e no workflow 42,
+  que já grava as atividades. O 42 devolve a semana de cada modalidade (quantas sessões e quais) e **a próxima sessão
+  da semana que ainda não foi feita**; T5 mostra essa. O dia da semana de cada sessão fica com o plano da semana (o 40,
+  da entrega 2), que lê a semana do cardio pela `toada.cardio_semana` em vez de montá-la.
+- **As telas:** T5 (`app/treino/corrida.html`) e T6 (`app/treino/registrar.html`) são da entrega 3; T (a seção Treino)
+  e T7 (o Histórico) são da 2, e ligam para T5 e T6 e leem as atividades pelo 42 (`POST /atividades`).
+- **A Polar** segue nos workflows 43, 45, 47, 48 e 49 (DEC-084). O 47 não chama o 44 enquanto o 44 não existir: os
+  sinais do deload com o relógio (17.16) entram com o 44.
+- **Os meus dados e o apagar por parte:** a `toada.meus_dados` e a `toada.apagar_perfil` são de todas as entregas, e as
+  quatro sessões em paralelo as reescreveriam umas por cima das outras. O SQL da entrega 3 não as reescreve: as
+  atividades e os relógios entram nelas num PR curto, depois do Merge das entregas 1 e 2, a partir da versão da `main`
+  daquele momento. Até lá, a exclusão da conta já apaga tudo (`ON DELETE CASCADE`).
+
 ## DEC-207 — O "Trocar e-mail" do responsável pelo padrão de mercado (a confirmar pelo Jean)
 
 09/12/2026. Saiu no PR das respostas do Jean de 09/12 (a segunda rodada), no `toada-sistema`. Responde a Q-272.

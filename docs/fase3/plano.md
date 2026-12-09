@@ -130,6 +130,24 @@ que entrou no PR 14 (com o `014_acesso`, a nota do 10 e a primeira parte do 76: 
 protótipo do site não fala com o servidor. O site de verdade entrou na raiz do `toada` em 06/12/2026, ligado ao 16,
 com a Política de Privacidade aprovada (DEC-152, DEC-159); os guias seguem, um PR por guia.
 
+## A entrega 3 em PRs (DEC-250 a DEC-254)
+
+Em paralelo com as entregas 1, 2 e 4, a partir de 09/12/2026, para os amigos do Jean começarem na sexta, 11/12. Os
+números reservados: DEC-250 a DEC-269, `sql/053` a `sql/060`, Q-285 a Q-289; os workflows 42, 43, 45, 47, 48, 49 e 63.
+O que não depende de ninguém vem primeiro; a Polar, por último, e a entrega sai sem ela se ela não fechar (DEC-254).
+
+| PR | O quê | `toada-sistema` | `toada` |
+| --- | --- | --- | --- |
+| E3-1 | As decisões do encaixe e o passo a passo da Polar ([ligar-polar.md](ligar-polar.md)) | DEC-250 a DEC-254, Q-285 a Q-287 | — |
+| E3-2 | Registrar a atividade à mão, os planos até 21 km e o preparo do dia | `sql/053_atividades`, o 42 | T5 e T6 |
+| E3-3 | O clima e a cidade | `sql/054_clima`, o 63 | a cidade em T5, a Política |
+| E3-4 | A Polar: conectar e desconectar | `sql/055_relogios`, o 43 | V9, V9a e V9b |
+| E3-5 | A Polar: o treino importado, a regra que junta e a conferência diária | `sql/056_polar_treinos`, o 45, o 47 e o 49 | T6 ("É o mesmo?") |
+| E3-6 | A análise da sessão e os padrões de risco | `sql/057_analise`, o 48 | T11 |
+
+Os `sql/053` em diante só passam na conferência do número (`conferir_n8n.mjs`, "sem número pulado") depois do Merge
+dos `sql/037` a `sql/052` das outras entregas; o Merge da entrega 3 vem depois deles.
+
 ## Os testes
 
 | Teste | O que confere | Quando |
@@ -288,7 +306,8 @@ O detalhe; a lista é a saas-standards#2.
   (DEC-203: o Toada não tem domínio próprio). O Jean criou a chave sozinho no Resend ("Toada n8n (envio)", só envio) e a
   gravou direto no n8n como a credencial "Resend (Toada)" em 05/12/2026, antes do PR 4 da entrega 1 (o workflow 10); ela
   não passou pelo orquestrador nem por chat. O workflow a cita pelo nome.
-- **Polar** (antes da entrega 3): a tarefa de `questoes-abertas.md`. A Zepp saiu (DEC-203).
+- **Polar** (antes da Polar da entrega 3): o passo a passo em [ligar-polar.md](ligar-polar.md) (a credencial
+  "Polar AccessLink (Toada)" e o segredo `POLAR_CLIENT_ID`, DEC-253). A Zepp saiu (DEC-203).
 
 ### 6. Antes do primeiro usuário de verdade
 
