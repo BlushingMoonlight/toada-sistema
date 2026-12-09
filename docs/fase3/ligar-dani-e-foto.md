@@ -86,7 +86,7 @@ flowchart TD
   saúde e da IA fora do Brasil com o texto atual, ela abre, e o pedido da conversa e o do resumo saem pelas instruções
   publicadas. O workflow 20 (a conversa e o resumo) está ativo desde o passo 1: depois do `sql/036`, um adulto com os
   consentimentos atuais já consegue conversar com a Dani chamando o 20 direto. Quem leva a conversa às pessoas é a tela
-  do PR 20 ([plano.md](plano.md), grupo 4); a seção 7 do `voz.md` que ele esperava saiu aprovada e publicada (`sql/040`,
+  do PR 20 ([plano.md](plano.md), grupo 4); a seção 7 do `voz.md` que ele esperava saiu aprovada e publicada (`sql/042`,
   DEC-215).
 
 ## 5. Dar de novo os consentimentos nas contas de teste (DEC-198)
@@ -166,7 +166,7 @@ item e as 10 fotos por pedido no ensaio. A Q-268 (as fotos no repositório) foi 
 
 Do que elas deixam, ficam com o Jean, antes do PR 20: o passo 5 (os consentimentos nas contas de teste) e o passo 9 (o
 system prompt de segurança infantil, só para abrir de 14 a 17). A revisão das mensagens fixas de segurança e da lista
-de palavras de risco, na seção 7 do `voz.md` (DEC-201), saiu: aprovadas e publicadas no `sql/040` (DEC-215).
+de palavras de risco, na seção 7 do `voz.md` (DEC-201), saiu: aprovadas e publicadas no `sql/042` (DEC-215).
 
 ## Questões abertas para o Jean
 

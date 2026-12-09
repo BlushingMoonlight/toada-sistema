@@ -7,7 +7,7 @@ Próximo número livre: **DEC-216**.
 
 ## DEC-215 — A seção 7 do voz.md aprovada e publicada, com as palavras novas das listas de risco
 
-09/12/2026. Saiu no PR da publicação da segurança, no `toada-sistema` (`sql/040`). Aplica a DEC-201. Decisão do Jean,
+09/12/2026. Saiu no PR da publicação da segurança, no `toada-sistema` (`sql/042`). Aplica a DEC-201. Decisão do Jean,
 pelo orquestrador: "o Jean aprovou a seção 7 do voz.md (DEC-201)", com as mensagens 7.2 a 7.15 como estão e as listas
 de palavras de risco com palavras novas.
 
@@ -37,7 +37,7 @@ de palavras de risco com palavras novas.
 (o PR 20 troca o Início e tira a tela "Sua conta foi criada"), a DEC-193 e o item 6 da seção 6 do
 [plano da Fase 3](fase3/plano.md) (o `id_local` da conversa), a DEC-198 e a DEC-210 (o reenvio da conversa). A
 trava da DEC-201 está cumprida: o Jean aprovou a seção 7 do `voz.md` em 09/12/2026, e a publicação dos textos, sem as
-marcas de rascunho, é o `sql/040` (DEC-215); as telas mostram o texto que o servidor manda. O fluxo não muda: o Hoje (H) e a conversa (P)
+marcas de rascunho, é o `sql/042` (DEC-215); as telas mostram o texto que o servidor manda. O fluxo não muda: o Hoje (H) e a conversa (P)
 seguem a [árvore](fluxo/arvore.md); o que fica de fora até o servidor ter está listado abaixo.
 
 - **O Início é o Hoje** (`app/hoje/index.html`): a constante `T.INICIO` do `app.js` aponta para ele, a abertura com a
@@ -78,7 +78,7 @@ seguem a [árvore](fluxo/arvore.md); o que fica de fora até o servidor ter est�
 
 ## DEC-210 — O "Tentar de novo" da conversa sem mensagem em dobro
 
-09/12/2026. Saiu no PR do reenvio da conversa, no `toada-sistema` (`sql/039` e o workflow 20). Aplica o item 6 da
+09/12/2026. Saiu no PR do reenvio da conversa, no `toada-sistema` (`sql/041` e o workflow 20). Aplica o item 6 da
 seção 6 do [plano.md](fase3/plano.md) e o último ponto da DEC-193.
 
 - **O id_local na mensagem da pessoa:** o app manda em `POST /conversa` um `id_local` (um uuid do aparelho, com ou sem

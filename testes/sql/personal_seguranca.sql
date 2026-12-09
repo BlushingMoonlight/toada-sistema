@@ -8,8 +8,8 @@
 
 ALTER TABLE toada.pessoas DISABLE TRIGGER pessoa_aceita;
 
--- O sql/040 publicou as mensagens 7.2 a 7.15 e as listas (DEC-215; o testes/sql/publicar_seguranca.sql confere). Este
--- teste confere a regra do rascunho e da publicada: volta ao rascunho o que o sql/040 publicou (a 7.1 fica publicada).
+-- O sql/042 publicou as mensagens 7.2 a 7.15 e as listas (DEC-215; o testes/sql/publicar_seguranca.sql confere). Este
+-- teste confere a regra do rascunho e da publicada: volta ao rascunho o que o sql/042 publicou (a 7.1 fica publicada).
 UPDATE toada.textos_fixos SET estado = 'rascunho', publicado_em = NULL
  WHERE (chave LIKE 'seguranca.%' OR tipo = 'palavras_risco') AND chave <> 'seguranca.7_1' AND estado = 'publicada';
 
