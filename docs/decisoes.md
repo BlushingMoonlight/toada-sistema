@@ -17,11 +17,13 @@ Próximo número livre: **DEC-194**.
 - **As fotos do ensaio ficam no repositório, que é público de vez** (decisão do Jean de 06/12/2026; responde a Q-268,
   cuja sugestão esperava o repositório voltar a ser privado). O ensaio só roda pela Action, da `main`, e se repete com
   as mesmas fotos a cada mudança das instruções; um caminho sem commit seria uma função nova, com as fotos guardadas no
-  servidor. Por isso: só o prato, de cima, com o fundo neutro, sem pessoas, mãos, rótulos com nome nem nada da casa; as
-  fotos chegam pelo app do Claude, nunca pelo site do GitHub; e o PR as regrava sem metadados. O
-  `ensaio_foto.mjs --conferir` (em todo PR) recusa imagem com EXIF, XMP ou o lugar da foto (o GPS do iPhone).
-- **O "Tentar de novo" não grava a mensagem em dobro:** o PR 20 reenvia com o mesmo identificador da mensagem, e o
-  servidor não grava o mesmo identificador duas vezes ([plano.md](fase3/plano.md), item 6 das travas do PR 20).
+  servidor, ou um repositório privado só para elas. Por isso: só o prato, de cima, com o fundo neutro, sem pessoas, mãos,
+  rótulos com nome nem nada da casa; as fotos chegam pelo app do Claude, nunca pelo site do GitHub; e o PR as regrava
+  sem metadados e as confere antes do primeiro commit. O `ensaio_foto.mjs --conferir` (em todo PR) recusa, na dúvida, o
+  que não for imagem limpa: metadados (EXIF, XMP, IPTC, o lugar da foto, o GPS do iPhone), formato que ele não lê
+  inteiro, arquivo fora do padrão `<id>.jpg` e mais de um arquivo por foto.
+- **O "Tentar de novo" não grava a mensagem em dobro:** o PR 20 reenvia com o mesmo identificador da mensagem e traz o
+  SQL do `id_local` em `toada.mensagens`, único por pessoa ([plano.md](fase3/plano.md), item 6 das travas do PR 20).
 
 ## DEC-192 — A conversa quando a Dani não responde, os tetos do dia e a ordem para ligar a Dani e a foto
 

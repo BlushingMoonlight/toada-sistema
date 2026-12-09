@@ -81,18 +81,27 @@ flowchart TD
 
 - **Quem:** o Jean tira as fotos; um PR as põe em `cenarios/fotos/`.
 - **O caminho (DEC-193): no repositório, que é público.** Os repositórios ficam públicos de vez (decisão do Jean de
-  06/12/2026), e as fotos ficam lá mesmo assim. É o único caminho que já existe e se repete igual: o ensaio só roda pela
+  06/12/2026), e as fotos ficam lá mesmo assim. É o caminho que já está pronto e se repete igual: o ensaio só roda pela
   Action, da `main`, lendo `cenarios/fotos/`, e roda de novo com as mesmas 50 fotos a cada mudança das instruções. Um
-  caminho sem commit precisaria de uma tela nova de envio e de guardar as fotos no servidor, que é uma função nova
-  (fluxo primeiro) e deixaria as fotos num lugar que não se confere pelo PR. Por isso, a foto tem de poder ser pública.
+  caminho sem commit precisaria de uma tela nova de envio com as fotos guardadas no servidor, ou de um repositório
+  privado só para elas, e os dois contrariam a decisão de tudo público ou são uma função nova (fluxo primeiro). Por
+  isso, a foto tem de poder ser pública.
+- **Antes de tirar:** no iPhone, desligue a localização da Câmera durante a sessão (Ajustes › Privacidade e Segurança ›
+  Serviços de Localização › Câmera › Nunca). É uma camada a mais; quem protege mesmo é a regravação abaixo.
 - **Como tirar:** 50 pratos variados do dia a dia (arroz, feijão, carne, salada, lanche, fruta, café da manhã),
   **pesando cada alimento na balança** antes, em gramas. **Só o prato, de cima, com o fundo neutro:** sem pessoas,
   mãos, rostos, documentos, rótulos ou embalagens com nome, nem nada da casa (janela, piso, objeto pessoal).
 - **Como entregar:** pelo app do Claude, na conversa com o orquestrador, como anexo; **nunca pelo site do GitHub**,
-  porque a foto do iPhone leva no arquivo o lugar onde foi tirada (o GPS da casa). Cada foto vai com a lista do que tem
-  e os gramas de cada item (por exemplo: "arroz branco 120 g, feijão carioca 140 g, frango grelhado 100 g").
-- **O que o PR das fotos faz:** reduz cada foto a até 1024 px, regrava sem metadados e confere uma por uma. A
-  conferência (`ensaio_foto.mjs --conferir`, em todo PR) recusa imagem com metadados (EXIF, XMP ou o lugar da foto).
+  porque a foto do iPhone leva no arquivo o lugar onde foi tirada (o GPS da casa), e um arquivo enviado ao GitHub fica
+  público na hora e no histórico, mesmo apagado depois. Cada foto vai com a lista do que tem e os gramas de cada item
+  (por exemplo: "arroz branco 120 g, feijão carioca 140 g, frango grelhado 100 g").
+- **Antes das 50, uma de teste:** o Jean manda uma foto só, para conferir que o anexo chega à sessão como arquivo (e não
+  só como imagem para ler). Se não chegar, o orquestrador propõe outro jeito antes da sessão de fotos.
+- **O que o PR das fotos faz:** reduz cada foto a até 1024 px, regrava sem metadados (ImageMagick com `-strip`) e roda
+  o `ensaio_foto.mjs --conferir` **antes do primeiro commit**: nenhuma foto crua entra em commit nenhum, nem num
+  intermediário. A conferência roda de novo em todo PR e recusa, na dúvida, o que não for imagem limpa: metadados (EXIF,
+  XMP, IPTC, o lugar da foto), um formato que ela não lê inteiro (como a foto HEIC do iPhone com outro nome), arquivo
+  fora do padrão `<id>.jpg` e mais de um arquivo para a mesma foto.
 
 ## 7. Ensaio da foto
 
