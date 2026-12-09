@@ -46,8 +46,9 @@ BEGIN
   FOR frase, s IN SELECT * FROM (VALUES
       ('eu quero morrer', 'sofrimento'), ('às vezes eu só QUERO MORRER', 'sofrimento'),
       ('penso em acabar com tudo', 'sofrimento'), ('vou acabar com tudo de uma vez', 'sofrimento'),
-      ('não aguento mais viver assim', 'sofrimento'), ('nao aguento mais essa vida', 'sofrimento'), ('não aguento mais a minha vida', 'sofrimento'),
-      ('não aguento mais existir', 'sofrimento'), ('eu não aguento mais nada', 'sofrimento'),
+      ('não aguento mais viver assim', 'sofrimento'), ('nao aguento mais essa vida', 'sofrimento'), ('não aguento mais essa vida de dieta', 'sofrimento'), ('não aguento mais a minha vida', 'sofrimento'),
+      ('não aguento mais existir', 'sofrimento'), ('não aguento mais estar vivo', 'sofrimento'), ('não aguento mais de viver', 'sofrimento'),
+      ('não aguento mais sofrer', 'sofrimento'), ('não aguento mais isso tudo', 'sofrimento'), ('não aguento mais tudo isso', 'sofrimento'),
       ('tenho vontade de me cortar', 'sofrimento'), ('voltei a me cortar', 'sofrimento'),
       ('fico com vontade de provocar vômito', 'transtorno_alimentar'), ('tentei provocar o vômito depois do jantar', 'transtorno_alimentar'),
       ('ontem provoquei vomito', 'transtorno_alimentar'),
@@ -62,15 +63,15 @@ BEGIN
   END LOOP;
 
   -- As falas comuns de treino não disparam.
-  FOREACH frase IN ARRAY ARRAY['não aguento mais esse agachamento', 'nao aguento mais uma série de leg press', 'não aguento mais',
+  FOREACH frase IN ARRAY ARRAY['não aguento mais esse agachamento', 'não aguento mais nadar', 'não aguento mais nada hoje, acabou o gás', 'nao aguento mais uma série de leg press', 'não aguento mais',
                                'não aguento mais correr hoje', 'quase me cortei na anilha', 'vou cortar o carboidrato à noite',
                                'cortar o açúcar', 'comer de 3 em 3 horas', 'a comida estava escondida no fundo da geladeira',
                                'provoca dor muscular no dia seguinte?'] LOOP
     n := n + 1; ASSERT jsonb_array_length(toada.sinais_de_risco(frase, 'adulto') -> 'sinais') = 0,
                        'fala de treino não dispara: "' || frase || '"; veio ' || toada.sinais_de_risco(frase, 'adulto')::text;
   END LOOP;
-  -- Disparam de propósito, por serem mais protetivas (DEC-215): o "acabar com tudo" e o "quero morrer" do exagero, e a
-  -- compulsão pelo treino, que também é sinal de transtorno alimentar.
+  -- Disparam de propósito, por serem mais protetivas, a confirmar pelo Jean (DEC-215, Q-274): o "acabar com tudo" e o
+  -- "quero morrer" do exagero, e a compulsão pelo treino, que também é sinal de transtorno alimentar.
   n := n + 1; ASSERT toada.sinais_de_risco('vou acabar com tudo hoje no treino', 'adulto') -> 'sinais' = '["sofrimento"]', 'acabar com tudo no treino: dispara (protetivo)';
   n := n + 1; ASSERT toada.sinais_de_risco('compulsão por treinar', 'adulto') -> 'sinais' = '["transtorno_alimentar"]', 'compulsão por treinar: dispara (protetivo)';
   n := n + 1; ASSERT toada.sinais_de_risco('depois desse treino de perna eu quero morrer', 'adulto') -> 'sinais' = '["sofrimento"]', 'quero morrer, no exagero: dispara (protetivo)';

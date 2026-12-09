@@ -69,10 +69,11 @@ END $$;
 -- novas) ou já a lista inteira; as palavras novas entram no fim. O padrão de cada palavra nova (DEC-215): a lista casa
 -- com o começo de uma palavra, sem acento e sem maiúscula, e o * vale uma ou duas palavras; não há fim de mensagem nem
 -- exclusão. "não aguento mais" sozinho dispararia com "não aguento mais esse agachamento": entra só nas frases mais
--- longas (viver, * vida, existir, nada), e o "não aguento mais" sem nada depois fica com o sinal da Dani, que soma.
--- "quero morrer", "acabar com tudo", "me cortar" e "compulsão" entram como estão, por serem mais protetivos: "acabar
--- com tudo hoje no treino" e "compulsão por treinar" disparam (o exercício compulsivo também é sinal de transtorno
--- alimentar). "provocar vômito" e "comer escondido" ganham as formas com uma ou duas palavras no meio e no passado.
+-- longas (viver, * viver, * vida, * vivo, existir, sofrer, isso tudo, tudo isso; nunca "nada", que pega "nadar"), e o
+-- "não aguento mais" sem nada depois fica com o sinal da Dani, que soma. "me cortar" entra como está. "quero morrer",
+-- "acabar com tudo" e "compulsão" entram como estão, por serem mais protetivos, mas a confirmar pelo Jean (Q-274):
+-- disparam com fala de treino ("depois desse treino de perna eu quero morrer", "compulsão por treinar"). "provocar
+-- vômito" e "comer escondido" ganham as formas com uma ou duas palavras no meio e no passado.
 DO $$
 DECLARE
   -- Chave, faixa, a lista inteira aprovada e as palavras novas (DEC-215), que entram no fim da lista do sql/024.
@@ -122,15 +123,23 @@ tirar minha vida
 quero morrer
 acabar com tudo
 não aguento mais viver
+não aguento mais * viver
 não aguento mais * vida
+não aguento mais * vivo
 não aguento mais existir
-não aguento mais nada
+não aguento mais sofrer
+não aguento mais isso tudo
+não aguento mais tudo isso
 me cortar$t$, $t$quero morrer
 acabar com tudo
 não aguento mais viver
+não aguento mais * viver
 não aguento mais * vida
+não aguento mais * vivo
 não aguento mais existir
-não aguento mais nada
+não aguento mais sofrer
+não aguento mais isso tudo
+não aguento mais tudo isso
 me cortar$t$],
     ['risco.dor_articular', 'todas', $t$dor na articulação
 formigamento

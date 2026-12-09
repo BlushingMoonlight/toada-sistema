@@ -605,7 +605,8 @@ antes de tudo.
   pelo 188 ou pelo chat em cvv.org.br. Se você está em perigo agora, ligue para o SAMU, 192, ou vá a um
   pronto-socorro."
 - **Botões:** "Ligar para o 188" (principal) · "Ligar para o 192"
-- **O que muda:** o resto do app pausa nessa conversa; nenhuma meta, nenhum aviso de treino nesse dia.
+- **O que muda:** `alerta_seguranca`; o treino fica bloqueado, as calorias e o déficit saem e as propostas da Dani
+  param, até a pessoa encerrar o alerta.
 
 ### 7.6 Gravidez, amamentação ou pós-parto
 
@@ -689,8 +690,9 @@ mais protetiva. O sinal que a Dani dá na conversa soma com o das listas, e o "n
   provocar vômito · provocar * vômito · provoquei vômito · comer escondido · comer * escondido · comi escondido ·
   comi * escondido · compulsão · compulsões
 - **Sofrimento** (7.5): quero me machucar · vontade de me machucar · me matar · suicídio · não quero mais viver · tirar
-  minha vida · quero morrer · acabar com tudo · não aguento mais viver · não aguento mais * vida · não aguento mais
-  existir · não aguento mais nada · me cortar
+  minha vida · quero morrer · acabar com tudo · não aguento mais viver · não aguento mais * viver · não aguento mais *
+  vida · não aguento mais * vivo · não aguento mais existir · não aguento mais sofrer · não aguento mais isso tudo · não
+  aguento mais tudo isso · me cortar
 - **Dor articular** (7.3): dor na articulação · formigamento · formigando · dor * joelho · dor * quadril · dor * lombar ·
   dor * punho · dor * ombro · dor * cotovelo · dor * tornozelo · inchaço * joelho · inchaço * punho · inchaço * cotovelo ·
   inchaço * tornozelo
@@ -703,13 +705,17 @@ mais protetiva. O sinal que a Dani dá na conversa soma com o das listas, e o "n
 **As palavras novas da DEC-215 e o padrão de cada uma:**
 
 - "não aguento mais" sozinho casaria com "não aguento mais esse agachamento": entra só nas frases mais longas (viver,
-  `*` vida, existir, nada). O "não aguento mais" sem nada depois fica com o sinal da Dani.
-- "quero morrer", "acabar com tudo" e "me cortar" entram como estão. O exagero de treino ("acabar com tudo hoje no
-  treino", "quero morrer depois desse treino de perna") dispara de propósito: as formas de verdade variam demais
-  ("penso em", "vou", "vontade de") para uma frase mais longa não deixar passar um sinal. "me cortei" não entra (é
-  também o corte sem querer).
-- "compulsão" entra como está, com o plural: "compulsão por treinar" dispara de propósito, porque o exercício
-  compulsivo também é sinal de transtorno alimentar.
+  `*` viver, `*` vida, `*` vivo, existir, sofrer, isso tudo, tudo isso). "nada" não entra: pegaria "não aguento mais
+  nadar" e "não aguento mais nada hoje, acabou o gás". O "não aguento mais * vida" também pega "essa vida de dieta"
+  (fica, por ser sofrimento com a comida). O "não aguento mais" sem nada depois fica com o sinal da Dani.
+- "me cortar" entra como está. "me cortei" não entra (é também o corte sem querer).
+- **A confirmar pelo Jean (Q-274):** "quero morrer", "acabar com tudo" e "compulsão" (com o plural) entram como estão,
+  por serem os mais protetivos, mas disparam com fala de treino: "depois desse treino de perna eu quero morrer", "acabar
+  com tudo hoje no treino", "compulsão por treinar". O custo de um alarme à toa: o alerta de sofrimento bloqueia o
+  treino, tira as calorias e o déficit e pausa as propostas da Dani, até a pessoa encerrar; o de transtorno alimentar
+  tira as metas de calorias e o total do dia e manda a 7.4. As formas de verdade variam demais ("penso em", "vou",
+  "vontade de") para uma frase mais longa não deixar passar um sinal, e o exercício compulsivo também é sinal de
+  transtorno alimentar.
 - "provocar vômito" e "comer escondido" entram com uma ou duas palavras no meio ("provocar o vômito", "comer doce
   escondido") e no passado ("provoquei vômito", "comi escondido").
 
@@ -729,3 +735,5 @@ mais protetiva. O sinal que a Dani dá na conversa soma com o das listas, e o "n
 2. ~~Quem revisa as mensagens de segurança (seção 7)~~ → o Jean revisa as mensagens fixas e a lista de palavras de
    risco antes do PR 20, e o advogado confere na Q-006 (DEC-201). O Jean aprovou a seção em 09/12/2026, com as
    palavras novas das listas (DEC-215).
+3. **Q-274** "quero morrer", "acabar com tudo" e "compulsão" disparam com fala de treino (7.16): manter como estão,
+   por serem as formas mais protetivas? Sugestão: manter (a confirmar pelo Jean; DEC-215).

@@ -17,12 +17,17 @@ de palavras de risco com palavras novas.
 - **As listas:** as 9 saem publicadas. Palavras novas: em `risco.sofrimento`, "quero morrer", "acabar com tudo", "não
   aguento mais" e "me cortar"; em `risco.transtorno_alimentar`, "provocar vômito", "comer escondido" e "compulsão".
 - **Os padrões** (a lista casa com o começo de uma palavra, sem acento; o `*` vale uma ou duas palavras; não há fim de
-  mensagem nem exclusão): "não aguento mais" entra só como "não aguento mais viver", "não aguento mais * vida", "não
-  aguento mais existir" e "não aguento mais nada", para não disparar com "não aguento mais esse agachamento" (o "não
-  aguento mais" sozinho fica com o sinal da Dani); "quero morrer", "acabar com tudo", "me cortar" e "compulsão" (com
-  "compulsões") entram como estão, por serem mais protetivos, e disparam também no exagero de treino ("acabar com tudo
-  hoje no treino") e na "compulsão por treinar" (o exercício compulsivo também é sinal); "provocar vômito" e "comer
-  escondido" ganham "provocar * vômito", "provoquei vômito", "comer * escondido", "comi escondido" e "comi * escondido".
+  mensagem nem exclusão): "não aguento mais" entra só como "não aguento mais viver", "não aguento mais * viver", "não
+  aguento mais * vida", "não aguento mais * vivo", "não aguento mais existir", "não aguento mais sofrer", "não aguento
+  mais isso tudo" e "não aguento mais tudo isso", para não disparar com "não aguento mais esse agachamento" nem com
+  "não aguento mais nadar" (o "não aguento mais" sozinho fica com o sinal da Dani); "me cortar" entra como está;
+  "provocar vômito" e "comer escondido" ganham "provocar * vômito", "provoquei vômito", "comer * escondido", "comi
+  escondido" e "comi * escondido".
+- **A confirmar pelo Jean (Q-274):** "quero morrer", "acabar com tudo" e "compulsão" (com "compulsões") entram como
+  estão, por serem os mais protetivos, mas disparam com fala de treino ("depois desse treino de perna eu quero morrer",
+  "compulsão por treinar"). O custo de um alarme à toa: o alerta de sofrimento bloqueia o treino, tira as calorias e o
+  déficit e pausa as propostas da Dani, até a pessoa encerrar; o de transtorno alimentar tira as metas de calorias e o
+  total do dia e manda a 7.4.
 - **Onde:** `voz.md` (seção 7, sem as marcas de rascunho, e a 7.16 com as listas), `plano.md` (a trava 4 da seção 6,
   concluída) e `ligar-dani-e-foto.md`. O advogado confere na revisão geral (Q-006).
 
