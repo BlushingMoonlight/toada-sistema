@@ -179,7 +179,7 @@ anterior desta pesquisa (18 anos na primeira versão) foi substituída por essa 
   prudente: **aplicar a regra do vínculo com o responsável para quem tem de 14 a 16 anos**, mesmo que ela acabe
   valendo só para redes sociais. É o lado seguro da divergência. Confirmar é tarefa jurídica do Jean (Q-065, DEC-036).
 - **Decisão do Jean (DEC-035):** o Toada vai além: o vínculo vale **de 14 a 17 anos**, com a mesma área do
-  responsável em toda a faixa. Cobre as duas leituras da lei e o contrato com menor da assinatura (DEC-024).
+  responsável em toda a faixa. Cobre as duas leituras da lei e o contrato com menor da assinatura (DEC-024; a assinatura saiu, DEC-150).
 - Não dá para confiar só na data de nascimento digitada. Num site, não existe o sinal de idade da loja de apps; o método
   (por exemplo, a confirmação pelo responsável no vínculo, ou um serviço de aferição) é tarefa jurídica do Jean (Q-064, DEC-036).
 - Dados de saúde de adolescentes: minimizar ainda mais. O responsável vê configurações e consentimentos, não a

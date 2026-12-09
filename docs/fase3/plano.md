@@ -61,7 +61,7 @@ anterior e de o Jean testar num iPhone e num iPad de verdade (Q-060).
 | **3. Corrida, caminhada e bike** | Os planos até 21 km, o preparo do dia (água, sal e comida), registrar a atividade, o clima. A Polar inteira: conectar com o consentimento, o treino importado, a regra que junta, a análise da sessão, os padrões de risco, desconectar | 42 e 63; 43, 45, 47, 48 e 49 | `013_atividades_clima`; `014_relogios` (conexões, tokens cifrados numa tabela separada, treinos importados, amostras, dados do dia) |
 | **4. Evolução** | O peso pela tendência, as medidas e a bioimpedância, a gordura estimada, a força, a corrida e a bike, o resumo e o ajuste da semana, os exames (e os do adolescente, pelo responsável), o retorno do mês e o relatório, os testes, os itens do Modo profissional | 60 a 62; 64 a 66; o Modo profissional no 35, 36 e 40 | `015_evolucao` (pesagens e medidas, se não vieram na 1); `016_exames`; `017_testes_retorno` |
 | **5. Voz** | Registrar falando; entrar com a Apple ou o Google | a voz no 30; Apple e Google no 10 | — (as tabelas da 1 bastam) |
-| **6. Zepp** (por último) | A Zepp, igual à Polar | 46; a parte da Zepp no 43 e no 49 | — (as tabelas da 3 bastam) |
+| ~~**6. Zepp**~~ | Saiu (DEC-203): a parceria da Zepp só aceita empresa, e o Toada não tem CNPJ; quem usa Amazfit registra à mão | — (o 46 e a parte da Zepp no 43 e no 49 não são construídos) | — |
 
 ### Entrega 1, em mais detalhe
 
@@ -81,7 +81,7 @@ anterior e de o Jean testar num iPhone e num iPad de verdade (Q-060).
 ### As telas reais
 
 - **Onde:** no `toada`, na pasta `app/` (DEC-132), servida pelo GitHub Pages em
-  `https://blushingmoonlight.github.io/toada/app/`, sem domínio próprio por enquanto (DEC-015, DEC-103). O protótipo
+  `https://blushingmoonlight.github.io/toada/app/`, sem domínio próprio, de vez (DEC-015, DEC-103, DEC-203). O protótipo
   continua em `prototipo/`, com `noindex`.
 - **Como:** cada tela real nasce da tela **aprovada na prancheta** (`docs/design/pranchetas.md`), com o mesmo `data-tela`
   do protótipo, os mesmos tokens e os mesmos componentes; o HTML do protótipo serve de base só no que a prancheta não
@@ -152,10 +152,9 @@ antes do primeiro usuário de verdade.
 
 ### 1. O nome e os endereços (DEC-102, DEC-103)
 
-O app se chama **Toada** (DEC-102). **Sem domínio por enquanto** (DEC-103): ele fica meses em teste como PWA no GitHub
-Pages, e a API no endereço automático do Dokploy. O domínio, a marca no INPI e o @ ficam para antes do lançamento
-(Q-183). Mudar de endereço um dia muda a origem do app (a pessoa entra de novo e reinstala): a troca se faz antes de ter
-usuário de verdade.
+O app se chama **Toada** (DEC-102). **Sem domínio, de vez** (DEC-103, DEC-203): o Toada é só para os amigos do Jean,
+sem CNPJ, sem venda, sem marca no INPI, sem @ e sem domínio. O app fica como PWA no GitHub Pages, e a API no endereço
+automático do Dokploy.
 
 1. **O app:** `https://blushingmoonlight.github.io/toada/` (o GitHub Pages do repositório `toada`, passo 4.3).
 2. **A API:** o endereço automático que o Dokploy deu ao n8n,
@@ -285,11 +284,11 @@ O detalhe; a lista é a saas-standards#2.
      algum estiver diferente (nível 2).
   A credencial foi criada em 09/12/2026. O que falta para ligar a Dani e a foto, em ordem e passo a passo, está em
   [ligar-dani-e-foto.md](ligar-dani-e-foto.md).
-- **E-mail de envio (DEC-111):** o Resend, com o domínio **duartecavalheiro.com**, que o Jean já tem verificado, até o
-  Toada ter domínio próprio (DEC-103). O Jean criou a chave sozinho no Resend ("Toada n8n (envio)", só envio) e a
+- **E-mail de envio (DEC-111):** o Resend, com o domínio **duartecavalheiro.com**, que o Jean já tem verificado, de vez
+  (DEC-203: o Toada não tem domínio próprio). O Jean criou a chave sozinho no Resend ("Toada n8n (envio)", só envio) e a
   gravou direto no n8n como a credencial "Resend (Toada)" em 05/12/2026, antes do PR 4 da entrega 1 (o workflow 10); ela
   não passou pelo orquestrador nem por chat. O workflow a cita pelo nome.
-- **Polar** (antes da entrega 3) e **Zepp** (na entrega 6): as tarefas de `questoes-abertas.md`.
+- **Polar** (antes da entrega 3): a tarefa de `questoes-abertas.md`. A Zepp saiu (DEC-203).
 
 ### 6. Antes do primeiro usuário de verdade
 
@@ -297,9 +296,9 @@ O detalhe; a lista é a saas-standards#2.
 
 1. **A restauração do backup da VPS testada** (DEC-110): o banco do app vai junto com a cópia da VPS inteira da
    Hostinger. Nenhum usuário de verdade entra antes de uma restauração de teste dar certo.
-2. **O e-mail do código no domínio do Toada** (DEC-111), quando houver o domínio (Q-183): a troca muda o remetente que
-   a pessoa vê, então vem antes do primeiro usuário de verdade.
-3. As tarefas jurídicas de `questoes-abertas.md` que valem para o lançamento: a revisão geral de dados e saúde (Q-006)
+2. ~~O e-mail do código no domínio do Toada~~: saiu (DEC-203). O Toada não terá domínio, e o e-mail fica no
+   duartecavalheiro.com (DEC-111).
+3. As tarefas jurídicas de `questoes-abertas.md` que valem antes do primeiro usuário de verdade: a revisão geral de dados e saúde (Q-006)
    com um advogado (DEC-110); o Resend na Política de Privacidade e, se for o caso, nas cláusulas-padrão (DEC-111);
    a aferição de idade (Q-064), o que o responsável vê (Q-065), o encarregado de dados (Q-013), os textos fixos de
    segurança (Q-016) e a licença do n8n para os tokens dos relógios (Q-173, antes da entrega 3).
@@ -322,8 +321,5 @@ O detalhe; a lista é a saas-standards#2.
 
 As Q-175 a Q-179, a Q-181, a Q-182 e a Q-185 foram respondidas (DEC-095 a DEC-099, DEC-101, DEC-102 e DEC-105), e a
 Q-061 também (a VPS fica em São Paulo). A Q-180 (o Supabase como operador) saiu com o Supabase (DEC-110), e a Q-184
-(o e-mail dos códigos) virou a DEC-111. Fica uma, também em [questoes-abertas.md](../questoes-abertas.md):
-
-1. **Q-183 Antes do lançamento: a marca, o @ e o domínio** (DEC-103). A busca e o pedido de "Toada" no INPI (classes
-   9, 41, 42 e 44), o @ no Instagram e o domínio (o `toada.app` e o `toadaapp.com.br` estavam livres em
-   01/12/2026; [pesquisa/marca.md](../pesquisa/marca.md)). Tarefa do Jean.
+(o e-mail dos códigos) virou a DEC-111. A Q-183 (a marca, o @ e o domínio) saiu com a DEC-203: o Toada é só para os
+amigos do Jean, sem marca, sem @ e sem domínio. Nenhuma fica aberta aqui.

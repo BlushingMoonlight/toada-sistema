@@ -1,5 +1,8 @@
 # Toada: riscos de marca, domínio, @ e lojas
 
+> **Sem marca, domínio nem @ (DEC-203).** O Toada é só para os amigos do Jean e fica no endereço do GitHub Pages; fica
+> só como registro da pesquisa.
+
 Consultado em 01/12/2026, junto com a escolha do nome ([nome-app.md](nome-app.md), DEC-102). A versão de 19/11/2026
 tratava do nome antigo; o resumo dela está no anexo do `nome-app.md`.
 
@@ -121,11 +124,10 @@ Exemplo: uma "Toada" de música e o Toada de treino. A exceção é a marca de "
 
 ## Questões abertas para o Jean
 
-1. **Q-183** Antes do lançamento: o INPI, o @ e o domínio da marca Toada (tarefa do Jean).
-2. **Q-011** O pedido da marca no INPI (pessoa física ou CNPJ; com ou sem agente) e a busca de "Dani" (tarefa
-   jurídica do Jean).
+1. ~~**Q-183** O INPI, o @ e o domínio da marca Toada~~ → saíram (DEC-203).
+2. ~~**Q-011** O pedido da marca no INPI e a busca de "Dani"~~ → saíram (DEC-203).
 
-Nenhuma decisão de produto em aberto; o resto é tarefa.
+Nenhuma questão em aberto: o Toada é só para os amigos do Jean, sem marca, sem @ e sem domínio (DEC-203).
 
 ## Fontes
 

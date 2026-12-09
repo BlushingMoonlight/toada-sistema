@@ -1,5 +1,9 @@
 # Integrações com relógios: Polar e Zepp
 
+> **A Zepp saiu (DEC-203, 09/12/2026):** a parceria da Zepp só aceita empresa, com o CNPJ, e o Toada é só para os
+> amigos do Jean, sem CNPJ. Fica só a Polar; quem usa Amazfit registra à mão (DEC-077). O que este levantamento diz da
+> Zepp fica só como registro da pesquisa.
+
 Consultado em 20/11/2026. Frente das integrações (DEC-075 a DEC-078), parte 1: o levantamento. O encaixe no fluxo
 (`dados.md`, `motor.md`, `ia.md`, `arvore.md`, `jornadas.md`, `arquitetura.md`, `administrador.md`) vem depois da
 leitura do Jean e do revisor, um PR por documento.
@@ -249,6 +253,9 @@ Fonte: [Polar API Limited License Agreement](https://www.polar.com/en/legal/pola
   propaganda sem autorização escrita (seção 7).
 
 ## 2. Zepp (Amazfit)
+
+> **Saiu (DEC-203):** o cadastro da parceria é de empresa (seção 2.6), e o Toada não tem CNPJ: a integração não será
+> pedida. As seções 2.1 a 2.6 ficam só como registro.
 
 ### 2.1 O que existe
 
@@ -668,7 +675,7 @@ Todas consultadas em 20/11/2026.
   proponho não importar; a nota do sono poderia entrar só como contexto da Dani.
 - **Q-169** A parceria da Zepp: o ZeppBridge, um projeto aberto, virou parceiro. Mesmo assim, o pedido sai com o CNPJ,
   como na DEC-075? E quando pedir: proponho junto com o servidor da Fase 3, com o site e a política de privacidade
-  prontos.
+  prontos. (Depois: a Zepp saiu, DEC-203.)
 - **Q-170** Tarefa jurídica do Jean: o acordo da Polar exige permissão explícita para mandar dados a "fontes externas".
   A OpenAI, que lê o treino para a Dani, é uma delas (depois: a DEC-186 trocou pela Anthropic). Basta pôr no consentimento de conexão do relógio que a Dani usa
   a OpenAI? O acordo também segue a lei da Finlândia e deixa a Polar cortar o acesso a qualquer momento.

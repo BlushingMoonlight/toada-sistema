@@ -77,7 +77,7 @@ nutricionista".
 | Ritmo | Minutos e segundos por km | 6:10 por km |
 | Hora | "h" sem zero à esquerda | 7h · 18h30 |
 | Data | Sempre de `data-data` (DEC-048). Data de outro ano mostra o ano. No protótipo, cada tela declara o seu "hoje" (`data-hoje`), e nenhum registro passa dele; um plano futuro leva `data-futuro` | Quinta, 19 de novembro · Quarta, 12 de novembro de 2025 |
-| Dinheiro | "R$", vírgula | R$ 19,90 por mês |
+| Dinheiro | "R$", vírgula | R$ 12,50 (o Toada é gratuito, DEC-150: dinheiro só aparece no administrador, no custo de IA) |
 | Faixas | "de 14 a 17 anos" | — |
 
 ## 3. O tom ajustável (DEC-020)

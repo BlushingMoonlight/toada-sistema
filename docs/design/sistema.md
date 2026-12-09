@@ -47,8 +47,8 @@ forte para `#7C8594`.
 - **O azul é a marca e a ação principal**; não é cor de estado, então nunca vira "nota" (DEC-040).
 - **Vermelho só para erro e sinal de risco** (DEC-045): campo com erro, falha de tela, alerta de segurança, o botão
   de perigo. **Nunca** em comida, peso ou treino: meta não cumprida não é erro.
-- **Atenção (âmbar):** pagamento atrasado, teste acabando, conta pausada.
-- **No plano (verde):** uma confirmação (assinatura ativa). Não é usado para "acertou a meta".
+- **Atenção (âmbar):** conta pausada (o pagamento atrasado e o teste acabando saíram com a assinatura, DEC-150).
+- **No plano (verde):** uma confirmação (a "assinatura ativa" saiu com a DEC-150). Não é usado para "acertou a meta".
 - **Estado nunca só pela cor:** sempre cor, ícone e palavra (o aviso tem ícone e título; a barra de progresso tem o
   número ao lado; a seção atual tem o ícone cheio e o nome em destaque).
 
@@ -131,7 +131,7 @@ A página `prototipo/componentes/` mostra cada um em todos os estados:
 | Cabeçalho, voltar, Dani | `.cabecalho`, `.voltar`, `.botao-dani`, `.dia`, `.saudacao` | Topo de toda tela |
 | Bloco e proposta | `.bloco`, `.proposta`, `.rotulo`, `.acoes` | Hoje, Comida, Treino |
 | Mensagem da Dani e conversa | `.dani` (e `.dani--titulo`, a mensagem como título do dia), `.balao`, `.balao--pessoa`, `.compositor` | Hoje, conversa |
-| Avisos | `.aviso--risco`, `--atencao`, `--bom`; `.recado` (Desfazer) | Hoje, assinatura, todo registro |
+| Avisos | `.aviso--risco`, `--atencao`, `--bom`; `.recado` (Desfazer) | Hoje, todo registro |
 | Medidas e progresso | `.medidas`, `.medida`, `.progresso`; `.aprox` (~650 kcal, DEC-019) | Comida, Evolução |
 | Metas do dia | `.metas`, `.meta` (uma linha por meta, com a barra embaixo; DEC-116) | Hoje, conversa, Comida, Começo |
 | "Por que este número" | `.numero-tela`, `.partes`, `.parte` (DEC-116) | PQ |

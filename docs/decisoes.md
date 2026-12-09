@@ -3,7 +3,43 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-198**.
+Próximo número livre: **DEC-204**.
+
+## DEC-203 — O Toada é só para os amigos do Jean
+
+09/12/2026. Decisão do Jean, pelo orquestrador. Saiu no PR do Toada só para os amigos, no `toada-sistema` e no
+`toada`. Responde a Q-011 e a Q-183.
+
+- **O que é:** o Toada é só para os amigos do Jean, por convite (o "Pedir para entrar" e o aceite do Jean, DEC-150).
+  Não é produto para lançar, vender nem registrar: **sem CNPJ, sem venda, sem marca no INPI** (nem "Toada" nem
+  "Dani"), **sem @ e sem domínio**.
+- **O endereço é o do GitHub Pages, de vez:** `https://blushingmoonlight.github.io/toada/` (o site na raiz e o app em
+  `app/`), e a API no endereço automático do Dokploy (DEC-103). Não há "dia do domínio": a troca de origem do app (a
+  pessoa entra de novo e reinstala) deixa de ser um risco do plano.
+- **O e-mail do código** fica no domínio que já usa, o duartecavalheiro.com, pelo Resend (DEC-111), de vez; a troca de
+  remetente sai do passo 6 do plano.
+- **A Zepp sai.** A parceria de dados da Zepp (dev.huami.com) só aceita empresa, com o CNPJ (DEC-075). Sem CNPJ, a
+  integração da Zepp sai do plano: a entrega 6 deixa de existir, o workflow 46 e a parte da Zepp no 43 e no 49 não são
+  construídos, e quem usa Amazfit registra à mão, como quem não tem relógio (o "sem plano B" da DEC-077). O desenho da
+  Zepp fica nos documentos e nos protótipos só como registro, fora do caminho, como a assinatura (DEC-150); onde um
+  documento de fluxo ainda diz "Polar ou Zepp", vale só a Polar. Os valores `relogio_zepp` dos `sql/` já aplicados
+  ficam (arquivo aplicado nunca é editado) e não são usados.
+- **A Polar fica:** a AccessLink é aberta a qualquer pessoa com conta Polar Flow, de graça e sem CNPJ; a entrega 3 não
+  muda.
+- **O que mais saiu por causa disso:** a tarefa de pedir a parceria da Zepp com o CNPJ; a busca e o pedido das marcas
+  no INPI, o @ no Instagram e o registro do `toada.app` e do `toadaapp.com.br` (a `pesquisa/marca.md` e a
+  `pesquisa/nome-app.md` ficam só como registro da pesquisa); o "antes do lançamento" do plano e das questões (o marco
+  passa a ser o primeiro usuário de verdade, que já era o do passo 6); o recorte de mercado e de preço da pesquisa de
+  concorrentes; os exemplos de assinatura que sobravam nos documentos de design.
+- **As questões que mudam de premissa, sem decidir por elas:** a Q-154 (a TBCA tem licença não comercial: o uso agora
+  é não comercial, só para os amigos) e a Q-173 (a licença Embed do n8n: sem venda). A Q-006 passa a ser "antes do
+  primeiro usuário de verdade". O site público, feito para ser achado por buscadores e IAs (DEC-151, DEC-155), vira a
+  Q-270.
+
+Marca em parte a DEC-009, a DEC-041, a DEC-075, a DEC-080, a DEC-084, a DEC-103, a DEC-111, a DEC-154 e a DEC-155.
+Aplicada em `fase3/plano.md`, `fluxo/` (`arvore.md`, `arquitetura.md`, `funcionalidades.md`, `jornadas.md`,
+`cenarios.md`, `site.md`, `ia.md`), `produto/visao.md`, `design/` (`marca.md`, `voz.md`, `sistema.md`, `telas.md`),
+`pesquisa/` e `questoes-abertas.md`; no `toada`, o comentário do `robots.txt` e os textos da Zepp nos protótipos.
 
 ## DEC-197 — As instruções da Dani sem nenhuma caloria para quem não vê calorias
 
@@ -1066,6 +1102,8 @@ do banco (o backup da VPS) leva a chave junto: contra ela o HMAC não protege, e
 
 ## DEC-155 — O site: os robôs de IA, o prazo, a medição e os guias
 
+Substituída em parte pela DEC-203: não há dia do domínio: o `robots.txt` do `toada` fica só como registro, e o Bytespider só seria barrado pela saída do repositório `blushingmoonlight.github.io` (DEC-154).
+
 06/12/2026. Respostas do Jean às Q-211 a Q-214, com as sugestões:
 
 - **Os robôs de IA (Q-211):** liberados, como no RXSync; só o Bytespider fica barrado. Os de busca e os de pedido da
@@ -1079,6 +1117,8 @@ do banco (o backup da VPS) leva a chave junto: contra ela o HMAC não protege, e
   revisão leva o nome dele.
 
 ## DEC-154 — Sem domínio próprio por enquanto
+
+Substituída em parte pela DEC-203: o endereço do GitHub Pages fica de vez, não "até ele decidir outra coisa"; não há dia do domínio nem troca de endereço.
 
 06/12/2026. Resposta do Jean à Q-210, **diferente da sugestão**: o site e o app ficam no endereço do GitHub Pages
 (`blushingmoonlight.github.io/toada/`) até ele decidir outra coisa, e o `toada.app` não é registrado agora (DEC-103
@@ -2207,6 +2247,8 @@ do Toada passa a ser feito no próprio HTML do protótipo, sem ferramenta de for
 
 ## DEC-111 — Os e-mails do código saem do duartecavalheiro.com, pelo Resend
 
+Substituída em parte pela DEC-203: o duartecavalheiro.com fica de vez; não há domínio do Toada para onde o envio passar.
+
 01/12/2026. Responde a Q-184.
 
 **A decisão do Jean:**
@@ -2376,6 +2418,8 @@ Supabase (DEC-095) se chamam **`toada`**. Os dois ainda não existiam: não há 
 `fluxo/arquitetura.md` e `sql/LEIA-ME.md`.
 
 ## DEC-103 — Sem domínio por enquanto: o app em teste no GitHub Pages
+
+Substituída em parte pela DEC-203: o GitHub Pages é o endereço de vez, sem "meses em teste" nem troca de endereço antes de ter usuário de verdade; a marca no INPI, o @ e o domínio (Q-183) saem.
 
 01/12/2026. Decisão do Jean. Substitui a DEC-038.
 
@@ -2624,6 +2668,8 @@ fonte. Aplicada em `dados.md` (`fonte`), `motor.md`, `ia.md`, `voz.md` e `arvore
 
 ## DEC-084 — A Polar agora; a Zepp desenhada e implementada por último
 
+Substituída em parte pela DEC-203: a Zepp não é implementada: a entrega 6 e o pedido de parceria com o CNPJ saem.
+
 20/11/2026. Respostas do Jean às Q-172 e Q-169 (comentário do revisor no PR #63). A **Polar** é trabalhada agora e
 implementada na entrega 3 (corrida, caminhada e bike). A **Zepp** fica desenhada por completo no esqueleto (DEC-010), mas
 é implementada **por último**, depois de todo o resto, numa entrega 6 só dela; o pedido de parceria com o CNPJ sai
@@ -2661,6 +2707,8 @@ número combinado. Aplicada em `motor.md` (peça 16), `dados.md` e no protocolo.
 
 ## DEC-080 — As tarefas dos relógios para o Jean
 
+Substituída em parte pela DEC-203: a tarefa de pedir a parceria da Zepp com o CNPJ sai.
+
 20/11/2026. Respostas do Jean às Q-170 e Q-173: ficam como **tarefas jurídicas** (`questoes-abertas.md`), sem mudar o
 desenho. Q-170: confirmar se o consentimento de conexão (DEC-086), que cita a OpenAI como destino, cumpre o acordo da
 Polar (lei da Finlândia; a parte da OpenAI foi substituída pela DEC-186: o destino é a Anthropic). Q-173: a licença Embed do n8n para guardar os tokens. Entram também as tarefas de criar o
@@ -2697,6 +2745,8 @@ Aplicado em `arvore.md`, `dados.md`, `jornadas.md`, `arquitetura.md`, `motor.md`
 mercado).
 
 ## DEC-075 — As integrações são só duas: Polar e Zepp
+
+Substituída em parte pela DEC-203: a Zepp sai, porque a parceria só aceita empresa e o Toada não tem CNPJ; a integração é só a Polar, e criar o cliente na Polar fica como tarefa do Jean, antes da entrega 3.
 
 20/11/2026. Decisão do Jean. O Toada se conecta a dois fabricantes de relógio, e só a eles:
 
@@ -3082,6 +3132,8 @@ de `funcionalidades.md`). Decisão do Jean.
 
 ## DEC-041 — A IA se chama Dani
 
+Substituída em parte pela DEC-203: a busca de "Dani" no INPI sai: o Toada não registra marca.
+
 19/11/2026. Responde a Q-073 e completa a DEC-008. Nos documentos de fluxo, "o personal" virou "a Dani"; "Personal"
 fica só em nomes internos (a área dos workflows 20 a 29 e a coluna "Usa" de `dados.md`). Antes de usar o nome em
 público, a busca de "Dani" no INPI (classes 9, 41 e 44) é **tarefa jurídica do Jean**. Decisão do Jean.
@@ -3345,6 +3397,8 @@ desenhado do mesmo jeito. Responde também a Q-025, a Q-026 e a Q-043 (o que ent
 e a ordem proposta está na árvore. Decisão do Jean.
 
 ## DEC-009 — Público: todos, desde o lançamento
+
+Substituída em parte pela DEC-203: o público são os amigos do Jean, por convite (DEC-150); não há lançamento.
 
 19/11/2026. Responde a Q-001. O Toada é para iniciantes, para quem está voltando e para quem já treina, desde o
 lançamento. O tom e o nível de detalhe se ajustam pela `experiencia` (ver `docs/fluxo/ia.md`). Decisão do Jean.

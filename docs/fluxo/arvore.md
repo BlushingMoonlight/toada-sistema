@@ -98,7 +98,7 @@ flowchart TD
     V --> V6["Saúde e segurança"]
     V --> V7["O que a Dani sabe"]
     V --> V8["Avisos"]
-    V --> V9["Apps conectados<br/>(Polar e Zepp)"]
+    V --> V9["Apps conectados<br/>(a Polar)"]
     V9 --> V9a["Conectar um relógio<br/>(consentimento, passo)"]
     V9 --> V9b["Um relógio conectado"]
     V --> V10["Privacidade e dados"]
@@ -365,7 +365,7 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 
 - **Para que serve:** saber o que fazer e se preparar.
 - **Ação principal:** "Registrar como foi" (depois da atividade). O Toada não grava o percurso: a pessoa usa o
-  relógio ou o celular, e registra aqui; com a Polar ou a Zepp conectada, o treino chega importado (DEC-075; o encaixe
+  relógio ou o celular, e registra aqui; com a Polar conectada, o treino chega importado (DEC-075, DEC-203; o encaixe
   está em [integracoes-relogios.md](../pesquisa/integracoes-relogios.md)).
 - **O que mostra:** o que fazer (tipo, distância ou tempo, ritmo ou intensidade); o preparo do dia: água antes,
   `sugestao_sal` quando faz sentido, o que comer antes; o clima, quando for relevante.
@@ -388,8 +388,8 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 
 #### Histórico (T7), Exercício (T8) e Plano da semana (T9) — 2 toques
 
-- **Histórico:** todas as sessões e atividades, da mais nova para a mais antiga, cada uma com a fonte (Toada, Polar,
-  Zepp). Ação principal: abrir uma; um treino que veio do relógio abre a análise (T11).
+- **Histórico:** todas as sessões e atividades, da mais nova para a mais antiga, cada uma com a fonte (Toada ou
+  Polar). Ação principal: abrir uma; um treino que veio do relógio abre a análise (T11).
 - **Exercício:** como fazer, os músculos, o padrão de movimento e a região que carrega (DEC-059), o histórico de
   cargas e o recorde. Ação principal: "Ver como fazer".
 - **Plano da semana:** a divisão, os dias, os horários. Ação principal: "Pedir mudança à Dani" (a mudança vira
@@ -432,7 +432,7 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 - **Vai para:** conversa ("Falar com a Dani", que já sabe de qual treino se trata), T7.
 - **De 14 a 17 (DEC-083):** a mesma análise, sem calorias e sem comparar o VO2 máx com tabelas de idade.
 - **Sem relógio:** um treino registrado à mão abre T6, e a Dani comenta na conversa só ritmo e esforço.
-- **Entrega:** 3 (Polar); a Zepp, na 6 (DEC-084).
+- **Entrega:** 3 (Polar, DEC-084); a Zepp saiu (DEC-203).
 
 - **Entrega:** 2.
 
@@ -598,7 +598,7 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 | Saúde e segurança (V6) | "Salvar" | `triagem_seguranca`, `gestacao`, `condicoes_saude`, `medicamentos_relevantes`, `lesoes_dores`, `historico_ta` (DEC-061), `historico_peso` (opcional, 18 ou mais, DEC-062), `suplementos` com a dose que a pessoa usa (para o teto, DEC-056), e o estado do `alerta_seguranca` (com "Já fui atendido" em cada alerta que vale, menos o de IMC por idade, que nunca aparece ao adolescente; DEC-175). Até a correção da saúde ganhar tela, a ação principal é "Registrar lesão ou dor" e o resto fica para leitura (DEC-177) | 2 |
 | O que a Dani sabe (V7) | "Apagar" (em cada item) | a `memoria`, item por item, com a data; apagar um item ou tudo | 2 |
 | Avisos (V8) | "Salvar" | `canal_aviso`, `limite_avisos`, horários de silêncio (de `horario_dormir` a `horario_acordar`; das 21h às 8h até a pessoa confirmar os horários, DEC-062), quais tipos de aviso receber | 2 |
-| Apps conectados (V9) | "Conectar a Polar" (ou a Zepp, a que não estiver conectada) | Polar e Zepp, cada uma com o estado (conectada, a conexão venceu, desconectada) e a última vez que mandou dados; abrir uma conectada vai a V9b (DEC-075, DEC-084) | 2 |
+| Apps conectados (V9) | "Conectar a Polar" | A Polar, com o estado (conectada, a conexão venceu, desconectada) e a última vez que mandou dados; abrir a conectada vai a V9b (DEC-075, DEC-084). A Zepp saiu (DEC-203): quem usa Amazfit registra à mão | 2 |
 | Conectar um relógio (V9a), tela de passo | "Autorizo e conectar a Polar" | o consentimento (DEC-086): todos os dados que entram, para quê, a fonte e a Anthropic como destino (DEC-186); "Agora não". O botão leva à conta da Polar (fora do Toada: entrar e aceitar) e volta a V9 com "Polar conectada". De 14 a 17, o adolescente conecta sozinho (DEC-083) | 3 (+ os toques no site da Polar) |
 | Um relógio conectado (V9b) | nenhuma (é leitura) | o que chega e desde quando, a versão do consentimento, a última sincronização; no fim e separado, "Desconectar", com a escolha entre manter ou apagar os dados que vieram dele (DEC-086) | 3 (desconectar: 5; 6 para apagar os dados, com a confirmação de nível 2) |
 | Aparência (V14) | "Salvar" (salva ao escolher) | o tema: "Como o aparelho" (padrão), "Claro" ou "Escuro" (DEC-044) | 2 |
@@ -809,7 +809,7 @@ estão aqui, sem redesenhar. A frente profissional (20/11/2026) acrescenta itens
 | 3. Corrida, caminhada e bike | Planos, preparo do dia (água, sal e comida), registro, clima. **Frente profissional:** as zonas pela fala e pelo esforço, os planos até 21 km, o longão de 14 a 17 com no máximo 5%. **Relógios (DEC-084):** a Polar inteira: conectar com o consentimento, desconectar, o treino importado com a regra que junta, a análise da sessão, o gasto com os dois números, o sono e a recuperação, os padrões de risco e a fonte em todo dado | T5, T6, T7, T11, V9, V9a, V9b |
 | 4. Evolução | Peso pela tendência, medidas, gordura estimada, força, corrida e bike, resumo da semana, ajuste da semana, marcos. **Frente profissional:** a cintura pela altura, a carga da semana, as medidas do corpo e a bioimpedância, os exames (e os do adolescente, pelo responsável), o retorno do mês e o relatório para o profissional, os testes, e os itens do Modo profissional (plano de refeições com substituições, proteína por refeição, miligramas, dobras uma a uma, maratona e ultra, sugestão por exame, acréscimo da gestação) | E, E2, E3, E4, E5, E6, E6a, E7, E7a, E7b, E8, E9, R7; C9 e C10 no Modo profissional. Com a Polar: a evolução da corrida e da bike em E4 (DEC-088) |
 | 5. Voz | Registrar falando; entrar com Apple ou Google (DEC-027). A Polar foi para a entrega 3 (DEC-084) | C2 (voz), passo 15 da entrada |
-| 6. Zepp (por último, DEC-084) | A Zepp, já desenhada igual à Polar, implementada **depois de todo o resto**. O pedido de parceria com o CNPJ sai nessa hora (tarefa do Jean) | V9, V9a, V9b, T11 e E4 com a Zepp |
+| ~~6. Zepp~~ | Saiu (DEC-203): a parceria da Zepp só aceita empresa, e o Toada não tem CNPJ. Quem usa Amazfit registra à mão, como quem não tem relógio (DEC-077); o desenho da Zepp fica só como registro | V9, V9a, V9b, T11 e E4 com a Zepp |
 
 ## Questões abertas para o Jean
 
@@ -861,7 +861,7 @@ Respondidas:
    telas PQ, C8, E8, E9, E4, E2 e H (DEC-063).
 9. ~~Ideias de refeição e nutrientes~~ → C9 e C10, por grupos; o resto no Modo profissional (DEC-063, DEC-064).
 10. ~~Medidas e exames~~ → E6 e E7, na entrega 4 (DEC-065, DEC-066).
-11. ~~Relógios~~ → Polar na entrega 3 e Zepp na 6, a última; T11 e V9a/V9b novas (DEC-084 a DEC-088).
+11. ~~Relógios~~ → Polar na entrega 3; T11 e V9a/V9b novas (DEC-084 a DEC-088). A Zepp saiu (DEC-203).
 
 12. ~~A área do responsável, R3 a R5 (Q-190 a Q-195)~~ → como as sugestões: a conversa desligada, a saúde pelo
     responsável, o tempo de uso com o limite opcional, os 90 dias sem responsável, o "Desfazer" ao responsável e dar só o

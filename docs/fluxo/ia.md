@@ -4,8 +4,7 @@ Escrito em 19/11/2026. Atualizado em 20/11/2026 (frente profissional; e os reló
 DEC-088). Sem visual (ver [LEIA-ME.md](LEIA-ME.md)).
 A IA do Toada se chama **Dani** (DEC-041) e é tratada no feminino: "a Dani" (DEC-042). A pessoa não troca o nome
 (DEC-043). Ela nunca é apresentada como "personal trainer" nem "treinador" ([regulacao.md](../pesquisa/regulacao.md),
-seção 8). Antes de usar o nome em público, a busca
-de "Dani" no INPI (classes 9, 41 e 44) é tarefa jurídica do Jean.
+seção 8). O Toada não registra marca (DEC-203): não há busca de "Dani" no INPI.
 
 O Toada vai ter profissionais por trás, mas o desenho não depende deles (DEC-011): a IA faz tudo, **dentro** dos limites
 e das mensagens de segurança, que são regra e texto fixos conferidos pelo servidor (seção 7 e [motor.md](motor.md)).

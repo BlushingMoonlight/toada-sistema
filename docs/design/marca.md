@@ -42,4 +42,4 @@ Toada (DEC-102), no mesmo desenho. Os arquivos ficam no `toada`, em `assets/marc
 
 ## Questões abertas para o Jean
 
-Nenhuma decisão em aberto. Antes de usar a marca em público, o pedido no INPI é tarefa jurídica do Jean (Q-011).
+Nenhuma decisão em aberto. O Toada não registra marca no INPI (DEC-203, que respondeu a Q-011).

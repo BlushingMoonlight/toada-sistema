@@ -1053,6 +1053,9 @@ corrida e bike.
 
 ## 17. Marina, 17: corre com a Zepp
 
+**A Zepp saiu (DEC-203):** sem a parceria, a Marina registra à mão, como no passo 5 abaixo. O resto do cenário (de 14 a
+17, sem calorias, o limite com a distância) continua valendo; a parte da Zepp fica só como registro.
+
 Testa a Zepp (entrega 6) com as regras de 14 a 17: conecta sozinha (DEC-083), sem calorias, o SpO2 baixo repetido
 (DEC-082) e o limite 14 com a distância medida.
 

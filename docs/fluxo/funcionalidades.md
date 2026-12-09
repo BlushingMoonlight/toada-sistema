@@ -2,7 +2,7 @@
 
 A lista única de tudo o que o Toada faz (DEC-026), com a entrega de cada item. Escrita em 19/11/2026, a partir do
 esqueleto completo (DEC-010). Os relógios (seção 17) entraram em 20/11/2026 (DEC-080 a DEC-088). Atualizado em 20/11/2026 (frente profissional): itens novos e mudados com as DEC-051 a
-DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação dos itens 3, 4 e 15 que ganharam tela; e em 21/11/2026 (Fase 2, Treino), a dos itens 5, 6, 7 e 17 que ganharam tela; e em 21/11/2026 (Fase 2, Evolução), a dos itens 8, 16 e 17.11; (Fase 2, Você e responsável), a dos itens 10, 11, 12, 16.07 e 17.01 a 17.05; (Fase 2, Administrador), a dos itens 13, 15.04, 15.05 e 17.18; e em 21/11/2026 (fechamento da Fase 2), a coluna "Tela" e todos os itens desenhados na Fase 2; e em 01/12/2026, as ações rápidas do Hoje (itens 2.01 e 2.02, DEC-113); e em 08/12/2026, a Situação dos itens 3.01, 3.02, 3.06, 3.08, 3.10, 4.01 e 4.05 (o servidor da comida e da água, DEC-182). Sem visual (ver [LEIA-ME.md](LEIA-ME.md)).
+DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação dos itens 3, 4 e 15 que ganharam tela; e em 21/11/2026 (Fase 2, Treino), a dos itens 5, 6, 7 e 17 que ganharam tela; e em 21/11/2026 (Fase 2, Evolução), a dos itens 8, 16 e 17.11; (Fase 2, Você e responsável), a dos itens 10, 11, 12, 16.07 e 17.01 a 17.05; (Fase 2, Administrador), a dos itens 13, 15.04, 15.05 e 17.18; e em 21/11/2026 (fechamento da Fase 2), a coluna "Tela" e todos os itens desenhados na Fase 2; e em 01/12/2026, as ações rápidas do Hoje (itens 2.01 e 2.02, DEC-113); e em 08/12/2026, a Situação dos itens 3.01, 3.02, 3.06, 3.08, 3.10, 4.01 e 4.05 (o servidor da comida e da água, DEC-182); e em 09/12/2026, a Zepp saiu (17.02, DEC-203). Sem visual (ver [LEIA-ME.md](LEIA-ME.md)).
 
 - **Quando muda:** todo PR que acrescenta, tira ou muda uma funcionalidade atualiza esta lista no mesmo PR (DEC-026).
   Um número que sai fica riscado e não é reaproveitado.
@@ -11,7 +11,7 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
   parênteses, o estado da tela. Os workflows (pelo número) são os de [arquitetura.md](arquitetura.md). O
   `scripts/conferir_fase2.mjs` confere que toda tela citada existe.
 - **Entrega** (DEC-027): **1** base (com o pedido de acesso e o administrador; a assinatura saiu, DEC-150) · **2** musculação · **3** corrida, caminhada e bike
-  · **4** evolução · **5** voz · **6** Zepp, por último (DEC-084). A Polar entra na entrega 3.
+  · **4** evolução · **5** voz. A Polar entra na entrega 3. A entrega **6** (a Zepp, DEC-084) saiu (DEC-203).
 - **Situação:** **desenhado** (o fluxo; na Fase 3, "desenhado em" a data, até a tela entrar no protótipo) →
   **desenhado na Fase 2** (as telas no protótipo, `docs/design/telas.md`) →
   "no ar", quando cada item for implementado. Os primeiros "no ar" são os do sistema (14.01 a 14.04, entrega 1, item 1,
@@ -110,7 +110,7 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 | 6.01 | Plano de corrida | Sessões da semana; nenhum treino muito maior que o mais longo dos últimos 30 dias; começa do maior treino recente; até 21 km (maratona e ultra só no Modo profissional, 15.12) | T, T5; workflow 40 | T, T5 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-059, DEC-061 |
 | 6.02 | Preparo do dia | Comida, água e sal (se cabe) antes de um treino longo | T5 | T5 | pessoa, adolescente | 3 | desenhado na Fase 2 | — |
 | 6.03 | Registrar como foi | Distância, tempo, esforço; sem GPS | T6; workflow 42 | T6 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-027 |
-| 6.04 | Importar | Da Polar (entrega 3) e da Zepp (entrega 6); os dados só para a própria pessoa; ver a seção 17 | T6, T11, V9; workflows 43, 45 a 49 | T6, T11, V9 | pessoa, adolescente | 3 (Zepp, 6) | desenhado na Fase 2 | DEC-075 a DEC-088 |
+| 6.04 | Importar | Da Polar (entrega 3); os dados só para a própria pessoa; ver a seção 17 | T6, T11, V9; workflows 43, 45, 47 a 49 | T6, T11, V9 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-075 a DEC-088 |
 | 6.05 | Zonas pela fala e pelo esforço | As zonas pela fala e pelo esforço percebido; a frequência cardíaca por fórmula é opcional, com aviso | T5, PQ; workflow 40 | T5, PQ | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-059 |
 | 6.06 | Longão de 14 a 17 | O treino longo sobe no máximo 5% por vez | motor.md; workflow 40 | T5 (14 a 17) | adolescente | 3 | desenhado na Fase 2 | DEC-059 |
 | 6.07 | Teste de campo | Oferta única e opcional depois de 2 semanas: correr ou caminhar 12 minutos em ritmo confortável; só 18 ou mais e sem triagem positiva | entrada, "Aos poucos"; T5 | T5 | pessoa | 2 | desenhado na Fase 2 | DEC-060 |
@@ -121,7 +121,7 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 7.01 | Plano de bike | Sessões da semana: tipo, tempo, intensidade; começa do maior treino recente | T, T5; workflow 40 | T, T5 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-061 |
 | 7.02 | Registrar o pedal | Rua, estrada, trilha, ergométrica, aula; distância, tempo, esforço | T6; workflow 42 | T6 | pessoa, adolescente | 3 | desenhado na Fase 2 | — |
-| 7.03 | Importar | Da Polar (entrega 3) e da Zepp (entrega 6), com a potência na bike; ver a seção 17 | T6, T11, V9; workflows 43, 45 a 49 | T6, T11, V9 | pessoa, adolescente | 3 (Zepp, 6) | desenhado na Fase 2 | DEC-075 a DEC-088 |
+| 7.03 | Importar | Da Polar (entrega 3), com a potência na bike; ver a seção 17 | T6, T11, V9; workflows 43, 45, 47 a 49 | T6, T11, V9 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-075 a DEC-088 |
 
 ## 8. Evolução
 
@@ -160,7 +160,7 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 | 10.02 | Mudar de objetivo | Antes e depois, para confirmar | V3, P | V3, P | pessoa, adolescente | 1 | desenhado na Fase 2 | — |
 | 10.03 | Saúde e segurança | Triagem, condições, remédios, lesões, gravidez; transtorno alimentar (já teve ou trata), histórico de peso (opcional) e suplementos com a dose | V6 | V6 | pessoa, adolescente | 1 | desenhado na Fase 2; as lesões, o histórico de peso e o "Já fui atendido" no servidor saíram no PR 17b (`sql/022`, workflow 11, DEC-175); a tela no PR 18 | DEC-022, DEC-056, DEC-061, DEC-062, DEC-175 |
 | 10.04 | Avisos | Canal, limite, horários de silêncio, tipos | V8 | V8 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-028 |
-| 10.05 | Apps conectados | Conectar e desconectar a Polar e a Zepp; ver a seção 17 | V9, V9a, V9b; workflow 43 | V9, V9a, V9b | pessoa, adolescente | 3 (Zepp, 6) | desenhado na Fase 2 | DEC-075, DEC-083, DEC-084, DEC-086 |
+| 10.05 | Apps conectados | Conectar e desconectar a Polar; ver a seção 17 | V9, V9a, V9b; workflow 43 | V9, V9a, V9b | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-075, DEC-083, DEC-084, DEC-086 |
 | 10.06 | Consentimentos e meus dados | Retirar cada consentimento, inclusive o dos dados de saúde, que se dá de novo na própria V10 (de 14 a 17, só se o próprio adolescente retirou); baixar todos os dados | V10; workflows 12 e 13 | V10 | pessoa, adolescente | 1 | no ar os workflows 12 e 13 (PR 8) e as telas reais (`app/voce/`, PR 9), fechadas até o Hoje (PR 20) | DEC-135, DEC-136 |
 | 10.07 | Excluir a conta | 7 dias para desfazer pelo "Desfazer" do e-mail | V11, V11a; workflow 14 | V11, V11a | pessoa, adolescente | 1 | no ar o workflow 14 (PR 8) e as telas reais (`app/voce/` e `app/desfazer.html`, PR 9), fechadas até o Hoje (PR 20); "Mandar o e-mail de novo" no banco e no workflow 14 (PR 11a), a tela na entrada pelo código (PR 11b, DEC-141, DEC-142, DEC-144); a exclusão pedida pelo responsável no workflow 15, com o "Baixar meus dados" nos 7 dias pelo 13 (PR 11a) e na entrada (PR 11b) | DEC-030, DEC-135, DEC-136, DEC-141, DEC-142, DEC-143, DEC-144 |
 | 10.08 | Foto do corpo | Só para 18 ou mais, por iniciativa da pessoa; nunca vai à IA; cifrada, sem lembrete; lado a lado só quando a pessoa pede | V2, E6 | V2, E6 | pessoa | 4 | desenhado na Fase 2 | DEC-029, DEC-066 |
@@ -253,25 +253,26 @@ protótipos deles continuam em `prototipo/`, fora do caminho). O fluxo do acesso
 | 16.06 | Valor crítico e fora da faixa | Valor crítico confirmado: mensagem fixa, médico na hora e pausa das metas até a pessoa dizer que foi atendida; fora da faixa sem ser crítico: mostra e indica o profissional, e com TFG, glicemia ou HbA1c pergunta de novo as condições e tira o déficit | E7; workflows 21 e 65 | E7 | pessoa | 4 | desenhado na Fase 2 | DEC-065 |
 | 16.07 | Exame de 14 a 17 pelo responsável | Só o responsável envia, com indicação ao pediatra ou hebiatra, sem hormônios; a Dani não lê; fora da primeira entrega dessa faixa | R, R7, V12; workflow 65 | R, R7, V12 | responsável, adolescente | 4 | desenhado na Fase 2 | DEC-064, DEC-065 |
 
-## 17. Relógios (Polar e Zepp)
+## 17. Relógios (a Polar)
 
-O levantamento está em [integracoes-relogios.md](../pesquisa/integracoes-relogios.md). A Polar entra na entrega 3; a
-Zepp, desenhada igual, entra na 6, a última (DEC-084).
+O levantamento está em [integracoes-relogios.md](../pesquisa/integracoes-relogios.md). A Polar entra na entrega 3. A
+Zepp, desenhada igual para a entrega 6 (DEC-084), saiu (DEC-203): a parceria dela só aceita empresa, e o Toada não tem
+CNPJ; quem usa Amazfit registra à mão. Onde um item abaixo ainda cita um dado só da Zepp, ele fica só como registro.
 
 | # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 17.01 | Conectar a Polar | OAuth 2.0 pela AccessLink, com o consentimento próprio; 4 toques no Toada | V9, V9a; workflow 43 | V9, V9a | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-075, DEC-086 |
-| 17.02 | Conectar a Zepp | O mesmo, pela parceria da Zepp (pedida com o CNPJ na entrega 6) | V9, V9a; workflows 43 e 46 | V9, V9a | pessoa, adolescente | 6 | desenhado na Fase 2 | DEC-075, DEC-084 |
+| ~~17.02~~ | ~~Conectar a Zepp~~ | Saiu: a parceria da Zepp só aceita empresa, e o Toada não tem CNPJ; quem usa Amazfit registra à mão | V9, V9a; workflows 43 e 46 | V9, V9a | pessoa, adolescente | 6 | desenhado na Fase 2 (fora do caminho, DEC-203) | DEC-075, DEC-084, DEC-203 |
 | 17.03 | Consentimento de cada relógio | Lista todos os dados que entram, para quê, a fonte e a Anthropic como destino (DEC-186); um botão só | V9a; workflows 12 e 43 | V9a | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-086 |
 | 17.04 | Adolescente conecta sozinho | De 14 a 17, sem autorização do responsável; vê pelas regras do modo adolescente | V9a | V9a | adolescente | 3 | desenhado na Fase 2 | DEC-083 |
 | 17.05 | Desconectar | Revoga no fabricante, apaga o token na hora e deixa escolher entre manter ou apagar os dados importados | V9b; workflow 43 | V9b | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-086 |
-| 17.06 | A fonte em todo dado | "Polar" ou "Zepp" ao lado de todo número que veio do relógio, no PQ e na fala da Dani (acordo da API da Polar) | todas as telas; dados.md (`fonte`) | T11, E4, T7 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-085 |
-| 17.07 | Treino importado | Treino, amostras, zonas, voltas, rota e arquivos FIT, TCX e GPX chegam sozinhos pelo webhook | T6, T7; workflows 45 e 46 | T6, T7 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-082 |
+| 17.06 | A fonte em todo dado | "Polar" ao lado de todo número que veio do relógio, no PQ e na fala da Dani (acordo da API da Polar) | todas as telas; dados.md (`fonte`) | T11, E4, T7 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-085 |
+| 17.07 | Treino importado | Treino, amostras, zonas, voltas, rota e arquivos FIT, TCX e GPX chegam sozinhos pelo webhook | T6, T7; workflow 45 | T6, T7 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-082 |
 | 17.08 | Juntar treinos repetidos | O digitado e o importado (ou de dois relógios) viram um registro só; na dúvida, a Dani pergunta | T6; workflow 47; motor.md, peça 15 | T6 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-087 |
 | 17.09 | Gasto com os dois números | O do Toada (com os dados reais) e o do relógio, com a fonte; combinados pela regra do protocolo; de 14 a 17, nenhum | T11; workflow 47; motor.md, peça 16 | T11 | pessoa | 3 | desenhado na Fase 2 | DEC-081 |
 | 17.10 | Análise da sessão | Compara com as sessões parecidas e diz o que mudou acima da menor mudança que importa, com o que explica | T11; workflow 48; ia.md, seção 10 | T11 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-088 |
 | 17.11 | Evolução da corrida e da bike | FC no mesmo ritmo, cadência, passada, potência, Running Index e VO2 máx como tendência | E4; workflow 62 | E4 | pessoa, adolescente | 4 | desenhado na Fase 2 | DEC-088 |
-| 17.12 | Sono, recuperação e o dia | Sono (com as fases e a nota), VFC, FC de repouso, respiração, Nightly Recharge, "bateria do corpo", passos, FC de 24 h, SleepWise, estresse | H, P; workflows 45, 46 e 49 | T11, H | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-082 |
+| 17.12 | Sono, recuperação e o dia | Sono (com as fases e a nota), VFC, FC de repouso, respiração, Nightly Recharge, "bateria do corpo", passos, FC de 24 h, SleepWise, estresse | H, P; workflows 45 e 49 | T11, H | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-082 |
 | 17.13 | A Dani cruza os dados | As associações de cada dado, com a confiança, sempre sem diagnosticar | P, T11; ia.md, seção 11 | P, T11 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-082 |
 | 17.14 | SpO2, ECG e temperatura | Entram e ficam para a pessoa; o Toada não lê o traçado do ECG nem classifica o ritmo | V9b; workflow 49 | V9b | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-082 |
 | 17.15 | Padrões de risco do relógio | SpO2 baixa repetida, FC de repouso alta por 3 noites, ritmo irregular indicado pelo relógio: mensagem fixa indicando o médico, sem alarme | H; workflows 47 e 21; motor.md, peça 17 | H (relógio) | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-082 |
@@ -297,8 +298,8 @@ Zepp, desenhada igual, entra na 6, a última (DEC-084).
   DEC-056, DEC-059).
 - Um protocolo passar por cima dos limites fixos ou das regras de 14 a 17 (DEC-051).
 - Usar a PAR-Q+ sem a licença (DEC-061).
-- Integrar outro relógio ou app além da Polar e da Zepp: sem Strava, sem Atalho do iPhone, sem Apple Saúde (DEC-075 a
-  DEC-077).
+- Integrar outro relógio ou app além da Polar: sem Zepp, sem Strava, sem Atalho do iPhone, sem Apple Saúde (DEC-075 a
+  DEC-077, DEC-203).
 - Diagnosticar pelos dados do relógio, ler o traçado do ECG ou dar alarme por um número do relógio (DEC-082).
 - Usar a razão de carga do relógio como risco de lesão (DEC-063).
 

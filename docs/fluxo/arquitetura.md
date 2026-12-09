@@ -34,7 +34,7 @@ flowchart LR
     EM["E-mail"]
     WP["Web Push<br/>(Apple, Google)"]
     CL["Clima"]
-    ST["Polar (entrega 3) e<br/>Zepp (entrega 6), DEC-084"]
+    ST["Polar (entrega 3), DEC-084<br/>(a Zepp saiu, DEC-203)"]
 
     A -- "baixa o app" --> GP
     A -- "chamadas com o token" --> API --> N
@@ -45,7 +45,7 @@ flowchart LR
     N --> EM
     N --> WP --> A
     N --> CL
-    ST -- "webhook assinado (Polar)<br/>e avisos (Zepp)" --> N
+    ST -- "webhook assinado (Polar)" --> N
     N -- "busca os dados<br/>com o token cifrado" --> ST
     SITE -- "pedido de acesso" --> API
     ADM -- "sessão do Jean" --> API
@@ -65,10 +65,10 @@ flowchart LR
   A entrada é a própria, pelo n8n. A cópia é o backup da VPS inteira, com a restauração testada. O Supabase
   (DEC-093, 30/11/2026) saiu em 01/12/2026.
 - O app é estático (HTML, JS, CSS e o service worker), servido pelo GitHub Pages (DEC-015) em
-  `https://blushingmoonlight.github.io/toada/`, sem domínio próprio por enquanto (DEC-103), com caminhos relativos
+  `https://blushingmoonlight.github.io/toada/`, sem domínio próprio, de vez (DEC-103, DEC-203), com caminhos relativos
   (o escopo do app é o `/toada/`). A API fica no endereço automático do Dokploy (um nome em `sslip.io`), na frente do
   n8n. Como a sessão vai por token no cabeçalho, os dois endereços diferentes não mudam nada (ver
-  [tecnico.md](../pesquisa/tecnico.md), seção 1). O domínio fica para antes do lançamento (Q-183).
+  [tecnico.md](../pesquisa/tecnico.md), seção 1).
 - **Ligação com o GitHub (DEC-005), igual à RXSync:** a Action "Cópia diária do n8n" grava os workflows em `n8n/`; a
   Action "Publicar no banco e no n8n", no Merge, publica os workflows alterados e manda os `sql/` novos ao workflow 00,
   que os aplica. Segredos no GitHub: `N8N_URL`, `N8N_API_KEY` e `DEPLOY_TOKEN`. No ar desde 01/12/2026 (DEC-106):
@@ -83,9 +83,10 @@ flowchart LR
 - **A base técnica** fica em `conhecimento/` e chega ao banco pelo workflow 04; a Dani busca nela pelo workflow 24
   (seção "A base técnica", abaixo).
 - Chaves (IA, e-mail, push) só nas credenciais do n8n. Nada no repositório `toada`.
-- **Relógios (DEC-084 a DEC-087):** a Polar e a Zepp se conectam por OAuth 2.0 (workflow 43). O `client_secret` de cada
+- **Relógios (DEC-084 a DEC-087, DEC-203):** a Polar se conecta por OAuth 2.0 (workflow 43); a Zepp saiu (DEC-203), e
+  o que segue sobre ela fica só como registro do desenho. O `client_secret` de cada
   uma fica nas credenciais do n8n; o token de cada pessoa fica **cifrado** no banco, com a chave nas credenciais do
-  n8n. A Polar avisa por webhook assinado (45); a Zepp, pelo 46. Os dados passam pela regra que junta e pelos padrões
+  n8n. A Polar avisa por webhook assinado (45). Os dados passam pela regra que junta e pelos padrões
   de risco (47) e viram a análise da sessão (48); o 49 confere tudo uma vez por dia.
 
 ## A base técnica (DEC-051, DEC-053)
@@ -183,12 +184,12 @@ Nome `NN - Área - Nome`, arquivo com o mesmo nome (ver o `CLAUDE.md`).
 | 40 | `40 - Treino - Plano` | Chamado e webhook | Monta ou ajusta os planos (IA dentro de regras). **Muda:** pelos protocolos aprovados e o catálogo; usa `local_treino` e `maior_treino_recente`; corrida até 21 km, maratona e ultra só no Modo profissional; de 14 a 17, o longão sobe no máximo 5% (DEC-059, DEC-061) |
 | 41 | `41 - Treino - Sessão` | Webhook | Grava séries e sessões; devolve a carga sugerida |
 | 42 | `42 - Treino - Atividade` | Webhook | Grava corrida, caminhada e bike; calcula o gasto |
-| 43 | `43 - Treino - Relógios: conexão` | Webhook | Conectar (DEC-086): grava o consentimento pelo 12, monta o endereço de autorização da Polar ou da Zepp (com um `state` de uso único contra falsificação), recebe a volta, troca o código pelo token (o da Polar vale 10 minutos), **cifra** o token e, na Polar, registra a pessoa (`POST /v3/users`). Desconectar: revoga (Polar: `DELETE /v3/users/{id}`; Zepp: não confirmado), apaga o token na hora e mantém ou apaga os dados importados, como a pessoa escolheu. Também é chamado pelo 14 na exclusão da conta |
+| 43 | `43 - Treino - Relógios: conexão` | Webhook | Conectar (DEC-086): grava o consentimento pelo 12, monta o endereço de autorização da Polar (com um `state` de uso único contra falsificação), recebe a volta, troca o código pelo token (o da Polar vale 10 minutos), **cifra** o token e, na Polar, registra a pessoa (`POST /v3/users`). Desconectar: revoga (Polar: `DELETE /v3/users/{id}`; Zepp: não confirmado), apaga o token na hora e mantém ou apaga os dados importados, como a pessoa escolheu. Também é chamado pelo 14 na exclusão da conta |
 | 45 | `45 - Treino - Polar` | Webhook da Polar (não é chamado pelo app) | Confere a assinatura HMAC SHA-256 (`Polar-Webhook-Signature`) e responde 200 na hora; depois busca o dado do evento (treino com amostras, zonas, rota e FIT; atividade do dia; sono; Nightly Recharge; FC contínua; dados físicos; SleepWise) com o token da pessoa, grava cru e chama o 47. Cada evento é tratado uma vez só (`relogio_eventos_vistos`). Sem dado de saúde no log |
-| 46 | `46 - Treino - Zepp` | Webhook e busca (entrega 6) | O mesmo do 45 para a Zepp: os treinos em FIT, os passos, o sono, a FC de repouso, a VFC, a "bateria do corpo", o estresse e o SpO2, pelo que a parceria liberar (campos não confirmados) |
+| ~~46~~ | ~~`46 - Treino - Zepp`~~ | Saiu (DEC-203): não é construído | Era o mesmo do 45 para a Zepp: os treinos em FIT, os passos, o sono, a FC de repouso, a VFC, a "bateria do corpo", o estresse e o SpO2, pelo que a parceria liberar (campos não confirmados) |
 | 47 | `47 - Treino - Juntar e calcular` | Chamado pelo 42, 45 e 46 | A regra que junta os treinos repetidos (peça 15 de [motor.md](motor.md), DEC-087); o gasto com os dois números (peça 16, DEC-081); a carga da sessão; a passada calculada; as linhas de base da VFC e da FC de repouso; os padrões de risco (peça 17), pela conferência do 21. Depois, chama o 48 e o 44 (sinais do deload) |
 | 48 | `48 - Treino - Análise da sessão` | Chamado pelo 47 e webhook | A peça 18: escolhe as sessões parecidas, mede as diferenças contra a menor mudança que importa, junta o contexto (sono, VFC, FC de repouso, carga, clima) e chama a IA só com isso (sem a rota, sem o traçado do ECG); grava `analise_sessao` com o `protocolo_usado` e pede ao 50 o aviso "chegou da Polar" (DEC-088) |
-| 49 | `49 - Treino - Relógios: conferência diária` | Todo dia, de madrugada | Na Polar: as *pull notifications* (o que o webhook perdeu) e os dados sem webhook (temperatura, contato com a pele, ECG e SpO2, pelos últimos 28 dias). Na Zepp: os últimos 28 dias. Os tokens que vencem em 30 dias (a pessoa recebe "A conexão com a Polar venceu" na hora certa). O webhook da Polar desligado por 7 dias de falha: religa e registra a falha (DEC-018) |
+| 49 | `49 - Treino - Relógios: conferência diária` | Todo dia, de madrugada | Na Polar: as *pull notifications* (o que o webhook perdeu) e os dados sem webhook (temperatura, contato com a pele, ECG e SpO2, pelos últimos 28 dias). Os tokens que vencem em 30 dias (a pessoa recebe "A conexão com a Polar venceu" na hora certa). O webhook da Polar desligado por 7 dias de falha: religa e registra a falha (DEC-018) |
 | 44 | `44 - Treino - Ciclo` | Chamado (pelo 40, 41, 42 e 61) e webhook | A fase do ciclo (`fase_treino`), a próxima semana leve (deload por calendário e por sinais), a carga da sessão (esforço × minutos) e a da semana, as séries por músculo contra a faixa (DEC-059, DEC-063) |
 | 50 | `50 - Avisos - Agenda` | A cada 15 minutos | Vê quem tem gatilho agora ([ia.md](ia.md), seção 3), respeita limites e silêncio (21h às 8h até os horários serem confirmados, DEC-062), gera o texto com os trechos do 24 e manda para o 51 |
 | 51 | `51 - Avisos - Enviar` | Chamado | Manda pelo canal da pessoa (Web Push ou e-mail) e grava o `aviso_enviado`. Web Push exige assinar com chaves VAPID e cifrar o conteúdo; a RXSync já faz isso no n8n (`central_push`, `painel_push` e `scripts/vapid_teste.mjs` no `rxsync-sistema`) |
@@ -261,7 +262,7 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
 | `POST /atividade` | 42 | Corrida, caminhada, bike (e o esforço de um treino importado) |
 | `GET /relogios`, `POST /relogio/:fabricante/conectar`, `GET /relogio/:fabricante/volta`, `POST /relogio/:fabricante/desconectar` | 43 | Apps conectados (V9, V9a, V9b); a volta é o endereço de retorno do OAuth |
 | `POST /polar` | 45 | Webhook da Polar (não é chamado pelo app) |
-| `POST /zepp` | 46 | Avisos da Zepp (entrega 6; não é chamado pelo app) |
+| ~~`POST /zepp`~~ | ~~46~~ | Saiu com a Zepp (DEC-203) |
 | `GET /treino/analise/:id`, `POST /treino/mesmo` | 48, 47 | A análise da sessão (T11) e a resposta a "É o mesmo?" |
 | `POST /peso`, `GET /evolucao` | 60, 62 | Evolução |
 | `POST /medidas`, `POST /medidas/bioimpedancia`, `POST /medidas/bioimpedancia/confirmar`, `POST /teste` | 64 | Medidas do corpo (E6, E6a) e testes (E9) |
@@ -344,7 +345,7 @@ Tudo acima está desenhado. Os workflows entram na mesma ordem das entregas de [
 | 3. Corrida, caminhada e bike | 42 e 63 (clima); no 40, as zonas e os planos até 21 km. **A Polar (DEC-084):** 43, 45, 47, 48 e 49 |
 | 4. Evolução | 60, 61 e 62; 64 (medidas e testes), 65 (exames) e 66 (retorno do mês); os itens do Modo profissional no 35, 36 e 40 |
 | 5. Voz | A voz no 30 e entrar com Apple ou Google no 10 |
-| 6. Zepp (por último, DEC-084) | 46, e a parte da Zepp no 43 e no 49 |
+| ~~6. Zepp~~ | Saiu (DEC-203): o 46 e a parte da Zepp no 43 e no 49 não são construídos |
 
 ## Questões abertas para o Jean
 
@@ -355,12 +356,12 @@ Todas respondidas:
 2. ~~Qual IA~~ → só o Claude, da Anthropic (DEC-186, que substituiu a DEC-016): o Sonnet 5.5 na conversa, nas
    propostas e na foto; o Haiku 5.5 no simples; a foto pela visão do Claude (o 31, DEC-190), ligada depois do teste
    das 50 fotos ([tecnico.md](../pesquisa/tecnico.md)).
-3. **Domínio** → antes do lançamento, tarefa do Jean (Q-183, DEC-103).
+3. ~~Domínio~~ → sem domínio, de vez: o GitHub Pages (DEC-203, que respondeu a Q-183).
 4. ~~Onde servir o app~~ → GitHub Pages (DEC-015).
 5. ~~Faixas dos workflows~~ → valem, com a 70–79 (DEC-030).
 6. ~~Avisos de falha~~ → só na área do administrador (DEC-018).
 7. ~~Onde fica a base técnica~~ → em `conhecimento/`, publicada pelo 04; só o aprovado vale (DEC-051, DEC-053).
-8. ~~Relógios~~ → os workflows 43 e 45 a 49; a Polar na entrega 3 e a Zepp na 6 (DEC-084 a DEC-088).
+8. ~~Relógios~~ → os workflows 43, 45 e 47 a 49; a Polar na entrega 3 (DEC-084 a DEC-088); a Zepp saiu (DEC-203).
 
 Em aberto, da comida e da água (DEC-182 e DEC-184; também em [questoes-abertas.md](../questoes-abertas.md)):
 

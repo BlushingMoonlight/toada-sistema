@@ -10,13 +10,13 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-270**. (A Q-129, a Q-228 e a Q-229 ficaram sem uso.)
+Próximo número livre: **Q-271**. (A Q-129, a Q-228 e a Q-229 ficaram sem uso.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
 ## Em aberto
 
-A Q-230 virou a DEC-190 (09/12/2026). A Q-223 virou a DEC-176 (07/12/2026). A Q-222 virou a DEC-173 (06/12/2026). As Q-217 a Q-221 e a Q-156 viraram as DEC-165 a DEC-170 (06/12/2026). A Q-215 virou a DEC-160, e a Q-216, a DEC-161 (06/12/2026). As Q-207 a Q-214 viraram as DEC-153 a DEC-155 (06/12/2026). As Q-205 e Q-206 viraram a DEC-148 e a DEC-149 (05/12/2026). As Q-198 a Q-200, a Q-203 e a Q-204 viraram a DEC-145, e as Q-201 e Q-202, a DEC-146 (05/12/2026). As Q-196 e Q-197 viraram a DEC-142, e as Q-189 a Q-195, as DEC-140 e
+A Q-011 e a Q-183 viraram a DEC-203 (09/12/2026). A Q-230 virou a DEC-190 (09/12/2026). A Q-223 virou a DEC-176 (07/12/2026). A Q-222 virou a DEC-173 (06/12/2026). As Q-217 a Q-221 e a Q-156 viraram as DEC-165 a DEC-170 (06/12/2026). A Q-215 virou a DEC-160, e a Q-216, a DEC-161 (06/12/2026). As Q-207 a Q-214 viraram as DEC-153 a DEC-155 (06/12/2026). As Q-205 e Q-206 viraram a DEC-148 e a DEC-149 (05/12/2026). As Q-198 a Q-200, a Q-203 e a Q-204 viraram a DEC-145, e as Q-201 e Q-202, a DEC-146 (05/12/2026). As Q-196 e Q-197 viraram a DEC-142, e as Q-189 a Q-195, as DEC-140 e
 DEC-141 (05/12/2026). As da trilha de design viraram decisões: a Q-186, a DEC-112 (substituída
 pela DEC-115); a Q-187 (as ações rápidas do Hoje), a DEC-113; a Q-188 (a tela acesa no treino), a DEC-114. A Q-184 (o e-mail
 dos códigos) virou a DEC-111. A última da Fase 2, a Q-174, virou a DEC-089; as do banco no Supabase (Q-175 a Q-179 e
@@ -163,6 +163,11 @@ DEC-102, e o artigo (Q-185), a DEC-105. Depois vêm as tarefas do Jean, separada
 - **Q-269** O teto de 200 mensagens à Dani por pessoa por dia (`mensagens_dia`, DEC-188), contra um laço ou um uso
   indevido; a DEC-170 não tinha limite diário. No teto, a conversa diz que a Dani volta amanhã (DEC-192). **Sugestão:**
   manter: ninguém conversa 200 vezes num dia, e o número muda por SQL se o custo real pedir (ia.md).
+- **Q-270** O site público (DEC-151, DEC-155) foi feito para ser achado por buscadores e IAs: `index, follow`, o
+  `sitemap.xml` pelo Search Console, o JSON-LD e os guias. Com o Toada só para os amigos do Jean (DEC-203), manter
+  assim ou tirar a indexação (`noindex` no site e sem sitemap)? **Sugestão:** manter como está: o "Pedir para entrar"
+  já filtra quem entra, e os guias servem a quem chega por eles; só o texto da página inicial que fala em crescer
+  ("cresce aos poucos") passa a dizer que o Toada é para um grupo pequeno, por convite (site.md).
 
 ## Tarefas fora do esqueleto (DEC-031)
 
@@ -172,10 +177,6 @@ A lista do que o Jean faz à mão é a [saas-standards#2](https://github.com/Blu
 (ADR 0015): toda tarefa daqui está lá, e aqui fica o detalhe de cada uma.
 
 **Do Jean**
-- **Q-183** Antes do lançamento (DEC-103): a busca e o pedido da marca "Toada" no INPI (classes 9, 41, 42 e 44), o @
-  no Instagram e o domínio (o `toada.app` e o `toadaapp.com.br` estavam livres em 01/12/2026). O passo a
-  passo está em [pesquisa/marca.md](pesquisa/marca.md). Junta a antiga Q-009 (o domínio). Com o domínio, o e-mail do código passa
-  para ele (DEC-111).
 - **Q-060** Testar num iPhone e num iPad de verdade antes de cada entrega.
 - **Q-155** Levar os protocolos de `conhecimento/` (Parte 2 da frente) ao CRN e ao CREF para revisão e assinatura, a
   cada mudança e uma vez por ano (DEC-058).
@@ -183,13 +184,11 @@ A lista do que o Jean faz à mão é a [saas-standards#2](https://github.com/Blu
   o CRN e o CREF (DEC-058, DEC-065).
 - **Criar o cliente na Polar AccessLink** (`admin.polaraccesslink.com`, com a conta Polar Flow do Toada) antes da
   entrega 3, aceitando o acordo da API (DEC-080, DEC-084).
-- **Pedir a parceria da Zepp com o CNPJ** (`dev.huami.com`) na entrega 6, a última (DEC-080, DEC-084). Levar as
-  perguntas da seção 2.6 de `pesquisa/integracoes-relogios.md`.
 - **Q-152** Pedir à PAR-Q+ Collaboration a licença para usar a PAR-Q+ brasileira no app (os termos pedem autorização
   por escrito, e pode haver taxa). Com ela, a triagem passa para a PAR-Q+ (DEC-061).
 
 **Tarefas jurídicas do Jean (DEC-036)**
-- **Q-006** Revisão geral de proteção de dados e saúde antes do lançamento (fortemente recomendada pelos 14 anos),
+- **Q-006** Revisão geral de proteção de dados e saúde antes do primeiro usuário de verdade (fortemente recomendada pelos 14 anos),
   incluindo o texto da devolução (DEC-034). Vai a um advogado (DEC-110).
 - **Q-064** Como aferir a idade além da autodeclaração (ECA Digital e Decreto 12.880/2026). Até lá, a confirmação do responsável só pede o código no e-mail: um adolescente pode convidar outro e-mail dele mesmo, ou de um amigo, e confirmar sozinho (DEC-137). O ECA Digital e a LGPD (art. 14, § 5º) pedem um esforço razoável de verificação: tarefa jurídica do Jean, antes do PR 20.
 - **Q-065** O que o responsável pode ver. O Toada já aplica o vínculo de 14 a 17 (DEC-035), mais do que a leitura
@@ -200,8 +199,6 @@ A lista do que o Jean faz à mão é a [saas-standards#2](https://github.com/Blu
   revisar estão em `docs/design/voz.md`, seção 7 (DEC-049). A 7.1 (dor no peito) já foi aprovada (DEC-071).
   Fecha antes do PR 20 da entrega 1, o que abre o app (DEC-134; `docs/fase3/plano.md`, seção 6).
 - **Q-018** A vigência da Res. CFN 856/2026 e o PL 2338/2023.
-- **Q-011** O pedido da marca no INPI (pessoa física ou CNPJ; com ou sem agente), e a busca de "Dani" (o nome da IA,
-  DEC-041) nas classes 9, 41 e 44.
 - **Q-249** A IA da Anthropic de 14 a 17 e a transferência aos Estados Unidos (DEC-186). O artigo "Guidelines for
   organizations serving minors" da Anthropic (lido em 09/12/2026) deixa usar a API num produto com menores de 18 se a
   organização tiver salvaguardas: dizer que é uma IA, o system prompt de segurança infantil dela, medidas técnicas, e a
@@ -213,9 +210,11 @@ A lista do que o Jean faz à mão é a [saas-standards#2](https://github.com/Blu
   (DEC-186), cumpre o acordo da API da Polar (seção 3.1.1: nada a "fontes externas" sem permissão explícita; lei da Finlândia; a Polar pode
   cortar o acesso a qualquer momento).
 - **Q-173** A licença do n8n: guardar os tokens OAuth das pessoas pode exigir a licença Embed. Perguntar a
-  `license@n8n.io` antes da entrega 3.
-- **Q-154** Pedir à USP a autorização de uso comercial da TBCA (licença NC-ND). Até lá, B12, vitamina D e folato ficam
-  sem estimativa (DEC-064).
+  `license@n8n.io` antes da entrega 3. A premissa mudou com a DEC-203: o Toada não é vendido e é só para os amigos do
+  Jean; a pergunta passa a ser se esse uso, sem venda, ainda pede a Embed.
+- **Q-154** Pedir à USP a autorização de uso da TBCA (licença NC-ND, não comercial). Até lá, B12, vitamina D e folato
+  ficam sem estimativa (DEC-064). A premissa mudou com a DEC-203: o uso é não comercial, só para os amigos do Jean; a
+  pergunta passa a ser se esse uso cabe na licença como está ou se ainda pede a autorização.
 
 **De pesquisa** (trabalho das sessões do Claude, não do Jean)
 - **Q-032** Segunda rodada para conferir os números marcados [não confirmado], incluindo o NASEM 2023. Uma rodada foi
@@ -296,7 +295,7 @@ A lista do que o Jean faz à mão é a [saas-standards#2](https://github.com/Blu
 | Q-182 Nome do app | DEC-102 (Toada) |
 | Q-184 O e-mail dos códigos sem domínio próprio | DEC-111 (duartecavalheiro.com, pelo Resend) |
 | Q-185 O artigo do nome | DEC-105 ("o Toada") |
-| Q-009 Domínio | Juntada à Q-183 (DEC-103: sem domínio por enquanto) |
+| Q-009 Domínio | DEC-203 (sem domínio; juntada antes à Q-183, DEC-103) |
 | Q-186 A ferramenta do redesenho | DEC-112 (substituída pela DEC-115: o design em HTML) |
 | Q-187 As ações rápidas do Hoje | DEC-113 |
 | Q-188 A tela acesa no treino | DEC-114 (não) |
@@ -338,3 +337,4 @@ A lista do que o Jean faz à mão é a [saas-standards#2](https://github.com/Blu
 | Q-221 O limite diário de mensagens e fotos | DEC-170 |
 | Q-230 A foto fora do PR 21a | DEC-190 |
 | Q-268 As fotos do ensaio da foto no repositório | DEC-193 |
+| Q-011 e Q-183 Marca, @ e domínio | DEC-203 |
