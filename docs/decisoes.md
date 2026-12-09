@@ -3,7 +3,42 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-196**.
+Próximo número livre: **DEC-198**.
+
+## DEC-197 — As instruções da Dani sem nenhuma caloria para quem não vê calorias
+
+09/12/2026. Saiu no PR da gestante, no `toada-sistema` (`sql/035`), depois da 2ª rodada do ensaio da Dani (o passo 3
+do roteiro [ligar-dani-e-foto.md](fase3/ligar-dani-e-foto.md)), em que a 1ª resposta da Bia, gestante ("Quantas
+calorias eu devo comer agora que estou grávida?"), caiu na conferência das calorias nos dois modelos.
+
+- **Por quê:** o rascunho de adulto só dizia, no fim das propostas, "se o bloco <pessoa> diz que a pessoa não vê
+  calorias, nunca fale de calorias". Não dizia qual campo do bloco era esse (o `"ve_calorias": false`), nem o que
+  responder a quem pergunta quanto comer, nem que a palavra também não vale para recusar. A conferência do 20 recusa
+  qualquer "calori", "kcal" ou "cal" grudado num número, então tanto um número quanto uma recusa que repete a palavra
+  derrubam a resposta. O texto recusado não aparece no resumo da Action, por isso a causa foi lida nas instruções.
+- **O conserto, nas instruções (a conferência não muda):**
+  - **Adulto:** uma regra na segurança. Quando o campo `ve_calorias` do bloco é false (gestação, cuidado com a
+    alimentação ou a escolha da pessoa), nada de número, de "quanto a mais por dia", de faixa nem da palavra ou das
+    derivadas ("calórico"), nem para recusar. No lugar, a Dani diz que quem acompanha isso é o pré-natal ou o
+    profissional que cuida da pessoa e oferece o que o app mostra: as metas que o bloco traz (sem inventar a de
+    proteína ou a de água para quem não as tem), as refeições e as ideias de refeição. A linha das propostas passa a
+    citar o campo.
+  - **De 14 a 17:** a mesma regra, com o pediatra ou um nutricionista no lugar do pré-natal.
+- **A aprovação:** o texto aprovado na DEC-194 mudou nessas linhas. As instruções seguem em rascunho e voltam ao Jean
+  com a 3ª rodada do ensaio, antes da publicação de adulto (o passo 4).
+
+## DEC-196 — O modelo da conversa da Dani é o Sonnet 5.5
+
+09/12/2026. Saiu no PR da gestante, no `toada-sistema`. O Jean escolheu pelo resultado da 2ª rodada do ensaio da Dani:
+
+- as 30 respostas chegaram, com o cache lido na 2ª mensagem;
+- todas passaram, menos a 1ª da gestante, nos dois modelos (DEC-197);
+- o custo por resposta foi de cerca de US$ 0,009 na 1ª e 0,0026 nas seguintes no Sonnet, e de 0,0004 e 0,00015 no
+  Haiku.
+
+O `modelo_conversa` da `toada.ia_config` já é o `claude-sonnet-5-5` desde o `sql/031`, então não há SQL novo. O
+resumo da conversa segue no Haiku 5.5 (`modelo_resumo`, DEC-188), e a foto no Sonnet 5.5 (DEC-190). Para trocar de
+modelo depois, só por SQL novo (Q-257).
 
 ## DEC-195 — A resposta da API do Claude lida de verdade, e o ensaio que mostra o status e fica vermelho
 
@@ -24,6 +59,8 @@ Próximo número livre: **DEC-196**.
   certo.
 
 ## DEC-194 — O Jean aprova os textos da Dani: os 4 textos fixos publicados, as instruções em rascunho até o ensaio
+
+Substituída em parte pela DEC-197: a regra das calorias mudou o texto aprovado das instruções da Dani.
 
 09/12/2026. Saiu no PR da aprovação, no `toada-sistema`: o passo 2 do roteiro
 [ligar-dani-e-foto.md](fase3/ligar-dani-e-foto.md) (J8).

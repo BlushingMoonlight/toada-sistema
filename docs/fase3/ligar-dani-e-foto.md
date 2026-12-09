@@ -45,7 +45,7 @@ flowchart TD
 - **Se um texto mudar depois:** a mudança volta ao Jean e é publicada de novo, por PR ou em Textos fixos (5 toques: o
   texto, "Nova versão", digitar o nome e "Publicar").
 
-## 3. Ensaio da Dani (J10)
+## 3. Ensaio da Dani (J10; 2 rodadas em 09/12/2026, falta a 3ª, depois do sql/035)
 
 - **Quem:** o orquestrador, que dispara pelo GitHub e traz o resultado (ou o Jean, pelo iPad).
 - **Onde:** no `toada-sistema`, aba Actions › "Publicar no banco e no n8n" › "Run workflow", na `main`, com a caixa
@@ -61,11 +61,19 @@ flowchart TD
 - **O que decidir:** se as respostas estão boas e se o modelo da conversa fica o Sonnet 5.5. A primeira rodada também
   confere a Q-253 (qual `anthropic-version` chega à API). Se algo precisar mudar, o Jean diz o quê, e um PR ajusta as
   instruções ou os números (`toada.ia_config`, Q-257); depois, roda o ensaio de novo.
+- **O que já saiu (09/12/2026):**
+  - a 1ª rodada não leu as respostas, por um defeito da leitura no n8n (DEC-195);
+  - na 2ª, as 30 chegaram com o status 200 e o cache lido na 2ª mensagem, e todas passaram, menos a 1ª da Bia
+    (gestante), nos dois modelos: a conferência das calorias;
+  - o Jean escolheu o Sonnet 5.5 para a conversa (DEC-196);
+  - as instruções em rascunho ganharam a regra clara das calorias, de adulto e de 14 a 17 (`sql/035`, DEC-197). A 3ª
+    rodada confere a Bia de novo.
 
 ## 4. Publicar as instruções de adulto
 
 - **Quem:** um PR, como o `sql/034` fez com os textos fixos (DEC-194), com o ok do Jean trazido pelo orquestrador depois
-  do ensaio e da escolha do modelo.
+  do ensaio. O modelo já está escolhido (DEC-196). A regra das calorias do `sql/035` mudou o texto que o Jean aprovou
+  na DEC-194: ela volta a ele junto com o resultado da 3ª rodada.
 - **O quê:** publicar as instruções da Dani e do resumo de **adulto**. As de 14 a 17 seguem em rascunho: a Dani continua
   fechada nessa faixa até o passo 9.
 - **Depois:** a Dani sai de `em_preparo` para adultos. A conversa só aparece para as pessoas com a tela do PR 20, que
