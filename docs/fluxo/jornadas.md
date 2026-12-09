@@ -576,7 +576,7 @@ sozinhas. Entrega 3 (DEC-084).
 | --- | --- | --- | --- |
 | 1 | Hoje (H) | "Você" | 1 |
 | 2 | Você (V) | "Apps conectados" | 1 |
-| 3 | Apps conectados (V9) | Polar e Zepp, as duas desconectadas. "Conectar a Polar" (a ação principal) | 1 |
+| 3 | Apps conectados (V9) | A Polar, desconectada (a Zepp saiu, DEC-203). "Conectar a Polar" (a ação principal) | 1 |
 | 4 | Conectar a Polar (V9a) | O consentimento (DEC-086): tudo o que entra (treinos, atividade do dia, sono, recuperação, FC do dia, SpO2, ECG, temperatura, peso medido, dados físicos), para quê, "fonte: Polar", a Anthropic como destino (fora do Brasil, DEC-186), e o que acontece ao desconectar. "Autorizo e conectar a Polar" | 1 |
 | 5 | Site da Polar (fora do Toada) | Entra na conta Polar Flow e aceita | 2 (fora do Toada) |
 | 6 | Apps conectados (V9) | "Polar conectada. Os próximos treinos chegam sozinhos." | 0 |
@@ -594,8 +594,8 @@ sozinhas. Entrega 3 (DEC-084).
 ## 22. Conectar a Zepp
 
 **Saiu (DEC-203):** a parceria da Zepp só aceita empresa, e o Toada não tem CNPJ. A Camila registra à mão, como quem
-não tem relógio (DEC-077), e "Conectar a Zepp" não aparece. A jornada fica só como registro do desenho (o protótipo
-ainda tem as telas, fora do caminho).
+não tem relógio (DEC-077), e "Conectar a Zepp" não aparece. A jornada fica só como registro do desenho: o protótipo não tem mais o caminho até a
+Zepp (a tela de conectar ficou com o aviso "A Zepp não entra"), e o `conferir_fase2.mjs` não a percorre mais.
 
 **Situação:** a Camila (36, treinando para 21 km, cenário 12) usa um Amazfit T-Rex 3.
 
@@ -683,7 +683,7 @@ parecidas. Dormiu bem. Entrega 3 (DEC-088).
 | 19. Retorno do mês e levar ao profissional | 2 para ver e aplicar; 6 com o relatório |
 | 20. Modo profissional ligado | os mesmos da jornada 18 (4); muda o conteúdo, não o caminho |
 | 21. Conectar a Polar | 4 no Toada (+2 no site da Polar) |
-| 22. Conectar a Zepp (saiu, DEC-203) | 4 no Toada (+2 no site da Zepp) |
+| 22. Conectar a Zepp (saiu, DEC-203) | — (saiu; eram 4 no Toada, +2 no site da Zepp) |
 | 23. O treino chega do relógio, com a análise | 2 (1 se o esforço veio do relógio) |
 | 24. Desconectar a Polar | 6 para apagar os dados (5 para manter) |
 

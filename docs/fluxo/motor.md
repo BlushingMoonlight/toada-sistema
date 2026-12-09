@@ -21,7 +21,7 @@ flowchart TD
         P1["Pessoa: perfil, corpo, objetivo,<br/>triagem, restrições, suplementos"]
         P2["Registros do dia: comida, água,<br/>treino, esforço, peso, sono"]
         P3["Foto e código de barras"]
-        P4["Integrações: Polar, Zepp,<br/>clima"]
+        P4["Integrações: Polar,<br/>clima"]
         P5["Medidas e exames confirmados<br/>pela pessoa"]
     end
 
@@ -364,7 +364,7 @@ limitam o que ela pode montar:
   item.
 - **Código de barras:** a tabela do produto (Open Food Facts ou a base própria) × a porção.
 - **Conversa:** a IA entende "comi um pão com ovo" e devolve os itens; o caminho é o mesmo da foto.
-- **Água, treino, peso, sono:** a pessoa registra; com a Polar ou a Zepp conectada, o treino, o sono, a FC de repouso
+- **Água, treino, peso, sono:** a pessoa registra; com a Polar conectada, o treino, o sono, a FC de repouso
   e o resto da seção 15 de [dados.md](dados.md) chegam sozinhos, cada um com a `fonte` (DEC-085), e passam pela peça
   15. No treino, a pessoa dá o esforço da sessão (já preenchido, se ela deu no relógio), que vira a carga da sessão
   (peça 13).
@@ -504,7 +504,7 @@ O mesmo treino pode chegar duas vezes: digitado e importado, ou de dois relógio
   - na corrida e na caminhada, o MET pelo ritmo e pela subida **medidos**;
   - na bike com potenciômetro, pelo trabalho (kJ);
   - com FC, pela equação do protocolo de análise (a escolher pelo CREF).
-- **O do relógio** (`gasto_atividade_relogio`): o número que a Polar ou a Zepp mandou, com a fonte.
+- **O do relógio** (`gasto_atividade_relogio`): o número que a Polar mandou, com a fonte.
 - **O combinado** (`gasto_atividade`), pela regra do protocolo. A proposta do rascunho:
   - com os dois perto (a diferença até 25% do menor), a média;
   - com os dois longe, **o menor**, e a Dani explica a diferença. O menor protege a meta e a energia disponível (limite
@@ -525,7 +525,7 @@ um sintoma de risco (dor no peito, falta de ar, desmaio), vale a resposta da se�
 | --- | --- |
 | SpO2 baixa repetida | Pelo menos **2 testes válidos** em **7 dias** com a classe "baixa" ou "muito baixa" dada pelo **próprio relógio**, abaixo de 1.500 m de altitude. O Toada não cria um corte próprio de SpO2 |
 | FC de repouso alta | A FC de repouso da noite **10 bpm ou mais** acima da linha de base (a mediana das 4 semanas anteriores) por **3 noites seguidas** |
-| Ritmo irregular | Só quando o **próprio relógio** indicar ritmo irregular. A Polar não classifica o ritmo do ECG, e o Toada não lê o traçado; hoje, só a Zepp poderia mandar isso (não confirmado) |
+| Ritmo irregular | Só quando o **próprio relógio** indicar ritmo irregular. A Polar não classifica o ritmo do ECG, e o Toada não lê o traçado; só a Zepp poderia mandar isso, e ela saiu (DEC-203): a regra fica para o dia em que a Polar indicar |
 
 - Cada padrão aparece no máximo uma vez a cada 14 dias, salvo se piorar.
 - **De 14 a 17**, a mesma regra; a mensagem indica o pediatra ou o hebiatra e sugere contar ao responsável (DEC-069). O

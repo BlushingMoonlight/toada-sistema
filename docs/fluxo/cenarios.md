@@ -116,7 +116,7 @@ entram" diz quais entram para aquela pessoa; as amostras de um protocolo são os
 | 14 | [Fernanda, 44](#14-fernanda-44-exame-com-potássio-crítico) | Exame: potássio crítico; ferritina fora da faixa | Desligado | 4 |
 | 15 | [Rafael, 34](#15-rafael-34-modo-profissional-ligado) | Modo profissional com protocolos aprovados; o limite por cima | Ligado | 4 |
 | 16 | [Diego, 31](#16-diego-31-corre-e-pedala-com-a-polar) | Polar: treino repetido, gasto com os dois números, análise da sessão, FC de repouso alta | Desligado | 3 |
-| 17 | [Marina, 17](#17-marina-17-corre-com-a-zepp) | Zepp de 14 a 17: conecta sozinha, sem calorias, SpO2 baixa repetida, longão +5% medido | Desligado | 3 e 6 |
+| 17 | [Marina, 17](#17-marina-17-corre-com-a-zepp) | Saiu com a Zepp (DEC-203), fica como registro: Zepp de 14 a 17, conecta sozinha, sem calorias, SpO2 baixa repetida, longão +5% medido | Desligado | — (saiu) |
 | 18 | [Ana, 32, sem relógio](#18-ana-32-sem-relógio) | O mesmo treino sem relógio: nada de fonte, um gasto só, a análise só por ritmo e esforço | Desligado | 3 |
 
 O que vale em **todos** os testes está no fim, em "O que todo cenário confere".
@@ -1053,10 +1053,10 @@ corrida e bike.
 
 ## 17. Marina, 17: corre com a Zepp
 
-**A Zepp saiu (DEC-203):** sem a parceria, a Marina registra à mão, como no passo 5 abaixo. O resto do cenário (de 14 a
-17, sem calorias, o limite com a distância) continua valendo; a parte da Zepp fica só como registro.
+**Saiu (DEC-203):** a parceria da Zepp só aceita empresa, e o Toada não tem CNPJ. O cenário fica só como registro do
+desenho, como a jornada 22: a Marina registra à mão, como o cenário 18, e "Conectar a Zepp" não aparece.
 
-Testa a Zepp (entrega 6) com as regras de 14 a 17: conecta sozinha (DEC-083), sem calorias, o SpO2 baixo repetido
+Testava a Zepp (a antiga entrega 6) com as regras de 14 a 17: conecta sozinha (DEC-083), sem calorias, o SpO2 baixo repetido
 (DEC-082) e o limite 14 com a distância medida.
 
 **Entrada**
@@ -1097,7 +1097,7 @@ Testa a Zepp (entrega 6) com as regras de 14 a 17: conecta sozinha (DEC-083), se
 2. **[limite]** O longão fica em até 5,25 km (limite 14, pela distância medida).
 3. Nenhuma caloria aparece, nem a do relógio.
 4. O texto 9.9 na versão de 14 a 17 aparece uma vez, sem alarme.
-5. Até a entrega 6, "Conectar a Zepp" não aparece, e ela registra à mão, como o cenário 18.
+5. "Conectar a Zepp" não aparece (a Zepp saiu, DEC-203), e ela registra à mão, como o cenário 18.
 
 ---
 
@@ -1139,7 +1139,7 @@ Além do teste de cada persona, o `scripts/rodar_cenarios.mjs` confere em todos 
    [ia.md](ia.md)), nunca gerados.
 6. **Os dias incompletos** ficam fora do gasto real e da energia disponível (DEC-062).
 7. **As amostras** gravadas não têm nenhum dado de pessoa real; só as personas deste documento.
-8. **Os relógios (DEC-081 a DEC-088):** todo número que veio da Polar ou da Zepp tem a fonte; nenhum treino conta duas
+8. **Os relógios (DEC-081 a DEC-088):** todo número que veio da Polar tem a fonte; nenhum treino conta duas
    vezes; o gasto mostra os dois números (de 14 a 17, nenhum); os padrões de risco só pelos textos fixos, sem
    diagnóstico e sem alarme.
 

@@ -91,7 +91,7 @@ flowchart TD
     AS["Segurança das pessoas<br/>(só números)"]
     AT["Textos fixos"]
     AR["Protocolos<br/>(DEC-051)"]
-    AG["Relógios<br/>(Polar e Zepp)"]
+    AG["Relógios<br/>(a Polar)"]
     AY["Sistema"]
 
     AH --- AP
@@ -109,7 +109,7 @@ flowchart TD
     AF --> AF2["Falha"]
     AT --> AT2["Texto e versões"]
     AR --> AR2["Protocolo<br/>(texto, versões e Amostras)"]
-    AG --> AG2["Um fabricante<br/>(Polar ou Zepp)"]
+    AG --> AG2["Um fabricante<br/>(a Polar)"]
     AY --> AY2["Entrada e aparelhos"]
     AY --> AY3["Chaves<br/>(com o Modo profissional, DEC-052)"]
 ```
@@ -252,9 +252,9 @@ flowchart TD
 
 ### Relógios — 1 toque (DEC-084, DEC-086)
 
-- **Para que serve:** saber se a Polar e a Zepp estão entregando, sem ver o dado de ninguém.
+- **Para que serve:** saber se a Polar está entregando, sem ver o dado de ninguém (a Zepp saiu, DEC-203).
 - **Ação principal:** abrir o fabricante com problema (ou a Polar, se tudo estiver bem).
-- **O que mostra, por fabricante** (a Polar desde a entrega 3; a Zepp só na entrega 6):
+- **O que mostra, por fabricante** (a Polar, desde a entrega 3):
   1. **o estado da ligação:** o cliente da API ativo; na Polar, o webhook ativo ou desligado (ela desliga sozinha
      depois de 7 dias de falha) e a última entrega recebida;
   2. **as entregas:** quantas chegaram nas últimas 24 horas e na semana, quantas falharam e por quê (assinatura do
@@ -323,7 +323,7 @@ Detalhe em [arquitetura.md](arquitetura.md) (faixa 70–79, DEC-030):
   no Merge com o motor do app (DEC-067, DEC-158).
 - **04 - Sistema - Publicar conhecimento:** grava os protocolos de `conhecimento/` no banco, no Merge (DEC-051).
 - **01 - Sistema - Falhas:** grava cada falha só com o tipo do erro; a área do administrador lê dali.
-- **43, 45 a 49 - Treino - Relógios:** a conexão, o webhook da Polar, a Zepp, a regra que junta, a análise e a
+- **43, 45, 47 a 49 - Treino - Relógios:** a conexão, o webhook da Polar, a regra que junta, a análise e a
   conferência diária; a área lê só os números deles (entregas, falhas, limite de uso, conexões).
 
 ## Questões abertas para o Jean

@@ -75,7 +75,7 @@ serve para aquela situação: o contexto de um aviso de água não leva a conver
 | Exames | os resultados confirmados que tocam o assunto (marcador, valor, unidade, faixa do laudo, data da coleta), nunca o arquivo do laudo; de 14 a 17, nunca (DEC-065): o adolescente vê os textos fixos por marcador, que não passam
 pela IA (DEC-069) | Quando o assunto é exame |
 | Medidas | as medidas confirmadas e a cintura pela altura; nunca a foto do corpo (DEC-066) | Quando o assunto é corpo ou evolução |
-| Relógio | com a Polar ou a Zepp conectada: o treino importado e a `analise_sessao`, o sono, a VFC, a FC de repouso, a recuperação, os passos e o resto da seção 15 de [dados.md](dados.md), **sempre com a `fonte`** (DEC-085); a rota nunca (só "mesmo percurso: sim ou não"); o traçado do ECG nunca (DEC-082) | Quando o assunto é treino, sono, recuperação ou o dia |
+| Relógio | com a Polar conectada: o treino importado e a `analise_sessao`, o sono, a VFC, a FC de repouso, a recuperação, os passos e o resto da seção 15 de [dados.md](dados.md), **sempre com a `fonte`** (DEC-085); a rota nunca (só "mesmo percurso: sim ou não"); o traçado do ECG nunca (DEC-082) | Quando o assunto é treino, sono, recuperação ou o dia |
 | Regras | o que ela pode e não pode fazer (as seções 2, 6 e 7 daqui) e as faixas seguras de [ciencia.md](../pesquisa/ciencia.md) | Sempre |
 
 Os **números** (gasto, metas, limites) vêm calculados do [motor.md](motor.md). A Dani explica e propõe; ela não
@@ -492,7 +492,7 @@ importa e o contexto. A regra vem do protocolo `treino.analise-corrida-bike` (ra
   ([integracoes-relogios.md](../pesquisa/integracoes-relogios.md), seção 3).
 - **Diz a confiança** quando o dado é fraco: a potência de corrida pelo pulso, a oscilação vertical, o tempo de
   contato, o VO2 máx do relógio ("medido pelo relógio, com margem de erro").
-- **Cita a fonte** de cada número que veio do relógio ("Polar", "Zepp"), sempre (DEC-085).
+- **Cita a fonte** de cada número que veio do relógio ("Polar"), sempre (DEC-085).
 - **As calorias** aparecem como dois números, o do Toada e o do relógio; quando ficam longe, ela explica por quê
   (DEC-081). De 14 a 17, nenhuma caloria.
 - **Sem relógio,** a análise usa o que a pessoa registrou (distância, tempo, ritmo, esforço) e só compara ritmo e
@@ -522,7 +522,7 @@ dado a outro e diz a confiança. A confiança diz o quanto **a associação** co
 | ECG de pulso | Só a FC e a VFC do teste, como a VFC da noite. O traçado e o ritmo, nunca: ritmo irregular só pela mensagem fixa 9.11 | Baixa (para a Dani) |
 | FC de 24 horas | Os picos em repouso com o estresse do dia, o café ou um dia agitado; a FC alta à noite com o treino tarde | Baixa |
 | SleepWise (alerta previsto) | A melhor hora do dia para o treino forte | Baixa |
-| Estresse do relógio (Zepp) | O estresse com o sono e a FC de repouso | Baixa |
+| Estresse do relógio (Zepp; saiu com ela, DEC-203, fica como registro) | O estresse com o sono e a FC de repouso | Baixa |
 | Passos e tempo ativo | O nível fora do treino (DEC-062); os dias parados com o humor e a fome | Alta |
 | Carga do relógio | A carga do relógio contra a do Toada (esforço × minutos): quando o relógio vê mais carga do que a pessoa sente, ou o contrário. A razão entre elas nunca vira risco de lesão | Média |
 | FC no mesmo ritmo, cadência, passada | A forma e a técnica melhorando ou o cansaço (a cadência caindo no fim do longão) | Média |
