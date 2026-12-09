@@ -3,7 +3,7 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-208**.
+Próximo número livre: **DEC-208**. (As DEC-250 a DEC-269 são da entrega 3, em paralelo; [fase3/plano.md](fase3/plano.md).)
 
 ## DEC-254 — A entrega 3 sai sem a Polar se ela não fechar até quinta
 
@@ -11,7 +11,7 @@ Próximo número livre: **DEC-208**.
 
 - **A ordem da entrega 3:** primeiro o que não depende de ninguém (os planos até 21 km, o preparo do dia, registrar a
   atividade à mão e o clima), depois a Polar (DEC-084).
-- **Se a Polar não fechar até quinta, 11/12, à noite**, a entrega sai sem ela: os amigos registram à mão, como quem
+- **Se a Polar não fechar até quinta, 10/12, à noite** (os amigos do Jean começam na sexta, 11/12), a entrega sai sem ela: os amigos registram à mão, como quem
   não tem relógio (DEC-077), e a Polar entra depois, em PRs próprios, sem travar o resto. O passo a passo do que o Jean
   faz para ela está em [fase3/ligar-polar.md](fase3/ligar-polar.md).
 
@@ -30,7 +30,8 @@ sem mudar o fluxo.
 - **O `state`:** o 43 cria um `state` aleatório de uso único, guardado só como resumo (SHA-256), que vale 10 minutos e
   diz de quem é a volta; a volta sem `state` válido não grava nada.
 - **A chave de assinatura do webhook:** a Polar a devolve uma vez, quando o webhook é criado (`POST /v3/webhooks`). O 49
-  cria o webhook na primeira rodada e grava a chave numa tabela própria do banco, que nenhuma tela lê; o 45 confere o
+  cria o webhook na primeira rodada (a Polar manda um *ping* que o 45 precisa responder com 200, então o 45 liga no
+  mesmo Merge, antes da primeira rodada do 49) e grava a chave numa tabela própria do banco, que nenhuma tela lê; o 45 confere o
   HMAC SHA-256 de cada aviso pelo banco, com ela.
 - **O token da pessoa:** cifrado no banco (`pgp_sym_encrypt` do pgcrypto), numa tabela separada da conexão, com uma
   chave aleatória criada pelo próprio SQL e guardada numa tabela que só as funções dos relógios leem. Protege o token de

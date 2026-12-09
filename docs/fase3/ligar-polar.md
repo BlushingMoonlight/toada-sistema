@@ -7,7 +7,7 @@ entrega 3 (DEC-084, DEC-253). A lista oficial das tarefas do Jean continua sendo
 Estado em 09/12/2026: o resto da entrega 3 (os planos até 21 km, o preparo do dia, registrar a atividade à mão e o
 clima) não depende de nada daqui. A Polar entra por último e **desligada**: o workflow que usa a credencial fica parado
 até o id da credencial entrar no repositório (`scripts/credenciais.json`, DEC-188). Se a Polar não fechar até quinta,
-11/12, a entrega sai sem ela, e ela entra depois, sem travar o resto (DEC-254).
+10/12, à noite (os amigos começam na sexta, 11/12), a entrega sai sem ela, e ela entra depois, sem travar o resto (DEC-254).
 
 ```mermaid
 flowchart TD
@@ -38,7 +38,9 @@ flowchart TD
      - **Site:** `https://blushingmoonlight.github.io/toada/`
      - **Endereço de retorno** (o campo "Authorization callback domain", ou "Redirect URL"), exatamente:
        `https://toada-n8nwithpostgres-21aa04-187-127-49-110.sslip.io/webhook/relogio/polar/volta`
-     - **Contato:** o e-mail de privacidade do Toada.
+       (se o campo aceitar só o domínio, ponha `toada-n8nwithpostgres-21aa04-187-127-49-110.sslip.io`; o Toada manda
+       o endereço inteiro em cada autorização)
+     - **Contato:** `privacidade@duartecavalheiro.com` (o contato de privacidade do Toada, o mesmo da Política).
   3. A tela mostra o **Client ID** e o **Client secret**. Deixe a tela aberta para os passos 3 e 4.
 - **Cuidado:** o Client secret nunca vai ao chat, ao GitHub nem a um arquivo; só ao n8n, no passo 3. Se ele vazar, o
   Jean gera outro na mesma tela e repete o passo 3.
@@ -67,8 +69,8 @@ flowchart TD
 
 - **O que faz:** escreve ao orquestrador "credencial da Polar criada".
 - **O que acontece depois:** o orquestrador lê o id da credencial pelo conector "n8n Toada" (o id não é segredo), e o
-  PR da Polar troca o `pendente` do `scripts/credenciais.json` por ele. No Merge, os workflows 43, 45 e 49 ligam; o 49
-  cria o webhook da Polar na primeira rodada e guarda a chave de assinatura no banco (DEC-253). Nada disso pede outro
+  PR da Polar troca o `pendente` do `scripts/credenciais.json` por ele. No Merge, os workflows 43, 45 e 49 ligam
+  (o 45 primeiro: ele responde ao *ping* da Polar); o 49 cria o webhook da Polar na primeira rodada e guarda a chave de assinatura no banco (DEC-253). Nada disso pede outro
   passo do Jean.
 
 ## Antes de abrir para os amigos
