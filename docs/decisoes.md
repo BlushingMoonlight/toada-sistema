@@ -3,7 +3,37 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-185**.
+Próximo número livre: **DEC-186**.
+
+## DEC-185 — Os grupos da semana e o sal pela lupa: o servidor (workflow 36) e a tela C10
+
+08/12/2026. Saiu em par: no `toada-sistema`, o `sql/029_grupos_semana.sql`, o workflow 36 e o teste
+`testes/sql/grupos_semana.sql`; no `toada`, a tela C10 (`app/comida/nutrientes.html`) e a linha "Nutrientes da semana"
+na Comida, com as capturas em `docs/design/capturas/app/comida/` (`nutrientes-*`). Aplica C10 da
+[árvore](fluxo/arvore.md), as funcionalidades 3.13 e 4.05 e os protocolos `grupos-semana.md` e `sodio-lupa.md`, em
+rascunho até o CRN (DEC-051, Q-155): até lá, valem como fórmula fixa (`motor.md`, seção 8). Sem IA e sem tabela nova.
+
+- **O pedido:** `POST /comida/nutrientes { fim }` (todo caminho do app é POST, DEC-174; o `GET` do rascunho saiu), com
+  a sessão; só a própria pessoa (o responsável não vê, DEC-064). Sem o consentimento de saúde ou à espera do
+  responsável, nada.
+- **A conta:** nos 7 dias até o dia pedido, os dias com fonte de ferro, com fonte de cálcio e com feijão, e as porções
+  de frutas e verduras (cada item conta uma), pelas marcas copiadas no item na hora do registro (`sql/026`). Conta só
+  o dia com registro (dia sem registro nunca vira zero); o tempero não conta. As referências da semana (ferro e cálcio,
+  todos os dias com registro; feijão, 5 dias; frutas e verduras, 5 por dia) são as propostas do protocolo.
+- **Nunca miligramas nem "falta":** a resposta não traz número de nutriente. De 14 a 17, o servidor não manda a
+  referência, e a tela diz só em palavras ("todo dia", "quase todo dia", "em alguns dias", "quase nunca"), sem barra.
+  Com o alerta de transtorno alimentar aberto, nenhuma contagem: a tela diz "Por enquanto, sem contagens aqui".
+- **Os textos fixos:** a B12 (9.3) para quem marcou vegetariano ou vegano e o pré-natal (9.4) na gestação, uma vez só
+  (`textos_mostrados`), com "Entendi". Texto com marcador por preencher não sai.
+- **O sal da semana (4.05):** os industrializados com a lupa de "alto em sódio" nos 7 dias, pelo nome e quantas vezes
+  (no máximo 10), como o sal do dia em C7, com o aviso de que o sal de casa não entra. Nunca miligramas.
+- **A explicação de cada linha** fica na própria linha ("Conta: feijão, carne, ovo ou folha verde-escura"), com 0
+  toque; o "Por que este número" por linha da árvore entra quando o protocolo for aprovado (Q-247). O fluxo não muda:
+  são os mesmos 2 toques do Início.
+- **O que fica de fora, com questão:** a "comida de verdade no dia" (o item não tem a marca de in natura ou
+  ultraprocessado, Q-245), os grupos dos produtos lidos pelo código (o Open Food Facts não marca grupo, Q-246), o
+  lado a lado com o exame (E7, entrega 4) e os miligramas do Modo profissional (entrega 4). Os textos novos da tela
+  esperam o Jean (Q-244); o histórico de transtorno alimentar da triagem, também (Q-248).
 
 ## DEC-184 — O código de barras pelo Open Food Facts: o servidor (workflow 32) e a tela C4
 

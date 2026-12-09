@@ -300,6 +300,8 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
   (`nutrientes_semana`).
 - **De 14 a 17:** só os grupos, sem número; o responsável não vê, salvo se o adolescente quiser (DEC-064).
 - **Entrega:** 1 (grupos); Modo profissional, 4.
+- **No app:** saiu com o workflow 36 (DEC-185): os grupos e o sal da semana, com a explicação na própria linha até o
+  PQ dos grupos (Q-247); o lado a lado com o exame e os miligramas ficam com a entrega 4.
 
 ### Treino (T) — 1 toque
 
@@ -795,6 +797,20 @@ Em aberto (do PR 19c, DEC-181; também em [questoes-abertas.md](../questoes-aber
   (PR 19c, DEC-181) a deixa vazia. **Sugestão:** a IA uma vez por dia, ao abrir o Hoje, sem a pessoa esperar (o Hoje
   abre sem ela, e ela chega depois); sem a Dani aberta (`pode_ir_a_ia`), nada.
 - A pergunta do dia, no Hoje, fica com a Q-227 ([entrada.md](entrada.md)).
+
+Em aberto (dos nutrientes da semana, C10, DEC-185; também em [questoes-abertas.md](../questoes-abertas.md)):
+
+- **Q-244** Os textos novos de C10 (a explicação do topo, o "Conta: …", as palavras de 14 a 17, o vazio e o "sem
+  contagens"). **Sugestão:** manter.
+- **Q-245** A "comida de verdade no dia" não entrou: a base não marca in natura nem ultraprocessado. **Sugestão:**
+  marcar pela classificação NOVA, com o CRN.
+- **Q-246** Os produtos lidos pelo código não contam em nenhum grupo. **Sugestão:** marcar pelo nutriente declarado no
+  rótulo, pela regra do CRN.
+- **Q-247** O "Por que este número" de cada grupo ainda não abre. **Sugestão:** abrir quando `grupos-semana.md` for
+  aprovado.
+- **Q-248** Sem contagens só com o alerta de transtorno alimentar aberto; o protocolo também fala em "sinal de controle
+  excessivo", e a triagem com histórico de transtorno alimentar já tira as calorias da tela. **Sugestão:** esconder as
+  contagens também com o histórico da triagem, num SQL novo depois da resposta.
 
 Respondidas:
 
