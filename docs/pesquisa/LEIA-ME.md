@@ -21,6 +21,7 @@ prepara os protocolos de `conhecimento/`. Ela informa as decisões; não decide 
 | [regulacao.md](regulacao.md) | LGPD, CONFEF/CREF, CFN/CRN, menores de idade e os sinais de risco |
 | [marca.md](marca.md) | Domínios, INPI, redes sociais e nomes parecidos com Toada |
 | [site.md](site.md) | O site de apresentação (DEC-151): como os apps de treino e saúde se apresentam, o pedido para entrar, SEO e GEO, o que o texto pode dizer, o esboço da página e dos guias, e o site do RXSync como modelo |
+| [site-3d.md](site-3d.md) | O site em 3D (o Pulso, DEC-290): o que os premiados de 2026 têm em comum, o que pesa no iPhone e o conceito escolhido |
 | [nome-app.md](nome-app.md) | Fase 3, passo 1: 15 nomes para o app, com o `.com.br`, o `.app` e as lojas conferidos, os 3 melhores e o que muda se o nome mudar |
 | [design-visual.md](design-visual.md) | Fase 2: a linguagem visual dos melhores apps (tipografia, cor, números, escuro, ícones, movimento) e 3 direções |
 | [nome-ia.md](nome-ia.md) | Fase 2: 15 nomes próprios avaliados para a IA, com os 3 favoritos |
