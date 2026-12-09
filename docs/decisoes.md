@@ -12,20 +12,18 @@ Decisão do Jean, pelo orquestrador: "use o padrão de mercado (código no e-mai
 sugestão a confirmar pelo Jean no PR." **A confirmar pelo Jean no PR:** até ele confirmar, vale como sugestão, e nada
 entra no banco nem nas telas reais.
 
-- **O que é:** em V12, de 14 a 17, o adolescente pode trocar o e-mail do responsável. O Toada manda um código ao
-  e-mail novo, e a troca só vale quando a pessoa do e-mail novo entra com ele (a mesma entrada por código do convite,
-  DEC-137). Ao mesmo tempo, um aviso vai ao e-mail antigo, dizendo que o e-mail do responsável foi trocado, sem
-  conteúdo de saúde.
-- **Enquanto o vínculo espera a confirmação:** o convite novo vai ao e-mail novo, e o do antigo deixa de valer.
-- **Depois do vínculo confirmado:** trocar o e-mail não troca o responsável. A pessoa do e-mail novo confirma o vínculo
-  como um responsável novo (as autorizações dela, DEC-137, DEC-145), e o vínculo antigo se encerra quando o novo
-  confirmar; até lá, nada abre que estava fechado.
-- **Ação e toques:** "Trocar e-mail" é uma ação secundária de V12 (a principal continua "Reenviar convite" enquanto
-  não confirmado): de V12, 3 toques ("Trocar e-mail", escrever o e-mail novo e "Mandar código"; escrever conta 1
-  toque, DEC-089).
-- **No fluxo:** `arvore.md` (V12), `funcionalidades.md` (11.05) e o `voz.md` (V12) marcam "a confirmar pelo Jean".
-  Os textos e o SQL entram num PR próprio, depois da confirmação. Marca em parte a DEC-138 e a DEC-200 (o "Trocar
-  e-mail" que esperava).
+- **Enquanto o convite espera a confirmação:** o adolescente troca o e-mail em V12, e o convite novo substitui o
+  antigo, como a DEC-137 já permitia (o e-mail convidado pode mudar enquanto ninguém confirmou). O código vai no
+  convite ao e-mail novo, e o do antigo deixa de valer. De V12, 3 toques ("Trocar e-mail", escrever o e-mail novo e
+  "Mandar convite"; escrever conta 1 toque, DEC-089).
+- **Depois do vínculo confirmado:** o adolescente não troca. O "Trocar e-mail" é só do próprio responsável, na área
+  dele (R): um código vai ao e-mail novo, a troca só vale quando ele volta com o código, e um aviso vai ao e-mail
+  antigo, dizendo que o e-mail foi trocado, sem conteúdo de saúde. O responsável continua o mesmo, com as autorizações
+  que já deu; o responsável confirmado não é trocado por outro convite (DEC-137), e o adolescente não tem como pôr um
+  e-mail dele mesmo no lugar.
+- **No fluxo:** `arvore.md` (V12 e a área do responsável), `funcionalidades.md` (11.05 e a 11.08, nova) e o `voz.md` (V12)
+  marcam "a confirmar pelo Jean". Os textos e o SQL entram num PR próprio, depois da confirmação. Marca em parte a
+  DEC-138 e a DEC-200 (o "Trocar e-mail" que esperava).
 
 ## DEC-206 — O responsável de 14 a 17 vê os exames
 
@@ -169,7 +167,10 @@ a conversa com a Dani nem a comida e o peso."
   (11.04, 11.05 e 3.13) e `jornadas.md` dizem o mesmo. Substitui, na DEC-031, a Q-065 como tarefa do advogado.
 
 Substituída em parte pela DEC-206: o responsável vê também os exames (R7), com os mesmos textos fixos do
-adolescente. O "Trocar e-mail", que esperava a Q-272, segue a DEC-207 (a confirmar pelo Jean).
+adolescente.
+
+Substituída em parte pela DEC-207: o "Trocar e-mail", que esperava a Q-272, fica com o adolescente só enquanto o
+convite espera, e, depois da confirmação, só com o próprio responsável (a confirmar pelo Jean).
 
 ## DEC-199 — O encarregado de dados do Toada é o próprio Jean
 
@@ -1727,8 +1728,9 @@ sobre o `010_responsavel` e a primeira metade do workflow 15 (DEC-137).
 
 Substituída em parte pela DEC-200: "Compartilhar com o responsável" sai de V12, porque o responsável vê só o vínculo e
 os avisos de segurança.
-Substituída em parte pela DEC-207: o "Trocar e-mail" de V12 segue o padrão de mercado (o código no e-mail novo e o
-aviso no antigo), a confirmar pelo Jean.
+Substituída em parte pela DEC-207: o "Trocar e-mail" fica em V12 só enquanto o convite espera; depois da
+confirmação, é do próprio responsável, na área dele (o código no e-mail novo e o aviso no antigo), a confirmar pelo
+Jean.
 
 ## DEC-137 — O responsável de 14 a 17 no servidor: o convite, a entrada e a confirmação
 

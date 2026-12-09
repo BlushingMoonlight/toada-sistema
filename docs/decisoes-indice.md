@@ -11,7 +11,7 @@ o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 - **DEC-203** O Toada é só para os amigos do Jean
 - **DEC-202** Quem confirma pelo adolescente é tratado como adulto: só o código no e-mail
 - **DEC-201** O Jean revisa as mensagens fixas de segurança e a lista de palavras de risco
-- **DEC-200** O responsável de 14 a 17 vê só o vínculo e os avisos de segurança (em parte: DEC-206)
+- **DEC-200** O responsável de 14 a 17 vê só o vínculo e os avisos de segurança (em parte: DEC-206, DEC-207)
 - **DEC-199** O encarregado de dados do Toada é o próprio Jean (em parte: DEC-204)
 - **DEC-198** As Q-224 a Q-269 aceitas como sugeridas
 - **DEC-197** As instruções da Dani sem nenhuma caloria para quem não vê calorias

@@ -89,7 +89,8 @@ O responsável vê:
 - **os avisos de segurança:** chegam a ele por um e-mail fixo, que diz que há um aviso e o que fazer, nunca o que o
   adolescente escreveu, comeu ou pesa;
 - **os exames de sangue:** só o responsável envia o exame do adolescente, e os dois veem os mesmos textos fixos de
-  cada valor, com a indicação ao pediatra ou hebiatra; um valor crítico gera a mesma mensagem para os dois.
+  cada valor, com a indicação ao pediatra ou hebiatra; um valor crítico gera a mesma mensagem para os dois. A Dani
+  não lê o exame do adolescente: os resultados não entram na conversa com ela.
 
 O responsável **não vê** a conversa com a Dani, a comida, o peso nem o que a Dani guarda, e o app não tem como
 compartilhar isso com ele. O que o adolescente baixa do app é dele.
