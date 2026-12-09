@@ -1,9 +1,10 @@
 # Índice das decisões que valem
 
-Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 172
+Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 173
 decisões valem; 21 substituídas por inteiro ficam de fora. Para ler uma, busque `## DEC-NNN` no decisoes.md e leia só
 o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 
+- **DEC-194** O Jean aprova os textos da Dani: os 4 textos fixos publicados, as instruções em rascunho até o ensaio
 - **DEC-193** A credencial da Anthropic ligada, as fotos do ensaio no repositório público e o reenvio sem dobro
 - **DEC-192** A conversa quando a Dani não responde, os tetos do dia e a ordem para ligar a Dani e a foto
 - **DEC-191** O /metas sem as chaves das calorias e o "Mudar refeição" com a trava da pessoa

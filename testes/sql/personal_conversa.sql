@@ -82,10 +82,10 @@ BEGIN
   n := n + 1; ASSERT toada.hoje(ana) -> 'ia' ->> 'motivo' = 'em_preparo', 'rascunho: o Hoje diz em_preparo';
   n := n + 1; ASSERT toada.instrucoes_dani('dani.instrucoes', 'adulto', true) ->> 'rascunho' = 'true', 'o ensaio lê o rascunho';
   n := n + 1; ASSERT (SELECT count(*) FROM toada.textos_fixos WHERE tipo = 'instrucoes' AND chave LIKE 'dani.%' AND estado = 'rascunho') = 4, 'as 4 instruções entram em rascunho';
-  n := n + 1; ASSERT (SELECT count(*) FROM toada.textos_fixos WHERE chave IN ('dani.volta_logo', 'dani.nao_posso', 'dani.nao_consegui', 'dani.onde_doi') AND estado = 'rascunho') = 4,
-                     'os textos da Dani entram em rascunho (J8)';
-  n := n + 1; ASSERT (toada.texto_dani('dani.volta_logo', 'adulto') ->> 'rascunho')::boolean AND toada.texto_dani('dani.volta_logo', '14_17') ->> 'texto' LIKE '%volta logo%',
-                     'a Dani volta logo aparece mesmo em rascunho';
+  n := n + 1; ASSERT (SELECT count(*) FROM toada.textos_fixos WHERE chave IN ('dani.volta_logo', 'dani.nao_posso', 'dani.nao_consegui', 'dani.onde_doi') AND estado = 'publicada') = 4,
+                     'os textos da Dani entraram em rascunho (J8) e saíram publicados com a aprovação do Jean (sql/034, DEC-194)';
+  n := n + 1; ASSERT NOT coalesce((toada.texto_dani('dani.volta_logo', 'adulto') ->> 'rascunho')::boolean, false) AND toada.texto_dani('dani.volta_logo', '14_17') ->> 'texto' LIKE '%volta logo%',
+                     'a Dani volta logo, publicada, nas duas faixas';
   UPDATE toada.textos_fixos SET estado = 'publicada', publicado_em = now() WHERE chave = 'dani.instrucoes';
   -- De 14 a 17, a porta do sql/030 só abre com a chave ia_14_a_17 (a segurança infantil nas instruções, Q-250).
   n := n + 1; ASSERT toada.porta_dani(lucas) ->> 'motivo' = 'aguardando_seguranca_infantil', '14 a 17 sem a chave: fechada; veio ' || toada.porta_dani(lucas)::text;
@@ -254,7 +254,7 @@ BEGIN
   n := n + 1; ASSERT NOT EXISTS (SELECT 1 FROM toada.mensagens WHERE texto LIKE 'Texto gerado%'), 'o texto gerado não é gravado';
   -- O caminho fixo (o sinal veio da lista, antes da IA): a mensagem da pessoa, o texto e a pergunta "onde dói".
   r2 := toada.gravar_conversa(ana, '{"origem": "texto_fixo", "texto": "Meu joelho dói.", "conferencia": {"responder_fixo": true, "precisa_regiao": true, "textos": []}}');
-  n := n + 1; ASSERT r2 #>> '{respostas,0,chave}' = 'dani.onde_doi' AND (r2 #>> '{respostas,0,rascunho}')::boolean, 'sem a região: onde dói; veio ' || r2::text;
+  n := n + 1; ASSERT r2 #>> '{respostas,0,chave}' = 'dani.onde_doi' AND NOT (r2 #>> '{respostas,0,rascunho}')::boolean, 'sem a região: onde dói (publicado, sql/034); veio ' || r2::text;
 
   -- 7. A falha da IA: a Dani volta logo (mesmo em rascunho), o Hoje diz e o administrador vê.
   SELECT count(*) INTO falhas FROM toada.falhas WHERE workflow = 20;

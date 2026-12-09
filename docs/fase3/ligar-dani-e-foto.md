@@ -33,19 +33,17 @@ flowchart TD
 - **Antes do passo 3, no Console da Anthropic:** confira que a chave "Toada n8n" tem crédito. Sem crédito, o ensaio
   mostra a falha e nada quebra.
 
-## 2. Ler os textos fixos e as instruções da Dani (J8)
+## 2. Ler os textos fixos e as instruções da Dani (J8; concluído em 09/12/2026)
 
-- **Quem:** o Jean, no administrador do Toada, em Textos fixos (1 toque).
-- **O quê:**
-  - as instruções da Dani e as do resumo, de adulto e de 14 a 17 (tipo `instrucoes`), e as da foto: estão em rascunho
-    e **só valem depois de publicadas**;
-  - os textos fixos da Dani ("a Dani volta logo", "não consegui", "não posso ajudar com isso aqui" e "onde dói"): já
-    valem em rascunho, porque são a segurança de uso quando a IA não responde; publicar só registra a aprovação.
-- **Fora do administrador:** os textos das telas da conversa (o limite do dia e a conversa desligada pelo responsável,
-  DEC-192) ficam no app. O Jean os aprova na [voz.md](../design/voz.md), seção 6.5, respondendo ao orquestrador.
-- **Como:** ler cada um, corrigir no próprio rascunho se quiser. **Ainda não publicar as instruções**: o ensaio (passo 3)
-  roda sobre o rascunho. Os textos fixos podem ser publicados já (5 toques: Textos fixos, o texto, "Nova versão",
-  digitar o nome e "Publicar").
+- **Feito (DEC-194):** o Jean leu e aprovou, pelo orquestrador, sem mudar nada:
+  - os 4 textos fixos da Dani ("a Dani volta logo", "não consegui", "não posso ajudar com isso aqui" e "onde dói"),
+    publicados pelo `sql/034`, com o registro de quem aprovou e quando;
+  - as instruções da Dani, do resumo e da foto, de adulto e de 14 a 17, que **seguem em rascunho**: o ensaio (passo 3)
+    roda sobre o rascunho, e as de adulto são publicadas no passo 4;
+  - os textos das telas da conversa (o limite do dia e a conversa desligada pelo responsável, DEC-192), na
+    [voz.md](../design/voz.md), seção 6.5.
+- **Se um texto mudar depois:** a mudança volta ao Jean e é publicada de novo, por PR ou em Textos fixos (5 toques: o
+  texto, "Nova versão", digitar o nome e "Publicar").
 
 ## 3. Ensaio da Dani (J10)
 
