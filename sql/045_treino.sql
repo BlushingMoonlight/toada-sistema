@@ -6,8 +6,8 @@
 --   saem do molde de treino.divisoes-por-dias e do catálogo, pelo local, pela faixa e pelas lesões, e a carga sugerida
 --   é a dupla progressão de treino.progressao-deload. Enquanto o catálogo e os protocolos de treino estão em rascunho
 --   (Q-155), vale a versão em uso (toada.protocolo_em_uso), e a resposta diz rascunho: true (DEC-232).
--- Quem usa: o workflow 40 (POST /treino/semana, /treino/plano, /treino/plano/dia) e o 41 (POST /treino/hoje,
---   /treino/trocas, /treino/comecar, /treino/serie, /treino/dor, /treino/fim, /treino/fim/desfazer, /treino/historico,
+-- Quem usa: o workflow 40 (POST /treino/semana, /treino/plano, /treino/plano/mudar-dia) e o 41 (POST /treino/hoje,
+--   /treino/trocas, /treino/comecar, /treino/serie, /treino/dor, /treino/fim, /treino/desfazer-fim, /treino/historico,
 --   /treino/sessao e /treino/exercicio). O 23 (o Hoje) pode chamar a toada.treino_do_hoje (entrega 2, a combinar com a
 --   sessão da base). O teste é o testes/sql/treino.sql.
 -- Pode rodar de novo: sim (IF NOT EXISTS e CREATE OR REPLACE).
@@ -509,6 +509,9 @@ DECLARE
   v_ciclo smallint;
 BEGIN
   IF v_base IS NULL THEN RETURN NULL; END IF;
+  -- Duas chamadas ao mesmo tempo (o Hoje e a semana, na primeira abertura) não montam dois planos: a pessoa fica
+  -- travada até o fim da transação, como na toada.abrir_alerta.
+  PERFORM 1 FROM toada.pessoas WHERE id = p_pessoa FOR NO KEY UPDATE;
   SELECT * INTO v_p FROM toada.planos_treino WHERE pessoa_id = p_pessoa AND encerrado_em IS NULL FOR UPDATE;
   IF FOUND AND v_p.base = v_base THEN RETURN v_p; END IF;
   v_ciclo := CASE WHEN v_base ->> 'faixa' = '14-17' THEN 4 ELSE 6 END;
@@ -605,7 +608,7 @@ BEGIN
   IF v_ult IS NULL THEN
     RETURN jsonb_build_object('carga_kg', NULL, 'repeticoes', p_rep_max, 'porque', 'primeira_vez', 'ultima', '[]'::jsonb);
   END IF;
-  SELECT max(carga_kg), min(repeticoes), max(repeticoes), bool_and(rir IS NULL OR rir >= CASE WHEN p_adol THEN 3 ELSE 1 END), max(feita_em),
+  SELECT max(carga_kg), min(repeticoes), max(repeticoes), bool_and(CASE WHEN p_adol THEN rir >= 3 ELSE rir IS NULL OR rir >= 1 END), max(feita_em),
          jsonb_agg(jsonb_build_object('numero', numero, 'carga_kg', carga_kg, 'repeticoes', repeticoes, 'segundos', segundos) ORDER BY numero)
     INTO v_carga, v_minrep, v_maxrep, v_rir_ok, v_quando, v_series
     FROM toada.series_treino WHERE sessao_id = v_ult AND exercicio_id = p_exercicio AND NOT pulada;
@@ -615,7 +618,8 @@ BEGIN
   v_degrau := toada.degrau_carga(v_e.equipamento);
   -- Sem carga (peso do corpo, elástico): as repetições sobem até 20 (30 no peso do corpo); depois a troca vem por proposta.
   IF v_carga IS NULL OR v_degrau IS NULL THEN
-    v_topo := CASE WHEN v_e.equipamento <@ ARRAY['peso_do_corpo', 'banco', 'degrau', 'barra_fixa'] THEN 30 ELSE 20 END;
+    -- De 14 a 17, as repetições ficam até o topo da faixa (15, treino.adolescentes).
+    v_topo := CASE WHEN p_adol THEN p_rep_max WHEN v_e.equipamento <@ ARRAY['peso_do_corpo', 'banco', 'degrau', 'barra_fixa'] THEN 30 ELSE 20 END;
     RETURN jsonb_build_object('carga_kg', v_carga, 'repeticoes', least(coalesce(v_maxrep, p_rep_max) + CASE WHEN p_sem_subir THEN 0 ELSE 1 END, v_topo),
                               'porque', 'sem_carga', 'ultima', v_series);
   END IF;
@@ -633,13 +637,15 @@ BEGIN
     END IF;
   END IF;
   -- O degrau passa de 5% da carga: a carga fica e as repetições passam do topo, até 15 e depois 20 (item 5).
-  v_topo := CASE WHEN v_degrau > v_carga * 0.05 THEN 20 ELSE p_rep_max END;
+  -- De 14 a 17, as repetições nunca passam de 15 (treino.adolescentes): o degrau grande espera no topo da faixa.
+  v_topo := CASE WHEN v_degrau > v_carga * 0.05 AND NOT p_adol THEN 20 ELSE p_rep_max END;
   IF v_minrep >= v_topo AND v_rir_ok
-     -- De 14 a 17, a carga sobe no máximo a cada 2 semanas (treino.adolescentes).
-     AND NOT (p_adol AND EXISTS (SELECT 1 FROM toada.series_treino s WHERE s.pessoa_id = p_pessoa AND s.exercicio_id = p_exercicio
-                                    AND NOT s.pulada AND s.carga_kg < v_carga AND s.feita_em > v_quando - interval '14 days'
-                                    AND s.feita_em > (SELECT min(x.feita_em) FROM toada.series_treino x WHERE x.pessoa_id = p_pessoa
-                                                         AND x.exercicio_id = p_exercicio AND x.carga_kg = v_carga))) THEN
+     -- De 14 a 17 (treino.adolescentes): a técnica antes da carga nas 3 primeiras semanas do exercício, e a carga sobe
+     -- no máximo a cada 2 semanas (a carga atual chegou há menos de 14 dias: espera).
+     AND NOT (p_adol AND ((SELECT min(x.feita_em) FROM toada.series_treino x WHERE x.pessoa_id = p_pessoa AND x.exercicio_id = p_exercicio
+                                AND NOT x.pulada) > now() - interval '21 days'
+                          OR (SELECT min(x.feita_em) FROM toada.series_treino x WHERE x.pessoa_id = p_pessoa AND x.exercicio_id = p_exercicio
+                                AND NOT x.pulada AND x.carga_kg >= v_carga) > now() - interval '14 days')) THEN
     v_porque := 'subiu';
     RETURN jsonb_build_object('carga_kg', v_carga + v_degrau, 'repeticoes', p_rep_min, 'porque', v_porque, 'ultima', v_series,
                               'antes_kg', v_carga);
@@ -812,8 +818,8 @@ DECLARE
   v_andam jsonb;
 BEGIN
   IF NOT (v_est ->> 'pode_ver')::boolean THEN RETURN jsonb_build_object('ok', false, 'motivo', v_est ->> 'motivo'); END IF;
-  -- A conta pausada só vê: o plano não é montado de novo.
-  IF (v_est ->> 'conta_pausada')::boolean THEN
+  -- A conta pausada só vê, e o modo cuidado não monta plano (DEC-231): fica o que já havia.
+  IF (v_est ->> 'conta_pausada')::boolean OR (v_est ->> 'modo_cuidado')::boolean THEN
     SELECT * INTO v_p FROM toada.planos_treino WHERE pessoa_id = p_pessoa AND encerrado_em IS NULL;
   ELSE
     v_p := toada.plano_em_uso(p_pessoa);
@@ -864,7 +870,7 @@ DECLARE
   v_p   toada.planos_treino;
 BEGIN
   IF NOT (v_est ->> 'pode_ver')::boolean THEN RETURN jsonb_build_object('ok', false, 'motivo', v_est ->> 'motivo'); END IF;
-  IF (v_est ->> 'conta_pausada')::boolean THEN
+  IF (v_est ->> 'conta_pausada')::boolean OR (v_est ->> 'modo_cuidado')::boolean THEN
     SELECT * INTO v_p FROM toada.planos_treino WHERE pessoa_id = p_pessoa AND encerrado_em IS NULL;
   ELSE
     v_p := toada.plano_em_uso(p_pessoa);
@@ -923,7 +929,7 @@ BEGIN
   RETURN toada.plano_semana(p_pessoa);
 END
 $fn$;
-COMMENT ON FUNCTION toada.mudar_dia_treino(uuid, jsonb) IS 'Workflow 40 (POST /treino/plano/dia), "Mudar o dia" de T9: direto, sem proposta (arvore.md). O treino vai para o dia novo, e o que estava lá passa para o dia antigo; a hora é opcional.';
+COMMENT ON FUNCTION toada.mudar_dia_treino(uuid, jsonb) IS 'Workflow 40 (POST /treino/plano/mudar-dia), "Mudar o dia" de T9: direto, sem proposta (arvore.md). O treino vai para o dia novo, e o que estava lá passa para o dia antigo; a hora é opcional.';
 
 -- ---------------------------------------------------------------------------------------------------------------
 -- 7. Workflow 41: o treino de hoje (T2), trocar, começar, a série (T3), a dor, o fim (T4)
@@ -1065,7 +1071,7 @@ DECLARE
   v_x      jsonb;
   v_para   text;
   v_e      toada.exercicios_em_uso;
-  v_leve   boolean := coalesce((p_dados ->> 'leve')::boolean, false);
+  v_leve   boolean;
   v_ini    timestamptz;
   v_s      bigint;
   v_ordem  text[];
@@ -1091,10 +1097,22 @@ BEGIN
   IF (v_est ->> 'modo_cuidado')::boolean THEN RETURN jsonb_build_object('ok', false, 'motivo', 'modo_cuidado'); END IF;
   BEGIN
     v_ini := coalesce(nullif(p_dados ->> 'inicio', '')::timestamptz, now());
+    v_leve := coalesce((p_dados ->> 'leve')::boolean, false);
   EXCEPTION WHEN invalid_datetime_format OR datetime_field_overflow OR invalid_text_representation THEN
     RETURN jsonb_build_object('ok', false, 'motivo', 'dado_invalido');
   END;
   IF v_ini > now() + interval '5 minutes' OR v_ini < now() - interval '12 hours' THEN v_ini := now(); END IF;
+  -- Uma sessão em andamento de menos de 12 horas volta (nunca duas abertas); a mais velha, esquecida, fecha na hora da
+  -- última série (ou do começo) e entra no histórico.
+  SELECT id INTO v_s FROM toada.sessoes_treino WHERE pessoa_id = p_pessoa AND estado = 'andamento' AND inicio > now() - interval '12 hours'
+   ORDER BY inicio DESC LIMIT 1;
+  IF v_s IS NOT NULL THEN RETURN jsonb_build_object('ok', true, 'sessao', toada.sessao_treino_vista(v_s), 'ja_tinha', true); END IF;
+  UPDATE toada.sessoes_treino s SET estado = 'feita',
+         fim = greatest(s.inicio + interval '1 minute', coalesce((SELECT max(x.feita_em) FROM toada.series_treino x WHERE x.sessao_id = s.id), s.inicio)),
+         atualizada_em = now()
+   WHERE s.pessoa_id = p_pessoa AND s.estado = 'andamento';
+  UPDATE toada.sessoes_treino SET duracao_min = least(600, greatest(1, round(extract(epoch FROM (fim - inicio)) / 60)))::smallint
+   WHERE pessoa_id = p_pessoa AND estado = 'feita' AND duracao_min IS NULL AND fim IS NOT NULL;
   v_p := toada.plano_em_uso(p_pessoa);
   IF v_p.id IS NULL THEN RETURN jsonb_build_object('ok', false, 'motivo', 'sem_plano'); END IF;
   v_d := toada.dia_do_treino(v_p.id, v_t);
@@ -1117,7 +1135,8 @@ BEGIN
                                        'por_halter', v_e.equipamento && ARRAY['halteres'] AND NOT v_e.equipamento && ARRAY['barra', 'maquina', 'polia'])
                  || (SELECT jsonb_build_object('carga_kg', c -> 'carga_kg', 'ultima', c -> 'ultima', 'porque', c -> 'porque',
                                                'repeticoes', CASE WHEN toada.exercicio_de_tempo(v_e.id) THEN NULL ELSE c -> 'repeticoes' END)
-                       FROM toada.carga_sugerida(p_pessoa, v_e.id, (v_vol ->> 'rep_min')::int, (v_vol ->> 'rep_max')::int, v_fe = '14-17', v_leve) c);
+                       FROM toada.carga_sugerida(p_pessoa, v_e.id, (v_vol ->> 'rep_min')::int, (v_vol ->> 'rep_max')::int, v_fe = '14-17',
+                                                 v_leve OR coalesce((v_est ->> 'sem_progressao')::boolean, false)) c);
     END IF;
     -- A versão mais leve (T2, "A Dani sugere"): uma série a menos por exercício e a mesma carga.
     IF v_leve THEN
@@ -1205,6 +1224,13 @@ BEGIN
                            FROM jsonb_array_elements(exercicios) x)
      WHERE id = v_s.id;
     v_item := v_item || jsonb_build_object('nome', v_e.nome);
+  END IF;
+  -- O exercício tirado pela dor, ou que carrega uma região com lesão aberta: só "Pular série" (DEC-234).
+  IF NOT coalesce((p_dados ->> 'pulada') = 'true', false)
+     AND (coalesce((v_item ->> 'tirado')::boolean, false)
+          OR EXISTS (SELECT 1 FROM toada.exercicios_em_uso c, jsonb_array_elements(toada.lesoes_atuais(p_pessoa)) l
+                      WHERE c.id = v_ex AND l ->> 'regiao' = ANY (c.regiao_carga))) THEN
+    RETURN jsonb_build_object('ok', false, 'motivo', 'regiao_com_lesao');
   END IF;
   SELECT max(carga_kg) INTO v_max FROM toada.series_treino WHERE pessoa_id = p_pessoa AND exercicio_id = v_ex AND NOT pulada;
   BEGIN
@@ -1296,6 +1322,11 @@ BEGIN
     IF v_s.id IS NOT NULL THEN
       SELECT coalesce(jsonb_agg((x ->> 'ordem')::int), '[]'::jsonb) INTO v_tirar
         FROM jsonb_array_elements(v_s.exercicios) x WHERE x -> 'regiao_carga' ? v_regiao;
+      -- Saem da sessão de verdade (tirado), para voltar assim se o app abrir de novo; a série deles é recusada.
+      UPDATE toada.sessoes_treino SET atualizada_em = now(),
+             exercicios = (SELECT jsonb_agg(CASE WHEN x -> 'regiao_carga' ? v_regiao THEN x || '{"tirado": true}'::jsonb ELSE x END
+                                            ORDER BY (x ->> 'ordem')::int) FROM jsonb_array_elements(exercicios) x)
+       WHERE id = v_s.id;
     END IF;
   END IF;
   RETURN jsonb_build_object('ok', true, 'como', v_como, 'regiao', v_regiao,
@@ -1372,6 +1403,10 @@ DECLARE
   v_id bigint;
 BEGIN
   IF v_m IS NOT NULL THEN RETURN jsonb_build_object('ok', false, 'motivo', v_m); END IF;
+  -- A sessão fechada pela dor no peito (o treino pausado pelo alerta) não reabre.
+  IF coalesce((toada.restricoes(p_pessoa) ->> 'treino_bloqueado')::boolean, false) THEN
+    RETURN jsonb_build_object('ok', false, 'motivo', 'treino_pausado');
+  END IF;
   UPDATE toada.sessoes_treino SET estado = 'andamento', fim = NULL, duracao_min = NULL, como_foi = NULL, atualizada_em = now()
    WHERE pessoa_id = p_pessoa AND id_local = p_dados ->> 'sessao' AND estado = 'feita' AND fim > now() - interval '30 minutes'
    RETURNING id INTO v_id;
@@ -1379,7 +1414,7 @@ BEGIN
   RETURN jsonb_build_object('ok', true, 'sessao', toada.sessao_treino_vista(v_id));
 END
 $fn$;
-COMMENT ON FUNCTION toada.desfazer_fim_treino(uuid, jsonb) IS 'Workflow 41 (POST /treino/fim/desfazer), o "Desfazer" do recado de treino salvo: a sessão volta para andamento, até 30 minutos depois do "Salvar".';
+COMMENT ON FUNCTION toada.desfazer_fim_treino(uuid, jsonb) IS 'Workflow 41 (POST /treino/desfazer-fim), o "Desfazer" do recado de treino salvo: a sessão volta para andamento, até 30 minutos depois do "Salvar".';
 
 -- ---------------------------------------------------------------------------------------------------------------
 -- 8. Workflow 41: o histórico (T7), uma sessão e o exercício (T8)
@@ -1485,6 +1520,188 @@ BEGIN
 END
 $fn$;
 COMMENT ON FUNCTION toada.treino_do_hoje(uuid) IS 'O treino de hoje em resumo, para o Hoje (workflow 23): o que o dia tem, o número de exercícios e o tempo, a sessão em andamento e se o treino está pausado. Vazio sem o consentimento de saúde ou sem o começo.';
+
+-- ---------------------------------------------------------------------------------------------------------------
+-- 9. "Baixar meus dados" (workflow 13) e "Apagar" (workflow 11) com a musculação (LGPD, DEC-135): refeitas a partir
+--    da versão do sql/031, com as tabelas deste arquivo. Quem refizer as duas depois parte desta.
+-- ---------------------------------------------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION toada.meus_dados(p_pessoa uuid)
+RETURNS jsonb
+LANGUAGE sql STABLE
+SET search_path = toada, public
+AS $fn$
+  SELECT jsonb_build_object(
+    'formato', 'toada-meus-dados-1',
+    'gerado_em', now(),
+    'conta', jsonb_build_object('email', p.email, 'nome', p.nome, 'data_nascimento', p.data_nascimento,
+                                'faixa_etaria', toada.faixa_etaria(p.data_nascimento), 'estado', p.estado,
+                                'criada_em', p.criada_em, 'atualizada_em', p.atualizada_em),
+    'perfil', toada.ver_perfil(p.id),
+    'consentimentos', coalesce((SELECT jsonb_agg(jsonb_build_object('tipo', c.tipo, 'dado', c.dado, 'versao_texto', c.versao_texto,
+                                                                     'por', c.por, 'registrado_em', c.registrado_em) ORDER BY c.registrado_em, c.id)
+                                  FROM toada.consentimentos c WHERE c.pessoa_id = p.id), '[]'::jsonb),
+    'responsavel', coalesce((SELECT jsonb_agg(jsonb_build_object('email_convidado', v.email_convidado, 'nome_convite', v.nome_convite, 'estado', v.estado,
+                                                                  'convidado_em', v.convidado_em, 'confirmado_em', v.confirmado_em,
+                                                                  'encerrado_em', v.encerrado_em, 'configuracoes', v.configuracoes,
+                                                                  'autorizacao_saude_versao', v.autorizacao_saude_versao, 'autorizacao_saude_em', v.autorizacao_saude_em,
+                                                                  'afericoes_idade', coalesce((SELECT jsonb_agg(jsonb_build_object('metodo', a.metodo, 'resultado', a.resultado, 'feita_em', a.feita_em) ORDER BY a.feita_em)
+                                                                                                 FROM toada.afericoes_idade a WHERE a.vinculo_id = v.id), '[]'::jsonb))
+                                               ORDER BY v.convidado_em)
+                               FROM toada.vinculos v WHERE v.adolescente_id = p.id), '[]'::jsonb),
+    'tempo_uso', coalesce((SELECT jsonb_agg(jsonb_build_object('dia', t.dia, 'aparelho', t.aparelho, 'minutos', t.minutos) ORDER BY t.dia, t.aparelho)
+                             FROM toada.tempo_uso t WHERE t.pessoa_id = p.id), '[]'::jsonb),
+    'metas', jsonb_build_object(
+      'dias', coalesce((SELECT jsonb_agg(jsonb_build_object('dia', d.dia, 'gasto', d.gasto, 'repouso', d.repouso, 'calorias', d.calorias,
+                                                             'proteina', d.proteina, 'agua', d.agua, 'refeicoes', d.refeicoes,
+                                                             'conta', d.conta, 'protocolo_usado', d.protocolo_usado)
+                                         -- O carboidrato e a gordura (sql/026) só saem para quem os vê (Q-238).
+                                         || CASE WHEN vis.sem THEN '{}'::jsonb
+                                                 ELSE jsonb_build_object('carboidrato', d.carboidrato, 'gordura', d.gordura) END ORDER BY d.dia)
+                          FROM toada.metas_dia d WHERE d.pessoa_id = p.id), '[]'::jsonb),
+      'escolhidas', coalesce((SELECT jsonb_agg(jsonb_build_object('meta', e.meta, 'valor', e.valor, 'escolhida_em', e.escolhida_em) ORDER BY e.meta)
+                                FROM toada.metas_escolhidas e WHERE e.pessoa_id = p.id), '[]'::jsonb),
+      'historico', coalesce((SELECT jsonb_agg(jsonb_build_object('meta', h.meta, 'antes', h.antes, 'depois', h.depois, 'quem', h.quem,
+                                                                  'motivo', h.motivo, 'protocolo_usado', h.protocolo_usado, 'em', h.em) ORDER BY h.em, h.id)
+                               FROM toada.historico_metas h WHERE h.pessoa_id = p.id), '[]'::jsonb)),
+    'seguranca', jsonb_build_object(
+      'medidas', coalesce((SELECT jsonb_agg(jsonb_build_object('tipo', m.tipo, 'valor_cm', m.valor_cm, 'lado', m.lado, 'medido_em', m.medido_em) ORDER BY m.medido_em, m.id)
+                             FROM toada.medidas m WHERE m.pessoa_id = p.id), '[]'::jsonb),
+      'lesoes', coalesce((SELECT jsonb_agg(to_jsonb(l) - 'pessoa_id' - 'id' ORDER BY l.registrada_em) FROM toada.lesoes l WHERE l.pessoa_id = p.id), '[]'::jsonb),
+      'historico_peso', (SELECT to_jsonb(h) - 'pessoa_id' FROM toada.historico_peso h WHERE h.pessoa_id = p.id),
+      -- O alerta de IMC por idade nunca aparece ao adolescente (DEC-066, Q-223).
+      -- O que passou do prazo e ainda não foi fechado aparece como saído pelo tempo.
+      'alertas', coalesce((SELECT jsonb_agg(jsonb_build_object('motivo', a.motivo, 'origem', a.origem, 'aberto_em', a.aberto_em, 'sai_em', a.sai_em,
+                                                               'encerrado_em', coalesce(a.encerrado_em, CASE WHEN a.sai_em <= now() THEN a.sai_em END),
+                                                               'encerrado_como', coalesce(a.encerrado_como, CASE WHEN a.sai_em <= now() THEN 'tempo' END))
+                                            ORDER BY a.aberto_em) FROM toada.alertas_seguranca a
+                            WHERE a.pessoa_id = p.id AND a.motivo <> 'imc_idade'), '[]'::jsonb),
+      -- Os textos fixos de uma vez que a pessoa já viu (sql/024).
+      'textos_mostrados', coalesce((SELECT jsonb_agg(jsonb_build_object('chave', x.chave, 'mostrado_em', x.mostrado_em) ORDER BY x.mostrado_em, x.chave)
+                                      FROM toada.textos_mostrados x WHERE x.pessoa_id = p.id), '[]'::jsonb)),
+    -- A comida e a água (sql/026): as preferências, cada refeição com os itens e cada registro de água.
+    'comida', jsonb_build_object(
+      'preferencias', (SELECT to_jsonb(c) - 'pessoa_id' FROM toada.preferencias_comida c WHERE c.pessoa_id = p.id),
+      'refeicoes', coalesce((SELECT jsonb_agg(jsonb_build_object('tipo', r.tipo, 'comida_em', r.comida_em, 'dia', r.dia, 'origem', r.origem,
+                                                                  'criada_em', r.criada_em, 'atualizada_em', r.atualizada_em,
+                                                                  -- Sem calorias à vista, os itens saem sem as calorias, o carboidrato e
+                                                                  -- a gordura; o sódio em mg nunca (o Modo profissional ainda não existe
+                                                                  -- no servidor). O dado fica no banco (Q-238).
+                                                                  'itens', (SELECT jsonb_agg(CASE WHEN vis.sem THEN to_jsonb(i) - 'kcal' - 'carboidrato' - 'gordura'
+                                                                                                  ELSE to_jsonb(i) END
+                                                                                             - 'id' - 'refeicao_id' - 'pessoa_id' - 'alimento_id' - 'sodio' ORDER BY i.ordem)
+                                                                              FROM toada.itens_refeicao i WHERE i.refeicao_id = r.id))
+                                              ORDER BY r.comida_em, r.criada_em)
+                               FROM toada.refeicoes r WHERE r.pessoa_id = p.id), '[]'::jsonb),
+      'agua', coalesce((SELECT jsonb_agg(jsonb_build_object('ml', a.ml, 'bebido_em', a.bebido_em) ORDER BY a.bebido_em, a.id)
+                          FROM toada.registros_agua a WHERE a.pessoa_id = p.id), '[]'::jsonb)),
+    -- A conversa com a Dani (sql/031, J11): cada mensagem e resposta, o resumo da conversa antiga e as propostas.
+    'conversa', jsonb_build_object(
+      'mensagens', coalesce((SELECT jsonb_agg(jsonb_build_object('papel', m.papel, 'texto', m.texto, 'origem', m.origem, 'chave_texto', m.chave_texto,
+                                                                  'tela', m.tela, 'em', m.em) ORDER BY m.id)
+                               FROM toada.mensagens m WHERE m.pessoa_id = p.id), '[]'::jsonb),
+      'resumo', (SELECT jsonb_build_object('pediu', r.pediu, 'combinado', r.combinado, 'aberto', r.aberto, 'feito_em', r.feito_em)
+                   FROM toada.resumo_conversa r WHERE r.pessoa_id = p.id AND r.modelo <> 'nenhum'),
+      'propostas', coalesce((SELECT jsonb_agg(jsonb_build_object('meta', x.meta, 'direcao', x.direcao, 'antes', x.antes, 'depois', x.depois,
+                                                                  'porque', x.porque, 'protocolo_usado', x.protocolo_usado, 'estado', x.estado,
+                                                                  'criada_em', x.criada_em, 'respondida_em', x.respondida_em) ORDER BY x.criada_em)
+                               FROM toada.propostas x WHERE x.pessoa_id = p.id), '[]'::jsonb)),
+    -- A musculação (sql/045): os planos com os dias, cada sessão com as séries.
+    'treino', jsonb_build_object(
+      'planos', coalesce((SELECT jsonb_agg(jsonb_build_object('divisao', pl.divisao, 'ciclo_inicio', pl.ciclo_inicio, 'ciclo_semanas', pl.ciclo_semanas,
+                                                               'protocolo_usado', pl.protocolo_usado, 'criado_em', pl.criado_em, 'encerrado_em', pl.encerrado_em,
+                                                               'dias', (SELECT jsonb_agg(to_jsonb(d) - 'plano_id' ORDER BY d.ordem) FROM toada.dias_plano d WHERE d.plano_id = pl.id))
+                                            ORDER BY pl.criado_em)
+                            FROM toada.planos_treino pl WHERE pl.pessoa_id = p.id), '[]'::jsonb),
+      'sessoes', coalesce((SELECT jsonb_agg((to_jsonb(st) - 'id' - 'pessoa_id' - 'plano_id')
+                                            || jsonb_build_object('series', (SELECT jsonb_agg(to_jsonb(x) - 'id' - 'sessao_id' - 'pessoa_id' ORDER BY x.ordem, x.numero)
+                                                                               FROM toada.series_treino x WHERE x.sessao_id = st.id))
+                                            ORDER BY st.inicio)
+                             FROM toada.sessoes_treino st WHERE st.pessoa_id = p.id), '[]'::jsonb)),
+    'aparelhos', coalesce((SELECT jsonb_agg(jsonb_build_object('aparelho', s.aparelho, 'criada_em', s.criada_em, 'ultimo_uso_em', s.ultimo_uso_em,
+                                                                'vale_ate', s.vale_ate, 'encerrada_em', s.encerrada_em) ORDER BY s.criada_em DESC)
+                             FROM toada.sessoes s WHERE s.pessoa_id = p.id), '[]'::jsonb))
+  FROM toada.pessoas p
+  CROSS JOIN LATERAL (SELECT coalesce((toada.restricoes(p.id) ->> 'sem_calorias_a_vista')::boolean,
+                                      toada.faixa_etaria(p.data_nascimento) = '14-17') AS sem) vis
+ WHERE p.id = p_pessoa
+   AND (p.estado <> 'excluindo'
+        OR EXISTS (SELECT 1 FROM toada.exclusoes e WHERE e.pessoa_id = p.id AND e.pedida_por = 'responsavel'
+                    AND e.desfeita_em IS NULL AND e.apagada_em IS NULL AND e.apagar_em > now()));
+$fn$;
+COMMENT ON FUNCTION toada.meus_dados(uuid) IS 'Workflow 13: tudo o que o Toada guarda da pessoa (conta, perfil com o histórico, consentimentos com o histórico, o vínculo com o responsável e a autorização que ele aceitou, o tempo de uso por aparelho, as metas com o histórico, as medidas, as lesões, o histórico de peso, os alertas de segurança, os textos fixos de uma vez já vistos, a comida e a água, a conversa com a Dani, o resumo e as propostas, a musculação com os planos, as sessões e as séries, sql/045, e os aparelhos), para baixar. Sem hash de token nem de código. Cada grupo acrescenta as suas tabelas (DEC-135, DEC-137, DEC-140, DEC-145, DEC-174, DEC-175, DEC-180, DEC-182, DEC-188, DEC-231).';
+
+CREATE OR REPLACE FUNCTION toada.apagar_perfil(p_pessoa uuid, p_o_que text)
+RETURNS jsonb
+LANGUAGE plpgsql
+SET search_path = toada, public
+AS $fn$
+DECLARE
+  v_n integer := 0;
+  v_k integer;
+  v_mantidos integer := 0;
+BEGIN
+  IF p_o_que IS NULL OR p_o_que NOT IN ('saude', 'pesagens', 'corpo', 'objetivos', 'metas', 'comida', 'conversa', 'tudo') THEN
+    RETURN jsonb_build_object('ok', false, 'motivo', 'dado_invalido');
+  END IF;
+  -- A conversa com a Dani (sql/031, J11): as mensagens, o resumo e as propostas. Só ela não mexe nas metas.
+  IF p_o_que IN ('conversa', 'tudo') THEN
+    DELETE FROM toada.propostas WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
+    DELETE FROM toada.resumo_conversa WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
+    DELETE FROM toada.mensagens WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
+    IF p_o_que = 'conversa' THEN RETURN jsonb_build_object('ok', true, 'apagados', v_n, 'alertas_mantidos', 0); END IF;
+  END IF;
+  PERFORM toada.encerrar_alertas_vencidos(p_pessoa);
+  -- O histórico da parte sai junto (a pessoa pediu para apagar).
+  DELETE FROM toada.historico_perfil h WHERE h.pessoa_id = p_pessoa
+     AND (p_o_que = 'tudo' OR h.parte = p_o_que OR (p_o_que = 'objetivos' AND h.parte = 'experiencias'));
+  GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
+  IF p_o_que IN ('saude', 'tudo') THEN
+    DELETE FROM toada.saude WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
+    DELETE FROM toada.lesoes WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
+    DELETE FROM toada.historico_peso WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
+    -- Os textos de uma vez já vistos (o da gestação diz que a pessoa contou da gestação; sql/024).
+    DELETE FROM toada.textos_mostrados WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
+    -- O alerta que vale fica até sair (é a trava que protege a pessoa; sai com a conta, Q-223); o que já saiu, apaga.
+    DELETE FROM toada.alertas_seguranca WHERE pessoa_id = p_pessoa AND encerrado_em IS NOT NULL; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
+    -- Para a tela dizer que algo ficou (o IMC por idade não conta: nunca aparece à pessoa).
+    SELECT count(*) INTO v_mantidos FROM toada.alertas_seguranca WHERE pessoa_id = p_pessoa AND encerrado_em IS NULL AND motivo <> 'imc_idade';
+    -- A musculação (sql/045) é dado de saúde: as sessões (as séries vão junto) e os planos (os dias vão junto). O plano
+    -- se monta de novo no próximo pedido.
+    DELETE FROM toada.sessoes_treino WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
+    DELETE FROM toada.planos_treino WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
+  END IF;
+  IF p_o_que IN ('pesagens', 'tudo') THEN DELETE FROM toada.pesagens WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k; END IF;
+  IF p_o_que IN ('corpo', 'tudo') THEN
+    DELETE FROM toada.medidas WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
+    DELETE FROM toada.corpo WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
+  END IF;
+  IF p_o_que IN ('objetivos', 'tudo') THEN
+    DELETE FROM toada.experiencias WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
+    DELETE FROM toada.objetivos WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
+  END IF;
+  -- A comida e a água (sql/026): as refeições (os itens vão junto), os registros de água e as preferências de V4.
+  IF p_o_que IN ('comida', 'tudo') THEN
+    DELETE FROM toada.refeicoes WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
+    DELETE FROM toada.registros_agua WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
+    DELETE FROM toada.preferencias_comida WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
+  END IF;
+  -- As metas do dia e o histórico delas são contas feitas com o peso, o corpo, a saúde e o objetivo (a proteína em g/kg
+  -- devolve o peso): apagar qualquer parte leva os dois, e as metas se calculam de novo no próximo pedido. A meta que a
+  -- pessoa escolheu é dela e só sai com "metas" ou "tudo"; as propostas da Dani (sql/031) saem com ela.
+  DELETE FROM toada.metas_dia WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
+  DELETE FROM toada.historico_metas WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
+  IF p_o_que IN ('metas', 'tudo') THEN
+    DELETE FROM toada.metas_escolhidas WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
+    DELETE FROM toada.propostas WHERE pessoa_id = p_pessoa; GET DIAGNOSTICS v_k = ROW_COUNT; v_n := v_n + v_k;
+  END IF;
+  IF p_o_que = 'tudo' THEN
+    UPDATE toada.pessoas SET rotina_trabalho = NULL, atualizada_em = now() WHERE id = p_pessoa AND rotina_trabalho IS NOT NULL;
+    DELETE FROM toada.historico_perfil WHERE pessoa_id = p_pessoa;  -- o histórico da rotina, que o gatilho acabou de guardar
+  END IF;
+  RETURN jsonb_build_object('ok', true, 'apagados', v_n, 'alertas_mantidos', v_mantidos);
+END
+$fn$;
+COMMENT ON FUNCTION toada.apagar_perfil(uuid, text) IS 'Workflow 11: apaga, a pedido da pessoa, a saúde, as pesagens, o corpo, os objetivos (com as experiências), as metas (com as escolhidas, o histórico e as propostas da Dani), a comida (as refeições, a água e as preferências de V4, sql/026), a conversa com a Dani (as mensagens, o resumo e as propostas, sql/031, J11) ou tudo isso, sempre com o histórico da parte. A saúde leva também as lesões, o histórico de peso, os textos de uma vez já vistos (sql/024) e os alertas que já saíram (o que vale fica até sair, contado em alertas_mantidos) e a musculação (as sessões com as séries e os planos, sql/045); o corpo leva as medidas. Qualquer parte, menos a conversa, leva junto as metas do dia e o histórico delas (contas feitas com ela). A conta continua; a exclusão da conta inteira é o workflow 14.';
 
 REVOKE ALL ON TABLE toada.planos_treino, toada.dias_plano, toada.sessoes_treino, toada.series_treino, toada.exercicios_em_uso FROM PUBLIC;
 REVOKE ALL ON FUNCTION toada.base_plano(uuid), toada.carga_sugerida(uuid, text, integer, integer, boolean, boolean), 

@@ -18,9 +18,9 @@
       }
     },
     {
-      "id": "4deea89a-c4b4-5285-a2b5-95f17625dd9b",
-      "name": "Receber o hoje",
-      "webhookId": "8f96ce6d-56ea-50fa-a40b-7b9d742adb99",
+      "id": "49f36cc9-2cb3-5256-8e9c-9fe331f3c240",
+      "name": "Receber o pedido (hoje)",
+      "webhookId": "0d739b18-6549-525f-966e-aa0a983eae96",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
       "position": [
@@ -37,8 +37,8 @@
       }
     },
     {
-      "id": "59c4300f-b422-55fe-af71-60e9397aa657",
-      "name": "Ler o hoje",
+      "id": "aec134ee-b95b-5c52-a345-455ea81e7705",
+      "name": "Ler o pedido (hoje)",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
@@ -46,7 +46,7 @@
         0
       ],
       "parameters": {
-        "jsCode": "// { treino } (vazio: o de hoje): o treino montado (T2).\nconst w = $('Receber o hoje').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\n// O corpo inteiro vai ao banco como JSON; o banco confere cada campo.\nconst dados = JSON.stringify(b);\nreturn [{ json: { ok: dados.length <= 4000, token, dados } }];\n"
+        "jsCode": "// { treino } (vazio: o de hoje): o treino montado (T2).\nconst w = $('Receber o pedido (hoje)').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\n// O corpo inteiro vai ao banco como JSON; o banco confere cada campo.\nconst dados = JSON.stringify(b);\nreturn [{ json: { ok: dados.length <= 4000, token, dados } }];\n"
       }
     },
     {
@@ -174,7 +174,7 @@
         "operation": "executeQuery",
         "query": "-- T2: o treino montado com a carga sugerida e a sessão em andamento.\nSELECT toada.treino_hoje($1::uuid, $2::jsonb) AS r;",
         "options": {
-          "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o hoje').first().json.dados ] }}"
+          "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o pedido (hoje)').first().json.dados ] }}"
         }
       },
       "credentials": {
@@ -185,9 +185,9 @@
       }
     },
     {
-      "id": "d13bd3e1-b971-50d8-b212-44723156c3bd",
-      "name": "Receber o trocas",
-      "webhookId": "44da8e80-fa01-5f3c-aa1e-bd0821fcfd7d",
+      "id": "246d7d9f-e34a-5b18-b1b8-87105591b803",
+      "name": "Receber o pedido (trocas)",
+      "webhookId": "4efb822d-251c-5aad-8f14-4de7abf88231",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
       "position": [
@@ -204,8 +204,8 @@
       }
     },
     {
-      "id": "168376c7-225d-517d-b253-f6f7cd519476",
-      "name": "Ler o trocas",
+      "id": "e6e2bd21-bc3a-5752-98c2-0c8693e059e2",
+      "name": "Ler o pedido (trocas)",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
@@ -213,7 +213,7 @@
         480
       ],
       "parameters": {
-        "jsCode": "// { id }: as trocas do exercício (o mesmo padrão).\nconst w = $('Receber o trocas').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\n// O corpo inteiro vai ao banco como JSON; o banco confere cada campo.\nconst dados = JSON.stringify(b);\nreturn [{ json: { ok: /^[a-z0-9]+(-[a-z0-9]+)*$/.test(String(b.id || '')) && dados.length <= 4000, token, dados } }];\n"
+        "jsCode": "// { id }: as trocas do exercício (o mesmo padrão).\nconst w = $('Receber o pedido (trocas)').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\n// O corpo inteiro vai ao banco como JSON; o banco confere cada campo.\nconst dados = JSON.stringify(b);\nreturn [{ json: { ok: /^[a-z0-9]+(-[a-z0-9]+)*$/.test(String(b.id || '')) && dados.length <= 4000, token, dados } }];\n"
       }
     },
     {
@@ -328,8 +328,8 @@
       }
     },
     {
-      "id": "d9498fe1-c86a-5c07-b6fd-64f14f388fe4",
-      "name": "Ler as trocas",
+      "id": "afb44fa8-22a9-5c26-b521-9c694823f22e",
+      "name": "Buscar as trocas",
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.6,
       "onError": "continueErrorOutput",
@@ -341,7 +341,7 @@
         "operation": "executeQuery",
         "query": "-- T2 e T3: as trocas do mesmo padrão, sem a região com dor.\nSELECT toada.trocas_exercicio($1::uuid, $2::jsonb->>'id') AS r;",
         "options": {
-          "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o trocas').first().json.dados ] }}"
+          "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o pedido (trocas)').first().json.dados ] }}"
         }
       },
       "credentials": {
@@ -352,9 +352,9 @@
       }
     },
     {
-      "id": "d228fe60-06f4-5c0c-8f21-743ae887d66f",
-      "name": "Receber o comecar",
-      "webhookId": "b527a626-4d5e-5c76-854a-5ebb8fd46dd0",
+      "id": "6d2c6a93-46e2-5728-86ab-b915bb01f046",
+      "name": "Receber o pedido (começar)",
+      "webhookId": "1d39ccbd-eaa2-5c44-bacd-85ee7549311d",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
       "position": [
@@ -371,8 +371,8 @@
       }
     },
     {
-      "id": "184e0db3-c0ac-5f71-a2f5-c4bce6b1d332",
-      "name": "Ler o comecar",
+      "id": "eb7f9070-8d03-5da1-aee0-3a11114f8450",
+      "name": "Ler o pedido (começar)",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
@@ -380,12 +380,12 @@
         960
       ],
       "parameters": {
-        "jsCode": "// { id_local, treino, leve, disposicao, ordem, trocas, sem, inicio }: abre a sessão.\nconst w = $('Receber o comecar').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\n// O corpo inteiro vai ao banco como JSON; o banco confere cada campo.\nconst dados = JSON.stringify(b);\nreturn [{ json: { ok: /^[A-Za-z0-9_-]{8,64}$/.test(String(b.id_local || '')) && dados.length <= 4000, token, dados } }];\n"
+        "jsCode": "// { id_local, treino, leve, disposicao, ordem, trocas, sem, inicio }: abre a sessão.\nconst w = $('Receber o pedido (começar)').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\n// O corpo inteiro vai ao banco como JSON; o banco confere cada campo.\nconst dados = JSON.stringify(b);\nreturn [{ json: { ok: /^[A-Za-z0-9_-]{8,64}$/.test(String(b.id_local || '')) && dados.length <= 4000, token, dados } }];\n"
       }
     },
     {
-      "id": "afd7d5cc-4c60-5484-bef6-80fc6bb46517",
-      "name": "Pedido certo? (comecar)",
+      "id": "25984a67-057f-53fb-ae3c-6882678684f6",
+      "name": "Pedido certo? (começar)",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
@@ -402,7 +402,7 @@
           },
           "conditions": [
             {
-              "id": "8bc59e0e-6d12-5427-89d2-145f8df6dc3e",
+              "id": "424e7ba2-5ec5-519d-8943-cfadac54b842",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -418,8 +418,8 @@
       }
     },
     {
-      "id": "4ee3a525-216f-596a-a43a-356850964d4c",
-      "name": "Conferir quem é (comecar)",
+      "id": "63d0ccd1-91e8-59f6-a189-8bad6c87d22a",
+      "name": "Conferir quem é (começar)",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "onError": "continueErrorOutput",
@@ -461,8 +461,8 @@
       }
     },
     {
-      "id": "97f04fab-43c6-51a0-8c29-749b0415a3ab",
-      "name": "É a própria pessoa? (comecar)",
+      "id": "f30ed4b8-1fba-5f32-9617-9bf2741db3dd",
+      "name": "É a própria pessoa? (começar)",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
@@ -479,7 +479,7 @@
           },
           "conditions": [
             {
-              "id": "c5d81dec-db46-5bbb-98b9-f988f9a0c1c1",
+              "id": "1582b816-6160-5495-a350-ff9e425afa96",
               "leftValue": "={{ $json.ok === true && $json.quem === 'pessoa' }}",
               "rightValue": "",
               "operator": {
@@ -508,7 +508,7 @@
         "operation": "executeQuery",
         "query": "-- \"Começar\" de T2: confere as escolhas e abre a sessão.\nSELECT toada.comecar_treino($1::uuid, $2::jsonb) AS r;",
         "options": {
-          "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o comecar').first().json.dados ] }}"
+          "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o pedido (começar)').first().json.dados ] }}"
         }
       },
       "credentials": {
@@ -519,9 +519,9 @@
       }
     },
     {
-      "id": "6b21b5be-fa16-5903-83de-ff1666859a17",
-      "name": "Receber o serie",
-      "webhookId": "9f6ab707-501e-5f3b-b375-bb1f4af9dacd",
+      "id": "dfc279ae-0ec2-50ee-808b-166ede178cb0",
+      "name": "Receber o pedido (série)",
+      "webhookId": "decb4a91-2368-58b2-bc57-d1f09a7d5187",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
       "position": [
@@ -538,8 +538,8 @@
       }
     },
     {
-      "id": "c6675218-12aa-5529-895e-01848792b61b",
-      "name": "Ler o serie",
+      "id": "ff5054e7-4d1e-5eba-97b7-b9340ab192b2",
+      "name": "Ler o pedido (série)",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
@@ -547,12 +547,12 @@
         1440
       ],
       "parameters": {
-        "jsCode": "// { id_local, sessao, exercicio_id, ordem, numero, carga_kg, repeticoes, segundos, rir, pulada, feita_em }.\nconst w = $('Receber o serie').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\n// O corpo inteiro vai ao banco como JSON; o banco confere cada campo.\nconst dados = JSON.stringify(b);\nreturn [{ json: { ok: /^[A-Za-z0-9_-]{8,64}$/.test(String(b.id_local || '')) && /^[A-Za-z0-9_-]{8,64}$/.test(String(b.sessao || '')) && dados.length <= 4000, token, dados } }];\n"
+        "jsCode": "// { id_local, sessao, exercicio_id, ordem, numero, carga_kg, repeticoes, segundos, rir, pulada, feita_em }.\nconst w = $('Receber o pedido (série)').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\n// O corpo inteiro vai ao banco como JSON; o banco confere cada campo.\nconst dados = JSON.stringify(b);\nreturn [{ json: { ok: /^[A-Za-z0-9_-]{8,64}$/.test(String(b.id_local || '')) && /^[A-Za-z0-9_-]{8,64}$/.test(String(b.sessao || '')) && dados.length <= 4000, token, dados } }];\n"
       }
     },
     {
-      "id": "60eb243e-14a0-55b1-a33b-b9f92848c22f",
-      "name": "Pedido certo? (serie)",
+      "id": "907e0326-998a-5b29-b185-27f9c93e162c",
+      "name": "Pedido certo? (série)",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
@@ -569,7 +569,7 @@
           },
           "conditions": [
             {
-              "id": "a522adc1-d863-54f0-bd0b-d221f5207a26",
+              "id": "2558b712-e9ee-5d9c-a027-c493a72e6652",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -585,8 +585,8 @@
       }
     },
     {
-      "id": "2bf91fa1-460e-577b-922c-bc3cd400e535",
-      "name": "Conferir quem é (serie)",
+      "id": "178770e2-0424-5b6b-82e1-f1de3a47cc6a",
+      "name": "Conferir quem é (série)",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "onError": "continueErrorOutput",
@@ -628,8 +628,8 @@
       }
     },
     {
-      "id": "ba4f46e8-5aa8-529f-8879-35459d17cda0",
-      "name": "É a própria pessoa? (serie)",
+      "id": "6ecdda7f-885b-5f0d-b4a3-c486bb7675f4",
+      "name": "É a própria pessoa? (série)",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
@@ -646,7 +646,7 @@
           },
           "conditions": [
             {
-              "id": "306fe36d-22b5-50af-a8c2-30c7bfef934a",
+              "id": "525ff25b-f93b-5ead-8e78-df45ea004861",
               "leftValue": "={{ $json.ok === true && $json.quem === 'pessoa' }}",
               "rightValue": "",
               "operator": {
@@ -675,7 +675,7 @@
         "operation": "executeQuery",
         "query": "-- T3: grava a série (o mesmo id_local não duplica).\nSELECT toada.registrar_serie($1::uuid, $2::jsonb) AS r;",
         "options": {
-          "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o serie').first().json.dados ] }}"
+          "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o pedido (série)').first().json.dados ] }}"
         }
       },
       "credentials": {
@@ -686,9 +686,9 @@
       }
     },
     {
-      "id": "9fb0618f-e247-55cd-89ae-8d8576b1c846",
-      "name": "Receber o dor",
-      "webhookId": "b1e0d8a9-017e-54a5-9f5d-cabb061dcf19",
+      "id": "9af6e275-cb63-53ca-b0bb-227bcf318de7",
+      "name": "Receber o pedido (dor)",
+      "webhookId": "6f571adf-de02-5030-b236-f21401bc9f73",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
       "position": [
@@ -705,8 +705,8 @@
       }
     },
     {
-      "id": "68e526ef-80f1-5a65-b2cd-731568a5f63c",
-      "name": "Ler o dor",
+      "id": "15b94b24-d0e2-5844-b161-747b2e525a39",
+      "name": "Ler o pedido (dor)",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
@@ -714,7 +714,7 @@
         1920
       ],
       "parameters": {
-        "jsCode": "// { sessao, exercicio_id, onde, como }: \"Senti dor\" (texto fixo, sem IA).\nconst w = $('Receber o dor').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\n// O corpo inteiro vai ao banco como JSON; o banco confere cada campo.\nconst dados = JSON.stringify(b);\nreturn [{ json: { ok: /^[A-Za-z0-9_-]{8,64}$/.test(String(b.sessao || '')) && dados.length <= 4000, token, dados } }];\n"
+        "jsCode": "// { sessao, exercicio_id, onde, como }: \"Senti dor\" (texto fixo, sem IA).\nconst w = $('Receber o pedido (dor)').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\n// O corpo inteiro vai ao banco como JSON; o banco confere cada campo.\nconst dados = JSON.stringify(b);\nreturn [{ json: { ok: /^[A-Za-z0-9_-]{8,64}$/.test(String(b.sessao || '')) && dados.length <= 4000, token, dados } }];\n"
       }
     },
     {
@@ -842,7 +842,7 @@
         "operation": "executeQuery",
         "query": "-- \"Senti dor\": o alerta e a 7.1, a lesão e a 7.3, ou só a anotação.\nSELECT toada.dor_no_treino($1::uuid, $2::jsonb) AS r;",
         "options": {
-          "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o dor').first().json.dados ] }}"
+          "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o pedido (dor)').first().json.dados ] }}"
         }
       },
       "credentials": {
@@ -853,9 +853,9 @@
       }
     },
     {
-      "id": "5d110767-49c4-5b3f-99ed-cfdcbe732aeb",
-      "name": "Receber o fim",
-      "webhookId": "82d45de0-56a7-5916-83b5-b638837b8bb3",
+      "id": "a86496f5-69f3-51a2-8aec-a22f952968bf",
+      "name": "Receber o pedido (fim)",
+      "webhookId": "acbf5b10-8ef6-562e-a5a2-6fdc8a9735cc",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
       "position": [
@@ -872,8 +872,8 @@
       }
     },
     {
-      "id": "f99f23e1-7862-521c-bf57-54e13e22f07e",
-      "name": "Ler o fim",
+      "id": "5e13793c-bc23-5aeb-8994-bd278d907b86",
+      "name": "Ler o pedido (fim)",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
@@ -881,7 +881,7 @@
         2400
       ],
       "parameters": {
-        "jsCode": "// { sessao, como_foi (1 a 5), observacao, fim }: salva o treino.\nconst w = $('Receber o fim').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\n// O corpo inteiro vai ao banco como JSON; o banco confere cada campo.\nconst dados = JSON.stringify(b);\nreturn [{ json: { ok: /^[A-Za-z0-9_-]{8,64}$/.test(String(b.sessao || '')) && dados.length <= 4000, token, dados } }];\n"
+        "jsCode": "// { sessao, como_foi (1 a 5), observacao, fim }: salva o treino.\nconst w = $('Receber o pedido (fim)').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\n// O corpo inteiro vai ao banco como JSON; o banco confere cada campo.\nconst dados = JSON.stringify(b);\nreturn [{ json: { ok: /^[A-Za-z0-9_-]{8,64}$/.test(String(b.sessao || '')) && dados.length <= 4000, token, dados } }];\n"
       }
     },
     {
@@ -1009,7 +1009,7 @@
         "operation": "executeQuery",
         "query": "-- T4: fecha a sessão, a carga da sessão e os recordes.\nSELECT toada.terminar_treino($1::uuid, $2::jsonb) AS r;",
         "options": {
-          "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o fim').first().json.dados ] }}"
+          "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o pedido (fim)').first().json.dados ] }}"
         }
       },
       "credentials": {
@@ -1020,9 +1020,9 @@
       }
     },
     {
-      "id": "4583247e-2c6c-5cbc-a798-98bb8cfb80a9",
-      "name": "Receber o desfazer",
-      "webhookId": "b515da41-26f9-56e1-975c-fe36e9aa4750",
+      "id": "b82af52d-228a-5dab-bb89-e3d22eb1323d",
+      "name": "Receber o pedido (desfazer)",
+      "webhookId": "b39e8a81-2f6e-57b3-bd70-86278d40e9aa",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
       "position": [
@@ -1039,8 +1039,8 @@
       }
     },
     {
-      "id": "b07588db-ce4f-5191-a1bc-20dd45ad2867",
-      "name": "Ler o desfazer",
+      "id": "0d6f4b76-9ac6-55e0-8d85-480031fd03a9",
+      "name": "Ler o pedido (desfazer)",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
@@ -1048,7 +1048,7 @@
         2880
       ],
       "parameters": {
-        "jsCode": "// { sessao }: \"Desfazer\" do fim (até 30 minutos).\nconst w = $('Receber o desfazer').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\n// O corpo inteiro vai ao banco como JSON; o banco confere cada campo.\nconst dados = JSON.stringify(b);\nreturn [{ json: { ok: /^[A-Za-z0-9_-]{8,64}$/.test(String(b.sessao || '')) && dados.length <= 4000, token, dados } }];\n"
+        "jsCode": "// { sessao }: \"Desfazer\" do fim (até 30 minutos).\nconst w = $('Receber o pedido (desfazer)').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\n// O corpo inteiro vai ao banco como JSON; o banco confere cada campo.\nconst dados = JSON.stringify(b);\nreturn [{ json: { ok: /^[A-Za-z0-9_-]{8,64}$/.test(String(b.sessao || '')) && dados.length <= 4000, token, dados } }];\n"
       }
     },
     {
@@ -1176,7 +1176,7 @@
         "operation": "executeQuery",
         "query": "-- T4: volta a sessão para em andamento.\nSELECT toada.desfazer_fim_treino($1::uuid, $2::jsonb) AS r;",
         "options": {
-          "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o desfazer').first().json.dados ] }}"
+          "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o pedido (desfazer)').first().json.dados ] }}"
         }
       },
       "credentials": {
@@ -1187,9 +1187,9 @@
       }
     },
     {
-      "id": "44a5dea8-2b56-56b2-aaa9-10280c5d7571",
-      "name": "Receber o historico",
-      "webhookId": "095fa367-0170-5b68-9f59-268a070fa149",
+      "id": "d728fe85-75f1-5058-8112-57b7aaa3c232",
+      "name": "Receber o pedido (histórico)",
+      "webhookId": "ec3bae36-0b88-5f28-9254-21617060b01f",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
       "position": [
@@ -1206,8 +1206,8 @@
       }
     },
     {
-      "id": "6a3d80c9-e71f-596a-a569-812bb63f2d26",
-      "name": "Ler o historico",
+      "id": "8f93a8b4-ecc1-5080-831d-a0c4718a1258",
+      "name": "Ler o pedido (histórico)",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
@@ -1215,12 +1215,12 @@
         3360
       ],
       "parameters": {
-        "jsCode": "// { antes, limite }: as sessões, da mais nova à mais antiga (T7).\nconst w = $('Receber o historico').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\n// O corpo inteiro vai ao banco como JSON; o banco confere cada campo.\nconst dados = JSON.stringify(b);\nreturn [{ json: { ok: dados.length <= 4000, token, dados } }];\n"
+        "jsCode": "// { antes, limite }: as sessões, da mais nova à mais antiga (T7).\nconst w = $('Receber o pedido (histórico)').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\n// O corpo inteiro vai ao banco como JSON; o banco confere cada campo.\nconst dados = JSON.stringify(b);\nreturn [{ json: { ok: dados.length <= 4000, token, dados } }];\n"
       }
     },
     {
-      "id": "33895d72-4803-54ba-acba-e7bf6029176c",
-      "name": "Pedido certo? (historico)",
+      "id": "9177c3f1-15fa-5628-add1-7ab31737ffd8",
+      "name": "Pedido certo? (histórico)",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
@@ -1237,7 +1237,7 @@
           },
           "conditions": [
             {
-              "id": "f6e6a7bf-36a4-5f22-ae94-ea25dfb38a59",
+              "id": "c101b425-13ae-5700-9ef5-8b97d5505bc0",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -1253,8 +1253,8 @@
       }
     },
     {
-      "id": "b6ec02ab-e825-547e-b7d9-85dbe44fc5ec",
-      "name": "Conferir quem é (historico)",
+      "id": "6e1504b3-7658-5759-88e0-8200ab3e4aea",
+      "name": "Conferir quem é (histórico)",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "onError": "continueErrorOutput",
@@ -1296,8 +1296,8 @@
       }
     },
     {
-      "id": "e169ca8d-391a-5daf-8d15-ca7e47638679",
-      "name": "É a própria pessoa? (historico)",
+      "id": "7c21c381-4bfd-5d56-a201-ba9239d3f973",
+      "name": "É a própria pessoa? (histórico)",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
@@ -1314,7 +1314,7 @@
           },
           "conditions": [
             {
-              "id": "71b66581-6ce3-5487-bd38-32add0515820",
+              "id": "f630b2f9-0845-5e8b-903c-f05ac7ef2732",
               "leftValue": "={{ $json.ok === true && $json.quem === 'pessoa' }}",
               "rightValue": "",
               "operator": {
@@ -1343,7 +1343,7 @@
         "operation": "executeQuery",
         "query": "-- T7: as sessões feitas, em páginas.\nSELECT toada.historico_treino($1::uuid, $2::jsonb) AS r;",
         "options": {
-          "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o historico').first().json.dados ] }}"
+          "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o pedido (histórico)').first().json.dados ] }}"
         }
       },
       "credentials": {
@@ -1354,9 +1354,9 @@
       }
     },
     {
-      "id": "9d7f6b02-09a0-51bc-99c8-6cbc682d0c47",
-      "name": "Receber o sessao",
-      "webhookId": "c2dd65e0-1ae0-5f5f-9a81-fdf7e02e20f5",
+      "id": "0a4bba6c-504d-5ba3-a39f-7630b88b451b",
+      "name": "Receber o pedido (sessão)",
+      "webhookId": "336d6a53-9ce8-576c-9f6f-0cf5d0ba2370",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
       "position": [
@@ -1373,8 +1373,8 @@
       }
     },
     {
-      "id": "99b0b280-9655-5c81-8bf2-ebab129bbd4c",
-      "name": "Ler o sessao",
+      "id": "756a73f1-8752-5996-a3a3-30bf3b6730d6",
+      "name": "Ler o pedido (sessão)",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
@@ -1382,12 +1382,12 @@
         3840
       ],
       "parameters": {
-        "jsCode": "// { id }: uma sessão com as séries (T7).\nconst w = $('Receber o sessao').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\n// O corpo inteiro vai ao banco como JSON; o banco confere cada campo.\nconst dados = JSON.stringify(b);\nreturn [{ json: { ok: Number.isInteger(b.id) && b.id > 0 && dados.length <= 4000, token, dados } }];\n"
+        "jsCode": "// { id }: uma sessão com as séries (T7).\nconst w = $('Receber o pedido (sessão)').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\n// O corpo inteiro vai ao banco como JSON; o banco confere cada campo.\nconst dados = JSON.stringify(b);\nreturn [{ json: { ok: Number.isInteger(b.id) && b.id > 0 && dados.length <= 4000, token, dados } }];\n"
       }
     },
     {
-      "id": "1f00f653-1884-564a-ae57-6f66b399a458",
-      "name": "Pedido certo? (sessao)",
+      "id": "324e4bba-0d79-51d0-9a70-2c6e31292ffc",
+      "name": "Pedido certo? (sessão)",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
@@ -1404,7 +1404,7 @@
           },
           "conditions": [
             {
-              "id": "89f5ccb9-9022-5108-90fe-2209b3653d2f",
+              "id": "0a841e4b-e685-500e-a0be-e44cfd8b1ace",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -1420,8 +1420,8 @@
       }
     },
     {
-      "id": "5269ce4f-ff95-592a-b89d-ce2c3dd2a72f",
-      "name": "Conferir quem é (sessao)",
+      "id": "1ee08c9f-c6db-5a5d-b609-52ffede930b9",
+      "name": "Conferir quem é (sessão)",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "onError": "continueErrorOutput",
@@ -1463,8 +1463,8 @@
       }
     },
     {
-      "id": "bda38b97-c174-5353-8a29-43a48ea76dc5",
-      "name": "É a própria pessoa? (sessao)",
+      "id": "5ddab25a-5d2a-5e5f-aed4-d093bd0a703f",
+      "name": "É a própria pessoa? (sessão)",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
@@ -1481,7 +1481,7 @@
           },
           "conditions": [
             {
-              "id": "ee4e02e6-056f-529b-87ac-0cf25982d841",
+              "id": "1e5e5db1-c9f3-56da-bf2c-e27d94bfe804",
               "leftValue": "={{ $json.ok === true && $json.quem === 'pessoa' }}",
               "rightValue": "",
               "operator": {
@@ -1497,8 +1497,8 @@
       }
     },
     {
-      "id": "6ab64bb2-9366-5bbd-bfbf-810439d2f27c",
-      "name": "Ler a sessão",
+      "id": "17a16833-7a3a-5c9d-9678-3b85928213b4",
+      "name": "Montar a sessão",
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.6,
       "onError": "continueErrorOutput",
@@ -1510,7 +1510,7 @@
         "operation": "executeQuery",
         "query": "-- T7: a sessão com as séries.\nSELECT toada.sessao_treino($1::uuid, $2::jsonb) AS r;",
         "options": {
-          "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o sessao').first().json.dados ] }}"
+          "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o pedido (sessão)').first().json.dados ] }}"
         }
       },
       "credentials": {
@@ -1521,9 +1521,9 @@
       }
     },
     {
-      "id": "a189c2db-72f9-5651-a238-6733553b44b0",
-      "name": "Receber o exercicio",
-      "webhookId": "c40072b4-9540-5dbb-bce8-d959ea55f234",
+      "id": "ce8df3db-a2d7-5314-81ef-1771e17dbc80",
+      "name": "Receber o pedido (exercício)",
+      "webhookId": "3a4c38ed-73f7-5d21-b1c4-6fe918bda5c7",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
       "position": [
@@ -1540,8 +1540,8 @@
       }
     },
     {
-      "id": "01ced041-e605-53fe-b248-4f86a6303005",
-      "name": "Ler o exercicio",
+      "id": "3744d800-4678-5157-a0d1-15f43efc1de6",
+      "name": "Ler o pedido (exercício)",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
@@ -1549,12 +1549,12 @@
         4320
       ],
       "parameters": {
-        "jsCode": "// { id }: o exercício, o recorde, as cargas e como fazer (T8).\nconst w = $('Receber o exercicio').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\n// O corpo inteiro vai ao banco como JSON; o banco confere cada campo.\nconst dados = JSON.stringify(b);\nreturn [{ json: { ok: /^[a-z0-9]+(-[a-z0-9]+)*$/.test(String(b.id || '')) && dados.length <= 4000, token, dados } }];\n"
+        "jsCode": "// { id }: o exercício, o recorde, as cargas e como fazer (T8).\nconst w = $('Receber o pedido (exercício)').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\n// O corpo inteiro vai ao banco como JSON; o banco confere cada campo.\nconst dados = JSON.stringify(b);\nreturn [{ json: { ok: /^[a-z0-9]+(-[a-z0-9]+)*$/.test(String(b.id || '')) && dados.length <= 4000, token, dados } }];\n"
       }
     },
     {
-      "id": "8629b483-b3c5-57b7-bdff-f638fab7ca8f",
-      "name": "Pedido certo? (exercicio)",
+      "id": "61759f28-3180-540f-8ff1-3f1b84271ace",
+      "name": "Pedido certo? (exercício)",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
@@ -1571,7 +1571,7 @@
           },
           "conditions": [
             {
-              "id": "2507d74e-c420-5055-8d8b-8727bf5afa8d",
+              "id": "02df32b2-8f8b-5c7d-a11c-13205e912439",
               "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
@@ -1587,8 +1587,8 @@
       }
     },
     {
-      "id": "4a5ee62d-7752-5ffa-a47b-7edca8ed618a",
-      "name": "Conferir quem é (exercicio)",
+      "id": "1997f66d-830a-55a3-a7a6-6c37c6ab08fa",
+      "name": "Conferir quem é (exercício)",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "onError": "continueErrorOutput",
@@ -1630,8 +1630,8 @@
       }
     },
     {
-      "id": "5849a9cd-e435-59a1-9d4e-f247ee476a08",
-      "name": "É a própria pessoa? (exercicio)",
+      "id": "b0fe201e-c7cc-5dbd-945e-e78527df5554",
+      "name": "É a própria pessoa? (exercício)",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
@@ -1648,7 +1648,7 @@
           },
           "conditions": [
             {
-              "id": "ed041e04-d46f-59cb-9fd4-d497138f5cda",
+              "id": "4b52a5fe-c793-54e3-9310-6ab11262d5a6",
               "leftValue": "={{ $json.ok === true && $json.quem === 'pessoa' }}",
               "rightValue": "",
               "operator": {
@@ -1664,8 +1664,8 @@
       }
     },
     {
-      "id": "5f09222c-479c-53bf-9895-d97a0ae0ef48",
-      "name": "Ler o exercício",
+      "id": "a1034f31-e5a3-5df8-af8f-5024d6b89f0c",
+      "name": "Montar o exercício",
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.6,
       "onError": "continueErrorOutput",
@@ -1677,7 +1677,7 @@
         "operation": "executeQuery",
         "query": "-- T8: o exercício, o recorde e as cargas.\nSELECT toada.exercicio_visto($1::uuid, $2::jsonb) AS r;",
         "options": {
-          "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o exercicio').first().json.dados ] }}"
+          "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o pedido (exercício)').first().json.dados ] }}"
         }
       },
       "credentials": {
@@ -1779,18 +1779,18 @@
     }
   ],
   "connections": {
-    "Receber o hoje": {
+    "Receber o pedido (hoje)": {
       "main": [
         [
           {
-            "node": "Ler o hoje",
+            "node": "Ler o pedido (hoje)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Ler o hoje": {
+    "Ler o pedido (hoje)": {
       "main": [
         [
           {
@@ -1873,18 +1873,18 @@
         ]
       ]
     },
-    "Receber o trocas": {
+    "Receber o pedido (trocas)": {
       "main": [
         [
           {
-            "node": "Ler o trocas",
+            "node": "Ler o pedido (trocas)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Ler o trocas": {
+    "Ler o pedido (trocas)": {
       "main": [
         [
           {
@@ -1935,7 +1935,7 @@
       "main": [
         [
           {
-            "node": "Ler as trocas",
+            "node": "Buscar as trocas",
             "type": "main",
             "index": 0
           }
@@ -1949,7 +1949,7 @@
         ]
       ]
     },
-    "Ler as trocas": {
+    "Buscar as trocas": {
       "main": [
         [
           {
@@ -1967,33 +1967,33 @@
         ]
       ]
     },
-    "Receber o comecar": {
+    "Receber o pedido (começar)": {
       "main": [
         [
           {
-            "node": "Ler o comecar",
+            "node": "Ler o pedido (começar)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Ler o comecar": {
+    "Ler o pedido (começar)": {
       "main": [
         [
           {
-            "node": "Pedido certo? (comecar)",
+            "node": "Pedido certo? (começar)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Pedido certo? (comecar)": {
+    "Pedido certo? (começar)": {
       "main": [
         [
           {
-            "node": "Conferir quem é (comecar)",
+            "node": "Conferir quem é (começar)",
             "type": "main",
             "index": 0
           }
@@ -2007,11 +2007,11 @@
         ]
       ]
     },
-    "Conferir quem é (comecar)": {
+    "Conferir quem é (começar)": {
       "main": [
         [
           {
-            "node": "É a própria pessoa? (comecar)",
+            "node": "É a própria pessoa? (começar)",
             "type": "main",
             "index": 0
           }
@@ -2025,7 +2025,7 @@
         ]
       ]
     },
-    "É a própria pessoa? (comecar)": {
+    "É a própria pessoa? (começar)": {
       "main": [
         [
           {
@@ -2061,33 +2061,33 @@
         ]
       ]
     },
-    "Receber o serie": {
+    "Receber o pedido (série)": {
       "main": [
         [
           {
-            "node": "Ler o serie",
+            "node": "Ler o pedido (série)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Ler o serie": {
+    "Ler o pedido (série)": {
       "main": [
         [
           {
-            "node": "Pedido certo? (serie)",
+            "node": "Pedido certo? (série)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Pedido certo? (serie)": {
+    "Pedido certo? (série)": {
       "main": [
         [
           {
-            "node": "Conferir quem é (serie)",
+            "node": "Conferir quem é (série)",
             "type": "main",
             "index": 0
           }
@@ -2101,11 +2101,11 @@
         ]
       ]
     },
-    "Conferir quem é (serie)": {
+    "Conferir quem é (série)": {
       "main": [
         [
           {
-            "node": "É a própria pessoa? (serie)",
+            "node": "É a própria pessoa? (série)",
             "type": "main",
             "index": 0
           }
@@ -2119,7 +2119,7 @@
         ]
       ]
     },
-    "É a própria pessoa? (serie)": {
+    "É a própria pessoa? (série)": {
       "main": [
         [
           {
@@ -2155,18 +2155,18 @@
         ]
       ]
     },
-    "Receber o dor": {
+    "Receber o pedido (dor)": {
       "main": [
         [
           {
-            "node": "Ler o dor",
+            "node": "Ler o pedido (dor)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Ler o dor": {
+    "Ler o pedido (dor)": {
       "main": [
         [
           {
@@ -2249,18 +2249,18 @@
         ]
       ]
     },
-    "Receber o fim": {
+    "Receber o pedido (fim)": {
       "main": [
         [
           {
-            "node": "Ler o fim",
+            "node": "Ler o pedido (fim)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Ler o fim": {
+    "Ler o pedido (fim)": {
       "main": [
         [
           {
@@ -2343,18 +2343,18 @@
         ]
       ]
     },
-    "Receber o desfazer": {
+    "Receber o pedido (desfazer)": {
       "main": [
         [
           {
-            "node": "Ler o desfazer",
+            "node": "Ler o pedido (desfazer)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Ler o desfazer": {
+    "Ler o pedido (desfazer)": {
       "main": [
         [
           {
@@ -2437,33 +2437,33 @@
         ]
       ]
     },
-    "Receber o historico": {
+    "Receber o pedido (histórico)": {
       "main": [
         [
           {
-            "node": "Ler o historico",
+            "node": "Ler o pedido (histórico)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Ler o historico": {
+    "Ler o pedido (histórico)": {
       "main": [
         [
           {
-            "node": "Pedido certo? (historico)",
+            "node": "Pedido certo? (histórico)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Pedido certo? (historico)": {
+    "Pedido certo? (histórico)": {
       "main": [
         [
           {
-            "node": "Conferir quem é (historico)",
+            "node": "Conferir quem é (histórico)",
             "type": "main",
             "index": 0
           }
@@ -2477,11 +2477,11 @@
         ]
       ]
     },
-    "Conferir quem é (historico)": {
+    "Conferir quem é (histórico)": {
       "main": [
         [
           {
-            "node": "É a própria pessoa? (historico)",
+            "node": "É a própria pessoa? (histórico)",
             "type": "main",
             "index": 0
           }
@@ -2495,7 +2495,7 @@
         ]
       ]
     },
-    "É a própria pessoa? (historico)": {
+    "É a própria pessoa? (histórico)": {
       "main": [
         [
           {
@@ -2531,33 +2531,33 @@
         ]
       ]
     },
-    "Receber o sessao": {
+    "Receber o pedido (sessão)": {
       "main": [
         [
           {
-            "node": "Ler o sessao",
+            "node": "Ler o pedido (sessão)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Ler o sessao": {
+    "Ler o pedido (sessão)": {
       "main": [
         [
           {
-            "node": "Pedido certo? (sessao)",
+            "node": "Pedido certo? (sessão)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Pedido certo? (sessao)": {
+    "Pedido certo? (sessão)": {
       "main": [
         [
           {
-            "node": "Conferir quem é (sessao)",
+            "node": "Conferir quem é (sessão)",
             "type": "main",
             "index": 0
           }
@@ -2571,11 +2571,11 @@
         ]
       ]
     },
-    "Conferir quem é (sessao)": {
+    "Conferir quem é (sessão)": {
       "main": [
         [
           {
-            "node": "É a própria pessoa? (sessao)",
+            "node": "É a própria pessoa? (sessão)",
             "type": "main",
             "index": 0
           }
@@ -2589,11 +2589,11 @@
         ]
       ]
     },
-    "É a própria pessoa? (sessao)": {
+    "É a própria pessoa? (sessão)": {
       "main": [
         [
           {
-            "node": "Ler a sessão",
+            "node": "Montar a sessão",
             "type": "main",
             "index": 0
           }
@@ -2607,7 +2607,7 @@
         ]
       ]
     },
-    "Ler a sessão": {
+    "Montar a sessão": {
       "main": [
         [
           {
@@ -2625,33 +2625,33 @@
         ]
       ]
     },
-    "Receber o exercicio": {
+    "Receber o pedido (exercício)": {
       "main": [
         [
           {
-            "node": "Ler o exercicio",
+            "node": "Ler o pedido (exercício)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Ler o exercicio": {
+    "Ler o pedido (exercício)": {
       "main": [
         [
           {
-            "node": "Pedido certo? (exercicio)",
+            "node": "Pedido certo? (exercício)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Pedido certo? (exercicio)": {
+    "Pedido certo? (exercício)": {
       "main": [
         [
           {
-            "node": "Conferir quem é (exercicio)",
+            "node": "Conferir quem é (exercício)",
             "type": "main",
             "index": 0
           }
@@ -2665,11 +2665,11 @@
         ]
       ]
     },
-    "Conferir quem é (exercicio)": {
+    "Conferir quem é (exercício)": {
       "main": [
         [
           {
-            "node": "É a própria pessoa? (exercicio)",
+            "node": "É a própria pessoa? (exercício)",
             "type": "main",
             "index": 0
           }
@@ -2683,11 +2683,11 @@
         ]
       ]
     },
-    "É a própria pessoa? (exercicio)": {
+    "É a própria pessoa? (exercício)": {
       "main": [
         [
           {
-            "node": "Ler o exercício",
+            "node": "Montar o exercício",
             "type": "main",
             "index": 0
           }
@@ -2701,7 +2701,7 @@
         ]
       ]
     },
-    "Ler o exercício": {
+    "Montar o exercício": {
       "main": [
         [
           {

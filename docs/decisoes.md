@@ -15,9 +15,12 @@ Próximo número livre: **DEC-208**.
 - **Dor no peito:** abre o alerta `dor_peito` (origem `pessoa`), mostra a 7.1 (parar, o SAMU 192), termina a sessão e
   pausa o treino até o alerta fechar ("Já fui atendido", DEC-175).
 - **Dor na articulação:** grava a lesão da região (costas vira lombar; outro lugar vira `outra`), mostra a 7.3 com a
-  região ("Vou tirar os exercícios do joelho...") e tira da sessão os exercícios que carregam a região. Em outro lugar,
-  a 7.3 não sai sem a região (Q-281).
+  região ("Vou tirar os exercícios do joelho...") e tira da sessão os exercícios que carregam a região (ficam marcados
+  na sessão, e a série deles é recusada enquanto a lesão estiver aberta). Em outro lugar, a 7.3 não sai sem a região
+  (Q-281).
 - **Cansaço do músculo:** só fica anotado na sessão, sem texto de segurança.
+- **O que fica de fora:** o alerta aberto por aqui tem a origem `pessoa` e não entra na contagem de eventos de
+  segurança do administrador, nem avisa o responsável de 14 a 17 (o aviso segue na Q-225); a Q-283 pergunta se conta.
 
 ## DEC-233 — O esforço da musculação é o "como foi" vezes 2
 
@@ -54,8 +57,12 @@ Próximo número livre: **DEC-208**.
   3 × 8 a 12. O ciclo é de 6 semanas (a prancheta mostra 4; vale o protocolo).
 - **A carga sugerida** pela dupla progressão (treino.progressao-deload): todas as séries no topo da faixa com folga,
   sobe um degrau (2,5 kg em máquina e polia, 2 kg em barra e halteres) e as repetições voltam ao início; o degrau acima
-  de 5% da carga espera as repetições até 20; duas sessões abaixo do início da faixa voltam um degrau; de 14 a 17, só
-  com 3 de folga e no máximo a cada 2 semanas; com alerta aberto, a mesma carga.
+  de 5% da carga espera as repetições até 20; duas sessões abaixo do início da faixa voltam um degrau; com alerta
+  aberto, a mesma carga. De 14 a 17 (treino.adolescentes): as repetições nunca passam de 15, a carga só sobe com a
+  folga de 3 dita pela pessoa, nunca nas 3 primeiras semanas do exercício (a técnica antes da carga) e no máximo a cada
+  2 semanas; o passo "uma série a mais antes da carga" fica na Q-282.
+- **LGPD:** os planos, as sessões e as séries entram no "Baixar meus dados" e saem com "Apagar a saúde" e "Apagar
+  tudo" (a `toada.meus_dados` e a `toada.apagar_perfil` refeitas a partir do sql/031).
 - **Fica de fora:** o modo cuidado não monta plano; a IA do workflow 40 e as propostas de treino da Dani ficam para
   depois da entrega 2 (o plano é o da regra até lá).
 

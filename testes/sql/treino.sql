@@ -1,4 +1,4 @@
--- testes/sql/treino.sql — O teste da musculação (sql/045, DEC-230 a DEC-235): o plano pelo modelo do app, o molde e o
+-- testes/sql/treino.sql — O teste da musculação (sql/045, DEC-230 a DEC-234): o plano pelo modelo do app, o molde e o
 -- catálogo pelo local, pela faixa e pelas lesões, a carga sugerida (dupla progressão), começar, a série, a dor, o fim,
 -- o histórico, o exercício e o "Mudar o dia".
 --
@@ -148,6 +148,15 @@ BEGIN
   n := n + 1; ASSERT toada.carga_sugerida(ana, ex1, 8, 12, false, true) ->> 'porque' = 'sem_subir', 'sem subir (alerta, semana leve): a mesma carga';
   -- De 14 a 17, com 2 de folga, não sobe (pede 3 ou mais).
   n := n + 1; ASSERT toada.carga_sugerida(ana, ex1, 8, 12, true) ->> 'porque' <> 'subiu', 'de 14 a 17, só com 3 ou mais de folga';
+  -- De 14 a 17, com 3 de folga: a técnica antes da carga (3 semanas) e a carga no máximo a cada 2 semanas.
+  UPDATE toada.series_treino SET rir = 3 WHERE pessoa_id = ana AND exercicio_id = ex1;
+  n := n + 1; ASSERT toada.carga_sugerida(ana, ex1, 8, 12, true) ->> 'porque' <> 'subiu', 'de 14 a 17, nas 3 primeiras semanas, não sobe';
+  UPDATE toada.series_treino SET feita_em = feita_em - interval '30 days' WHERE pessoa_id = ana AND exercicio_id = ex1 AND carga_kg = 60;
+  n := n + 1; ASSERT toada.carga_sugerida(ana, ex1, 8, 12, true) ->> 'porque' <> 'subiu', 'de 14 a 17, a carga atual chegou há menos de 14 dias: espera';
+  UPDATE toada.series_treino SET feita_em = feita_em - interval '20 days' WHERE pessoa_id = ana AND exercicio_id = ex1;
+  n := n + 1; ASSERT toada.carga_sugerida(ana, ex1, 8, 12, true) ->> 'porque' = 'subiu', 'de 14 a 17, depois das 2 semanas, sobe';
+  UPDATE toada.series_treino SET rir = 2, feita_em = feita_em + interval '20 days' WHERE pessoa_id = ana AND exercicio_id = ex1;
+  UPDATE toada.series_treino SET feita_em = feita_em + interval '30 days' WHERE pessoa_id = ana AND exercicio_id = ex1 AND carga_kg = 60;
 
   -- O histórico, a sessão e o exercício.
   r := toada.historico_treino(ana);
@@ -176,6 +185,11 @@ BEGIN
   n := n + 1; ASSERT (r ->> 'ok')::boolean AND r ->> 'texto' LIKE '%exercícios do joelho%' AND r ->> 'chave_texto' = 'seguranca.7_3', 'a 7.3 com a região';
   n := n + 1; ASSERT jsonb_array_length(r -> 'tirar') > 0, 'os exercícios do joelho saem da sessão';
   n := n + 1; ASSERT EXISTS (SELECT 1 FROM toada.lesoes WHERE pessoa_id = ana AND regiao = 'joelho' AND melhorou_em IS NULL), 'a lesão ficou gravada';
+  x := (SELECT e FROM toada.sessoes_treino s, jsonb_array_elements(s.exercicios) e WHERE s.id_local = 'tr-ana-dor0001' AND e -> 'regiao_carga' ? 'joelho' LIMIT 1);
+  n := n + 1; ASSERT (x ->> 'tirado')::boolean, 'o exercício do joelho saiu da sessão';
+  n := n + 1; ASSERT toada.registrar_serie(ana, jsonb_build_object('id_local', 'tr-ana-dor-s1', 'sessao', 'tr-ana-dor0001', 'exercicio_id', x ->> 'exercicio_id',
+                       'ordem', (x ->> 'ordem')::int, 'numero', 1, 'carga_kg', 40, 'repeticoes', 10)) ->> 'motivo' = 'regiao_com_lesao', 'a série do joelho é recusada';
+  n := n + 1; ASSERT (toada.comecar_treino(ana, '{"id_local": "tr-ana-outra01", "treino": "inf_b"}') ->> 'ja_tinha')::boolean, 'nunca duas sessões abertas';
   r := toada.dor_no_treino(ana, '{"sessao": "tr-ana-dor0001", "onde": "outro", "como": "articulacao"}');
   n := n + 1; ASSERT r ->> 'texto' IS NULL AND (r ->> 'precisa_regiao')::boolean, 'sem região, a 7.3 não sai';
   r := toada.dor_no_treino(ana, '{"sessao": "tr-ana-dor0001", "onde": "ombro", "como": "musculo"}');
@@ -194,6 +208,14 @@ BEGIN
   UPDATE toada.pessoas SET estado = 'pausada', pausada_em = now() WHERE id = lucas;
   n := n + 1; ASSERT (toada.treino_semana(lucas) ->> 'ok')::boolean, 'a conta pausada vê a semana';
   n := n + 1; ASSERT toada.comecar_treino(lucas, '{"id_local": "tr-lucas-0001", "treino": "ci_a"}') ->> 'motivo' IN ('conta_pausada', 'sem_conta'), 'a conta pausada não começa';
+
+  -- "Baixar meus dados" leva a musculação; "Apagar a saúde" a apaga (LGPD).
+  r := toada.meus_dados(ana);
+  n := n + 1; ASSERT jsonb_array_length(r -> 'treino' -> 'sessoes') >= 3 AND jsonb_array_length(r -> 'treino' -> 'sessoes' -> 0 -> 'series') > 0
+              AND jsonb_array_length(r -> 'treino' -> 'planos') >= 1, 'os treinos no baixar meus dados';
+  PERFORM toada.apagar_perfil(ana, 'saude');
+  n := n + 1; ASSERT NOT EXISTS (SELECT 1 FROM toada.sessoes_treino WHERE pessoa_id = ana) AND NOT EXISTS (SELECT 1 FROM toada.series_treino WHERE pessoa_id = ana)
+              AND NOT EXISTS (SELECT 1 FROM toada.planos_treino WHERE pessoa_id = ana), 'apagar a saúde leva os treinos';
 
   -- O resumo para o Hoje.
   n := n + 1; ASSERT toada.treino_do_hoje(rui) ? 'hoje', 'o resumo para o Hoje';
