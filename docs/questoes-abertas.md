@@ -20,7 +20,9 @@ Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas qu
 - **Q-278** Os textos que o `voz.md` não tinha e entraram provisórios nas telas reais: a conversa fechada de 14 a 17
   até a segurança infantil ("A conversa com a Dani ainda está fechada"), a porta da IA fora do Brasil na conversa
   (sem a autorização e com a da versão 1), a porta sem a permissão de saúde, "Conta pausada" sem a parte da
-  assinatura (que saiu, DEC-150) e, no Hoje, as metas sem a permissão de saúde ou sem as respostas do começo.
+  assinatura (que saiu, DEC-150), no Hoje, as metas sem a permissão de saúde ou sem as respostas do começo, e, na
+  conversa, o reenvio: "A conversa seguiu depois desta mensagem", "Dá para mandar de novo, como mensagem nova.",
+  "Mandar de novo" e "Primeiro, mande de novo a mensagem que não saiu".
   Sugestão: o Jean lê nas capturas e, se servirem, eles entram no `voz.md` como estão. (`design/voz.md`, `design/telas.md`)
 - **Q-279** O workflow 23 não devolve o nome, o consumo nem a água do dia: o Hoje chama também o 30 e diz "Hoje" em vez
   de "Oi, Ana". Sugestão: um SQL novo em que a `toada.hoje` devolve o nome do passo 4 e o consumo e a água do dia, e o

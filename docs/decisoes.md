@@ -98,7 +98,7 @@ seguem a [árvore](fluxo/arvore.md); o que fica de fora até o servidor ter est�
   o 188" no sofrimento e no transtorno alimentar; "Ligar para o 192" na dor no peito, na rabdomiólise e no exame
   crítico); na energia baixa, que não tem telefone, não há ação principal. "Registrar refeição" nunca é a principal com
   um alerta aberto, e fica só como ação rápida. O vermelho segue só na dor no peito e na rabdomiólise (DEC-045). No
-  sofrimento, o resto do Hoje pausa (a 7.5: sem metas e sem ações rápidas); no transtorno alimentar, o alerta vem sem
+  sofrimento, o resto do Hoje pausa (a 7.5: sem metas, sem ações rápidas e sem a fala da Dani do dia); no transtorno alimentar, o alerta vem sem
   título, como fala da Dani, com "Continuar conversando", e as calorias e o total do dia somem (a 7.4).
 - **A conversa** (`app/hoje/conversa.html`) lê o histórico e a porta pelo 20 e manda cada mensagem com o `id_local`; o
   "Tentar de novo" reenvia a mesma mensagem com o mesmo `id_local`, para o servidor não gravar duas vezes; o
@@ -107,14 +107,16 @@ seguem a [árvore](fluxo/arvore.md); o que fica de fora até o servidor ter est�
   (`id_local_repetido`), ela vai sozinha como mensagem nova, com número novo, uma vez só. Quando a conversa já seguiu
   depois dela (`reenvio_antigo`, DEC-210), nada sai sozinho e não aparece erro: a pessoa escolhe "Mandar de novo", e
   ela vai como mensagem nova, com número novo. Uma mensagem por vez: com uma esperando a Dani ou o "Tentar de novo", o
-  "Enviar" leva ao "Tentar de novo". Ao reabrir a tela, a que não saiu não se repete se o servidor já a tem. A mensagem
+  "Enviar" leva ao "Tentar de novo". Ao reabrir a tela, a que não saiu fica sempre, com o "Tentar de novo"; se o histórico
+  parece já tê-la, só o balão dela não se desenha de novo (o mesmo `id_local` não grava em dobro). A mensagem
   que não saiu fica só naquela aba do aparelho até o "Tentar de novo". A porta fechada diz o motivo: o limite do dia e
   a conversa desligada pelo responsável (a mensagem ainda passa pela segurança, DEC-140); a Dani fora do ar ou ainda
   não publicada; de 14 a 17, a Dani fechada até a segurança infantil (DEC-198); e, sem a autorização da IA fora do
   Brasil ou com a da versão 1, "Autorizar", que leva a V10 e volta para a conversa (DEC-186).
 - **Fica de fora até o servidor ter:** "Apagar a conversa" (em V7, num PR próprio), o registro de comida pela conversa
   e o resumo do dia, a pergunta do dia (Q-227, DEC-198), o treino de hoje (entregas 2 e 3) e as mensagens mais antigas
-  que as últimas 50. Os textos que faltavam no `voz.md` entraram provisórios (Q-278).
+  que as últimas 50. Na energia baixa, falta o "Entendi" da 9.6 (do `ia.md`); até lá, o alerta tem só o
+  "Já falei com um profissional". Os textos que faltavam no `voz.md` entraram provisórios (Q-278).
 
 ## DEC-207 — O "Trocar e-mail" do responsável pelo padrão de mercado (a confirmar pelo Jean)
 
