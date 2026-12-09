@@ -1,0 +1,749 @@
+{
+  "name": "45 - Treino - Polar",
+  "nodes": [
+    {
+      "id": "30d9f1e3-c08f-5d64-9f18-fcd11fdf0562",
+      "name": "Leia-me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -460,
+        -300
+      ],
+      "parameters": {
+        "width": 700,
+        "height": 520,
+        "content": "## Treino - Polar (o webhook da Polar; DEC-301)\n\nNão é chamado pelo app: a Polar manda um aviso a cada dado novo (**POST /polar**), assinado com HMAC SHA-256 no cabeçalho **Polar-Webhook-Signature**, com a chave que o 49 guardou cifrada ao criar o webhook.\n\n1. O **PING** (na criação e ao religar) responde 200 sem mais nada.\n2. Os outros: confere a assinatura sobre o corpo cru (**toada.relogio_polar_chave_webhook**); errada, 401 e nada mais.\n3. Responde 200 na hora; depois anota o aviso uma vez só e acha a pessoa conectada (**toada.relogio_polar_aviso**, que só devolve endereço da API da Polar).\n4. Busca o dado com o token da pessoa e grava cru: o treino com as amostras, as zonas e a rota (**toada.relogio_polar_gravar_treino**) ou o dado do dia (**toada.relogio_polar_gravar_dia**). O 47 (a regra que junta) entra no PR dele.\n\nSem dado de saúde nem token no log: não guarda execução, e a falha leva só o nó e o código HTTP."
+      }
+    },
+    {
+      "id": "475b88e6-dc37-5c60-b26a-e4c07c9a3d40",
+      "name": "Receber o aviso da Polar",
+      "webhookId": "4197b4ed-c213-5cc8-9a8d-96b9875c56bf",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "polar",
+        "responseMode": "responseNode",
+        "options": {
+          "rawBody": true
+        }
+      }
+    },
+    {
+      "id": "c02111a6-2523-5acc-a109-23b4926afabf",
+      "name": "Ler o aviso",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// O corpo cru (para a assinatura) e o aviso: { event, user_id, entity_id, timestamp, url } e, em alguns, date.\nconst w = $('Receber o aviso da Polar').first();\nconst h = w.json.headers || {};\nlet cru = '';\ntry { cru = (await this.helpers.getBinaryDataBuffer(0, 'data')).toString('utf8'); } catch (e) { cru = ''; }\nlet a = {};\ntry { a = cru ? JSON.parse(cru) : (w.json.body || {}); } catch (e) { a = {}; }\nconst evento = String(h['polar-webhook-event'] || a.event || '');\nconst assinatura = String(h['polar-webhook-signature'] || '').toLowerCase();\nconst usuario = Number(a.user_id);\nreturn [{ json: {\n  ping: evento === 'PING',\n  evento: /^[A-Z_]{3,40}$/.test(evento) ? evento : '',\n  assinatura: /^[0-9a-f]{64}$/.test(assinatura) ? assinatura : '',\n  cru,\n  usuario: Number.isSafeInteger(usuario) && usuario > 0 ? usuario : null,\n  entidade: typeof a.entity_id === 'string' ? a.entity_id.slice(0, 64) : '',\n  url: typeof a.url === 'string' ? a.url.slice(0, 400) : '',\n  dia: typeof a.date === 'string' ? a.date.slice(0, 10) : '',\n} }];\n"
+      }
+    },
+    {
+      "id": "d7a8f15a-42a5-5432-903a-71483ef3ce03",
+      "name": "É o ping?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "864e92af-0ba4-5176-9eef-7a58401d759b",
+              "leftValue": "={{ $json.ping === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "73bb0ee3-9cb8-58fa-89a6-a3b0c2154680",
+      "name": "Responder o ping",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        -160
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "d47b2b2c-a1ca-55c2-8170-dc43e51e25d0",
+      "name": "Ler a chave do webhook",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        660,
+        80
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- A chave de assinatura (decifrada só aqui) para conferir o HMAC do aviso.\nSELECT toada.relogio_polar_chave_webhook() AS r;",
+        "options": {}
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "6a562779-cf64-508f-9877-b5c8c56db1d2",
+      "name": "Conferir a assinatura",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        80
+      ],
+      "parameters": {
+        "jsCode": "// HMAC SHA-256 do corpo cru, com a chave do webhook, comparado em tempo constante. A chave e o corpo não saem daqui.\nconst crypto = require('crypto');\nconst a = $('Ler o aviso').first().json;\nconst r = $input.first().json.r || {};\nlet ok = false;\nif (r.tem && a.assinatura && a.cru) {\n  const esperado = crypto.createHmac('sha256', String(r.chave)).update(a.cru, 'utf8').digest();\n  const veio = Buffer.from(a.assinatura, 'hex');\n  ok = veio.length === esperado.length && crypto.timingSafeEqual(veio, esperado);\n}\nreturn [{ json: { ok, evento: a.evento, usuario: a.usuario, entidade: a.entidade, url: a.url, dia: a.dia } }];\n"
+      }
+    },
+    {
+      "id": "b051f048-b880-5882-a696-1b5d9a9f10e8",
+      "name": "A assinatura confere?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        80
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "dbdefebd-b2a9-55f5-8170-b3da378894e3",
+              "leftValue": "={{ $json.ok === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "0abbf7c2-0b29-5459-80dd-eeb86253819b",
+      "name": "Responder assinatura errada",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1320,
+        240
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false }) }}",
+        "options": {
+          "responseCode": 401
+        }
+      }
+    },
+    {
+      "id": "2096c28a-a2a0-5d66-8c03-a46f3fc99a5d",
+      "name": "Responder recebido",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "917bfed0-b530-5d86-a4fd-b9cf57081cf0",
+      "name": "Anotar o aviso",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Uma vez só por aviso; devolve a pessoa conectada, o token e o endereço (só da API da Polar), ou novo = false.\nSELECT toada.relogio_polar_aviso($1, $2::bigint, $3, $4, $5) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $('Conferir a assinatura').first().json.evento, $('Conferir a assinatura').first().json.usuario, $('Conferir a assinatura').first().json.entidade, $('Conferir a assinatura').first().json.url, $('Conferir a assinatura').first().json.dia ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "e6e0a73a-980b-5b4a-928e-926a458c575a",
+      "name": "É novo e de alguém conectado?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f1cd964b-1adf-5160-8cf4-60d667071c56",
+              "leftValue": "={{ $json.r && $json.r.novo === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "479cf019-789d-599c-804e-60b7ce526644",
+      "name": "Buscar o dado na Polar",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        1980,
+        -80
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.r.url }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $json.r.token }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "1e49720a-991f-5aaf-b7c8-f986e488b90a",
+      "name": "Ler o dado",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2200,
+        -80
+      ],
+      "parameters": {
+        "jsCode": "// 200 com o dado; 204 ou 404: nada a gravar (a Polar já não tem). Outro código: falha.\nconst r = $input.first().json || {};\nconst s = Number(r.statusCode) || 0;\nconst a = $('Anotar o aviso').first().json.r;\nconst dado = r.body && typeof r.body === 'object' ? r.body : null;\nreturn [{ json: { ok: s === 200 && dado !== null, nada: s === 204 || s === 404, statusCode: s, tipo: a.tipo, pessoa_id: a.pessoa_id, dia: a.dia || '', dado } }];\n"
+      }
+    },
+    {
+      "id": "9e09a956-0d52-587d-b4c8-c0971c4717d7",
+      "name": "Veio o dado?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2420,
+        -80
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "19209971-8bb4-5868-8797-80aef0296511",
+              "leftValue": "={{ $json.ok === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "f334e98c-2e83-5904-bb22-b2bf89c55dca",
+      "name": "Não havia nada?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2640,
+        80
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e8eb1174-5fc3-53f8-923d-99c80d477873",
+              "leftValue": "={{ $json.nada === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "83ef92b3-0f04-5de1-aa05-a314dbac2f27",
+      "name": "É um treino?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2640,
+        -160
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "5c62e4ac-b20a-53e8-82bf-f6dae676c6b8",
+              "leftValue": "={{ $json.tipo === 'treino' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "d6a606b5-8f14-5847-a8db-af4a328664e0",
+      "name": "Gravar o treino",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        2860,
+        -240
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O treino com as amostras, as zonas e a rota (a rota nunca vai à IA). Uma vez só por id.\nSELECT toada.relogio_polar_gravar_treino($1::uuid, $2::jsonb) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.pessoa_id, JSON.stringify($json.dado) ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "e9d9d61b-d8c8-50d2-a657-8d1c2f0114e1",
+      "name": "Gravar o dado do dia",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        2860,
+        -80
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Sono, recuperação, atividade, FC contínua, físico ou SleepWise, como vieram; o mais novo por dia.\nSELECT toada.relogio_polar_gravar_dia($1::uuid, $2, $3, $4::jsonb) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.pessoa_id, $json.tipo, $json.dia, JSON.stringify($json.dado) ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "be04c38e-d413-519b-991d-1fd9a1e217e7",
+      "name": "Registrar falha da Polar",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        2860,
+        200
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- A Polar recusou ou não respondeu: vai ao administrador só o nó e o código HTTP (DEC-018), nunca o token nem o dado.\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '45 - Treino - Polar', $prevNode.name, 'polar_http_' + (Number($json.statusCode) || 'sem_resposta') ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "8e638281-89b2-5a87-a43c-8de46766da13",
+      "name": "Registrar falha do banco",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        2860,
+        360
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O banco falhou de verdade (as recusas das funções, como sem_conta, voltam pela saída normal): vai ao administrador\n-- só o workflow, o nó e o tipo (o código do Postgres), nunca a mensagem nem o pedido, que podem ter dado de saúde\n-- (DEC-018). A pessoa vê a mesma resposta de erro, saia ou não o registro.\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '45 - Treino - Polar', $prevNode.name, 'erro_do_banco' + (c => /^[0-9A-Z_]{4,20}$/.test(c) ? ':' + c : '')(String(($json.error && ($json.error.code || ($json.error.cause && $json.error.cause.code) || ($json.error.context && $json.error.context.code))) || '')) ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Receber o aviso da Polar": {
+      "main": [
+        [
+          {
+            "node": "Ler o aviso",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o aviso": {
+      "main": [
+        [
+          {
+            "node": "É o ping?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É o ping?": {
+      "main": [
+        [
+          {
+            "node": "Responder o ping",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ler a chave do webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler a chave do webhook": {
+      "main": [
+        [
+          {
+            "node": "Conferir a assinatura",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir a assinatura": {
+      "main": [
+        [
+          {
+            "node": "A assinatura confere?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "A assinatura confere?": {
+      "main": [
+        [
+          {
+            "node": "Responder recebido",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder assinatura errada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Responder recebido": {
+      "main": [
+        [
+          {
+            "node": "Anotar o aviso",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anotar o aviso": {
+      "main": [
+        [
+          {
+            "node": "É novo e de alguém conectado?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É novo e de alguém conectado?": {
+      "main": [
+        [
+          {
+            "node": "Buscar o dado na Polar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar o dado na Polar": {
+      "main": [
+        [
+          {
+            "node": "Ler o dado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha da Polar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o dado": {
+      "main": [
+        [
+          {
+            "node": "Veio o dado?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Veio o dado?": {
+      "main": [
+        [
+          {
+            "node": "É um treino?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Não havia nada?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Não havia nada?": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Registrar falha da Polar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É um treino?": {
+      "main": [
+        [
+          {
+            "node": "Gravar o treino",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gravar o dado do dia",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gravar o treino": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gravar o dado do dia": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "saveManualExecutions": false,
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "errorWorkflow": "nome:01 - Sistema - Falhas",
+    "timezone": "America/Sao_Paulo",
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  }
+}

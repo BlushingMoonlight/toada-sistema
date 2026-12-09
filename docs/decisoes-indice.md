@@ -1,9 +1,10 @@
 # Índice das decisões que valem
 
-Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 187
+Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 188
 decisões valem; 21 substituídas por inteiro ficam de fora. Para ler uma, busque `## DEC-NNN` no decisoes.md e leia só
 o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 
+- **DEC-301** A Polar: o treino importado e a conferência diária
 - **DEC-300** A Polar: conectar e desconectar, com o token cifrado
 - **DEC-207** O "Trocar e-mail" do responsável pelo padrão de mercado (a confirmar pelo Jean)
 - **DEC-206** O responsável de 14 a 17 vê os exames
