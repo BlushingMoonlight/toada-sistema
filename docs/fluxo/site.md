@@ -192,7 +192,8 @@ No `toada`, em `prototipo/site/` (com `noindex`), com as capturas em [telas.md](
    2026-12-v5, também de 09/12/2026, "Quem cuida dos seus dados", com o controlador e o encarregado como "Admin" e o
    contato de privacidade (DEC-204), e o que o responsável de 14 a 17 vê, com os exames (DEC-200, DEC-206); e a
    2026-12-v6, também de 09/12/2026, a troca do responsável pelo adolescente, a qualquer hora (DEC-208), e o exame de
-   14 a 17 lido pela Anthropic como o de adulto, sem a Dani conversar sobre ele (DEC-209).
+   14 a 17 lido pela Anthropic como o de adulto, sem a Dani conversar sobre ele (DEC-209); e a 2026-12-v7, também de
+   09/12/2026, a cidade para o clima do dia, com o Open-Meteo (DEC-252), aprovada pelo Jean como está.
 
 ## Questões abertas para o Jean
 
