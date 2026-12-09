@@ -69,7 +69,7 @@ Q-006."
 
 - **Quem revisa:** o Jean, as mensagens fixas de segurança e a lista de palavras de risco da seção 7 do
   [voz.md](design/voz.md) (a 7.1 já aprovada, DEC-071); o advogado confere na revisão geral de dados e saúde (Q-006),
-  antes do lançamento. Os textos novos de exame e de micronutrientes passam também pelo CRN ou pelo médico (DEC-058).
+  antes do primeiro usuário de verdade. Os textos novos de exame e de micronutrientes passam também pelo CRN ou pelo médico (DEC-058).
 - **Quando:** antes do PR 20, que abre o app (DEC-134). Fica como tarefa do Jean, sem número, em
   [questoes-abertas.md](questoes-abertas.md) ("Do Jean") e na saas-standards#2. Revisado, cada texto é publicado pela
   área do administrador (Textos, "Publicar", nível 3), e o workflow 21 deixa de responder `rascunho: true` nele
