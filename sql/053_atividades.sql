@@ -219,7 +219,7 @@ BEGIN
   v_dur  := (v_num ->> 'duracao_min')::numeric;
   v_dist := (v_num ->> 'distancia_km')::numeric;
   IF v_dur IS NULL OR v_dur < 1 OR v_dur > 1440 THEN RETURN jsonb_build_object('motivo', 'duracao_invalida'); END IF;
-  IF v_dist IS NOT NULL AND (v_dist <= 0 OR v_dist > 400) THEN RETURN jsonb_build_object('motivo', 'distancia_invalida'); END IF;
+  IF v_dist IS NOT NULL AND (v_dist < 0.01 OR v_dist > 400) THEN RETURN jsonb_build_object('motivo', 'distancia_invalida'); END IF;
   -- Corrida e caminhada pedem a distância; na bike, só na rua, na estrada e na trilha (T6).
   IF v_dist IS NULL AND (v_mod IN ('corrida', 'caminhada') OR (v_mod = 'bike' AND coalesce(v_tipo, 'rua') IN ('rua', 'estrada', 'trilha'))) THEN
     RETURN jsonb_build_object('motivo', 'falta_distancia');
@@ -231,8 +231,8 @@ BEGIN
       RETURN jsonb_build_object('motivo', 'ritmo_impossivel');
     END IF;
   END IF;
-  v_esf := (v_num ->> 'esforco')::numeric;
-  IF v_esf IS NOT NULL AND (v_esf <> (v_num ->> 'esforco')::numeric OR v_esf NOT BETWEEN 1 AND 10) THEN RETURN jsonb_build_object('motivo', 'esforco_invalido'); END IF;
+  IF (v_num ->> 'esforco')::numeric NOT IN (1, 2, 3, 4, 5, 6, 7, 8, 9, 10) THEN RETURN jsonb_build_object('motivo', 'esforco_invalido'); END IF;
+  v_esf := (v_num ->> 'esforco')::integer;
   IF (v_num ->> 'subida_m')::numeric NOT BETWEEN 0 AND 10000 OR (v_num ->> 'fc_media')::numeric NOT BETWEEN 30 AND 240
      OR (v_num ->> 'potencia_w')::numeric NOT BETWEEN 1 AND 2500 THEN
     RETURN jsonb_build_object('motivo', 'numero_invalido');
@@ -324,7 +324,7 @@ DECLARE
   v_c jsonb;
 BEGIN
   IF v_m IS NOT NULL THEN RETURN jsonb_build_object('ok', false, 'motivo', v_m); END IF;
-  IF jsonb_typeof(p_dados) IS DISTINCT FROM 'object' OR coalesce(p_dados ->> 'id', '') !~ '^[0-9a-f-]{36}$' THEN
+  IF jsonb_typeof(p_dados) IS DISTINCT FROM 'object' OR coalesce(p_dados ->> 'id', '') !~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' THEN
     RETURN jsonb_build_object('ok', false, 'motivo', 'registro_invalido');
   END IF;
   SELECT * INTO v_a FROM toada.atividades WHERE id = (p_dados ->> 'id')::uuid AND pessoa_id = p_pessoa FOR UPDATE;
@@ -475,7 +475,7 @@ COMMENT ON FUNCTION toada.c25k(integer, integer) IS 'O plano do zero aos 5 km: o
 CREATE OR REPLACE FUNCTION toada.km_texto(p numeric)
 RETURNS text
 LANGUAGE sql IMMUTABLE
-AS $fn$ SELECT replace(trim(trailing ',' FROM trim(trailing '0' FROM to_char(floor(p * 10) / 10, 'FM9990.0'))), '.', ','); $fn$;
+AS $fn$ SELECT replace(trim(trailing '.' FROM trim(trailing '0' FROM to_char(floor(p * 10) / 10, 'FM9990.0'))), '.', ','); $fn$;
 COMMENT ON FUNCTION toada.km_texto(numeric) IS 'O número com uma casa, para baixo e com vírgula ("5,5"; "10").';
 
 CREATE OR REPLACE FUNCTION toada.minutos_texto(p numeric)
@@ -524,7 +524,7 @@ DECLARE
   k        integer;
   v_tiro   boolean;
 BEGIN
-  IF v_r IS NULL THEN RETURN '{}'; END IF;
+  IF v_r IS NULL OR toada.pode_gravar_saude(p_pessoa) IS NOT NULL THEN RETURN '{}'; END IF;
   v_adol := v_r ->> 'faixa_etaria' = '14-17';
   v_cuid := (v_r ->> 'modo_cuidado')::boolean;
   v_semprog := (v_r ->> 'sem_progressao')::boolean OR v_cuid;
@@ -584,6 +584,8 @@ BEGIN
       IF v_leve THEN v_longo := least(v_longo, v_maior); END IF;
       v_outro := v_longo * CASE WHEN v_leve THEN 0.45 ELSE 0.6 END;
       v_outro := CASE WHEN v_mod = 'corrida' THEN greatest(2, v_outro) ELSE greatest(20, v_outro) END;
+      -- O piso nunca passa do longão: o limite 9 vale para toda sessão (DEC-251).
+      v_outro := least(v_outro, v_longo);
       -- Um treino um pouco mais forte por semana, depois de 4 semanas de base, nunca na semana leve, no modo cuidado
       -- nem de 14 a 17 (corrida.md, seção 2).
       v_tiro := v_mod = 'corrida' AND v_sem > 4 AND NOT v_leve AND NOT v_cuid AND NOT v_adol AND NOT v_semprog AND v_qtd >= 3;
@@ -593,7 +595,7 @@ BEGIN
                    'detalhe', CASE WHEN v_mod = 'corrida' THEN 'Até ' || toada.km_texto(v_longo) || ' km, num ritmo em que dá para conversar'
                                    ELSE 'Até ' || toada.minutos_texto(v_longo) || ', num ritmo em que dá para conversar' END,
                    'zona', 'leve', 'longo', true);
-          v_s := v_s || CASE WHEN v_mod = 'corrida' THEN jsonb_build_object('alvo_km', floor(v_longo * 10) / 10)
+          v_s := v_s || CASE WHEN v_mod = 'corrida' THEN jsonb_build_object('alvo_km', round(floor(v_longo * 10) / 10, 1))
                              ELSE jsonb_build_object('alvo_min', floor(v_longo)) END;
         ELSIF k = 1 AND v_tiro THEN
           v_s := jsonb_build_object('titulo', 'Corrida com tiros curtos',
@@ -603,7 +605,7 @@ BEGIN
                    'detalhe', CASE WHEN v_mod = 'corrida' THEN toada.km_texto(v_outro) || ' km, num ritmo em que dá para conversar'
                                    ELSE toada.minutos_texto(v_outro) || ', num ritmo em que dá para conversar' END,
                    'zona', 'leve');
-          v_s := v_s || CASE WHEN v_mod = 'corrida' THEN jsonb_build_object('alvo_km', floor(v_outro * 10) / 10)
+          v_s := v_s || CASE WHEN v_mod = 'corrida' THEN jsonb_build_object('alvo_km', round(floor(v_outro * 10) / 10, 1))
                              ELSE jsonb_build_object('alvo_min', floor(v_outro)) END;
         END IF;
         v_ses := v_ses || jsonb_build_array(v_s);
@@ -621,7 +623,7 @@ BEGIN
   RETURN v_out;
 END
 $fn$;
-COMMENT ON FUNCTION toada.cardio_semana(uuid, date) IS 'A semana de corrida, caminhada e bike da pessoa (DEC-250, DEC-251): as sessões pelo modelo e pela semana do plano, com o limite 9 (10% acima do maior dos últimos 30 dias; 14 a 17: 5% e 10 km; sem progressão no modo cuidado e com exame crítico), a semana leve a cada 4 e os tiros só depois de 4 semanas. O 40 (entrega 2) lê daqui. Cria o plano na primeira vez.';
+COMMENT ON FUNCTION toada.cardio_semana(uuid, date) IS 'A semana de corrida, caminhada e bike da pessoa (DEC-250, DEC-251): as sessões pelo modelo e pela semana do plano, com o limite 9 (10% acima do maior dos últimos 30 dias; 14 a 17: 5% e 10 km; sem progressão no modo cuidado e com exame crítico), a semana leve a cada 4 e os tiros só depois de 4 semanas. O 40 (entrega 2) lê daqui. Cria o plano na primeira vez: ela mesma confere o toada.pode_gravar_saude: sem conta ou sem consentimento, devolve vazio.';
 
 -- ---------------------------------------------------------------------------------------------------------------
 -- 6. A corrida, caminhada ou bike de hoje (T5), com o preparo do dia (motor.md, peça 3; DEC-251)

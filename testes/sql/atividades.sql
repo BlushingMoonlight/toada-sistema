@@ -139,6 +139,19 @@ BEGIN
   -- A água do treino e do calor (para o 34): 90 min = 0,75 L, + 0,5 L com 30 °C.
   n := n + 1; ASSERT toada.agua_treino_calor(camila, hoje - 1, 31) = 1.3, 'água: 0,8 L do treino e 0,5 L do calor (com uma casa)';
 
+  -- A revisão do PR E3-2: o texto do km, os números absurdos e o piso que nunca passa do longão.
+  n := n + 1; ASSERT toada.km_texto(2) = '2' AND toada.km_texto(10) = '10' AND toada.km_texto(5.58) = '5,5', 'km sem vírgula sobrando';
+  n := n + 1; ASSERT toada.registrar_atividade(camila, '{"id_local": "cam-ativ-x1", "modalidade": "corrida", "duracao_min": 30, "distancia_km": 4, "esforco": 1e20}') ->> 'motivo' = 'esforco_invalido', 'esforço absurdo vira motivo, não erro';
+  n := n + 1; ASSERT toada.registrar_atividade(camila, '{"id_local": "cam-ativ-x2", "modalidade": "corrida", "duracao_min": 30, "distancia_km": 0.001}') ->> 'motivo' = 'distancia_invalida', 'distância que vira zero';
+  n := n + 1; ASSERT toada.mudar_atividade(camila, '{"id": "------------------------------------", "duracao_min": 30}') ->> 'motivo' = 'registro_invalido', 'id que não é uuid';
+  DELETE FROM toada.atividades WHERE pessoa_id = lucas;
+  INSERT INTO toada.atividades (pessoa_id, id_local, modalidade, iniciada_em, dia, distancia_km, duracao_min)
+    VALUES (lucas, 'lucas-curta', 'corrida', now() - interval '2 days', hoje - 2, 1, 8);
+  r := toada.cardio_semana(lucas, hoje + 7);
+  n := n + 1; ASSERT NOT EXISTS (SELECT 1 FROM jsonb_array_elements(r -> 'corrida' -> 'sessoes') x WHERE (x ->> 'alvo_km')::numeric > 1.05),
+    'nenhuma sessão passa do limite 9, nem pelo piso de 2 km: ' || r::text;
+  n := n + 1; ASSERT toada.cardio_semana(caio) = '{}', 'sem conta: nenhum plano';
+
   RAISE NOTICE 'ok: % conferências das atividades', n;
 END
 $$;
