@@ -5,6 +5,47 @@ marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
 Próximo número livre: **DEC-208**.
 
+## DEC-296 — Duas cenas novas na página inicial: "Por dentro" e "A pesquisa"
+
+09/12/2026. Pedido do Jean, pelo orquestrador: o site fica como está (o desenho, as cenas e o conceito do Pulso,
+DEC-290), e o conteúdo fica mais rico, com a pesquisa e a engenharia do app contadas para quem não é técnico. Saiu no
+`toada-sistema` (o fluxo, [site.md](fluxo/site.md)) e no `toada` (a página inicial).
+
+- **O que entra:** duas partes novas, depois de "A Dani" e antes de "O que o Toada não é": **"Por dentro"** (a fase do
+  esforço, no túnel: o motor que calcula as metas por fórmulas estudadas, a Dani que conversa mas não inventa número,
+  a segurança que roda sem IA e pausa tudo diante de um sinal de risco, e os dados) e **"A pesquisa"** (a fase do
+  ritmo, na esfera: o número de fontes da DEC-295, por área, e as fontes mais fortes, com o nome, o ano e o link).
+- **Só o que existe:** cada frase sai do código ou dos documentos (o `app/motor.js` e a `toada.calcular_metas`,
+  DEC-174; os passos da proposta, DEC-187; a segurança do workflow 21, `sql/024`; a Política, DEC-186), e cabe no
+  [regulacao.md](pesquisa/regulacao.md): sem promessa de resultado, sem "substitui", sem "validado clinicamente". Os
+  protocolos ainda esperam a assinatura do CRN e do CREF (Q-155), e a página diz isso.
+- **As partículas como as fontes:** na cena "A pesquisa", o 3D acende exatamente uma partícula por fonte (as outras
+  apagam), como o "grupo pequeno" da cena do convite. O número vem do próprio texto da página, num lugar só.
+- **Os toques não mudam:** nada novo leva a outra página além dos links das fontes (que abrem o artigo); a ação
+  principal continua uma só (DEC-294).
+
+## DEC-295 — As fontes do Toada, contadas por script
+
+09/12/2026. Pedido do Jean, pelo orquestrador: o site diz quantas fontes o Toada usou, com o número real.
+
+- **Como conta:** o `scripts/contar_fontes.mjs` lê `docs/pesquisa/`, o `motor.md`, o `ia.md` e `conhecimento/` (os
+  protocolos que o banco recebe pelo workflow 04; o `sql/` não cita link) e grava o
+  [fontes.md](pesquisa/fontes.md), com o método, a tabela por área e a lista inteira. Uma fonte é um link único;
+  os links do próprio Toada não contam; citação sem link também não. O número é o mínimo que dá para conferir.
+- **Os números de 09/12/2026:** **910 fontes, sem repetir** (206 estudos, 115 diretrizes, normas e leis, e 589
+  outras); **413 na ciência** (treino, nutrição e saúde); por área, 265 do treino e do corpo, 122 da nutrição, 55 da
+  saúde, dos exames e da segurança, 65 da regulação e da privacidade, 337 do design e do produto e 128 da técnica (uma
+  fonte em duas áreas conta nas duas).
+- **O site cita só esses números.** Mudou a pesquisa: `node scripts/contar_fontes.mjs --gravar`, e o número do site
+  muda no mesmo par de PRs. O `--conferir` acusa o `fontes.md` velho e, com o `toada` ao lado, o número do site
+  diferente do contado.
+
+## DEC-294 — A Q-295 respondida: a chamada continua "Pedir para entrar"
+
+09/12/2026. Resposta do Jean, pelo orquestrador, à Q-295. Confirma a DEC-293: a ação principal da página inicial
+continua **"Pedir para entrar"**, no começo e no fim, e "Entrar no app" continua discreto no topo. Nada muda no fluxo
+nem no site.
+
 ## DEC-293 — A chamada única da página inicial continua "Pedir para entrar"
 
 09/12/2026. Saiu no PR do Pulso (DEC-290), no `toada-sistema` e no `toada`. O pedido do orquestrador dizia "uma

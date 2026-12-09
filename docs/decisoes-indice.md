@@ -1,9 +1,12 @@
 # Índice das decisões que valem
 
-Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 190
+Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 193
 decisões valem; 21 substituídas por inteiro ficam de fora. Para ler uma, busque `## DEC-NNN` no decisoes.md e leia só
 o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 
+- **DEC-296** Duas cenas novas na página inicial: "Por dentro" e "A pesquisa"
+- **DEC-295** As fontes do Toada, contadas por script
+- **DEC-294** A Q-295 respondida: a chamada continua "Pedir para entrar"
 - **DEC-293** A chamada única da página inicial continua "Pedir para entrar"
 - **DEC-292** A página inicial sempre no escuro, com os tokens do Pulso
 - **DEC-291** O 3D do site: o Three.js copiado e enxuto, sem GSAP, e a versão leve como padrão
