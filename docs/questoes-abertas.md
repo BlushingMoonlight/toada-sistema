@@ -10,7 +10,7 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-241**. (A Q-129, a Q-228 e a Q-229 ficaram sem uso.)
+Próximo número livre: **Q-244**. (A Q-129, a Q-228 e a Q-229 ficaram sem uso.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
@@ -81,6 +81,16 @@ DEC-102, e o artigo (Q-185), a DEC-105. Depois vêm as tarefas do Jean, separada
   no [voz.md](design/voz.md) num PR de texto (DEC-183).
 - **Q-240** As restrições de V4 são só as 4 do protótipo (lactose, glúten, amendoim e frutos do mar). Acrescentar
   outras? **Sugestão:** acrescentar ovo e castanhas; a restrição por religião fica para a conversa com a Dani (DEC-183).
+- **Q-241** Os alergênicos do Open Food Facts (a lista "contém" do produto) não entram na base: a coluna `contem`
+  fica vazia, como na TACO (Q-231), porque é dado de colaboradores e a regra dos alergênicos ainda não está escrita.
+  **Sugestão:** manter vazio até o CRN escrever a regra, antes do 35 (arquitetura.md).
+- **Q-242** Os prazos e o teto do código de barras: o produto do Open Food Facts vale 90 dias, o código sem produto
+  fica 7 dias sem nova pergunta e o Toada pergunta no máximo 60 vezes por minuto (DEC-184). **Sugestão:** manter; o
+  Open Food Facts muda pouco, e os 60 ficam abaixo dos 100 deles (arquitetura.md).
+- **Q-243** O crédito do Open Food Facts ("Dados do produto: © Open Food Facts contributors, sob a licença ODbL.") em
+  C4 e na busca, e a base própria sem publicar. Basta para a ODbL? **Sugestão:** sim; a ODbL pede a menção onde o dado
+  aparece e a mesma licença só para a base publicada, e o Toada não publica a base. Tarefa jurídica do Jean (DEC-036)
+  (arquitetura.md).
 
 ## Tarefas fora do esqueleto (DEC-031)
 

@@ -1,0 +1,528 @@
+{
+  "name": "32 - Comida - Código de barras",
+  "active": true,
+  "nodes": [
+    {
+      "id": "c30bf7d1-a17e-4c75-81ba-f6a81a2005e9",
+      "name": "Leia-me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -640
+      ],
+      "parameters": {
+        "height": 560,
+        "width": 700,
+        "content": "## Comida - Código de barras (o app: C4)\n\nUm webhook do app (arvore.md, C4; jornadas.md, jornada 3). Lê o token do cabeçalho Authorization e chama o **porteiro (workflow 03)**: só a própria pessoa (`quem` = pessoa) segue. POST (DEC-174).\n\n**/produto** { codigo }:\n1. a **toada.produto_do_codigo** confere o código (o dígito verificador) e procura na base própria. O produto do Open Food Facts vale 90 dias; o código sem produto, 7. Só quando precisa, devolve `buscar` (até 60 perguntas por minuto, somando todos).\n2. **Buscar no Open Food Facts**: a API v2 de leitura, sem login, com o User-Agent do Toada e só os campos da tabela. O pedido leva só o código: nada da pessoa sai do Toada.\n3. a **toada.gravar_produto_off** grava o produto (fonte off, com a porção do rótulo) ou o código sem produto; fora do ar, o produto velho ou `fora_do_ar`.\n\nA resposta traz o crédito do Open Food Facts (ODbL), que a tela C4 mostra. Sem o consentimento de saúde, ou com a conta à espera do responsável, nada. A busca por nome nunca vem aqui (Q-236). Nenhuma execução fica guardada (DEC-184)."
+      }
+    },
+    {
+      "id": "0cd6d38b-e49e-40d3-89c2-3dc1c4529ee1",
+      "name": "Receber o código",
+      "webhookId": "917b2cb6-6132-46bc-ace7-d035abec90a2",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "produto",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      }
+    },
+    {
+      "id": "76fbb0f7-da36-428c-bc20-731c851c6429",
+      "name": "Ler o pedido",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// { codigo }: os dígitos lidos pela câmera ou digitados. O banco confere o dígito verificador.\nconst w = $('Receber o código').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\nconst codigo = typeof b.codigo === 'string' ? b.codigo.trim() : '';\nreturn [{ json: { ok: /^[0-9 -]{8,20}$/.test(codigo), token, codigo } }];\n"
+      }
+    },
+    {
+      "id": "69866518-c729-4870-9194-da32088fdde1",
+      "name": "Pedido certo?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "2d058de7-0464-4a02-816f-a28ab4b1d8ca",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "5f9ba4bc-6d4e-48b5-b929-56db936447dc",
+      "name": "Conferir quem é",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        660,
+        -80
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "D12Ei2v8sUdg56VG",
+          "mode": "id",
+          "cachedResultName": "03 - Sistema - Porteiro"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "e806f0c5-8851-419e-a3de-a62f2868c178",
+      "name": "É a própria pessoa?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        -80
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "21c07cd2-1135-443a-abd9-5493a77e10ca",
+              "leftValue": "={{ $json.ok === true && $json.quem === 'pessoa' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "9c09d406-20ef-417a-9cf7-7b0301bc316d",
+      "name": "Procurar na base",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1100,
+        -160
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- C4: confere o código e procura na base própria; diz se precisa perguntar ao Open Food Facts.\nSELECT toada.produto_do_codigo($1::uuid, $2) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o pedido').first().json.codigo ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "eed50776-4b45-4e3e-ab8c-11574d8ab529",
+      "name": "Perguntar ao Open Food Facts?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        -160
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1664d476-912a-4e4d-8914-5cc00a879c2c",
+              "leftValue": "={{ $json.r && $json.r.buscar === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "1d1ec07f-0a5a-426a-ac55-ce259150afbe",
+      "name": "Buscar no Open Food Facts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        1540,
+        -320
+      ],
+      "parameters": {
+        "url": "=https://world.openfoodfacts.org/api/v2/product/{{ $json.r.codigo }}?fields=code,product_name,product_name_pt,brands,nutriments,nutrition_data_per,serving_size,serving_quantity,serving_quantity_unit,product_quantity_unit",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "Toada/1.0 (https://blushingmoonlight.github.io/toada/)"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 8000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "9c94694f-c8f9-4579-b44a-ac87d12a1a1a",
+      "name": "Ler a resposta do Open Food Facts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        -320
+      ],
+      "parameters": {
+        "jsCode": "// A resposta do Open Food Facts vira { status, resposta } para o banco. Sem resposta (tempo esgotado, rede): status 0.\n// Só os campos pedidos chegam (fields=); o corpo grande demais não vai ao banco.\nconst j = $json || {};\nconst status = Number.isInteger(j.statusCode) ? j.statusCode : 0;\nlet corpo = j.body;\nif (typeof corpo === 'string') { try { corpo = JSON.parse(corpo); } catch (e) { corpo = null; } }\nlet resposta = corpo && typeof corpo === 'object' && !Array.isArray(corpo) ? JSON.stringify(corpo) : 'null';\nif (resposta.length > 60000) resposta = 'null';\nreturn [{ json: { status: j.error ? 0 : status, resposta } }];\n"
+      }
+    },
+    {
+      "id": "a12bcbae-b728-46ca-b3a3-4aacfdeee72b",
+      "name": "Gravar o produto",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1980,
+        -320
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- C4: grava o produto do Open Food Facts (ou o código sem produto) e devolve o produto.\nSELECT toada.gravar_produto_off($1::uuid, $2, $3::integer, $4::jsonb) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $('Conferir quem é').first().json.pessoa_id, $('Procurar na base').first().json.r.codigo, $json.status, $json.resposta ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "87fc1d23-f873-4ba3-a0ba-1533735487f4",
+      "name": "Responder o resultado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        2200,
+        -80
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.r) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "29e41905-074c-4739-b57d-32f4f78626af",
+      "name": "Responder pedido inválido",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        160
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'pedido_invalido' }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    },
+    {
+      "id": "038ae5dd-10d0-4400-aad9-c213e6c2faf9",
+      "name": "Responder sem sessão",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        80
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: $json.ok === true ? 'so_a_pessoa' : ($json.motivo || 'sem_sessao') }) }}",
+        "options": {
+          "responseCode": 401
+        }
+      }
+    },
+    {
+      "id": "36319c60-8326-468d-a2d0-23b137407209",
+      "name": "Responder erro do servidor",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        2200,
+        160
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'erro' }) }}",
+        "options": {
+          "responseCode": 500
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Receber o código": {
+      "main": [
+        [
+          {
+            "node": "Ler o pedido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o pedido": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo?": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é": {
+      "main": [
+        [
+          {
+            "node": "É a própria pessoa?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É a própria pessoa?": {
+      "main": [
+        [
+          {
+            "node": "Procurar na base",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Procurar na base": {
+      "main": [
+        [
+          {
+            "node": "Perguntar ao Open Food Facts?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Perguntar ao Open Food Facts?": {
+      "main": [
+        [
+          {
+            "node": "Buscar no Open Food Facts",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar no Open Food Facts": {
+      "main": [
+        [
+          {
+            "node": "Ler a resposta do Open Food Facts",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ler a resposta do Open Food Facts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler a resposta do Open Food Facts": {
+      "main": [
+        [
+          {
+            "node": "Gravar o produto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gravar o produto": {
+      "main": [
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "saveManualExecutions": false,
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "errorWorkflow": "nome:01 - Sistema - Falhas",
+    "timezone": "America/Sao_Paulo",
+    "executionOrder": "v1",
+    "availableInMCP": false,
+    "callerPolicy": "workflowsFromSameOwner"
+  }
+}

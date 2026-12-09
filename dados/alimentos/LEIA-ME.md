@@ -87,3 +87,16 @@ Ficam no `scripts/gerar_alimentos.mjs`, cada regra com a frase de onde veio:
 - **Líquido:** as bebidas, os sucos, o leite fluido, a bebida láctea, o extrato de soja fluido e o leite de coco. A lupa
   de sódio usa o corte de 300 mg por 100 ml neles e de 600 mg por 100 g no resto
   ([sodio-lupa.md](../../conhecimento/micronutrientes/sodio-lupa.md)).
+
+## O Open Food Facts (os produtos do código de barras)
+
+Os produtos embalados não estão nesta pasta: entram um a um, quando alguém lê o código de barras (workflow 32,
+`sql/028_codigo_barras.sql`, DEC-184), com a fonte `off` e a porção do rótulo como a medida "porção".
+
+- **Fonte:** Open Food Facts, a API v2 de leitura (`world.openfoodfacts.org/api/v2/product/<código>`), sem login, com
+  o User-Agent do Toada. Só o código sai do Toada.
+- **Licença:** o banco do Open Food Facts é ODbL 1.0, e cada dado, DbCL 1.0. A tela que mostra um produto dele mostra
+  "Dados do produto: © Open Food Facts contributors, sob a licença ODbL." A base do Toada não é publicada; se um dia
+  for, o que veio do Open Food Facts sai sob a ODbL (Q-243). As fotos dos produtos (CC BY-SA) não são usadas.
+- **O que entra:** os números por 100 g (ou 100 ml), com o sódio e os minerais passados de g para mg; o que falta, não
+  é número ou passa do teto da coluna fica vazio, nunca zero. Os alergênicos não entram (Q-241).

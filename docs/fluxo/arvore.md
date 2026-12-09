@@ -225,6 +225,8 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 - **O que mostra:** o nome do produto, a tabela por porção e a porção sugerida (a última que a pessoa usou ou a do
   rótulo). Se o código não for encontrado: tirar foto da tabela nutricional (a IA lê) ou buscar pelo nome.
 - **Dados:** Open Food Facts e a base própria (ver [tecnico.md](../pesquisa/tecnico.md)).
+- **No app:** saiu no PR 21b (DEC-184), com o workflow 32. Até o workflow 31, o código não encontrado leva a "Buscar pelo
+  nome" e a "Ler outro código"; a foto da tabela volta com ele (Q-230). O crédito do Open Food Facts (ODbL) fica na tela.
 
 #### Refeição (C6) — 2 toques
 
