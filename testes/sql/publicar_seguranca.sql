@@ -104,7 +104,7 @@ BEGIN
 END $$;
 
 -- O sql/040 de novo, lido do arquivo.
-\set sql038 `cat sql/040_publicar_seguranca.sql`
+\set sql040 `cat sql/040_publicar_seguranca.sql`
 SELECT set_config('teste.sql040', :'sql040', true) AS sql040 \gset
 
 DO $$

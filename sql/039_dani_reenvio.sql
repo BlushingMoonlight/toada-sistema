@@ -1,4 +1,4 @@
--- 037_dani_reenvio.sql — O "Tentar de novo" da conversa sem mensagem em dobro (DEC-210; o item 6 da seção 6 do
+-- 039_dani_reenvio.sql — O "Tentar de novo" da conversa sem mensagem em dobro (DEC-210; o item 6 da seção 6 do
 -- docs/fase3/plano.md, DEC-193).
 --
 -- O que é: a coluna id_local em toada.mensagens (o número que o aparelho dá à mensagem da pessoa, único por pessoa, como
