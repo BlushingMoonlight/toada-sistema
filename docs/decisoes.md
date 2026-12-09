@@ -5,6 +5,36 @@ marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
 Próximo número livre: **DEC-208**.
 
+## DEC-270 — O peso pela tendência, a cintura pela altura e a gordura estimada: o servidor (workflows 60 e 62) e as telas E e E2
+
+09/12/2026. Entrega 4 (evolução), primeira parte. Saiu em par: no `toada-sistema`, o `sql/061_evolucao_peso.sql`, os
+workflows 60 (`POST /peso`) e 62 (`POST /evolucao` e `POST /evolucao/peso`) e o teste `testes/sql/evolucao_peso.sql`;
+no `toada`, as telas reais E e E2, o "Registrar peso" e o "Por que este número" da tendência e da cintura pela altura
+(`app/evolucao/`), da prancheta aprovada (DEC-120), sem desenho novo. Aplica as funcionalidades 8.01, 8.02 e 8.09 e os
+protocolos `cintura-altura.md` e `estimativa-gordura.md`, em rascunho até o CRN e o CREF (DEC-051, Q-155): até lá,
+valem como regra fixa do Toada. Sem IA.
+
+- **A tendência (motor.md, peça 7):** um ponto por dia com pesagem (a média do dia); a tendência anda, a cada pesagem,
+  1 − 0,9 elevado aos dias desde a anterior da distância até o peso do dia (0,10 com pesagem diária; 0,52 com uma por
+  semana), com teto em 30 dias. Assim, quem se pesa todo dia e quem se pesa uma vez por semana têm a mesma suavidade no
+  tempo. Aparece com 3 dias de pesagem ou mais; a variação é a de 4 semanas. O gráfico de E2 leva as 8 últimas semanas.
+- **Registrar peso:** de 25 a 350 kg, com uma casa, até 10 por dia, com o `id_local` da fila sem internet (a coluna
+  nova da `pesagens`). De 14 a 17, a pesagem entra (o IMC por idade, interno), mas a evolução não mostra peso, cintura
+  nem gordura (DEC-066): o servidor devolve só o ok, e E2 recusa (`so_18`).
+- **A cintura pela altura:** a última cintura do ponto médio ÷ a altura, duas casas, a faixa pelo número arredondado
+  (saudável de 0,4 a 0,49; aumentada de 0,5 a 0,59; alta de 0,6 para cima; abaixo de 0,4, sem rótulo); com IMC de 35
+  ou mais, sem faixa e com o médico (NICE 1.9.5). De 0,5 para cima, o aviso fixo indica o médico, sem urgência.
+- **A gordura estimada:** a Marinha na forma do DoD (homens: abdômen e pescoço; mulheres: cintura, quadril e pescoço;
+  "prefiro não dizer": a média das duas, com as quatro medidas), o número inteiro com ±4 pontos, sempre "Estimativa".
+  Sem as medidas, não estima. As medidas que faltam se registram em Medidas do corpo (E6, a parte seguinte).
+- **Com o alerta de transtorno alimentar:** a cintura pela altura e a gordura estimada ficam fechadas (os dois
+  protocolos). O peso continua (Q-290).
+- **O "Por que este número":** os dados da tendência e da cintura pela altura vêm no próprio `/evolucao/peso`; as duas
+  telas de PQ ficam em `app/evolucao/`, sem mexer no workflow 34 nem na `toada.por_que`.
+- **A tela E nesta parte:** o peso pela tendência e o atalho de Medidas; o resumo da semana, a constância, a força, a
+  corrida, os marcos, os exames e os testes entram com as partes seguintes da entrega 4, cada uma com a sua chave na
+  `toada.evolucao`.
+
 ## DEC-207 — O "Trocar e-mail" do responsável pelo padrão de mercado (a confirmar pelo Jean)
 
 09/12/2026. Saiu no PR das respostas do Jean de 09/12 (a segunda rodada), no `toada-sistema`. Responde a Q-272.

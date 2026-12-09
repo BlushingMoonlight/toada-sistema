@@ -194,9 +194,9 @@ Nome `NN - Área - Nome`, arquivo com o mesmo nome (ver o `CLAUDE.md`).
 | 50 | `50 - Avisos - Agenda` | A cada 15 minutos | Vê quem tem gatilho agora ([ia.md](ia.md), seção 3), respeita limites e silêncio (21h às 8h até os horários serem confirmados, DEC-062), gera o texto com os trechos do 24 e manda para o 51 |
 | 51 | `51 - Avisos - Enviar` | Chamado | Manda pelo canal da pessoa (Web Push ou e-mail) e grava o `aviso_enviado`. Web Push exige assinar com chaves VAPID e cifrar o conteúdo; a RXSync já faz isso no n8n (`central_push`, `painel_push` e `scripts/vapid_teste.mjs` no `rxsync-sistema`) |
 | 52 | `52 - Avisos - Inscrição` | Webhook | Grava ou apaga a inscrição de Web Push do aparelho |
-| 60 | `60 - Evolução - Peso` | Webhook | Grava pesagens e a cintura; recalcula a tendência, a cintura pela altura e a gordura estimada (as outras medidas ficam no 64) |
+| 60 | `60 - Evolução - Peso` | Webhook | Grava pesagens e a cintura; recalcula a tendência, a cintura pela altura e a gordura estimada (as outras medidas ficam no 64). Saiu na entrega 4 (`sql/061`, `POST /peso`, DEC-270) |
 | 61 | `61 - Evolução - Semana` | Domingo à tarde | Ajuste da semana ([motor.md](motor.md), seção 7): gasto real, aderência, resumo e propostas. **Muda:** os dias incompletos ficam fora do gasto real (DEC-062); calcula a energia disponível e chama o 21 (DEC-055) |
-| 62 | `62 - Evolução - Dados` | Webhook | Devolve os números da seção Evolução |
+| 62 | `62 - Evolução - Dados` | Webhook | Devolve os números da seção Evolução. Saiu na entrega 4: `POST /evolucao` (E) e `POST /evolucao/peso` (E2) (`sql/061`, DEC-270); as outras partes da entrega acrescentam as suas chaves |
 | 63 | `63 - Evolução - Clima` | Todo dia, de manhã | Busca o clima das cidades das pessoas |
 | 64 | `64 - Evolução - Medidas` | Webhook | Grava as medidas do corpo e os testes (`teste_fisico`); lê a foto do relatório de bioimpedância pela IA, devolve os números para a pessoa conferir, grava o confirmado e apaga a foto; de 14 a 17, só a altura e o IMC por idade interno (DEC-063, DEC-066) |
 | 65 | `65 - Evolução - Exames` | Webhook | Lê o laudo (do PDF, o texto sem IA de visão, e só as linhas de resultado vão à IA; da foto, só a tabela), devolve para a pessoa conferir, grava o confirmado, apaga o arquivo e chama o 21 para os valores críticos; de 14 a 17, só o responsável envia (DEC-065) |
@@ -264,7 +264,7 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
 | `POST /polar` | 45 | Webhook da Polar (não é chamado pelo app) |
 | ~~`POST /zepp`~~ | ~~46~~ | Saiu com a Zepp (DEC-203) |
 | `GET /treino/analise/:id`, `POST /treino/mesmo` | 48, 47 | A análise da sessão (T11) e a resposta a "É o mesmo?" |
-| `POST /peso`, `GET /evolucao` | 60, 62 | Evolução |
+| `POST /peso`, `POST /evolucao`, `POST /evolucao/peso` | 60, 62 | Evolução (E e E2, DEC-270) |
 | `POST /medidas`, `POST /medidas/bioimpedancia`, `POST /medidas/bioimpedancia/confirmar`, `POST /teste` | 64 | Medidas do corpo (E6, E6a) e testes (E9) |
 | `POST /exame`, `POST /exame/confirmar`, `GET /exames` | 65 | Exames (E7, E7a, E7b); o responsável usa os mesmos, de 14 a 17 |
 | `GET /retorno-mes`, `GET /relatorio-profissional` | 66 | Retorno do mês (E8); "Aplicar" vai pelo `POST /proposta` |

@@ -127,15 +127,15 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 
 | # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 8.01 | Peso pela tendência | O peso do dia em segundo plano | E, E2; workflow 60 | E, E2 | pessoa, adolescente | 4 | desenhado na Fase 2 | DEC-027 |
-| 8.02 | Cintura e gordura estimada | A cintura no ponto médio entre a última costela e o topo do osso do quadril; gordura pela fórmula da Marinha, nunca por foto; as outras medidas foram para E6 (16.01) | E2; workflow 60 | E2 | pessoa | 4 | desenhado na Fase 2 | DEC-029, DEC-066 |
+| 8.01 | Peso pela tendência | O peso do dia em segundo plano | E, E2; workflow 60 | E, E2 | pessoa, adolescente | 4 | desenhado na Fase 2; o servidor (`sql/061`, workflows 60 e 62) e as telas E e E2 saíram (DEC-270) | DEC-027, DEC-270 |
+| 8.02 | Cintura e gordura estimada | A cintura no ponto médio entre a última costela e o topo do osso do quadril; gordura pela fórmula da Marinha, nunca por foto; as outras medidas foram para E6 (16.01) | E2; workflow 60 | E2 | pessoa | 4 | desenhado na Fase 2; a gordura estimada pela Marinha saiu em E2 (`sql/061`, DEC-270) | DEC-029, DEC-066, DEC-270 |
 | 8.03 | Constância semanal | Dias com treino na semana e no mês, sem contar dias seguidos | E | E | pessoa, adolescente | 4 | desenhado na Fase 2 | DEC-027 |
 | 8.04 | Força, corrida e bike | Recordes, cargas, volume por semana; o maior treino dos últimos 30 dias | E3, E4 | E3, E4 | pessoa, adolescente | 4 | desenhado na Fase 2 | DEC-063 |
 | 8.05 | Resumo da semana | Domingo às 19h: o que andou, o que travou, o que muda | E, E5; workflow 61 | E, E5 | pessoa, adolescente | 4 | desenhado na Fase 2 | DEC-028 |
 | 8.06 | Ajuste da semana | Gasto real pelo peso depois de 3 semanas, até 150 kcal por semana, sem os dias incompletos; vira proposta | motor.md, peça 7; workflow 61 | E (a proposta) | rotina | 4 | desenhado na Fase 2 | DEC-029, DEC-062 |
 | 8.07 | Ciclo menstrual | Opcional, para todas; explica disposição e o sobe e desce do peso; de 14 a 17, nunca ligado a meta | V6, H | V6, H | pessoa, adolescente | 4 | desenhado na Fase 2 | DEC-021 |
 | 8.08 | Cintura no ponto médio | A cintura é medida desde o começo no ponto da faixa do NICE; o umbigo vira `abdomen`; quem mediu no umbigo começa uma série nova | V2, E2 | V2, E2 | pessoa | 1 | desenhado na Fase 2; a cintura no servidor saiu no PR 17b (`sql/022`, workflow 11, DEC-175), a tela no PR 18 | DEC-066, DEC-175 |
-| 8.09 | Cintura pela altura | A cintura dividida pela altura, com a faixa e o aviso | E2, PQ; workflow 60 | E2, PQ | pessoa | 4 | desenhado na Fase 2 | DEC-063 |
+| 8.09 | Cintura pela altura | A cintura dividida pela altura, com a faixa e o aviso | E2, PQ; workflow 60 | E2, PQ | pessoa | 4 | desenhado na Fase 2; saiu em E2 e no PQ (`sql/061`, DEC-270) | DEC-063, DEC-270 |
 | 8.10 | Carga da semana | A carga de cada sessão (esforço × minutos) de todas as modalidades, somada na semana e comparada com as 4 semanas anteriores | E4; workflow 44 | E4 | pessoa, adolescente | 4 | desenhado na Fase 2 | DEC-063 |
 | 8.11 | Retorno do mês | O começo e o fim do mês (medidas, força, corrida, constância), o que foi difícil e o que muda, com "Aplicar" a proposta do mês | E8; workflow 66 | E8 | pessoa, adolescente | 4 | desenhado na Fase 2 | DEC-063 |
 | 8.12 | Relatório para o profissional | A pessoa escolhe o que entra e baixa, para levar ao nutricionista, ao médico ou ao profissional de educação física | E8; workflow 66 | E8 | pessoa | 4 | desenhado na Fase 2 | DEC-063 |

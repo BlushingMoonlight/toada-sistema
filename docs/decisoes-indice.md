@@ -1,9 +1,10 @@
 # Índice das decisões que valem
 
-Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 186
+Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 187
 decisões valem; 21 substituídas por inteiro ficam de fora. Para ler uma, busque `## DEC-NNN` no decisoes.md e leia só
 o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 
+- **DEC-270** O peso pela tendência, a cintura pela altura e a gordura estimada: o servidor (workflows 60 e 62) e as telas E e E2
 - **DEC-207** O "Trocar e-mail" do responsável pelo padrão de mercado (a confirmar pelo Jean)
 - **DEC-206** O responsável de 14 a 17 vê os exames
 - **DEC-205** O site do Toada continua indexado
