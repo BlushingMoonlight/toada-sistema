@@ -4,6 +4,25 @@ O registro de cada rodada de `testes/jornadas/jornadas.mjs` (DEC-310) contra a p
 mais antiga, até a entrega de sexta, 11/12/2026. O que quebrou fica com a sessão que conserta (A base, B musculação,
 C corrida, D evolução, E site, F Polar). O roteiro do Jean é o [roteiro-sexta.md](roteiro-sexta.md).
 
+## 09/12/2026, 20h · Chromium, 390 e 820 px · os PRs abertos no `toada`, antes do Merge
+
+Cada PR numa cópia local do branch dele, com o servidor simulado.
+
+| PR | Sessão | O que entra | Resultado |
+| --- | --- | --- | --- |
+| toada#65 | D | E e E2 (peso, cintura) | passou (39 telas) |
+| toada#73 | D | E6 (Medidas do corpo) | passou (40 telas) |
+| toada#72 | B | O treino (T, T2, T3, T4, T7, T8, T9) | passou; uma nota abaixo |
+| toada#75 | B | O ciclo e o teste de campo | passou; a mesma nota do #72 |
+| toada#66 | C | T5 e T6 | passou (36 telas; T5 e T6 não estão a um nível de uma seção na barra) |
+| toada#70 | C | O clima em T5, o passo da cidade, a Política v6 | passou (36 telas) |
+| toada#74 | F | A Polar (V9, V9a, V9b) | passou (37 telas) |
+| toada#71 | A | A Política v6 | passou (36 telas) |
+
+**A nota da B (não bloqueia):** em `app/treino/hoje.html`, o título vem de `dados.titulo` (`treino.js`, `mostrarT2`).
+Quando o servidor não manda o título, a tela fica sem título, e a aba mostra "undefined · Treino · Toada". Com o
+servidor de verdade, o título vem; a sugestão é manter "Treino de hoje" quando faltar.
+
 ## 09/12/2026, 19h20 · WebKit na Action, 390 e 820 px · a main do `toada`
 
 **A primeira rodada no WebKit achou uma brecha no próprio teste, e não no app:** a chamada do "Mandar código" passava
