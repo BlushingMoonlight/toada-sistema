@@ -275,15 +275,16 @@ profissional (20/11/2026):
 - **Hoje:** sem calorias; proteína, refeições feitas e água (DEC-063).
 - **Corrida:** o longão sobe no máximo 5% por vez (DEC-059); sem teste de campo (DEC-060).
 - **Comida:** os nutrientes da semana (C10) só por grupos, sem número; o sal, só pela lupa explicada (DEC-064). A mãe
-  não vê os grupos, salvo se o Lucas quiser.
+  não vê os grupos (DEC-200).
 - **Medidas (E6):** só a altura, a cada 3 meses. O IMC por idade é calculado só para segurança e nunca aparece; abaixo
   de −2 desvios, a Dani pausa e indica o pediatra (DEC-066).
-- **Testes (E9):** não aparecem. **Retorno do mês (E8):** igual, sem peso nem corpo; no "Levar ao profissional", ele
-  escolhe o que vai, e a mãe não vê sem ele querer.
+- **Testes (E9):** não aparecem. **Retorno do mês (E8):** igual, sem peso nem corpo; no "Levar ao profissional", o
+  adolescente escolhe; o responsável não vê, e o que o adolescente baixa é dele (DEC-200).
 - **Exames (entrega 4):** o Lucas não envia. Só a mãe, pela Área do responsável › Exames do adolescente (R7): 2 toques
   até a tela e o mesmo passo de conferir de E7a; sem hormônios. Depois, o Lucas vê o exame em Evolução › Exames (E7, 2
   toques), com os mesmos textos fixos dos adultos e a indicação ao pediatra ou hebiatra, sem sugestão de comida
-  (DEC-069). Valor crítico: a mensagem fixa, para ele e para a mãe (DEC-065, DEC-069).
+  (DEC-069). Valor crítico: a mensagem fixa, para ele e para a mãe (DEC-065, DEC-069). O que a mãe vê em R7 espera a
+  Q-271 (DEC-200).
 - **Suplementos:** se ele perguntar de creatina ou whey, a resposta fixa indica pediatra ou nutricionista, sem dose,
   mesmo com o Modo profissional ligado (DEC-056, DEC-051).
 
@@ -295,8 +296,8 @@ profissional (20/11/2026):
   [cenarios.md](cenarios.md), segue a mesma regra): a IA explica, sem números, que nessa idade o Toada não faz meta de perda de peso, e
   propõe outro foco (força, corrida, comer bem). Se aparecerem sinais de transtorno alimentar, vale a seção 7 de
   [ia.md](ia.md).
-- **A data digitada parece falsa** (por exemplo, um adulto que se comporta como alguém mais novo): o procedimento da
-  aferição de idade (Q-064).
+- **A data digitada parece falsa** (por exemplo, um adulto que se comporta como alguém mais novo): vale a data
+  digitada, sem outra conferência de idade (DEC-202).
 - **O Lucas faz 18 anos:** o app avisa os dois, o vínculo termina e ele pode rever os objetivos.
 
 ## 11. Pedir para entrar pelo site
@@ -521,7 +522,8 @@ do aviso (1).
 - **Mês sem medidas:** o retorno mostra o que há (força, corrida, constância) e não cobra as que faltam.
 - **Sem proposta no mês:** a ação principal passa a ser "Baixar para o profissional".
 - **O relatório tem dado sensível:** só vai o que ela escolheu, e nada sai do Toada sem o "Baixar" dela.
-- **De 14 a 17:** sem peso nem corpo; o adolescente escolhe o que vai, e o responsável não vê sem ele querer.
+- **De 14 a 17:** sem peso nem corpo; o adolescente escolhe; o responsável não vê, e o que o adolescente baixa é dele
+  (DEC-200).
 
 ## 20. O Modo profissional ligado
 

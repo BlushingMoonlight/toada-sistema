@@ -184,7 +184,7 @@ O título é o que aparece no topo da tela. O **botão principal** é o único `
 | V10 Privacidade e dados | Privacidade e dados | "Baixar meus dados" | "Retirar" em cada permissão (a tela: "Retirar a permissão"); a de saúde retirada, "Dar de novo" (a tela: "Dar a permissão"); no fim e separado: "Excluir conta" |
 | V11 Excluir conta | Excluir conta | "Excluir conta e dados" | "Escreva EXCLUIR para confirmar" |
 | V11a Desfazer a exclusão | Desfazer a exclusão | "Desfazer a exclusão"; feito ou vencido, "Entrar" | "A conta voltou" |
-| V12 Responsável | Responsável | "Reenviar convite" (enquanto não confirmado) | "Trocar e-mail", "Mostrar ao responsável"; confirmado, "O que o responsável ajustou": "Conversa com a Dani" ("Ligada" ou "Desligada pelo responsável"), "Avisos" ("Até 1 aviso por dia" ou "Nenhum aviso"), "Tempo de uso por dia" ("Limite combinado: 1 h 30 min · hoje, 40 min" ou "Sem limite · hoje, 40 min") (DEC-144) |
+| V12 Responsável | Responsável | "Reenviar convite" (enquanto não confirmado) | "Trocar e-mail" (espera a Q-272); o "Mostrar ao responsável" saiu (DEC-200); confirmado, "O que o responsável ajustou": "Conversa com a Dani" ("Ligada" ou "Desligada pelo responsável"), "Avisos" ("Até 1 aviso por dia" ou "Nenhum aviso"), "Tempo de uso por dia" ("Limite combinado: 1 h 30 min · hoje, 40 min" ou "Sem limite · hoje, 40 min") (DEC-144) |
 | V13 Assinatura | Assinatura | "Assinar" ou "Trocar de plano" | "Trocar a forma de pagamento", "Pagamentos"; no fim e separado: "Cancelar assinatura". De 14 a 17: "Avisar o responsável" |
 | Escolher o plano e a forma (V13 e R6) | "Escolha o plano", "Como pagar" | "Continuar", visível e desligado até escolher (escolher já avança) | — |
 | V14 Aparência | Aparência | (salva ao escolher) | "Como o aparelho", "Claro", "Escuro" |
@@ -554,8 +554,8 @@ responsável em", de 14 a 17). A tela "Retirar a permissão" diz o que deixa de 
 
 > **RASCUNHO PARA O JEAN REVISAR.** Nenhum texto desta seção está pronto. Eles são **fixos**: escritos e revisados por
 > gente, guardados no sistema e publicados pela área do administrador ("Textos fixos", nível 3), nunca gerados pela IA
-> (DEC-011). A revisão é a tarefa jurídica Q-016 (DEC-036). Até lá, as telas da etapa 4 usam estes rascunhos, marcados
-> como rascunho.
+> (DEC-011). Quem revisa é o Jean, antes do PR 20, e o advogado confere na revisão geral (Q-006; DEC-201). Até lá, as
+> telas e o workflow 21 usam estes rascunhos, marcados como rascunho.
 
 Regras de todas: frases curtas; o mais importante primeiro; o número do serviço escrito por extenso e tocável
 (`tel:192`); sem culpa e sem alarme; sem números de comida ou peso; um botão principal que é a ação mais segura.
@@ -564,7 +564,7 @@ antes de tudo.
 
 ### 7.1 Dor no peito, falta de ar, desmaio, palpitação (no treino ou depois) — aprovada (DEC-071)
 
-- **Estado:** **aprovada pelo Jean** (DEC-071). Não é mais rascunho; as outras mensagens da seção seguem na Q-016.
+- **Estado:** **aprovada pelo Jean** (DEC-071). Não é mais rascunho; as outras mensagens da seção seguem em rascunho até a revisão do Jean (DEC-201).
 - **Título:** Pare o treino agora
 - **Texto:** "Pare o treino e sente-se. Se tiver dor ou aperto no peito, falta de ar forte ou se desmaiou, ligue agora para o SAMU, 192. Se for só o coração acelerado e passar em poucos minutos, não treine mais hoje."
 - **Botões:** "Ligar para o 192" (principal) · "Já passou"
@@ -685,5 +685,5 @@ física."
 ## Questões abertas para o Jean
 
 1. ~~Q-080 Emoji~~ → sem emoji, nunca (DEC-050).
-2. **Revisar as mensagens de segurança (seção 7).** É a tarefa jurídica Q-016: quem escreve e revisa. Os rascunhos
-   estão prontos para essa revisão.
+2. ~~Quem revisa as mensagens de segurança (seção 7)~~ → o Jean revisa as mensagens fixas e a lista de palavras de
+   risco antes do PR 20, e o advogado confere na Q-006 (DEC-201). Os rascunhos estão prontos para essa revisão.

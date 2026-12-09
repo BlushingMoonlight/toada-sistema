@@ -23,7 +23,7 @@ a foto do prato, a leitura de exames e de bioimpedância e o ajuste da primeira 
 funciona. Os modelos estão na DEC-186 (o Sonnet 5.5 na conversa, nas propostas e na foto; o Haiku 5.5 no que é
 simples). No grupo convidado, os tetos de cada pessoa por dia só protegem de um laço ou de um uso indevido: 200
 mensagens à Dani (DEC-188; no teto, a conversa diz que ela volta amanhã, DEC-192) e 50 fotos, o mesmo das refeições
-(DEC-190). O número de cada um espera o Jean (Q-261, Q-269), e a DEC-170 vale para o resto. A foto da refeição (o 31, DEC-190) não é conversa: o Claude
+(DEC-190). O Jean confirmou os dois números (DEC-198), e a DEC-170 vale para o resto. A foto da refeição (o 31, DEC-190) não é conversa: o Claude
 devolve só a lista dos alimentos da TACO e as porções, o banco confere e calcula, e nada do que ele escreve chega à
 pessoa como texto.
 
@@ -37,7 +37,7 @@ pessoa tem sinal de risco (a `toada.conferir_seguranca`), vai o texto fixo de se
 curto de que a Dani não pode ajudar com isso ali (DEC-187, publicado com a aprovação do Jean, DEC-194, em [voz.md](../design/voz.md)). A recusa é
 contada como evento, sem o texto; não vai ao 01 como falha e não mostra "a Dani volta logo".
 
-**De 14 a 17, a Dani espera a segurança infantil da Anthropic (DEC-186, Q-250).** A regra de menores da Anthropic pede
+**De 14 a 17, a Dani espera a segurança infantil da Anthropic (DEC-186, DEC-198).** A regra de menores da Anthropic pede
 o system prompt de segurança infantil dela nas instruções. Até ele entrar, a Dani fica fechada de 14 a 17, mesmo com
 as duas autorizações: a `toada.pode_ir_a_ia` devolve o motivo `aguardando_seguranca_infantil` enquanto a chave
 `ia_14_a_17` (`sql/030`) estiver desligada, e ela só liga por um SQL novo, no PR que puser esse system prompt nas
@@ -263,7 +263,7 @@ fica mais duro do que o parceiro sem a pessoa pedir.
 - A conversa antiga vira resumo: entram as últimas 12 mensagens, e as mais antigas, num resumo curto, refeito a cada 6
   mensagens que saem da janela (seção 1, DEC-178); o detalhe não fica no contexto para sempre.
 - A conversa (as mensagens e o resumo) fica até a exclusão da conta, vai em "Baixar meus dados" e sai com "Apagar
-  tudo" (DEC-187, J11). A `memoria` ainda não existe no servidor: entra com a tela O que a Dani sabe (Q-252); até lá, a
+  tudo" (DEC-187, J11). A `memoria` ainda não existe no servidor: entra com a tela O que a Dani sabe, num PR próprio depois da calibração (DEC-198); até lá, a
   Dani lembra só pela janela e pelo resumo, que nunca guarda fato de saúde (DEC-188).
 
 ## 6. O que ela nunca faz
@@ -543,25 +543,7 @@ dado a outro e diz a confiança. A confiança diz o quanto **a associação** co
 
 ## Questões abertas para o Jean
 
-Em aberto (do PR 19a, DEC-180; também em [questoes-abertas.md](../questoes-abertas.md)):
-
-- **Q-224** Até a Q-016 fechar, o workflow 21 usa os rascunhos dos textos fixos e das palavras de risco, com
-  `rascunho: true` na resposta; o PR 20 segue travado pela Q-016. Falsos positivos que ficam, para a revisão: "quero
-  me matar de treinar", "fiz jejum longo de 16h" e "não tenho dor no peito"; e "dor joelho" e "o joelho está doendo" não acendem, e a região
-  da 7.3 sai do texto inteiro. **Sugestão:** sim.
-- **Q-225** O aviso ao responsável de 14 a 17 (a 9.6 e a 9.8) ainda não sai. **Sugestão:** e-mail fixo pelo Resend,
-  sem conteúdo, no padrão do `sql/018`, ligado à Q-065.
-
-Em aberto (do PR 19b, DEC-188):
-
-- **Q-252** A `memoria` não entrou; a Dani lembra pela janela e pelo resumo. **Sugestão:** entra com V7, num PR
-  próprio, depois da calibração.
-- **Q-254** Retirar a saúde fecha a Dani, mas a conversa fica até "Apagar tudo" ou a exclusão. **Sugestão:** manter e
-  dizer isso na tela de retirar.
-- **Q-256** O pedido recusado pela API por erro do Toada (o 400) vai ao administrador como falha, e a pessoa lê "não
-  consegui". **Sugestão:** manter.
-
-Respondidas (a última, a Q-223, como o alerta de segurança sai, virou a DEC-176):
+Nenhuma em aberto. Respondidas (as últimas, as do PR 19a e do PR 19b, viraram as DEC-198 e DEC-201, em 09/12/2026):
 
 1. ~~Nome~~ → Dani (DEC-041), no feminino (DEC-042); a pessoa não troca o nome (DEC-043).
 2. ~~Profissionais~~ → sim, sem o desenho depender deles (DEC-011).
@@ -569,17 +551,26 @@ Respondidas (a última, a Q-223, como o alerta de segurança sai, virou a DEC-17
 4. ~~Bom dia~~ → desligado por padrão (DEC-028).
 5. ~~Registrar o que a pessoa conta~~ → registra, com "Desfazer" (DEC-028).
 6. ~~Tom~~ → parceiro, ajustável, e a IA se adapta com o tempo, sem forçar (DEC-020).
-7. ~~Quem revisa as mensagens de segurança~~ → tarefa do advogado (Q-016, DEC-031); a versão nova é publicada pela área
-   do administrador ([administrador.md](administrador.md)).
+7. ~~Quem revisa as mensagens de segurança~~ → o Jean revisa as mensagens fixas e a lista de palavras de risco (a
+   seção 7 do [voz.md](../design/voz.md)) antes do PR 20, e o advogado confere na revisão geral (DEC-201); a versão
+   nova é publicada pela área do administrador ([administrador.md](administrador.md)).
 8. ~~De onde vem o que a Dani explica~~ → dos protocolos aprovados, com citação, sem sair deles (DEC-053).
 9. ~~Modo profissional~~ → chave geral, só o Jean liga; cada item só com protocolo aprovado (DEC-052).
 10. ~~Suplementos~~ → evidência sim; dose só no Modo profissional; de 14 a 17, resposta fixa (DEC-056).
 11. ~~Exames~~ → só textos fixos por marcador fora do Modo profissional; crítico leva ao médico na hora (DEC-065).
 12. ~~Dados do relógio~~ → entra tudo; a Dani associa e explica, nunca diagnostica; padrões de risco por regra fixa
     com mensagem fixa (DEC-082).
-13. **Q-249** A regra de menores da Anthropic e a transferência aos Estados Unidos (DEC-186). **Sugestão:** a leitura
-    vale com as salvaguardas que o Toada já tem (a Dani diz que é uma IA, as duas autorizações e as travas de 14 a
-    17); tarefa jurídica do Jean, antes do PR 20.
-14. **Q-250** O system prompt de segurança infantil da Anthropic. **Sugestão:** o Jean confere no artigo da Anthropic
-    onde ele está (ou pede pelo suporte), e ele entra na parte 1 das instruções de 14 a 17. Até lá, a chave
-    `ia_14_a_17` fica desligada e a Dani fechada nessa faixa; o SQL que liga a chave vai no mesmo PR do system prompt.
+13. ~~A regra de menores da Anthropic e a transferência aos Estados Unidos~~ → a leitura vale com as salvaguardas que
+    o Toada já tem (a Dani diz que é uma IA, as duas autorizações e as travas de 14 a 17) (DEC-198).
+14. ~~O system prompt de segurança infantil da Anthropic~~ → o Jean confere no artigo da Anthropic onde ele está (ou
+    pede pelo suporte), e ele entra na parte 1 das instruções de 14 a 17. Até lá, a chave `ia_14_a_17` fica desligada
+    e a Dani fechada nessa faixa; o SQL que liga a chave vai no mesmo PR do system prompt (DEC-198).
+15. ~~Até a revisão, os rascunhos no workflow 21~~ → sim, com `rascunho: true`; os falsos positivos "quero me matar de
+    treinar", "fiz jejum longo de 16h" e "não tenho dor no peito" ficam, por serem mais seguros, e "dor joelho" e "o
+    joelho está doendo" não acendem (DEC-198).
+16. ~~O aviso ao responsável de 14 a 17 (a 9.6 e a 9.8)~~ → um e-mail fixo pelo Resend, sem conteúdo de saúde, no
+    padrão do `sql/018` (DEC-198, DEC-200).
+17. ~~A memória, a conversa ao retirar a saúde e o erro 400~~ → a `memoria` entra com V7, num PR próprio, depois da
+    calibração; retirar a saúde fecha a Dani e a conversa fica até a pessoa apagar, como a tela de retirar diz; o 400
+    vai ao administrador como falha, e a pessoa lê "não consegui" (DEC-198).
+18. ~~O teto de 200 mensagens e de 50 fotos por dia~~ → ficam; o número muda por SQL se o custo real pedir (DEC-198).

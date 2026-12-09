@@ -589,7 +589,7 @@ Respondidas:
 2. ~~Fator da rotina~~ → 1,2 a 1,4, corrigido pelo ajuste da semana (DEC-029).
 3. ~~Gasto real~~ → depois de 3 semanas, no máximo 150 kcal por semana (DEC-029).
 4. ~~Calorias da foto~~ → a IA só reconhece; a base calcula (DEC-029).
-5. ~~Lista de palavras de risco~~ → quem revisa é tarefa do advogado (Q-016, DEC-031); publicada pela área do
+5. ~~Lista de palavras de risco~~ → o Jean revisa, e o advogado confere na revisão geral (DEC-201); publicada pela área do
    administrador ([administrador.md](administrador.md)).
 6. ~~Segunda rodada~~ → sim, como tarefa (Q-032, DEC-031).
 7. ~~Adolescentes~~ → sem sal (DEC-029); a proteína e o NASEM 2023 entram na segunda rodada (DEC-031).
@@ -605,8 +605,7 @@ Em aberto:
 14. ~~Q-160 Teto de suplemento de 14 a 17~~ → zinco 34 mg (DEC-068).
 15. ~~Q-161 Bioimpedância e dobras no gasto em repouso~~ → não ligam a Katch-McArdle (DEC-068).
 
-Em aberto, da comida (DEC-182; também em [questoes-abertas.md](../questoes-abertas.md)):
+Da comida (DEC-182):
 
-- **Q-233 O piso da gordura.** A gordura de C8 é 25% das calorias, nunca abaixo de 0,5 g/kg; o 0,5 g/kg é opinião
-  sem fonte confirmada (`necessidades.md`, seção 6). O carboidrato é o resto. **Sugestão:** manter o piso, que só
-  aumenta a gordura, e o CRN confirmar ou trocar na revisão dos protocolos.
+16. ~~O piso da gordura~~ → a gordura de C8 é 25% das calorias, nunca abaixo de 0,5 g/kg; o piso fica, porque só
+    aumenta a gordura, e o CRN confirma ou troca na revisão dos protocolos (DEC-198).

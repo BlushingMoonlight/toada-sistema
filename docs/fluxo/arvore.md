@@ -219,7 +219,9 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 - **Vai para:** C3 (foto), C4 (código), lista de busca (dentro de C2), Comida (repetir salva direto, com "Desfazer").
 - **Antes da primeira foto:** o consentimento das fotos à IA, na própria C2: o texto de quem recebe (a Anthropic, fora
   do Brasil) e de que a foto é apagada, "Autorizo e tirar a foto" (o mesmo toque autoriza e abre a câmera) e "Agora
-  não" ([entrada.md](entrada.md), DEC-190). De 14 a 17, a foto também espera a autorização do responsável (R3).
+  não" ([entrada.md](entrada.md), DEC-190). De 14 a 17, a foto também espera a autorização do responsável (R3); sem
+  ela, C2 abre na busca com a linha "As fotos esperam a autorização do responsável." (no PR das telas do responsável,
+  DEC-198).
 - **No app:** a foto saiu no PR da foto (DEC-190, o workflow 31). O navegador só abre a câmera com um toque, por isso
   C2 abre com "Tirar foto" como ação principal e a busca na mesma tela; enquanto o 31 está desligado (a credencial e o
   ensaio das 50 fotos), C2 abre na busca, como antes (DEC-182). Lendo a foto: "Olhando a foto…". "Não é comida",
@@ -237,7 +239,7 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 - **Dados:** foto → IA de visão → base de alimentos (ver [motor.md](motor.md)).
 - **No app:** a C3 da foto saiu com o 31 (DEC-190): os itens que a base conferiu, a confiança "baixa (pela foto)", a
   faixa de 40% ao tocar no total e o aviso do que não foi reconhecido ("acrescente pelo 'Acrescentar item'"). De 14 a
-  17, sem calorias. A pergunta do óleo ainda não entrou (Q-263).
+  17, sem calorias. A pergunta do óleo entra depois do ensaio das 50 fotos, com um campo novo na resposta (DEC-198).
 - **Vai para:** Comida, ou de volta ao Início se veio de lá.
 
 #### Produto do código (C4) — 3 toques do Início (4 se mudar a porção)
@@ -248,7 +250,7 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
   rótulo). Se o código não for encontrado: tirar foto da tabela nutricional (a IA lê) ou buscar pelo nome.
 - **Dados:** Open Food Facts e a base própria (ver [tecnico.md](../pesquisa/tecnico.md)).
 - **No app:** saiu no PR 21b (DEC-184), com o workflow 32. Até o workflow 31, o código não encontrado leva a "Buscar pelo
-  nome" e a "Ler outro código"; a foto da tabela fica para depois do 31 (Q-262). O crédito do Open Food Facts (ODbL) fica na tela.
+  nome" e a "Ler outro código"; a foto da tabela entra num PR próprio, depois do ensaio das 50 fotos (DEC-198). O crédito do Open Food Facts (ODbL) fica na tela.
 
 #### Refeição (C6) — 2 toques
 
@@ -320,10 +322,10 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 - **Dados:** `grupos_semana` (workflow 36), `resultado_exame`, `escolhas_alimentares`, `gestacao`.
 - **No Modo profissional:** os miligramas com a faixa de erro e "base completa" ou "base incompleta" por nutriente
   (`nutrientes_semana`).
-- **De 14 a 17:** só os grupos, sem número; o responsável não vê, salvo se o adolescente quiser (DEC-064).
+- **De 14 a 17:** só os grupos, sem número; o responsável não vê (DEC-064, DEC-200).
 - **Entrega:** 1 (grupos); Modo profissional, 4.
 - **No app:** saiu com o workflow 36 (DEC-185): os grupos e o sal da semana, com a explicação na própria linha até o
-  PQ dos grupos (Q-247); o lado a lado com o exame e os miligramas ficam com a entrega 4.
+  PQ dos grupos, que abre quando `grupos-semana.md` for aprovado (DEC-198); o lado a lado com o exame e os miligramas ficam com a entrega 4.
 
 ### Treino (T) — 1 toque
 
@@ -564,8 +566,8 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 - **Dados:** `retorno_mes` (workflow 66), `resumo_semana`, `marcos`, `peso_tendencia`, `recordes`, `constancia`,
   `teste_fisico`, `relatorio_profissional`.
 - **Vai para:** conversa (falar da proposta), E6, E9.
-- **De 14 a 17:** igual, sem peso nem corpo; no "Levar ao profissional", o adolescente escolhe, e o responsável não
-  vê sem ele querer.
+- **De 14 a 17:** igual, sem peso nem corpo; no "Levar ao profissional", o adolescente escolhe; o responsável
+  não vê, e o que o adolescente baixa é dele (DEC-200).
 - **Entrega:** 4.
 
 #### Testes (E9) — 2 toques, só 18 ou mais (DEC-063)
@@ -596,7 +598,7 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 | Comida (V4) | "Salvar" | `restricoes`, `escolhas_alimentares`, `nao_gosta`, `recipiente_padrao` (os `suplementos` passam para V6, DEC-056) | 2 |
 | Treino (V5) | "Salvar" | `local_treino`, `equipamentos`, `dias_treino`, `dias_horarios_treino` (inferidos e confirmados, DEC-062), `tempo_por_treino`, `experiencia` **por modalidade** e o `maior_treino_recente` de corrida e bike (DEC-061) | 2 |
 | Saúde e segurança (V6) | "Salvar" | `triagem_seguranca`, `gestacao`, `condicoes_saude`, `medicamentos_relevantes`, `lesoes_dores`, `historico_ta` (DEC-061), `historico_peso` (opcional, 18 ou mais, DEC-062), `suplementos` com a dose que a pessoa usa (para o teto, DEC-056), e o estado do `alerta_seguranca` (com "Já fui atendido" em cada alerta que vale, menos o de IMC por idade, que nunca aparece ao adolescente; DEC-175). Até a correção da saúde ganhar tela, a ação principal é "Registrar lesão ou dor" e o resto fica para leitura (DEC-177) | 2 |
-| O que a Dani sabe (V7) | "Apagar" (em cada item) | a `memoria`, item por item, com a data; apagar um item ou tudo | 2 |
+| O que a Dani sabe (V7) | "Apagar" (em cada item) | a `memoria`, item por item, com a data; apagar um item ou tudo; no fim e separado, "Apagar a conversa" (as mensagens, o resumo e as propostas, sem as metas; DEC-198) | 2 |
 | Avisos (V8) | "Salvar" | `canal_aviso`, `limite_avisos`, horários de silêncio (de `horario_dormir` a `horario_acordar`; das 21h às 8h até a pessoa confirmar os horários, DEC-062), quais tipos de aviso receber | 2 |
 | Apps conectados (V9) | "Conectar a Polar" | A Polar, com o estado (conectada, a conexão venceu, desconectada) e a última vez que mandou dados; abrir a conectada vai a V9b (DEC-075, DEC-084). A Zepp saiu (DEC-203): quem usa Amazfit registra à mão | 2 |
 | Conectar um relógio (V9a), tela de passo | "Autorizo e conectar a Polar" | o consentimento (DEC-086): todos os dados que entram, para quê, a fonte e a Anthropic como destino (DEC-186); "Agora não". O botão leva à conta da Polar (fora do Toada: entrar e aceitar) e volta a V9 com "Polar conectada". De 14 a 17, o adolescente conecta sozinho (DEC-083) | 3 (+ os toques no site da Polar) |
@@ -605,7 +607,7 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 | Privacidade e dados (V10) | "Baixar meus dados" | os `consentimentos` (e retirar cada um, inclusive o dos exames e o dos dados de saúde; o de saúde retirado se dá de novo ali mesmo, depois de ler o texto do passo 3, +1 toque, e, de 14 a 17, só se o próprio adolescente retirou, DEC-135, DEC-136; a IA fora do Brasil se dá ou se retira ali, depois de ler o texto do passo 3b, +1 toque, e, de 14 a 17, a do adolescente sozinha não abre a Dani, DEC-167), o que é guardado e onde; no fim e separado, "Excluir conta" | 2 |
 | Excluir conta (V11) | "Excluir conta e dados" | o que será apagado, quando, e o que não dá para desfazer; confirmação escrevendo uma palavra | 3 |
 | Desfazer a exclusão (V11a), tela de passo, fora do app: abre pelo link do e-mail do pedido (DEC-136) | "Desfazer a exclusão" | que a conta volta como estava e que a pessoa entra de novo pelo código no e-mail; feito, "A conta voltou" e "Entrar"; link usado ou vencido, o aviso e "Entrar". Só desfaz com o toque, nunca só por abrir o link. Quem perdeu o e-mail: na entrada, depois do código, a conta sendo excluída mostra "Mandar o e-mail de novo", e o código novo troca o anterior (DEC-141); na exclusão pedida pelo responsável, o e-mail novo vai para ele, que pediu, e o adolescente vê isso (DEC-142) | 1 (do e-mail) |
-| Responsável (V12), só de 14 a 17 | "Reenviar convite" (enquanto não confirmado) | quem é o responsável, o estado do vínculo, o que ele vê e controla (inclusive, na entrega 4, que ele pode enviar exames, R7), e "Compartilhar com o responsável" para o que o adolescente quiser mostrar (a proposta de [dados.md](dados.md), `responsavel`; Q-065) | 2 |
+| Responsável (V12), só de 14 a 17 | "Reenviar convite" (enquanto não confirmado) | quem é o responsável, o estado do vínculo e o que ele vê e controla: vê só o vínculo e os avisos de segurança, nunca a conversa com a Dani, a comida nem o peso (DEC-200); controla as permissões, os avisos e o tempo de uso (R3, R4); e, na entrega 4, pode enviar exames (R7; o que ele vê ali espera a Q-271). "Trocar e-mail" espera a Q-272 | 2 |
 
 ### O que muda de 14 a 17 anos (modo adolescente, DEC-012)
 
@@ -669,10 +671,11 @@ O responsável entra pelo convite (código no e-mail) e vê só o que é dele.
 - **Ação principal:** no primeiro acesso, "Confirmar o vínculo"; depois, abrir o adolescente vinculado.
 - **O que mostra:** o adolescente vinculado (R2), com o estado da conta; as configurações e os consentimentos (R3), que
   ele pode deixar mais restritos; os avisos e o tempo de uso (R4); os exames
-  do adolescente (R7); e, no fim e separado, encerrar o vínculo ou excluir a conta do adolescente (R5). A área é a
+  do adolescente (R7; o que ele vê ali espera a Q-271); e, no fim e separado, encerrar o vínculo ou excluir a conta do adolescente (R5). A área é a
   mesma de 14 a 17 anos (DEC-035).
-- **O que não mostra** (proposta; o alcance é tarefa do advogado, DEC-031): a conversa, os registros de comida e de peso e a memória, a não ser o que o
-  adolescente compartilhar.
+- **O que não mostra** (DEC-200): a conversa com a Dani, os registros de comida e de peso e a memória. O responsável
+  vê só o vínculo (com as configurações e os consentimentos que ele controla) e os avisos de segurança, que chegam a
+  ele por um e-mail fixo, sem conteúdo de saúde (DEC-198). Nada disso se compartilha com ele pelo app.
 - **A confirmação do vínculo (R1)** tem duas autorizações separadas, cada uma com a sua caixa desmarcada: a dos dados
   de saúde, obrigatória para confirmar (DEC-091), e a da IA fora do Brasil (DEC-167, DEC-168), que diz que a Dani é uma
   IA da Anthropic, nos Estados Unidos (DEC-186), e o que vai para lá. Sem a segunda, o vínculo é confirmado e a Dani fica fechada
@@ -762,6 +765,8 @@ O responsável entra pelo convite (código no e-mail) e vê só o que é dele.
   responsável e para o adolescente, sem texto gerado pela IA e sem "você tem"; a indicação é o pediatra ou hebiatra;
   sem hormônios; o exame nunca é ligado a peso ou corpo; sem sugestão de comida ou suplemento por causa do exame. Valor
   crítico: a mesma mensagem fixa e o mesmo alerta, para o adolescente e para o responsável.
+- **O que o responsável vê aqui espera a Q-271** (DEC-200): continuar vendo os textos fixos, ou só enviar, com os
+  textos só para o adolescente e o valor crítico chegando ao responsável como aviso de segurança.
 - **Entrega:** 4.
 
 ## Resumo dos toques (do Início)
@@ -813,40 +818,13 @@ estão aqui, sem redesenhar. A frente profissional (20/11/2026) acrescenta itens
 
 ## Questões abertas para o Jean
 
-Em aberto (do PR 19c, DEC-181; também em [questoes-abertas.md](../questoes-abertas.md)):
+Em aberto (da DEC-200; também em [questoes-abertas.md](../questoes-abertas.md)):
 
-- **Q-226** A mensagem da Dani para hoje (o item 2 do Hoje): gerada pela IA ou um texto fixo? O servidor do Hoje
-  (PR 19c, DEC-181) a deixa vazia. **Sugestão:** a IA uma vez por dia, ao abrir o Hoje, sem a pessoa esperar (o Hoje
-  abre sem ela, e ela chega depois); sem a Dani aberta (`pode_ir_a_ia`), nada.
-- A pergunta do dia, no Hoje, fica com a Q-227 ([entrada.md](entrada.md)).
-
-Em aberto (dos nutrientes da semana, C10, DEC-185; também em [questoes-abertas.md](../questoes-abertas.md)):
-
-- **Q-244** Os textos novos de C10 (a explicação do topo, o "Conta: …", as palavras de 14 a 17, o vazio e o "sem
-  contagens"). **Sugestão:** manter.
-- **Q-245** A "comida de verdade no dia" não entrou: a base não marca in natura nem ultraprocessado. **Sugestão:**
-  marcar pela classificação NOVA, com o CRN.
-- **Q-246** Os produtos lidos pelo código não contam em nenhum grupo. **Sugestão:** marcar pelo nutriente declarado no
-  rótulo, pela regra do CRN.
-- **Q-247** O "Por que este número" de cada grupo ainda não abre. **Sugestão:** abrir quando `grupos-semana.md` for
-  aprovado.
-- **Q-248** Sem contagens só com o alerta de transtorno alimentar aberto; o protocolo também fala em "sinal de controle
-  excessivo", e a triagem com histórico de transtorno alimentar já tira as calorias da tela. **Sugestão:** esconder as
-  contagens também com o histórico da triagem, num SQL novo depois da resposta.
-
-Em aberto (da conversa com a Dani, PR 19b, DEC-188; também em [questoes-abertas.md](../questoes-abertas.md)):
-
-- **Q-255** Apagar só a conversa: o servidor já apaga (as mensagens, o resumo e as propostas, sem as metas), mas a
-  árvore não tem o lugar. **Sugestão:** "Apagar a conversa" no fim de V7, no PR da tela; o "esquecer" fato a fato vem
-  com a memória (Q-252).
-
-Em aberto (da foto, DEC-190; também em [questoes-abertas.md](../questoes-abertas.md)):
-
-- **Q-262** A foto da tabela nutricional (C4) ficou fora do PR da foto. **Sugestão:** um PR próprio, depois do ensaio
-  das 50 fotos.
-- **Q-263** A pergunta do óleo em C3 não entrou. **Sugestão:** um campo novo na resposta da foto, depois do ensaio.
-- **Q-264** De 14 a 17, sem a autorização das fotos do responsável, C2 abre na busca sem dizer por quê. **Sugestão:**
-  uma linha em C2, no PR das telas do responsável.
+- **Q-271** O que o responsável vê em R7: continua vendo os textos fixos dos exames que envia, ou só envia, e os
+  textos ficam só com o adolescente, com o valor crítico chegando a ele como aviso de segurança? **Sugestão:** a
+  segunda. Tarefa jurídica do Jean.
+- **Q-272** "Trocar e-mail" em V12: o adolescente pode trocar o e-mail do responsável depois do convite? A DEC-200 não
+  responde; sem sugestão.
 
 Respondidas:
 
@@ -856,16 +834,29 @@ Respondidas:
 4. ~~GPS~~ → sem GPS; registrar depois ou importar (DEC-027).
 5. ~~Nomes das seções~~ → Hoje, Comida, Treino, Evolução, Você (nomes de trabalho, DEC-027).
 6. ~~Ordem de implementação~~ → fica, com o administrador na entrega 1 (DEC-027; a assinatura saiu, DEC-150).
-7. ~~O que o responsável vê~~ → a proposta fica; o alcance é tarefa do advogado (DEC-031).
+7. ~~O que o responsável vê~~ → só o vínculo e os avisos de segurança; nunca a conversa com a Dani, a comida nem o
+   peso, e o app não tem como compartilhar isso com ele (DEC-200).
 8. ~~"Por que este número", gasto visível, retorno do mês, testes, carga, cintura pela altura, Hoje de 14 a 17~~ →
    telas PQ, C8, E8, E9, E4, E2 e H (DEC-063).
 9. ~~Ideias de refeição e nutrientes~~ → C9 e C10, por grupos; o resto no Modo profissional (DEC-063, DEC-064).
 10. ~~Medidas e exames~~ → E6 e E7, na entrega 4 (DEC-065, DEC-066).
 11. ~~Relógios~~ → Polar na entrega 3; T11 e V9a/V9b novas (DEC-084 a DEC-088). A Zepp saiu (DEC-203).
-
 12. ~~A área do responsável, R3 a R5 (Q-190 a Q-195)~~ → como as sugestões: a conversa desligada, a saúde pelo
     responsável, o tempo de uso com o limite opcional, os 90 dias sem responsável, o "Desfazer" ao responsável e dar só o
     que ele retirou ou ficou em aberto (DEC-140).
 
 13. ~~O limite diário que passa (Q-196) e o e-mail novo do "Desfazer" pedido pelo responsável (Q-197)~~ → como as
     sugestões: o app avisa e não fecha nada; o e-mail novo vai para o responsável, que pediu (DEC-142).
+
+14. ~~A mensagem da Dani para hoje~~ → a IA, uma vez por dia, ao abrir o Hoje, sem a pessoa esperar; sem a Dani aberta
+    (`pode_ir_a_ia`), nada. A pergunta do dia fica com o servidor próprio de [entrada.md](entrada.md) (DEC-198).
+15. ~~Os textos de C10, a comida de verdade, os produtos do código e o PQ dos grupos~~ → os textos ficam; a comida de
+    verdade entra quando o CRN marcar a base pela classificação NOVA; os produtos do código contam pelo nutriente
+    declarado no rótulo, pela regra do CRN; o PQ dos grupos abre quando `grupos-semana.md` for aprovado (DEC-198).
+16. ~~C10 com o histórico de transtorno alimentar~~ → sem contagens também com o histórico da triagem, num SQL novo
+    (DEC-198).
+17. ~~Apagar só a conversa~~ → "Apagar a conversa" no fim de V7, no PR da tela; o "esquecer" fato a fato vem com a
+    memória, refazendo o resumo (DEC-198).
+18. ~~A foto da tabela, a pergunta do óleo e C2 de 14 a 17~~ → a foto da tabela num PR próprio e a pergunta do óleo
+    com um campo novo na resposta, os dois depois do ensaio das 50 fotos; em C2, a linha "As fotos esperam a
+    autorização do responsável.", no PR das telas do responsável (DEC-198).

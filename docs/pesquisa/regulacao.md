@@ -177,13 +177,15 @@ anterior desta pesquisa (18 anos na primeira versão) foi substituída por essa 
 - ~~Recomendo idade mínima de 18 anos na v1.~~ Substituída pela DEC-012 (14 anos).
 - Com 14 anos, o Toada é um serviço de acesso provável por adolescentes e, na prática, direcionado também a eles. Leitura
   prudente: **aplicar a regra do vínculo com o responsável para quem tem de 14 a 16 anos**, mesmo que ela acabe
-  valendo só para redes sociais. É o lado seguro da divergência. Confirmar é tarefa jurídica do Jean (Q-065, DEC-036).
+  valendo só para redes sociais. É o lado seguro da divergência. Confirmar era tarefa jurídica do Jean (DEC-036); o que o responsável vê foi decidido na DEC-200.
 - **Decisão do Jean (DEC-035):** o Toada vai além: o vínculo vale **de 14 a 17 anos**, com a mesma área do
   responsável em toda a faixa. Cobre as duas leituras da lei e o contrato com menor da assinatura (DEC-024; a assinatura saiu, DEC-150).
 - Não dá para confiar só na data de nascimento digitada. Num site, não existe o sinal de idade da loja de apps; o método
-  (por exemplo, a confirmação pelo responsável no vínculo, ou um serviço de aferição) é tarefa jurídica do Jean (Q-064, DEC-036).
+  (por exemplo, a confirmação pelo responsável no vínculo, ou um serviço de aferição) era tarefa jurídica do Jean (DEC-036). **Depois:** o Jean decidiu que fica só a confirmação do responsável pelo código no e-mail, e quem confirma é tratado como adulto (DEC-202).
 - Dados de saúde de adolescentes: minimizar ainda mais. O responsável vê configurações e consentimentos, não a
-  conversa nem os registros de comida e peso, a menos que o adolescente compartilhe (proposta; Q-065).
+  conversa nem os registros de comida e peso, a menos que o adolescente compartilhe (proposta). **Depois:** o Jean
+  decidiu que o responsável vê só o vínculo e os avisos de segurança, sem compartilhar a conversa, a comida nem o peso
+  (DEC-200).
 - **Nunca** déficit calórico para menor. Crescimento e risco de transtorno alimentar pedem profissional.
 
 ---
@@ -281,9 +283,9 @@ Frase fixa sugerida: "O Toada dá sugestões gerais e estimativas. Não substitu
 
 1. ~~Responsáveis técnicos~~ → vai ter profissionais, sem o desenho depender deles (DEC-011).
 2. **Revisão jurídica** → tarefa jurídica do Jean (DEC-031, DEC-036, Q-006).
-3. **DPO** → tarefa jurídica do Jean (DEC-036, Q-013).
+3. ~~DPO~~ → o encarregado de dados é o próprio Jean, pelo e-mail de privacidade (DEC-199).
 4. ~~IA e servidor~~ → OpenAI (DEC-016), o n8n no Dokploy da VPS (DEC-003) e o banco no Postgres do mesmo Dokploy, em São Paulo (DEC-110). Cláusulas-padrão com a OpenAI: tarefa (DEC-031); depois, sem elas, pelo consentimento do art. 33, VIII (DEC-167, DEC-172). Depois: a DEC-186 trocou pela Anthropic. A VPS fica em São Paulo (Q-061, respondida em 01/12/2026).
-5. ~~Idade~~ → 14 anos, com o modo adolescente (DEC-012). Aferição e vínculo: tarefas jurídicas do Jean (Q-064, Q-065).
+5. ~~Idade~~ → 14 anos, com o modo adolescente (DEC-012). A aferição fica na confirmação do responsável pelo código no e-mail (DEC-202), e o responsável vê só o vínculo e os avisos de segurança (DEC-200).
 6. ~~Fotos de corpo~~ → só para 18 ou mais, por iniciativa da pessoa (DEC-029).
 7. ~~Gravidez, doença renal, insulina~~ → aceita, com funções limitadas (DEC-022).
 8. ~~Sal e água~~ → sal só nas condições do motor; nunca de 14 a 17 (DEC-029).

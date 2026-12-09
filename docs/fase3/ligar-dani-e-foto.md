@@ -59,8 +59,9 @@ flowchart TD
   erro da API, quando houver), a conferência, os tokens e o custo. Se nenhuma chamada à API deu certo, a rodada termina
   vermelha (DEC-195).
 - **O que decidir:** se as respostas estão boas e se o modelo da conversa fica o Sonnet 5.5. A primeira rodada também
-  confere a Q-253 (qual `anthropic-version` chega à API). Se algo precisar mudar, o Jean diz o quê, e um PR ajusta as
-  instruções ou os números (`toada.ia_config`, Q-257); depois, roda o ensaio de novo.
+  confere qual `anthropic-version` chega à API (DEC-198; se for o da credencial, um PR pequeno acerta o pedido). Se
+  algo precisar mudar, o Jean diz o quê, e um PR ajusta as instruções ou os números (`toada.ia_config`, que só muda
+  por SQL novo, DEC-198); depois, roda o ensaio de novo.
 - **O que já saiu (09/12/2026):**
   - a 1ª rodada não leu as respostas, por um defeito da leitura no n8n (DEC-195);
   - na 2ª, as 30 chegaram com o status 200 e o cache lido na 2ª mensagem, e todas passaram, menos a 1ª da Bia
@@ -77,11 +78,11 @@ flowchart TD
 - **O quê:** publicar as instruções da Dani e do resumo de **adulto**. As de 14 a 17 seguem em rascunho: a Dani continua
   fechada nessa faixa até o passo 9.
 - **Depois:** a Dani sai de `em_preparo` para adultos. A conversa só aparece para as pessoas com a tela do PR 20, que
-  espera a Q-016 e a Q-064 ([plano.md](plano.md), grupo 4).
+  espera a revisão da seção 7 do `voz.md` pelo Jean (DEC-201) ([plano.md](plano.md), grupo 4).
 
-## 5. Dar de novo os consentimentos nas contas de teste (Q-251)
+## 5. Dar de novo os consentimentos nas contas de teste (DEC-198)
 
-- **Quem:** o Jean, no app, em cada conta de teste dele.
+- **Quem:** o Jean, no app, em cada conta de teste dele, antes do PR 20.
 - **Por quê:** os consentimentos da IA fora do Brasil dados com o texto da versão 1 (o do provedor de antes) não valem
   mais; a porta da IA fecha com `ia_fora_do_brasil_texto_antigo`.
 - **Como:** Você › Privacidade e dados: retirar e autorizar de novo a IA fora do Brasil (e, se pedir, a saúde). Ou
@@ -117,11 +118,11 @@ flowchart TD
 
 - **Quem:** o Jean, no GitHub.
 - **Onde:** a mesma Action do passo 3, com a caixa "Ensaio da foto" marcada (só roda da `main`).
-- **O que faz:** cada foto vai aos dois modelos, 10 fotos por pedido (Q-267). O resumo mostra, por modelo, os itens
+- **O que faz:** cada foto vai aos dois modelos, 10 fotos por pedido (DEC-198; se a Action passar do tempo, 5). O resumo mostra, por modelo, os itens
   certos, o erro das calorias e o custo.
 - **A regra:** fica o modelo mais barato que não for pior em itens certos e em erro das calorias por mais de 5 pontos
   percentuais ([tecnico.md](../pesquisa/tecnico.md)). O ensaio também diz se o teto de 4000 tokens e o esforço `medium`
-  bastam (Q-265).
+  bastam (DEC-198: ficam até esse ensaio).
 
 ## 8. Publicar as instruções da foto e ligar a foto
 
@@ -132,29 +133,30 @@ flowchart TD
   3. a chave `foto_prato` (Sistema › Chaves) já vem ligada e é o botão de emergência: desligada, C2 volta à busca.
 - **Depois:** em C2, a pessoa adulta com o consentimento das fotos vê "Autorizo e tirar a foto".
 
-## 9. De 14 a 17: a segurança infantil da Anthropic (Q-249, Q-250)
+## 9. De 14 a 17: a segurança infantil da Anthropic (DEC-198)
 
-- **Quem:** o Jean (tarefa jurídica); depois, um PR.
+- **Quem:** o Jean; depois, um PR.
 - **O quê:**
-  1. ler o artigo da Anthropic "Guidelines for organizations serving minors" e confirmar a leitura da Q-249;
-  2. achar o system prompt de segurança infantil que a Anthropic fornece, ou pedi-lo pelo suporte (Q-250);
+  1. a leitura do artigo da Anthropic "Guidelines for organizations serving minors" e da transferência aos Estados
+     Unidos vale (o Jean aceitou em 09/12/2026, DEC-198);
+  2. achar o system prompt de segurança infantil que a Anthropic fornece, ou pedi-lo pelo suporte (DEC-198);
   3. mandar o texto ao orquestrador. Um PR o põe na parte 1 das instruções de 14 a 17 e, no mesmo SQL, liga a chave
      `ia_14_a_17`. Ela não liga pela tela Chaves.
 - **Até lá:** de 14 a 17, a Dani e a foto ficam fechadas (`aguardando_seguranca_infantil`), mesmo com as duas
   autorizações. O resto do app funciona.
 
-## 10. As questões que o Jean responde
+## 10. As questões que o Jean respondeu
 
-Todas têm uma sugestão em [questoes-abertas.md](../questoes-abertas.md); "manter a sugestão" basta como resposta.
+O Jean aceitou em 09/12/2026 todas as sugestões deste roteiro (DEC-198): o ensaio no 79, os números da conversa só por
+SQL, a memória depois, a conversa que fica ao retirar a saúde, o "Apagar a conversa" em V7, o erro 400 como falha, o
+resumo contado com a conversa, as recusas contadas, os tetos de 200 mensagens e de 50 fotos por dia, a foto da tabela
+nutricional e a pergunta do óleo depois, a linha de C2 de 14 a 17, o esforço e o teto da foto, a confiança ao mudar um
+item e as 10 fotos por pedido no ensaio. A Q-268 (as fotos no repositório) foi respondida pela DEC-193.
 
-- **Antes do passo 4:** Q-253 (o ensaio responde), Q-257 (os números da conversa só por SQL) e Q-259 (o ensaio no 79).
-- **Antes do PR 20:** Q-249 e Q-250 (passo 9), Q-251 (passo 5), Q-252 (a memória depois), Q-254 e Q-255 (o que
-  acontece com a conversa ao retirar e apagar), Q-256 (o erro 400), Q-258 (o resumo no Custo de IA) e Q-260 (as
-  recusas contadas) e Q-269 (o teto de 200 mensagens por pessoa por dia).
-- **Antes do passo 8:** Q-261 (as 50 fotos por dia), Q-262 (a foto da tabela nutricional depois), Q-263 (a pergunta
-  do óleo depois), Q-264 (a linha de C2 de 14 a 17), Q-265 (o esforço e o teto da foto), Q-266 (a confiança ao mudar
-  um item), Q-267 (10 fotos por pedido no ensaio). A Q-268 (as fotos no repositório) foi respondida pela DEC-193.
+Do que elas deixam, ficam com o Jean, antes do PR 20: o passo 5 (os consentimentos nas contas de teste), o passo 9 (o
+system prompt de segurança infantil, só para abrir de 14 a 17) e a revisão das mensagens fixas de segurança e da lista
+de palavras de risco, na seção 7 do `voz.md` (DEC-201).
 
 ## Questões abertas para o Jean
 
-Nenhuma nova: as deste roteiro são as da seção 10.
+Nenhuma.
