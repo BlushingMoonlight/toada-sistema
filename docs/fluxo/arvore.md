@@ -300,6 +300,8 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
   (`nutrientes_semana`).
 - **De 14 a 17:** só os grupos, sem número; o responsável não vê, salvo se o adolescente quiser (DEC-064).
 - **Entrega:** 1 (grupos); Modo profissional, 4.
+- **No app:** saiu com o workflow 36 (DEC-185): os grupos e o sal da semana, com a explicação na própria linha até o
+  PQ dos grupos (Q-247); o lado a lado com o exame e os miligramas ficam com a entrega 4.
 
 ### Treino (T) — 1 toque
 

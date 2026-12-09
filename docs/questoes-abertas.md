@@ -10,7 +10,7 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-244**. (A Q-129, a Q-228 e a Q-229 ficaram sem uso.)
+Próximo número livre: **Q-248**. (A Q-129, a Q-228 e a Q-229 ficaram sem uso.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
@@ -91,6 +91,18 @@ DEC-102, e o artigo (Q-185), a DEC-105. Depois vêm as tarefas do Jean, separada
   C4 e na busca, e a base própria sem publicar. Basta para a ODbL? **Sugestão:** sim; a ODbL pede a menção onde o dado
   aparece e a mesma licença só para a base publicada, e o Toada não publica a base. Tarefa jurídica do Jean (DEC-036)
   (arquitetura.md).
+- **Q-244** Os textos novos de C10: a explicação do topo, o "Conta: …" de cada grupo, as palavras de 14 a 17 ("todo
+  dia", "quase todo dia", "em alguns dias", "quase nunca"), o vazio e o "Por enquanto, sem contagens aqui" (DEC-185).
+  **Sugestão:** manter; a frase de incentivo do protocolo ("teve feijão em 5 dias, boa base de ferro") entra com a Dani
+  (arvore.md).
+- **Q-245** A "comida de verdade no dia" (o 5º grupo de `grupos-semana.md`) não entrou: a base não marca in natura,
+  processado nem ultraprocessado. **Sugestão:** marcar a base pela classificação NOVA, com o CRN, e entrar depois
+  (arvore.md).
+- **Q-246** Os produtos lidos pelo código de barras não contam em nenhum grupo: o Open Food Facts não marca fonte de
+  ferro, de cálcio, feijão nem fruta. **Sugestão:** marcar fonte de cálcio (e de ferro) quando o rótulo declara o
+  nutriente, pela regra que o CRN escrever, como diz o protocolo (arvore.md).
+- **Q-247** O "Por que este número" de cada linha de C10 ainda não abre: a explicação fica na própria linha.
+  **Sugestão:** abrir o PQ dos grupos quando `grupos-semana.md` for aprovado, com as fontes do protocolo (arvore.md).
 
 ## Tarefas fora do esqueleto (DEC-031)
 

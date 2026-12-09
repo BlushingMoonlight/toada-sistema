@@ -77,7 +77,7 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 | 3.10 | Metas do dia | Calorias, proteína, carboidrato e gordura, com de onde vieram e o piso; pelos protocolos aprovados, com o protocolo de cada número; o carboidrato e a gordura só para ver, com o "Por que este número" (DEC-182, Q-233) | C8; workflow 34 | C8 | pessoa, adolescente | 1 | desenhado na Fase 2; o servidor saiu no PR 17 (`sql/021`, workflow 34; a conta do Começo, DEC-174), a tela no PR 18; o carboidrato e a gordura no PR 21a (`sql/026`, DEC-182) | DEC-029, DEC-053, DEC-174, DEC-182 |
 | 3.11 | Gasto estimado visível | O gasto estimado, com a linha das semanas e o porquê de cada mudança | C8, PQ; workflow 34 | C8, PQ | pessoa | 1 | desenhado na Fase 2; o servidor saiu no PR 17 (`sql/021`, workflow 34; a conta do Começo, DEC-174), a tela no PR 18 | DEC-063, DEC-174 |
 | 3.12 | Ideias de refeição do dia | Por horário e por grupos, com trocas da mesma família, respeitando restrições, escolhas e o que não gosta; "Registrar o almoço" (o nome da próxima refeição, DEC-073) e "Registrar esta" com "Desfazer"; a proteína por refeição como comentário da Dani | C9; workflow 35 | C9 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-063 |
-| 3.13 | Grupos da semana | Dias com fonte de ferro, porções de frutas e verduras e os grupos do Guia Alimentar; de 14 a 17, só os grupos, e o responsável não vê | C10; workflow 36 | C10 | pessoa, adolescente | 1 | desenhado na Fase 2 | DEC-064 |
+| 3.13 | Grupos da semana | Dias com fonte de ferro, porções de frutas e verduras e os grupos do Guia Alimentar; de 14 a 17, só os grupos, e o responsável não vê | C10; workflow 36 | C10 | pessoa, adolescente | 1 | desenhado na Fase 2; saiu no PR dos nutrientes (`sql/029`, workflow 36 e a tela C10; sem a comida de verdade, Q-245) | DEC-064, DEC-185 |
 
 ## 4. Água e sal
 
@@ -87,7 +87,7 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 | 4.02 | Meta de água do dia | Base, treino e calor, com o motivo e um teto | C7; workflow 34 | C7 | pessoa, adolescente | 1 | desenhado na Fase 2; o servidor saiu no PR 17 (`sql/021`, workflow 34; a conta do Começo, DEC-174), a tela no PR 18 | DEC-174 |
 | 4.03 | Clima do dia | O calor da cidade entra na meta de água | workflow 63 | T5 (calor) | rotina | 3 | desenhado na Fase 2 | — |
 | 4.04 | Sugestão de sal | Só com treino longo ou calor, saúde respondida e sem impedimento; nunca de 14 a 17 | T5, C7; motor.md | T5, C7 | pessoa | 3 | desenhado na Fase 2 | DEC-029 |
-| 4.05 | Sódio pela lupa | O sódio só pelos industrializados com a lupa, com o aviso de que o sal de casa não entra; de 14 a 17, só a lupa explicada; o número fica no Modo profissional (15.10) | C10; workflow 36 | C10 | pessoa, adolescente | 1 | desenhado na Fase 2; a lupa de cada alimento e o sal do dia em C7 saíram no PR 21a (`sql/026` e `sql/027`, DEC-182); C10, com o 36 | DEC-064, DEC-182 |
+| 4.05 | Sódio pela lupa | O sódio só pelos industrializados com a lupa, com o aviso de que o sal de casa não entra; de 14 a 17, só a lupa explicada; o número fica no Modo profissional (15.10) | C10; workflow 36 | C10 | pessoa, adolescente | 1 | desenhado na Fase 2; a lupa de cada alimento e o sal do dia em C7 saíram no PR 21a (`sql/026` e `sql/027`, DEC-182); e o sal da semana em C10 saiu com o 36 (`sql/029`, DEC-185) | DEC-064, DEC-182, DEC-185 |
 
 ## 5. Musculação
 
