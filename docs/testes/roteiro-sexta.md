@@ -1,13 +1,14 @@
 # Roteiro do teste do Jean: quinta, 10/12/2026, às 18h40
 
-Escrito em 09/12/2026 (DEC-310). Antes de os amigos receberem o app na sexta, 11/12, de manhã, o Jean faz o caminho
+Escrito em 09/12/2026 (DEC-310; o e-mail e a conta de teste, DEC-311). Antes de os amigos receberem o app na sexta, 11/12, de manhã, o Jean faz o caminho
 de um amigo do começo ao fim, no iPhone e depois no iPad. Leva uns 40 minutos. Em cada passo, o que fazer e o que deve
 aparecer. **Deu diferente:** anote o número do passo e o que apareceu (uma captura de tela ajuda) e mande ao
 orquestrador; a sessão G repassa a quem cuida daquela parte.
 
 O endereço do app: `https://blushingmoonlight.github.io/toada/app/`. O do site: `https://blushingmoonlight.github.io/toada/`.
 
-**Antes de começar:** um e-mail que ainda não tem conta no Toada (Q-305) e o iPad com o administrador aberto. Wi-Fi
+**Antes de começar:** outro e-mail seu, separado do e-mail do administrador e ainda sem conta no Toada (DEC-311), e o
+iPad com o administrador aberto. Wi-Fi
 ligado. Os passos com a letra da sessão (A a F) dizem quem conserta se der diferente.
 
 ## 1. O pedido, no site (iPhone, Safari) · E
@@ -120,11 +121,5 @@ ligado. Os passos com a letra da sessão (A a F) dizem quem conserta se der dife
 
 ## Depois do teste
 
-Mande a lista do que deu diferente ao orquestrador. A conta de teste fica ou sai conforme a Q-306.
-
-## Questões abertas para o Jean
-
-- **Q-305:** com que e-mail você testa: o do administrador ou um segundo? Sugestão: um segundo e-mail (pode ser um
-  apelido do Gmail ou do iCloud), para a sessão do administrador e a da conta de teste não se misturarem no iPad.
-- **Q-306:** a conta de teste fica depois de sexta? Sugestão: fica até segunda, para comparar com o que os amigos
-  virem, e depois sai por Você › Privacidade e dados › "Excluir conta" (testa a exclusão também).
+Mande a lista do que deu diferente ao orquestrador. A conta de teste fica até segunda, 14/12, para comparar com o que os
+amigos virem; nesse dia, exclua por Você › Privacidade e dados › "Excluir conta" (DEC-311).

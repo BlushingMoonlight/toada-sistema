@@ -75,6 +75,17 @@ pôr um e-mail dele). Ajuste o fluxo, as telas e a Política no mesmo par."
 - Substitui a DEC-207 por inteiro. Marca em parte a DEC-137 (o responsável confirmado não era trocado por outro
   convite), a DEC-138 e a DEC-200 (o "Trocar e-mail" só enquanto o convite espera).
 
+## DEC-311 — O e-mail e a conta do teste do Jean
+
+09/12/2026. Saiu no PR das respostas do Jean à sessão G, no `toada-sistema`. Responde às Q-305 e Q-306. Decisão do
+Jean, pelo orquestrador.
+
+- **O e-mail (Q-305):** o Jean testa na quinta, 10/12, com outro e-mail dele, separado do e-mail do administrador. A
+  sessão do administrador e a da conta de teste não se misturam no iPad.
+- **A conta de teste (Q-306):** fica até segunda, 14/12, para comparar com o que os amigos virem. Nesse dia, o Jean a
+  exclui por Você › Privacidade e dados › "Excluir conta", e assim testa a exclusão também.
+- **No roteiro:** [`docs/testes/roteiro-sexta.md`](testes/roteiro-sexta.md) diz os dois no começo e no fim.
+
 ## DEC-310 — Os testes de ponta a ponta da entrega de sexta
 
 09/12/2026. Saiu no PR da sessão G (os testes), no `toada-sistema`. A entrega de sexta, 11/12, é feita em paralelo
