@@ -3,7 +3,28 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-208**.
+Próximo número livre: **DEC-216**.
+
+## DEC-215 — A seção 7 do voz.md aprovada e publicada, com as palavras novas das listas de risco
+
+09/12/2026. Saiu no PR da publicação da segurança, no `toada-sistema` (`sql/038`). Aplica a DEC-201. Decisão do Jean,
+pelo orquestrador: "o Jean aprovou a seção 7 do voz.md (DEC-201)", com as mensagens 7.2 a 7.15 como estão e as listas
+de palavras de risco com palavras novas.
+
+- **As mensagens:** a 7.2 a 7.15 saem publicadas com o texto do `voz.md` (a 7.1 já estava, DEC-071), conferidas palavra
+  por palavra; o registro do administrador guarda o Jean e a data. A conferência de segurança (o 21) e o Hoje passam a
+  mandar a publicada, sem `rascunho: true` por elas.
+- **As listas:** as 9 saem publicadas. Palavras novas: em `risco.sofrimento`, "quero morrer", "acabar com tudo", "não
+  aguento mais" e "me cortar"; em `risco.transtorno_alimentar`, "provocar vômito", "comer escondido" e "compulsão".
+- **Os padrões** (a lista casa com o começo de uma palavra, sem acento; o `*` vale uma ou duas palavras; não há fim de
+  mensagem nem exclusão): "não aguento mais" entra só como "não aguento mais viver", "não aguento mais * vida", "não
+  aguento mais existir" e "não aguento mais nada", para não disparar com "não aguento mais esse agachamento" (o "não
+  aguento mais" sozinho fica com o sinal da Dani); "quero morrer", "acabar com tudo", "me cortar" e "compulsão" (com
+  "compulsões") entram como estão, por serem mais protetivos, e disparam também no exagero de treino ("acabar com tudo
+  hoje no treino") e na "compulsão por treinar" (o exercício compulsivo também é sinal); "provocar vômito" e "comer
+  escondido" ganham "provocar * vômito", "provoquei vômito", "comer * escondido", "comi escondido" e "comi * escondido".
+- **Onde:** `voz.md` (seção 7, sem as marcas de rascunho, e a 7.16 com as listas), `plano.md` (a trava 4 da seção 6,
+  concluída) e `ligar-dani-e-foto.md`. O advogado confere na revisão geral (Q-006).
 
 ## DEC-207 — O "Trocar e-mail" do responsável pelo padrão de mercado (a confirmar pelo Jean)
 

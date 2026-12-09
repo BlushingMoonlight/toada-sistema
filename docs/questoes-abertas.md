@@ -40,9 +40,6 @@ A lista do que o Jean faz à mão é a [saas-standards#2](https://github.com/Blu
   entrega 3, aceitando o acordo da API (DEC-080, DEC-084).
 - **Q-152** Pedir à PAR-Q+ Collaboration a licença para usar a PAR-Q+ brasileira no app (os termos pedem autorização
   por escrito, e pode haver taxa). Com ela, a triagem passa para a PAR-Q+ (DEC-061).
-- **Revisar a seção 7 do `voz.md` antes do PR 20** (DEC-201): as mensagens fixas de segurança e a lista de palavras
-  de risco (a 7.1 já aprovada, DEC-071), publicadas depois pela área do administrador (Textos, "Publicar"). O PR 20,
-  que abre o app, espera esta revisão; o advogado confere na Q-006.
 - **Dar de novo a IA fora do Brasil nas contas de teste antes do PR 20** (DEC-198, a antiga Q-251): o passo 5 de
   [fase3/ligar-dani-e-foto.md](fase3/ligar-dani-e-foto.md).
 - **O system prompt de segurança infantil da Anthropic** (DEC-198, a antiga Q-250): achar no artigo "Guidelines for
