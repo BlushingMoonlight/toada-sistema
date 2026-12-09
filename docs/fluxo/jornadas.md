@@ -130,7 +130,7 @@ na triagem não marcou pressão alta, doença renal nem problema no coração.
 | 3 | Sábado, 6h | Hoje (H) | A meta de água do dia já subiu, com o motivo ("corrida + calor"). A mensagem da Dani lembra a água antes de sair | 0 |
 | 4 | Sábado, 6h | Hoje (H) | "+ água" duas vezes | 2 |
 | 5 | Sábado, 8h30 | Hoje (H) | "Registrar como foi" (a ação principal depois do horário da corrida) | 1 |
-| 6 | | Registrar atividade (T6) | Distância (10), tempo (62 min), esforço (7); "Salvar". Com a Polar ou a Zepp, a corrida chega sozinha: em vez disso, ela abre a análise (T11, jornada 23) e dá o esforço | 4 (ou 2) |
+| 6 | | Registrar atividade (T6) | Distância (10), tempo (62 min), esforço (7); "Salvar". Com a Polar, a corrida chega sozinha: em vez disso, ela abre a análise (T11, jornada 23) e dá o esforço | 4 (ou 2) |
 | 7 | | Hoje (H) | A Dani comenta a corrida, sugere repor água e comer, e a meta de calorias do dia sobe com metade do gasto estimado da corrida (DEC-029) | 0 |
 
 **Total no sábado: 7 toques** (4 com o relógio: os 2 da água, abrir a análise pelo aviso e dar o esforço, no lugar dos passos 5 e 6). Sexta: 1.
@@ -275,15 +275,16 @@ profissional (20/11/2026):
 - **Hoje:** sem calorias; proteína, refeições feitas e água (DEC-063).
 - **Corrida:** o longão sobe no máximo 5% por vez (DEC-059); sem teste de campo (DEC-060).
 - **Comida:** os nutrientes da semana (C10) só por grupos, sem número; o sal, só pela lupa explicada (DEC-064). A mãe
-  não vê os grupos, salvo se o Lucas quiser.
+  não vê os grupos (DEC-200).
 - **Medidas (E6):** só a altura, a cada 3 meses. O IMC por idade é calculado só para segurança e nunca aparece; abaixo
   de −2 desvios, a Dani pausa e indica o pediatra (DEC-066).
-- **Testes (E9):** não aparecem. **Retorno do mês (E8):** igual, sem peso nem corpo; no "Levar ao profissional", ele
-  escolhe o que vai, e a mãe não vê sem ele querer.
+- **Testes (E9):** não aparecem. **Retorno do mês (E8):** igual, sem peso nem corpo; no "Levar ao profissional", o
+  adolescente escolhe; o responsável não vê, e o que o adolescente baixa é dele (DEC-200).
 - **Exames (entrega 4):** o Lucas não envia. Só a mãe, pela Área do responsável › Exames do adolescente (R7): 2 toques
   até a tela e o mesmo passo de conferir de E7a; sem hormônios. Depois, o Lucas vê o exame em Evolução › Exames (E7, 2
   toques), com os mesmos textos fixos dos adultos e a indicação ao pediatra ou hebiatra, sem sugestão de comida
-  (DEC-069). Valor crítico: a mensagem fixa, para ele e para a mãe (DEC-065, DEC-069).
+  (DEC-069). Valor crítico: a mensagem fixa, para ele e para a mãe (DEC-065, DEC-069). O que a mãe vê em R7 espera a
+  Q-271 (DEC-200).
 - **Suplementos:** se ele perguntar de creatina ou whey, a resposta fixa indica pediatra ou nutricionista, sem dose,
   mesmo com o Modo profissional ligado (DEC-056, DEC-051).
 
@@ -295,8 +296,8 @@ profissional (20/11/2026):
   [cenarios.md](cenarios.md), segue a mesma regra): a IA explica, sem números, que nessa idade o Toada não faz meta de perda de peso, e
   propõe outro foco (força, corrida, comer bem). Se aparecerem sinais de transtorno alimentar, vale a seção 7 de
   [ia.md](ia.md).
-- **A data digitada parece falsa** (por exemplo, um adulto que se comporta como alguém mais novo): o procedimento da
-  aferição de idade (Q-064).
+- **A data digitada parece falsa** (por exemplo, um adulto que se comporta como alguém mais novo): vale a data
+  digitada, sem outra conferência de idade (DEC-202).
 - **O Lucas faz 18 anos:** o app avisa os dois, o vínculo termina e ele pode rever os objetivos.
 
 ## 11. Pedir para entrar pelo site
@@ -521,7 +522,8 @@ do aviso (1).
 - **Mês sem medidas:** o retorno mostra o que há (força, corrida, constância) e não cobra as que faltam.
 - **Sem proposta no mês:** a ação principal passa a ser "Baixar para o profissional".
 - **O relatório tem dado sensível:** só vai o que ela escolheu, e nada sai do Toada sem o "Baixar" dela.
-- **De 14 a 17:** sem peso nem corpo; o adolescente escolhe o que vai, e o responsável não vê sem ele querer.
+- **De 14 a 17:** sem peso nem corpo; o adolescente escolhe; o responsável não vê, e o que o adolescente baixa é dele
+  (DEC-200).
 
 ## 20. O Modo profissional ligado
 
@@ -576,7 +578,7 @@ sozinhas. Entrega 3 (DEC-084).
 | --- | --- | --- | --- |
 | 1 | Hoje (H) | "Você" | 1 |
 | 2 | Você (V) | "Apps conectados" | 1 |
-| 3 | Apps conectados (V9) | Polar e Zepp, as duas desconectadas. "Conectar a Polar" (a ação principal) | 1 |
+| 3 | Apps conectados (V9) | A Polar, desconectada (a Zepp saiu, DEC-203). "Conectar a Polar" (a ação principal) | 1 |
 | 4 | Conectar a Polar (V9a) | O consentimento (DEC-086): tudo o que entra (treinos, atividade do dia, sono, recuperação, FC do dia, SpO2, ECG, temperatura, peso medido, dados físicos), para quê, "fonte: Polar", a Anthropic como destino (fora do Brasil, DEC-186), e o que acontece ao desconectar. "Autorizo e conectar a Polar" | 1 |
 | 5 | Site da Polar (fora do Toada) | Entra na conta Polar Flow e aceita | 2 (fora do Toada) |
 | 6 | Apps conectados (V9) | "Polar conectada. Os próximos treinos chegam sozinhos." | 0 |
@@ -593,8 +595,11 @@ sozinhas. Entrega 3 (DEC-084).
 
 ## 22. Conectar a Zepp
 
-**Situação:** a Camila (36, treinando para 21 km, cenário 12) usa um Amazfit T-Rex 3. Entrega 6, a última (DEC-084):
-até lá, ela registra à mão, como quem não tem relógio (DEC-077).
+**Saiu (DEC-203):** a parceria da Zepp só aceita empresa, e o Toada não tem CNPJ. A Camila registra à mão, como quem
+não tem relógio (DEC-077), e "Conectar a Zepp" não aparece. A jornada fica só como registro do desenho: o protótipo não tem mais o caminho até a
+Zepp (a tela de conectar ficou com o aviso "A Zepp não entra"), e o `conferir_fase2.mjs` não a percorre mais.
+
+**Situação:** a Camila (36, treinando para 21 km, cenário 12) usa um Amazfit T-Rex 3.
 
 | # | Onde | O que acontece | Toques |
 | --- | --- | --- | --- |
@@ -610,7 +615,7 @@ até lá, ela registra à mão, como quem não tem relógio (DEC-077).
 **O que pode dar errado:**
 - **Ela já registrou à mão** corridas que a Zepp manda de novo: a regra que junta (peça 15 de [motor.md](motor.md))
   não conta duas vezes; se os horários se cruzam pouco, a Dani pergunta "É o mesmo?".
-- **A parceria da Zepp ainda não saiu:** "Conectar a Zepp" não aparece, e V9 diz que a Zepp chega depois.
+- **Sem a parceria da Zepp (DEC-203):** "Conectar a Zepp" não aparece, e V9 diz que a Zepp não entra.
 - **Os dois relógios conectados:** vale o treino com as amostras de FC; o outro fica guardado, sem contar.
 
 ## 23. O treino chega do relógio, com a análise
@@ -680,7 +685,7 @@ parecidas. Dormiu bem. Entrega 3 (DEC-088).
 | 19. Retorno do mês e levar ao profissional | 2 para ver e aplicar; 6 com o relatório |
 | 20. Modo profissional ligado | os mesmos da jornada 18 (4); muda o conteúdo, não o caminho |
 | 21. Conectar a Polar | 4 no Toada (+2 no site da Polar) |
-| 22. Conectar a Zepp | 4 no Toada (+2 no site da Zepp) |
+| 22. Conectar a Zepp (saiu, DEC-203) | — (saiu; eram 4 no Toada, +2 no site da Zepp) |
 | 23. O treino chega do relógio, com a análise | 2 (1 se o esforço veio do relógio) |
 | 24. Desconectar a Polar | 6 para apagar os dados (5 para manter) |
 

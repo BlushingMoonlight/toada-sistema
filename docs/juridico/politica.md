@@ -1,8 +1,9 @@
 # Política de Privacidade: os trechos do pedido de acesso e do tempo de uso
 
 A versão 2026-12-v3 foi aprovada pelo Jean em 06/12/2026 (tarefa jurídica, DEC-036; DEC-152 e DEC-159). A versão
-2026-12-v4 vem da decisão do Jean de 09/12/2026 (DEC-186: a IA é só o Claude), e o texto dela passa pela leitura
-jurídica dele na Q-249. A Política inteira do Toada
+2026-12-v4 vem da decisão do Jean de 09/12/2026 (DEC-186: a IA é só o Claude), e o Jean confirmou a leitura jurídica
+dela no mesmo dia (DEC-198). O trecho do encarregado de dados (DEC-199) entra na próxima versão, num PR do `toada`
+que muda a página do site com a versão e a data novas. A Política inteira do Toada
 ainda não existe: este arquivo guarda os dois trechos que precisam estar nela **antes de o site ir ao ar** (o pedido
 de acesso, DEC-150 e DEC-153) e **antes do primeiro usuário de 14 a 17 anos** (o tempo de uso por aparelho, DEC-145).
 Quando a Política inteira for escrita, estes trechos entram nela como estão, com a versão e a data abaixo, e a
@@ -15,7 +16,7 @@ prometer retenção zero, e que a autorização própria continua a única base 
 mesmo do provedor anterior (DEC-172); a 2026-12-v2 trouxe essa seção, pelas respostas do Jean às Q-156 e Q-219
 (DEC-167, DEC-168). A 2026-12-v1, aprovada pelo Jean em 06/12/2026 com a base legal do tempo de uso e o contato de
 privacidade ajustados (DEC-159), trouxe o pedido de acesso e o tempo de uso. A leitura da regra de menores da
-Anthropic e da transferência é a Q-249 (tarefa jurídica do Jean).
+Anthropic e da transferência vale com as salvaguardas que o Toada já tem (DEC-198).
 
 O texto abaixo é o que a pessoa lê, em primeira pessoa do Toada.
 
@@ -101,6 +102,15 @@ Anthropic, fora do Brasil. A Dani sempre diz que é uma IA, e não uma pessoa.
 
 **Hoje:** a conversa com a Dani ainda não está aberta, e nada de quem usa o Toada vai à Anthropic.
 
+## Quem cuida dos seus dados
+
+Este trecho entra na próxima versão da Política (DEC-199); a página do site muda num PR do `toada`.
+
+O encarregado pelo tratamento de dados pessoais do Toada (LGPD, art. 41) é o próprio responsável pelo Toada, Jean
+(o nome completo entra na página do site), pelo contato de privacidade, privacidade@duartecavalheiro.com. É por ele
+que você pede para ver, corrigir, levar ou apagar os seus dados, retira uma autorização ou tira dúvidas, e é ele quem
+fala com a Autoridade Nacional de Proteção de Dados.
+
 ---
 
 ## O que o Jean conferiu (06/12/2026, DEC-159)
@@ -114,5 +124,5 @@ Anthropic, fora do Brasil. A Dani sempre diz que é uma IA, e não uma pessoa.
 
 ## Questões abertas para o Jean
 
-- **Q-249** A IA da Anthropic de 14 a 17 e a transferência aos Estados Unidos. **Sugestão:** a leitura vale com as
-  salvaguardas que o Toada já tem; o Jean confirma antes do PR 20 ([questoes-abertas.md](../questoes-abertas.md)).
+Nenhuma. A leitura da regra de menores da Anthropic e da transferência vale (DEC-198), e o encarregado de dados é o
+próprio Jean (DEC-199).

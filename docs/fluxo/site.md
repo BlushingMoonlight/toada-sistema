@@ -109,10 +109,11 @@ minutos." em SI2 e SI4, e o pedido fica como estava.
 
 ## O que os buscadores leem
 
-- **Sem domínio próprio por enquanto (DEC-154):** o site fica em `blushingmoonlight.github.io/toada/`, onde o
+- **Sem domínio próprio, de vez (DEC-154, DEC-203):** o site fica em `blushingmoonlight.github.io/toada/`, onde o
   `robots.txt` do repositório não vale (os robôs só leem o da raiz do endereço). Valem a meta `robots` de cada página
   e o `sitemap.xml` entregue pelo Search Console (propriedade de prefixo de endereço). O `robots.txt`, com os robôs de
-  IA liberados e só o Bytespider barrado (DEC-155), fica pronto para o dia do domínio.
+  IA liberados e só o Bytespider barrado (DEC-155), fica só como registro: não há dia do domínio (DEC-203). Se o site
+  continua aberto aos buscadores, com o Toada só para os amigos do Jean, é a Q-270.
 - `sitemap.xml` com o `lastmod`
   de cada página publicada, e o JSON-LD da página inicial: `Organization`, `WebSite`, `SoftwareApplication` (sem
   preço nem nota inventada) e `FAQPage` (as mesmas perguntas visíveis da parte 10).

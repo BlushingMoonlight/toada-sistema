@@ -4,8 +4,9 @@ Consultado em 01/12/2026. Fase 3, passo 1 (decisão do Jean de 01/12/2026: o nom
 **Resultado:** o Jean escolheu **Toada** (Q-182, DEC-102). Este documento fica como o registro da escolha: é o único
 lugar, fora de uma linha da DEC-102, que cita o nome antigo, e só onde ele é o próprio assunto.
 
-> **Aviso:** isto é pesquisa, não é parecer jurídico. A busca no INPI não deu para fazer daqui; antes de pedir a marca,
-> ela é obrigatória (Q-011).
+> **Aviso:** isto é pesquisa, não é parecer jurídico. A busca no INPI não deu para fazer daqui. O Toada não registra
+> marca nem domínio (DEC-203, que respondeu a Q-011 e a Q-183): o que segue sobre o INPI e os domínios fica só como
+> registro da escolha do nome.
 
 ## Resumo
 
@@ -17,8 +18,8 @@ lugar, fora de uma linha da DEC-102, que cita o nome antigo, e só onde ele é o
   Vigor, Passo, Avante, Constância e outras) estão **todas** com o `.com.br` e o `.app` registrados. Os nomes com um
   domínio livre são palavras menos óbvias (Toada, Passada, Gingado, Ritmada) ou compostos (Treino Calmo, Ritmo Dia).
 - **Opinião:** os 3 melhores eram **Toada**, **Embalo** e **Passada** (seção 3), com a recomendação de **Toada**.
-- **A escolha:** **Toada** (DEC-102). Sem domínio por enquanto (DEC-103): o app fica em teste no GitHub Pages; o
-  domínio, o INPI e o @ ficam para antes do lançamento (Q-183).
+- **A escolha:** **Toada** (DEC-102). Sem domínio (DEC-103 e, de vez, DEC-203): o app fica no GitHub Pages, sem
+  marca no INPI, sem @ e sem domínio, porque o Toada é só para os amigos do Jean.
 - A quarta opção era manter o nome antigo com o `useboora.com.br` (livre em 01/12/2026), com os dois apps de mesmo
   nome no Google Play.
 
@@ -67,7 +68,7 @@ Trilho, Vigor, Passo, Tenaz, Avante, Constância, Mova, Lumo, Nuvo, Kora, Ravo, 
 Pace, Sigo e Compasso.
 
 **INPI e Instagram:** não conferidos em nenhum nome. Para os 3 melhores, a busca no INPI (classes 9, 41, 42 e 44, como
-em [marca.md](marca.md), seção 2) vem **antes** de registrar o domínio (Q-183).
+em [marca.md](marca.md), seção 2) vinha **antes** de registrar o domínio (a Q-183, que saiu com a DEC-203).
 
 ## 3. Os 3 melhores (opinião)
 
@@ -109,9 +110,8 @@ decisões de infraestrutura (DEC-093 a DEC-101), exceto o nome do esquema e do p
 ## Questões abertas para o Jean
 
 1. ~~**Q-182 O nome do app**~~ → **Toada** (DEC-102), sem domínio por enquanto (DEC-103).
-2. **Q-183** Antes do lançamento: a busca e o pedido da marca "Toada" no INPI (classes 9, 41, 42 e 44, como em
-   [marca.md](marca.md), seção 2), o @ no Instagram e o domínio (o `toada.app` e o `toadaapp.com.br`
-   estavam livres em 01/12/2026). Tarefa do Jean.
+2. ~~**Q-183** A marca no INPI, o @ e o domínio~~ → saíram: o Toada é só para os amigos do Jean, sem marca, sem @ e
+   sem domínio (DEC-203).
 
 ## Anexo: o que a pesquisa de 19/11/2026 achou sobre o nome antigo
 

@@ -34,7 +34,7 @@ flowchart LR
     EM["E-mail"]
     WP["Web Push<br/>(Apple, Google)"]
     CL["Clima"]
-    ST["Polar (entrega 3) e<br/>Zepp (entrega 6), DEC-084"]
+    ST["Polar (entrega 3), DEC-084<br/>(a Zepp saiu, DEC-203)"]
 
     A -- "baixa o app" --> GP
     A -- "chamadas com o token" --> API --> N
@@ -45,7 +45,7 @@ flowchart LR
     N --> EM
     N --> WP --> A
     N --> CL
-    ST -- "webhook assinado (Polar)<br/>e avisos (Zepp)" --> N
+    ST -- "webhook assinado (Polar)" --> N
     N -- "busca os dados<br/>com o token cifrado" --> ST
     SITE -- "pedido de acesso" --> API
     ADM -- "sessão do Jean" --> API
@@ -65,10 +65,10 @@ flowchart LR
   A entrada é a própria, pelo n8n. A cópia é o backup da VPS inteira, com a restauração testada. O Supabase
   (DEC-093, 30/11/2026) saiu em 01/12/2026.
 - O app é estático (HTML, JS, CSS e o service worker), servido pelo GitHub Pages (DEC-015) em
-  `https://blushingmoonlight.github.io/toada/`, sem domínio próprio por enquanto (DEC-103), com caminhos relativos
+  `https://blushingmoonlight.github.io/toada/`, sem domínio próprio, de vez (DEC-103, DEC-203), com caminhos relativos
   (o escopo do app é o `/toada/`). A API fica no endereço automático do Dokploy (um nome em `sslip.io`), na frente do
   n8n. Como a sessão vai por token no cabeçalho, os dois endereços diferentes não mudam nada (ver
-  [tecnico.md](../pesquisa/tecnico.md), seção 1). O domínio fica para antes do lançamento (Q-183).
+  [tecnico.md](../pesquisa/tecnico.md), seção 1).
 - **Ligação com o GitHub (DEC-005), igual à RXSync:** a Action "Cópia diária do n8n" grava os workflows em `n8n/`; a
   Action "Publicar no banco e no n8n", no Merge, publica os workflows alterados e manda os `sql/` novos ao workflow 00,
   que os aplica. Segredos no GitHub: `N8N_URL`, `N8N_API_KEY` e `DEPLOY_TOKEN`. No ar desde 01/12/2026 (DEC-106):
@@ -83,9 +83,10 @@ flowchart LR
 - **A base técnica** fica em `conhecimento/` e chega ao banco pelo workflow 04; a Dani busca nela pelo workflow 24
   (seção "A base técnica", abaixo).
 - Chaves (IA, e-mail, push) só nas credenciais do n8n. Nada no repositório `toada`.
-- **Relógios (DEC-084 a DEC-087):** a Polar e a Zepp se conectam por OAuth 2.0 (workflow 43). O `client_secret` de cada
+- **Relógios (DEC-084 a DEC-087, DEC-203):** a Polar se conecta por OAuth 2.0 (workflow 43); a Zepp saiu (DEC-203), e
+  o que segue sobre ela fica só como registro do desenho. O `client_secret` de cada
   uma fica nas credenciais do n8n; o token de cada pessoa fica **cifrado** no banco, com a chave nas credenciais do
-  n8n. A Polar avisa por webhook assinado (45); a Zepp, pelo 46. Os dados passam pela regra que junta e pelos padrões
+  n8n. A Polar avisa por webhook assinado (45). Os dados passam pela regra que junta e pelos padrões
   de risco (47) e viram a análise da sessão (48); o 49 confere tudo uma vez por dia.
 
 ## A base técnica (DEC-051, DEC-053)
@@ -168,14 +169,14 @@ Nome `NN - Área - Nome`, arquivo com o mesmo nome (ver o `CLAUDE.md`).
 | 14 | `14 - Conta - Excluir` | Webhook | Bloqueia a conta, agenda a exclusão, manda o e-mail com o "Desfazer" (um código de uso único, guardado só como SHA-256) e encerra as sessões; se o e-mail não sai, desfaz o pedido e a conta continua (se nem o desfazer dá certo, a falha vai ao administrador). O "Desfazer" do e-mail devolve a conta ao estado de antes, dentro dos 7 dias (DEC-135) |
 | 15 | `15 - Conta - Responsável` | Webhook | De 14 a 17 anos (DEC-012, DEC-035): manda o convite ao responsável, confirma o vínculo e a conferência da idade, guarda os consentimentos e as configurações que ele controla, e abre a conta do adolescente; avisa os dois aos 18 anos |
 | 16 | `16 - Conta - Pedir acesso` | Webhook (`/acesso/pedir`, `/acesso/confirmar`), chamado pelo site | O pedido de acesso (DEC-150, [acesso.md](acesso.md)): grava o pedido com o e-mail, manda o e-mail de confirmação (ou o que cabe a cada caso, sempre com a mesma resposta na tela), confirma o pedido pelo código do link; os limites da DEC-129; não guarda execução |
-| 20 | `20 - Personal - Conversa` | Webhook | Monta o contexto ([ia.md](ia.md)), com a "Base" do 24 (os trechos do assunto e o estado do Modo profissional, DEC-053), na ordem que o cache aproveita (o fixo primeiro, a conversa em janela com resumo e a resposta com teto, DEC-178), chama a IA por um HTTP Request à Messages API da Anthropic, com o `cache_control` (DEC-186), passa a resposta pela segurança, grava a mensagem e a proposta. Saiu no PR 19b (`sql/031`, DEC-188) e ligou no PR da credencial "Anthropic (Toada)" (DEC-193), com a Dani `em_preparo` até o Jean publicar as instruções: o corpo pronto vem da `toada.pedido_dani` (o portão `toada.exigir_ia` dentro), a resposta é conferida pela `toada.conferir_resposta` e gravada pela `toada.gravar_conversa`; a falha da IA dá o texto fixo "a Dani volta logo" e o aviso ao 01, e a recusa do modelo, um texto fixo sem aviso (`toada.registrar_falha_ia`); o resumo, pelo modelo das tarefas curtas, roda depois de responder. A `memoria` ainda não (Q-252) |
-| 21 | `21 - Personal - Segurança` | Chamado pelo 20, 22, 30, 34, 41, 47, 61 e 65 | A conferência de segurança de [motor.md](motor.md): limites, alertas, palavras de risco. Roda **depois** do protocolo. **Muda:** energia disponível baixa (DEC-055), suplemento acima do teto (DEC-056), valor crítico de exame (DEC-065), IMC por idade de 14 a 17 (DEC-066) e exame fora da faixa não crítico (DEC-065). Saiu no PR 19a (`sql/024`, DEC-180): as palavras de risco, o sinal da Dani, o alerta, os textos fixos da faixa e os limites da proposta de meta; o aviso ao responsável fica com a Q-225 |
+| 20 | `20 - Personal - Conversa` | Webhook | Monta o contexto ([ia.md](ia.md)), com a "Base" do 24 (os trechos do assunto e o estado do Modo profissional, DEC-053), na ordem que o cache aproveita (o fixo primeiro, a conversa em janela com resumo e a resposta com teto, DEC-178), chama a IA por um HTTP Request à Messages API da Anthropic, com o `cache_control` (DEC-186), passa a resposta pela segurança, grava a mensagem e a proposta. Saiu no PR 19b (`sql/031`, DEC-188) e ligou no PR da credencial "Anthropic (Toada)" (DEC-193), com a Dani `em_preparo` até o Jean publicar as instruções: o corpo pronto vem da `toada.pedido_dani` (o portão `toada.exigir_ia` dentro), a resposta é conferida pela `toada.conferir_resposta` e gravada pela `toada.gravar_conversa`; a falha da IA dá o texto fixo "a Dani volta logo" e o aviso ao 01, e a recusa do modelo, um texto fixo sem aviso (`toada.registrar_falha_ia`); o resumo, pelo modelo das tarefas curtas, roda depois de responder. A `memoria` ainda não: entra com V7, num PR próprio (DEC-198) |
+| 21 | `21 - Personal - Segurança` | Chamado pelo 20, 22, 30, 34, 41, 47, 61 e 65 | A conferência de segurança de [motor.md](motor.md): limites, alertas, palavras de risco. Roda **depois** do protocolo. **Muda:** energia disponível baixa (DEC-055), suplemento acima do teto (DEC-056), valor crítico de exame (DEC-065), IMC por idade de 14 a 17 (DEC-066) e exame fora da faixa não crítico (DEC-065). Saiu no PR 19a (`sql/024`, DEC-180): as palavras de risco, o sinal da Dani, o alerta, os textos fixos da faixa e os limites da proposta de meta; o aviso ao responsável é um e-mail fixo pelo Resend, sem conteúdo de saúde (DEC-198, DEC-200) |
 | 22 | `22 - Personal - Aplicar proposta` | Webhook | Aplica ou recusa uma proposta; grava `historico_metas` com o `protocolo_usado`. Saiu no PR 19b (`sql/031`, DEC-188), sem IA: confere a proposta (`toada.proposta_para_conferir`), passa pelo 21 e aplica pela `toada.aplicar_proposta` (um passo fixo, J3, DEC-187; se a meta mudou, cai) |
-| 23 | `23 - Personal - Hoje` | Webhook | Devolve o Início: plano do dia, metas, consumo, a mensagem do dia, o que espera a pessoa. De 14 a 17, sem calorias (DEC-063); na gestação fora do Modo profissional, sem meta de calorias (DEC-054). Saiu no PR 19c (`sql/025`, DEC-181), sem IA e sem esperar por ela: o estado, o que espera a pessoa (os alertas de segurança com o texto fixo da faixa, depois a conta pausada ou aguardando o responsável), as metas do 34 sem os limites e sem as chaves de gasto e de calorias de 14 a 17, na gestação e com transtorno alimentar, e se a Dani está aberta (`pode_ir_a_ia`); a proposta (PR 19b), a mensagem do dia (Q-226), a pergunta do dia (Q-227), o treino (entrega 2), o consumo e a água (PRs 21 e 22) vêm vazios até lá |
-| 24 | `24 - Personal - Base` | Chamado pelo 20, 22 e 50 (o 23, quando a mensagem do dia entrar, Q-226) | Busca nos `trechos_protocolo` dos protocolos aprovados (busca de texto do Postgres; pgvector opcional), pela faixa da pessoa e pelo Modo profissional, e devolve os trechos com o id e a versão do protocolo (DEC-053). Saiu no PR 19a (`sql/024`, DEC-180), com a busca de texto, sem pgvector |
+| 23 | `23 - Personal - Hoje` | Webhook | Devolve o Início: plano do dia, metas, consumo, a mensagem do dia, o que espera a pessoa. De 14 a 17, sem calorias (DEC-063); na gestação fora do Modo profissional, sem meta de calorias (DEC-054). Saiu no PR 19c (`sql/025`, DEC-181), sem IA e sem esperar por ela: o estado, o que espera a pessoa (os alertas de segurança com o texto fixo da faixa, depois a conta pausada ou aguardando o responsável), as metas do 34 sem os limites e sem as chaves de gasto e de calorias de 14 a 17, na gestação e com transtorno alimentar, e se a Dani está aberta (`pode_ir_a_ia`); a proposta (PR 19b), a mensagem do dia (a IA uma vez por dia, DEC-198), a pergunta do dia (um servidor próprio, sem IA, DEC-198), o treino (entrega 2), o consumo e a água (PRs 21 e 22) vêm vazios até lá |
+| 24 | `24 - Personal - Base` | Chamado pelo 20, 22 e 50 (o 23, quando a mensagem do dia entrar, DEC-198) | Busca nos `trechos_protocolo` dos protocolos aprovados (busca de texto do Postgres; pgvector opcional), pela faixa da pessoa e pelo Modo profissional, e devolve os trechos com o id e a versão do protocolo (DEC-053). Saiu no PR 19a (`sql/024`, DEC-180), com a busca de texto, sem pgvector |
 | 30 | `30 - Comida - Registrar` | Webhook | Grava uma refeição (busca, repetir, texto) e recalcula o dia. Saiu no PR 21a (`sql/026` e `sql/027`, DEC-182): a Comida do dia (C), a busca na base (TACO com as medidas do IBGE; os frequentes primeiro), os recentes para repetir, registrar, ver, mudar e apagar (com desfazer), e as preferências de V4 (restrições, escolhas, o que não gosta e o recipiente da água); o texto livre fica para a Dani (20), a foto para o 31 e o código para o 32. Sem consentimento de saúde, ou à espera do responsável, nada se lê nem se grava; de 14 a 17, na gestação e com transtorno alimentar, nenhuma caloria, carboidrato nem gordura sai; não guarda execução |
 | 31 | `31 - Comida - Foto` | Webhook | A foto da refeição (C2), pela visão do Claude (o Sonnet 5.5, DEC-186). Saiu no PR da foto (`sql/032`, DEC-190): confere o pedido (o tamanho, o tipo da imagem) e a sessão, pergunta à `toada.pode_foto` (a chave `foto_prato`, a credencial, as instruções publicadas, a porta da IA e o consentimento das fotos; de 14 a 17, também o do responsável), monta o pedido no banco (`toada.pedido_foto`, com a lista fechada da TACO), põe a imagem só no corpo do HTTP, manda à Messages API e devolve a resposta à `toada.conferir_foto`, que converte os itens pela base; devolve o que foi entendido para C3, sem gravar a refeição. A foto nunca entra no banco e nenhuma execução é guardada (DEC-029). Desligado até o ensaio das 50 fotos e o SQL da `foto_credencial` (DEC-193); até lá, `foto_ligada()` é falsa e C2 abre na busca (DEC-182) |
-| 32 | `32 - Comida - Código de barras` | Webhook | Procura o produto na base própria e, quando precisa, no Open Food Facts (só o código sai do Toada). Saiu no PR 21b (`sql/028`, DEC-184): o código conferido pelo dígito verificador, o produto do Open Food Facts válido por 90 dias, o código sem produto por 7, no máximo 60 perguntas por minuto, a porção sugerida (a última da pessoa ou a do rótulo) e o crédito da ODbL; o registro é o do 30 (origem `codigo`). Sem consentimento de saúde, ou à espera do responsável, nada; de 14 a 17, na gestação e com transtorno alimentar, só a proteína; não guarda execução. A busca por nome nunca vai ao Open Food Facts (Q-236) |
+| 32 | `32 - Comida - Código de barras` | Webhook | Procura o produto na base própria e, quando precisa, no Open Food Facts (só o código sai do Toada). Saiu no PR 21b (`sql/028`, DEC-184): o código conferido pelo dígito verificador, o produto do Open Food Facts válido por 90 dias, o código sem produto por 7, no máximo 60 perguntas por minuto, a porção sugerida (a última da pessoa ou a do rótulo) e o crédito da ODbL; o registro é o do 30 (origem `codigo`). Sem consentimento de saúde, ou à espera do responsável, nada; de 14 a 17, na gestação e com transtorno alimentar, só a proteína; não guarda execução. A busca por nome nunca vai ao Open Food Facts (DEC-198) |
 | 33 | `33 - Comida - Água` | Webhook | Grava um registro de água. Saiu no PR 21a (`sql/026`, DEC-182): a água do dia com a meta (sem meta com doença renal, DEC-056), "+ água" com o recipiente da pessoa, mudar e apagar; não guarda execução |
 | 34 | `34 - Comida - Metas` | Chamado e webhook | Calcula gasto e metas do dia; recebe mudança de meta. **Muda:** pelos protocolos aprovados (as fórmulas de [motor.md](motor.md) sem protocolo), grava o `protocolo_usado`; gestação e lactação sem meta de calorias fora do Modo profissional (DEC-054); doença renal sem meta de proteína (DEC-056); devolve "Por que este número" (a conta, os dados, o protocolo e a última mudança, DEC-063). Saiu no PR 17 (`sql/021`, DEC-174): a conta do Começo, "Mudar meta" dentro dos limites fixos e o `historico_metas`; não guarda execução |
 | 35 | `35 - Comida - Ideias` | Chamado e webhook | Monta as ideias de refeição do dia por grupos e por horário, com trocas da mesma família, respeitando `restricoes`, `escolhas_alimentares` e `nao_gosta`; no Modo profissional, o plano de refeições com substituições e a proteína por refeição (DEC-052, DEC-063) |
@@ -183,12 +184,12 @@ Nome `NN - Área - Nome`, arquivo com o mesmo nome (ver o `CLAUDE.md`).
 | 40 | `40 - Treino - Plano` | Chamado e webhook | Monta ou ajusta os planos (IA dentro de regras). **Muda:** pelos protocolos aprovados e o catálogo; usa `local_treino` e `maior_treino_recente`; corrida até 21 km, maratona e ultra só no Modo profissional; de 14 a 17, o longão sobe no máximo 5% (DEC-059, DEC-061) |
 | 41 | `41 - Treino - Sessão` | Webhook | Grava séries e sessões; devolve a carga sugerida |
 | 42 | `42 - Treino - Atividade` | Webhook | Grava corrida, caminhada e bike; calcula o gasto |
-| 43 | `43 - Treino - Relógios: conexão` | Webhook | Conectar (DEC-086): grava o consentimento pelo 12, monta o endereço de autorização da Polar ou da Zepp (com um `state` de uso único contra falsificação), recebe a volta, troca o código pelo token (o da Polar vale 10 minutos), **cifra** o token e, na Polar, registra a pessoa (`POST /v3/users`). Desconectar: revoga (Polar: `DELETE /v3/users/{id}`; Zepp: não confirmado), apaga o token na hora e mantém ou apaga os dados importados, como a pessoa escolheu. Também é chamado pelo 14 na exclusão da conta |
+| 43 | `43 - Treino - Relógios: conexão` | Webhook | Conectar (DEC-086): grava o consentimento pelo 12, monta o endereço de autorização da Polar (com um `state` de uso único contra falsificação), recebe a volta, troca o código pelo token (o da Polar vale 10 minutos), **cifra** o token e, na Polar, registra a pessoa (`POST /v3/users`). Desconectar: revoga (Polar: `DELETE /v3/users/{id}`), apaga o token na hora e mantém ou apaga os dados importados, como a pessoa escolheu. Também é chamado pelo 14 na exclusão da conta |
 | 45 | `45 - Treino - Polar` | Webhook da Polar (não é chamado pelo app) | Confere a assinatura HMAC SHA-256 (`Polar-Webhook-Signature`) e responde 200 na hora; depois busca o dado do evento (treino com amostras, zonas, rota e FIT; atividade do dia; sono; Nightly Recharge; FC contínua; dados físicos; SleepWise) com o token da pessoa, grava cru e chama o 47. Cada evento é tratado uma vez só (`relogio_eventos_vistos`). Sem dado de saúde no log |
-| 46 | `46 - Treino - Zepp` | Webhook e busca (entrega 6) | O mesmo do 45 para a Zepp: os treinos em FIT, os passos, o sono, a FC de repouso, a VFC, a "bateria do corpo", o estresse e o SpO2, pelo que a parceria liberar (campos não confirmados) |
+| ~~46~~ | ~~`46 - Treino - Zepp`~~ | Saiu (DEC-203): não é construído | Era o mesmo do 45 para a Zepp: os treinos em FIT, os passos, o sono, a FC de repouso, a VFC, a "bateria do corpo", o estresse e o SpO2, pelo que a parceria liberar (campos não confirmados) |
 | 47 | `47 - Treino - Juntar e calcular` | Chamado pelo 42, 45 e 46 | A regra que junta os treinos repetidos (peça 15 de [motor.md](motor.md), DEC-087); o gasto com os dois números (peça 16, DEC-081); a carga da sessão; a passada calculada; as linhas de base da VFC e da FC de repouso; os padrões de risco (peça 17), pela conferência do 21. Depois, chama o 48 e o 44 (sinais do deload) |
 | 48 | `48 - Treino - Análise da sessão` | Chamado pelo 47 e webhook | A peça 18: escolhe as sessões parecidas, mede as diferenças contra a menor mudança que importa, junta o contexto (sono, VFC, FC de repouso, carga, clima) e chama a IA só com isso (sem a rota, sem o traçado do ECG); grava `analise_sessao` com o `protocolo_usado` e pede ao 50 o aviso "chegou da Polar" (DEC-088) |
-| 49 | `49 - Treino - Relógios: conferência diária` | Todo dia, de madrugada | Na Polar: as *pull notifications* (o que o webhook perdeu) e os dados sem webhook (temperatura, contato com a pele, ECG e SpO2, pelos últimos 28 dias). Na Zepp: os últimos 28 dias. Os tokens que vencem em 30 dias (a pessoa recebe "A conexão com a Polar venceu" na hora certa). O webhook da Polar desligado por 7 dias de falha: religa e registra a falha (DEC-018) |
+| 49 | `49 - Treino - Relógios: conferência diária` | Todo dia, de madrugada | Na Polar: as *pull notifications* (o que o webhook perdeu) e os dados sem webhook (temperatura, contato com a pele, ECG e SpO2, pelos últimos 28 dias). Os tokens que vencem em 30 dias (a pessoa recebe "A conexão com a Polar venceu" na hora certa). O webhook da Polar desligado por 7 dias de falha: religa e registra a falha (DEC-018) |
 | 44 | `44 - Treino - Ciclo` | Chamado (pelo 40, 41, 42 e 61) e webhook | A fase do ciclo (`fase_treino`), a próxima semana leve (deload por calendário e por sinais), a carga da sessão (esforço × minutos) e a da semana, as séries por músculo contra a faixa (DEC-059, DEC-063) |
 | 50 | `50 - Avisos - Agenda` | A cada 15 minutos | Vê quem tem gatilho agora ([ia.md](ia.md), seção 3), respeita limites e silêncio (21h às 8h até os horários serem confirmados, DEC-062), gera o texto com os trechos do 24 e manda para o 51 |
 | 51 | `51 - Avisos - Enviar` | Chamado | Manda pelo canal da pessoa (Web Push ou e-mail) e grava o `aviso_enviado`. Web Push exige assinar com chaves VAPID e cifrar o conteúdo; a RXSync já faz isso no n8n (`central_push`, `painel_push` e `scripts/vapid_teste.mjs` no `rxsync-sistema`) |
@@ -223,7 +224,7 @@ restrito.
 | Treino | `planos` (com a `fase_treino` e o `protocolo_usado`), `planos_itens`, `sessoes_treino` (com a carga da sessão), `series`, `atividades` |
 | Sono | `registros_dia` (sono, disposição, dor) |
 | Relógios (DEC-082, DEC-086) | `conexoes_relogio` (fabricante, estado, datas, versão do consentimento, id da pessoa no fabricante), `tokens_relogio` (separada, cifrada, só os workflows 43, 45, 46 e 49 leem), `treinos_importados`, `amostras_treino`, `rotas_treino` (nunca vão à IA), `noites_relogio`, `recuperacao_relogio` (VFC, FC da noite, respiração, Nightly Recharge, "bateria do corpo"), `atividade_dia_relogio`, `saude_relogio` (SpO2, ECG com o traçado, temperatura, FC de 24 h, SleepWise, estresse), `padroes_risco_relogio`, `analises_sessao`, `relogio_eventos_vistos`. Tudo com `pessoa_id` e a `fonte`; apaga em cascata na exclusão da conta |
-| Personal | `mensagens` (a conversa, até a exclusão, J11), `propostas` (uma esperando por pessoa, J3) e `resumo_conversa` (uma linha por pessoa, DEC-178), no `sql/031` (DEC-188); `memoria` (Q-252) |
+| Personal | `mensagens` (a conversa, até a exclusão, J11), `propostas` (uma esperando por pessoa, J3) e `resumo_conversa` (uma linha por pessoa, DEC-178), no `sql/031` (DEC-188); `memoria` (com V7, DEC-198) |
 | Avisos | `inscricoes_push`, `avisos_enviados`, `preferencias_avisos` |
 | Acesso (DEC-150) | `pedidos_acesso` (o e-mail, o estado, as datas, o resumo do código do link; [acesso.md](acesso.md)) |
 | Administrador | `admin_acesso`, `admin_codigos`, `admin_tentativas`, `admin_sessoes`, `admin_lembrancas`, `admin_registro` (as seis no `013_admin_entrada`, DEC-147), `admin_chaves` (`modo_profissional` e `foto_prato`: ligada ou não e quando; quem mudou fica no registro), `uso_ia`, `precos_ia` e `dolar` (as quatro no `016_admin_telas`, DEC-157; as falhas ficam no grupo Sistema) |
@@ -261,7 +262,7 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
 | `POST /atividade` | 42 | Corrida, caminhada, bike (e o esforço de um treino importado) |
 | `GET /relogios`, `POST /relogio/:fabricante/conectar`, `GET /relogio/:fabricante/volta`, `POST /relogio/:fabricante/desconectar` | 43 | Apps conectados (V9, V9a, V9b); a volta é o endereço de retorno do OAuth |
 | `POST /polar` | 45 | Webhook da Polar (não é chamado pelo app) |
-| `POST /zepp` | 46 | Avisos da Zepp (entrega 6; não é chamado pelo app) |
+| ~~`POST /zepp`~~ | ~~46~~ | Saiu com a Zepp (DEC-203) |
 | `GET /treino/analise/:id`, `POST /treino/mesmo` | 48, 47 | A análise da sessão (T11) e a resposta a "É o mesmo?" |
 | `POST /peso`, `GET /evolucao` | 60, 62 | Evolução |
 | `POST /medidas`, `POST /medidas/bioimpedancia`, `POST /medidas/bioimpedancia/confirmar`, `POST /teste` | 64 | Medidas do corpo (E6, E6a) e testes (E9) |
@@ -307,7 +308,7 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
   (DEC-186). Nada de outro provedor no lugar. A recusa do modelo (`stop_reason` "refusal") não é falha: vai o texto
   fixo de segurança da faixa, se a mensagem tem sinal de risco (`toada.conferir_seguranca`), ou o texto fixo curto de
   que a Dani não pode ajudar com isso ali; conta como evento, sem o texto, e não vai ao 01.
-- **De 14 a 17, a Dani fechada até a segurança infantil** (Q-250): a `toada.pode_ir_a_ia` devolve
+- **De 14 a 17, a Dani fechada até a segurança infantil** (DEC-198): a `toada.pode_ir_a_ia` devolve
   `aguardando_seguranca_infantil` enquanto a chave `ia_14_a_17` (`sql/030`) estiver desligada; ela liga por um SQL
   novo, no PR que puser o system prompt de segurança infantil da Anthropic nas instruções de 14 a 17.
 - **Sem pagamento:** o Toada é gratuito e só por convite (DEC-150); não há cartão, CPF nem cobrança. O pedido de acesso
@@ -344,7 +345,7 @@ Tudo acima está desenhado. Os workflows entram na mesma ordem das entregas de [
 | 3. Corrida, caminhada e bike | 42 e 63 (clima); no 40, as zonas e os planos até 21 km. **A Polar (DEC-084):** 43, 45, 47, 48 e 49 |
 | 4. Evolução | 60, 61 e 62; 64 (medidas e testes), 65 (exames) e 66 (retorno do mês); os itens do Modo profissional no 35, 36 e 40 |
 | 5. Voz | A voz no 30 e entrar com Apple ou Google no 10 |
-| 6. Zepp (por último, DEC-084) | 46, e a parte da Zepp no 43 e no 49 |
+| ~~6. Zepp~~ | Saiu (DEC-203): o 46 e a parte da Zepp no 43 e no 49 não são construídos |
 
 ## Questões abertas para o Jean
 
@@ -355,51 +356,38 @@ Todas respondidas:
 2. ~~Qual IA~~ → só o Claude, da Anthropic (DEC-186, que substituiu a DEC-016): o Sonnet 5.5 na conversa, nas
    propostas e na foto; o Haiku 5.5 no simples; a foto pela visão do Claude (o 31, DEC-190), ligada depois do teste
    das 50 fotos ([tecnico.md](../pesquisa/tecnico.md)).
-3. **Domínio** → antes do lançamento, tarefa do Jean (Q-183, DEC-103).
+3. ~~Domínio~~ → sem domínio, de vez: o GitHub Pages (DEC-203, que respondeu a Q-183).
 4. ~~Onde servir o app~~ → GitHub Pages (DEC-015).
 5. ~~Faixas dos workflows~~ → valem, com a 70–79 (DEC-030).
 6. ~~Avisos de falha~~ → só na área do administrador (DEC-018).
 7. ~~Onde fica a base técnica~~ → em `conhecimento/`, publicada pelo 04; só o aprovado vale (DEC-051, DEC-053).
-8. ~~Relógios~~ → os workflows 43 e 45 a 49; a Polar na entrega 3 e a Zepp na 6 (DEC-084 a DEC-088).
+8. ~~Relógios~~ → os workflows 43, 45 e 47 a 49; a Polar na entrega 3 (DEC-084 a DEC-088); a Zepp saiu (DEC-203).
 
-Em aberto, da comida e da água (DEC-182 e DEC-184; também em [questoes-abertas.md](../questoes-abertas.md)):
+Da comida e da água, da conversa e da foto (DEC-182, DEC-184, DEC-188 e DEC-190), respondidas pelo Jean em 09/12/2026
+como sugeridas (DEC-198):
 
-9. ~~Q-230 A foto fora do PR 21a~~ → o 31 saiu num PR próprio (DEC-190); liga depois do ensaio das 50 fotos, e
+9. ~~A foto fora do PR 21a~~ → o 31 saiu num PR próprio (DEC-190); liga depois do ensaio das 50 fotos, e
    "Tirar foto" volta a ser a ação principal de C2.
-10. **Q-231 O que a base não marca.** Alergênicos vazios; origem animal só onde é clara; suco e temperos fora das
-    frutas e verduras; a lupa também nas preparações da TACO. **Sugestão:** manter; o CRN escreve a regra dos
-    alergênicos antes do 35.
-11. **Q-232 As faixas do número aproximado.** Base 20%, código 10% (propostas), foto 40%. **Sugestão:** manter até o
-    teste das 50 fotos e a revisão do CRN.
-12. **Q-234 A fila sem internet.** Só o que já estava na tela, com o `id_local`. **Sugestão:** sim.
-13. **Q-235 A conta à espera do responsável.** A comida e a água não gravam nada. **Sugestão:** sim, como o resto da
-    saúde.
-14. **Q-236 A busca nunca vai ao Open Food Facts na hora.** **Sugestão:** sim; o Open Food Facts só no 32, com o
-    código.
-15. **Q-237 As medidas caseiras do IBGE.** Usadas com a citação em cada linha. **Sugestão:** sim; tarefa jurídica do
-    Jean.
-16. **Q-238 Os meus dados sem calorias.** De 14 a 17, na gestação e com transtorno alimentar, os itens saem sem as
-    calorias, o carboidrato e a gordura; o sódio em mg, para ninguém. **Sugestão:** não mostrar (proteção da DEC-063
-    acima da portabilidade; o dado continua no banco e sai se a pessoa deixar de estar na regra).
-17. **Q-241 Os alergênicos do Open Food Facts.** Ficam fora (vazios), como na TACO. **Sugestão:** manter até a regra
-    do CRN.
-18. **Q-242 Os prazos e o teto do código.** O produto vale 90 dias, o código sem produto 7, e no máximo 60 perguntas
-    por minuto. **Sugestão:** manter.
-19. **Q-243 O crédito da ODbL.** A menção em C4 e na busca, e a base sem publicar. **Sugestão:** basta; tarefa
-    jurídica do Jean.
-20. **Q-253 O `anthropic-version` da credencial.** A credencial do n8n pode mandar o dela, e o 20 manda o da DEC-186.
-    **Sugestão:** o primeiro "Ensaio da Dani" confere, antes de ligar o 20.
-21. **Q-257 Os números da conversa só por SQL.** A `ia_config` não tem tela. **Sugestão:** manter até a calibração.
-22. **Q-258 O resumo contado como conversa.** A `uso_ia` não tem a função `resumo`. **Sugestão:** um SQL novo, quando o
-    Custo de IA precisar separar.
-23. **Q-259 O ensaio no 79, e não no 78.** Para o 78 não sair do ar sem a credencial; 30 chamadas por rodada.
-    **Sugestão:** manter o 79.
-
-Em aberto, da foto (DEC-190; também em [questoes-abertas.md](../questoes-abertas.md)):
-
-24. **Q-261 O teto de 50 fotos por dia.** A DEC-170 não tem limite diário; o 31 para em 50 por pessoa por dia, o
-    mesmo teto das refeições. **Sugestão:** manter, como proteção contra um laço.
-25. **Q-265 O esforço e o teto da foto.** O esforço `medium` e os 4000 tokens. **Sugestão:** manter até o ensaio das
-    50 fotos, que mostra o custo e o corte.
-26. **Q-267 O tempo de uma rodada do ensaio da foto.** Cada pedido leva 10 fotos nos dois modelos (20 chamadas, uma
-    de cada vez). **Sugestão:** manter; se a Action passar do tempo do webhook, baixar para 5 por pedido.
+10. ~~O que a base não marca~~ → alergênicos vazios; origem animal só onde é clara; suco e temperos fora das frutas e
+    verduras; a lupa também nas preparações da TACO. O CRN escreve a regra dos alergênicos antes do 35.
+11. ~~As faixas do número aproximado~~ → base 20%, código 10% e foto 40%, até o teste das 50 fotos e a revisão do CRN.
+12. ~~A fila sem internet~~ → só o que já estava na tela, com o `id_local`.
+13. ~~A conta à espera do responsável~~ → a comida e a água não gravam nada, como o resto da saúde.
+14. ~~A busca no Open Food Facts~~ → nunca na hora; o Open Food Facts só no 32, com o código.
+15. ~~As medidas caseiras do IBGE~~ → ficam, com a citação em cada linha.
+16. ~~Os meus dados sem calorias~~ → de 14 a 17, na gestação e com transtorno alimentar, os itens saem sem as
+    calorias, o carboidrato e a gordura, e o sódio em mg não sai para ninguém fora do Modo profissional; o dado continua
+    no banco e sai se a pessoa deixar de estar na regra.
+17. ~~Os alergênicos do Open Food Facts~~ → ficam vazios, como na TACO, até a regra do CRN.
+18. ~~Os prazos e o teto do código~~ → o produto vale 90 dias, o código sem produto 7, e no máximo 60 perguntas por
+    minuto.
+19. ~~O crédito da ODbL~~ → a menção em C4 e na busca basta, com a base sem publicar.
+20. ~~O `anthropic-version` da credencial~~ → o "Ensaio da Dani" confere; se a da credencial ganhar, um PR pequeno
+    acerta o pedido.
+21. ~~Os números da conversa~~ → só por SQL novo, sem tela, até a calibração.
+22. ~~O resumo contado como conversa~~ → um SQL novo acrescenta `resumo` à `uso_ia` quando o Custo de IA precisar
+    separar.
+23. ~~O ensaio no 79~~ → fica o 79 (a DEC-187 passa a citar o 79).
+24. ~~O teto de 50 fotos por dia~~ → fica, como proteção contra um laço.
+25. ~~O esforço e o teto da foto~~ → o esforço `medium` e os 4000 tokens, até o ensaio das 50 fotos.
+26. ~~O tempo de uma rodada do ensaio da foto~~ → 10 fotos por pedido; se a Action passar do tempo do webhook, 5.

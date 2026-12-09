@@ -2,6 +2,9 @@
 
 Consultado em 19/11/2026
 
+> **Aviso (DEC-150, DEC-203):** o Toada é gratuito e só para os amigos do Jean, sem venda. O recorte de mercado, de
+> preço e de cobrança desta pesquisa não vale para ele; fica só como registro do que os concorrentes fazem.
+
 ## Resumo
 
 - **Opinião:** Ninguém junta, em português e de forma simples, treino + comida + água/sal com um personal que puxa conversa. Cada concorrente faz bem só uma parte.
@@ -194,14 +197,14 @@ Divididas por grupo para caber no iPad. Preços consultados em 19/11/2026.
 
 ## Questões abertas para o Jean
 
-1. ~~Preço~~ → R$ 19,90/mês ou R$ 149,90/ano, com teste de 7 dias (DEC-013).
+1. ~~Preço~~ → gratuito e só por convite (DEC-150, que substituiu a DEC-013).
 2. ~~Público inicial~~ → todos (DEC-009).
 3. ~~Foco do primeiro mês~~ → tudo desenhado, com a ordem das entregas (DEC-010).
 4. ~~Strava~~ → na entrega 5, só para o próprio atleta e sem treinar IA (DEC-030).
 5. ~~Precisão da comida~~ → número com "~" e a faixa ao tocar (DEC-019); a pergunta do óleo só quando a IA suspeita (DEC-027).
 6. ~~Saúde e responsabilidade~~ → triagem no começo (DEC-027), profissionais por trás (DEC-011).
 7. ~~Sem relógio~~ → funciona só com o celular; integrações na entrega 5 (DEC-010).
-8. ~~Cobrança num site~~ → Asaas, Pix e cartão recorrente (DEC-014).
+8. ~~Cobrança num site~~ → sem cobrança: o Toada é gratuito (DEC-150, que substituiu a DEC-014).
 9. ~~Tom da IA~~ → parceiro (DEC-020); avisos de quem some pela DEC-028.
 
 Todas respondidas.

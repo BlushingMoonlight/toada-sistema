@@ -1,9 +1,15 @@
 # Índice das decisões que valem
 
-Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 176
+Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 182
 decisões valem; 21 substituídas por inteiro ficam de fora. Para ler uma, busque `## DEC-NNN` no decisoes.md e leia só
 o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 
+- **DEC-203** O Toada é só para os amigos do Jean
+- **DEC-202** Quem confirma pelo adolescente é tratado como adulto: só o código no e-mail
+- **DEC-201** O Jean revisa as mensagens fixas de segurança e a lista de palavras de risco
+- **DEC-200** O responsável de 14 a 17 vê só o vínculo e os avisos de segurança
+- **DEC-199** O encarregado de dados do Toada é o próprio Jean
+- **DEC-198** As Q-224 a Q-269 aceitas como sugeridas
 - **DEC-197** As instruções da Dani sem nenhuma caloria para quem não vê calorias
 - **DEC-196** O modelo da conversa da Dani é o Sonnet 5.5
 - **DEC-195** A resposta da API do Claude lida de verdade, e o ensaio que mostra o status e fica vermelho
@@ -14,7 +20,7 @@ o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 - **DEC-190** A foto da refeição pela visão do Claude: o workflow 31 (responde a Q-230) (em parte: DEC-192)
 - **DEC-189** O erro do banco que o workflow responde à pessoa vai ao administrador
 - **DEC-188** A conversa e as propostas da Dani com o Claude: o servidor (workflows 20, 22 e 79)
-- **DEC-187** Os passos da proposta, os textos fixos da Dani, a calibração pelo 78 e a conversa até a exclusão
+- **DEC-187** Os passos da proposta, os textos fixos da Dani, a calibração pelo 78 e a conversa até a exclusão (em parte: DEC-198)
 - **DEC-186** A IA do Toada é só o Claude (a API da Anthropic)
 - **DEC-185** Os grupos da semana e o sal pela lupa: o servidor (workflow 36) e a tela C10
 - **DEC-184** O código de barras pelo Open Food Facts: o servidor (workflow 32) e a tela C4
@@ -43,8 +49,8 @@ o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 - **DEC-158** As Amostras dos protocolos e as telas de Protocolos no servidor
 - **DEC-157** O servidor do resto da área do administrador
 - **DEC-156** O resumo do e-mail do pedido de acesso com chave secreta (HMAC)
-- **DEC-155** O site: os robôs de IA, o prazo, a medição e os guias
-- **DEC-154** Sem domínio próprio por enquanto
+- **DEC-155** O site: os robôs de IA, o prazo, a medição e os guias (em parte: DEC-203)
+- **DEC-154** Sem domínio próprio por enquanto (em parte: DEC-203)
 - **DEC-153** O pedido de acesso: confirmação, recusa, prazos e idade
 - **DEC-152** O protótipo do site aprovado
 - **DEC-151** O site de apresentação do Toada, com "Pedir para entrar"
@@ -60,8 +66,8 @@ o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 - **DEC-141** Um e-mail novo do "Desfazer" para quem perdeu o primeiro
 - **DEC-140** A área do responsável, R3 a R5: as respostas do Jean (em parte: DEC-143, DEC-145)
 - **DEC-139** O fluxo de R3 a R5 (permissões, avisos e tempo de uso, encerrar e excluir)
-- **DEC-138** As telas reais do responsável: o passo 17, V12, a entrada, R, a confirmação e R2
-- **DEC-137** O responsável de 14 a 17 no servidor: o convite, a entrada e a confirmação
+- **DEC-138** As telas reais do responsável: o passo 17, V12, a entrada, R, a confirmação e R2 (em parte: DEC-200)
+- **DEC-137** O responsável de 14 a 17 no servidor: o convite, a entrada e a confirmação (em parte: DEC-202)
 - **DEC-136** As telas reais de Privacidade e dados, Excluir conta e o "Desfazer"
 - **DEC-135** Privacidade e dados no servidor: consentimentos, meus dados e excluir com "Desfazer"
 - **DEC-134** O banco nega o déficit como o app: coração, remédio para emagrecer e IMC baixo
@@ -86,14 +92,14 @@ o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 - **DEC-115** O design em HTML: fluxo, pesquisa, prancheta e código
 - **DEC-114** A tela não fica acesa sozinha no treino
 - **DEC-113** No Hoje, "Falar com a Dani" fica só no botão do topo
-- **DEC-111** Os e-mails do código saem do duartecavalheiro.com, pelo Resend (em parte: DEC-186)
+- **DEC-111** Os e-mails do código saem do duartecavalheiro.com, pelo Resend (em parte: DEC-186, DEC-203)
 - **DEC-110** O Supabase sai: o banco do Toada fica no Postgres do Dokploy
 - **DEC-108** A prova do GitHub pelo crypto do Node, e a publicação compara com o n8n
 - **DEC-107** O primeiro arquivo passa pelo aplicador, e o SQL nunca vai por expressão
 - **DEC-106** O sistema no ar: a regra no banco e os workflows 00 a 03 finos
 - **DEC-105** "O Toada"
 - **DEC-104** O esquema do banco e o projeto do Supabase se chamam `toada`
-- **DEC-103** Sem domínio por enquanto: o app em teste no GitHub Pages
+- **DEC-103** Sem domínio por enquanto: o app em teste no GitHub Pages (em parte: DEC-203)
 - **DEC-102** O app se chama Toada
 - **DEC-094** O Merge passa a ser do orquestrador
 - **DEC-093** O banco é o Supabase (o Toada é o piloto) (em parte: DEC-110)
@@ -105,16 +111,16 @@ o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 - **DEC-087** A regra que junta os treinos repetidos
 - **DEC-086** O consentimento de cada relógio e a desconexão (em parte: DEC-186)
 - **DEC-085** Todo dado da Polar cita a Polar
-- **DEC-084** A Polar agora; a Zepp desenhada e implementada por último
+- **DEC-084** A Polar agora; a Zepp desenhada e implementada por último (em parte: DEC-203)
 - **DEC-083** De 14 a 17, o adolescente conecta o relógio sozinho
 - **DEC-082** Entra tudo o que o relógio dá, e a Dani cruza sem diagnosticar
 - **DEC-081** As calorias do treino: os dois números juntos
-- **DEC-080** As tarefas dos relógios para o Jean (em parte: DEC-186)
+- **DEC-080** As tarefas dos relógios para o Jean (em parte: DEC-186, DEC-203)
 - **DEC-079** O encaixe dos relógios, um PR por documento
 - **DEC-078** Cada dado do relógio tem um uso, e a Dani analisa o treino como um profissional
 - **DEC-077** O Atalho do iPhone e o Apple Saúde saem, sem plano B
 - **DEC-076** A Strava sai do Toada
-- **DEC-075** As integrações são só duas: Polar e Zepp
+- **DEC-075** As integrações são só duas: Polar e Zepp (em parte: DEC-203)
 - **DEC-074** No plano por equivalentes, cada troca dá a mesma proteína
 - **DEC-073** O botão principal das Ideias leva o nome da refeição
 - **DEC-072** O consentimento da primeira foto é um botão só
@@ -125,7 +131,7 @@ o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 - **DEC-067** Os cenários de personas
 - **DEC-066** Medidas corporais
 - **DEC-065** A área de exames (em parte: DEC-186)
-- **DEC-064** Micronutrientes, por grupos
+- **DEC-064** Micronutrientes, por grupos (em parte: DEC-200)
 - **DEC-063** As informações novas
 - **DEC-062** Inferir em vez de perguntar, e os campos novos da avaliação
 - **DEC-061** O começo novo
@@ -148,13 +154,13 @@ o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 - **DEC-044** O tema segue o aparelho; a pessoa pode fixar um
 - **DEC-043** A pessoa não troca o nome da IA
 - **DEC-042** A Dani é feminina
-- **DEC-041** A IA se chama Dani
+- **DEC-041** A IA se chama Dani (em parte: DEC-203)
 - **DEC-040** Direção visual A, "Painel calmo"
 - **DEC-039** As regras da Fase 2 e os links de Merge no fim de toda entrega
 - **DEC-037** O custo da IA é medido na prática (em parte: DEC-186)
 - **DEC-036** O Jean cuida da parte jurídica (em parte: DEC-100)
 - **DEC-035** Aos 17, o responsável tem a mesma área de 14 a 16: o vínculo vale de 14 a 17 (em parte: DEC-150)
-- **DEC-031** O que não é decisão de produto vira tarefa, fora do esqueleto
+- **DEC-031** O que não é decisão de produto vira tarefa, fora do esqueleto (em parte: DEC-199, DEC-200, DEC-201, DEC-202, DEC-203)
 - **DEC-030** Técnica: Strava, bases de alimentos, exclusão e faixas dos workflows (em parte: DEC-076)
 - **DEC-029** Dados e motor
 - **DEC-028** A IA e os avisos
@@ -168,10 +174,10 @@ o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 - **DEC-018** Avisos de falha só na área do administrador
 - **DEC-017** Sem recurso social
 - **DEC-015** O app fica no GitHub Pages
-- **DEC-012** Idade mínima: 14 anos, com regras próprias de 14 a 17
+- **DEC-012** Idade mínima: 14 anos, com regras próprias de 14 a 17 (em parte: DEC-202)
 - **DEC-011** Profissionais responsáveis: sim, mas o desenho não depende deles
 - **DEC-010** Escopo: tudo no esqueleto, com a ordem de implementação
-- **DEC-009** Público: todos, desde o lançamento
+- **DEC-009** Público: todos, desde o lançamento (em parte: DEC-203)
 - **DEC-008** A IA tem um nome próprio
 - **DEC-007** O app abre no Hoje; a conversa fica a 1 toque
 - **DEC-006** Direção de design: Painel do dia, com o tom do Treinador silencioso

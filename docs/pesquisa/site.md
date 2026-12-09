@@ -461,7 +461,7 @@ testadas todo mês nos assistentes e um canal "IA" no Analytics.
    efeito**: o que protege o app e o protótipo é o `noindex` de cada página (já existe), e o sitemap entra pelo Search
    Console numa propriedade de prefixo `https://blushingmoonlight.github.io/toada/`
    ([Search Console, URL-prefix](https://support.google.com/webmasters/answer/10432366), consultado em 06/12/2026).
-   Com domínio próprio (o `toada.app` estava livre em 01/12/2026, `pesquisa/marca.md`), o `robots.txt` passa a valer.
+   Só um domínio próprio faria o `robots.txt` valer, e o Toada não terá domínio (DEC-203).
 2. **A DEC-023 ("Sem página de venda") e a DEC-132 ("quando o Hoje entrar, a raiz do site passa a abrir o app direto
    no começo")** contrariam o site de apresentação na raiz. O PR do site precisa de uma DEC nova que substitua as duas
    nesse ponto: a raiz é o site, o app fica em `app/`.
@@ -473,7 +473,7 @@ testadas todo mês nos assistentes e um canal "IA" no Analytics.
 | `robots.txt` com cada robô pelo nome, Bytespider barrado, `Disallow` das páginas de uso | **Copiar o arquivo já agora** (`Disallow: /app/` e `Disallow: /prototipo/`, sitemap no fim), sabendo que só vale com domínio próprio | Fica pronto para o dia do domínio; o `verificar_design.mjs` já confere o formato |
 | `noindex` em toda página de uso | **Já existe** em `app/` e `prototipo/`; virar regra conferida: toda página fora do site (`app/`, `prototipo/`) com `noindex`; toda página do site sem | Sem `robots.txt` efetivo, é a única barreira |
 | Sem `llms.txt` (DEC-210) | **Copiar** | O Google diz que não usa e que não ajuda nem atrapalha ([AI features](https://developers.google.com/search/docs/appearance/ai-features), 06/12/2026) |
-| `Organization` + `WebSite` + `SoftwareApplication` + `FAQPage` num `@graph` | **Copiar a forma**; `Organization` sem CNPJ e sem endereço enquanto não houver (o repositório é público e nada interno entra); `SoftwareApplication` com `applicationCategory: HealthApplication`, `operatingSystem: Web`, e **uma `Offer` com `price: "0"` e `priceCurrency: "BRL"`** (o Google pede `offers.price` e diz para usar `0` em app sem pagamento) | Ver a pesquisa, seção 3 |
+| `Organization` + `WebSite` + `SoftwareApplication` + `FAQPage` num `@graph` | **Copiar a forma**; `Organization` sem CNPJ e sem endereço, porque o Toada não tem (DEC-203; e o repositório é público, nada interno entra); `SoftwareApplication` com `applicationCategory: HealthApplication`, `operatingSystem: Web`, e **uma `Offer` com `price: "0"` e `priceCurrency: "BRL"`** (o Google pede `offers.price` e diz para usar `0` em app sem pagamento) | Ver a pesquisa, seção 3 |
 | As 7 ofertas conferidas com a tabela de preços | **Não copiar** | O Toada não tem preço (decisão de 05/12/2026) |
 | `aggregateRating`/`review` | **Não usar** | Exigido pelo Google para o resultado rico do app, mas o Toada não tem avaliações; inventar é proibido e enganoso |
 | Conferência Dúvidas = `FAQPage` | **Copiar** | Mesmo motivo; o resultado rico de FAQ saiu do Google em 2026, mas a marcação continua lida |

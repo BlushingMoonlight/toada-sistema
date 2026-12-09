@@ -91,7 +91,7 @@ flowchart TD
     AS["Segurança das pessoas<br/>(só números)"]
     AT["Textos fixos"]
     AR["Protocolos<br/>(DEC-051)"]
-    AG["Relógios<br/>(Polar e Zepp)"]
+    AG["Relógios<br/>(a Polar)"]
     AY["Sistema"]
 
     AH --- AP
@@ -109,7 +109,7 @@ flowchart TD
     AF --> AF2["Falha"]
     AT --> AT2["Texto e versões"]
     AR --> AR2["Protocolo<br/>(texto, versões e Amostras)"]
-    AG --> AG2["Um fabricante<br/>(Polar ou Zepp)"]
+    AG --> AG2["Um fabricante<br/>(a Polar)"]
     AY --> AY2["Entrada e aparelhos"]
     AY --> AY3["Chaves<br/>(com o Modo profissional, DEC-052)"]
 ```
@@ -225,7 +225,7 @@ flowchart TD
   - a energia disponível baixa (DEC-055);
   - a mensagem do passo "Antes do déficit" do começo (DEC-061) e a resposta fixa de suplementos de 14 a 17 (DEC-056).
 - **Texto e versões (2 toques):** a versão em uso, as anteriores (com data) e "Nova versão". A versão nova fica como
-  **rascunho** até "Publicar" (nível 3); quem revisa o texto antes de publicar é a tarefa Q-016 (e, nos textos acima, o
+  **rascunho** até "Publicar" (nível 3); quem revisa os textos fixos de segurança antes de publicar é o Jean (DEC-201; e, nos textos acima, o
   CRN ou o médico, DEC-058). Publicar grava no registro quem e quando.
 
 ### Protocolos — 1 toque
@@ -252,9 +252,9 @@ flowchart TD
 
 ### Relógios — 1 toque (DEC-084, DEC-086)
 
-- **Para que serve:** saber se a Polar e a Zepp estão entregando, sem ver o dado de ninguém.
+- **Para que serve:** saber se a Polar está entregando, sem ver o dado de ninguém (a Zepp saiu, DEC-203).
 - **Ação principal:** abrir o fabricante com problema (ou a Polar, se tudo estiver bem).
-- **O que mostra, por fabricante** (a Polar desde a entrega 3; a Zepp só na entrega 6):
+- **O que mostra, por fabricante** (a Polar, desde a entrega 3):
   1. **o estado da ligação:** o cliente da API ativo; na Polar, o webhook ativo ou desligado (ela desliga sozinha
      depois de 7 dias de falha) e a última entrega recebida;
   2. **as entregas:** quantas chegaram nas últimas 24 horas e na semana, quantas falharam e por quê (assinatura do
@@ -323,13 +323,14 @@ Detalhe em [arquitetura.md](arquitetura.md) (faixa 70–79, DEC-030):
   no Merge com o motor do app (DEC-067, DEC-158).
 - **04 - Sistema - Publicar conhecimento:** grava os protocolos de `conhecimento/` no banco, no Merge (DEC-051).
 - **01 - Sistema - Falhas:** grava cada falha só com o tipo do erro; a área do administrador lê dali.
-- **43, 45 a 49 - Treino - Relógios:** a conexão, o webhook da Polar, a Zepp, a regra que junta, a análise e a
+- **43, 45, 47 a 49 - Treino - Relógios:** a conexão, o webhook da Polar, a regra que junta, a análise e a
   conferência diária; a área lê só os números deles (entregas, falhas, limite de uso, conexões).
 
 ## Questões abertas para o Jean
 
-Quem revisa os textos fixos de segurança antes de "Publicar" é a tarefa Q-016, tarefa jurídica do Jean (DEC-031,
-DEC-036); os textos novos de exame e de micronutrientes passam também pelo CRN ou pelo médico (DEC-058).
+Quem revisa os textos fixos de segurança e a lista de palavras de risco antes de "Publicar" é o Jean, e o advogado
+confere na revisão geral (DEC-201); os textos novos de exame e de micronutrientes passam também pelo CRN ou pelo médico
+(DEC-058). Nenhuma em aberto.
 
 - ~~Q-215 Pausa e reativação de 14 a 17~~ → o responsável confirmado recebe o mesmo aviso, sem o motivo (DEC-160).
 - ~~Q-207 a Q-209 O pedido de acesso~~ → a confirmação, a recusa, os prazos e a idade (DEC-153).
@@ -339,8 +340,5 @@ DEC-036); os textos novos de exame e de micronutrientes passam também pelo CRN 
 - ~~Q-202 Como a primeira senha é criada~~ → por um código no e-mail, como na Central da RXSync (DEC-146).
 - ~~Q-174 Digitar o nome conta como toque?~~ → conta sempre (DEC-089).
 - ~~Q-162 Ao desligar o Modo profissional~~ → volta na próxima abertura, com uma mensagem da Dani (DEC-068).
-
-Em aberto (do PR 19b, DEC-188; também em [questoes-abertas.md](../questoes-abertas.md)):
-
-- **Q-260** A recusa do modelo conta em Segurança como `recusa_ia`, sem a pessoa e sem o texto. **Sugestão:** manter;
-  se as recusas subirem, o "Ensaio da Dani" mostra qual cenário recusa.
+- ~~Q-260 A recusa do modelo em Segurança~~ → conta como `recusa_ia`, sem a pessoa e sem o texto; se as recusas
+  subirem, o "Ensaio da Dani" mostra qual cenário recusa (DEC-198).

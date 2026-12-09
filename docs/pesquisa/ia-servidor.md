@@ -281,7 +281,7 @@ Fonte principal: [seus dados na API](https://developers.openai.com/api/docs/guid
 
 ### Recomendação (opinião)
 
-> **Depois:** a DEC-186 trocou pela Anthropic (09/12/2026): a regra dos menores passa a ser a da Anthropic (Q-249, Q-250; [seção 7](#7-o-pedido-ao-claude-dec-186-09122026)).
+> **Depois:** a DEC-186 trocou pela Anthropic (09/12/2026): a regra dos menores passa a ser a da Anthropic (DEC-198; [seção 7](#7-o-pedido-ao-claude-dec-186-09122026)).
 
 1. **O consentimento do responsável (DEC-035) precisa citar a IA e a OpenAI** de forma explícita: a seção 3.3(c) do
    contrato pede o consentimento dos pais para o menor usar os serviços da OpenAI. O vínculo de 14 a 17 já cobre a
@@ -590,7 +590,7 @@ ao vivo"; a retenção, da Central de Privacidade da Anthropic, consultada em 09
   é usado.
 - De 14 a 17, a Dani fica fechada até o system prompt de segurança infantil da Anthropic estar nas instruções: a
   `toada.pode_ir_a_ia` devolve `aguardando_seguranca_infantil` enquanto a chave `ia_14_a_17` (`sql/030`) estiver
-  desligada (Q-250).
+  desligada (DEC-198).
 - Nenhum `fallbacks`: o pedido nunca vai a outro modelo sem a conferência. Nenhum dos recursos que guardam dado (Files,
   Batches, threads, Managed Agents, Skills): a `scripts/trava_ia.mjs` recusa todos, e qualquer menção à OpenAI.
 - Qualquer erro da lista acima (sem crédito, 429, 529, 5xx, 401, 403) ou o tempo esgotado vira a mensagem fixa "a Dani volta logo": o app segue sem a IA (metas, registros e

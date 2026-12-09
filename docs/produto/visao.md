@@ -10,8 +10,9 @@ a água e o descanso, para ela evoluir na academia sem trabalho manual.
 
 ## Para quem é
 
-Para quem quer evoluir na academia: começar, voltar, ganhar massa, perder gordura ou só ser mais saudável. **Todos
-desde o lançamento**: iniciantes, quem está voltando e quem já treina (DEC-009). A partir de **14 anos**; de 14 a 17,
+Para quem quer evoluir na academia: começar, voltar, ganhar massa, perder gordura ou só ser mais saudável. **Os amigos
+do Jean, por convite** (DEC-150, DEC-203): iniciantes, quem está voltando e quem já treina (DEC-009). O Toada não é
+vendido nem lançado: fica no endereço do GitHub Pages, sem marca, sem @ e sem domínio. A partir de **14 anos**; de 14 a 17,
 com o modo adolescente, sem perda de peso nem déficit (DEC-012). A pessoa
 treina musculação, corre ou caminha, pedala, ou mistura tudo. Ela não quer preencher planilha nem pesar cada grão de
 arroz. Quer alguém que diga o que fazer hoje e que perceba quando ela sumiu.
@@ -64,8 +65,8 @@ arroz. Quer alguém que diga o que fazer hoje e que perceba quando ela sumiu.
 
 ## Questões abertas para o Jean
 
-1. ~~Público inicial~~ → todos desde o lançamento (DEC-009).
-2. ~~Foco do lançamento~~ → tudo no esqueleto, com a ordem de implementação (DEC-010).
+1. ~~Público inicial~~ → todos os níveis (DEC-009), só os amigos do Jean, por convite (DEC-203).
+2. ~~Foco do lançamento~~ → tudo no esqueleto, com a ordem de implementação (DEC-010); não há lançamento (DEC-203).
 3. ~~Modelo de negócio~~ → gratuito e só por convite (DEC-150, substitui a DEC-013).
 4. ~~Idade mínima~~ → 14 anos, com o modo adolescente de 14 a 17 (DEC-012).
 5. ~~Profissionais por trás~~ → sim, sem o desenho depender deles (DEC-011).
