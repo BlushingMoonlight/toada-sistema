@@ -47,7 +47,7 @@ CREATE TABLE IF NOT EXISTS toada.clima_dia (
   buscado_em  timestamptz   NOT NULL DEFAULT now(),
   PRIMARY KEY (latitude, longitude, dia)
 );
-COMMENT ON TABLE toada.clima_dia IS 'O clima de um dia numa cidade (clima_dia de dados.md, DEC-252), do Open-Meteo, pelo workflow 63 às 5h. Sem pessoa_id; o que tem mais de 3 dias sai quando o dia novo entra.';
+COMMENT ON TABLE toada.clima_dia IS 'O clima de um dia numa cidade (clima_dia de dados.md, DEC-252), do Open-Meteo, pelo workflow 63 às 5h. Sem pessoa_id; fica o de hoje e dos 2 dias antes; o mais velho sai quando o dia novo entra.';
 COMMENT ON COLUMN toada.clima_dia.latitude IS 'A latitude da cidade, com duas casas (a mesma da toada.cidades_pessoa).';
 COMMENT ON COLUMN toada.clima_dia.longitude IS 'A longitude da cidade, com duas casas.';
 COMMENT ON COLUMN toada.clima_dia.dia IS 'O dia da previsão (Brasília).';
@@ -149,14 +149,22 @@ AS $fn$
 DECLARE
   v_n integer := 0;
   v_i jsonb;
+  v_dia date;
 BEGIN
   IF jsonb_typeof(p_dados) IS DISTINCT FROM 'array' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'pedido_invalido'); END IF;
   FOR v_i IN SELECT x FROM jsonb_array_elements(p_dados) x LIMIT 500 LOOP
     CONTINUE WHEN jsonb_typeof(v_i -> 'latitude') IS DISTINCT FROM 'number' OR jsonb_typeof(v_i -> 'longitude') IS DISTINCT FROM 'number'
       OR jsonb_typeof(v_i -> 'temp_max') IS DISTINCT FROM 'number' OR coalesce(v_i ->> 'dia', '') !~ '^\d{4}-\d{2}-\d{2}$';
-    CONTINUE WHEN (v_i ->> 'temp_max')::numeric NOT BETWEEN -30 AND 60;
+    CONTINUE WHEN (v_i ->> 'temp_max')::numeric NOT BETWEEN -30 AND 60
+      OR (v_i ->> 'latitude')::numeric NOT BETWEEN -34 AND 6 OR (v_i ->> 'longitude')::numeric NOT BETWEEN -74 AND -28;
+    -- Uma data que não existe (2026-02-31) é pulada, sem derrubar o resto.
+    BEGIN
+      v_dia := (v_i ->> 'dia')::date;
+    EXCEPTION WHEN others THEN
+      CONTINUE;
+    END;
     INSERT INTO toada.clima_dia (latitude, longitude, dia, temp_max, temp_min, umidade_max, chuva_prob, buscado_em)
-    VALUES (round((v_i ->> 'latitude')::numeric, 2), round((v_i ->> 'longitude')::numeric, 2), (v_i ->> 'dia')::date,
+    VALUES (round((v_i ->> 'latitude')::numeric, 2), round((v_i ->> 'longitude')::numeric, 2), v_dia,
             round((v_i ->> 'temp_max')::numeric, 1),
             CASE WHEN jsonb_typeof(v_i -> 'temp_min') = 'number' AND (v_i ->> 'temp_min')::numeric BETWEEN -30 AND 60 THEN round((v_i ->> 'temp_min')::numeric, 1) END,
             CASE WHEN jsonb_typeof(v_i -> 'umidade_max') = 'number' AND (v_i ->> 'umidade_max')::numeric BETWEEN 0 AND 100 THEN round((v_i ->> 'umidade_max')::numeric) END,
@@ -166,11 +174,12 @@ BEGIN
       umidade_max = EXCLUDED.umidade_max, chuva_prob = EXCLUDED.chuva_prob, buscado_em = now();
     v_n := v_n + 1;
   END LOOP;
-  DELETE FROM toada.clima_dia WHERE dia < toada.hoje_brasilia() - 3;
+  -- Fica o clima de hoje e dos 2 dias antes (3 dias ao todo).
+  DELETE FROM toada.clima_dia WHERE dia < toada.hoje_brasilia() - 2;
   RETURN jsonb_build_object('ok', true, 'gravados', v_n);
 END
 $fn$;
-COMMENT ON FUNCTION toada.gravar_clima(jsonb) IS 'Workflow 63 (todo dia às 5h): grava o clima do dia de cada cidade e tira o que tem mais de 3 dias.';
+COMMENT ON FUNCTION toada.gravar_clima(jsonb) IS 'Workflow 63 (todo dia às 5h): grava o clima do dia de cada cidade e tira o que passou de 3 dias (hoje e os 2 antes ficam).';
 
 -- { cidade: { nome, estado }, temp_max, temp_min, umidade_max, chuva_prob } de hoje; só { cidade } sem a previsão;
 -- '{}' sem cidade.

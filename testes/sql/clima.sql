@@ -63,7 +63,9 @@ BEGIN
   r := toada.gravar_clima(jsonb_build_array(
          jsonb_build_object('latitude', -27.6, 'longitude', -48.55, 'dia', hoje, 'temp_max', 32.4, 'temp_min', 22, 'umidade_max', 85, 'chuva_prob', 70),
          jsonb_build_object('latitude', -27.6, 'longitude', -48.55, 'dia', 'ontem', 'temp_max', 30),
-         jsonb_build_object('latitude', -27.6, 'longitude', -48.55, 'dia', hoje, 'temp_max', 99)));
+         jsonb_build_object('latitude', -27.6, 'longitude', -48.55, 'dia', hoje, 'temp_max', 99),
+         jsonb_build_object('latitude', -27.6, 'longitude', -48.55, 'dia', '2026-02-31', 'temp_max', 25),
+         jsonb_build_object('latitude', 1000, 'longitude', -48.55, 'dia', hoje, 'temp_max', 25)));
   n := n + 1; ASSERT r ->> 'gravados' = '1', 'só o que vale entra: ' || r::text;
   n := n + 1; ASSERT NOT EXISTS (SELECT 1 FROM toada.clima_dia WHERE dia = hoje - 10), 'o velho sai';
   n := n + 1; ASSERT (SELECT count(*) FROM toada.cidades_para_clima()) = 0, 'com o clima de hoje, nada a buscar';

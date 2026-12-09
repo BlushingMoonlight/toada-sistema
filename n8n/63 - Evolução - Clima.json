@@ -618,7 +618,7 @@
         1000
       ],
       "parameters": {
-        "jsCode": "// Uma linha por cidade, na mesma ordem das cidades lidas; o que não veio fica de fora e conta como falha.\nconst cidades = $('Ler as cidades').all();\nconst dados = []; let falhas = 0;\n$input.all().forEach((it, i) => {\n  const c = (cidades[i] || {}).json || {}; const r = it.json || {};\n  const d = r.statusCode === 200 && r.body && r.body.daily ? r.body.daily : null;\n  const max = d && Array.isArray(d.temperature_2m_max) ? d.temperature_2m_max[0] : null;\n  if (!d || typeof max !== 'number' || !Array.isArray(d.time)) { falhas++; return; }\n  const um = (k) => Array.isArray(d[k]) && typeof d[k][0] === 'number' ? d[k][0] : null;\n  dados.push({ latitude: Number(c.latitude), longitude: Number(c.longitude), dia: d.time[0], temp_max: max,\n    temp_min: um('temperature_2m_min'), umidade_max: um('relative_humidity_2m_max'), chuva_prob: um('precipitation_probability_max') });\n});\nreturn [{ json: { dados: JSON.stringify(dados), falhas, total: cidades.length } }];\n",
+        "jsCode": "// Uma linha por cidade, na mesma ordem das cidades lidas; o que não veio fica de fora e conta como falha.\n// A cidade de cada resposta vem pelo item de origem (itemMatching), nunca pela posição: a que caiu pela saída de erro\n// do \"Buscar a previsão\" vai direto ao registro da falha e não chega aqui.\nconst dados = []; let falhas = 0;\n$input.all().forEach((it, i) => {\n  const c = $('Ler as cidades').itemMatching(i).json || {}; const r = it.json || {};\n  const d = r.statusCode === 200 && r.body && r.body.daily ? r.body.daily : null;\n  const max = d && Array.isArray(d.temperature_2m_max) ? d.temperature_2m_max[0] : null;\n  if (!d || typeof max !== 'number' || !Array.isArray(d.time)) { falhas++; return; }\n  const um = (k) => Array.isArray(d[k]) && typeof d[k][0] === 'number' ? d[k][0] : null;\n  dados.push({ latitude: Number(c.latitude), longitude: Number(c.longitude), dia: d.time[0], temp_max: max,\n    temp_min: um('temperature_2m_min'), umidade_max: um('relative_humidity_2m_max'), chuva_prob: um('precipitation_probability_max') });\n});\nreturn [{ json: { dados: JSON.stringify(dados), falhas } }];\n",
         "mode": "runOnceForAllItems"
       }
     },
@@ -702,6 +702,40 @@
           "id": "LXuazMbC2K8NLMJo",
           "name": "Banco do Toada"
         }
+      }
+    },
+    {
+      "id": "03af02fd-5b16-5b19-8a31-cc992501e280",
+      "name": "Tem cidade?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        330,
+        1160
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "7c2cc0b0-d56c-5163-80cc-deef5ebc682e",
+              "leftValue": "={{ typeof $json.latitude !== \"undefined\" && $json.latitude !== null }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
       }
     },
     {
@@ -1145,7 +1179,7 @@
       "main": [
         [
           {
-            "node": "Buscar a previsão",
+            "node": "Tem cidade?",
             "type": "main",
             "index": 0
           }
@@ -1153,6 +1187,17 @@
         [
           {
             "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tem cidade?": {
+      "main": [
+        [
+          {
+            "node": "Buscar a previsão",
             "type": "main",
             "index": 0
           }
@@ -1170,7 +1215,7 @@
         ],
         [
           {
-            "node": "Juntar a previsão",
+            "node": "Registrar o Open-Meteo fora",
             "type": "main",
             "index": 0
           }
