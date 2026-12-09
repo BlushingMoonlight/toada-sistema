@@ -14,21 +14,26 @@ atividades da corrida, da caminhada e da bike (`sql/053`, da sessão C).
 - **Sem um workflow 47 à parte:** a regra fica no banco, e dois gatilhos a rodam sozinhos. Quando o 45 ou o 49 grava um
   treino da Polar, ele junta com a atividade que a pessoa registrou ou vira uma atividade nova, com a fonte "polar".
   Quando o 42 grava uma atividade que a Polar já tinha mandado, a da pessoa fica (o app continua com o registro que
-  conhece) e a criada pela Polar sai. O 47 da arquitetura passa a ser essas funções; o 48 (a análise) continua.
+  conhece) e a criada pela Polar sai. O 47 da arquitetura passa a ser essas funções; o 48 (a análise) continua. Os dois
+  usam o mesmo bloqueio por pessoa do 42, então um treino que chega no mesmo instante do registro nunca conta duas
+  vezes. Uma falha no gatilho não perde o treino: vai ao administrador, e o 49 junta de novo os que ficaram, todo dia.
 - **É o mesmo treino** quando a modalidade é a mesma (corrida e caminhada são um grupo só) e os horários se cruzam em
-  pelo menos metade do mais curto. De 20% até a metade, fica a dúvida: conta só a da pessoa. A pergunta da Dani fica
-  para depois.
+  pelo menos metade do mais curto. De 20% até a metade, fica a dúvida: conta só a da pessoa (se ela apagar a dela, o
+  treino volta a passar pela regra). A pergunta da Dani fica para depois. "Outra" é um grupo só (a natação e a ioga
+  podem juntar), como a peça 15 diz para "musculação e outros".
 - **Quem vale em cada campo:** o relógio vale para a duração, a distância, a FC, a hora do começo e as calorias dele. A
   pessoa vale para o esforço, o tipo e a observação, e o que ela corrigir depois vale. O MET e o gasto do Toada saem
-  da mesma conta do 42, com os números medidos. Um número do relógio que não passa na conferência (o GPS que pulou)
-  não entra.
+  da mesma conta do 42, com os números medidos. Se um número medido não passa na conferência (o GPS que pulou),
+  nenhum dos medidos entra, só a FC e as calorias.
 - **Musculação** e o que não é corrida, caminhada, bike nem "outra" ficam só em `treinos_importados` (a entrega da
   musculação decide).
 - **As calorias:** `atividades.gasto_relogio` guarda o número da Polar, ao lado do `gasto_toada`. O combinado é
   `toada.gasto_atividade` (perto, até 25% do menor, a média; longe, o menor), a proposta do rascunho do protocolo, até a
-  revisão do CREF. Mostrar os dois e usar o combinado nas metas fica para quem lê as atividades (o 42 e as metas).
-- **O "apagar" do Desconectar** devolve à atividade que a pessoa registrou os números dela (guardados em `antes`) e
-  apaga as atividades que a Polar criou.
+  revisão do CREF. De 14 a 17, a atividade não guarda as calorias do relógio (DEC-063): o número cru fica só no treino
+  importado. Mostrar os dois e usar o combinado nas metas fica para quem lê as atividades (o 42 e as metas).
+- **O "apagar" do Desconectar** devolve à atividade que a pessoa registrou os números dela (guardados em `antes`), campo a
+  campo e só onde ainda está o do relógio (o que ela corrigiu depois fica), com o MET e o gasto de novo, e apaga as
+  atividades que a Polar criou.
 - **O que ficou para depois:** a pergunta da Dani na dúvida; os padrões de risco (peça 17), com os dados do dia;
   o gasto do Toada pela FC e pela potência (fica o MET pelo ritmo medido).
 

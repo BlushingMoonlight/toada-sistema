@@ -96,6 +96,7 @@ COMMENT ON FUNCTION toada.gasto_atividade(integer, integer) IS 'Peça 16 (DEC-08
 -- ---------------------------------------------------------------------------------------------------------------
 -- Põe na atividade o que o relógio mede (a duração, a distância, a FC, a hora do começo e as calorias dele); o que a
 -- pessoa diz (o esforço, o tipo, a observação) fica. O MET e o gasto do Toada saem de novo pela conta do 42.
+-- Se um número medido não passa na conferência (o GPS que pulou), nenhum dos medidos entra; só a FC e as calorias.
 CREATE OR REPLACE FUNCTION toada.relogio_por_na_atividade(p_atividade uuid, p_importado bigint)
 RETURNS void
 LANGUAGE plpgsql
@@ -104,12 +105,16 @@ AS $fn$
 DECLARE
   a   toada.atividades;
   t   toada.treinos_importados;
+  v_kcal integer;
   v_d jsonb := '{}';
   v_c jsonb;
 BEGIN
   SELECT * INTO a FROM toada.atividades WHERE id = p_atividade;
   SELECT * INTO t FROM toada.treinos_importados WHERE id = p_importado;
   IF a.id IS NULL OR t.id IS NULL THEN RETURN; END IF;
+  -- De 14 a 17, nenhuma caloria na atividade (DEC-063): o número da Polar fica só em treinos_importados.
+  SELECT CASE WHEN toada.faixa_etaria(p.data_nascimento) = '18+' AND t.calorias BETWEEN 0 AND 20000 THEN t.calorias END
+    INTO v_kcal FROM toada.pessoas p WHERE p.id = a.pessoa_id;
   IF t.duracao_s >= 60 AND t.duracao_s <= 86400 THEN v_d := v_d || jsonb_build_object('duracao_min', round(t.duracao_s / 60.0, 1)); END IF;
   IF t.distancia_m > 10 AND t.distancia_m <= 400000 THEN v_d := v_d || jsonb_build_object('distancia_km', round(t.distancia_m / 1000.0, 2)); END IF;
   IF t.fc_media BETWEEN 30 AND 240 THEN v_d := v_d || jsonb_build_object('fc_media', t.fc_media); END IF;
@@ -117,7 +122,7 @@ BEGIN
   IF v_c ? 'motivo' THEN
     -- Um número do relógio que não passa (o GPS que pulou): fica o da pessoa; a FC e as calorias entram.
     UPDATE toada.atividades SET fc_media = coalesce((v_d ->> 'fc_media')::smallint, fc_media),
-           gasto_relogio = CASE WHEN t.calorias BETWEEN 0 AND 20000 THEN t.calorias END, fonte = 'polar', atualizada_em = now()
+           gasto_relogio = v_kcal, fonte = 'polar', atualizada_em = now()
      WHERE id = a.id;
     RETURN;
   END IF;
@@ -126,7 +131,7 @@ BEGIN
          duracao_min = (v_c ->> 'duracao_min')::numeric, distancia_km = (v_c ->> 'distancia_km')::numeric,
          fc_media = (v_c ->> 'fc_media')::numeric::smallint, met = (v_c ->> 'met')::numeric,
          gasto_toada = (v_c ->> 'gasto_toada')::numeric::integer, peso_usado_kg = (v_c ->> 'peso_usado_kg')::numeric,
-         gasto_relogio = CASE WHEN t.calorias BETWEEN 0 AND 20000 THEN t.calorias END, fonte = 'polar', atualizada_em = now()
+         gasto_relogio = v_kcal, fonte = 'polar', atualizada_em = now()
    WHERE id = a.id;
 END
 $fn$;
@@ -147,6 +152,9 @@ DECLARE
 BEGIN
   SELECT * INTO t FROM toada.treinos_importados WHERE id = p_importado;
   IF t.id IS NULL OR t.juntado IS NOT NULL THEN RETURN coalesce(t.juntado, 'sem_treino'); END IF;
+  -- Uma de cada vez por pessoa, o mesmo bloqueio do registrar_atividade (42): o 42 e o 45 ao mesmo tempo esperam um ao
+  -- outro, e o segundo já enxerga o primeiro (nunca conta duas vezes).
+  PERFORM 1 FROM toada.pessoas WHERE id = t.pessoa_id FOR NO KEY UPDATE;
   v_mod := toada.relogio_modalidade(t.esporte, t.esporte_detalhe);
   v_min := round(coalesce(t.duracao_s, 0) / 60.0, 1);
   IF v_mod IS NULL OR v_min < 1 OR v_min > 1440 THEN
@@ -178,11 +186,15 @@ BEGIN
   END IF;
   -- Nenhuma: uma atividade nova, com a fonte "polar". Os números do relógio entram pela mesma conta.
   INSERT INTO toada.atividades (pessoa_id, id_local, modalidade, tipo, iniciada_em, dia, duracao_min, fonte)
-  VALUES (t.pessoa_id, left('polar-' || t.id_fonte, 64), v_mod, CASE WHEN v_mod = 'bike' THEN toada.relogio_tipo_bike(t.esporte_detalhe) END,
+  VALUES (t.pessoa_id, 'polar-t' || t.id, v_mod, CASE WHEN v_mod = 'bike' THEN toada.relogio_tipo_bike(t.esporte_detalhe) END,
           t.inicio, (t.inicio AT TIME ZONE 'America/Sao_Paulo')::date, v_min, 'polar')
   ON CONFLICT (pessoa_id, id_local) DO NOTHING
   RETURNING id INTO v_id;
-  IF v_id IS NULL THEN SELECT id INTO v_id FROM toada.atividades WHERE pessoa_id = t.pessoa_id AND id_local = left('polar-' || t.id_fonte, 64); END IF;
+  IF v_id IS NULL THEN
+    SELECT id INTO v_id FROM toada.atividades WHERE pessoa_id = t.pessoa_id AND id_local = 'polar-t' || t.id AND fonte = 'polar';
+    -- O id_local já é de uma atividade da pessoa: nada é sobrescrito (o gatilho registra a falha).
+    IF v_id IS NULL THEN RAISE EXCEPTION 'id_local ocupado' USING ERRCODE = '23505'; END IF;
+  END IF;
   UPDATE toada.treinos_importados SET juntado = 'nova', atividade_id = v_id WHERE id = t.id;
   PERFORM toada.relogio_por_na_atividade(v_id, t.id);
   RETURN 'nova';
@@ -205,6 +217,7 @@ DECLARE
 BEGIN
   SELECT * INTO a FROM toada.atividades WHERE id = p_atividade;
   IF a.id IS NULL OR a.fonte <> 'pessoa' THEN RETURN 'nada'; END IF;
+  PERFORM 1 FROM toada.pessoas WHERE id = a.pessoa_id FOR NO KEY UPDATE;
   SELECT t.id, p.id, toada.relogio_cruzamento(p.modalidade, p.iniciada_em, p.duracao_min, a.modalidade, a.iniciada_em, a.duracao_min)
     INTO v_t, v_p, v_x
     FROM toada.treinos_importados t
@@ -224,6 +237,30 @@ BEGIN
 END
 $fn$;
 COMMENT ON FUNCTION toada.relogio_juntar_atividade(uuid) IS 'Peça 15 (DEC-087, DEC-302): a atividade registrada à mão depois de o mesmo treino chegar da Polar fica (com os números do relógio), e a criada pela Polar sai. Nunca conta duas vezes.';
+
+-- Os treinos que ficaram sem juntar (uma falha no gatilho) e as dúvidas cuja atividade a pessoa apagou: o 49 roda
+-- todo dia. Devolve quantos juntou.
+CREATE OR REPLACE FUNCTION toada.relogio_juntar_pendentes()
+RETURNS integer
+LANGUAGE plpgsql
+SET search_path = toada, public
+AS $fn$
+DECLARE
+  v_id bigint; n integer := 0;
+BEGIN
+  UPDATE toada.treinos_importados SET juntado = NULL WHERE juntado = 'duvida' AND atividade_id IS NULL;
+  FOR v_id IN SELECT id FROM toada.treinos_importados WHERE juntado IS NULL ORDER BY id LIMIT 500 LOOP
+    BEGIN
+      PERFORM toada.relogio_juntar_treino(v_id);
+      n := n + 1;
+    EXCEPTION WHEN OTHERS THEN
+      PERFORM toada.registrar_falha('sql/071', 'relogio_juntar_pendentes', 'erro_do_banco:' || SQLSTATE);
+    END;
+  END LOOP;
+  RETURN n;
+END
+$fn$;
+COMMENT ON FUNCTION toada.relogio_juntar_pendentes() IS 'Workflow 49 (todo dia): junta os treinos que o gatilho não conseguiu juntar e solta a dúvida cuja atividade a pessoa apagou (DEC-302).';
 
 -- ---------------------------------------------------------------------------------------------------------------
 -- 4. Os gatilhos. Uma falha aqui não perde o treino nem a atividade: vai ao administrador, sem dado (DEC-018).
@@ -279,16 +316,32 @@ SET search_path = toada, public
 AS $fn$
 DECLARE
   n integer; m integer; k integer;
+  r record; v_a toada.atividades; v_d jsonb; v_c jsonb;
 BEGIN
-  -- O que a pessoa registrou volta ao que ela tinha.
-  UPDATE toada.atividades a
-     SET iniciada_em = (t.antes ->> 'iniciada_em')::timestamptz, dia = (t.antes ->> 'dia')::date,
-         duracao_min = (t.antes ->> 'duracao_min')::numeric, distancia_km = (t.antes ->> 'distancia_km')::numeric,
-         fc_media = (t.antes ->> 'fc_media')::smallint, met = (t.antes ->> 'met')::numeric,
-         gasto_toada = (t.antes ->> 'gasto_toada')::integer, peso_usado_kg = (t.antes ->> 'peso_usado_kg')::numeric,
-         gasto_relogio = NULL, fonte = 'pessoa', atualizada_em = now()
-    FROM toada.treinos_importados t
-   WHERE t.atividade_id = a.id AND t.pessoa_id = p_pessoa AND t.fonte = p_fabricante AND t.juntado = 'juntou' AND t.antes IS NOT NULL;
+  -- O que a pessoa registrou volta ao que ela tinha, campo a campo, só onde ainda está o número do relógio (o que ela
+  -- corrigiu depois de juntar fica); o MET e o gasto saem de novo pela conta do 42.
+  FOR r IN SELECT x.id, x.iniciada_em, x.duracao_min, x.distancia_km, x.fc_media, t.antes AS t_antes, t.inicio AS t_inicio,
+                  t.duracao_s AS t_dur, t.distancia_m AS t_dist, t.fc_media AS t_fc
+             FROM toada.atividades x JOIN toada.treinos_importados t ON t.atividade_id = x.id
+            WHERE t.pessoa_id = p_pessoa AND t.fonte = p_fabricante AND t.juntado = 'juntou' AND t.antes IS NOT NULL LOOP
+    v_d := '{}';
+    IF r.duracao_min = round(r.t_dur / 60.0, 1) THEN v_d := v_d || jsonb_build_object('duracao_min', r.t_antes -> 'duracao_min'); END IF;
+    IF r.distancia_km IS NOT DISTINCT FROM round(r.t_dist / 1000.0, 2) THEN v_d := v_d || jsonb_build_object('distancia_km', r.t_antes -> 'distancia_km'); END IF;
+    IF r.fc_media IS NOT DISTINCT FROM r.t_fc THEN v_d := v_d || jsonb_build_object('fc_media', r.t_antes -> 'fc_media'); END IF;
+    SELECT * INTO v_a FROM toada.atividades WHERE id = r.id;
+    v_c := toada.atividade_conferida(p_pessoa, v_d, v_a);
+    UPDATE toada.atividades
+       SET iniciada_em = CASE WHEN iniciada_em = r.t_inicio THEN (r.t_antes ->> 'iniciada_em')::timestamptz ELSE iniciada_em END,
+           duracao_min = CASE WHEN v_c ? 'motivo' THEN coalesce((v_d ->> 'duracao_min')::numeric, duracao_min) ELSE (v_c ->> 'duracao_min')::numeric END,
+           distancia_km = CASE WHEN v_c ? 'motivo' THEN CASE WHEN v_d ? 'distancia_km' THEN (v_d ->> 'distancia_km')::numeric ELSE distancia_km END ELSE (v_c ->> 'distancia_km')::numeric END,
+           fc_media = CASE WHEN v_c ? 'motivo' THEN CASE WHEN v_d ? 'fc_media' THEN (v_d ->> 'fc_media')::smallint ELSE fc_media END ELSE (v_c ->> 'fc_media')::numeric::smallint END,
+           met = CASE WHEN v_c ? 'motivo' THEN met ELSE (v_c ->> 'met')::numeric END,
+           gasto_toada = CASE WHEN v_c ? 'motivo' THEN gasto_toada ELSE (v_c ->> 'gasto_toada')::numeric::integer END,
+           peso_usado_kg = CASE WHEN v_c ? 'motivo' THEN peso_usado_kg ELSE (v_c ->> 'peso_usado_kg')::numeric END,
+           gasto_relogio = NULL, fonte = 'pessoa', atualizada_em = now()
+     WHERE id = r.id;
+    UPDATE toada.atividades SET dia = (iniciada_em AT TIME ZONE 'America/Sao_Paulo')::date WHERE id = r.id;
+  END LOOP;
   -- O que a Polar criou sai.
   DELETE FROM toada.atividades a
    USING toada.treinos_importados t
@@ -306,4 +359,4 @@ COMMENT ON FUNCTION toada.relogio_apagar_importados(uuid, text) IS 'O "apagar" d
 REVOKE ALL ON FUNCTION toada.relogio_modalidade(text, text), toada.relogio_tipo_bike(text),
   toada.relogio_cruzamento(text, timestamptz, numeric, text, timestamptz, numeric), toada.gasto_atividade(integer, integer),
   toada.relogio_por_na_atividade(uuid, bigint), toada.relogio_juntar_treino(bigint), toada.relogio_juntar_atividade(uuid),
-  toada.relogio_treino_chegou(), toada.relogio_atividade_registrada(), toada.relogio_apagar_importados(uuid, text) FROM PUBLIC;
+  toada.relogio_juntar_pendentes(), toada.relogio_treino_chegou(), toada.relogio_atividade_registrada(), toada.relogio_apagar_importados(uuid, text) FROM PUBLIC;

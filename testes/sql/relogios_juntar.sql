@@ -57,7 +57,7 @@ BEGIN
   -- 2. Sem nada registrado: uma atividade nova, com a fonte polar.
   PERFORM toada.relogio_polar_gravar_treino(ana, jsonb_build_object('id', 'polarB2', 'start_time', loc2, 'start_time_utc_offset', -180,
          'duration', 'PT1H10M', 'distance', 30500, 'calories', 800, 'sport', 'CYCLING', 'detailed_sport_info', 'ROAD_BIKING'));
-  SELECT * INTO a FROM toada.atividades WHERE pessoa_id = ana AND id_local = 'polar-polarB2';
+  SELECT * INTO a FROM toada.atividades WHERE pessoa_id = ana AND id_local = 'polar-t' || (SELECT id FROM toada.treinos_importados WHERE pessoa_id = ana AND id_fonte = 'polarB2');
   ASSERT a.id IS NOT NULL AND a.fonte = 'polar' AND a.modalidade = 'bike' AND a.tipo = 'estrada' AND a.duracao_min = 70 AND a.distancia_km = 30.5
      AND a.gasto_relogio = 800, 'a atividade nova da Polar: ' || to_jsonb(a);
   RAISE NOTICE 'ok: o treino sem registro vira uma atividade da Polar';
@@ -66,7 +66,7 @@ BEGIN
   r := toada.registrar_atividade(ana, jsonb_build_object('id_local', 'local-bike-2', 'modalidade', 'bike', 'tipo', 'rua',
          'iniciada_em', (loc2::timestamp AT TIME ZONE 'America/Sao_Paulo') + interval '5 minutes', 'distancia_km', 30, 'duracao_min', 60, 'esforco', 7));
   ASSERT (r ->> 'ok')::boolean, 'registrou o pedal: ' || r;
-  ASSERT NOT EXISTS (SELECT 1 FROM toada.atividades WHERE pessoa_id = ana AND id_local = 'polar-polarB2'), 'a da Polar saiu';
+  ASSERT NOT EXISTS (SELECT 1 FROM toada.atividades WHERE pessoa_id = ana AND id_local = 'polar-t' || (SELECT id FROM toada.treinos_importados WHERE pessoa_id = ana AND id_fonte = 'polarB2')), 'a da Polar saiu';
   SELECT * INTO a FROM toada.atividades WHERE pessoa_id = ana AND id_local = 'local-bike-2';
   ASSERT a.fonte = 'polar' AND a.duracao_min = 70 AND a.esforco = 7 AND a.tipo = 'rua' AND a.gasto_relogio = 800, 'a dela com os números do relógio: ' || to_jsonb(a);
   RAISE NOTICE 'ok: a registrada depois junta com a da Polar';
@@ -85,16 +85,36 @@ BEGIN
   ASSERT (SELECT count(*) FROM toada.atividades WHERE pessoa_id = ana) = 3, 'três atividades: ' || (SELECT count(*) FROM toada.atividades WHERE pessoa_id = ana);
   RAISE NOTICE 'ok: a dúvida e a musculação';
 
+  -- A Ana corrigiu a corrida depois de juntar (47 min, caminhada): o apagar não desfaz a correção dela.
+  r := toada.mudar_atividade(ana, jsonb_build_object('id', (SELECT id FROM toada.atividades WHERE pessoa_id = ana AND id_local = 'local-corrida-1'),
+         'modalidade', 'caminhada', 'duracao_min', 47));
+  ASSERT (r ->> 'ok')::boolean, 'mudou: ' || r;
+
   -- 5. Apagar os dados da Polar: a dela volta ao que ela tinha; nada da Polar fica.
   n := toada.relogio_apagar_importados(ana, 'polar');
   SELECT * INTO a FROM toada.atividades WHERE pessoa_id = ana AND id_local = 'local-corrida-1';
-  ASSERT a.fonte = 'pessoa' AND a.duracao_min = 50 AND a.distancia_km = 8 AND a.fc_media IS NULL AND a.gasto_relogio IS NULL
-     AND a.iniciada_em = ini + interval '2 minutes', 'a corrida voltou aos números da Ana: ' || to_jsonb(a);
+  ASSERT a.duracao_min = 47 AND a.modalidade = 'caminhada' AND a.distancia_km = 8 AND a.fc_media IS NULL
+     AND a.gasto_relogio IS NULL AND a.iniciada_em = ini + interval '2 minutes' AND a.met = toada.met_atividade('caminhada', 'leve', 8 / (47 / 60.0), 6),
+     'a correção da Ana fica, o resto volta, e o MET é o da caminhada: ' || to_jsonb(a);
   SELECT * INTO a FROM toada.atividades WHERE pessoa_id = ana AND id_local = 'local-bike-2';
   ASSERT a.fonte = 'pessoa' AND a.duracao_min = 60 AND a.distancia_km = 30, 'o pedal voltou: ' || to_jsonb(a);
   ASSERT NOT EXISTS (SELECT 1 FROM toada.atividades WHERE pessoa_id = ana AND fonte = 'polar'), 'nada com a fonte polar';
   ASSERT NOT EXISTS (SELECT 1 FROM toada.treinos_importados WHERE pessoa_id = ana), 'os treinos saíram';
   RAISE NOTICE 'ok: o apagar devolve os números da pessoa';
+
+  -- 6. De 14 a 17: nenhuma caloria na atividade (DEC-063); o número cru fica no treino importado.
+  UPDATE toada.pessoas SET data_nascimento = (hoje - interval '15 years')::date WHERE id = ana;
+  PERFORM toada.relogio_polar_gravar_treino(ana, jsonb_build_object('id', 'polarE5', 'start_time', loc, 'start_time_utc_offset', -180,
+         'duration', 'PT30M', 'distance', 5000, 'calories', 300, 'sport', 'RUNNING'));
+  SELECT a2.* INTO a FROM toada.atividades a2 JOIN toada.treinos_importados t ON t.atividade_id = a2.id WHERE t.id_fonte = 'polarE5';
+  ASSERT a.id IS NOT NULL AND a.gasto_relogio IS NULL AND a.gasto_toada IS NULL, 'de 14 a 17, sem calorias: ' || to_jsonb(a);
+  ASSERT (SELECT calorias FROM toada.treinos_importados WHERE id_fonte = 'polarE5') = 300, 'o cru fica';
+  -- Os pendentes: um treino sem juntar volta a passar pela regra.
+  UPDATE toada.treinos_importados SET juntado = NULL, atividade_id = NULL WHERE id_fonte = 'polarE5';
+  DELETE FROM toada.atividades WHERE id = a.id;
+  ASSERT toada.relogio_juntar_pendentes() = 1, 'juntou o pendente';
+  ASSERT (SELECT juntado FROM toada.treinos_importados WHERE id_fonte = 'polarE5') = 'nova', 'virou atividade';
+  RAISE NOTICE 'ok: de 14 a 17 e os pendentes';
 END
 $$;
 
