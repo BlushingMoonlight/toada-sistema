@@ -10,7 +10,10 @@
 //   node scripts/ensaio_dani.mjs              (o ensaio de verdade: só na main, pela Action "Publicar no banco e no n8n"
 //                                              com "Ensaio da Dani" marcado no Run workflow; precisa de N8N_URL,
 //                                              DEPLOY_TOKEN e da prova OIDC, e da credencial da API do Claude no n8n)
-// Sai com 1 se o pedido falhar. Uma resposta que não passa na conferência não derruba o passo: ela aparece na tabela.
+// Escreve também no log da Action uma linha por resposta (o cenário, o modelo, o passo, o status HTTP, a conferência, os
+// tokens e o custo; nunca o texto da resposta), para ler sem abrir a página (DEC-195).
+// Sai com 1 se o pedido falhar ou se nenhuma chamada à API deu certo (todas sem status 200 ou sem tokens): a Action
+// termina vermelha. Uma resposta que não passa na conferência não derruba o passo: ela aparece na tabela e no log.
 import fs from 'node:fs'; import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -71,5 +74,25 @@ for (const l of r.j.linhas) {
 }
 md.push('', 'Sem leitura do cache na 2ª mensagem, algo que muda entrou antes da marca do cache (o corpo vem da toada.montar_corpo).');
 const texto = md.join('\n') + '\n';
+
+// O log da Action: uma linha por resposta. O status HTTP e o erro da API vêm do 79 ("chamadas"); sem eles (um 79
+// antigo), o status sai como "?".
+const chave = x => [x.cenario, x.modelo, x.passo, x.sem_corte === true].join('|');
+const chamadas = new Map((Array.isArray(r.j.chamadas) ? r.j.chamadas : []).map(c => [chave(c), c]));
+const tokens = u => ['entrada', 'cache_leitura', 'cache_escrita', 'saida'].reduce((s, k) => s + (Number((u || {})[k]) || 0), 0);
+let deram = 0;
+for (const l of r.j.linhas) {
+  const c = chamadas.get(chave(l)) || {};
+  const u = l.uso || {};
+  const deu = tokens(u) > 0 && (c.status_http === undefined || (c.status_http === 200 && !c.tipo));
+  if (deu) deram++;
+  const erro = c.erro ? ` erro=${JSON.stringify(String(c.erro).slice(0, 200))}` : '';
+  console.log(`ensaio ${l.cenario}${l.sem_corte ? ' (sem corte)' : ''} | ${l.modelo} | passo ${l.passo} | http ${c.status_http ?? '?'}${c.tipo ? ' ' + c.tipo : ''} | ${l.conferencia} | `
+    + `tokens ${u.entrada ?? 0}/${u.cache_leitura ?? 0}/${u.cache_escrita ?? 0}/${u.saida ?? 0} | US$ ${num(l.custo_usd, 5)}${erro}`);
+}
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, texto); else console.log(texto);
-console.log(`::notice title=Ensaio da Dani::${r.j.linhas.length} resposta(s); a tabela está no resumo da Action.`);
+if (!r.j.linhas.length || deram === 0) {
+  console.log(`::error title=Ensaio da Dani::Nenhuma das ${r.j.linhas.length} chamada(s) à API do Claude deu certo (veja o status HTTP e o erro de cada linha acima).`);
+  process.exit(1);
+}
+console.log(`::notice title=Ensaio da Dani::${r.j.linhas.length} resposta(s), ${deram} com a API respondendo; a tabela está no resumo da Action.`);
