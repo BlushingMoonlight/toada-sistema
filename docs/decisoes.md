@@ -3,7 +3,24 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-191**.
+Próximo número livre: **DEC-192**.
+
+## DEC-191 — O /metas sem as chaves das calorias e o "Mudar refeição" com a trava da pessoa
+
+09/12/2026. Saiu no PR do SQL das metas e da refeição, no `toada-sistema`: o `sql/033_metas_e_refeicao.sql` e o teste
+`testes/sql/metas_e_refeicao.sql`. Aplica a DEC-063 (de 14 a 17, na gestação e com transtorno alimentar, as calorias não
+aparecem) e a DEC-182 (o teto de 50 refeições por dia).
+
+- **O /metas não manda as chaves das calorias** quando elas não aparecem (`sem_calorias_a_vista`: de 14 a 17, na
+  gestação e com transtorno alimentar). Antes, o `toada.metas_do_dia` mandava `gasto`, `calorias`, `carboidrato` e
+  `gordura` vazios; agora as quatro chaves nem vão. Ficam a proteína, a água e as refeições, e o aviso
+  `sem_meta.calorias_a_vista`, que o app já lê. O `toada.limites_metas` ("Mudar meta") também deixa de mandar a chave
+  das calorias. O banco segue sem gravar o gasto e as calorias nesses casos. O app já tratava a chave ausente como
+  vazia: nada muda na tela.
+- **O "Mudar refeição" trava a pessoa antes da refeição** (`toada.mudar_refeicao`), na mesma ordem do
+  `toada.registrar_refeicao`. Duas mudanças de dia ao mesmo tempo (uma refeição levada para um dia que já tem 49)
+  não passam mais juntas do teto de 50, e as duas funções não se travam uma à outra.
+- O resto das duas funções fica como no `sql/026`.
 
 ## DEC-190 — A foto da refeição pela visão do Claude: o workflow 31 (responde a Q-230)
 

@@ -127,7 +127,7 @@ BEGIN
 
   -- De 14 a 17 (o Lucas, 15, ganhar massa): proteína 1,2 g/kg, 4 refeições e água; nada de calorias, nem no PQ.
   r := toada.metas_do_dia(lucas);
-  n := n + 1; ASSERT (r -> 'metas' -> 'calorias') = 'null'::jsonb AND (r -> 'metas' -> 'gasto') = 'null'::jsonb, '14 a 17: sem calorias nem gasto, veio ' || r::text;
+  n := n + 1; ASSERT NOT (r -> 'metas' ? 'calorias') AND NOT (r -> 'metas' ? 'gasto') AND NOT (r -> 'metas' ? 'carboidrato') AND NOT (r -> 'metas' ? 'gordura'), '14 a 17: sem calorias nem gasto, veio ' || r::text;
   n := n + 1; ASSERT (r -> 'metas' ->> 'proteina')::int = 70 AND (r -> 'metas' ->> 'refeicoes')::int = 4 AND (r -> 'metas' ->> 'agua')::numeric = 2.5,
                      '14 a 17: proteína 70, 4 refeições e água 2,5; veio ' || r::text;
   n := n + 1; ASSERT toada.mudar_meta(lucas, 'calorias', 2500) ->> 'motivo' = 'sem_calorias_a_vista', '14 a 17: não muda calorias';
@@ -140,7 +140,7 @@ BEGIN
 
   -- Transtorno alimentar (a Bia): sem calorias à vista, 4 refeições, proteína e água; PQ sem déficit.
   r := toada.metas_do_dia(bia);
-  n := n + 1; ASSERT (r -> 'metas' -> 'calorias') = 'null'::jsonb AND (r -> 'metas' ->> 'refeicoes')::int = 4 AND (r -> 'metas' ->> 'proteina')::int = 109,
+  n := n + 1; ASSERT NOT (r -> 'metas' ? 'calorias') AND (r -> 'metas' ->> 'refeicoes')::int = 4 AND (r -> 'metas' ->> 'proteina')::int = 109,
                      'transtorno alimentar: sem calorias, 4 refeições, proteína 1,6 g/kg; veio ' || r::text;
   n := n + 1; ASSERT NOT (toada.por_que(bia, 'proteina') -> 'conta' ? 'deficit'), 'transtorno alimentar: PQ sem déficit';
 
