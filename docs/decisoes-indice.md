@@ -1,6 +1,6 @@
 # Índice das decisões que valem
 
-Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 193
+Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 194
 decisões valem; 22 substituídas por inteiro ficam de fora. Para ler uma, busque `## DEC-NNN` no decisoes.md e leia só
 o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 
@@ -10,6 +10,7 @@ o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 - **DEC-292** A página inicial sempre no escuro, com os tokens do Pulso
 - **DEC-291** O 3D do site: o Three.js copiado e enxuto, sem GSAP, e a versão leve como padrão
 - **DEC-290** O Pulso: a página inicial do site como uma batida, em 3D
+- **DEC-272** A bioimpedância pela foto: o servidor (workflow 64) e a tela E6a
 - **DEC-271** As medidas do corpo: o servidor (workflow 64) e a tela E6
 - **DEC-270** O peso pela tendência, a cintura pela altura e a gordura estimada: o servidor (workflows 60 e 62) e as telas E e E2
 - **DEC-206** O responsável de 14 a 17 vê os exames

@@ -143,6 +143,37 @@ Substitui o visual da página inicial da DEC-151 (o conteúdo, a ordem e a açã
 - **No `toada`:** `index.html`, `assets/design/pulso.css`, `assets/site/pulso.js`, `assets/vendor/three/` e os tokens
   (DEC-292), com o `verificar_design.mjs` (DEC-291). As capturas e o vídeo estão em [telas.md](design/telas.md).
 
+## DEC-272 — A bioimpedância pela foto: o servidor (workflow 64) e a tela E6a
+
+09/12/2026. Entrega 4 (evolução), terceira parte. Saiu em par: no `toada-sistema`, o `sql/050_bioimpedancia.sql`, as
+rotas `POST /bio/foto` e `POST /bio/salvar` no workflow 64 e o teste `testes/sql/bioimpedancia.sql`; no `toada`, a
+tela de passo E6a (`app/evolucao/bio-foto.html`) e o bloco "Bioimpedância" em Medidas do corpo, da prancheta aprovada
+(DEC-120), sem desenho novo. Aplica a funcionalidade 16.02 e a DEC-066.
+
+- **No padrão da foto da refeição (sql/032, workflow 31):** a foto é reduzida no aparelho, vai à visão do Claude só no
+  corpo do pedido (o banco monta o pedido com o lugar da imagem e nunca a vê) e não fica guardada em lugar nenhum (as
+  execuções do n8n não guardam dados). A resposta é conferida no banco: só data, marca, modelo, % de gordura, massa de
+  gordura, massa muscular e água, cada uma nas faixas (gordura de 2 a 70%, massa de gordura de 1 a 200 kg, músculo de
+  5 a 150 kg, água de 10 a 100 L, a data até um ano atrás); o que não bate vem vazio, para a pessoa escrever. Nunca
+  "idade metabólica", "tipo físico" nem "escore".
+- **A porta (`toada.pode_bio_foto`), nesta ordem:** a conta à espera do responsável e o consentimento de saúde; só 18 ou
+  mais; fechada com o transtorno alimentar (o alerta ou o histórico: os números do corpo ficam fechados, DEC-271); a
+  chave `foto_bioimpedancia` do administrador (começa ligada, como a `foto_prato`; desligar numa emergência de custo);
+  a credencial e as instruções publicadas (`em_preparo` até o Jean publicar a `bio.instrucoes`); a porta da IA
+  (`toada.pode_ir_a_ia`); o consentimento `bioimpedancia_ia`, que vai junto com o primeiro toque em "Tirar foto"
+  ("Autorizo e tirar a foto", pelo `POST /consentimentos/mudar` que já existe); até 3 fotos por dia.
+- **Conferir (E6a):** o aparelho (o último usado vem sugerido) e a data, que a pessoa pode mudar; cada número, um por
+  vez, com "Confere" ou "Mudar"; o que a IA não leu, a pessoa escreve (só a % de gordura é obrigatória); depois,
+  "Salvar". A leitura vive só na memória da página: nada fica no aparelho.
+- **Salvar (`toada.salvar_bio`):** sem a IA, só com o consentimento de saúde; o `id_local` não grava duas vezes; até 10
+  por dia. Grava em `toada.bioimpedancia`, que entra em "Baixar meus dados" e no apagar do corpo.
+- **"Mudou" (DEC-066):** só contra a anterior do mesmo aparelho (marca e modelo), e só acima de 2 pontos de % de
+  gordura; de outro aparelho, só os números.
+- **De 14 a 17:** não existe (só a altura, DEC-066).
+- **O que o Jean publica:** a `bio.instrucoes` e os textos `bio.nao_e_relatorio`, `bio.sem_gordura`, `bio.nao_posso`,
+  `bio.nao_consegui` e `bio.limite_dia` (em Admin › Textos fixos). A leitura abre junto com a foto da refeição, quando a
+  credencial da foto estiver pronta.
+
 ## DEC-271 — As medidas do corpo: o servidor (workflow 64) e a tela E6
 
 09/12/2026. Entrega 4 (evolução), segunda parte. Saiu em par: no `toada-sistema`, o `sql/049_medidas.sql`, o workflow

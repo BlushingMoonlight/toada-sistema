@@ -12,9 +12,9 @@
         -600
       ],
       "parameters": {
-        "height": 520,
-        "width": 680,
-        "content": "## Evolução - Medidas (o app: E6)\n\nDois webhooks do app (arvore.md, E6; dados.md, as medidas da fita e `lado_medida`). Os dois leem o token do cabeçalho Authorization e chamam o **porteiro (workflow 03)**: só a própria pessoa (`quem` = pessoa) segue. POST (DEC-174).\n\n1. **/medidas** { medidas: [{ tipo, valor_cm }], lado }: a **toada.registrar_medidas_e6** (sql/049, DEC-271) grava as medidas da fita (as 11 do dicionário; todas ou nenhuma) e devolve E6. Só 18 ou mais (DEC-066).\n2. **/medidas/ver** {}: a **toada.medidas_do_corpo** (E6): as medidas que a pessoa acompanha, cada uma com a última, as 3 últimas e o \"mudou\" (a reta pelas 3 últimas, acima de 2 cm; fechado com o alerta de transtorno alimentar). De 14 a 17, só a altura e a próxima medida, a cada 3 meses.\n\nA bioimpedância pela foto e os testes entram nas partes seguintes da entrega 4. Sem o consentimento de saúde, ou com a conta à espera do responsável, nada. Sem IA. Nenhuma execução fica guardada."
+        "height": 980,
+        "width": 900,
+        "content": "## Evolução - Medidas (o app: E6 e E6a)\n\nQuatro webhooks do app (arvore.md, E6 e E6a; dados.md, as medidas da fita, `lado_medida` e `bioimpedancia`). Todos leem o token do cabeçalho Authorization e chamam o **porteiro (workflow 03)**: só a própria pessoa (`quem` = pessoa) segue. POST (DEC-174).\n\n1. **/medidas** { medidas: [{ tipo, valor_cm }], lado }: a **toada.registrar_medidas_e6** (sql/049, DEC-271) grava as medidas da fita (as 11 do dicionário; todas ou nenhuma) e devolve E6. Só 18 ou mais (DEC-066).\n2. **/medidas/ver** {}: a **toada.medidas_do_corpo** (E6): as medidas que a pessoa acompanha, cada uma com a última, as 3 últimas e o \"mudou\" (a reta pelas 3 últimas, acima de 2 cm), e a bioimpedância (a última, o \"mudou\" só do mesmo aparelho, acima de 2 pontos, e `pode_importar`, a porta da leitura). Com o alerta ou o histórico de transtorno alimentar, os números fechados. De 14 a 17, só a altura e a próxima medida, a cada 3 meses.\n3. **/bio/foto** { imagem (base64, até 3,75 MB), tipo (image/jpeg, image/png ou image/webp) }: o relatório da balança lido pela API do Claude, como a foto da refeição (workflow 31): **\"Ler o pedido do relatório\"** confere o tamanho e os primeiros bytes → a **porta** (toada.pode_bio_foto: só 18 ou mais, a saúde, os números abertos, a chave foto_bioimpedancia, a credencial e as instruções publicadas, a IA, o consentimento bioimpedancia_ia, até 3 por dia) → o **portão** (toada.exigir_ia) e o corpo pronto do banco (toada.pedido_bio_foto: só o fixo, com o cache, e o lugar \"__FOTO__\") → **\"Pôr a foto do relatório\"** → **\"Ler o relatório\"** (a credencial \"Anthropic (Toada)\", saída estruturada) → a **conferência** (toada.conferir_bio_foto: cada número nas faixas, a data até 1 ano atrás, o que não bate vira vazio; \"não é relatório\" sem campos; nada de idade metabólica, tipo físico nem escore; o uso anotado). Nada se grava aqui. A falha: **toada.registrar_falha_bio** (\"a Dani volta logo\", a falha ao administrador só com o tipo; a recusa não é falha).\n4. **/bio/salvar** { id_local, medido_em, marca, modelo, gordura_pct, massa_gordura_kg, massa_muscular_kg, agua_l }: a **toada.salvar_bio** grava os números que a pessoa confirmou em E6a (o mesmo id_local não duplica) e devolve E6.\n\nO consentimento bioimpedancia_ia é dado pela rota de sempre (workflow 12, /consentimentos/mudar). Sem o consentimento de saúde, ou com a conta à espera do responsável, nada. **A foto nunca fica guardada:** não entra no banco (o banco só vê o tipo e o tamanho), nenhuma execução fica guardada (nem a de erro), e a Anthropic recebe a imagem só na própria mensagem, sem a Files API (sql/050)."
       }
     },
     {
@@ -352,6 +352,694 @@
       }
     },
     {
+      "id": "8269cb86-4c64-5a1b-a445-35c0e7e1c607",
+      "name": "Receber o salvar",
+      "webhookId": "00d7e466-fe14-5ac1-9ac3-be8c767d5f99",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        880
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "bio/salvar",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      }
+    },
+    {
+      "id": "0ea506ba-3cb4-51be-a6d2-de89f2a7320a",
+      "name": "Ler o salvar",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        880
+      ],
+      "parameters": {
+        "jsCode": "// { id_local, medido_em, marca, modelo, gordura_pct, massa_gordura_kg, massa_muscular_kg, agua_l }: o banco confere cada campo.\nconst w = $('Receber o salvar').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\n// O corpo inteiro vai ao banco como JSON (até 1.000 letras); o banco confere cada campo.\nconst dados = JSON.stringify(b);\nreturn [{ json: { ok: typeof b.id_local === 'string' && dados.length <= 1000, token, dados } }];\n"
+      }
+    },
+    {
+      "id": "2c9ae082-ff15-5b84-9093-792e6a5b54de",
+      "name": "Pedido certo? (salvar)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        880
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3ef4cb23-1dfc-5417-ac82-34fcf1bcba10",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "d4a66d65-6f4d-585c-b9e9-29cfd57a031d",
+      "name": "Conferir quem é (salvar)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        660,
+        800
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "nome:03 - Sistema - Porteiro",
+          "mode": "id",
+          "cachedResultName": "03 - Sistema - Porteiro"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "89398389-0824-55c0-bd64-3b0240a035ac",
+      "name": "É a própria pessoa? (salvar)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        800
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "505046b7-ddb4-5aef-8d0a-0f19345deb5d",
+              "leftValue": "={{ $json.ok === true && $json.quem === 'pessoa' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "59e1b9f9-85d9-58fc-bd21-9f7b7faa9138",
+      "name": "Salvar a bioimpedância",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1100,
+        720
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- \"Salvar\" de E6a (sql/050): os números que a pessoa confirmou, conferidos de novo; devolve E6. O mesmo id_local\n-- não duplica.\nSELECT toada.salvar_bio($1::uuid, $2::jsonb) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o salvar').first().json.dados ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "2174f154-6ee0-5537-90a2-d9eebb380625",
+      "name": "Receber o relatório",
+      "webhookId": "1f9deb5d-0b49-5c7e-8893-8b33faf82530",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        1440
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "bio/foto",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      }
+    },
+    {
+      "id": "73cde83e-d328-54ce-90c5-97fcb370b9de",
+      "name": "Ler o pedido do relatório",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        1440
+      ],
+      "parameters": {
+        "jsCode": "// { imagem (base64, sem o prefixo data:), tipo } e o token, como a foto da refeição (workflow 31). A imagem nunca vai\n// ao banco: só o tipo e o tamanho (toada.pedido_bio_foto, sql/050); ela segue até \"Pôr a foto do relatório\", e\n// nenhuma execução fica guardada.\nconst w = $('Receber o relatório').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\n// Até 3,75 MB de imagem (cerca de 5 MB em base64, o limite da imagem na API do Claude); o banco confere de novo.\nconst MAX = 3750000;\nconst imagem = typeof b.imagem === 'string' ? b.imagem : '';\nconst tipoFoto = ['image/jpeg', 'image/png', 'image/webp'].includes(b.tipo) ? b.tipo : '';\nlet motivo = '';\nlet bytes = 0;\nif (!imagem || imagem.length % 4 !== 0 || !/^[A-Za-z0-9+/]+={0,2}$/.test(imagem)) motivo = 'foto_invalida';\nelse {\n  bytes = imagem.length / 4 * 3 - (imagem.endsWith('==') ? 2 : imagem.endsWith('=') ? 1 : 0);\n  const ini = Buffer.from(imagem.slice(0, 24), 'base64');\n  const eh = { 'image/jpeg': ini[0] === 0xff && ini[1] === 0xd8 && ini[2] === 0xff,\n    'image/png': ini.slice(0, 8).toString('hex') === '89504e470d0a1a0a',\n    'image/webp': ini.slice(0, 4).toString('latin1') === 'RIFF' && ini.slice(8, 12).toString('latin1') === 'WEBP' };\n  if (!tipoFoto || !eh[tipoFoto]) motivo = 'foto_invalida';\n  else if (bytes > MAX) motivo = 'foto_grande';\n  else if (bytes < 100) motivo = 'foto_invalida';\n}\nreturn [{ json: { ok: motivo === '', motivo, token, foto: JSON.stringify({ media_type: tipoFoto, bytes }) } }];\n"
+      }
+    },
+    {
+      "id": "eac66609-500c-5889-84ca-0b2208254551",
+      "name": "Pedido certo? (relatório)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        1440
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "9beb7c00-51ba-5a2e-9d11-af97666fe5ed",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "aab3b837-25bc-5ef3-b475-84d69e377918",
+      "name": "Conferir quem é (relatório)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        660,
+        1360
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "nome:03 - Sistema - Porteiro",
+          "mode": "id",
+          "cachedResultName": "03 - Sistema - Porteiro"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "d540a161-9c2a-5eea-845a-c3c76dabe9a2",
+      "name": "É a própria pessoa? (relatório)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        1360
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "19dd8151-5216-53cf-940a-33d2e3e48dc4",
+              "leftValue": "={{ $json.ok === true && $json.quem === 'pessoa' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "204fb36f-7c5f-5a21-b949-1a0d8c58466c",
+      "name": "Abrir a leitura",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1100,
+        1280
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- A porta da leitura (toada.pode_bio_foto, sql/050): só 18 ou mais, a saúde, os números abertos, a chave\n-- foto_bioimpedancia, a credencial e as instruções publicadas, a porta da IA, o consentimento bioimpedancia_ia e o teto do dia.\nSELECT toada.pode_bio_foto($1::uuid) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.pessoa_id ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "c456aa55-3afc-512e-b556-330442dbb556",
+      "name": "Leitura aberta?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        1280
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c2c613d3-5333-50b1-ae09-04741481a608",
+              "leftValue": "={{ $json.r && $json.r.pode === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "37c4da01-fc7a-5303-b756-c57d7443a15d",
+      "name": "Montar o pedido da leitura",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1540,
+        1200
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O portão (toada.exigir_ia, sql/019): sem o consentimento, para aqui e nada vai à IA. Depois, o corpo pronto do banco\n-- (toada.pedido_bio_foto, sql/050): a porta, o tipo e o tamanho, as instruções com o cache primeiro e o lugar da imagem.\nSELECT toada.exigir_ia($1::uuid) AS portao, toada.pedido_bio_foto($1::uuid, $2::jsonb) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $('É a própria pessoa? (relatório)').first().json.pessoa_id, $('Ler o pedido do relatório').first().json.foto ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "319d3ad0-c99c-55bd-b1b8-72df2de87993",
+      "name": "Pedido da leitura montado?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1760,
+        1200
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "70a902c3-1232-5e13-a6c8-51672dd81c8a",
+              "leftValue": "={{ $json.r && $json.r.ok === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "76d76478-ba2a-5f8c-808d-93f47a634e32",
+      "name": "Pôr a foto do relatório",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1980,
+        1120
+      ],
+      "parameters": {
+        "jsCode": "// Troca o lugar \"__FOTO__\" do corpo pronto pela imagem, só aqui (a foto nunca passou pelo banco). O corpo já vem na\n// ordem do cache; a imagem entra no fim, na mensagem, e nada antes dela muda.\nconst corpo = String($json.r.corpo || '');\nconst imagem = $('Receber o relatório').first().json.body.imagem;\nif (corpo.split('\"__FOTO__\"').length !== 2) throw new Error('corpo sem o lugar da foto');\nreturn [{ json: { corpo: corpo.replace('\"__FOTO__\"', () => JSON.stringify(imagem)) } }];\n"
+      }
+    },
+    {
+      "id": "928f7fd8-da4d-5df6-98e7-c652b3c867e9",
+      "name": "Ler o relatório",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        2200,
+        1120
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "anthropicApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "anthropic-version",
+              "value": "2026-10-21"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $json.corpo }}",
+        "options": {
+          "timeout": 55000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "credentials": {
+        "anthropicApi": {
+          "id": "ADvqsb6vqG9F9uK0",
+          "name": "Anthropic (Toada)"
+        }
+      }
+    },
+    {
+      "id": "f38ac074-1062-595b-89cd-b7ab15a7a702",
+      "name": "Ler a resposta do relatório",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2420,
+        1120
+      ],
+      "parameters": {
+        "jsCode": "// Lê a resposta da API do Claude (a resposta inteira, sem erro de HTTP): o status, o stop_reason, o texto da saída\n// estruturada (o bloco de texto; o de raciocínio fica de fora) e o uso em tokens, como o workflow 31. A falha vira um\n// tipo para a toada.registrar_falha_bio (sql/050), nunca o texto do erro: 429 limite, 529 sobrecarga, 5xx servidor,\n// 401 chave, 403 permissão, sem crédito (o 400 que diz \"credit balance\"), outro 4xx pedido inválido, sem resposta rede.\n// Um 200 sem a mensagem da API (sem o tipo \"message\") é falha do servidor (DEC-195). A recusa vem com 200 e\n// stop_reason \"refusal\", e a cortada com \"max_tokens\": quem diz que não serve é a toada.conferir_bio_foto. A foto\n// não é repetida.\nconst j = $input.first().json || {};\nconst status = Number(j.statusCode || 0);\nconst b = j.body && typeof j.body === 'object' ? j.body : {};\nconst u = b.usage || {};\nconst uso = status === 200 && b.type === 'message' ? { modelo: String(b.model || ''), entrada: Number(u.input_tokens) || 0, cache_leitura: Number(u.cache_read_input_tokens) || 0,\n  cache_escrita: Number(u.cache_creation_input_tokens) || 0, saida: Number(u.output_tokens) || 0 } : null;\nlet tipo = '';\nif (!status) tipo = 'rede';\nelse if (status === 429) tipo = 'limite';\nelse if (status === 529) tipo = 'sobrecarga';\nelse if (status >= 500) tipo = 'servidor';\nelse if (status === 401) tipo = 'chave';\nelse if (status === 402 || (status === 400 && /credit balance/i.test(JSON.stringify(b.error || {})))) tipo = 'sem_credito';\nelse if (status === 403) tipo = 'permissao';\nelse if (status !== 200) tipo = 'pedido_invalido';\nelse if (b.type !== 'message') tipo = 'servidor';\nconst bloco = Array.isArray(b.content) ? b.content.find(c => c && c.type === 'text') : null;\nconst stop = String(b.stop_reason || '');\nreturn [{ json: { estado: tipo ? 'falha' : 'ok', tipo, saida: { stop_reason: stop, texto: bloco ? String(bloco.text || '') : '' }, uso } }];\n"
+      }
+    },
+    {
+      "id": "c9fcd0fb-76ca-51bf-9d1d-ba779bf9a432",
+      "name": "Respondeu? (relatório)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2640,
+        1120
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c2cb93e6-7077-5b83-bf52-4171a0e33522",
+              "leftValue": "={{ $json.estado === 'ok' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "2769909d-8237-5726-bb8a-59cfc26460ed",
+      "name": "Conferir a leitura",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        2860,
+        1040
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- A conferência no banco (sql/050): a recusa, o corte, o formato, cada número nas faixas e a data até 1 ano atrás (o que\n-- não bate vira vazio), \"não é relatório\" sem campos, só os sete campos; e o uso anotado.\nSELECT toada.conferir_bio_foto($1::uuid, $2::jsonb, $3::jsonb) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $('É a própria pessoa? (relatório)').first().json.pessoa_id, JSON.stringify($json.saida || {}), JSON.stringify($json.uso || null) ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "1c52f695-22fe-59e0-bf31-c2a1a2691c24",
+      "name": "Leitura conferida?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3080,
+        1040
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "4d9f6c60-9cd1-5ee6-a5a6-0b1c091b017a",
+              "leftValue": "={{ $json.r && $json.r.ok === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "0f4144bd-d48c-5099-a0ff-93991bc8519f",
+      "name": "Responder a leitura",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        3300,
+        960
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, resultado: $json.r.resultado, leitura: $json.r.leitura || null, confianca: $json.r.confianca || null, sugerido: $json.r.sugerido || null, texto: $json.r.texto || null }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "0cd5abb2-435d-5611-8254-8b0a53708a62",
+      "name": "Montar a falha da leitura",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3300,
+        1280
+      ],
+      "parameters": {
+        "jsCode": "// A IA não respondeu (o tipo da falha do serviço), recusou (não é falha: \"não consegui usar esta foto\") ou a resposta\n// não serviu (cortada, fora do formato): a pessoa nunca fica sem resposta, e E6a volta para digitar (sql/050). Só o tipo.\nconst api = $('Ler a resposta do relatório').first().json;\nconst c = $input.first().json.r;\nconst tipo = c && c.ok === false ? ({ recusa: 'recusa', cortada: 'cortada', json_invalido: 'json_invalido' }[c.motivo] || 'resposta_invalida') : (api.tipo || 'servidor');\nreturn [{ json: { dados: JSON.stringify({ tipo }) } }];\n"
+      }
+    },
+    {
+      "id": "232c1a0c-e87a-5b45-a2e2-85b4eb8afa8c",
+      "name": "Registrar a falha da leitura",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        3520,
+        1280
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- \"A Dani volta logo\" (o serviço), \"não consegui usar esta foto\" (a recusa) ou \"não consegui ler\" (a resposta), o Hoje\n-- fora do ar e a falha ao administrador só com o tipo (toada.registrar_falha_bio, sql/050).\nSELECT toada.registrar_falha_bio($1::uuid, $2::jsonb) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $('É a própria pessoa? (relatório)').first().json.pessoa_id, $json.dados ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "85c40774-e34a-5c93-91df-7f942c90680c",
+      "name": "Responder a falha da leitura",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        3740,
+        1280
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, resultado: 'falha', texto: $json.r.texto, fora_do_ar: $json.r.fora_do_ar === true }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "f507289b-554f-5f06-b5fa-45b206057cfb",
+      "name": "Responder leitura fechada",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1980,
+        1440
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: ($json.r && $json.r.motivo) || 'fechada', texto: ($json.r && $json.r.texto) || null }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "ba2648c7-e89b-5372-a3cf-854aed05ed7f",
+      "name": "Responder foto inválida",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        1640
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: $('Ler o pedido do relatório').first().json.motivo || 'pedido_invalido' }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    },
+    {
       "id": "640b5aa9-87a3-5046-9cf9-251d98df2ba7",
       "name": "Responder o resultado",
       "type": "n8n-nodes-base.respondToWebhook",
@@ -373,7 +1061,7 @@
       "typeVersion": 1.1,
       "position": [
         660,
-        880
+        2200
       ],
       "parameters": {
         "respondWith": "json",
@@ -390,7 +1078,7 @@
       "typeVersion": 1.1,
       "position": [
         1100,
-        880
+        2200
       ],
       "parameters": {
         "respondWith": "json",
@@ -407,7 +1095,7 @@
       "typeVersion": 1.1,
       "position": [
         1540,
-        880
+        2200
       ],
       "parameters": {
         "respondWith": "json",
@@ -425,7 +1113,7 @@
       "onError": "continueErrorOutput",
       "position": [
         1320,
-        880
+        2200
       ],
       "parameters": {
         "operation": "executeQuery",
@@ -643,6 +1331,371 @@
         [
           {
             "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber o salvar": {
+      "main": [
+        [
+          {
+            "node": "Ler o salvar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o salvar": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (salvar)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (salvar)": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é (salvar)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é (salvar)": {
+      "main": [
+        [
+          {
+            "node": "É a própria pessoa? (salvar)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É a própria pessoa? (salvar)": {
+      "main": [
+        [
+          {
+            "node": "Salvar a bioimpedância",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Salvar a bioimpedância": {
+      "main": [
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber o relatório": {
+      "main": [
+        [
+          {
+            "node": "Ler o pedido do relatório",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o pedido do relatório": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (relatório)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (relatório)": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é (relatório)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder foto inválida",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é (relatório)": {
+      "main": [
+        [
+          {
+            "node": "É a própria pessoa? (relatório)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É a própria pessoa? (relatório)": {
+      "main": [
+        [
+          {
+            "node": "Abrir a leitura",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Abrir a leitura": {
+      "main": [
+        [
+          {
+            "node": "Leitura aberta?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leitura aberta?": {
+      "main": [
+        [
+          {
+            "node": "Montar o pedido da leitura",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder leitura fechada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar o pedido da leitura": {
+      "main": [
+        [
+          {
+            "node": "Pedido da leitura montado?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido da leitura montado?": {
+      "main": [
+        [
+          {
+            "node": "Pôr a foto do relatório",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder leitura fechada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pôr a foto do relatório": {
+      "main": [
+        [
+          {
+            "node": "Ler o relatório",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o relatório": {
+      "main": [
+        [
+          {
+            "node": "Ler a resposta do relatório",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ler a resposta do relatório",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler a resposta do relatório": {
+      "main": [
+        [
+          {
+            "node": "Respondeu? (relatório)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respondeu? (relatório)": {
+      "main": [
+        [
+          {
+            "node": "Conferir a leitura",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Montar a falha da leitura",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir a leitura": {
+      "main": [
+        [
+          {
+            "node": "Leitura conferida?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leitura conferida?": {
+      "main": [
+        [
+          {
+            "node": "Responder a leitura",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Montar a falha da leitura",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar a falha da leitura": {
+      "main": [
+        [
+          {
+            "node": "Registrar a falha da leitura",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar a falha da leitura": {
+      "main": [
+        [
+          {
+            "node": "Responder a falha da leitura",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do banco",
             "type": "main",
             "index": 0
           }
