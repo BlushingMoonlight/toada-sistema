@@ -16,7 +16,7 @@ Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas qu
 
 ## Em aberto
 
-Nenhuma questão do fluxo nem do desenho está em aberto. A Q-270 virou a DEC-205, a Q-271, a DEC-206, e a Q-272, a DEC-207 (a confirmar pelo Jean) (09/12/2026). A Q-011 e a Q-183 viraram a DEC-203 (09/12/2026). As Q-224 a Q-227, a Q-231 a Q-267 e a Q-269 viraram a DEC-198, a Q-013 a DEC-199, a Q-065 a DEC-200, a Q-016 a DEC-201 e a Q-064 a DEC-202 (09/12/2026). A Q-268 virou a DEC-193, e a Q-230, a DEC-190 (09/12/2026). A Q-223 virou a DEC-176 (07/12/2026). A Q-222 virou a DEC-173 (06/12/2026). As Q-217 a Q-221 e a Q-156 viraram as DEC-165 a DEC-170 (06/12/2026). A Q-215 virou a DEC-160, e a Q-216, a DEC-161 (06/12/2026). As Q-207 a Q-214 viraram as DEC-153 a DEC-155 (06/12/2026). As Q-205 e Q-206 viraram a DEC-148 e a DEC-149 (05/12/2026). As Q-198 a Q-200, a Q-203 e a Q-204 viraram a DEC-145, e as Q-201 e Q-202, a DEC-146 (05/12/2026). As Q-196 e Q-197 viraram a DEC-142, e as Q-189 a Q-195, as DEC-140 e
+Nenhuma questão do fluxo nem do desenho está em aberto. A Q-270 virou a DEC-205, a Q-271, a DEC-206, e a Q-272, a DEC-207, substituída pela DEC-208 (09/12/2026). A Q-011 e a Q-183 viraram a DEC-203 (09/12/2026). As Q-224 a Q-227, a Q-231 a Q-267 e a Q-269 viraram a DEC-198, a Q-013 a DEC-199, a Q-065 a DEC-200, a Q-016 a DEC-201 e a Q-064 a DEC-202 (09/12/2026). A Q-268 virou a DEC-193, e a Q-230, a DEC-190 (09/12/2026). A Q-223 virou a DEC-176 (07/12/2026). A Q-222 virou a DEC-173 (06/12/2026). As Q-217 a Q-221 e a Q-156 viraram as DEC-165 a DEC-170 (06/12/2026). A Q-215 virou a DEC-160, e a Q-216, a DEC-161 (06/12/2026). As Q-207 a Q-214 viraram as DEC-153 a DEC-155 (06/12/2026). As Q-205 e Q-206 viraram a DEC-148 e a DEC-149 (05/12/2026). As Q-198 a Q-200, a Q-203 e a Q-204 viraram a DEC-145, e as Q-201 e Q-202, a DEC-146 (05/12/2026). As Q-196 e Q-197 viraram a DEC-142, e as Q-189 a Q-195, as DEC-140 e
 DEC-141 (05/12/2026). As da trilha de design viraram decisões: a Q-186, a DEC-112 (substituída
 pela DEC-115); a Q-187 (as ações rápidas do Hoje), a DEC-113; a Q-188 (a tela acesa no treino), a DEC-114. A Q-184 (o e-mail
 dos códigos) virou a DEC-111. A última da Fase 2, a Q-174, virou a DEC-089; as do banco no Supabase (Q-175 a Q-179 e
@@ -203,4 +203,4 @@ A lista do que o Jean faz à mão é a [saas-standards#2](https://github.com/Blu
 | Q-011 e Q-183 Marca, @ e domínio | DEC-203 |
 | Q-270 O site indexado com o Toada só para os amigos | DEC-205 |
 | Q-271 O que o responsável vê nos exames | DEC-206 |
-| Q-272 O "Trocar e-mail" do responsável | DEC-207 (a confirmar pelo Jean) |
+| Q-272 O "Trocar e-mail" do responsável | DEC-207, substituída pela DEC-208 (o adolescente troca a qualquer hora) |

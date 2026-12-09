@@ -5,17 +5,23 @@ A versão 2026-12-v3 foi aprovada pelo Jean em 06/12/2026 (tarefa jurídica, DEC
 dela no mesmo dia (DEC-198). A versão 2026-12-v5 vem das respostas do Jean de 09/12/2026: o controlador e o
 encarregado como "Admin" (DEC-204) e o que o responsável de 14 a 17 vê, com os exames (DEC-200, DEC-206). O "Admin" é a
 escolha do Jean: a LGPD pede a identidade e o contato do encarregado em público (art. 41, § 1º) e a identificação do
-controlador (art. 9º, III), e a revisão do advogado olha esse ponto na Q-006. A Política inteira do Toada ainda não
+controlador (art. 9º, III), e a revisão do advogado olha esse ponto na Q-006. A versão 2026-12-v6 vem das
+respostas do Jean de 09/12/2026 (a terceira rodada): a troca do responsável pelo adolescente (DEC-208) e o exame de 14
+a 17 lido pela Anthropic como o de adulto (DEC-209). A Política inteira do Toada ainda não
 existe: este arquivo guarda os trechos que precisam estar nela **antes de o site ir ao ar** (o pedido
 de acesso, DEC-150 e DEC-153) e **antes do primeiro usuário de 14 a 17 anos** (o tempo de uso por aparelho, DEC-145).
 Quando a Política inteira for escrita, estes trechos entram nela como estão, com a versão e a data abaixo, e a
 página `privacidade/` do site mostra o texto aprovado.
 
-**Versão:** 2026-12-v5. **Data:** 09/12/2026. **Muda:** entram "Quem cuida dos seus dados", com o controlador e o
+**Versão:** 2026-12-v6. **Data:** 09/12/2026. **Muda:** em "O que o responsável vê, de 14 a 17 anos", entra que o
+adolescente pode trocar o responsável a qualquer hora, com o convite ao e-mail novo, a troca só quando a pessoa do
+e-mail novo confirma, as autorizações dadas de novo por ela e o aviso ao e-mail antigo (DEC-208); e o exame de 14 a 17
+vai à Anthropic para ser lido, como o de adulto, e a Dani não conversa sobre ele (DEC-209), em "O que o responsável
+vê" e em "A Dani, uma IA da Anthropic". A 2026-12-v5, também de 09/12/2026, trouxe "Quem cuida dos seus dados", com o controlador e o
 encarregado como "Admin" e o contato de privacidade (DEC-204), e "O que o responsável vê, de 14 a 17 anos": o vínculo,
 os avisos de segurança e os exames, nunca a conversa com a Dani, a comida nem o peso (DEC-200, DEC-206). A Política
-não tem aceite no app (as autorizações têm texto e versão próprios, nos `consentimentos`), e a v5 não muda nenhum
-desses textos: ninguém aceita nada de novo. A 2026-12-v4, também de 09/12/2026, trouxe a IA do Toada como só o
+não tem aceite no app (as autorizações têm texto e versão próprios, nos `consentimentos`), e nem a v5 nem a v6
+mudam esses textos: ninguém aceita nada de novo. A 2026-12-v4, também de 09/12/2026, trouxe a IA do Toada como só o
 Claude, da Anthropic (DEC-186):
 a seção "A Dani, uma IA da Anthropic" diz quem recebe os dados, o que vai, por quanto tempo a Anthropic guarda (até 30
 dias, e mais só o conteúdo que ela sinalizar ou o que a lei pedir), que ela não usa os dados para treino, sem
@@ -89,11 +95,19 @@ O responsável vê:
 - **os avisos de segurança:** chegam a ele por um e-mail fixo, que diz que há um aviso e o que fazer, nunca o que o
   adolescente escreveu, comeu ou pesa;
 - **os exames de sangue:** só o responsável envia o exame do adolescente, e os dois veem os mesmos textos fixos de
-  cada valor, com a indicação ao pediatra ou hebiatra; um valor crítico gera a mesma mensagem para os dois. A Dani
-  não lê o exame do adolescente: os resultados não entram na conversa com ela.
+  cada valor, com a indicação ao pediatra ou hebiatra; um valor crítico gera a mesma mensagem para os dois. Para tirar
+  os valores, o exame é lido como o de quem tem 18 ou mais, e o que vai à Anthropic está na parte da Dani,
+  abaixo. A Dani não conversa sobre o exame do adolescente: os resultados não entram na conversa com ela.
 
 O responsável **não vê** a conversa com a Dani, a comida, o peso nem o que a Dani guarda, e o app não tem como
 compartilhar isso com ele. O que o adolescente baixa do app é dele.
+
+**Trocar o responsável:** o adolescente pode trocar o e-mail do responsável a qualquer hora, antes ou depois de o
+vínculo ser confirmado. O convite, com o código, vai ao e-mail novo. Depois de o vínculo ser confirmado, a troca só vale
+quando a pessoa do e-mail novo confirma: até lá, o responsável de antes continua. Ao confirmar, ela passa a ser o
+responsável e dá as autorizações dela; as que o responsável de antes deu deixam de valer, e o que ela não autorizar fica
+fechado. O responsável de antes recebe um e-mail dizendo que a troca foi feita, sem nada da saúde do adolescente, e deixa
+de entrar na área do responsável.
 
 **Hoje:** o envio de exames ainda não está aberto no app.
 
@@ -103,8 +117,9 @@ A Dani, que conversa com você no Toada, é **uma inteligência artificial, o Cl
 uma empresa dos Estados Unidos. Quando a conversa com a Dani abrir no app, as mensagens que você manda a ela, os dados
 de saúde que ela usa para responder e, quando você escolher, a foto da refeição para estimar o que tem no prato, do
 exame de sangue só as linhas de resultado (sem o cabeçalho com nome, CPF e nascimento) e da bioimpedância só a tabela
-vão à Anthropic, **fora do Brasil**. A Anthropic recebe esses dados só para a Dani responder: ela é operadora, e o Toada
-decide o que vai.
+vão à Anthropic, **fora do Brasil**. O exame vai só para ser lido: a Anthropic tira os valores, que você confere antes
+de qualquer número entrar. A Anthropic recebe esses dados só para a Dani responder e para ler o exame e a
+bioimpedância: ela é operadora, e o Toada decide o que vai.
 
 **Só com a sua autorização própria para isso,** pedida numa tela separada das outras (LGPD, art. 33, VIII). Ela é a
 base dessa transferência: sem ela, nada vai à Anthropic, e o Toada funciona sem a Dani (as metas, o treino e os
@@ -123,7 +138,8 @@ do Toada continua funcionando. Nada vai a outra empresa no lugar.
 **O que nunca vai:** a foto do corpo, o nome, o e-mail e a data de nascimento.
 
 **De 14 a 17 anos:** o responsável também autoriza, ao confirmar o vínculo. A confirmação diz que a Dani é uma IA da
-Anthropic, fora do Brasil. A Dani sempre diz que é uma IA, e não uma pessoa.
+Anthropic, fora do Brasil. A Dani sempre diz que é uma IA, e não uma pessoa. O exame de sangue que o responsável envia
+vai à Anthropic do mesmo jeito, só as linhas de resultado, para ser lido; a Dani não conversa sobre ele.
 
 **Hoje:** a conversa com a Dani ainda não está aberta, e nada de quem usa o Toada vai à Anthropic.
 
@@ -150,4 +166,5 @@ Toada.
 
 Nenhuma. A leitura da regra de menores da Anthropic e da transferência vale (DEC-198); o encarregado de dados é o
 próprio Jean (DEC-199) e aparece na Política como "Admin", junto com o controlador (DEC-204); e o responsável de 14 a
-17 vê o vínculo, os avisos de segurança e os exames (DEC-200, DEC-206).
+17 vê o vínculo, os avisos de segurança e os exames (DEC-200, DEC-206); o adolescente troca o responsável a qualquer
+hora (DEC-208); e o exame de 14 a 17 é lido pela Anthropic como o de adulto (DEC-209).

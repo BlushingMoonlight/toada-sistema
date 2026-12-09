@@ -72,7 +72,7 @@ serve para aquela situação: o contexto de um aviso de água não leva a conver
 | Conversa | as últimas mensagens; as mais antigas, em resumo | Na conversa |
 | Onde a pessoa está | a tela de onde ela abriu a conversa | Na conversa |
 | Base | os trechos dos protocolos aprovados que tocam o assunto (`trecho_protocolo`, com o id e a versão do protocolo) e o estado do Modo profissional (ligado ou não, e quais itens têm protocolo aprovado) (DEC-052, DEC-053) | Sempre que ela explica, propõe ou responde |
-| Exames | os resultados confirmados que tocam o assunto (marcador, valor, unidade, faixa do laudo, data da coleta), nunca o arquivo do laudo; de 14 a 17, nunca (DEC-065): o adolescente vê os textos fixos por marcador, que não passam
+| Exames | os resultados confirmados que tocam o assunto (marcador, valor, unidade, faixa do laudo, data da coleta), nunca o arquivo do laudo; de 14 a 17, nunca (DEC-065; o laudo vai à IA só para ser lido, no workflow 65, fora da conversa, DEC-209): o adolescente vê os textos fixos por marcador, que não passam
 pela IA (DEC-069) | Quando o assunto é exame |
 | Medidas | as medidas confirmadas e a cintura pela altura; nunca a foto do corpo (DEC-066) | Quando o assunto é corpo ou evolução |
 | Relógio | com a Polar conectada: o treino importado e a `analise_sessao`, o sono, a VFC, a FC de repouso, a recuperação, os passos e o resto da seção 15 de [dados.md](dados.md), **sempre com a `fonte`** (DEC-085); a rota nunca (só "mesmo percurso: sim ou não"); o traçado do ECG nunca (DEC-082) | Quando o assunto é treino, sono, recuperação ou o dia |
