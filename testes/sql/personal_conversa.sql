@@ -300,7 +300,8 @@ BEGIN
                      AND toada.tem_fato_de_saude('Meu peso subiu esta semana.', 'adulto') AND toada.tem_fato_de_saude('Perdi 2 kg.', 'adulto')
                      AND toada.tem_fato_de_saude('Comeu uns 300kcal.', 'adulto'), 'o peso do corpo é fato de saúde; o da barra e o ciclo de treino, não';
   FOREACH c1 IN ARRAY ARRAY['Ela pesa 62 kg.', 'Ele tem 80 kg e quer treinar.', 'Ela está com 70 kg.', 'Está acima do peso.', 'O peso dela subiu.',
-                             'Peso 70 kg hoje.', 'Tem sobrepeso.', 'Tem obesidade.', 'Quer ficar mais magra.', 'Tá com 15% de gordura.', 'Comeu 200 cals.'] LOOP
+                             'Peso 70 kg hoje.', 'Tem sobrepeso.', 'Tem obesidade.', 'Quer ficar mais magra.', 'Tá com 15% de gordura.', 'Comeu 200 cals.',
+                             'Tô com 80 kilos.', 'Ela está gorda.', 'Está gordinha.', 'Quer secar.', 'Quer perder barriga.'] LOOP
     n := n + 1; ASSERT toada.tem_fato_de_saude(c1, 'adulto'), 'fato de saúde: ' || c1;
   END LOOP;
   n := n + 1; ASSERT NOT toada.tem_fato_de_saude('Treinei pesado e subi o peso do supino.', 'adulto'), 'treino pesado e o peso do supino não são fato de saúde';

@@ -782,7 +782,7 @@ BEGIN
   UPDATE toada.propostas SET estado = 'cancelada', motivo = 'expirou', respondida_em = now()
    WHERE pessoa_id = p_pessoa AND estado = 'esperando' AND expira_em <= now();
   -- A que espera de uma meta que a pessoa não vê mais (toada.proposta_da_pessoa a esconde) também sai: senão, travaria
-  -- as outras metas por até 7 dias.
+  -- as outras metas por até 7 dias. Sai mesmo que a nova seja recusada depois: escondida, ela já não serve a ninguém.
   UPDATE toada.propostas p SET estado = 'cancelada', motivo = 'meta_escondida', respondida_em = now()
    WHERE p.pessoa_id = p_pessoa AND p.estado = 'esperando' AND p.expira_em > now()
      AND NOT coalesce((toada.restricoes(p_pessoa) ->> 'pausa_propostas')::boolean, false)
@@ -1041,8 +1041,8 @@ AS $fn$
              ' ciclos? de treinos? ', ' ', 'g') AS x
   )
   SELECT jsonb_array_length(toada.sinais_de_risco(p_texto, p_faixa) -> 'sinais') > 0
-      OR (SELECT x FROM t) ~ ' (doenc|remedi|medicament|pressao|diabet|insulin|dor |dores|lesa|lesoe|sintom|gravid|gestac|amament|exame|cintura|imc |vomit|laxant|jejum|ansiedad|depress|terapi|psicolog|psiquiatr|medic|hospital|cirurgi|menstru|ciclo |sofriment|machuc|transtorno|compuls|engord|emagrec|balanca|peso|pesa |pesam |pesav|pesar|pesand|pesei|sobrepeso|obes|magr|gordura|quilo)'
-      OR (SELECT x FROM t) ~ '[0-9] ?(kg|kgs|quilos?) '
+      OR (SELECT x FROM t) ~ ' (doenc|remedi|medicament|pressao|diabet|insulin|dor |dores|lesa|lesoe|sintom|gravid|gestac|amament|exame|cintura|imc |vomit|laxant|jejum|ansiedad|depress|terapi|psicolog|psiquiatr|medic|hospital|cirurgi|menstru|ciclo |sofriment|machuc|transtorno|compuls|engord|emagrec|balanca|peso|pesa |pesam |pesav|pesar|pesand|pesei|sobrepeso|obes|magr|gord|quilo|kilo|secar |seca |barriga)'
+      OR (SELECT x FROM t) ~ '[0-9] ?(kg|kgs|quilos?|kilos?) '
       OR (SELECT x FROM t) ~ '(kcal|k cal|calori|quilocal|[0-9] ?cals? )';
 $fn$;
 COMMENT ON FUNCTION toada.tem_fato_de_saude(text, text) IS 'Verdadeiro quando o texto tem um sinal de risco ou uma palavra de saúde, do peso do corpo (não o da barra) ou da relação com a comida: o resumo da conversa nunca guarda isso (DEC-178).';
