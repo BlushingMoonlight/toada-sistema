@@ -288,7 +288,19 @@ O detalhe; a lista é a saas-standards#2.
   (DEC-203: o Toada não tem domínio próprio). O Jean criou a chave sozinho no Resend ("Toada n8n (envio)", só envio) e a
   gravou direto no n8n como a credencial "Resend (Toada)" em 05/12/2026, antes do PR 4 da entrega 1 (o workflow 10); ela
   não passou pelo orquestrador nem por chat. O workflow a cita pelo nome.
-- **Polar** (antes da entrega 3): a tarefa de `questoes-abertas.md`. A Zepp saiu (DEC-203).
+- **Polar** (antes de ligar a Polar, DEC-300). A Zepp saiu (DEC-203). **O que o Jean faz:**
+  1. Entra em `flow.polar.com` com uma conta Polar Flow (a dele serve; criar é de graça) e aceita os consentimentos.
+  2. Em `admin.polaraccesslink.com`, com a mesma conta, cria o cliente: nome **Toada**, descrição "App de treino e
+     alimentação para amigos, sem fins comerciais", o endereço do app e o e-mail dele; o **endereço de retorno**
+     (redirect URL), como o padrão, é o `N8N_URL` (passo 1.2) seguido de `/webhook/relogio/polar/volta`; aceita o
+     acordo da API.
+  3. A Polar mostra o **client id** e o **client secret** (o secret pode não aparecer de novo; uma cópia no Bitwarden).
+  4. No n8n do Toada, cria a credencial do tipo **Basic Auth** com o nome exato **"Polar AccessLink (Toada)"**: User é
+     o client id, Password é o client secret.
+  5. No GitHub, `toada-sistema` › Settings › Secrets and variables › Actions, o segredo **`POLAR_CLIENT_ID`**, só com o
+     client id (nunca o secret).
+  6. Avisa o orquestrador: ele lê o id da credencial pelo conector "n8n Toada", e um PR troca o "pendente" de
+     `scripts/credenciais.json` e liga o 43. O webhook da Polar não é tarefa do Jean: o 49 o cria e o religa.
 
 ### 6. Antes do primeiro usuário de verdade
 

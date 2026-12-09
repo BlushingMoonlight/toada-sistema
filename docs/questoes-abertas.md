@@ -36,8 +36,9 @@ A lista do que o Jean faz à mão é a [saas-standards#2](https://github.com/Blu
   cada mudança e uma vez por ano (DEC-058).
 - **Q-153** A revisão da lista de valores críticos dos exames por um médico (patologista clínico ou clínico), junto com
   o CRN e o CREF (DEC-058, DEC-065).
-- **Criar o cliente na Polar AccessLink** (`admin.polaraccesslink.com`, com a conta Polar Flow do Toada) antes da
-  entrega 3, aceitando o acordo da API (DEC-080, DEC-084).
+- **Criar o cliente na Polar AccessLink** (`admin.polaraccesslink.com`, com uma conta Polar Flow) antes de ligar a
+  Polar, aceitando o acordo da API (DEC-080, DEC-084): o endereço de retorno, a credencial "Polar AccessLink (Toada)"
+  no n8n e o segredo `POLAR_CLIENT_ID`, passo a passo em [fase3/plano.md](fase3/plano.md), seção 5 (DEC-300).
 - **Q-152** Pedir à PAR-Q+ Collaboration a licença para usar a PAR-Q+ brasileira no app (os termos pedem autorização
   por escrito, e pode haver taxa). Com ela, a triagem passa para a PAR-Q+ (DEC-061).
 - **Revisar a seção 7 do `voz.md` antes do PR 20** (DEC-201): as mensagens fixas de segurança e a lista de palavras

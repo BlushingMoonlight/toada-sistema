@@ -83,6 +83,12 @@ jobs:
         run: node scripts/admin_email.mjs
       - name: 3. Publicar os outros workflows (o que falta ou está diferente)
         run: node scripts/publicar_n8n.mjs --todos --resto $([ "$PUBLICAR_TODOS" = "true" ] || echo --diferentes --alterados /tmp/alterados.txt)
+      # O client id da Polar vem do segredo POLAR_CLIENT_ID (DEC-300): depois dos workflows (o 43 precisa estar no ar) e dos
+      # SQL (a tabela é do 069). O client secret nunca passa pela Action: fica só na credencial do n8n.
+      - name: 3b. Gravar o client id da Polar (do segredo POLAR_CLIENT_ID)
+        env:
+          POLAR_CLIENT_ID: ${{ secrets.POLAR_CLIENT_ID }}
+        run: node scripts/polar_cliente.mjs
       # Depois dos workflows (o 04 precisa estar no ar) e dos SQL (as tabelas da base técnica vêm do 003).
       - name: 4. Publicar conhecimento/ no banco (pelo 04)
         run: node scripts/publicar_conhecimento.mjs

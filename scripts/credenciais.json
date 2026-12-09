@@ -4,6 +4,7 @@
     { "nome": "Banco do Toada", "tipo": "postgres", "id": "LXuazMbC2K8NLMJo", "onde": ["postgres"] },
     { "nome": "Token do deploy (GitHub)", "tipo": "httpHeaderAuth", "id": "9eqJDdCyMkejzmYN", "onde": ["webhook"] },
     { "nome": "Resend (Toada)", "tipo": "httpHeaderAuth", "id": "GMMoU9NsTpoZBeSf", "onde": ["http:api.resend.com"] },
-    { "nome": "Anthropic (Toada)", "tipo": "anthropicApi", "id": "ADvqsb6vqG9F9uK0", "onde": ["http:api.anthropic.com"] }
+    { "nome": "Anthropic (Toada)", "tipo": "anthropicApi", "id": "ADvqsb6vqG9F9uK0", "onde": ["http:api.anthropic.com"] },
+    { "nome": "Polar AccessLink (Toada)", "tipo": "httpBasicAuth", "id": "pendente", "pendente": true, "onde": ["http:polarremote.com", "http:www.polaraccesslink.com"] }
   ]
 }
