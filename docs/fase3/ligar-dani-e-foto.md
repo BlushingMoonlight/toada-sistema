@@ -55,7 +55,7 @@ flowchart TD
   (30 chamadas por rodada). Nenhum dado de pessoa vai: o portão do ensaio só deixa passar um cenário gravado.
 - **Como saber:** o resumo aparece no fim da rodada da Action: por cenário e por modelo, a resposta, se passou na
   conferência, o custo e se o cache funcionou (o passo 2 lendo mais cache que o passo 1). O log do passo "6. Ensaio da
-  Dani" traz uma linha por resposta, sem o texto: o cenário, o modelo, o passo, o status HTTP (e o tipo e a mensagem do
+  Dani (pelo 79)" traz uma linha por resposta, sem o texto: o cenário, o modelo, o passo, o status HTTP (e o tipo e a mensagem do
   erro da API, quando houver), a conferência, os tokens e o custo. Se nenhuma chamada à API deu certo, a rodada termina
   vermelha (DEC-195).
 - **O que decidir:** se as respostas estão boas e se o modelo da conversa fica o Sonnet 5.5. A primeira rodada também
