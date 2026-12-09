@@ -1,4 +1,4 @@
--- 039_avisos.sql — Os avisos no aparelho (Web Push), com a regra no banco (DEC-212).
+-- 041_avisos.sql — Os avisos no aparelho (Web Push), com a regra no banco (DEC-212).
 --
 -- O que é: as inscrições de Web Push de cada aparelho (inscricoes_push), as preferências dos avisos de V8
 --   (preferencias_avisos), o registro dos avisos mandados (avisos_enviados) e a chave VAPID do servidor (vapid); as
@@ -482,7 +482,7 @@ AS $fn$
     FROM (SELECT toada.meus_dados_antes_dos_avisos(p_pessoa) AS d) d;
 $fn$;
 COMMENT ON FUNCTION toada.meus_dados(uuid) IS 'Workflow 13: tudo o que o Toada guarda da pessoa (a toada.meus_dados_antes_dos_avisos) e os avisos: as preferências, os aparelhos inscritos (só o serviço e as datas) e os avisos mandados (DEC-212).';
-COMMENT ON FUNCTION toada.meus_dados_antes_dos_avisos(uuid) IS 'A meus_dados de antes do sql/039 (conta, perfil, consentimentos, responsável, tempo de uso, metas, segurança, comida e água, conversa e aparelhos). A toada.meus_dados a chama e acrescenta os avisos (DEC-212).';
+COMMENT ON FUNCTION toada.meus_dados_antes_dos_avisos(uuid) IS 'A meus_dados de antes do sql/041 (conta, perfil, consentimentos, responsável, tempo de uso, metas, segurança, comida e água, conversa e aparelhos). A toada.meus_dados a chama e acrescenta os avisos (DEC-212).';
 
 -- ---------------------------------------------------------------------------------------------------------------
 -- 6b. Quando as inscrições saem junto: "Sair de todos os aparelhos" e o consentimento avisos retirado

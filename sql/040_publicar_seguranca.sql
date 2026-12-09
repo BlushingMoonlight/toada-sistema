@@ -1,4 +1,4 @@
--- 038_publicar_seguranca.sql — A publicação das mensagens fixas de segurança e das listas de palavras de risco,
+-- 040_publicar_seguranca.sql — A publicação das mensagens fixas de segurança e das listas de palavras de risco,
 -- aprovadas pelo Jean em 09/12/2026 (DEC-215).
 --
 -- O que é: o Jean aprovou, pelo orquestrador, a seção 7 de docs/design/voz.md (a revisão da DEC-201): as mensagens 7.2 a
@@ -58,7 +58,7 @@ BEGIN
     UPDATE toada.textos_fixos SET estado = 'publicada', publicado_em = now() WHERE id = r.id;
     INSERT INTO toada.admin_registro (evento, detalhe)
     VALUES ('texto_publicado', jsonb_build_object('chave', k, 'faixa', f, 'versao', r.versao, 'aprovado_por', 'Jean',
-                                                  'aprovado_em', '2026-12-09', 'por', 'sql/038 (DEC-215)'));
+                                                  'aprovado_em', '2026-12-09', 'por', 'sql/040 (DEC-215)'));
   END LOOP;
 END $$;
 
@@ -201,7 +201,7 @@ BEGIN
     UPDATE toada.textos_fixos SET texto = lista, estado = 'publicada', publicado_em = now() WHERE id = r.id;
     INSERT INTO toada.admin_registro (evento, detalhe)
     VALUES ('texto_publicado', jsonb_build_object('chave', k, 'faixa', f, 'versao', r.versao, 'aprovado_por', 'Jean',
-                                                  'aprovado_em', '2026-12-09', 'por', 'sql/038 (DEC-215)')
+                                                  'aprovado_em', '2026-12-09', 'por', 'sql/040 (DEC-215)')
                                || CASE WHEN novas = '' THEN '{}'::jsonb
                                        ELSE jsonb_build_object('palavras_novas', to_jsonb(regexp_split_to_array(novas, '\n'))) END);
   END LOOP;
