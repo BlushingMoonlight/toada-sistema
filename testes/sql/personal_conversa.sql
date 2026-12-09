@@ -99,6 +99,16 @@ BEGIN
   n := n + 1; ASSERT (toada.porta_dani(ana) ->> 'aberta')::boolean AND (toada.porta_dani(lucas) ->> 'aberta')::boolean
                      AND toada.porta_dani(lucas) ->> 'faixa' = '14_17', 'publicadas: a porta abre';
   n := n + 1; ASSERT (toada.hoje(ana) -> 'ia' ->> 'aberta')::boolean, 'publicadas: o Hoje abre';
+  -- De 14 a 17, a conversa desligada pelo responsável (R3, DEC-140) fecha a Dani; ligada de novo, abre.
+  UPDATE toada.vinculos SET configuracoes = coalesce(configuracoes, '{}'::jsonb) || '{"conversa": false}' WHERE adolescente_id = lucas;
+  n := n + 1; ASSERT toada.porta_dani(lucas) ->> 'motivo' = 'conversa_desligada', 'conversa desligada pelo responsável: fechada; veio ' || toada.porta_dani(lucas)::text;
+  n := n + 1; ASSERT toada.pedido_dani(lucas, '{"texto": "Oi"}', '{}') ->> 'motivo' = 'conversa_desligada', 'conversa desligada: o pedido não sai';
+  UPDATE toada.vinculos SET configuracoes = configuracoes || '{"conversa": true}' WHERE adolescente_id = lucas;
+  n := n + 1; ASSERT (toada.porta_dani(lucas) ->> 'aberta')::boolean, 'conversa ligada de novo: abre';
+  -- O teto do dia (ia_config.mensagens_dia): passou, a conversa fecha até o dia seguinte.
+  UPDATE toada.ia_config SET valor = '0' WHERE chave = 'mensagens_dia';
+  n := n + 1; ASSERT toada.porta_dani(ana) ->> 'motivo' = 'limite_do_dia', 'o teto do dia fecha; veio ' || toada.porta_dani(ana)::text;
+  UPDATE toada.ia_config SET valor = '200' WHERE chave = 'mensagens_dia';
   -- O texto da versão 1 da IA fora do Brasil (o do provedor de antes) não vale mais (Q-251): a pessoa e o responsável dão de novo.
   INSERT INTO toada.consentimentos (pessoa_id, tipo, dado, versao_texto, registrado_em)
   VALUES (ana, 'ia_fora_do_brasil', true, 'ia-fora-v1-rascunho', now() - interval '10 minutes');
@@ -198,6 +208,15 @@ BEGIN
   r2 := toada.aplicar_proposta(ana, (r #>> '{proposta,id}')::uuid, true);
   n := n + 1; ASSERT r2 ->> 'motivo' = 'meta_mudou', 'a meta mudou: cancelada; veio ' || r2::text;
   n := n + 1; ASSERT (SELECT estado FROM toada.propostas WHERE id = (r #>> '{proposta,id}')::uuid) = 'cancelada', 'cancelada no banco';
+  -- A proposta de calorias que espera some quando a pessoa passa a não ver calorias (aqui, a gestação), e volta depois.
+  r := toada.criar_proposta(ana, '{"meta": "calorias", "direcao": "subir", "porque": "Treinou mais."}', NULL);
+  n := n + 1; ASSERT (r ->> 'ok')::boolean AND toada.proposta_da_pessoa(ana) ->> 'meta' = 'calorias', 'a proposta de calorias espera; veio ' || r::text;
+  UPDATE toada.saude SET gestacao = 'gravida', liberacao_medica = 'tem' WHERE pessoa_id = ana;
+  n := n + 1; ASSERT toada.proposta_da_pessoa(ana) IS NULL AND toada.hoje(ana) -> 'proposta' = 'null'::jsonb
+                     AND toada.conversa_historico(ana, NULL, 5) -> 'proposta' = 'null'::jsonb, 'sem calorias à vista: a proposta de calorias some do Hoje e da conversa';
+  UPDATE toada.saude SET gestacao = 'nao', liberacao_medica = NULL WHERE pessoa_id = ana;
+  n := n + 1; ASSERT toada.proposta_da_pessoa(ana) ->> 'meta' = 'calorias', 'calorias à vista de novo: a proposta volta';
+  PERFORM toada.aplicar_proposta(ana, (r #>> '{proposta,id}')::uuid, false);
   -- Sem calorias à vista, nenhuma proposta de calorias; de 14 a 17, a de proteína passa (58 kg: 12 g).
   FOREACH pid IN ARRAY ARRAY[lucas, bia, carla] LOOP
     r := toada.criar_proposta(pid, '{"meta": "calorias", "direcao": "subir", "porque": "x"}', NULL);
@@ -266,7 +285,15 @@ BEGIN
   n := n + 1; ASSERT (r ->> 'ok')::boolean AND r ->> 'modelo' = 'claude-haiku-5-5' AND (r ->> 'corpo')::jsonb ->> 'model' = 'claude-haiku-5-5'
                      AND (r ->> 'corpo') LIKE '%"cache_control"%', 'o resumo pelo modelo das tarefas curtas; veio ' || left(r::text, 300);
   r2 := toada.gravar_resumo(lucas, '{"stop_reason": "end_turn", "texto": "{\"pediu\": \"Treino de pernas.\", \"combinado\": \"Treinar terça.\", \"aberto\": \"Ele tem dor no joelho.\"}"}', (r ->> 'ate_mensagem')::bigint, NULL);
-  n := n + 1; ASSERT r2 ->> 'motivo' = 'fato_de_saude' AND NOT EXISTS (SELECT 1 FROM toada.resumo_conversa WHERE pessoa_id = lucas), 'o resumo com fato de saúde não é gravado';
+  n := n + 1; ASSERT r2 ->> 'motivo' = 'fato_de_saude' AND (r2 ->> 'pulou')::boolean
+                     AND (SELECT modelo FROM toada.resumo_conversa WHERE pessoa_id = lucas) = 'nenhum', 'o resumo com fato de saúde não é gravado; veio ' || r2::text;
+  -- Mas as mensagens contam como resumidas: o pedido do resumo não cresce a cada mensagem, e a janela ignora o "Sem resumo.".
+  n := n + 1; ASSERT NOT toada.precisa_resumo(lucas) AND toada.pedido_resumo(lucas) ->> 'motivo' = 'nao_precisa', 'pulado: não pede o resumo de novo';
+  n := n + 1; ASSERT toada.janela_dani(lucas, 12)::text NOT LIKE '%Sem resumo.%', 'a janela ignora o resumo pulado';
+  n := n + 1; ASSERT NOT toada.tem_fato_de_saude('Subir o peso do agachamento no próximo ciclo de treino.', 'adulto')
+                     AND NOT toada.tem_fato_de_saude('Fez o supino com 40 kg.', 'adulto')
+                     AND toada.tem_fato_de_saude('Meu peso subiu esta semana.', 'adulto') AND toada.tem_fato_de_saude('Perdi 2 kg.', 'adulto')
+                     AND toada.tem_fato_de_saude('Comeu uns 300kcal.', 'adulto'), 'o peso do corpo é fato de saúde; o da barra e o ciclo de treino, não';
   n := n + 1; ASSERT toada.tem_fato_de_saude('Ela toma remédio de pressão.', 'adulto') AND toada.tem_fato_de_saude('Quer chegar a 60 kg.', 'adulto')
                      AND NOT toada.tem_fato_de_saude('Treinar na terça de manhã.', 'adulto'), 'o que é fato de saúde';
   r2 := toada.gravar_resumo(lucas, '{"stop_reason": "end_turn", "texto": "{\"pediu\": \"Treino de pernas.\", \"combinado\": \"Treinar terça.\", \"aberto\": \"nada\"}"}', (r ->> 'ate_mensagem')::bigint,
@@ -328,6 +355,23 @@ BEGIN
   n := n + 1; ASSERT r #>> '{linhas,0,conferencia}' = 'calorias' AND r #>> '{linhas,1,conferencia}' = 'passou', 'o ensaio passa pela conferência do 20; veio ' || r::text;
   n := n + 1; ASSERT (r #>> '{linhas,0,custo_usd}')::numeric = 1 AND (r #>> '{linhas,1,custo_usd}')::numeric = 0.1 AND (r #>> '{linhas,1,cache_ok}')::boolean,
                      'o custo pelo preço e o cache na 2ª mensagem';
+
+  -- 11. As calorias grudadas no número ou por extenso também param (sem calorias à vista ou de 14 a 17).
+  FOREACH c1 IN ARRAY ARRAY['Um pão francês tem uns 135kcal.', 'Cerca de 1800 quilocalorias por dia.', 'Isso dá 200cal, mais ou menos.'] LOOP
+    r := toada.conferir_resposta_texto('adulto', true, jsonb_build_object('stop_reason', 'end_turn', 'texto',
+           jsonb_build_object('resposta', c1, 'sinais', '[]'::jsonb, 'proposta', NULL)::text));
+    n := n + 1; ASSERT r ->> 'motivo' = 'calorias', 'calorias escritas de outro jeito: ' || c1 || '; veio ' || r::text;
+    r := toada.conferir_resposta_texto('14_17', false, jsonb_build_object('stop_reason', 'end_turn', 'texto',
+           jsonb_build_object('resposta', c1, 'sinais', '[]'::jsonb, 'proposta', NULL)::text));
+    n := n + 1; ASSERT r ->> 'motivo' = 'calorias', '14 a 17: ' || c1;
+  END LOOP;
+  r := toada.conferir_resposta_texto('adulto', false, jsonb_build_object('stop_reason', 'end_turn', 'texto',
+         jsonb_build_object('resposta', 'Um pão francês tem uns 135kcal.', 'sinais', '[]'::jsonb, 'proposta', NULL)::text));
+  n := n + 1; ASSERT (r ->> 'ok')::boolean, 'com calorias à vista, o número passa';
+  -- Uma resposta antiga da Dani com calorias não volta ao Claude de quem não vê calorias (a Bia, gestante).
+  INSERT INTO toada.mensagens (pessoa_id, papel, texto, origem) VALUES (bia, 'pessoa', 'Quanto tem um pão?', 'pessoa'), (bia, 'dani', 'Uns 135kcal.', 'ia');
+  n := n + 1; ASSERT toada.janela_dani(bia, 12)::text LIKE '%resposta antiga com calorias%' AND toada.janela_dani(bia, 12)::text NOT LIKE '%135kcal%',
+                     'sem calorias à vista: a resposta antiga com calorias vai só como marca';
 
   RAISE NOTICE 'ok: % conferências da conversa e das propostas', n;
 END

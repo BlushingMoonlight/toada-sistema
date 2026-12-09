@@ -192,7 +192,8 @@ INSERT INTO toada.ia_config (chave, valor, para_que) VALUES
   ('teto_repeticao', '3000', 'O max_tokens da repetição, quando a primeira resposta vem cortada (DEC-178).'),
   ('tamanho_resposta', '900', 'O máximo de letras do texto da resposta; acima disso, a conferência recusa (DEC-178).'),
   ('esforco', '"low"', 'O esforço de raciocínio (output_config.effort): low, o recomendado para conversa.'),
-  ('falha_minutos', '10', 'Por quantos minutos depois de uma falha do serviço o Hoje diz que a Dani está fora do ar.')
+  ('falha_minutos', '10', 'Por quantos minutos depois de uma falha do serviço o Hoje diz que a Dani está fora do ar.'),
+  ('mensagens_dia', '200', 'Quantas mensagens a pessoa manda à Dani por dia (horário de Brasília); acima disso, a conversa fecha até o dia seguinte (limite_do_dia).')
 ON CONFLICT (chave) DO NOTHING;
 
 CREATE TABLE IF NOT EXISTS toada.ia_estado (
@@ -436,13 +437,25 @@ BEGIN
   IF NOT coalesce((v_ia ->> 'ok')::boolean, false) THEN
     RETURN jsonb_build_object('aberta', false, 'motivo', v_ia ->> 'motivo', 'faixa', v_faixa, 'fora_do_ar', toada.ia_fora_do_ar());
   END IF;
+  -- De 14 a 17, a conversa desligada pelo responsável (R3, vinculos.configuracoes.conversa, DEC-140) fecha a Dani; os
+  -- textos fixos de segurança continuam, porque não passam pela IA.
+  IF v_faixa = '14_17' AND EXISTS (SELECT 1 FROM toada.vinculos v WHERE v.adolescente_id = p_pessoa AND v.estado = 'confirmado'
+                                     AND v.configuracoes ->> 'conversa' = 'false') THEN
+    RETURN jsonb_build_object('aberta', false, 'motivo', 'conversa_desligada', 'faixa', v_faixa, 'fora_do_ar', toada.ia_fora_do_ar());
+  END IF;
+  -- O teto de mensagens por dia (ia_config.mensagens_dia, horário de Brasília): o gasto de uma conta tem limite.
+  IF (SELECT count(*) FROM toada.mensagens m WHERE m.pessoa_id = p_pessoa AND m.papel = 'pessoa'
+         AND m.em >= (date_trunc('day', now() AT TIME ZONE 'America/Sao_Paulo') AT TIME ZONE 'America/Sao_Paulo'))
+     >= coalesce((toada.ia_valor('mensagens_dia'))::text::integer, 200) THEN
+    RETURN jsonb_build_object('aberta', false, 'motivo', 'limite_do_dia', 'faixa', v_faixa, 'fora_do_ar', toada.ia_fora_do_ar());
+  END IF;
   IF toada.instrucoes_dani('dani.instrucoes', v_faixa) IS NULL THEN
     RETURN jsonb_build_object('aberta', false, 'motivo', 'em_preparo', 'faixa', v_faixa, 'fora_do_ar', toada.ia_fora_do_ar());
   END IF;
   RETURN jsonb_build_object('aberta', true, 'motivo', NULL, 'faixa', v_faixa, 'fora_do_ar', toada.ia_fora_do_ar());
 END
 $fn$;
-COMMENT ON FUNCTION toada.porta_dani(uuid) IS 'A porta da conversa: aberta com a toada.pode_ir_a_ia e as instruções publicadas da faixa (senão, o motivo: o da pode_ir_a_ia ou em_preparo); fora_do_ar quando o serviço falhou há pouco (DEC-188).';
+COMMENT ON FUNCTION toada.porta_dani(uuid) IS 'A porta da conversa: aberta com a toada.pode_ir_a_ia, a conversa ligada pelo responsável (de 14 a 17; senão, conversa_desligada), abaixo do teto do dia (ia_config.mensagens_dia; senão, limite_do_dia) e as instruções publicadas da faixa (senão, em_preparo); fora_do_ar quando o serviço falhou há pouco (DEC-188).';
 
 -- ---------------------------------------------------------------------------------------------------------------
 -- 4. O pedido ao Claude: o fixo primeiro (com o cache_control), depois a Base e a pessoa, depois a conversa
@@ -580,7 +593,12 @@ LANGUAGE sql STABLE
 SET search_path = toada, public
 AS $fn$
   WITH ult AS (
-    SELECT m.id, m.papel, m.texto FROM toada.mensagens m WHERE m.pessoa_id = p_pessoa ORDER BY m.id DESC LIMIT greatest(coalesce(p_janela, 12), 1)
+    -- Sem calorias à vista agora, uma resposta antiga da Dani com calorias não volta ao Claude (vai só a marca).
+    SELECT m.id, m.papel,
+           CASE WHEN m.papel <> 'pessoa' AND coalesce((toada.restricoes(p_pessoa) ->> 'sem_calorias_a_vista')::boolean, true)
+                     AND (' ' || toada.texto_normalizado(m.texto) || ' ') ~ '(kcal|calori|quilocal|[0-9] ?cal )'
+                THEN '[resposta antiga com calorias, fora da conversa]' ELSE m.texto END AS texto
+      FROM toada.mensagens m WHERE m.pessoa_id = p_pessoa ORDER BY m.id DESC LIMIT greatest(coalesce(p_janela, 12), 1)
   ), comeco AS (
     SELECT min(u.id) AS id FROM ult u WHERE u.papel = 'pessoa'
   ), troca AS (
@@ -593,7 +611,7 @@ AS $fn$
   ), resumo AS (
     SELECT format(E'<resumo_da_conversa>\nO que a pessoa pediu: %s\nO que ficou combinado: %s\nO que ficou aberto: %s\n</resumo_da_conversa>',
                   r.pediu, r.combinado, r.aberto) AS texto
-      FROM toada.resumo_conversa r WHERE r.pessoa_id = p_pessoa
+      FROM toada.resumo_conversa r WHERE r.pessoa_id = p_pessoa AND r.modelo <> 'nenhum'
   )
   SELECT coalesce(json_agg(json_build_object('role', CASE WHEN t.papel = 'pessoa' THEN 'user' ELSE 'assistant' END,
                                              'content', CASE WHEN t.grupo = 1 AND EXISTS (SELECT 1 FROM resumo)
@@ -601,7 +619,7 @@ AS $fn$
                            ORDER BY t.grupo), '[]'::json)
     FROM turnos t;
 $fn$;
-COMMENT ON FUNCTION toada.janela_dani(uuid, integer) IS 'As últimas mensagens da conversa (a janela da DEC-178), em turnos alternados que começam pela pessoa, com o resumo da conversa antiga no começo, dentro das marcas de dado.';
+COMMENT ON FUNCTION toada.janela_dani(uuid, integer) IS 'As últimas mensagens da conversa (a janela da DEC-178), em turnos alternados que começam pela pessoa, com o resumo da conversa antiga no começo, dentro das marcas de dado; sem calorias à vista, as respostas antigas da Dani com calorias vão só como uma marca.';
 
 -- O pedido da conversa (workflow 20): passa pelo portão, grava a mensagem da pessoa e monta o corpo. O workflow chama
 -- o portão também no mesmo nó (a trava confere), e esta função chama de novo: nada sai sem o consentimento.
@@ -681,7 +699,8 @@ BEGIN
     RETURN jsonb_build_object('ok', false, 'motivo', 'palavra_proibida');
   END IF;
   -- Sem calorias à vista (14 a 17, gestação, transtorno alimentar): nenhuma caloria (DEC-054, DEC-063).
-  IF (p_sem_calorias OR v_adol) AND v_norm ~ ' (kcal|calorias?|caloric)' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'calorias'); END IF;
+  -- Também grudadas no número ("135kcal", "200cal") e por extenso ("quilocalorias").
+  IF (p_sem_calorias OR v_adol) AND v_norm ~ '(kcal|calori|quilocal|[0-9] ?cal )' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'calorias'); END IF;
   -- De 14 a 17: nada de peso, déficit nem emagrecer (DEC-012).
   IF v_adol AND (v_norm ~ ' [0-9]+ ?(kg|quilos?) ' OR v_norm ~ ' (emagrec|deficit|perder peso|perder gordura|secar )') THEN
     RETURN jsonb_build_object('ok', false, 'motivo', 'peso_14_17');
@@ -727,9 +746,14 @@ AS $fn$
     FROM toada.propostas p
    WHERE p.pessoa_id = p_pessoa AND p.estado = 'esperando' AND p.expira_em > now()
      AND NOT coalesce((toada.restricoes(p_pessoa) ->> 'pausa_propostas')::boolean, false)
+     -- Só a meta que a pessoa vê hoje: sem calorias à vista (14 a 17, gestação, transtorno alimentar), a de calorias some;
+     -- sem a meta de proteína e água (doença renal), essas somem (o "Aplicar" já recusava; agora nem aparece).
+     AND NOT (p.meta = 'calorias' AND coalesce((toada.restricoes(p_pessoa) ->> 'sem_calorias_a_vista')::boolean, true))
+     AND NOT (p.meta IN ('proteina', 'agua') AND coalesce((toada.restricoes(p_pessoa) ->> 'sem_meta_proteina_agua')::boolean, false))
+   ORDER BY p.criada_em DESC
    LIMIT 1;
 $fn$;
-COMMENT ON FUNCTION toada.proposta_da_pessoa(uuid) IS 'A proposta da Dani que espera "Aplicar" ou "Agora não" (o Hoje e a conversa), no prazo de 7 dias e sem a pausa das propostas.';
+COMMENT ON FUNCTION toada.proposta_da_pessoa(uuid) IS 'A proposta da Dani que espera "Aplicar" ou "Agora não" (o Hoje e a conversa), no prazo de 7 dias, sem a pausa das propostas e só de uma meta que a pessoa vê hoje (sem calorias à vista, nunca a de calorias; sem a meta de proteína e água, nunca essas).';
 
 -- Uma proposta nova (J3): a Dani diz a meta e a direção; o servidor calcula o número, um passo a partir da meta que a
 -- pessoa vê hoje (100 kcal, 0,2 g/kg de proteína pelo peso do cálculo, 0,3 L de água), e confere pelos limites de
@@ -808,7 +832,8 @@ BEGIN
   SELECT * INTO v_p FROM toada.propostas WHERE id = p_id AND pessoa_id = p_pessoa FOR UPDATE;
   IF NOT FOUND THEN RETURN jsonb_build_object('ok', false, 'motivo', 'sem_proposta'); END IF;
   IF v_p.estado <> 'esperando' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'ja_respondida', 'estado', v_p.estado); END IF;
-  PERFORM 1 FROM toada.pessoas WHERE id = p_pessoa FOR NO KEY UPDATE;
+  PERFORM 1 FROM toada.pessoas WHERE id = p_pessoa AND estado = 'ativa' FOR NO KEY UPDATE;
+  IF NOT FOUND THEN RETURN jsonb_build_object('ok', false, 'motivo', 'conta_fora_do_ar'); END IF;
   IF v_p.expira_em <= now() THEN
     UPDATE toada.propostas SET estado = 'cancelada', motivo = 'expirou', respondida_em = now() WHERE id = p_id;
     RETURN jsonb_build_object('ok', false, 'motivo', 'expirou');
@@ -1003,9 +1028,10 @@ LANGUAGE sql STABLE
 SET search_path = toada, public
 AS $fn$
   SELECT jsonb_array_length(toada.sinais_de_risco(p_texto, p_faixa) -> 'sinais') > 0
-      OR (' ' || toada.texto_normalizado(p_texto) || ' ') ~ ' (doenc|remedi|medicament|pressao|diabet|insulin|dor |dores|lesa|lesoe|sintom|gravid|gestac|amament|exame|peso|kg |quilo|cintura|imc |vomit|laxant|jejum|ansiedad|depress|terapi|psicolog|psiquiatr|medic|hospital|cirurgi|menstru|ciclo |sofriment|machuc|transtorno|compuls|caloria|kcal)';
+      OR (' ' || toada.texto_normalizado(p_texto) || ' ') ~ ' (doenc|remedi|medicament|pressao|diabet|insulin|dor |dores|lesa|lesoe|sintom|gravid|gestac|amament|exame|cintura|imc |vomit|laxant|jejum|ansiedad|depress|terapi|psicolog|psiquiatr|medic|hospital|cirurgi|menstru|ciclo menstrual|sofriment|machuc|transtorno|compuls|engord|emagrec|balanca|gordura corporal|pesar|pesav|pesand|pesei|peso (corporal|do corpo|atual|ideal)|(meu|seu|sua|teu) peso|(perder|ganhar|perdeu|ganhou|perdi|ganhei) (peso|gordura|[0-9]+ ?(kg|quilos?))|(chegar|cheguei|chego|ficar|fiquei|estou|to|tou|voltar|voltei) (a |em |com )?[0-9]+ ?(kg|quilos?) )'
+      OR (' ' || toada.texto_normalizado(p_texto) || ' ') ~ '(kcal|calori|quilocal|[0-9] ?cal )';
 $fn$;
-COMMENT ON FUNCTION toada.tem_fato_de_saude(text, text) IS 'Verdadeiro quando o texto tem um sinal de risco ou uma palavra de saúde, do corpo ou da relação com a comida: o resumo da conversa nunca guarda isso (DEC-178).';
+COMMENT ON FUNCTION toada.tem_fato_de_saude(text, text) IS 'Verdadeiro quando o texto tem um sinal de risco ou uma palavra de saúde, do peso do corpo (não o da barra) ou da relação com a comida: o resumo da conversa nunca guarda isso (DEC-178).';
 
 CREATE OR REPLACE FUNCTION toada.precisa_resumo(p_pessoa uuid)
 RETURNS boolean
@@ -1038,6 +1064,7 @@ BEGIN
   PERFORM toada.exigir_ia(p_pessoa);
   IF NOT toada.precisa_resumo(p_pessoa) THEN RETURN jsonb_build_object('ok', false, 'motivo', 'nao_precisa'); END IF;
   v_porta := toada.porta_dani(p_pessoa);
+  IF NOT (v_porta ->> 'aberta')::boolean THEN RETURN jsonb_build_object('ok', false, 'motivo', v_porta ->> 'motivo'); END IF;
   v_faixa := v_porta ->> 'faixa';
   v_instr := toada.instrucoes_dani('dani.resumo', v_faixa);
   IF v_instr IS NULL THEN RETURN jsonb_build_object('ok', false, 'motivo', 'em_preparo'); END IF;
@@ -1049,7 +1076,7 @@ BEGIN
   SELECT max(s.id), string_agg(CASE WHEN s.papel = 'pessoa' THEN '[pessoa] ' ELSE '[dani] ' END || s.texto, E'\n' ORDER BY s.id)
     INTO v_ate, v_msgs FROM sai s;
   SELECT format(E'O que a pessoa pediu: %s\nO que ficou combinado: %s\nO que ficou aberto: %s', r.pediu, r.combinado, r.aberto) INTO v_ant
-    FROM toada.resumo_conversa r WHERE r.pessoa_id = p_pessoa;
+    FROM toada.resumo_conversa r WHERE r.pessoa_id = p_pessoa AND r.modelo <> 'nenhum';
   RETURN jsonb_build_object('ok', true, 'modelo', v_modelo, 'ate_mensagem', v_ate,
     'corpo', toada.montar_corpo(v_modelo, 800, 'low', v_instr ->> 'texto', NULL,
       json_build_array(json_build_object('role', 'user', 'content',
@@ -1058,6 +1085,19 @@ BEGIN
 END
 $fn$;
 COMMENT ON FUNCTION toada.pedido_resumo(uuid) IS 'Workflow 20, depois da resposta: o portão (toada.exigir_ia) e o corpo do pedido do resumo ao modelo das tarefas curtas (ia_config.modelo_resumo), com as instruções publicadas da faixa (cacheadas), o resumo anterior e as mensagens que saíram da janela, como dado.';
+
+-- O resumo que não pôde ser gravado (fato de saúde ou recusa): o texto anterior fica, e o ate_mensagem avança, para o
+-- pedido do resumo não crescer a cada mensagem. Sem resumo anterior, fica a linha "Sem resumo." (a janela a ignora).
+CREATE OR REPLACE FUNCTION toada.pular_resumo(p_pessoa uuid, p_ate bigint)
+RETURNS void
+LANGUAGE sql
+SET search_path = toada, public
+AS $fn$
+  INSERT INTO toada.resumo_conversa (pessoa_id, pediu, combinado, aberto, ate_mensagem, modelo)
+  VALUES (p_pessoa, 'Sem resumo.', 'Sem resumo.', 'Sem resumo.', p_ate, 'nenhum')
+  ON CONFLICT (pessoa_id) DO UPDATE SET ate_mensagem = greatest(toada.resumo_conversa.ate_mensagem, EXCLUDED.ate_mensagem);
+$fn$;
+COMMENT ON FUNCTION toada.pular_resumo(uuid, bigint) IS 'O resumo que não pôde ser gravado (DEC-178, DEC-188): o texto anterior fica e as mensagens até p_ate contam como resumidas; sem anterior, a linha "Sem resumo.", que a janela e o pedido do resumo ignoram.';
 
 CREATE OR REPLACE FUNCTION toada.gravar_resumo(p_pessoa uuid, p_saida jsonb, p_ate bigint, p_uso jsonb)
 RETURNS jsonb
@@ -1076,18 +1116,28 @@ BEGIN
     PERFORM toada.anotar_uso_ia(p_pessoa, 'conversa', p_uso ->> 'modelo', (p_uso ->> 'entrada')::integer, (p_uso ->> 'cache_leitura')::integer,
                                 (p_uso ->> 'cache_escrita')::integer, (p_uso ->> 'saida')::integer);
   END IF;
-  IF p_saida ->> 'stop_reason' IN ('refusal', 'max_tokens') THEN RETURN jsonb_build_object('ok', false, 'motivo', p_saida ->> 'stop_reason'); END IF;
+  IF p_ate IS NULL OR NOT EXISTS (SELECT 1 FROM toada.mensagens WHERE id = p_ate AND pessoa_id = p_pessoa) THEN
+    RETURN jsonb_build_object('ok', false, 'motivo', 'sem_mensagem');
+  END IF;
+  IF p_saida ->> 'stop_reason' = 'max_tokens' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'max_tokens'); END IF;
+  IF p_saida ->> 'stop_reason' = 'refusal' THEN
+    PERFORM toada.pular_resumo(p_pessoa, p_ate);
+    RETURN jsonb_build_object('ok', false, 'motivo', 'refusal', 'pulou', true);
+  END IF;
   BEGIN v_j := (p_saida ->> 'texto')::jsonb; EXCEPTION WHEN others THEN RETURN jsonb_build_object('ok', false, 'motivo', 'json_invalido'); END;
   FOREACH k IN ARRAY ARRAY['pediu', 'combinado', 'aberto'] LOOP
     IF jsonb_typeof(v_j -> k) IS DISTINCT FROM 'string' OR length(btrim(v_j ->> k)) NOT BETWEEN 1 AND 400 THEN
       RETURN jsonb_build_object('ok', false, 'motivo', 'formato');
     END IF;
-    -- Nenhum fato de saúde no resumo (DEC-178): o resumo inteiro fica de fora, e o anterior continua.
-    IF toada.tem_fato_de_saude(v_j ->> k, v_faixa) THEN RETURN jsonb_build_object('ok', false, 'motivo', 'fato_de_saude'); END IF;
   END LOOP;
-  IF p_ate IS NULL OR NOT EXISTS (SELECT 1 FROM toada.mensagens WHERE id = p_ate AND pessoa_id = p_pessoa) THEN
-    RETURN jsonb_build_object('ok', false, 'motivo', 'sem_mensagem');
-  END IF;
+  -- Nenhum fato de saúde no resumo (DEC-178): o resumo novo fica de fora e o anterior continua, mas as mensagens que ele
+  -- cobriria contam como resumidas (senão o pedido do resumo cresceria a cada mensagem).
+  FOREACH k IN ARRAY ARRAY['pediu', 'combinado', 'aberto'] LOOP
+    IF toada.tem_fato_de_saude(v_j ->> k, v_faixa) THEN
+      PERFORM toada.pular_resumo(p_pessoa, p_ate);
+      RETURN jsonb_build_object('ok', false, 'motivo', 'fato_de_saude', 'pulou', true);
+    END IF;
+  END LOOP;
   INSERT INTO toada.resumo_conversa (pessoa_id, pediu, combinado, aberto, ate_mensagem, modelo)
   VALUES (p_pessoa, btrim(v_j ->> 'pediu'), btrim(v_j ->> 'combinado'), btrim(v_j ->> 'aberto'), p_ate, lower(coalesce(p_uso ->> 'modelo', 'desconhecido')))
   ON CONFLICT (pessoa_id) DO UPDATE SET pediu = EXCLUDED.pediu, combinado = EXCLUDED.combinado, aberto = EXCLUDED.aberto,
@@ -1096,7 +1146,7 @@ BEGIN
   RETURN jsonb_build_object('ok', true);
 END
 $fn$;
-COMMENT ON FUNCTION toada.gravar_resumo(uuid, jsonb, bigint, jsonb) IS 'Workflow 20: grava o resumo do modelo das tarefas curtas no formato fixo (pediu, combinado, aberto), conferido em código: com fato de saúde (toada.tem_fato_de_saude), nada se grava e o anterior fica. Anota o uso.';
+COMMENT ON FUNCTION toada.gravar_resumo(uuid, jsonb, bigint, jsonb) IS 'Workflow 20: grava o resumo do modelo das tarefas curtas no formato fixo (pediu, combinado, aberto), conferido em código: com fato de saúde (toada.tem_fato_de_saude) ou recusado, o texto novo não se grava, o anterior fica e as mensagens contam como resumidas (toada.pular_resumo). Anota o uso.';
 
 -- ---------------------------------------------------------------------------------------------------------------
 -- 7. O histórico da conversa (a tela) e o apagar

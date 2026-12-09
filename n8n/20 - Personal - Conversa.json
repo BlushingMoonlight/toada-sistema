@@ -1005,7 +1005,7 @@
           "conditions": [
             {
               "id": "116ead81-ab82-5831-b05f-be71eb1eebee",
-              "leftValue": "={{ $('Gravar a conversa').first().json.r.precisa_resumo === true }}",
+              "leftValue": "={{ $('Gravar a conversa').isExecuted && $('Gravar a conversa').first().json.r.precisa_resumo === true }}",
               "rightValue": "",
               "operator": {
                 "type": "boolean",

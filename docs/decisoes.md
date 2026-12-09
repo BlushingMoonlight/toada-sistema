@@ -22,23 +22,32 @@ proposta no Hoje) ficam para o PR do `toada`; o fluxo e os toques não mudam.
   Request e devolve a resposta ao banco.
 - **Os números da conversa** ficam na tabela `toada.ia_config` (o modelo da conversa e o do resumo, a janela de 12, o
   resumo a cada 6, o teto de 1500 tokens e o de 3000 na repetição, a resposta de até 900 letras, o esforço `low` e os
-  10 minutos do "fora do ar"), para a calibração (J10) mudar um número sem republicar o workflow. Mudam por SQL novo
-  (Q-257).
+  10 minutos do "fora do ar") e o teto de 200 mensagens da pessoa por dia, no horário de Brasília (passou, a conversa
+  fecha até o dia seguinte, com o motivo `limite_do_dia`: o gasto de uma conta tem limite), para a calibração (J10)
+  mudar um número sem republicar o workflow. Mudam por SQL novo (Q-257).
+- **A porta da conversa** (`toada.porta_dani`) é a da IA (`toada.pode_ir_a_ia`) mais, de 14 a 17, a conversa ligada
+  pelo responsável (R3, `vinculos.configuracoes.conversa`, DEC-140: desligada, o motivo `conversa_desligada`, e os
+  textos fixos de segurança continuam), o teto do dia e as instruções publicadas.
 - **A resposta é conferida antes de chegar à pessoa** (`toada.conferir_resposta`): o formato, o tamanho, as palavras
-  que a Dani nunca usa e, de 14 a 17, na gestação e com transtorno alimentar, nenhum número de calorias (de 14 a 17,
-  nenhum peso). Sinal de risco na mensagem ou na resposta: o texto fixo de segurança, como antes (o 21 antes e depois).
+  que a Dani nunca usa e, de 14 a 17, na gestação e com transtorno alimentar, nenhum número de calorias, nem grudado
+  no número ("135kcal") nem por extenso (de 14 a 17, nenhum peso). Para quem não vê calorias, uma resposta antiga da
+  Dani com calorias também não volta ao Claude na janela (vai só uma marca). Sinal de risco na mensagem ou na resposta: o texto fixo de segurança, como antes (o 21 antes e depois).
   Resposta cortada (`max_tokens`): uma segunda chamada com o teto da repetição; cortada de novo, o texto fixo "não
   consegui", sem aviso.
 - **As propostas (J3)** são gravadas em `toada.propostas`, uma esperando por pessoa, com um passo fixo (±100 kcal,
   ±0,2 g/kg de proteína, ±0,3 L de água), dentro dos limites de "Mudar meta" e nunca com as metas pausadas. O Hoje mostra
   a que espera; "Aceitar" passa pelo 21 e pela `toada.aplicar_proposta` (o workflow 22); se a meta mudou nesse meio
-  tempo, a proposta cai (`meta_mudou`).
+  tempo, a proposta cai (`meta_mudou`). A proposta que espera só aparece se a pessoa vê aquela meta hoje: quem passa a
+  não ver calorias (gestação, transtorno alimentar) não vê mais a de calorias, e quem não tem a meta de proteína e água
+  não vê essas.
 - **A falha da IA** (sem crédito, 429, 529, 5xx, 401, 403, tempo esgotado e o pedido recusado pela API, o 400):
   "a Dani volta logo" (o texto fixo), o aviso ao 01 e o Hoje diz `fora_do_ar` por 10 minutos; o app segue sem a IA. A
   **recusa do modelo** não é falha: com sinal de risco, o texto fixo de segurança; sem sinal, o texto fixo curto "não
   posso ajudar com isso aqui", contada em `eventos_seguranca` como `recusa_ia`, sem o texto, sem aviso ao 01.
 - **O resumo** (`toada.pedido_resumo`, pelo modelo das tarefas curtas) roda depois de responder, a cada 6 mensagens,
-  pelo mesmo portão, e nunca guarda fato de saúde (o banco recusa o resumo que traga um). O uso dele é anotado como
+  pelo mesmo portão e com a porta aberta, e nunca guarda fato de saúde (o banco recusa o resumo que traga um; o peso
+  do corpo conta, o peso da barra e o ciclo de treino não). O resumo recusado (fato de saúde ou recusa do modelo)
+  deixa o anterior, mas as mensagens contam como resumidas, para o pedido não crescer a cada mensagem. O uso dele é anotado como
   `conversa`, porque a `uso_ia` não tem a função `resumo` (Q-258).
 - **Os textos fixos e as instruções (J8)** entram em rascunho, no tipo novo `instrucoes` de Textos fixos: "a Dani
   volta logo", "não consegui", "não posso" e "onde dói", e as instruções da Dani e do resumo, adulto e 14 a 17. Até o
