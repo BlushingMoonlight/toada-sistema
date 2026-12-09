@@ -355,6 +355,19 @@ BEGIN
   n := n + 1; ASSERT r #>> '{linhas,0,conferencia}' = 'calorias' AND r #>> '{linhas,1,conferencia}' = 'passou', 'o ensaio passa pela conferência do 20; veio ' || r::text;
   n := n + 1; ASSERT (r #>> '{linhas,0,custo_usd}')::numeric = 1 AND (r #>> '{linhas,1,custo_usd}')::numeric = 0.1 AND (r #>> '{linhas,1,cache_ok}')::boolean,
                      'o custo pelo preço e o cache na 2ª mensagem';
+  -- A 2ª que lê do cache só o mesmo que a 1ª (o fixo, igual em todos os cenários) não prova o cache do cenário.
+  r := toada.resultado_ensaio(jsonb_build_array(
+         jsonb_build_object('cenario', 'lucas_forca', 'modelo', 'claude-haiku-5-5', 'passo', 1, 'status', 200, 'stop_reason', 'end_turn', 'texto', ok_txt,
+                            'uso', '{"entrada": 10, "cache_leitura": 900, "cache_escrita": 0, "saida": 0}'::jsonb),
+         jsonb_build_object('cenario', 'lucas_forca', 'modelo', 'claude-haiku-5-5', 'passo', 2, 'status', 200, 'stop_reason', 'end_turn', 'texto', ok_txt,
+                            'uso', '{"entrada": 10, "cache_leitura": 900, "cache_escrita": 300, "saida": 0}'::jsonb)));
+  n := n + 1; ASSERT NOT (r #>> '{linhas,1,cache_ok}')::boolean, 'a 2ª lê só o fixo: o cache do cenário não valeu';
+  BEGIN
+    PERFORM toada.gravar_ensaio('{"versao": "x", "cenarios": []}');
+    RAISE EXCEPTION 'devia recusar';
+  EXCEPTION WHEN OTHERS THEN
+    n := n + 1; ASSERT SQLERRM = 'ensaio: pedido_invalido', 'o pedido do ensaio fora do formato vira erro (o 79 responde); veio ' || SQLERRM;
+  END;
 
   -- 11. As calorias grudadas no número ou por extenso também param (sem calorias à vista ou de 14 a 17).
   FOREACH c1 IN ARRAY ARRAY['Um pão francês tem uns 135kcal.', 'Cerca de 1800 quilocalorias por dia.', 'Isso dá 200cal, mais ou menos.'] LOOP

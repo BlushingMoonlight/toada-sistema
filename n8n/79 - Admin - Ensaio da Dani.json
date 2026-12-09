@@ -303,7 +303,7 @@
       "name": "Perguntar ao Claude (1ª)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "onError": "continueErrorOutput",
+      "onError": "continueRegularOutput",
       "position": [
         1760,
         140
@@ -388,7 +388,7 @@
       "name": "Perguntar ao Claude (2ª)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "onError": "continueErrorOutput",
+      "onError": "continueRegularOutput",
       "position": [
         2420,
         140
@@ -695,13 +695,6 @@
             "type": "main",
             "index": 0
           }
-        ],
-        [
-          {
-            "node": "Ler a 1ª resposta",
-            "type": "main",
-            "index": 0
-          }
         ]
       ]
     },
@@ -736,13 +729,6 @@
     },
     "Perguntar ao Claude (2ª)": {
       "main": [
-        [
-          {
-            "node": "Ler a 2ª resposta",
-            "type": "main",
-            "index": 0
-          }
-        ],
         [
           {
             "node": "Ler a 2ª resposta",

@@ -1204,7 +1204,8 @@ DECLARE
 BEGIN
   IF jsonb_typeof(p_pedido -> 'cenarios') IS DISTINCT FROM 'array' OR jsonb_array_length(p_pedido -> 'cenarios') NOT BETWEEN 1 AND 12
      OR coalesce(p_pedido ->> 'versao', '') !~ '^[0-9a-f]{40}$' THEN
-    RETURN jsonb_build_object('ok', false, 'motivo', 'pedido_invalido');
+    -- Um erro, e não ok:false: o 79 leva o erro à Action pela saída de erro do nó (senão, ninguém responderia).
+    RAISE EXCEPTION 'ensaio: pedido_invalido' USING ERRCODE = 'P0001';
   END IF;
   DELETE FROM toada.ensaio_cenarios;
   FOR v_c IN SELECT jsonb_array_elements(p_pedido -> 'cenarios') LOOP
@@ -1216,7 +1217,7 @@ BEGIN
   RETURN jsonb_build_object('ok', true, 'cenarios', v_n);
 END
 $fn$;
-COMMENT ON FUNCTION toada.gravar_ensaio(jsonb) IS 'Workflow 79: troca os cenários do ensaio pelos de cenarios/dani.json que a Action mandou da main (personas inventadas).';
+COMMENT ON FUNCTION toada.gravar_ensaio(jsonb) IS 'Workflow 79: troca os cenários do ensaio pelos de cenarios/dani.json que a Action mandou da main (personas inventadas). Pedido fora do formato: erro (ensaio: pedido_invalido), que o 79 devolve à Action.';
 
 -- As variantes do ensaio: cada cenário nos dois modelos; o cenário com histórico também sem o corte (a janela inteira
 -- e o teto alto), no modelo da conversa, para comparar (DEC-178).
@@ -1311,8 +1312,13 @@ BEGIN
       'resposta', CASE WHEN (v_conf ->> 'ok')::boolean THEN v_conf -> 'resposta' END,
       'conferencia', CASE WHEN (v_conf ->> 'ok')::boolean THEN 'passou' ELSE v_conf ->> 'motivo' END,
       'uso', v_i -> 'uso', 'custo_usd', v_custo,
-      -- A 2ª mensagem no prazo vem do cache pelo menos no fixo (DEC-178): sem leitura de cache, algo que muda entrou no fixo.
-      'cache_ok', CASE WHEN (v_i ->> 'passo')::integer = 2 THEN coalesce((v_i -> 'uso' ->> 'cache_leitura')::integer, 0) > 0 END);
+      -- A 2ª mensagem do mesmo cenário lê do cache mais do que a 1ª (DEC-178): o fixo é o mesmo em todos os cenários da
+      -- faixa, então só ler o cache não prova nada; ler mais prova que o bloco da pessoa e o começo da conversa ficaram iguais.
+      'cache_ok', CASE WHEN (v_i ->> 'passo')::integer = 2 THEN
+        coalesce((v_i -> 'uso' ->> 'cache_leitura')::integer, 0) >
+        coalesce((SELECT (x -> 'uso' ->> 'cache_leitura')::integer FROM jsonb_array_elements(p_itens) x
+                   WHERE x ->> 'cenario' = v_i ->> 'cenario' AND x ->> 'modelo' = v_i ->> 'modelo' AND x ->> 'passo' = '1'
+                     AND coalesce((x ->> 'sem_corte')::boolean, false) = coalesce((v_i ->> 'sem_corte')::boolean, false) LIMIT 1), 0) END);
   END LOOP;
   RETURN jsonb_build_object('ok', true, 'linhas', v_lin,
     'por_modelo', (SELECT coalesce(jsonb_object_agg(m, jsonb_build_object('custo_usd', c, 'passaram', p, 'respostas', n, 'cache_ok', k)), '{}'::jsonb)
@@ -1321,7 +1327,7 @@ BEGIN
                              FROM jsonb_array_elements(v_lin) l WHERE NOT (l ->> 'sem_corte')::boolean GROUP BY 1) s));
 END
 $fn$;
-COMMENT ON FUNCTION toada.resultado_ensaio(jsonb) IS 'Workflow 79: o resultado do ensaio para o resumo da Action: cada resposta com a conferência do 20, o custo pelo preço do modelo e a conferência do cache na 2ª mensagem; por modelo, o custo, quantas passaram e se o cache valeu. Não grava nada.';
+COMMENT ON FUNCTION toada.resultado_ensaio(jsonb) IS 'Workflow 79: o resultado do ensaio para o resumo da Action: cada resposta com a conferência do 20, o custo pelo preço do modelo e a conferência do cache na 2ª mensagem (lê mais do cache que a 1ª do mesmo cenário); por modelo, o custo, quantas passaram e se o cache valeu. Não grava nada.';
 
 -- ---------------------------------------------------------------------------------------------------------------
 -- 9. O Hoje, com a proposta e a Dani fora do ar (a do sql/025; o resto igual)
