@@ -8,16 +8,19 @@ escolha do Jean: a LGPD pede a identidade e o contato do encarregado em público
 controlador (art. 9º, III), e a revisão do advogado olha esse ponto na Q-006. A versão 2026-12-v6 vem das
 respostas do Jean de 09/12/2026 (a terceira rodada): a troca do responsável pelo adolescente (DEC-208) e o exame de 14
 a 17 lido pela Anthropic como o de adulto (DEC-209). A versão 2026-12-v7 vem dos avisos no aparelho (DEC-212), que
-saíram na entrega 1. A Política inteira do Toada ainda não
+saíram na entrega 1. A versão 2026-12-v8 vem do "Trocar e-mail" do responsável, que abriu no app (DEC-213). A Política inteira do Toada ainda não
 existe: este arquivo guarda os trechos que precisam estar nela **antes de o site ir ao ar** (o pedido
 de acesso, DEC-150 e DEC-153) e **antes do primeiro usuário de 14 a 17 anos** (o tempo de uso por aparelho, DEC-145).
 Quando a Política inteira for escrita, estes trechos entram nela como estão, com a versão e a data abaixo, e a
 página `privacidade/` do site mostra o texto aprovado.
 
-**Versão:** 2026-12-v7. **Data:** 09/12/2026. **Muda:** entra "Os avisos no aparelho": o endereço e as chaves de
+**Versão:** 2026-12-v8. **Data:** 09/12/2026. **Muda:** sai o "Hoje: a troca do e-mail do responsável ainda não
+está aberta no app", porque a troca abriu em V12 (DEC-213); o texto de "Trocar o responsável" fica como estava. A
+2026-12-v7, também de 09/12/2026, trouxe "Os avisos no aparelho": o endereço e as chaves de
 cada aparelho guardados, o título e o texto cifrados pelo serviço de push (Apple, Google, Mozilla ou Microsoft),
 possivelmente fora do Brasil, e o registro dos avisos por 90 dias (DEC-212). O texto do consentimento dos avisos tem
-versão própria, `avisos-v1` (voz.md, 6.10b), e só quem liga os avisos o aceita. A 2026-12-v6, também de 09/12/2026,
+versão própria, `avisos-v1` (voz.md, 6.10b), e só quem liga os avisos o aceita. A 2026-12-v8 não muda texto de
+autorização nenhum: ninguém aceita nada de novo. A 2026-12-v6, também de 09/12/2026,
 trouxe, em "O que o responsável vê, de 14 a 17 anos", que o
 adolescente pode trocar o responsável a qualquer hora, com o convite ao e-mail novo, a troca só quando a pessoa do
 e-mail novo confirma, as autorizações dadas de novo por ela e o aviso ao e-mail antigo, que ainda não está aberta no
@@ -114,9 +117,6 @@ quando a pessoa do e-mail novo confirma: até lá, o responsável de antes conti
 responsável e dá as autorizações dela; as que o responsável de antes deu deixam de valer, e o que ela não autorizar fica
 fechado. O responsável de antes recebe um e-mail dizendo que a troca foi feita, sem nada da saúde do adolescente, e deixa
 de entrar na área do responsável.
-
-**Hoje:** a troca do e-mail do responsável ainda não está aberta no app. Enquanto o convite espera a resposta, o
-adolescente pode mandá-lo de novo ao mesmo e-mail.
 
 **Hoje:** o envio de exames ainda não está aberto no app.
 

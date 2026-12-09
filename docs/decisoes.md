@@ -31,6 +31,40 @@ de palavras de risco com palavras novas.
 - **Onde:** `voz.md` (seção 7, sem as marcas de rascunho, e a 7.16 com as listas), `plano.md` (a trava 4 da seção 6,
   concluída) e `ligar-dani-e-foto.md`. O advogado confere na revisão geral (Q-006).
 
+## DEC-213 — O "Trocar e-mail" do responsável abre no app, com a troca que espera a pessoa nova confirmar
+
+09/12/2026. Saiu no PR do "Trocar e-mail", no `toada-sistema` (`sql/044`, workflow 15) e no `toada` (V12 e a
+Política 2026-12-v8). Aplica a DEC-208, que o Jean decidiu ("o adolescente pode trocar o e-mail do responsável a
+qualquer hora, antes ou depois do vínculo confirmado"), sem decisão nova dele: o que este PR escolheu é como fazer.
+
+- **Antes do vínculo confirmado:** como já era (DEC-137): o convite novo, com o código, substitui o que espera.
+- **Depois:** a troca espera num vínculo próprio, no estado `trocando`, ao lado do confirmado (um por adolescente). O
+  convite vai ao e-mail novo, a pessoa entra pelo código como num primeiro convite e vê o adolescente na área dela como
+  um convite, sem os ajustes nem as permissões do responsável de antes. Até ela confirmar (R1), o responsável de antes
+  continua com tudo. "Reenviar convite" manda de novo ao e-mail novo; outro e-mail substitui a troca; o e-mail do
+  responsável de agora é recusado (`ja_e_o_responsavel`).
+- **Quando a troca vale:** na confirmação, o vínculo de antes é encerrado (o responsável de antes perde a área), os
+  ajustes dele (a conversa, os avisos por dia e o limite diário) passam ao novo, e as autorizações que ele deu (a
+  saúde e as fotos) ficam registradas como retiradas, com a versão `troca-de-responsavel`, antes das do novo. A IA fora
+  do Brasil já é só do responsável do vínculo confirmado, desde a confirmação (DEC-179). O que o adolescente retirou
+  continua retirado (DEC-145); o que o de antes deu e o novo não der fica fechado, e o novo pode dar depois em R3.
+- **O aviso ao e-mail antigo:** o workflow 15 manda o texto do `voz.md` (6.9) quando a troca vale, sem conteúdo de
+  saúde, com o contato de privacidade; o e-mail antigo nunca volta ao app. Avisar já quando o convite sai fica em
+  aberto (Q-281).
+- **A exclusão em andamento:** nada muda (`exclusao_em_andamento`), e uma troca que esperava não confirma até a
+  exclusão ser desfeita.
+- **O vínculo de antes acaba enquanto a troca espera** (o responsável encerrou, saiu ou a conta foi apagada pela
+  limpeza): a troca vira o convite de um primeiro responsável, para o mesmo e-mail; aos 18, acaba junto. A limpeza
+  guarda quem espera uma troca como guarda quem espera um convite.
+- **O limite:** 5 convites por dia por adolescente, somando o vínculo e a troca, e o limite da rede (DEC-137).
+- **As telas:** V12 mostra a troca que espera ("E-mail do novo responsável", com o e-mail escondido e a data, e a frase
+  do `voz.md`), "Trocar e-mail" sempre que há convite ou vínculo, e "Reenviar convite" também com a troca esperando; a
+  tela "Trocar e-mail" tem o campo "E-mail do novo responsável" e "Mandar convite" (3 toques de V12). As peças são as
+  das pranchetas aprovadas (o "Trocar e-mail" do código de entrada e o campo do passo 17). Os textos que o `voz.md`
+  não tinha entraram provisórios (Q-280).
+- **Na Política:** a 2026-12-v8 tira o "Hoje: a troca do e-mail do responsável ainda não está aberta no app"; o resto
+  do texto da v6 continua.
+
 ## DEC-212 — Os avisos no aparelho na entrega 1: a água, o "Avisos ligados" e a chave VAPID no banco
 
 09/12/2026. Saiu nos PRs 25 e 26 da entrega 1 (o grupo 5 do `docs/fase3/plano.md`): o `sql/043` com os workflows 50

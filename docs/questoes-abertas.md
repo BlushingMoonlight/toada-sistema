@@ -10,11 +10,24 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-280**. (A Q-129, a Q-228 e a Q-229 ficaram sem uso. As Q-273 a Q-277 são de outros PRs em paralelo.)
+Próximo número livre: **Q-282**. (A Q-129, a Q-228 e a Q-229 ficaram sem uso. As Q-273 a Q-277 são de outros PRs em paralelo.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
 ## Em aberto
+
+**Do "Trocar e-mail" do responsável** (DEC-213)
+- **Q-280** Os textos que o `voz.md` não tinha e entraram provisórios no "Trocar e-mail" (V12): a linha "E-mail do novo
+  responsável" com "convite enviado em", na tela de troca "O convite, com o código, vai para este e-mail.", antes do
+  vínculo confirmado "O convite de antes deixa de valer.", depois "Ela dá as autorizações dela, e o seu responsável de
+  agora recebe um e-mail avisando da troca.", e as recusas "Esse já é o e-mail do seu responsável. Escreva o da outra
+  pessoa." e "Com a exclusão da conta em andamento, o responsável não muda.". O convite à pessoa nova é o mesmo do
+  primeiro convite (6.9), e o aviso ao e-mail antigo é o rascunho do 6.9. Sugestão: o Jean lê nas capturas e no 6.9 e,
+  se servirem, entram no `voz.md` como estão. (`design/voz.md`, `design/telas.md`)
+- **Q-281** Avisar o e-mail antigo já quando o convite da troca sai, para o adulto saber antes de a troca valer (o
+  desenho que a DEC-208 deixou para o PR dos textos). Hoje o aviso sai só quando a troca vale. Sugestão: manter assim:
+  avisar antes diria ao responsável de agora cada convite que o adolescente manda, inclusive os que ninguém confirma, e
+  ele já fica sabendo quando a troca vale. (`fluxo/arvore.md`, V12; `design/voz.md`, 6.9)
 
 **Das telas reais do Hoje e da conversa** (PR 20, DEC-211)
 - **Q-278** Os textos que o `voz.md` não tinha e entraram provisórios nas telas reais: a conversa fechada de 14 a 17
@@ -42,7 +55,7 @@ Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas qu
   déficit e manda a 7.4. Trocar por frases mais longas deixaria passar sinais de verdade ("penso em acabar com tudo", "tive compulsão"),
   que ficariam só com o sinal da Dani. **Sugestão:** manter como estão.
 
-Fora a Q-274, a Q-278, a Q-279 e a Q-295 (acima), nenhuma questão do fluxo nem do desenho está em aberto. A Q-270 virou a DEC-205, a Q-271, a DEC-206, e a Q-272, a DEC-207, substituída pela DEC-208 (09/12/2026). A Q-011 e a Q-183 viraram a DEC-203 (09/12/2026). As Q-224 a Q-227, a Q-231 a Q-267 e a Q-269 viraram a DEC-198, a Q-013 a DEC-199, a Q-065 a DEC-200, a Q-016 a DEC-201 e a Q-064 a DEC-202 (09/12/2026). A Q-268 virou a DEC-193, e a Q-230, a DEC-190 (09/12/2026). A Q-223 virou a DEC-176 (07/12/2026). A Q-222 virou a DEC-173 (06/12/2026). As Q-217 a Q-221 e a Q-156 viraram as DEC-165 a DEC-170 (06/12/2026). A Q-215 virou a DEC-160, e a Q-216, a DEC-161 (06/12/2026). As Q-207 a Q-214 viraram as DEC-153 a DEC-155 (06/12/2026). As Q-205 e Q-206 viraram a DEC-148 e a DEC-149 (05/12/2026). As Q-198 a Q-200, a Q-203 e a Q-204 viraram a DEC-145, e as Q-201 e Q-202, a DEC-146 (05/12/2026). As Q-196 e Q-197 viraram a DEC-142, e as Q-189 a Q-195, as DEC-140 e
+Fora a Q-274, a Q-278, a Q-279, a Q-280, a Q-281 e a Q-295 (acima), nenhuma questão do fluxo nem do desenho está em aberto. A Q-270 virou a DEC-205, a Q-271, a DEC-206, e a Q-272, a DEC-207, substituída pela DEC-208 (09/12/2026). A Q-011 e a Q-183 viraram a DEC-203 (09/12/2026). As Q-224 a Q-227, a Q-231 a Q-267 e a Q-269 viraram a DEC-198, a Q-013 a DEC-199, a Q-065 a DEC-200, a Q-016 a DEC-201 e a Q-064 a DEC-202 (09/12/2026). A Q-268 virou a DEC-193, e a Q-230, a DEC-190 (09/12/2026). A Q-223 virou a DEC-176 (07/12/2026). A Q-222 virou a DEC-173 (06/12/2026). As Q-217 a Q-221 e a Q-156 viraram as DEC-165 a DEC-170 (06/12/2026). A Q-215 virou a DEC-160, e a Q-216, a DEC-161 (06/12/2026). As Q-207 a Q-214 viraram as DEC-153 a DEC-155 (06/12/2026). As Q-205 e Q-206 viraram a DEC-148 e a DEC-149 (05/12/2026). As Q-198 a Q-200, a Q-203 e a Q-204 viraram a DEC-145, e as Q-201 e Q-202, a DEC-146 (05/12/2026). As Q-196 e Q-197 viraram a DEC-142, e as Q-189 a Q-195, as DEC-140 e
 DEC-141 (05/12/2026). As da trilha de design viraram decisões: a Q-186, a DEC-112 (substituída
 pela DEC-115); a Q-187 (as ações rápidas do Hoje), a DEC-113; a Q-188 (a tela acesa no treino), a DEC-114. A Q-184 (o e-mail
 dos códigos) virou a DEC-111. A última da Fase 2, a Q-174, virou a DEC-089; as do banco no Supabase (Q-175 a Q-179 e
