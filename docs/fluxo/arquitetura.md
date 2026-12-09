@@ -194,7 +194,7 @@ Nome `NN - Área - Nome`, arquivo com o mesmo nome (ver o `CLAUDE.md`).
 | 50 | `50 - Avisos - Agenda` | A cada 15 minutos | Vê quem tem gatilho agora ([ia.md](ia.md), seção 3), respeita limites e silêncio (21h às 8h até os horários serem confirmados, DEC-062), gera o texto com os trechos do 24 e manda para o 51 |
 | 51 | `51 - Avisos - Enviar` | Chamado | Manda pelo canal da pessoa (Web Push ou e-mail) e grava o `aviso_enviado`. Web Push exige assinar com chaves VAPID e cifrar o conteúdo; a RXSync já faz isso no n8n (`central_push`, `painel_push` e `scripts/vapid_teste.mjs` no `rxsync-sistema`) |
 | 52 | `52 - Avisos - Inscrição` | Webhook | Grava ou apaga a inscrição de Web Push do aparelho |
-| 60 | `60 - Evolução - Peso` | Webhook | Grava pesagens e a cintura; recalcula a tendência, a cintura pela altura e a gordura estimada (as outras medidas ficam no 64). Saiu na entrega 4 (`sql/061`, `POST /peso`, DEC-270) |
+| 60 | `60 - Evolução - Peso` | Webhook | Grava as pesagens (a cintura entra pelo 64); recalcula a tendência, a cintura pela altura e a gordura estimada (as outras medidas ficam no 64). Saiu na entrega 4 (`sql/061`, `POST /peso`, DEC-270) |
 | 61 | `61 - Evolução - Semana` | Domingo à tarde | Ajuste da semana ([motor.md](motor.md), seção 7): gasto real, aderência, resumo e propostas. **Muda:** os dias incompletos ficam fora do gasto real (DEC-062); calcula a energia disponível e chama o 21 (DEC-055) |
 | 62 | `62 - Evolução - Dados` | Webhook | Devolve os números da seção Evolução. Saiu na entrega 4: `POST /evolucao` (E) e `POST /evolucao/peso` (E2) (`sql/061`, DEC-270); as outras partes da entrega acrescentam as suas chaves |
 | 63 | `63 - Evolução - Clima` | Todo dia, de manhã | Busca o clima das cidades das pessoas |

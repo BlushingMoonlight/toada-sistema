@@ -19,19 +19,26 @@ valem como regra fixa do Toada. Sem IA.
   semana), com teto em 30 dias. Assim, quem se pesa todo dia e quem se pesa uma vez por semana têm a mesma suavidade no
   tempo. Aparece com 3 dias de pesagem ou mais; a variação é a de 4 semanas. O gráfico de E2 leva as 8 últimas semanas.
 - **Registrar peso:** de 25 a 350 kg, com uma casa, até 10 por dia, com o `id_local` da fila sem internet (a coluna
-  nova da `pesagens`). De 14 a 17, a pesagem entra (o IMC por idade, interno), mas a evolução não mostra peso, cintura
-  nem gordura (DEC-066): o servidor devolve só o ok, e E2 recusa (`so_18`).
+  nova da `pesagens`). Tempo de 4 semanas: sem pesagem até 28 dias atrás, a variação parte do primeiro dia, e a tela
+  diz em quantos dias.
+- **De 14 a 17, sem o peso na evolução (muda a árvore):** a prancheta aprovada `index-adolescente.html` (DEC-120) não
+  tem a linha do peso, e a árvore dizia que o peso ficava em "Peso e cintura". Vale a prancheta, a mais protetiva: E
+  não mostra o peso, E2 recusa (`so_18`) e não há "Registrar peso"; o mesmo PR corrige a árvore, o
+  `conhecimento/medidas/adolescentes.md` e a funcionalidade 8.01. A cintura, as medidas e a gordura já ficavam fora
+  (DEC-066). O peso do adolescente para o IMC por idade (interno, DEC-066) continua entrando pelo Corpo (V2); o
+  `registrar_peso` aceita 14 a 17 e devolve só o ok, para o dia em que o V2 gravar por ele. A confirmar pelo Jean
+  (Q-291).
 - **A cintura pela altura:** a última cintura do ponto médio ÷ a altura, duas casas, a faixa pelo número arredondado
   (saudável de 0,4 a 0,49; aumentada de 0,5 a 0,59; alta de 0,6 para cima; abaixo de 0,4, sem rótulo); com IMC de 35
   ou mais, sem faixa e com o médico (NICE 1.9.5). De 0,5 para cima, o aviso fixo indica o médico, sem urgência.
 - **A gordura estimada:** a Marinha na forma do DoD (homens: abdômen e pescoço; mulheres: cintura, quadril e pescoço;
   "prefiro não dizer": a média das duas, com as quatro medidas), o número inteiro com ±4 pontos, sempre "Estimativa".
   Sem as medidas, não estima. As medidas que faltam se registram em Medidas do corpo (E6, a parte seguinte).
-- **Com o alerta de transtorno alimentar:** a cintura pela altura e a gordura estimada ficam fechadas (os dois
-  protocolos). O peso continua (Q-290).
+- **Com o transtorno alimentar (o alerta aberto ou o histórico declarado na triagem, como o Hoje e a C10, DEC-198):**
+  a cintura pela altura e a gordura estimada ficam fechadas (os dois protocolos). O peso continua (Q-290).
 - **O "Por que este número":** os dados da tendência e da cintura pela altura vêm no próprio `/evolucao/peso`; as duas
   telas de PQ ficam em `app/evolucao/`, sem mexer no workflow 34 nem na `toada.por_que`.
-- **A tela E nesta parte:** o peso pela tendência e o atalho de Medidas; o resumo da semana, a constância, a força, a
+- **A tela E nesta parte:** o peso pela tendência; o atalho de Medidas entra com E6 (DEC-271); o resumo da semana, a constância, a força, a
   corrida, os marcos, os exames e os testes entram com as partes seguintes da entrega 4, cada uma com a sua chave na
   `toada.evolucao`.
 

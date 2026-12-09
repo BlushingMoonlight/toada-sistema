@@ -23,11 +23,14 @@ dos códigos) virou a DEC-111. A última da Fase 2, a Q-174, virou a DEC-089; as
 Q-181) viraram as DEC-095 a DEC-099 e a DEC-101, e a Q-180 saiu com o Supabase (DEC-110); o nome do app (Q-182) virou a
 DEC-102, e o artigo (Q-185), a DEC-105. Depois vêm as tarefas do Jean, separadas: não mudam o fluxo nem o desenho.
 
-Em aberto da entrega 4 (evolução), de 09/12/2026 (Q-290 a Q-294):
+Em aberto da entrega 4 (evolução), de 09/12/2026 (reservadas Q-290 a Q-294):
 
 - **Q-290** (DEC-270) Com o alerta de transtorno alimentar, o peso pela tendência continua em Evolução (E e E2)? Os
   protocolos fecham a cintura pela altura e a gordura estimada, mas não dizem nada do peso. Sugestão: continua, como
   hoje, e o CRN decide na revisão dos protocolos (Q-155).
+- **Q-291** (DEC-270) De 14 a 17, o peso sai da evolução (E e E2), como na prancheta aprovada, e não como a árvore dizia
+  ("fica só em Peso e cintura")? Sugestão: sim, a mais protetiva; o peso do adolescente fica no Corpo (V2), só para o
+  IMC por idade, interno.
 
 ## Tarefas fora do esqueleto (DEC-031)
 

@@ -616,8 +616,8 @@ As telas são as mesmas, com estas diferenças:
 - **Hoje e Comida:** a meta de energia nunca tem déficit; sem "perder gordura". O Hoje não mostra calorias: só
   proteína, refeições feitas e água (DEC-063). Os nutrientes da semana (C10), só por grupos. Sal, só a lupa.
 - **Treino:** o longão sobe no máximo 5% por vez (DEC-059); sem teste de campo (DEC-060).
-- **Evolução:** a constância, a força e a corrida vêm antes; o peso fica só em "Peso e cintura" e nunca no resumo da
-  semana; sem peso-alvo; sem gordura estimada em destaque. Medidas do corpo (E6): só a altura. Exames (E7): só o
+- **Evolução:** a constância, a força e a corrida vêm antes; sem o peso (nem em "Peso e cintura", que não aparece, nem
+  no resumo da semana; o peso do Corpo, V2, serve só ao IMC por idade, interno; DEC-270); sem peso-alvo; sem gordura estimada em destaque. Medidas do corpo (E6): só a altura. Exames (E7): só o
   responsável envia; o adolescente vê com os textos fixos e a indicação ao pediatra (DEC-069). Testes (E9): não aparecem. Retorno do mês (E8): sem peso nem corpo.
 - **Você:** sem fotos do corpo, peso-alvo nem ritmo de perda; sem `historico_peso`; aparece "Responsável" (V12).
 - **Avisos:** os limites mais protetivos de [ia.md](ia.md).

@@ -378,7 +378,7 @@ limitam o que ela pode montar:
 
 Todo domingo (e quando a pessoa muda algo grande):
 
-1. **Peso pela tendência** (média que suaviza o dia a dia) — fórmula fixa.
+1. **Peso pela tendência** (média que suaviza o dia a dia) — fórmula fixa: a cada pesagem, 1 − 0,9 elevado aos dias desde a anterior, com teto em 30 dias (DEC-270).
 2. **Gasto real estimado** — fórmula fixa: compara o que a pessoa comeu (o registrado) com o que o peso pela tendência
    fez. **Os dias incompletos ficam fora da conta** (DEC-062): contar um dia sem registro como zero faria o gasto real
    parecer menor do que é. A regra do que é "incompleto" fica no protocolo de necessidades; no rascunho, é o dia sem

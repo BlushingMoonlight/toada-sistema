@@ -127,7 +127,7 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 
 | # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 8.01 | Peso pela tendência | O peso do dia em segundo plano | E, E2; workflow 60 | E, E2 | pessoa, adolescente | 4 | desenhado na Fase 2; o servidor (`sql/061`, workflows 60 e 62) e as telas E e E2 saíram (DEC-270) | DEC-027, DEC-270 |
+| 8.01 | Peso pela tendência | O peso do dia em segundo plano | E, E2; workflow 60 | E, E2 | pessoa (de 14 a 17, fora da evolução, DEC-270) | 4 | desenhado na Fase 2; o servidor (`sql/061`, workflows 60 e 62) e as telas E e E2 saíram (DEC-270) | DEC-027, DEC-270 |
 | 8.02 | Cintura e gordura estimada | A cintura no ponto médio entre a última costela e o topo do osso do quadril; gordura pela fórmula da Marinha, nunca por foto; as outras medidas foram para E6 (16.01) | E2; workflow 60 | E2 | pessoa | 4 | desenhado na Fase 2; a gordura estimada pela Marinha saiu em E2 (`sql/061`, DEC-270) | DEC-029, DEC-066, DEC-270 |
 | 8.03 | Constância semanal | Dias com treino na semana e no mês, sem contar dias seguidos | E | E | pessoa, adolescente | 4 | desenhado na Fase 2 | DEC-027 |
 | 8.04 | Força, corrida e bike | Recordes, cargas, volume por semana; o maior treino dos últimos 30 dias | E3, E4 | E3, E4 | pessoa, adolescente | 4 | desenhado na Fase 2 | DEC-063 |

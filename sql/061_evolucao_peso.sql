@@ -202,8 +202,11 @@ DECLARE
   v_r     jsonb;
   v_hoje  date := (now() AT TIME ZONE 'America/Sao_Paulo')::date;
   v_serie jsonb;
+  v_todos jsonb;
   v_n     integer;
-  v_ult   record;
+  v_ult_dia date;
+  v_ult_t numeric;
+  v_ant_dia date;
   v_ant   numeric;
   v_alt   numeric;
   v_cint  record;
@@ -213,14 +216,29 @@ BEGIN
   IF v_m IS NOT NULL THEN RETURN jsonb_build_object('ok', false, 'motivo', v_m); END IF;
   v_r := toada.restricoes(p_pessoa);
   IF v_r ->> 'faixa_etaria' IS DISTINCT FROM '18+' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'so_18'); END IF;
-  v_ta := coalesce(v_r -> 'alertas', '[]'::jsonb) ? 'transtorno_alimentar';
+  -- O transtorno alimentar fecha os números do corpo: o alerta aberto ou o histórico declarado na triagem (como o
+  -- Hoje e a C10, DEC-198).
+  v_ta := coalesce(v_r -> 'alertas', '[]'::jsonb) ? 'transtorno_alimentar'
+          OR coalesce(v_r -> 'motivos', '[]'::jsonb) ? 'historico_ta';
 
-  SELECT count(*) INTO v_n FROM toada.tendencia_peso(p_pessoa);
-  SELECT * INTO v_ult FROM toada.tendencia_peso(p_pessoa) t ORDER BY t.dia DESC LIMIT 1;
-  SELECT t.tendencia INTO v_ant FROM toada.tendencia_peso(p_pessoa) t WHERE t.dia <= v_hoje - 28 ORDER BY t.dia DESC LIMIT 1;
-  IF v_ant IS NULL THEN SELECT t.tendencia INTO v_ant FROM toada.tendencia_peso(p_pessoa) t ORDER BY t.dia LIMIT 1; END IF;
+  -- A tendência é calculada uma vez só, e as contas abaixo leem dela.
   SELECT coalesce(jsonb_agg(jsonb_build_object('dia', t.dia, 'peso', t.peso, 'tendencia', t.tendencia) ORDER BY t.dia), '[]'::jsonb)
-    INTO v_serie FROM toada.tendencia_peso(p_pessoa) t WHERE t.dia > v_hoje - 56;
+    INTO v_todos FROM toada.tendencia_peso(p_pessoa) t;
+  v_n := jsonb_array_length(v_todos);
+  IF v_n > 0 THEN
+    v_ult_dia := (v_todos -> (v_n - 1) ->> 'dia')::date;
+    v_ult_t   := (v_todos -> (v_n - 1) ->> 'tendencia')::numeric;
+    -- A variação parte do último ponto até 4 semanas atrás; sem ele, do primeiro dia, e a tela diz quantos dias são.
+    SELECT (e ->> 'dia')::date, (e ->> 'tendencia')::numeric INTO v_ant_dia, v_ant
+      FROM jsonb_array_elements(v_todos) e WHERE (e ->> 'dia')::date <= v_hoje - 28
+     ORDER BY (e ->> 'dia')::date DESC LIMIT 1;
+    IF v_ant IS NULL THEN
+      v_ant_dia := (v_todos -> 0 ->> 'dia')::date;
+      v_ant     := (v_todos -> 0 ->> 'tendencia')::numeric;
+    END IF;
+  END IF;
+  SELECT coalesce(jsonb_agg(e ORDER BY (e ->> 'dia')::date), '[]'::jsonb) INTO v_serie
+    FROM jsonb_array_elements(v_todos) e WHERE (e ->> 'dia')::date > v_hoje - 56;
 
   SELECT altura_cm INTO v_alt FROM toada.corpo WHERE pessoa_id = p_pessoa;
   SELECT m.valor_cm, m.medido_em, m.lado INTO v_cint FROM toada.medidas m
@@ -231,10 +249,14 @@ BEGIN
     'pesagens_no_total', (SELECT count(*) FROM toada.pesagens WHERE pessoa_id = p_pessoa),
     'dias_com_pesagem', v_n,
     'tendencia', CASE WHEN v_n >= 3 THEN jsonb_build_object(
-        'kg', round(v_ult.tendencia, 1), 'dia', v_ult.dia,
-        'variacao_4_semanas', round(v_ult.tendencia - v_ant, 1),
-        -- Os dados do "Por que este número" (PQ da tendência): quantas pesagens entraram nas 4 semanas e a última.
-        'pesagens_4_semanas', (SELECT count(*) FROM toada.pesagens WHERE pessoa_id = p_pessoa AND medido_em >= now() - interval '28 days'),
+        'kg', round(v_ult_t, 1), 'dia', v_ult_dia,
+        'variacao_4_semanas', round(v_ult_t - v_ant, 1),
+        -- Quantos dias a variação cobre: 28 ou mais, "em 4 semanas"; menos, a tela diz os dias.
+        'variacao_dias', v_ult_dia - v_ant_dia,
+        -- Os dados do "Por que este número" (PQ da tendência): quantas pesagens entraram nas 4 semanas (pelo dia no
+        -- fuso de Brasília, como a variação) e a última.
+        'pesagens_4_semanas', (SELECT count(*) FROM toada.pesagens WHERE pessoa_id = p_pessoa
+                                AND (medido_em AT TIME ZONE 'America/Sao_Paulo')::date > v_hoje - 28),
         'ultima_kg', (SELECT g.peso_kg FROM toada.pesagens g WHERE g.pessoa_id = p_pessoa ORDER BY g.medido_em DESC, g.id DESC LIMIT 1),
         'regra', 'fixa') END,
     'serie', CASE WHEN v_n >= 3 THEN v_serie ELSE '[]'::jsonb END,
@@ -247,7 +269,7 @@ BEGIN
     'fechado_por_alerta', v_ta);
 END
 $fn$;
-COMMENT ON FUNCTION toada.evolucao_peso(uuid) IS 'Workflow 62 (POST /evolucao/peso, E2) e o 60 depois de registrar: a tendência (com 3 dias de pesagem ou mais; a variação de 4 semanas e os dados do PQ), os pontos das últimas 8 semanas, as 10 pesagens mais novas, a última cintura, a cintura pela altura e a gordura estimada (fechadas com o alerta de transtorno alimentar). Só 18 ou mais (so_18). Recusa sem o consentimento de saúde e com a conta à espera do responsável.';
+COMMENT ON FUNCTION toada.evolucao_peso(uuid) IS 'Workflow 62 (POST /evolucao/peso, E2) e o 60 depois de registrar: a tendência (com 3 dias de pesagem ou mais; a variação de 4 semanas e os dados do PQ), os pontos das últimas 8 semanas, as 10 pesagens mais novas, a última cintura, a cintura pela altura e a gordura estimada (fechadas com o alerta ou o histórico de transtorno alimentar). Só 18 ou mais (so_18). Recusa sem o consentimento de saúde e com a conta à espera do responsável.';
 
 -- ---------------------------------------------------------------------------------------------------------------
 -- 7. A tela Evolução (E): o que está pronto nesta parte

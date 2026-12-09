@@ -51,7 +51,8 @@ BEGIN
     (ana, 69, (hoje - 7 + time '08:00') AT TIME ZONE 'America/Sao_Paulo');
   r := toada.registrar_peso(ana, '{"id_local": "peso-0002", "peso_kg": 68}');
   n := n + 1; ASSERT (r -> 'tendencia' ->> 'kg')::numeric = 68.7, 'a tendência de 3 semanas: 68,7; veio ' || (r -> 'tendencia')::text;
-  n := n + 1; ASSERT (r -> 'tendencia' ->> 'variacao_4_semanas')::numeric = -1.3, 'a variação: −1,3';
+  n := n + 1; ASSERT (r -> 'tendencia' ->> 'variacao_4_semanas')::numeric = -1.3 AND (r -> 'tendencia' ->> 'variacao_dias')::int = 14,
+                 'a variação: −1,3 em 14 dias (sem pesagem até 28 dias atrás)';
   n := n + 1; ASSERT jsonb_array_length(r -> 'serie') = 3 AND (r -> 'serie' -> 2 ->> 'peso')::numeric = 68, 'o gráfico: 3 pontos, o peso do dia junto';
   n := n + 1; ASSERT (r -> 'tendencia' ->> 'ultima_kg')::numeric = 68 AND (r -> 'tendencia' ->> 'pesagens_4_semanas')::int = 3, 'o PQ: a última e as 3 das 4 semanas';
   n := n + 1; ASSERT r -> 'pesagens' -> 0 ->> 'kg' = '68.0', 'as pesagens, da mais nova para a mais antiga';
@@ -113,6 +114,14 @@ BEGIN
   r := toada.evolucao_peso(ana);
   n := n + 1; ASSERT r -> 'cintura_altura' = 'null'::jsonb AND r -> 'gordura_estimada' = 'null'::jsonb AND (r ->> 'fechado_por_alerta')::boolean,
                  'transtorno alimentar: cintura pela altura e gordura fechadas';
+
+  -- O histórico de transtorno alimentar declarado na triagem fecha do mesmo jeito (DEC-198).
+  INSERT INTO toada.saude (pessoa_id, dor_peito, tontura_desmaio, problema_coracao, pressao_sem_controle, medico_evitar, osso_articulacao,
+                           outra_cronica, remedio_cronico, doenca_renal, diabetes_insulina, remedio_emagrecer, historico_ta)
+  VALUES (davi, false, false, false, false, false, false, false, false, false, 'nao', 'nao', 'sim');
+  r := toada.evolucao_peso(davi);
+  n := n + 1; ASSERT r -> 'gordura_estimada' = 'null'::jsonb AND r -> 'cintura_altura' = 'null'::jsonb AND (r ->> 'fechado_por_alerta')::boolean,
+                 'histórico de transtorno alimentar: fechadas também; veio ' || r::text;
 
   -- De 14 a 17: a pesagem entra (o IMC por idade, interno), mas a evolução não mostra peso, cintura nem gordura.
   r := toada.registrar_peso(lucas, '{"id_local": "lucas-0001", "peso_kg": 58}');
