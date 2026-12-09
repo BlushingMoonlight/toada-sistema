@@ -86,6 +86,49 @@ sem número de quilos (DEC-011, [regulacao.md](../pesquisa/regulacao.md)).
 | Do Início a uma resposta frequente | 1 | abrir a pergunta |
 | Do Início ao app (quem já tem conta) | 1 | "Entrar no app" |
 
+## O Pulso: a página inicial como uma batida (DEC-290)
+
+A página inicial conta as mesmas 12 partes, na mesma ordem e com o mesmo texto da tabela acima (o topo e o rodapé
+ficam como são; as 10 do meio viram cenas); o Pulso só muda **como** elas aparecem (DEC-039: o design decide o como, nunca o quê). "Toada" é ritmo: cada parte é uma cena com uma
+**fase** (o ritmo da página) e uma **forma** do mesmo objeto, o "o" do logotipo feito de partículas.
+
+| # | Parte | Fase (por minuto) | Forma | Por quê |
+| --- | --- | --- | --- | --- |
+| 2 | O que é | Repouso (60) | o anel | o começo, calmo; o "o" do Toada |
+| 3 | Para quem é | Aquecimento (~86) | a onda | o corpo começa a se mexer |
+| 4 | Como funciona | Ritmo (120) | a onda | os quatro passos, no compasso |
+| 5 | A Dani | Esforço (~158) | o túnel | o ponto mais forte da página |
+| 6 | O que o Toada não é | Pausa (~64) | o anel | nos sinais de atenção, a Dani pausa as metas: a página pausa junto |
+| 7 | De 14 a 17 anos | Recuperação (~73) | a esfera | mais protegido |
+| 8 | Seus dados | Recuperação | a esfera | fechado, guardado |
+| 9 | Por que só por convite | Recuperação | o anel com poucas partículas acesas | o grupo pequeno |
+| 10 | Perguntas frequentes | Repouso | a onda calma | — |
+| 11 | Chamada final | Repouso | o anel | volta ao começo, com a mesma ação |
+
+**O que a pessoa pode fazer, além de ler** (nada disso é obrigatório e nada leva a outra página):
+
+| Gesto | O que acontece | Toques |
+| --- | --- | --- |
+| Rolar | O ritmo e a forma mudam com a parte que está no meio da tela | — |
+| Tocar na tela, fora de um botão ou link | Uma onda sai do ponto tocado; três toques seguidos ou mais e o anel passa a bater no ritmo da pessoa por 8 segundos ("no seu ritmo") | 1 por toque |
+| "Som desligado" / "Som ligado" (embaixo) | Liga a batida (dois toques graves) e um fundo que abre com o esforço; nasce desligado | 1 |
+| "Inclinar" (só no celular) | A cena acompanha a inclinação do aparelho; o iPhone pede licença uma vez | 1 (mais o "Permitir" do iPhone) |
+| Mover o mouse (computador) | As partículas se afastam do ponteiro | — |
+
+- **A leitura do ritmo** fica embaixo, o tempo todo: o número, "batidas da página" e o nome da fase. É **o ritmo da
+  página**, nunca um dado da pessoa: o leitor de tela ouve "O ritmo da página, não uma medição sua", e o rodapé diz
+  "O ritmo da página é só o desenho do site: não mede nada de você."
+- **Os toques não mudam:** "Pedir para entrar" continua a 1 toque do início, no começo (a parte 2) e no fim (a
+  chamada única, DEC-293), e "Entrar no app" continua discreto no topo.
+- **Dois modos** (DEC-291): o **leve** é o padrão (sem JavaScript também): o anel desenhado, respirando devagar, e as
+  partes com a altura do texto. O **3D** entra por cima só no aparelho que aguenta; fica no leve com "Reduzir
+  movimento" (aí o anel também fica parado), "Economia de dados", aparelho com menos de 4 núcleos ou de 4 GB, sem
+  WebGL, ou quando o 3D não passa de 25 quadros por segundo (antes disso, ele desenha menos partículas e com menos
+  resolução). O som e a inclinação só existem no 3D. O ritmo marcado pelo toque nunca passa de 160 por minuto. Para
+  as capturas e os testes, `?leve` e `?3d` no endereço forçam um modo (o `?3d` passa por cima das conferências).
+- **Sempre no escuro** (DEC-292): a página inicial fica no tema escuro dos tokens, em qualquer aparelho; as outras
+  páginas do site seguem o aparelho.
+
 ## Os estados
 
 | Página | Normal | Vazio | Erro | 14 a 17 |
@@ -102,7 +145,8 @@ minutos." em SI2 e SI4, e o pedido fica como estava.
 ## Sem JavaScript onde não precisa
 
 - A página inicial, os guias e a Política funcionam sem JavaScript (as perguntas abrem com o recurso do próprio
-  navegador).
+  navegador). Na página inicial, o JavaScript só acrescenta o Pulso (o 3D, o número do ritmo, o som e a inclinação,
+  DEC-290); sem ele, fica a versão leve, com todo o texto.
 - Só o pedido (SI2 a SI5) usa JavaScript, para mandar ao workflow 16 e mostrar a resposta na mesma página. O endereço
   do servidor não fica escrito no repositório (DEC-128): a Action "Publicar o site" grava, como no app.
 - Sem medição de visitas (DEC-155) e sem nada guardado no navegador.
@@ -137,6 +181,8 @@ No `toada`, em `prototipo/site/` (com `noindex`), com as capturas em [telas.md](
    as páginas do site (as mesmas regras das telas) e a regra 12: o `noindex` do app e do protótipo, o `sitemap.xml` e o
    `lastmod` de cada página, o `FAQPage` igual às perguntas visíveis e o `robots.txt`.
 3. Os guias (SI7), um PR por guia; os guias 5, 6 e 9 depois da leitura jurídica do Jean (DEC-036).
+3a. **Feito (09/12/2026):** o Pulso na página inicial (DEC-290 a DEC-293): o 3D, as cenas, os gestos, a versão leve,
+   com a pesquisa em [site-3d.md](../pesquisa/site-3d.md).
 4. **Feito (06/12/2026):** a Política de Privacidade com o pedido de acesso e o tempo de uso
    ([politica.md](../juridico/politica.md)), aprovada pelo Jean com a base legal do tempo de uso e o contato de
    privacidade ajustados (DEC-152, DEC-159), na página `privacidade/`; a versão 2026-12-v2 trouxe a seção da Dani,
@@ -144,9 +190,14 @@ No `toada`, em `prototipo/site/` (com `noindex`), com as capturas em [telas.md](
    padrão" e a autorização própria como a única base da transferência, sem prometer retenção zero (DEC-172); e a
    2026-12-v4, de 09/12/2026, a Dani como uma IA da Anthropic, com o prazo e o que ela guarda mais (DEC-186); e a
    2026-12-v5, também de 09/12/2026, "Quem cuida dos seus dados", com o controlador e o encarregado como "Admin" e o
-   contato de privacidade (DEC-204), e o que o responsável de 14 a 17 vê, com os exames (DEC-200, DEC-206).
+   contato de privacidade (DEC-204), e o que o responsável de 14 a 17 vê, com os exames (DEC-200, DEC-206); e a
+   2026-12-v6, também de 09/12/2026, a troca do responsável pelo adolescente, a qualquer hora (DEC-208), e o exame de
+   14 a 17 lido pela Anthropic como o de adulto, sem a Dani conversar sobre ele (DEC-209).
 
 ## Questões abertas para o Jean
 
-Nenhuma. As do site viraram as DEC-154 e DEC-155, e as do pedido, a DEC-153 (06/12/2026). A Q-270 (o site indexado)
+- Q-295: a chamada única da página inicial continua "Pedir para entrar", ou vira "Entrar no app" (ver
+  [questoes-abertas.md](../questoes-abertas.md)).
+
+As anteriores: as do site viraram as DEC-154 e DEC-155, e as do pedido, a DEC-153 (06/12/2026). A Q-270 (o site indexado)
 virou a DEC-205 (09/12/2026).
