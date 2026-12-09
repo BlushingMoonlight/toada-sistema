@@ -4,7 +4,7 @@
 --   Polar cifrado numa tabela separada (pgp_sym_encrypt, AES-256, com uma chave que nasce aqui e nunca sai do banco), o
 --   "state" de uso único do OAuth (10 minutos, só o resumo), o client id da Polar (do segredo POLAR_CLIENT_ID; o client
 --   secret fica só na credencial "Polar AccessLink (Toada)" do n8n), a chave de assinatura do webhook (cifrada, para o
---   45) e a fila do que precisa ser revogado na Polar quando a conta some sem passar pelo "Desconectar" (o 49 revoga).
+--   45) e a fila do que precisa ser revogado na Polar quando a conta some sem passar pelo "Desconectar" (o 49 revoga; ele entra no PR seguinte, o do treino importado, e até lá a fila espera).
 -- Quem usa: o workflow 43 (conectar, a volta do OAuth, o estado, desconectar e o client id da Action); o 45 e o 49 nos
 --   PRs seguintes (DEC-301 e DEC-302). O retirar do consentimento relogio_polar pelo 12 desconecta pelo gatilho.
 -- Pode rodar de novo: sim (IF NOT EXISTS, CREATE OR REPLACE; a chave é criada uma vez, ON CONFLICT DO NOTHING).
@@ -23,7 +23,7 @@ CREATE TABLE IF NOT EXISTS toada.relogio_chave (
   chave      text NOT NULL CHECK (chave ~ '^[0-9a-f]{64}$'),
   criada_em  timestamptz NOT NULL DEFAULT now()
 );
-COMMENT ON TABLE  toada.relogio_chave IS 'Uma linha só: a chave da cifra dos tokens dos relógios e da chave do webhook (DEC-300). Nunca sai do banco; só as funções deste arquivo a leem.';
+COMMENT ON TABLE  toada.relogio_chave IS 'Uma linha só: a chave da cifra dos tokens dos relógios e da chave do webhook (DEC-300). Nunca sai do banco. Quem lê é o usuário do n8n (toada_n8n), dono do esquema, pelas funções deste arquivo: a cifra protege do vazamento de uma tabela, de uma consulta ou de um log, não de quem já entra no banco como o n8n.';
 COMMENT ON COLUMN toada.relogio_chave.um IS 'Sempre true: garante uma linha só.';
 COMMENT ON COLUMN toada.relogio_chave.chave IS '32 bytes aleatórios em hexadecimal, criados uma vez por este arquivo. Trocar deixa todos os tokens ilegíveis: as pessoas conectam de novo.';
 COMMENT ON COLUMN toada.relogio_chave.criada_em IS 'Quando a chave foi criada.';
@@ -46,7 +46,7 @@ AS $fn$
   SELECT CASE WHEN p_cifrado IS NULL THEN NULL
               ELSE toada.pgp_sym_decrypt(toada.dearmor(p_cifrado), (SELECT k.chave FROM toada.relogio_chave k)) END;
 $fn$;
-COMMENT ON FUNCTION toada.relogio_decifrar(text) IS 'Decifra o que a toada.relogio_cifrar cifrou. Só as funções que entregam o token aos workflows 43, 45 e 49 a chamam (DEC-300).';
+COMMENT ON FUNCTION toada.relogio_decifrar(text) IS 'Decifra o que a toada.relogio_cifrar cifrou. Chamada só pelas funções que entregam o token aos workflows 43, 45 e 49 (DEC-300).';
 
 -- ---------------------------------------------------------------------------------------------------------------
 -- 2. O cliente da Polar (o client id, do segredo POLAR_CLIENT_ID) e o webhook (a chave de assinatura, cifrada)
@@ -194,15 +194,16 @@ AS $fn$
 $fn$;
 COMMENT ON FUNCTION toada.relogio_apagar_importados(uuid, text) IS 'Apaga os dados que vieram do relógio (o "apagar" do Desconectar, DEC-086). Até o sql/070, não há o que apagar.';
 
--- Retirar o consentimento relogio_polar (em Privacidade e dados, pelo 12) desconecta: o token sai na hora e vai à fila
--- de revogar; os dados importados ficam (a pessoa apaga em V9b ou em Privacidade).
+-- Retirar o consentimento relogio_polar ou o dos dados de saúde (em Privacidade e dados, pelo 12, ou o responsável, de 14
+-- a 17, pelo 15) desconecta: o token sai na hora e vai à fila de revogar; os dados importados ficam (a pessoa apaga em
+-- V9b ou em Privacidade).
 CREATE OR REPLACE FUNCTION toada.relogio_consentimento_mudou()
 RETURNS trigger
 LANGUAGE plpgsql
 SET search_path = toada, public
 AS $fn$
 BEGIN
-  IF NEW.tipo = 'relogio_polar' AND NOT NEW.dado THEN
+  IF NEW.tipo IN ('relogio_polar', 'saude') AND NOT NEW.dado THEN
     DELETE FROM toada.tokens_relogio t WHERE t.pessoa_id = NEW.pessoa_id AND t.fabricante = 'polar';
     UPDATE toada.conexoes_relogio c
        SET estado = 'desconectada', desconectada_em = coalesce(c.desconectada_em, now()), atualizada_em = now()
@@ -211,9 +212,29 @@ BEGIN
   RETURN NEW;
 END
 $fn$;
-COMMENT ON FUNCTION toada.relogio_consentimento_mudou() IS 'Gatilho: retirar o consentimento relogio_polar desconecta a Polar na hora (DEC-086, DEC-300).';
+COMMENT ON FUNCTION toada.relogio_consentimento_mudou() IS 'Gatilho: retirar o consentimento relogio_polar ou o dos dados de saúde (pela pessoa ou pelo responsável) desconecta a Polar na hora (DEC-086, DEC-300).';
 DROP TRIGGER IF EXISTS relogio_consentimento_mudou ON toada.consentimentos;
 CREATE TRIGGER relogio_consentimento_mudou AFTER INSERT ON toada.consentimentos FOR EACH ROW EXECUTE FUNCTION toada.relogio_consentimento_mudou();
+
+-- A conta pedida para excluir (os 7 dias do "Desfazer"): o token sai na hora e vai à fila de revogar. Se a pessoa desfaz,
+-- conecta de novo.
+CREATE OR REPLACE FUNCTION toada.relogio_conta_excluindo()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path = toada, public
+AS $fn$
+BEGIN
+  IF NEW.estado = 'excluindo' AND OLD.estado IS DISTINCT FROM 'excluindo' THEN
+    DELETE FROM toada.tokens_relogio t WHERE t.pessoa_id = NEW.id;
+    UPDATE toada.conexoes_relogio c SET estado = 'desconectada', desconectada_em = now(), atualizada_em = now()
+     WHERE c.pessoa_id = NEW.id AND c.estado <> 'desconectada';
+  END IF;
+  RETURN NEW;
+END
+$fn$;
+COMMENT ON FUNCTION toada.relogio_conta_excluindo() IS 'Gatilho: a conta pedida para excluir desconecta o relógio na hora; o token vai à fila de revogar (DEC-300).';
+DROP TRIGGER IF EXISTS relogio_conta_excluindo ON toada.pessoas;
+CREATE TRIGGER relogio_conta_excluindo AFTER UPDATE OF estado ON toada.pessoas FOR EACH ROW EXECUTE FUNCTION toada.relogio_conta_excluindo();
 
 -- ---------------------------------------------------------------------------------------------------------------
 -- 4. As funções do workflow 43
@@ -310,9 +331,21 @@ END
 $fn$;
 COMMENT ON FUNCTION toada.relogio_polar_conectar(uuid, text) IS 'Workflow 43 (/relogio/polar/conectar, V9a): grava o consentimento relogio_polar com a versão, cria o state de uso único (10 minutos) e devolve o endereço de autorização da Polar (DEC-086, DEC-300).';
 
--- A volta do OAuth: confere o state (de uso único, dentro dos 10 minutos, com o consentimento ainda dado) e devolve a
--- pessoa e o member-id que vai à Polar (um resumo, nunca o id da pessoa no Toada).
-CREATE OR REPLACE FUNCTION toada.relogio_polar_volta(p_state text)
+-- Os dois consentimentos que o relógio pede: o dos dados de saúde e o relogio_polar.
+CREATE OR REPLACE FUNCTION toada.relogio_consentido(p_pessoa uuid)
+RETURNS boolean
+LANGUAGE sql STABLE
+SET search_path = toada, public
+AS $fn$
+  SELECT toada.saude_consentida(p_pessoa)
+     AND coalesce((SELECT c.dado FROM toada.consentimentos_atuais c WHERE c.pessoa_id = p_pessoa AND c.tipo = 'relogio_polar'), false);
+$fn$;
+COMMENT ON FUNCTION toada.relogio_consentido(uuid) IS 'Se valem agora os dois consentimentos que o relógio pede: o dos dados de saúde e o relogio_polar (DEC-086, DEC-300).';
+
+-- A volta do OAuth: a Polar volta à tela Apps conectados do app (o endereço de retorno), e o app manda o código e o state
+-- com a sessão. Confere o state (de uso único, dentro dos 10 minutos, da mesma pessoa da sessão, com os consentimentos
+-- ainda dados) e devolve a pessoa e o member-id que vai à Polar (um resumo, nunca o id da pessoa no Toada).
+CREATE OR REPLACE FUNCTION toada.relogio_polar_volta(p_pessoa uuid, p_state text)
 RETURNS jsonb
 LANGUAGE plpgsql
 SET search_path = toada, public
@@ -323,18 +356,19 @@ BEGIN
   IF p_state IS NULL OR p_state !~ '^[0-9a-f]{64}$' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'state_invalido'); END IF;
   UPDATE toada.relogio_estados_oauth e SET usado_em = now()
    WHERE e.estado_hash = toada.hash_hex('polar-state:' || p_state) AND e.usado_em IS NULL AND e.vale_ate > now()
+     AND e.pessoa_id = p_pessoa
   RETURNING e.pessoa_id INTO v_pessoa;
   IF v_pessoa IS NULL THEN RETURN jsonb_build_object('ok', false, 'motivo', 'state_invalido'); END IF;
   IF NOT EXISTS (SELECT 1 FROM toada.pessoas p WHERE p.id = v_pessoa AND p.estado = 'ativa')
-     OR NOT coalesce((SELECT c.dado FROM toada.consentimentos_atuais c WHERE c.pessoa_id = v_pessoa AND c.tipo = 'relogio_polar'), false) THEN
+     OR NOT toada.relogio_consentido(v_pessoa) THEN
     RETURN jsonb_build_object('ok', false, 'motivo', 'sem_consentimento');
   END IF;
   RETURN jsonb_build_object('ok', true, 'pessoa_id', v_pessoa,
     'membro', left(encode(toada.hmac(convert_to('polar-membro:' || v_pessoa::text, 'UTF8'),
-                                     decode((SELECT k.chave FROM toada.relogio_chave k), 'hex'), 'sha256'), 'hex'), 32));
+                                     sha256(convert_to('membro:' || (SELECT k.chave FROM toada.relogio_chave k), 'UTF8')), 'sha256'), 'hex'), 32));
 END
 $fn$;
-COMMENT ON FUNCTION toada.relogio_polar_volta(text) IS 'Workflow 43 (/relogio/polar/volta): usa o state uma vez só e devolve a pessoa e o member-id da Polar (um HMAC, nunca o id do Toada). Recusa o vencido, o usado e o sem consentimento (DEC-300).';
+COMMENT ON FUNCTION toada.relogio_polar_volta(uuid, text) IS 'Workflow 43 (/relogio/polar/concluir, com a sessão): usa o state uma vez só, e só se ele é da pessoa da sessão (contra a volta trocada, RFC 6749, 10.12); devolve o member-id da Polar (um HMAC com uma chave derivada, nunca o id do Toada). Recusa o vencido, o usado, o de outra pessoa e o sem consentimento (DEC-300).';
 
 -- O token chegou: cifra, guarda separado e marca conectada.
 CREATE OR REPLACE FUNCTION toada.relogio_polar_gravar(p_pessoa uuid, p_usuario bigint, p_token text, p_expira_s integer)
@@ -352,9 +386,15 @@ BEGIN
                   WHERE c.pessoa_id = p_pessoa AND c.fabricante = 'polar') THEN
     RETURN jsonb_build_object('ok', false, 'motivo', 'sem_conta');
   END IF;
+  -- Retirou um dos consentimentos entre a volta e agora: o token não fica (o 43 o revoga na Polar).
+  IF NOT toada.relogio_consentido(p_pessoa) THEN RETURN jsonb_build_object('ok', false, 'motivo', 'sem_consentimento'); END IF;
   -- A mesma conta da Polar em outra pessoa do Toada: a outra fica desconectada (a Polar só tem um registro por conta).
   PERFORM set_config('toada.relogio_revogado', 'sim', true);
   DELETE FROM toada.tokens_relogio t WHERE t.fabricante = 'polar' AND t.usuario_fabricante = p_usuario AND t.pessoa_id <> p_pessoa;
+  -- O consentimento relogio_polar dela sai junto (ela não está mais conectada); o de saúde fica.
+  PERFORM toada.mudar_consentimento(c.pessoa_id, 'relogio_polar', false, NULL)
+     FROM toada.conexoes_relogio c
+    WHERE c.fabricante = 'polar' AND c.usuario_fabricante = p_usuario AND c.pessoa_id <> p_pessoa AND c.estado = 'conectada';
   UPDATE toada.conexoes_relogio c SET estado = 'desconectada', desconectada_em = now(), atualizada_em = now()
    WHERE c.fabricante = 'polar' AND c.usuario_fabricante = p_usuario AND c.pessoa_id <> p_pessoa AND c.estado = 'conectada';
   -- O token antigo da mesma pessoa é trocado pelo novo (a Polar já o substituiu).
@@ -414,6 +454,6 @@ COMMENT ON FUNCTION toada.relogio_polar_desconectado(uuid, boolean, boolean) IS 
 
 REVOKE ALL ON FUNCTION toada.relogio_cifrar(text), toada.relogio_decifrar(text), toada.relogio_token_saiu(),
   toada.relogio_apagar_importados(uuid, text), toada.relogio_consentimento_mudou(), toada.relogio_definir_cliente(text, text, text),
-  toada.relogio_estado(uuid), toada.relogio_polar_conectar(uuid, text), toada.relogio_polar_volta(text),
+  toada.relogio_estado(uuid), toada.relogio_polar_conectar(uuid, text), toada.relogio_polar_volta(uuid, text), toada.relogio_consentido(uuid), toada.relogio_conta_excluindo(),
   toada.relogio_polar_gravar(uuid, bigint, text, integer), toada.relogio_polar_para_desconectar(uuid),
   toada.relogio_polar_desconectado(uuid, boolean, boolean) FROM PUBLIC;

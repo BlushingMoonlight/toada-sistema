@@ -292,8 +292,8 @@ O detalhe; a lista é a saas-standards#2.
   1. Entra em `flow.polar.com` com uma conta Polar Flow (a dele serve; criar é de graça) e aceita os consentimentos.
   2. Em `admin.polaraccesslink.com`, com a mesma conta, cria o cliente: nome **Toada**, descrição "App de treino e
      alimentação para amigos, sem fins comerciais", o endereço do app e o e-mail dele; o **endereço de retorno**
-     (redirect URL), como o padrão, é o `N8N_URL` (passo 1.2) seguido de `/webhook/relogio/polar/volta`; aceita o
-     acordo da API.
+     (redirect URL), como o padrão, é a tela Apps conectados do app,
+     `https://blushingmoonlight.github.io/toada/app/voce/apps.html`; aceita o acordo da API.
   3. A Polar mostra o **client id** e o **client secret** (o secret pode não aparecer de novo; uma cópia no Bitwarden).
   4. No n8n do Toada, cria a credencial do tipo **Basic Auth** com o nome exato **"Polar AccessLink (Toada)"**: User é
      o client id, Password é o client secret.

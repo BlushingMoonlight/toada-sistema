@@ -13,7 +13,7 @@
       "parameters": {
         "width": 700,
         "height": 640,
-        "content": "## Treino - Relógios: conexão (V9, V9a, V9b; DEC-086, DEC-300)\n\nSó a Polar (a Zepp saiu, DEC-203). Cinco webhooks:\n\n1. **/relogios** (o token no cabeçalho): o estado da Polar da pessoa (**toada.relogio_estado**), sem token nem id.\n2. **/relogio/polar/conectar** { versao }: \"Autorizo e conectar a Polar\" (V9a). Grava o consentimento relogio_polar com a versão do texto e devolve o endereço de autorização da Polar com um state de uso único (**toada.relogio_polar_conectar**).\n3. **GET /relogio/polar/volta** (o endereço de retorno cadastrado na Polar, sem sessão): confere o state (**toada.relogio_polar_volta**), troca o código pelo token (credencial **\"Polar AccessLink (Toada)\"**, Basic com o client id e o client secret), registra a pessoa na Polar (POST /v3/users, 409 = já registrada) e grava o token **cifrado** (**toada.relogio_polar_gravar**). Volta ao app em Você › Apps conectados com ?polar=conectada, recusou ou erro.\n4. **/relogio/polar/desconectar** { apagar }: revoga na Polar (DELETE /v3/users/{id}), apaga o token na hora e, se a pessoa escolheu, os dados importados (**toada.relogio_polar_desconectado**). A Polar fora do ar: o token vai à fila que o 49 revoga.\n5. **/relogio/polar/cliente** { client_id, webhook_url } (só a Action, credencial \"Token do deploy (GitHub)\"): grava o client id do segredo POLAR_CLIENT_ID e o endereço do webhook 45 (o N8N_URL seguido de /webhook/polar), que o 49 cadastra na Polar.\n\nO token nunca vai à resposta, a log nem à IA. Não guarda execução, nem a com erro."
+        "content": "## Treino - Relógios: conexão (V9, V9a, V9b; DEC-086, DEC-300)\n\nSó a Polar (a Zepp saiu, DEC-203). Cinco webhooks, todos POST:\n\n1. **/relogios** (o token no cabeçalho): o estado da Polar da pessoa (**toada.relogio_estado**), sem token nem id.\n2. **/relogio/polar/conectar** { versao }: \"Autorizo e conectar a Polar\" (V9a). Grava o consentimento relogio_polar com a versão do texto e devolve o endereço de autorização da Polar com um state de uso único (**toada.relogio_polar_conectar**).\n3. **/relogio/polar/concluir** { code, state }: a Polar volta à tela Apps conectados do app (o endereço de retorno cadastrado), e o app manda o código com a sessão. Confere que o state é **da pessoa da sessão** (**toada.relogio_polar_volta**, contra a volta trocada), troca o código pelo token (credencial **\"Polar AccessLink (Toada)\"**, Basic com o client id e o client secret), registra a pessoa na Polar (POST /v3/users; 409 = já registrada; 403 = faltam os consentimentos da Polar, da pessoa) e grava o token **cifrado** (**toada.relogio_polar_gravar**, que confere os consentimentos de novo; se recusar, o token é revogado na Polar).\n4. **/relogio/polar/desconectar** { apagar }: revoga na Polar (DELETE /v3/users/{id}), apaga o token na hora e, se a pessoa escolheu, os dados importados (**toada.relogio_polar_desconectado**). A Polar fora do ar: o token vai à fila que o 49 revoga.\n5. **/relogio/polar/cliente** { client_id, webhook_url } (só a Action, credencial \"Token do deploy (GitHub)\"): grava o client id do segredo POLAR_CLIENT_ID e o endereço do webhook 45 (o N8N_URL seguido de /webhook/polar), que o 49 cadastra na Polar.\n\nO token nunca vai à resposta, a log nem à IA. Não guarda execução, nem a com erro."
       }
     },
     {
@@ -351,9 +351,9 @@
       }
     },
     {
-      "id": "8bc6b391-6040-53c5-beae-9efa3e57afa9",
-      "name": "Receber a volta",
-      "webhookId": "8e46df57-d3cd-522d-a5cf-614480ef6508",
+      "id": "f4721a71-bee5-50e1-b6b6-cf669bd31fb2",
+      "name": "Receber o concluir",
+      "webhookId": "8a5748bf-8a3d-5ffc-bce7-0d610d96b0f7",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
       "position": [
@@ -361,15 +361,17 @@
         840
       ],
       "parameters": {
-        "httpMethod": "GET",
-        "path": "relogio/polar/volta",
+        "httpMethod": "POST",
+        "path": "relogio/polar/concluir",
         "responseMode": "responseNode",
-        "options": {}
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
       }
     },
     {
-      "id": "6265d24c-b1b2-5b04-934c-8c6a720ac341",
-      "name": "Ler a volta",
+      "id": "6a399935-d12c-5187-b9eb-477a49a56eec",
+      "name": "Ler o concluir",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
@@ -377,12 +379,12 @@
         840
       ],
       "parameters": {
-        "jsCode": "// A Polar volta com ?code=...&state=... (ou ?error=access_denied, quando a pessoa não autoriza). Nada daqui vai a log.\nconst q = $('Receber a volta').first().json.query || {};\nconst code = typeof q.code === 'string' ? q.code : '';\nconst state = typeof q.state === 'string' ? q.state : '';\nconst recusou = typeof q.error === 'string' && q.error !== '';\nconst ok = !recusou && /^[A-Za-z0-9._~-]{4,512}$/.test(code) && /^[0-9a-f]{64}$/.test(state);\nreturn [{ json: { ok, recusou, code, state } }];\n"
+        "jsCode": "// { code, state }: o que a Polar mandou de volta ao app. Nada daqui vai a log.\nconst w = $('Receber o concluir').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\nconst code = typeof b.code === 'string' ? b.code : '';\nconst state = typeof b.state === 'string' ? b.state : '';\nreturn [{ json: { ok: token !== '' && /^[A-Za-z0-9._~-]{4,512}$/.test(code) && /^[0-9a-f]{64}$/.test(state), token, code, state } }];\n"
       }
     },
     {
-      "id": "206f7667-b66a-5a04-a7a8-8d916b9422f2",
-      "name": "Voltou com o código?",
+      "id": "43eb2dc3-59b9-5d10-96f0-481705c90a4d",
+      "name": "Pedido certo? (concluir)",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
@@ -399,8 +401,85 @@
           },
           "conditions": [
             {
-              "id": "17c2ed5a-61e6-5ba2-b99c-6be6ab977d0e",
+              "id": "b3656a2b-39d3-55ee-a745-dd48fd0efeb4",
               "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "a5cef2bc-3af8-5e88-bc4b-54089a501b3c",
+      "name": "Conferir quem é (concluir)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        660,
+        840
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "D12Ei2v8sUdg56VG",
+          "mode": "id",
+          "cachedResultName": "03 - Sistema - Porteiro"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "d2b7f342-9b5c-5995-a14d-a705c31e455a",
+      "name": "É a própria pessoa? (concluir)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        840
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c554e227-d164-5eae-94ef-5a00a93b2f10",
+              "leftValue": "={{ $json.ok === true && $json.quem === 'pessoa' }}",
               "rightValue": "",
               "operator": {
                 "type": "boolean",
@@ -421,14 +500,14 @@
       "typeVersion": 2.6,
       "onError": "continueErrorOutput",
       "position": [
-        660,
-        760
+        1100,
+        840
       ],
       "parameters": {
         "operation": "executeQuery",
-        "query": "-- O state de uso único (10 minutos), com o consentimento relogio_polar ainda dado.\nSELECT toada.relogio_polar_volta($1) AS r;",
+        "query": "-- O state de uso único (10 minutos), da mesma pessoa da sessão, com os dois consentimentos ainda dados.\nSELECT toada.relogio_polar_volta($1::uuid, $2) AS r;",
         "options": {
-          "queryReplacement": "={{ [ $json.state ] }}"
+          "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o concluir').first().json.state ] }}"
         }
       },
       "credentials": {
@@ -444,8 +523,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        880,
-        760
+        1320,
+        840
       ],
       "parameters": {
         "conditions": {
@@ -479,8 +558,8 @@
       "typeVersion": 4.2,
       "onError": "continueErrorOutput",
       "position": [
-        1100,
-        680
+        1540,
+        760
       ],
       "parameters": {
         "method": "POST",
@@ -506,7 +585,7 @@
             },
             {
               "name": "code",
-              "value": "={{ $('Ler a volta').first().json.code }}"
+              "value": "={{ $('Ler o concluir').first().json.code }}"
             }
           ]
         },
@@ -533,11 +612,11 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1320,
-        680
+        1760,
+        760
       ],
       "parameters": {
-        "jsCode": "// A resposta da Polar: access_token, expires_in e x_user_id. O token segue só até o \"Registrar na Polar\" e o banco.\nconst r = $input.first().json || {};\nconst b = r.body && typeof r.body === 'object' ? r.body : {};\nconst token = typeof b.access_token === 'string' ? b.access_token : '';\nconst usuario = Number(b.x_user_id);\nconst expira = Number(b.expires_in) > 0 ? Math.floor(Number(b.expires_in)) : 0;\nconst ok = r.statusCode === 200 && token.length >= 10 && Number.isSafeInteger(usuario) && usuario > 0;\nreturn [{ json: { ok, status: Number(r.statusCode) || 0, token, usuario, expira } }];\n"
+        "jsCode": "// A resposta da Polar: access_token, expires_in e x_user_id. O token segue só até o \"Registrar na Polar\" e o banco.\nconst r = $input.first().json || {};\nconst b = r.body && typeof r.body === 'object' ? r.body : {};\nconst token = typeof b.access_token === 'string' ? b.access_token : '';\nconst usuario = Number(b.x_user_id);\nconst expira = Number(b.expires_in) > 0 ? Math.floor(Number(b.expires_in)) : 0;\nconst s = Number(r.statusCode) || 0;\nconst ok = s === 200 && token.length >= 10 && Number.isSafeInteger(usuario) && usuario > 0;\n// 400 é o código vencido ou já usado (a pessoa demorou ou tocou duas vezes): não é falha do sistema.\nreturn [{ json: { ok, status: s, codigo_vencido: s === 400, statusCode: s, token, usuario, expira } }];\n"
       }
     },
     {
@@ -546,8 +625,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1540,
-        680
+        1980,
+        760
       ],
       "parameters": {
         "conditions": {
@@ -575,14 +654,48 @@
       }
     },
     {
+      "id": "c1fb8c81-a7ea-56eb-bdd1-f8c495286890",
+      "name": "O código venceu?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2200,
+        900
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "fe28ccc1-a14b-5d7f-9a35-0b682921abaa",
+              "leftValue": "={{ $json.codigo_vencido === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
       "id": "e36729c2-2100-5478-8de9-9c5827e73c88",
       "name": "Registrar na Polar",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "onError": "continueErrorOutput",
       "position": [
-        1760,
-        600
+        2200,
+        680
       ],
       "parameters": {
         "method": "POST",
@@ -615,13 +728,26 @@
       }
     },
     {
+      "id": "4bdbae97-21de-587a-a4f7-c7a3063d49d3",
+      "name": "Ler o registro",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2420,
+        680
+      ],
+      "parameters": {
+        "jsCode": "// 200: registrada; 409: já estava registrada neste cliente (vale). 403: a pessoa ainda não aceitou os consentimentos\n// da Polar (em account.polar.com): é dela, não é falha do sistema.\nconst s = Number($input.first().json.statusCode) || 0;\nreturn [{ json: { ok: [200, 201, 409].includes(s), consentimentos_polar: s === 403, statusCode: s } }];\n"
+      }
+    },
+    {
       "id": "b4459c80-1673-5efc-89a3-b3c2ea7d8ffc",
       "name": "Registrou?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1980,
-        600
+        2640,
+        680
       ],
       "parameters": {
         "conditions": {
@@ -634,7 +760,41 @@
           "conditions": [
             {
               "id": "8811b5e6-17d9-5cf9-b1c8-325f52dd8beb",
-              "leftValue": "={{ [200, 201, 409].includes(Number($json.statusCode)) }}",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7c667846-56e7-5cc0-8fac-bc160f5475e3",
+      "name": "Faltam os consentimentos da Polar?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2860,
+        840
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e0a13069-96d8-5555-b684-c946c7d15143",
+              "leftValue": "={{ $json.consentimentos_polar === true }}",
               "rightValue": "",
               "operator": {
                 "type": "boolean",
@@ -655,14 +815,14 @@
       "typeVersion": 2.6,
       "onError": "continueErrorOutput",
       "position": [
-        2200,
-        520
+        2860,
+        600
       ],
       "parameters": {
         "operation": "executeQuery",
-        "query": "-- O token cifrado numa tabela separada (toada.tokens_relogio) e a conexão conectada. Devolve só ok.\nSELECT toada.relogio_polar_gravar($1::uuid, $2::bigint, $3, $4::int) AS r;",
+        "query": "-- O token cifrado numa tabela separada (toada.tokens_relogio) e a conexão conectada, se os consentimentos ainda valem.\nSELECT toada.relogio_polar_gravar($1::uuid, $2::bigint, $3, $4::int) AS r;",
         "options": {
-          "queryReplacement": "={{ [ $('Conferir o state').first().json.r.pessoa_id, $('Ler o token').first().json.usuario, $('Ler o token').first().json.token, $('Ler o token').first().json.expira ] }}"
+          "queryReplacement": "={{ [ $('Conferir quem é (concluir)').first().json.pessoa_id, $('Ler o token').first().json.usuario, $('Ler o token').first().json.token, $('Ler o token').first().json.expira ] }}"
         }
       },
       "credentials": {
@@ -678,8 +838,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        2420,
-        520
+        3080,
+        600
       ],
       "parameters": {
         "conditions": {
@@ -707,99 +867,20 @@
       }
     },
     {
-      "id": "476e19b2-1e8c-5f2f-87a6-6f11dcfeb90b",
-      "name": "Voltar ao app: conectada",
-      "type": "n8n-nodes-base.respondToWebhook",
-      "typeVersion": 1.1,
-      "position": [
-        2640,
-        440
-      ],
-      "parameters": {
-        "respondWith": "redirect",
-        "redirectURL": "https://blushingmoonlight.github.io/toada/app/voce/apps.html?polar=conectada",
-        "options": {}
-      }
-    },
-    {
-      "id": "52191a69-6ab2-589d-8fb4-5a6ed1c9aeb7",
-      "name": "Voltar ao app: recusou",
-      "type": "n8n-nodes-base.respondToWebhook",
-      "typeVersion": 1.1,
-      "position": [
-        2640,
-        1000
-      ],
-      "parameters": {
-        "respondWith": "redirect",
-        "redirectURL": "https://blushingmoonlight.github.io/toada/app/voce/apps.html?polar=recusou",
-        "options": {}
-      }
-    },
-    {
-      "id": "40109016-48ad-5030-b2a7-72e290963844",
-      "name": "Voltar ao app: erro",
-      "type": "n8n-nodes-base.respondToWebhook",
-      "typeVersion": 1.1,
-      "position": [
-        2640,
-        840
-      ],
-      "parameters": {
-        "respondWith": "redirect",
-        "redirectURL": "https://blushingmoonlight.github.io/toada/app/voce/apps.html?polar=erro",
-        "options": {}
-      }
-    },
-    {
-      "id": "23d59e03-1ca0-5b1d-9176-a4004809033e",
-      "name": "A pessoa recusou na Polar?",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
-      "position": [
-        660,
-        1000
-      ],
-      "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "loose",
-            "version": 2
-          },
-          "conditions": [
-            {
-              "id": "0f359547-2a42-5fd3-98f6-002bd042401e",
-              "leftValue": "={{ $json.recusou === true }}",
-              "rightValue": "",
-              "operator": {
-                "type": "boolean",
-                "operation": "true",
-                "singleValue": true
-              }
-            }
-          ],
-          "combinator": "and"
-        },
-        "options": {}
-      }
-    },
-    {
-      "id": "2b133c76-6ed4-59a6-99c3-41f1c02a831a",
-      "name": "Registrar falha da Polar",
+      "id": "f372ed70-f08f-5601-a513-63a907dcce98",
+      "name": "Mostrar o estado",
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.6,
       "onError": "continueErrorOutput",
       "position": [
-        2420,
-        880
+        3300,
+        520
       ],
       "parameters": {
         "operation": "executeQuery",
-        "query": "-- A Polar recusou ou não respondeu: vai ao administrador só o nó e o código HTTP (DEC-018), nunca o token nem a resposta.\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "query": "-- Conectada: devolve o estado novo para V9.\nSELECT jsonb_build_object('ok', true, 'conectou', true) || (toada.relogio_estado($1::uuid) - 'ok') AS r;",
         "options": {
-          "queryReplacement": "={{ [ '43 - Treino - Conectar relógio', $prevNode.name, 'polar_http_' + (Number($json.statusCode || $json.status) || 'sem_resposta') ] }}"
+          "queryReplacement": "={{ [ $('Conferir quem é (concluir)').first().json.pessoa_id ] }}"
         }
       },
       "credentials": {
@@ -810,20 +891,128 @@
       }
     },
     {
-      "id": "a04e8e88-c3ae-5e1d-8c37-dfa970f304bf",
-      "name": "Registrar falha do banco (volta)",
+      "id": "cd3dc40f-e134-5402-9077-e53db0332504",
+      "name": "Revogar o token recusado",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        3300,
+        680
+      ],
+      "parameters": {
+        "method": "DELETE",
+        "url": "=https://www.polaraccesslink.com/v3/users/{{ $('Ler o token').first().json.usuario }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Ler o token').first().json.token }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "63079529-79de-5506-8406-e609807d4953",
+      "name": "Devolver a recusa",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3520,
+        680
+      ],
+      "parameters": {
+        "jsCode": "// O banco recusou (o consentimento foi retirado no meio): o token já foi revogado na Polar e não ficou no Toada.\nreturn [{ json: { r: $('Gravar o token cifrado').first().json.r } }];\n"
+      }
+    },
+    {
+      "id": "2a70b9ab-387d-5a64-94d4-e6d351cff68f",
+      "name": "Responder faltam os consentimentos da Polar",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        3080,
+        900
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'polar_consentimentos' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "53c1ced5-86e3-547c-8647-3edae44456c1",
+      "name": "Responder código vencido",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        2420,
+        1000
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'codigo_vencido' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "5d3e1fd3-9eff-5835-8f83-a8612ae159eb",
+      "name": "Responder state inválido",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        1000
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.r) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "e3dfabab-d8f9-52c4-86c9-f38516e8df72",
+      "name": "Responder a Polar fora",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        3300,
+        1100
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'polar_fora' }) }}",
+        "options": {
+          "responseCode": 502
+        }
+      }
+    },
+    {
+      "id": "2b133c76-6ed4-59a6-99c3-41f1c02a831a",
+      "name": "Registrar falha da Polar",
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.6,
       "onError": "continueErrorOutput",
       "position": [
-        2420,
-        1140
+        3080,
+        1100
       ],
       "parameters": {
         "operation": "executeQuery",
-        "query": "-- O banco falhou de verdade (as recusas das funções, como sem_conta, voltam pela saída normal): vai ao administrador\n-- só o workflow, o nó e o tipo (o código do Postgres), nunca a mensagem nem o pedido, que podem ter dado de saúde\n-- (DEC-018). A pessoa vê a mesma resposta de erro, saia ou não o registro.\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "query": "-- A Polar recusou ou não respondeu: vai ao administrador só o nó e o código HTTP (DEC-018), nunca o token nem a resposta.\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
         "options": {
-          "queryReplacement": "={{ [ '43 - Treino - Conectar relógio', $prevNode.name, 'erro_do_banco' + (c => /^[0-9A-Z_]{4,20}$/.test(c) ? ':' + c : '')(String(($json.error && ($json.error.code || ($json.error.cause && $json.error.cause.code) || ($json.error.context && $json.error.context.code))) || '')) ] }}"
+          "queryReplacement": "={{ [ '43 - Treino - Conectar relógio', $prevNode.name, 'polar_http_' + (Number($json.statusCode) || 'sem_resposta') ] }}"
         }
       },
       "credentials": {
@@ -1445,29 +1634,65 @@
         ]
       ]
     },
-    "Receber a volta": {
+    "Receber o concluir": {
       "main": [
         [
           {
-            "node": "Ler a volta",
+            "node": "Ler o concluir",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Ler a volta": {
+    "Ler o concluir": {
       "main": [
         [
           {
-            "node": "Voltou com o código?",
+            "node": "Pedido certo? (concluir)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Voltou com o código?": {
+    "Pedido certo? (concluir)": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é (concluir)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é (concluir)": {
+      "main": [
+        [
+          {
+            "node": "É a própria pessoa? (concluir)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É a própria pessoa? (concluir)": {
       "main": [
         [
           {
@@ -1478,25 +1703,7 @@
         ],
         [
           {
-            "node": "A pessoa recusou na Polar?",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "A pessoa recusou na Polar?": {
-      "main": [
-        [
-          {
-            "node": "Voltar ao app: recusou",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Voltar ao app: erro",
+            "node": "Responder sem sessão",
             "type": "main",
             "index": 0
           }
@@ -1514,7 +1721,7 @@
         ],
         [
           {
-            "node": "Registrar falha do banco (volta)",
+            "node": "Registrar falha do banco",
             "type": "main",
             "index": 0
           }
@@ -1532,7 +1739,7 @@
         ],
         [
           {
-            "node": "Voltar ao app: erro",
+            "node": "Responder state inválido",
             "type": "main",
             "index": 0
           }
@@ -1579,18 +1786,18 @@
         ],
         [
           {
-            "node": "Registrar falha da Polar",
+            "node": "O código venceu?",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Registrar na Polar": {
+    "O código venceu?": {
       "main": [
         [
           {
-            "node": "Registrou?",
+            "node": "Responder código vencido",
             "type": "main",
             "index": 0
           }
@@ -1604,11 +1811,58 @@
         ]
       ]
     },
+    "Registrar na Polar": {
+      "main": [
+        [
+          {
+            "node": "Ler o registro",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha da Polar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o registro": {
+      "main": [
+        [
+          {
+            "node": "Registrou?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
     "Registrou?": {
       "main": [
         [
           {
             "node": "Gravar o token cifrado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Faltam os consentimentos da Polar?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Faltam os consentimentos da Polar?": {
+      "main": [
+        [
+          {
+            "node": "Responder faltam os consentimentos da Polar",
             "type": "main",
             "index": 0
           }
@@ -1633,7 +1887,7 @@
         ],
         [
           {
-            "node": "Registrar falha do banco (volta)",
+            "node": "Registrar falha do banco",
             "type": "main",
             "index": 0
           }
@@ -1644,14 +1898,61 @@
       "main": [
         [
           {
-            "node": "Voltar ao app: conectada",
+            "node": "Mostrar o estado",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Voltar ao app: erro",
+            "node": "Revogar o token recusado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mostrar o estado": {
+      "main": [
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Revogar o token recusado": {
+      "main": [
+        [
+          {
+            "node": "Devolver a recusa",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Devolver a recusa",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Devolver a recusa": {
+      "main": [
+        [
+          {
+            "node": "Responder o resultado",
             "type": "main",
             "index": 0
           }
@@ -1662,32 +1963,14 @@
       "main": [
         [
           {
-            "node": "Voltar ao app: erro",
+            "node": "Responder a Polar fora",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Voltar ao app: erro",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Registrar falha do banco (volta)": {
-      "main": [
-        [
-          {
-            "node": "Voltar ao app: erro",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Voltar ao app: erro",
+            "node": "Responder a Polar fora",
             "type": "main",
             "index": 0
           }

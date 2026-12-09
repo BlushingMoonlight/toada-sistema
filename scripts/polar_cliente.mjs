@@ -25,7 +25,8 @@ if (status === 404) {
 }
 if (!ok) {
   const motivo = j.motivo === 'client_id_invalido' ? 'o segredo POLAR_CLIENT_ID não parece um client id' : (j.erro || j.motivo || `HTTP ${status}`);
-  console.error(`O client id da Polar não foi gravado: ${motivo}.`);
-  process.exit(1);
+  // Um aviso, não um erro: o client id não segura o resto da publicação (o conhecimento e as Amostras vêm depois).
+  console.log(`::warning::O client id da Polar não foi gravado: ${motivo}.`);
+  process.exit(0);
 }
 console.log(j.mudou ? 'Client id da Polar gravado (novo ou trocado).' : 'Client id da Polar já estava gravado; nada mudou.');

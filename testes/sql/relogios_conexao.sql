@@ -50,14 +50,15 @@ BEGIN
   RAISE NOTICE 'ok: o consentimento antes do endereço';
 
   -- O state: falso, usado e vencido são recusados.
-  ASSERT (toada.relogio_polar_volta(repeat('a', 64)) ->> 'motivo') = 'state_invalido', 'state falso';
-  v := toada.relogio_polar_volta(st);
+  ASSERT (toada.relogio_polar_volta(ana, repeat('a', 64)) ->> 'motivo') = 'state_invalido', 'state falso';
+  ASSERT (toada.relogio_polar_volta(lucas, st) ->> 'motivo') = 'state_invalido', 'o state de outra pessoa (a volta trocada) é recusado';
+  v := toada.relogio_polar_volta(ana, st);
   ASSERT (v ->> 'ok')::boolean AND (v ->> 'pessoa_id')::uuid = ana, 'a volta: ' || v;
   ASSERT v ->> 'membro' ~ '^[0-9a-f]{32}$' AND position(ana::text IN v ->> 'membro') = 0, 'o member-id é um resumo';
-  ASSERT (toada.relogio_polar_volta(st) ->> 'motivo') = 'state_invalido', 'o state usado não vale de novo';
+  ASSERT (toada.relogio_polar_volta(ana, st) ->> 'motivo') = 'state_invalido', 'o state usado não vale de novo';
   r := toada.relogio_polar_conectar(lucas, 'relogio-polar-1');
   UPDATE toada.relogio_estados_oauth SET vale_ate = now() - interval '1 second' WHERE pessoa_id = lucas;
-  ASSERT (toada.relogio_polar_volta(substring(r ->> 'url' FROM 'state=([0-9a-f]{64})$')) ->> 'motivo') = 'state_invalido', 'o state vencido';
+  ASSERT (toada.relogio_polar_volta(lucas, substring(r ->> 'url' FROM 'state=([0-9a-f]{64})$')) ->> 'motivo') = 'state_invalido', 'o state vencido';
   RAISE NOTICE 'ok: o state de uso único e de 10 minutos (de 14 a 17, conecta sozinho)';
 
   -- O token: cifrado, separado, nunca na resposta.
@@ -87,7 +88,7 @@ BEGIN
 
   -- Conectar de novo; desconectar com a Polar fora do ar: o token vai à fila do 49.
   r := toada.relogio_polar_conectar(ana, 'relogio-polar-1');
-  PERFORM toada.relogio_polar_volta(substring(r ->> 'url' FROM 'state=([0-9a-f]{64})$'));
+  PERFORM toada.relogio_polar_volta(ana, substring(r ->> 'url' FROM 'state=([0-9a-f]{64})$'));
   PERFORM toada.relogio_polar_gravar(ana, 475, 'token-inventado-de-teste-0123456789', 31535999);
   PERFORM toada.relogio_polar_desconectado(ana, true, false);
   ASSERT (SELECT count(*) FROM toada.relogio_revogar WHERE usuario_fabricante = 475) = 1, 'sem revogar: a fila';
@@ -97,7 +98,7 @@ BEGIN
 
   -- Retirar em Privacidade (o 12) desconecta e manda o token à fila.
   r := toada.relogio_polar_conectar(ana, 'relogio-polar-1');
-  PERFORM toada.relogio_polar_volta(substring(r ->> 'url' FROM 'state=([0-9a-f]{64})$'));
+  PERFORM toada.relogio_polar_volta(ana, substring(r ->> 'url' FROM 'state=([0-9a-f]{64})$'));
   PERFORM toada.relogio_polar_gravar(ana, 475, 'token-inventado-de-teste-0123456789', 31535999);
   PERFORM toada.mudar_consentimento(ana, 'relogio_polar', false, NULL);
   ASSERT toada.relogio_estado(ana) -> 'relogios' -> 0 ->> 'estado' = 'desconectada', 'retirar desconecta';
@@ -105,15 +106,41 @@ BEGIN
   DELETE FROM toada.relogio_revogar;
   RAISE NOTICE 'ok: retirar o consentimento desconecta';
 
+  -- Retirar o de saúde (a pessoa ou o responsável) também desconecta; e o token que chega sem os consentimentos não fica.
+  r := toada.relogio_polar_conectar(ana, 'relogio-polar-1');
+  PERFORM toada.relogio_polar_volta(ana, substring(r ->> 'url' FROM 'state=([0-9a-f]{64})$'));
+  PERFORM toada.relogio_polar_gravar(ana, 475, 'token-inventado-de-teste-0123456789', 31535999);
+  INSERT INTO toada.consentimentos (pessoa_id, tipo, dado, versao_texto, por, registrado_em) VALUES (ana, 'saude', false, 'saude-1', 'responsavel', clock_timestamp());
+  ASSERT toada.relogio_estado(ana) -> 'relogios' -> 0 ->> 'estado' = 'desconectada' AND (SELECT count(*) FROM toada.relogio_revogar) = 1, 'retirar a saúde desconecta';
+  DELETE FROM toada.relogio_revogar;
+  INSERT INTO toada.consentimentos (pessoa_id, tipo, dado, versao_texto, por, registrado_em) VALUES (ana, 'saude', true, 'saude-1', 'pessoa', clock_timestamp());
+  r := toada.relogio_polar_conectar(ana, 'relogio-polar-1');
+  PERFORM toada.relogio_polar_volta(ana, substring(r ->> 'url' FROM 'state=([0-9a-f]{64})$'));
+  INSERT INTO toada.consentimentos (pessoa_id, tipo, dado, versao_texto, por, registrado_em) VALUES (ana, 'relogio_polar', false, 'relogio-polar-1', 'pessoa', clock_timestamp());
+  ASSERT (toada.relogio_polar_gravar(ana, 475, 'token-inventado-de-teste-0123456789', 31535999) ->> 'motivo') = 'sem_consentimento', 'retirou no meio: o token não fica';
+  ASSERT NOT EXISTS (SELECT 1 FROM toada.tokens_relogio WHERE pessoa_id = ana), 'sem token';
+  RAISE NOTICE 'ok: retirar a saúde desconecta, e o token sem consentimento não fica';
+
   -- A mesma conta da Polar em outra pessoa: a primeira fica desconectada.
   r := toada.relogio_polar_conectar(ana, 'relogio-polar-1');
-  PERFORM toada.relogio_polar_volta(substring(r ->> 'url' FROM 'state=([0-9a-f]{64})$'));
+  PERFORM toada.relogio_polar_volta(ana, substring(r ->> 'url' FROM 'state=([0-9a-f]{64})$'));
   PERFORM toada.relogio_polar_gravar(ana, 475, 'token-inventado-de-teste-0123456789', 31535999);
   r := toada.relogio_polar_conectar(lucas, 'relogio-polar-1');
-  PERFORM toada.relogio_polar_volta(substring(r ->> 'url' FROM 'state=([0-9a-f]{64})$'));
+  PERFORM toada.relogio_polar_volta(lucas, substring(r ->> 'url' FROM 'state=([0-9a-f]{64})$'));
   PERFORM toada.relogio_polar_gravar(lucas, 475, 'token-inventado-de-teste-9876543210', 31535999);
   ASSERT toada.relogio_estado(ana) -> 'relogios' -> 0 ->> 'estado' = 'desconectada' AND toada.relogio_estado(lucas) -> 'relogios' -> 0 ->> 'estado' = 'conectada', 'a mesma conta: fica com o último';
+  ASSERT NOT (SELECT c.dado FROM toada.consentimentos_atuais c WHERE c.pessoa_id = ana AND c.tipo = 'relogio_polar'), 'a primeira perde o relogio_polar junto';
   RAISE NOTICE 'ok: a mesma conta da Polar em duas pessoas';
+
+  -- A conta pedida para excluir: desconecta na hora.
+  UPDATE toada.pessoas SET estado = 'excluindo' WHERE id = lucas;
+  ASSERT NOT EXISTS (SELECT 1 FROM toada.tokens_relogio WHERE pessoa_id = lucas) AND (SELECT count(*) FROM toada.relogio_revogar WHERE usuario_fabricante = 475) = 1, 'excluindo: o token à fila';
+  DELETE FROM toada.relogio_revogar;
+  UPDATE toada.pessoas SET estado = 'ativa' WHERE id = lucas;
+  r := toada.relogio_polar_conectar(lucas, 'relogio-polar-1');
+  PERFORM toada.relogio_polar_volta(lucas, substring(r ->> 'url' FROM 'state=([0-9a-f]{64})$'));
+  PERFORM toada.relogio_polar_gravar(lucas, 475, 'token-inventado-de-teste-9876543210', 31535999);
+  RAISE NOTICE 'ok: a conta pedida para excluir desconecta';
 
   -- A conta excluída: o token vai à fila (o 49 revoga).
   DELETE FROM toada.pessoas WHERE id = lucas;

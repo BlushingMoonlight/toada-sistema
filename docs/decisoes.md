@@ -8,30 +8,36 @@ Próximo número livre: **DEC-208**.
 ## DEC-300 — A Polar: conectar e desconectar, com o token cifrado
 
 09/12/2026. Saiu no PR da conexão da Polar (entrega 3, a sessão F, a primeira da pilha), no `toada-sistema`: o
-`sql/069`, o workflow 43 e a Action. Aplica a DEC-086 e o acordo da Polar (3.3); a fila da Polar é só a Polar (DEC-203).
+`sql/069`, o workflow 43 e a Action. O número vem da faixa DEC-300 a DEC-309, que o orquestrador reservou à Polar. Aplica a DEC-086 e o acordo da Polar (3.3); a fila da Polar é só a Polar (DEC-203).
 
 - **As credenciais (o valor nunca entra no repositório):** o client id e o client secret ficam na credencial
   **"Polar AccessLink (Toada)"** do n8n, do tipo Basic Auth, que troca o código pelo token. O client id também fica no
   segredo **`POLAR_CLIENT_ID`** do `toada-sistema`, porque monta o endereço de autorização (ele não é segredo: aparece
   no endereço); a Action o grava no banco pelo 43 a cada Merge (`scripts/polar_cliente.mjs`), junto com o endereço do webhook 45 (o `N8N_URL` seguido de `/webhook/polar`), que o 49 cadastra na Polar. Até a credencial existir,
   ela fica "pendente" (DEC-188): o 43 fica desligado e a Polar aparece indisponível em Apps conectados.
-- **O endereço de retorno:** `<API>/webhook/relogio/polar/volta` (o `N8N_URL`), o padrão cadastrado na Polar. A volta
-  leva a pessoa a Você › Apps conectados com `?polar=conectada`, `recusou` ou `erro`.
+- **O endereço de retorno é a própria tela do app:** `https://blushingmoonlight.github.io/toada/app/voce/apps.html`
+  (Você › Apps conectados), o padrão cadastrado na Polar. A tela tira o código e o state do endereço na hora e os manda
+  ao 43 (`/relogio/polar/concluir`) **com a sessão**: o state só vale para a pessoa que pediu (contra a volta trocada,
+  RFC 6749, 10.12, achado do revisor). Nenhum webhook do n8n recebe a volta sem sessão.
 - **O token cifrado numa tabela separada:** `toada.tokens_relogio`, com `pgp_sym_encrypt` (AES-256, em texto) e uma
   chave que nasce no banco (`toada.relogio_chave`) e nunca sai dele, como a do `sql/015`. Protege do vazamento de uma
-  tabela, de uma consulta ou de um log; a cópia inteira do banco leva a chave junto. Só as funções do 43, do 45 e do 49
-  decifram; o token nunca vai à resposta do app, a log nem à IA, e as execuções não ficam guardadas.
+  tabela, de uma consulta ou de um log; a cópia inteira do banco leva a chave junto. Quem decifra é o usuário do n8n, pelas
+  funções do 43, do 45 e do 49 (o mesmo dono do esquema: a separação é por função, não por papel do banco); o token nunca vai à resposta do app, a log nem à IA, e as execuções não ficam guardadas.
 - **Contra a volta falsificada:** um `state` de 32 bytes, de uso único, que vale 10 minutos (o tempo do código da
-  Polar), guardado só como resumo; a volta confere também que o consentimento `relogio_polar` ainda vale. À Polar vai um
-  `member-id` que é um HMAC da pessoa, nunca o id do Toada.
+  Polar), guardado só como resumo, preso à pessoa da sessão; a volta e a gravação do token conferem de novo os dois
+  consentimentos (o de saúde e o `relogio_polar`), e o token que chega sem eles é revogado na Polar na hora. À Polar vai
+  um `member-id` que é um HMAC da pessoa (com uma chave derivada), nunca o id do Toada. O 403 da Polar (a pessoa ainda
+  não aceitou os consentimentos da Polar) volta como `polar_consentimentos`, sem alarme ao administrador.
 - **O consentimento antes:** "Autorizo e conectar a Polar" grava o `relogio_polar` com a versão do texto lido (V9a) e
   só então devolve o endereço; sem o consentimento dos dados de saúde, não conecta. De 14 a 17, conecta sozinho
   (DEC-083).
 - **Desconectar:** revoga na Polar (`DELETE /v3/users/{id}`), apaga o token na hora, retira o consentimento e mantém ou
   apaga os dados importados, como a pessoa escolheu. Se a Polar não responde, o token sai do Toada igual e vai a uma
-  fila (`toada.relogio_revogar`) que o 49 revoga. A mesma fila recebe o token quando a conta é excluída ou o
-  consentimento é retirado em Privacidade e dados (os dois por gatilho no banco): o 14 não muda.
-- **Uma conta da Polar, uma pessoa:** a mesma conta da Polar conectada a outra pessoa do Toada desconecta a primeira.
+  fila (`toada.relogio_revogar`) que o 49 revoga (o 49 entra no PR seguinte, o do treino importado). A mesma fila
+  recebe o token, por gatilho no banco, quando a conta é pedida para excluir, quando o consentimento `relogio_polar` ou o
+  dos dados de saúde é retirado (pela pessoa ou, de 14 a 17, pelo responsável): o 14 e o 15 não mudam.
+- **Uma conta da Polar, uma pessoa:** a mesma conta da Polar conectada a outra pessoa do Toada desconecta a primeira
+  e retira o `relogio_polar` dela.
 
 Aplicada em `fluxo/arquitetura.md`, `fluxo/funcionalidades.md`, `n8n/LEIA-ME.md`, `fase3/plano.md` e
 `questoes-abertas.md`.
