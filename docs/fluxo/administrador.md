@@ -275,7 +275,7 @@ flowchart TD
 ### Sistema — 1 toque
 
 - **Entrada e aparelhos (2 toques):** os aparelhos lembrados, as sessões, "Sair de todos" e o registro.
-- **Chaves (2 toques):** liga e desliga, com nível 2 e registro. Por exemplo: desligar a foto do prato numa emergência de custo (o app explica que a foto está indisponível e oferece a
+- **Chaves (2 toques):** liga e desliga, com nível 2 e registro. Por exemplo: desligar a foto do prato ou a da bioimpedância (DEC-272) numa emergência de custo (o app explica que a foto está indisponível e oferece a
   busca e o código de barras).
 - **A chave Modo profissional (DEC-052):** começa desligada e só o Jean liga. Ligar e desligar são de **nível 3**
   (digitar "Modo profissional"), com registro (quem e quando, `modo_profissional`).
