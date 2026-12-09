@@ -1,9 +1,11 @@
 # Índice das decisões que valem
 
-Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 174
+Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 176
 decisões valem; 21 substituídas por inteiro ficam de fora. Para ler uma, busque `## DEC-NNN` no decisoes.md e leia só
 o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 
+- **DEC-197** As instruções da Dani sem nenhuma caloria para quem não vê calorias
+- **DEC-196** O modelo da conversa da Dani é o Sonnet 5.5
 - **DEC-195** A resposta da API do Claude lida de verdade, e o ensaio que mostra o status e fica vermelho
 - **DEC-194** O Jean aprova os textos da Dani: os 4 textos fixos publicados, as instruções em rascunho até o ensaio
 - **DEC-193** A credencial da Anthropic ligada, as fotos do ensaio no repositório público e o reenvio sem dobro
