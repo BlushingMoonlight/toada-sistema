@@ -160,6 +160,10 @@ BEGIN
   n := n + 1; ASSERT x ->> 'porque' = 'serie_a_mais' AND (x ->> 'series')::int = 3 AND (x ->> 'carga_kg')::numeric = 62.5, 'de 14 a 17, a série a mais antes da carga';
   UPDATE toada.series_treino SET exercicio_id = ex1 WHERE pessoa_id = ana AND exercicio_id = 'prancha' AND numero = 3;
   n := n + 1; ASSERT toada.series_adolescente(ana, ex1) = 3, 'a terceira série, conquistada, fica';
+  -- A terceira série pulada não conta como feita: a carga não sobe (o bloqueio da revisão).
+  UPDATE toada.series_treino SET pulada = true WHERE pessoa_id = ana AND exercicio_id = ex1 AND numero = 3;
+  n := n + 1; ASSERT toada.series_adolescente(ana, ex1) = 2 AND toada.carga_sugerida(ana, ex1, 8, 12, true) ->> 'porque' = 'serie_a_mais', 'a terceira série pulada não libera a carga';
+  UPDATE toada.series_treino SET pulada = false WHERE pessoa_id = ana AND exercicio_id = ex1 AND numero = 3;
   n := n + 1; ASSERT toada.carga_sugerida(ana, ex1, 8, 12, true) ->> 'porque' = 'subiu', 'de 14 a 17, depois das 2 semanas, sobe';
   UPDATE toada.series_treino SET rir = 2, feita_em = feita_em + interval '20 days' WHERE pessoa_id = ana AND exercicio_id = ex1;
   UPDATE toada.series_treino SET feita_em = feita_em + interval '30 days' WHERE pessoa_id = ana AND exercicio_id = ex1 AND carga_kg = 60;

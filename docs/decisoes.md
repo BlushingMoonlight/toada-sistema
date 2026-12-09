@@ -160,7 +160,7 @@ Substitui o visual da página inicial da DEC-151 (o conteúdo, a ordem e a açã
 no ar e testada até 10/12, para os amigos começarem em 11/12.
 
 - **Os pares, na ordem do Merge:** (1) o sql/037 com os workflows 40 e 41 (`toada-sistema`) e (2) as telas T, T2, T3,
-  T4, T7, T8 e T9 (`toada`); depois, (3) o ciclo, o deload e o teste de campo (o sql/046, o workflow 44, `toada-sistema`)
+  T4, T7, T8 e T9 (`toada`); depois, (3) o ciclo, o deload e o teste de campo (o sql/038, o workflow 44, `toada-sistema`)
   e (4) as telas T10 e do teste de campo (`toada`).
 - **O que a base faz:** o workflow 23 chama a `toada.treino_do_hoje` no lugar do treino vazio, o Treino entra na
   navegação das telas reais e a ação principal do Hoje passa a "Começar o treino de hoje". Combinado pelo orquestrador
