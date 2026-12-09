@@ -1,9 +1,9 @@
--- 054_clima.sql — O clima do dia pela cidade da pessoa (entrega 3, PR E3-3; DEC-252).
+-- 040_clima.sql — O clima do dia pela cidade da pessoa (entrega 3, PR E3-3; DEC-252).
 --
 -- O que é: a cidade da pessoa (cidade de dados.md: o nome, o estado e as coordenadas do Open-Meteo, com duas casas,
 --   que é o centro da cidade), o clima do dia por cidade (clima_dia de dados.md: a máxima, a mínima, a umidade e a
 --   chance de chuva, sem pessoa_id) e as funções do workflow 63: ver, salvar e apagar a cidade; as cidades para buscar
---   às 5h; gravar o que o Open-Meteo devolveu; e o clima de hoje de uma pessoa. A toada.cardio_de_hoje (sql/053) passa
+--   às 5h; gravar o que o Open-Meteo devolveu; e o clima de hoje de uma pessoa. A toada.cardio_de_hoje (sql/039) passa
 --   a levar o clima no "Antes de sair" de T5: a máxima muda a água e o sal (a regra do limite 8 já está na
 --   toada.preparo_do_dia); sem cidade, uma linha que convida a dizer.
 -- Quem usa: o workflow 63 (POST /cidade e /cidade/salvar; todo dia às 5h, o clima); o 42 (POST /cardio/hoje, pela
@@ -212,7 +212,7 @@ $fn$;
 COMMENT ON FUNCTION toada.clima_texto(jsonb) IS 'A linha do clima no "Antes de sair" de T5 (DEC-252): a máxima, o calor (30 °C ou mais) ou o frio e a chuva provável.';
 
 -- ---------------------------------------------------------------------------------------------------------------
--- 4. T5 com o clima (troca a toada.cardio_de_hoje do sql/053)
+-- 4. T5 com o clima (troca a toada.cardio_de_hoje do sql/039)
 -- ---------------------------------------------------------------------------------------------------------------
 -- { modalidade (opcional: corrida, caminhada ou bike; sem ela, a primeira que ainda tem sessão na semana) }
 CREATE OR REPLACE FUNCTION toada.cardio_de_hoje(p_pessoa uuid, p_dados jsonb)
@@ -279,6 +279,6 @@ BEGIN
     'modo_cuidado', (v_r ->> 'modo_cuidado')::boolean);
 END
 $fn$;
-COMMENT ON FUNCTION toada.cardio_de_hoje(uuid, jsonb) IS 'Workflow 42 (POST /cardio/hoje, T5): a próxima sessão da semana que ainda não foi feita, na modalidade pedida (ou na primeira que ainda tem sessão), com o que fazer, a zona pela fala, a semana e o preparo do dia, com o clima da cidade (DEC-252; sql/054). Com o treino parado por um alerta, só { bloqueado }.';
+COMMENT ON FUNCTION toada.cardio_de_hoje(uuid, jsonb) IS 'Workflow 42 (POST /cardio/hoje, T5): a próxima sessão da semana que ainda não foi feita, na modalidade pedida (ou na primeira que ainda tem sessão), com o que fazer, a zona pela fala, a semana e o preparo do dia, com o clima da cidade (DEC-252; sql/040). Com o treino parado por um alerta, só { bloqueado }.';
 
 REVOKE ALL ON TABLE toada.cidades_pessoa, toada.clima_dia FROM PUBLIC;

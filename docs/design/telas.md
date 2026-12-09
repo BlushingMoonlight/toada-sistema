@@ -1105,6 +1105,23 @@ Escrito em 06/12/2026. O fluxo está em [site.md](../fluxo/site.md). No `toada`,
 - **SI7 Um guia (o molde)** (`prototipo/site/guia.html`): [390 claro](capturas/site/guia-390-claro.png) · [escuro](capturas/site/guia-390-escuro.png) · [820 claro](capturas/site/guia-820-claro.png) · [escuro](capturas/site/guia-820-escuro.png)
 - **SI8 Política de Privacidade** (`prototipo/site/privacidade.html`): [390 claro](capturas/site/privacidade-390-claro.png) · [escuro](capturas/site/privacidade-390-escuro.png) · [820 claro](capturas/site/privacidade-820-claro.png) · [escuro](capturas/site/privacidade-820-escuro.png)
 
+**O Pulso: a página inicial em 3D (DEC-290 a DEC-293; capturas de 09/12/2026, no escuro, DEC-292):** cada parte é
+uma cena, no 3D (as partículas) e na versão leve (o anel desenhado; "Reduzir movimento", aparelho fraco ou sem WebGL).
+As capturas do 3D saíram do Chromium sem placa de vídeo (desenho por software): no iPhone, as partículas aparecem
+mais lisas. O vídeo curto (31 s, 390 px) mostra os toques que marcam o ritmo e a rolagem do repouso ao esforço e de
+volta: [pulso-390.mp4](capturas/site/pulso/pulso-390.mp4).
+
+- **01 O que é (Repouso, o anel)**: [3D 390](capturas/site/pulso/3d-390-01.png) · [3D 820](capturas/site/pulso/3d-820-01.png) · [leve 390](capturas/site/pulso/leve-390-01.png) · [leve 820](capturas/site/pulso/leve-820-01.png)
+- **02 Para quem é (Aquecimento, a onda)**: [3D 390](capturas/site/pulso/3d-390-02.png) · [3D 820](capturas/site/pulso/3d-820-02.png) · [leve 390](capturas/site/pulso/leve-390-02.png) · [leve 820](capturas/site/pulso/leve-820-02.png)
+- **03 Como funciona (Ritmo, a onda)**: [3D 390](capturas/site/pulso/3d-390-03.png) · [3D 820](capturas/site/pulso/3d-820-03.png) · [leve 390](capturas/site/pulso/leve-390-03.png) · [leve 820](capturas/site/pulso/leve-820-03.png)
+- **04 A Dani (Esforço, o túnel)**: [3D 390](capturas/site/pulso/3d-390-04.png) · [3D 820](capturas/site/pulso/3d-820-04.png) · [leve 390](capturas/site/pulso/leve-390-04.png) · [leve 820](capturas/site/pulso/leve-820-04.png)
+- **05 O que o Toada não é (Pausa, o anel)**: [3D 390](capturas/site/pulso/3d-390-05.png) · [3D 820](capturas/site/pulso/3d-820-05.png) · [leve 390](capturas/site/pulso/leve-390-05.png) · [leve 820](capturas/site/pulso/leve-820-05.png)
+- **06 De 14 a 17 anos (Recuperação, a esfera)**: [3D 390](capturas/site/pulso/3d-390-06.png) · [3D 820](capturas/site/pulso/3d-820-06.png) · [leve 390](capturas/site/pulso/leve-390-06.png) · [leve 820](capturas/site/pulso/leve-820-06.png)
+- **07 Seus dados (Recuperação, a esfera)**: [3D 390](capturas/site/pulso/3d-390-07.png) · [3D 820](capturas/site/pulso/3d-820-07.png) · [leve 390](capturas/site/pulso/leve-390-07.png) · [leve 820](capturas/site/pulso/leve-820-07.png)
+- **08 Por que só por convite (o grupo pequeno)**: [3D 390](capturas/site/pulso/3d-390-08.png) · [3D 820](capturas/site/pulso/3d-820-08.png) · [leve 390](capturas/site/pulso/leve-390-08.png) · [leve 820](capturas/site/pulso/leve-820-08.png)
+- **09 Perguntas frequentes (Repouso)**: [3D 390](capturas/site/pulso/3d-390-09.png) · [3D 820](capturas/site/pulso/3d-820-09.png) · [leve 390](capturas/site/pulso/leve-390-09.png) · [leve 820](capturas/site/pulso/leve-820-09.png)
+- **10 Chamada final (Repouso, o anel)**: [3D 390](capturas/site/pulso/3d-390-10.png) · [3D 820](capturas/site/pulso/3d-820-10.png) · [leve 390](capturas/site/pulso/leve-390-10.png) · [leve 820](capturas/site/pulso/leve-820-10.png)
+
 **As páginas reais (na raiz do `toada`, sobre o workflow 16, com o servidor simulado; capturas de 06/12/2026):**
 
 - **SI1 Início** (`index.html`; ação principal "Pedir para entrar"; capturas de 09/12/2026, com o "grupo pequeno, por convite", DEC-205): [390 claro](capturas/site/real/inicio-390-claro.png) · [escuro](capturas/site/real/inicio-390-escuro.png) · [820 claro](capturas/site/real/inicio-820-claro.png) · [escuro](capturas/site/real/inicio-820-escuro.png)
@@ -1121,4 +1138,4 @@ Escrito em 06/12/2026. O fluxo está em [site.md](../fluxo/site.md). No `toada`,
 - **SI4 Servidor fora do ar** (`pedir/confirmar/#código`; ação principal "Confirmar o pedido"): [390 claro](capturas/site/real/confirmar-fora-390-claro.png) · [escuro](capturas/site/real/confirmar-fora-390-escuro.png) · [820 claro](capturas/site/real/confirmar-fora-820-claro.png) · [escuro](capturas/site/real/confirmar-fora-820-escuro.png)
 - **SI5 Pedido confirmado** (`pedir/confirmar/`; sem ação principal): [390 claro](capturas/site/real/confirmado-390-claro.png) · [escuro](capturas/site/real/confirmado-390-escuro.png) · [820 claro](capturas/site/real/confirmado-820-claro.png) · [escuro](capturas/site/real/confirmado-820-escuro.png)
 - **SI6 Guias, sem guia publicado** (`guias/`; sem ação principal): [390 claro](capturas/site/real/guias-390-claro.png) · [escuro](capturas/site/real/guias-390-escuro.png) · [820 claro](capturas/site/real/guias-820-claro.png) · [escuro](capturas/site/real/guias-820-escuro.png)
-- **SI8 Política de Privacidade (2026-12-v5, capturas de 09/12/2026)** (`privacidade/`; sem ação principal): [390 claro](capturas/site/real/privacidade-390-claro.png) · [escuro](capturas/site/real/privacidade-390-escuro.png) · [820 claro](capturas/site/real/privacidade-820-claro.png) · [escuro](capturas/site/real/privacidade-820-escuro.png)
+- **SI8 Política de Privacidade (2026-12-v6, capturas de 09/12/2026)** (`privacidade/`; sem ação principal): [390 claro](capturas/site/real/privacidade-390-claro.png) · [escuro](capturas/site/real/privacidade-390-escuro.png) · [820 claro](capturas/site/real/privacidade-820-claro.png) · [escuro](capturas/site/real/privacidade-820-escuro.png)

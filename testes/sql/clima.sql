@@ -1,4 +1,4 @@
--- testes/sql/clima.sql — O teste do clima do dia (sql/054, DEC-252): a cidade (salvar, mudar, apagar, fora do Brasil),
+-- testes/sql/clima.sql — O teste do clima do dia (sql/040, DEC-252): a cidade (salvar, mudar, apagar, fora do Brasil),
 -- as cidades para o 63, gravar o clima, o clima de hoje e o "Antes de sair" de T5 com o calor (a água, o sal do limite 8,
 -- nunca de 14 a 17) e sem a cidade (o convite).
 --

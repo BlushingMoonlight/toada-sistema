@@ -1,4 +1,4 @@
--- 053_atividades.sql — Corrida, caminhada e bike: registrar à mão, os planos até 21 km e o preparo do dia (entrega 3,
+-- 039_atividades.sql — Corrida, caminhada e bike: registrar à mão, os planos até 21 km e o preparo do dia (entrega 3,
 --   PR E3-2; DEC-250 e DEC-251).
 --
 -- O que é: a tabela das atividades (atividade_corrida e atividade_bike de dados.md, numa tabela só, com a modalidade),
