@@ -143,6 +143,34 @@ Substitui o visual da página inicial da DEC-151 (o conteúdo, a ordem e a açã
 - **No `toada`:** `index.html`, `assets/design/pulso.css`, `assets/site/pulso.js`, `assets/vendor/three/` e os tokens
   (DEC-292), com o `verificar_design.mjs` (DEC-291). As capturas e o vídeo estão em [telas.md](design/telas.md).
 
+## DEC-303 — A Polar: o padrão de risco da FC de repouso e a pergunta da Dani na dúvida
+
+09/12/2026. Saiu no PR dos avisos do relógio (a sessão F, o quarto da pilha da Polar, depois da DEC-302), no
+`toada-sistema`: o `sql/048` e o workflow 47. Aplica a peça 17 de `motor.md` (DEC-082) e o item 2 da peça 15 (DEC-087),
+com os textos fixos 9.9 a 9.11 de `ia.md`.
+
+- **O padrão de risco, só a FC de repouso por enquanto:** a FC de repouso da noite é a FC média da Nightly Recharge da
+  Polar. Dispara quando as 3 últimas noites, seguidas, ficam 10 bpm ou mais acima da linha de base (a mediana das 4
+  semanas anteriores, com pelo menos 14 noites), e a última noite é de até 2 dias atrás (uma noite antiga que a
+  conferência buscou não vira aviso de hoje). No máximo uma vez a cada 14 dias, salvo se piorar 5 bpm. Roda sozinho, num
+  gatilho, quando o 45 grava a recuperação da noite; uma falha vai ao administrador e não perde o dado. Os números são
+  do rascunho do protocolo, para a revisão médica.
+- **A SpO2 e o ritmo irregular esperam:** a tabela já aceita os dois, mas a SpO2 chega pelos dados sem webhook (o PR
+  seguinte do 49), e a Polar não classifica o ritmo do ECG. A regra deles entra quando o dado existir.
+- **No Hoje:** `toada.relogio_hoje` devolve o padrão sem resposta (até 14 dias), com o texto fixo da faixa (de 14 a 17,
+  o pediatra ou o hebiatra e o responsável) e as ações, e as dúvidas da regra que junta (até 7 dias). O padrão vem
+  primeiro, logo depois do alerta de segurança, como o `sql/025` reserva; o `toada.hoje` é da sessão A, que junta a
+  lista no PR dela. Sem o consentimento da Polar, a lista é vazia. O app também lê pelo workflow 47
+  (`/relogio/avisos`), com a faixa tirada da data de nascimento, nunca do pedido.
+- **A pergunta da Dani na dúvida** (os horários se cruzam de 20% até a metade): "A pedalada das 7h10 que chegou da
+  Polar é a mesma que você registrou às 7h30?", com "É a mesma" (junta, como na regra) e "São duas" (o treino da Polar
+  vira uma atividade dela). A pergunta é um texto fixo, sem IA; só vale para o treino e a atividade da própria pessoa,
+  com o consentimento ainda dado.
+- **"Deixar o treino de hoje mais leve"** fica gravado como resposta; a proposta do treino mais leve é da entrega do
+  treino (a musculação e a corrida), que lê a resposta do dia. Nada muda sozinho no treino.
+
+Aplicada em `fluxo/arquitetura.md`, `fluxo/funcionalidades.md` e `n8n/LEIA-ME.md`.
+
 ## DEC-302 — A Polar: a regra que junta e os dois números das calorias, no banco
 
 09/12/2026. Saiu no PR da regra que junta (a sessão F, o terceiro da pilha da Polar, depois da DEC-301), no
@@ -172,8 +200,8 @@ atividades da corrida, da caminhada e da bike (o SQL das atividades da sessão C
 - **O "apagar" do Desconectar** devolve à atividade que a pessoa registrou os números dela (guardados em `antes`), campo a
   campo e só onde ainda está o do relógio (o que ela corrigiu depois fica), com o MET e o gasto de novo, e apaga as
   atividades que a Polar criou.
-- **O que ficou para depois:** a pergunta da Dani na dúvida; os padrões de risco (peça 17), com os dados do dia;
-  o gasto do Toada pela FC e pela potência (fica o MET pelo ritmo medido).
+- **O que ficou para depois:** a pergunta da Dani na dúvida e os padrões de risco (peça 17) saíram na DEC-303; fica o
+  gasto do Toada pela FC e pela potência (fica o MET pelo ritmo medido).
 
 Aplicada em `fluxo/arquitetura.md` e `fluxo/funcionalidades.md`.
 
