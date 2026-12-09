@@ -16,8 +16,9 @@ pelas sessões A a F; a sessão G confere o todo.
 - **As jornadas automáticas:** `testes/jornadas/jornadas.mjs` abre a página publicada em 390 px e 820 px, clica o
   Começo da Ana (32 anos) e do Lucas (15 anos) e passa por cada seção, e acusa erro de JavaScript, arquivo que não
   carrega, página que rola para o lado, tela sem título e mais de uma ação principal. **O servidor é simulado:** toda
-  chamada a `/webhook/` é respondida pelo próprio teste, com dados inventados; nada chega ao n8n nem ao banco, e nenhum
-  e-mail sai. O que depende do servidor de verdade (o código no e-mail, a Dani, a foto) fica para o teste do Jean.
+  chamada a `/webhook/` é respondida pelo próprio teste, com dados inventados; o endereço da API vira um que não existe
+  (`api.exemplo.test`), o service worker fica bloqueado e nenhuma outra chamada sai do site, então nada chega ao n8n
+  nem ao banco, e nenhum e-mail sai. O que depende do servidor de verdade (o código no e-mail, a Dani, a foto) fica para o teste do Jean.
 - **O WebKit (o motor do Safari)** roda na Action "Jornadas do app", com o Chromium ao lado: no PR que mexe nas
   jornadas e pelo "Run workflow", que o orquestrador dispara depois de cada Merge no `toada` até sexta. Sem rotina
   agendada (ADR 0016). Na quinta e na sexta, com "estrito": seção que falta na barra (Hoje, Treino, Evolução) é

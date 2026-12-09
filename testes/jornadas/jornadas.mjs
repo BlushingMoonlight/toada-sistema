@@ -7,7 +7,7 @@
   não carrega (404), página que rola para o lado, tela sem título, tela com mais de uma ação principal e seção que não
   abre.
 
-  O servidor é simulado: toda chamada a /webhook/ é respondida aqui, com dados inventados (a Ana de jornadas.md).
+  O servidor é simulado: o endereço da API vira https://api.exemplo.test, e toda chamada a /webhook/ é respondida aqui, com dados inventados (a Ana de jornadas.md).
   Nada chega ao n8n nem ao banco de verdade, e nenhum e-mail sai. O que depende do servidor de verdade (o código no
   e-mail, a Dani, a foto) fica para o teste do Jean no iPhone e no iPad.
 
@@ -239,6 +239,8 @@ for (const ap of APARELHOS) {
   for (const j of JORNADAS) {
     const opc = { viewport: ap.viewport, hasTouch: ap.hasTouch, deviceScaleFactor: ap.deviceScaleFactor, userAgent: ap.userAgent, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo' };
     if (tipo !== 'firefox') opc.isMobile = ap.isMobile;
+    // Sem o service worker: no WebKit, a chamada que passa por ele escapa do route e iria ao servidor de verdade.
+    opc.serviceWorkers = 'block';
     const context = await browser.newContext(opc);
     let page = await context.newPage();
     const erros = [], chamadas = [];
@@ -249,6 +251,12 @@ for (const ap of APARELHOS) {
     page.on('response', (r) => { if (r.url().startsWith(BASE) && r.status() === 404 && r.request().resourceType() !== 'document') erros.push({ caminho: page.url().replace(BASE, ''), o: `não carrega: ${r.url().replace(BASE, '')} (404)` }); });
     };
     ouvir(page);
+    // Primeira trava: o endereço da API vira um que não existe (api.exemplo.test), antes de qualquer script da página.
+    // O config.js publicado tenta gravar o endereço de verdade e não consegue (a propriedade não aceita escrita). Se o
+    // route falhar, a chamada não acha o servidor: nunca chega ao n8n.
+    await context.addInitScript(() => {
+      Object.defineProperty(window, 'TOADA_CONFIG', { value: Object.freeze({ api: 'https://api.exemplo.test' }), writable: false, configurable: false });
+    });
     // Segunda trava: fora o próprio site e o /webhook/ simulado, nenhuma chamada sai (o Google Analytics, uma fonte).
     await context.route((u) => !u.href.startsWith(BASE) && !u.pathname.includes('/webhook/'), (route) => route.abort());
     await context.route('**/webhook/**', async (route) => {
