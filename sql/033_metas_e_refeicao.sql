@@ -5,7 +5,8 @@
 --   a toada.limites_metas de novo (a do sql/021), sem os limites das calorias nesse caso; (2) a toada.mudar_refeicao de
 --   novo (a do sql/026), que trava a pessoa antes da refeição, como a toada.registrar_refeicao: mudar uma refeição para
 --   outro dia ao mesmo tempo que outra entra nele não passa do teto de 50.
--- Quem usa: o workflow 34 (POST /metas), o 30 e o 33 (metas_do_dia) e o 30 (POST /refeicao/mudar). O teste é o
+-- Quem usa: o workflow 34 (POST /metas), o 23 (o Hoje), o 30 e o 33 e as propostas da Dani (metas_do_dia) e o 30
+--   (POST /refeicao/mudar). O teste é o
 --   testes/sql/metas_e_refeicao.sql.
 -- Pode rodar de novo: sim (só CREATE OR REPLACE).
 -- Esquema: toada. Dono: toada_n8n. Sem BEGIN/COMMIT: o arquivo inteiro já roda numa transação.
@@ -115,14 +116,14 @@ BEGIN
                        ELSE jsonb_build_object('gasto', v_calc -> 'gasto', 'calorias', v_calc -> 'calorias',
                                                'carboidrato', v_calc -> 'carboidrato', 'gordura', v_calc -> 'gordura') END,
     'escolhidas', v_esc, 'limitadas', v_cort,
-    'sem_meta', jsonb_build_object('calorias_a_vista', (v_calc -> 'restricoes' ->> 'sem_calorias_a_vista')::boolean,
+    'sem_meta', jsonb_build_object('calorias_a_vista', v_sem,
                                    'proteina_agua', (v_calc -> 'restricoes' ->> 'sem_meta_proteina_agua')::boolean,
                                    'gestacao', (v_calc -> 'restricoes' ->> 'gestacao')::boolean),
     'faixa_etaria', v_calc -> 'restricoes' -> 'faixa_etaria',
     'ultimas', (SELECT coalesce(jsonb_object_agg(h.meta, jsonb_build_object('em', h.em, 'antes', h.antes, 'depois', h.depois, 'quem', h.quem, 'motivo', h.motivo)), '{}'::jsonb)
                   FROM (SELECT DISTINCT ON (meta) * FROM toada.historico_metas WHERE pessoa_id = p_pessoa ORDER BY meta, em DESC, id DESC) h
                  -- De 14 a 17, na gestação e com transtorno alimentar, nem a mudança do gasto e das calorias aparece.
-                 WHERE NOT ((v_calc -> 'restricoes' ->> 'sem_calorias_a_vista')::boolean AND h.meta IN ('gasto', 'calorias'))));
+                 WHERE NOT (v_sem AND h.meta IN ('gasto', 'calorias'))));
 END
 $fn$;
 COMMENT ON FUNCTION toada.metas_do_dia(uuid) IS 'Workflow 34 (POST /metas, C8 e o Hoje) e workflows 30 e 33: as metas de hoje, com a escolhida pela pessoa no lugar da calculada (dentro dos limites de hoje), o carboidrato e a gordura que saem delas (sql/026) e a última mudança de cada uma. Grava o dia e, quando um número muda, o historico_metas. Sem o consentimento de saúde, não calcula (DEC-135). Sem calorias à vista, o gasto, as calorias, o carboidrato e a gordura nem saem como chave (sql/033).';
