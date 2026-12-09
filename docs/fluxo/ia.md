@@ -35,7 +35,7 @@ segue sem a IA (como o Hoje sem IA, DEC-181: metas, registros e treino funcionam
 
 **A recusa do modelo não é falha da IA (DEC-186).** Se o modelo recusa (`stop_reason` "refusal") e a mensagem da
 pessoa tem sinal de risco (a `toada.conferir_seguranca`), vai o texto fixo de segurança da faixa; senão, um texto fixo
-curto de que a Dani não pode ajudar com isso ali (rascunho, DEC-187, J8, em [voz.md](../design/voz.md)). A recusa é
+curto de que a Dani não pode ajudar com isso ali (DEC-187, publicado com a aprovação do Jean, DEC-194, em [voz.md](../design/voz.md)). A recusa é
 contada como evento, sem o texto; não vai ao 01 como falha e não mostra "a Dani volta logo".
 
 **De 14 a 17, a Dani espera a segurança infantil da Anthropic (DEC-186, Q-250).** A regra de menores da Anthropic pede

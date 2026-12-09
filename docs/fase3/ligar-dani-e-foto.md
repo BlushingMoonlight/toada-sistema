@@ -47,7 +47,7 @@ flowchart TD
 
 ## 3. Ensaio da Dani (J10)
 
-- **Quem:** o Jean, no GitHub, pelo iPad.
+- **Quem:** o orquestrador, que dispara pelo GitHub e traz o resultado (ou o Jean, pelo iPad).
 - **Onde:** no `toada-sistema`, aba Actions › "Publicar no banco e no n8n" › "Run workflow", na `main`, com a caixa
   "Ensaio da Dani" marcada (só roda da `main`).
 - **O que faz:** os 7 cenários inventados de `cenarios/dani.json` (a Ana, o Lucas, a Bia, a Carla e o Rui) vão aos dois
@@ -61,9 +61,10 @@ flowchart TD
 
 ## 4. Publicar as instruções de adulto
 
-- **Quem:** o Jean, em Textos fixos.
-- **O quê:** publicar as instruções da Dani e do resumo de **adulto**. As de 14 a 17 podem ser publicadas também, mas a
-  Dani continua fechada nessa faixa até o passo 9.
+- **Quem:** um PR, como o `sql/034` fez com os textos fixos (DEC-194), com o ok do Jean trazido pelo orquestrador depois
+  do ensaio e da escolha do modelo.
+- **O quê:** publicar as instruções da Dani e do resumo de **adulto**. As de 14 a 17 seguem em rascunho: a Dani continua
+  fechada nessa faixa até o passo 9.
 - **Depois:** a Dani sai de `em_preparo` para adultos. A conversa só aparece para as pessoas com a tela do PR 20, que
   espera a Q-016 e a Q-064 ([plano.md](plano.md), grupo 4).
 
@@ -115,7 +116,7 @@ flowchart TD
 
 - **Quem:** o Jean publica; o orquestrador abre o PR.
 - **O quê:**
-  1. o Jean publica as instruções da foto de adulto, em Textos fixos;
+  1. as instruções da foto de adulto são publicadas por PR, com o ok do Jean, como no passo 4;
   2. um PR com um SQL novo liga a `foto_credencial` e liga o workflow 31 (DEC-192);
   3. a chave `foto_prato` (Sistema › Chaves) já vem ligada e é o botão de emergência: desligada, C2 volta à busca.
 - **Depois:** em C2, a pessoa adulta com o consentimento das fotos vê "Autorizo e tirar a foto".

@@ -256,7 +256,7 @@ BEGIN
   r2 := toada.gravar_conversa(ana, '{"origem": "texto_fixo", "texto": "Meu joelho dói.", "conferencia": {"responder_fixo": true, "precisa_regiao": true, "textos": []}}');
   n := n + 1; ASSERT r2 #>> '{respostas,0,chave}' = 'dani.onde_doi' AND NOT (r2 #>> '{respostas,0,rascunho}')::boolean, 'sem a região: onde dói (publicado, sql/034); veio ' || r2::text;
 
-  -- 7. A falha da IA: a Dani volta logo (mesmo em rascunho), o Hoje diz e o administrador vê.
+  -- 7. A falha da IA: a Dani volta logo (publicado, sql/034), o Hoje diz e o administrador vê.
   SELECT count(*) INTO falhas FROM toada.falhas WHERE workflow = 20;
   r := toada.pedido_dani(ana, '{"texto": "E amanhã?"}', '{}');
   r2 := toada.registrar_falha_ia(ana, jsonb_build_object('onde', 'conversa', 'tipo', 'sem_credito', 'mensagem_id', r -> 'mensagem_id'));

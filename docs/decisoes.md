@@ -18,7 +18,7 @@ Próximo número livre: **DEC-195**.
   chave, a versão, quem aprovou (o Jean) e a data. O SQL só publica o texto exato que o Jean aprovou: se o rascunho
   tiver mudado, ele para e não publica nenhum.
 - **As instruções seguem em rascunho:** o ensaio (passo 3) roda sobre o rascunho, e as de adulto são publicadas no
-  passo 4, por PR, depois do ensaio e da escolha do modelo. As de 14 a 17 seguem fechadas até a segurança infantil da
+  passo 4, também por PR, com o ok do Jean depois do ensaio e da escolha do modelo (o roteiro passa a dizer isso). As de 14 a 17 seguem fechadas até a segurança infantil da
   Anthropic (`ia_14_a_17`).
 
 ## DEC-193 — A credencial da Anthropic ligada, as fotos do ensaio no repositório público e o reenvio sem dobro
