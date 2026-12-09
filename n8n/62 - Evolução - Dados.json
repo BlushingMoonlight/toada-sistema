@@ -9,12 +9,12 @@
       "typeVersion": 1,
       "position": [
         -40,
-        -600
+        -800
       ],
       "parameters": {
-        "height": 520,
+        "height": 720,
         "width": 680,
-        "content": "## Evolução - Dados (o app: E e E2)\n\nDois webhooks do app (arvore.md, E e E2). Os dois leem o token do cabeçalho Authorization e chamam o **porteiro (workflow 03)**: só a própria pessoa (`quem` = pessoa) segue. POST (DEC-174).\n\n1. **/evolucao** {}: a **toada.evolucao** (sql/048, DEC-270): o que a seção Evolução mostra. Nesta parte, o peso pela tendência e o resumo das medidas, de 18 anos em diante; de 14 a 17, só a faixa (sem peso nem corpo, DEC-066). As partes seguintes da entrega 4 acrescentam o resumo da semana, a constância, a força, a corrida, os marcos, os exames e os testes.\n2. **/evolucao/peso** {}: a **toada.evolucao_peso** (E2): a tendência e o gráfico das 8 semanas, as pesagens, a cintura, a cintura pela altura e a gordura estimada (as duas fechadas com o alerta de transtorno alimentar), com os dados do \"Por que este número\". Só 18 ou mais.\n\nSem o consentimento de saúde, ou com a conta à espera do responsável, nada. Sem IA. Nenhuma execução fica guardada."
+        "content": "## Evolução - Dados (o app: E, E2, E3 e E4)\n\nQuatro webhooks do app (arvore.md, E, E2, E3 e E4). Todos leem o token do cabeçalho Authorization e chamam o **porteiro (workflow 03)**: só a própria pessoa (`quem` = pessoa) segue. POST (DEC-174).\n\n1. **/evolucao** {}: a **toada.evolucao** (sql/048, sql/049 e sql/051; DEC-270, DEC-271 e DEC-273): o que a seção Evolução mostra. O peso pela tendência e o resumo das medidas, de 18 anos em diante; de 14 a 17, o peso e a altura. Para todos, a constância (dias com treino na semana e no mês, contra o plano), a força (o recorde dos 30 dias, só 18+, e o exercício que subiu) e a corrida (os km da semana, o longão e a carga com a comparação, só 18+). As partes seguintes da entrega 4 acrescentam o resumo da semana, os marcos, os exames e os testes.\n2. **/evolucao/peso** {}: a **toada.evolucao_peso** (E2): a tendência e o gráfico das 8 semanas, as pesagens, a cintura, a cintura pela altura e a gordura estimada (as duas fechadas com o alerta de transtorno alimentar), com os dados do \"Por que este número\".\n3. **/evolucao/forca** {}: a **toada.evolucao_forca** (E3, sql/051, DEC-273): por exercício, nos últimos 28 dias, a carga do começo e do fim, as semanas e a máxima estimada pelo Epley (só 18+).\n4. **/evolucao/corrida** {}: a **toada.evolucao_corrida** (E4, sql/051, DEC-273): esta semana e as 3 anteriores (km, ritmo, longão), a carga da semana com a média das 4 anteriores e as sessões (só 18+; nunca \"risco\", DEC-063), o maior treino dos 30 dias e a Polar.\n\nSó lê as tabelas da musculação e da corrida (entregas 2 e 3). Sem o consentimento de saúde, ou com a conta à espera do responsável, nada. Sem IA. Nenhuma execução fica guardada."
       }
     },
     {
@@ -358,7 +358,7 @@
       "typeVersion": 1.1,
       "position": [
         1320,
-        0
+        440
       ],
       "parameters": {
         "respondWith": "json",
@@ -373,7 +373,7 @@
       "typeVersion": 1.1,
       "position": [
         660,
-        880
+        1760
       ],
       "parameters": {
         "respondWith": "json",
@@ -390,7 +390,7 @@
       "typeVersion": 1.1,
       "position": [
         1100,
-        880
+        1760
       ],
       "parameters": {
         "respondWith": "json",
@@ -407,7 +407,7 @@
       "typeVersion": 1.1,
       "position": [
         1540,
-        880
+        1760
       ],
       "parameters": {
         "respondWith": "json",
@@ -425,13 +425,347 @@
       "onError": "continueErrorOutput",
       "position": [
         1320,
-        880
+        1760
       ],
       "parameters": {
         "operation": "executeQuery",
         "query": "-- O banco falhou de verdade (as recusas das funções, como sem_conta, voltam pela saída normal): vai ao administrador\n-- só o workflow, o nó e o tipo (o código do Postgres), nunca a mensagem nem o pedido, que podem ter dado de saúde\n-- (DEC-018). A pessoa vê a mesma resposta de erro, saia ou não o registro.\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
         "options": {
           "queryReplacement": "={{ [ '62 - Evolução - Dados', $prevNode.name, 'erro_do_banco' + (c => /^[0-9A-Z_]{4,20}$/.test(c) ? ':' + c : '')(String(($json.error && ($json.error.code || ($json.error.cause && $json.error.cause.code) || ($json.error.context && $json.error.context.code))) || '')) ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "8d1ae37a-d6eb-4263-a584-ec5cbb5e3579",
+      "name": "Receber a força",
+      "webhookId": "d3bb5ebb-580b-41b5-94b8-f32d25fce9c8",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        880
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "evolucao/forca",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      }
+    },
+    {
+      "id": "33e93bd7-197f-41e7-ae2f-0110ffabb1b7",
+      "name": "Ler a força",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        880
+      ],
+      "parameters": {
+        "jsCode": "// Sem campos: Força (E3).\nconst w = $('Receber a força').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\nreturn [{ json: { ok: true, token } }];\n"
+      }
+    },
+    {
+      "id": "fa4e7bbf-bbbb-4920-a98b-3419e2e5eee5",
+      "name": "Pedido certo? (força)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "4336cb9d-966d-4d64-854e-29b13c9e72e8",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "position": [
+        440,
+        880
+      ]
+    },
+    {
+      "id": "27e4d424-bb5e-4a24-b434-33a90fc89550",
+      "name": "Conferir quem é (força)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        660,
+        800
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "nome:03 - Sistema - Porteiro",
+          "mode": "id",
+          "cachedResultName": "03 - Sistema - Porteiro"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "620c2f24-d59c-482d-9f27-e5e9fcba1bce",
+      "name": "É a própria pessoa? (força)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "b133a777-1ca9-43bf-87db-449157dc0967",
+              "leftValue": "={{ $json.ok === true && $json.quem === 'pessoa' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "position": [
+        880,
+        800
+      ]
+    },
+    {
+      "id": "78b45de5-86a6-462d-9258-e44f5236ea47",
+      "name": "Montar a força",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1100,
+        720
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- E3: a força dos últimos 28 dias, por exercício (sql/051).\nSELECT toada.evolucao_forca($1::uuid) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.pessoa_id ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "cc88af72-e387-4f01-b60a-6aead470600a",
+      "name": "Receber a corrida",
+      "webhookId": "8dfb03c4-022b-410c-a48b-efda7bbefbaa",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        1320
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "evolucao/corrida",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      }
+    },
+    {
+      "id": "64af1d40-1b50-4f94-ace0-4138538cf8f1",
+      "name": "Ler a corrida",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        1320
+      ],
+      "parameters": {
+        "jsCode": "// Sem campos: Corrida e bike (E4).\nconst w = $('Receber a corrida').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\nreturn [{ json: { ok: true, token } }];\n"
+      }
+    },
+    {
+      "id": "1cd01fdf-1d6a-4d76-9232-87a879e39761",
+      "name": "Pedido certo? (corrida)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "11a2c841-7857-45fe-bc73-41c4cd7ddc2a",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "position": [
+        440,
+        1320
+      ]
+    },
+    {
+      "id": "ef06dbf6-ad6e-4d33-93ae-860392d77683",
+      "name": "Conferir quem é (corrida)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        660,
+        1240
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "nome:03 - Sistema - Porteiro",
+          "mode": "id",
+          "cachedResultName": "03 - Sistema - Porteiro"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "78733a5e-d7e6-43ac-b4d3-96bc0373b560",
+      "name": "É a própria pessoa? (corrida)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e9b6edf2-aff3-4ffd-85d9-6dae0de3aaa3",
+              "leftValue": "={{ $json.ok === true && $json.quem === 'pessoa' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "position": [
+        880,
+        1240
+      ]
+    },
+    {
+      "id": "c3777641-b3a5-4f5f-a2e1-a755c9756e50",
+      "name": "Montar a corrida e a bike",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1100,
+        1160
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- E4: as semanas de corrida, bike e caminhada, a carga e o maior treino dos 30 dias (sql/051).\nSELECT toada.evolucao_corrida($1::uuid) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.pessoa_id ] }}"
         }
       },
       "credentials": {
@@ -643,6 +977,194 @@
         [
           {
             "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber a força": {
+      "main": [
+        [
+          {
+            "node": "Ler a força",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler a força": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (força)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (força)": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é (força)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é (força)": {
+      "main": [
+        [
+          {
+            "node": "É a própria pessoa? (força)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É a própria pessoa? (força)": {
+      "main": [
+        [
+          {
+            "node": "Montar a força",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar a força": {
+      "main": [
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber a corrida": {
+      "main": [
+        [
+          {
+            "node": "Ler a corrida",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler a corrida": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (corrida)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (corrida)": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é (corrida)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é (corrida)": {
+      "main": [
+        [
+          {
+            "node": "É a própria pessoa? (corrida)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É a própria pessoa? (corrida)": {
+      "main": [
+        [
+          {
+            "node": "Montar a corrida e a bike",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar a corrida e a bike": {
+      "main": [
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do banco",
             "type": "main",
             "index": 0
           }

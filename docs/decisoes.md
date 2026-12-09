@@ -143,6 +143,35 @@ Substitui o visual da página inicial da DEC-151 (o conteúdo, a ordem e a açã
 - **No `toada`:** `index.html`, `assets/design/pulso.css`, `assets/site/pulso.js`, `assets/vendor/three/` e os tokens
   (DEC-292), com o `verificar_design.mjs` (DEC-291). As capturas e o vídeo estão em [telas.md](design/telas.md).
 
+## DEC-273 — A força, a corrida e a constância na evolução
+
+09/12/2026. Entrega 4 (evolução), quarta parte. Saiu no `toada-sistema`: o `sql/051_evolucao_treino.sql`, as rotas
+`POST /evolucao/forca` (E3) e `POST /evolucao/corrida` (E4) no workflow 62, as chaves novas de `POST /evolucao` (E) e o
+teste `testes/sql/evolucao_treino.sql`; as telas E3, E4 e as linhas de E, no `toada`, usam estes nomes. Aplica as
+funcionalidades 8.03, 8.04 e 8.10 e a DEC-063. Sem IA.
+
+- **Só lê o que as entregas 2 e 3 gravam:** as sessões de musculação feitas e as séries (`sql/037`), o plano em uso
+  (o mais novo sem `encerrado_em`) e os dias dele, e as atividades de corrida, bike e caminhada (`sql/039`), sem mexer
+  nessas tabelas. Cada leitura confere antes se a tabela existe: sem ela, a parte vem vazia, zerada ou nula, e a
+  Evolução abre do mesmo jeito. Os dias são os de Brasília; a semana vai de segunda a domingo.
+- **A constância (E, `constancia`):** os dias distintos com uma sessão de musculação feita ou uma atividade, na semana
+  inteira e no mês (do dia 1 até hoje), contra os dias do plano (no mês, os dias até hoje no dia da semana do plano).
+  Dias seguidos contam como qualquer outro: não existe sequência (DEC-027). Sem plano, os planejados ficam vazios.
+- **A força (E, `forca`; E3):** o recorde é a série mais recente dos últimos 30 dias com carga maior que toda carga
+  anterior do mesmo exercício (a primeira vez não é recorde); o "subiu" é o exercício treinado por último cuja maior
+  carga da sessão subiu dentro das últimas 4 semanas. E3 lista até 20 exercícios dos últimos 28 dias: a maior carga da
+  primeira e da última sessão da janela, as semanas entre as duas (de 1 a 4) e a máxima estimada pelo Epley
+  (carga × (1 + repetições/30), da melhor série com 1 a 12 repetições, no inteiro).
+- **A corrida (E, `corrida`; E4):** os km de corrida, bike e caminhada da semana e o longão (a maior corrida). E4 mostra
+  esta semana e as 3 anteriores, só desde o primeiro registro, com o ritmo das corridas com distância (segundos por km),
+  o maior treino dos últimos 30 dias e se a Polar mandou alguma atividade.
+- **A carga da semana (DEC-063):** a soma de esforço × minutos das sessões de musculação feitas (o esforço é o "como
+  foi" × 2) e das atividades, contra a média das 4 semanas anteriores. Acima de 1,2 × a média, "mais pesada"; abaixo
+  de 0,8 ×, "mais leve"; no meio, "parecida". Sem 4 semanas desde o primeiro registro, sem média nem comparação. A
+  carga nunca vira "risco": é uma comparação com a própria pessoa, sem alarme (DEC-063).
+- **De 14 a 17:** sem a carga (nem a da semana nem a de cada semana de E4), sem o recorde e sem a máxima estimada pelo
+  Epley; ficam a constância, o "subiu", os km e o longão, que a prancheta do adolescente mostra (DEC-120).
+
 ## DEC-272 — A bioimpedância pela foto: o servidor (workflow 64) e a tela E6a
 
 09/12/2026. Entrega 4 (evolução), terceira parte. Saiu em par: no `toada-sistema`, o `sql/050_bioimpedancia.sql`, as
