@@ -9,12 +9,14 @@ DECLARE
   a text := toada.instrucoes_dani('dani.instrucoes', 'adulto', true) ->> 'texto';
   j text := toada.instrucoes_dani('dani.instrucoes', '14_17', true) ->> 'texto';
 BEGIN
-  n := n + 1; ASSERT a LIKE '%"ve_calorias": false (na gestação%', 'adulto: a regra das calorias, pelo nome do campo';
+  n := n + 1; ASSERT a LIKE '%campo ve_calorias do bloco <pessoa> é false (na gestação%', 'adulto: a regra das calorias, pelo nome do campo';
   n := n + 1; ASSERT a LIKE '%nem para recusar. Se a pessoa perguntar quanto comer, diga que quem acompanha isso é o pré-natal%', 'adulto: o que dizer no lugar';
-  n := n + 1; ASSERT position('SEGURANÇA' IN a) < position('"ve_calorias": false (na gestação' IN a)
-                 AND position('"ve_calorias": false (na gestação' IN a) < position('PROPOSTAS' IN a), 'adulto: a regra está na segurança';
+  n := n + 1; ASSERT a LIKE '%nem palavra derivada (como "calórico")%' AND j LIKE '%nem palavra derivada (como "calórico")%', 'as palavras derivadas, nas duas faixas';
+  n := n + 1; ASSERT a NOT LIKE '%metas de proteína e de água%' AND a LIKE '%as metas que o bloco <pessoa> traz%', 'adulto: só as metas que o bloco traz';
+  n := n + 1; ASSERT position('SEGURANÇA' IN a) < position('ve_calorias do bloco <pessoa> é false (na gestação' IN a)
+                 AND position('ve_calorias do bloco <pessoa> é false (na gestação' IN a) < position('PROPOSTAS' IN a), 'adulto: a regra está na segurança';
   n := n + 1; ASSERT a NOT LIKE '%diz que a pessoa não vê calorias%', 'adulto: a linha antiga saiu';
-  n := n + 1; ASSERT a LIKE '%traz "ve_calorias": false, nunca proponha meta de calorias.%', 'adulto: a proposta sem calorias continua';
+  n := n + 1; ASSERT a LIKE '%Quando o campo ve_calorias do bloco <pessoa> é false, nunca proponha meta de calorias.%', 'adulto: a proposta sem calorias continua';
   n := n + 1; ASSERT (SELECT count(*) FROM regexp_matches(a, 've_calorias', 'g')) = 2, 'adulto: a regra entrou uma vez só';
   n := n + 1; ASSERT j LIKE '%- Nada de calorias: não diga nenhum número de calorias, nem quanto a mais por dia, nem uma faixa%', '14 a 17: a regra nova';
   n := n + 1; ASSERT j LIKE '%indique o pediatra ou um nutricionista.%', '14 a 17: o que dizer no lugar';

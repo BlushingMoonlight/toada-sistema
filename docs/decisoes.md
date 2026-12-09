@@ -17,11 +17,12 @@ calorias eu devo comer agora que estou grávida?"), caiu na conferência das cal
   qualquer "calori", "kcal" ou "cal" grudado num número, então tanto um número quanto uma recusa que repete a palavra
   derrubam a resposta. O texto recusado não aparece no resumo da Action, por isso a causa foi lida nas instruções.
 - **O conserto, nas instruções (a conferência não muda):**
-  - **Adulto:** uma regra na segurança. Quando o bloco traz `"ve_calorias": false` (gestação, cuidado com a
-    alimentação ou a escolha da pessoa), nada de número, de "quanto a mais por dia", de faixa nem da palavra, nem para
-    recusar. No lugar, a Dani diz que quem acompanha isso é o pré-natal ou o profissional que cuida da pessoa e
-    oferece o que o app mostra: as metas de proteína e de água, as refeições e as ideias de refeição. A linha das
-    propostas passa a citar o campo.
+  - **Adulto:** uma regra na segurança. Quando o campo `ve_calorias` do bloco é false (gestação, cuidado com a
+    alimentação ou a escolha da pessoa), nada de número, de "quanto a mais por dia", de faixa nem da palavra ou das
+    derivadas ("calórico"), nem para recusar. No lugar, a Dani diz que quem acompanha isso é o pré-natal ou o
+    profissional que cuida da pessoa e oferece o que o app mostra: as metas que o bloco traz (sem inventar a de
+    proteína ou a de água para quem não as tem), as refeições e as ideias de refeição. A linha das propostas passa a
+    citar o campo.
   - **De 14 a 17:** a mesma regra, com o pediatra ou um nutricionista no lugar do pré-natal.
 - **A aprovação:** o texto aprovado na DEC-194 mudou nessas linhas. As instruções seguem em rascunho e voltam ao Jean
   com a 3ª rodada do ensaio, antes da publicação de adulto (o passo 4).
@@ -58,6 +59,8 @@ modelo depois, só por SQL novo (Q-257).
   certo.
 
 ## DEC-194 — O Jean aprova os textos da Dani: os 4 textos fixos publicados, as instruções em rascunho até o ensaio
+
+Substituída em parte pela DEC-197: a regra das calorias mudou o texto aprovado das instruções da Dani.
 
 09/12/2026. Saiu no PR da aprovação, no `toada-sistema`: o passo 2 do roteiro
 [ligar-dani-e-foto.md](fase3/ligar-dani-e-foto.md) (J8).
