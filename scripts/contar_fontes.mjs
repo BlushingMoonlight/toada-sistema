@@ -146,7 +146,9 @@ if (process.argv.includes('--conferir')) {
 }
 const iToada = process.argv.indexOf('--toada');
 if (process.argv.includes('--conferir') && iToada > 0) {
-  const pagina = path.join(process.argv[iToada + 1] || '', 'index.html');
+  const dir = process.argv[iToada + 1];
+  if (!dir || dir.startsWith('--')) { console.log('::error::--toada pede a pasta do toada (ex.: --toada ../toada).'); process.exit(1); }
+  const pagina = path.join(dir, 'index.html');
   const html = fs.existsSync(pagina) ? fs.readFileSync(pagina, 'utf8') : '';
   const esperado = { total: geral.total, estudo: geral.estudo, diretriz: geral.diretriz, outra: geral.outra, ciencia: ciencia.total };
   for (const a of porArea) esperado[a.id] = a.total;
