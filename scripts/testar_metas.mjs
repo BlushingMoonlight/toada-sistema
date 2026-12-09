@@ -27,8 +27,14 @@ const Motor = modulo.exports;
 const bruto = JSON.parse(fs.readFileSync(path.join(RAIZ, 'cenarios', 'cenarios.json'), 'utf8'));
 // Os casos de borda: a data de nascimento sai de hoje em Brasília (a mesma data da toada.faixa_etaria e do motor), menos
 // os anos e os dias de cada caso, para ele ficar na borda em qualquer dia (cenarios/bordas.json).
-const hoje = new Date(Date.now() - 3 * 3600 * 1000);
-const nascimento = ({ anos, dias }) => new Date(Date.UTC(hoje.getUTCFullYear() - anos, hoje.getUTCMonth(), hoje.getUTCDate() - dias)).toISOString().slice(0, 10);
+const AGORA = new Date();
+const hoje = new Date(AGORA.getTime() - 3 * 3600 * 1000);
+// No 29 de fevereiro, o ano do nascimento pode não ter o dia: vale o 28 (o dia não pode passar para março).
+const nascimento = ({ anos, dias }) => {
+  const a = hoje.getUTCFullYear() - anos, m = hoje.getUTCMonth();
+  const d = Math.min(hoje.getUTCDate(), new Date(Date.UTC(a, m + 1, 0)).getUTCDate());
+  return new Date(Date.UTC(a, m, d - dias)).toISOString().slice(0, 10);
+};
 const bordas = JSON.parse(fs.readFileSync(path.join(RAIZ, 'cenarios', 'bordas.json'), 'utf8')).bordas
   .map(b => ({ cenario: b.borda, titulo: b.titulo, entrada: { ...b.entrada, data_nascimento: nascimento(b.idade) } }));
 const cenarios = [...(Array.isArray(bruto) ? bruto : bruto.cenarios), ...bordas];
@@ -65,7 +71,7 @@ const CAMPOS = ['gasto', 'calorias', 'proteina', 'agua', 'refeicoes'];
 const RESTRICOES = ['faixa_etaria', 'modo_cuidado'];
 let falhas = 0;
 for (const c of cenarios) {
-  const app = Motor.metas(c.entrada, new Date());
+  const app = Motor.metas(c.entrada, AGORA);   // o mesmo agora das datas: a virada da meia-noite não separa app e servidor
   const srv = doBanco[c.cenario];
   if (!srv) { console.log(`✗ ${c.cenario}: o banco não devolveu nada`); falhas++; continue; }
   const esperado = { ...app };

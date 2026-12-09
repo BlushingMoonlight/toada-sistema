@@ -20,7 +20,8 @@ pessoa; como o workflow não para, o 01 (que só recebe a execução que falhou)
 - **No 76, o "Encerrar as sessões"** depois da exclusão pedida pelo administrador também registra a falha
   (`sessoes_nao_sairam`), como no 14; antes, seguia calado.
 - **A trava:** o `scripts/conferir_n8n.mjs` acusa o nó Postgres cuja saída de erro vai direto a uma resposta ao app,
-  sem o registro (menos no 00, que devolve o erro à Action que o chamou, DEC-107).
+  sem o registro (menos no 00, que devolve o erro à Action que o chamou, e no "Gravar no banco" do 04 e do 78, que devolvem o erro a quem publica, DEC-107). A trava olha a saída de erro ligada direto à resposta; um nó no meio do caminho fica para a revisão.
+
 ## DEC-188 — A conversa e as propostas da Dani com o Claude: o servidor (workflows 20, 22 e 79)
 
 09/12/2026. Saiu no PR 19b, no `toada-sistema`: o `sql/031_personal_conversa.sql`, os workflows 20 (a conversa), 22
