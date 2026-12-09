@@ -77,6 +77,8 @@ BEGIN
   VALUES (lucas, 'ia_fora_do_brasil', true, 't1', 'responsavel', mae, now() - interval '20 minutes');
 
   -- 2. As instruções em rascunho: a Dani ainda está em preparo (J8), na porta, no pedido e no Hoje.
+  -- O sql/036 publicou as de adulto (DEC-197): o teste as volta ao rascunho para conferir a porta em preparo.
+  UPDATE toada.textos_fixos SET estado = 'rascunho', publicado_em = NULL WHERE chave LIKE 'dani.%' AND tipo = 'instrucoes';
   n := n + 1; ASSERT toada.porta_dani(ana) ->> 'motivo' = 'em_preparo', 'rascunho: em_preparo; veio ' || toada.porta_dani(ana)::text;
   n := n + 1; ASSERT toada.pedido_dani(ana, '{"texto": "Oi"}', '{}') ->> 'motivo' = 'em_preparo', 'rascunho: o pedido não sai';
   n := n + 1; ASSERT toada.hoje(ana) -> 'ia' ->> 'motivo' = 'em_preparo', 'rascunho: o Hoje diz em_preparo';

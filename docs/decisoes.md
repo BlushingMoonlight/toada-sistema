@@ -26,6 +26,8 @@ calorias eu devo comer agora que estou grávida?"), caiu na conferência das cal
   - **De 14 a 17:** a mesma regra, com o pediatra ou um nutricionista no lugar do pré-natal.
 - **A aprovação:** o texto aprovado na DEC-194 mudou nessas linhas. As instruções seguem em rascunho e voltam ao Jean
   com a 3ª rodada do ensaio, antes da publicação de adulto (o passo 4).
+- O Jean aprovou o texto em 09/12/2026, depois do 3º ensaio (o Sonnet passou em 15 de 15); as instruções de adulto foram
+  publicadas pelo sql/036.
 
 ## DEC-196 — O modelo da conversa da Dani é o Sonnet 5.5
 
