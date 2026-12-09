@@ -15,7 +15,7 @@
       "parameters": {
         "height": 520,
         "width": 700,
-        "content": "## Avisos - Enviar\n\nChamado pelo **50** (a agenda, a cada 15 minutos, sempre: também com a lista vazia) e pelo **52** (o \"Avisos ligados\" ao ligar). Recebe { **envios** } (JSON em texto): cada um com o aviso_id, o título, o texto, o endereço que abre e os aparelhos.\n\n1. **Ler a chave**: a **toada.vapid_chave** (sql/041, DEC-212). A chave VAPID é sorteada no banco, como na RXSync: o Code node não lê credencial, e o Jean não grava nada.\n2. **Mandar os avisos**: o Web Push (RFC 8030), com o conteúdo cifrado (RFC 8291, aes128gcm) e assinado (VAPID, RFC 8292, ES256), pelo `crypto` do Node (DEC-108); só aos serviços de push conhecidos. Na primeira rodada, calcula a chave pública.\n3. **Anotar os envios**: a **toada.avisos_anotar** (2xx recebeu; 404 ou 410: o aparelho saiu e a inscrição é apagada) e a **toada.vapid_publica_gravar**.\n\nO texto e as chaves não ficam em lugar nenhum: não guarda execução (nem a com erro). O erro vai ao 01, só com o tipo."
+        "content": "## Avisos - Enviar\n\nChamado pelo **50** (a agenda, a cada 15 minutos, sempre: também com a lista vazia) e pelo **52** (o \"Avisos ligados\" ao ligar). Recebe { **envios** } (JSON em texto): cada um com o aviso_id, o título, o texto, o endereço que abre e os aparelhos.\n\n1. **Ler a chave**: a **toada.vapid_chave** (sql/043, DEC-212). A chave VAPID é sorteada no banco, como na RXSync: o Code node não lê credencial, e o Jean não grava nada.\n2. **Mandar os avisos**: o Web Push (RFC 8030), com o conteúdo cifrado (RFC 8291, aes128gcm) e assinado (VAPID, RFC 8292, ES256), pelo `crypto` do Node (DEC-108); só aos serviços de push conhecidos. Na primeira rodada, calcula a chave pública.\n3. **Anotar os envios**: a **toada.avisos_anotar** (2xx recebeu; 404 ou 410: o aparelho saiu e a inscrição é apagada) e a **toada.vapid_publica_gravar**.\n\nO texto e as chaves não ficam em lugar nenhum: não guarda execução (nem a com erro). O erro vai ao 01, só com o tipo."
       }
     },
     {
@@ -49,7 +49,7 @@
       ],
       "parameters": {
         "operation": "executeQuery",
-        "query": "-- A chave VAPID (sql/041): a privada assina; a pública vai no cabeçalho (e é calculada na primeira rodada).\nSELECT toada.vapid_chave() AS k;",
+        "query": "-- A chave VAPID (sql/043): a privada assina; a pública vai no cabeçalho (e é calculada na primeira rodada).\nSELECT toada.vapid_chave() AS k;",
         "options": {}
       },
       "credentials": {

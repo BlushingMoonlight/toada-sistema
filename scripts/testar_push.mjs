@@ -1,4 +1,4 @@
-// Teste do Web Push dos avisos (workflow 51, "Mandar os avisos"; sql/041, DEC-212). O código do nó roda aqui como está,
+// Teste do Web Push dos avisos (workflow 51, "Mandar os avisos"; sql/043, DEC-212). O código do nó roda aqui como está,
 // com o crypto do Node, e o envio é trocado por um falso que guarda cada pedido. Confere, como o aparelho e o serviço de
 // push conferem:
 //   1. o código só usa o crypto do Node (DEC-108), sem outra biblioteca nem Web Crypto;

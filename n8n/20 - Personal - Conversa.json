@@ -173,7 +173,7 @@
       ],
       "parameters": {
         "operation": "executeQuery",
-        "query": "-- O \"Tentar de novo\" (DEC-210, sql/039): o mesmo id_local já gravado e já respondido volta com a resposta gravada,\n-- sem a porta, a segurança nem a IA; sem resposta e com outra mensagem da pessoa depois, volta com reenvio_antigo\n-- (o app oferece mandar como mensagem nova). Sem id_local (o app antigo) ou sem resposta, segue o caminho de sempre.\nSELECT toada.reenvio_dani($1::uuid, $2::jsonb) AS r;",
+        "query": "-- O \"Tentar de novo\" (DEC-210, sql/041): o mesmo id_local já gravado e já respondido volta com a resposta gravada,\n-- sem a porta, a segurança nem a IA; sem resposta e com outra mensagem da pessoa depois, volta com reenvio_antigo\n-- (o app oferece mandar como mensagem nova). Sem id_local (o app antigo) ou sem resposta, segue o caminho de sempre.\nSELECT toada.reenvio_dani($1::uuid, $2::jsonb) AS r;",
         "options": {
           "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o pedido').first().json.mensagem ] }}"
         }
