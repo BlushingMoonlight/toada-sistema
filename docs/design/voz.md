@@ -573,7 +573,7 @@ responsável em", de 14 a 17). A tela "Retirar a permissão" diz o que deixa de 
 
 > **Aprovada pelo Jean em 09/12/2026 (DEC-215).** Os textos desta seção e as listas de palavras de risco são **fixos**:
 > escritos e revisados por gente, guardados no sistema, nunca gerados pela IA (DEC-011). O Jean revisou a seção inteira
-> antes do PR 20 (DEC-201), e ela saiu publicada no `sql/038`; o advogado confere na revisão geral (Q-006). Uma versão
+> antes do PR 20 (DEC-201), e ela saiu publicada no `sql/040`; o advogado confere na revisão geral (Q-006). Uma versão
 > nova de qualquer texto passa de novo pelo Jean e é publicada pela área do administrador ("Textos fixos", nível 3).
 
 Regras de todas: frases curtas; o mais importante primeiro; o número do serviço escrito por extenso e tocável
@@ -695,7 +695,7 @@ física."
 
 ### 7.16 As listas de palavras de risco (DEC-201, DEC-215)
 
-Aprovadas pelo Jean em 09/12/2026 (DEC-215), publicadas no `sql/038`. A conferência de segurança (workflow 21) procura
+Aprovadas pelo Jean em 09/12/2026 (DEC-215), publicadas no `sql/040`. A conferência de segurança (workflow 21) procura
 cada expressão no texto da pessoa sem acento e sem maiúscula, no começo de uma palavra ("desmaio" acha "desmaiou"); o
 `*` vale uma ou duas palavras quaisquer ("dor * no peito" acha "dor forte no peito"). Não há "só no fim da mensagem"
 nem exclusão: a expressão que casaria com fala comum de treino entra numa frase mais longa, e, na dúvida, fica a forma

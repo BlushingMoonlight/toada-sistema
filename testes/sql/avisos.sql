@@ -1,4 +1,4 @@
--- testes/sql/avisos.sql — O teste dos avisos (sql/039, DEC-212): a chave VAPID, V8 (o estado e o salvar), a inscrição
+-- testes/sql/avisos.sql — O teste dos avisos (sql/041, DEC-212): a chave VAPID, V8 (o estado e o salvar), a inscrição
 -- com o consentimento e a confirmação, os serviços de push aceitos, o responsável que retirou, a agenda da água (a
 -- janela da tarde, o silêncio das 21h às 8h, o limite do dia, o nada repetido, o tipo desligado, sem o consentimento de
 -- saúde, a doença renal, de 14 a 17 com o limite do responsável e sem o vínculo), a anotação (2xx, 404 e 410, outra

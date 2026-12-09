@@ -92,7 +92,7 @@ BEGIN
                      'cada alerta com o texto, a versão e o rascunho';
   n := n + 1; ASSERT (r -> 'espera' -> 1 ->> 'rascunho')::boolean = false AND (r -> 'espera' -> 0 ->> 'rascunho')::boolean = false
                      AND (r -> 'espera' -> 3 ->> 'rascunho')::boolean,
-                     'a 7.1 e a 7.5 publicadas (sql/038, DEC-215); a 9.2 em rascunho (Q-224)';
+                     'a 7.1 e a 7.5 publicadas (sql/040, DEC-215); a 9.2 em rascunho (Q-224)';
   n := n + 1; ASSERT (r -> 'espera' -> 5 ->> 'pode_encerrar')::boolean AND r -> 'espera' -> 5 -> 'sai_em' <> 'null'::jsonb, 'a energia baixa: "Já fui atendido" e o prazo';
   -- Com o transtorno alimentar, as calorias e o gasto saem das metas (as chaves, não só o número).
   n := n + 1; ASSERT (r -> 'metas' ->> 'ok')::boolean AND (r -> 'metas')::text !~ com_calorias AND r -> 'metas' -> 'metas' ? 'proteina',
