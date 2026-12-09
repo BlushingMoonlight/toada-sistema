@@ -3,7 +3,25 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-195**.
+Próximo número livre: **DEC-196**.
+
+## DEC-195 — A resposta da API do Claude lida de verdade, e o ensaio que mostra o status e fica vermelho
+
+09/12/2026. Saiu no PR do conserto do ensaio, no `toada-sistema`, depois da primeira rodada do passo 3 do roteiro
+[ligar-dani-e-foto.md](fase3/ligar-dani-e-foto.md), em que as 28 respostas saíram "json_invalido", com 0 tokens.
+
+- **A causa:** o n8n do servidor (2.40.5) não lê a resposta quando o pedido vai com o corpo cru e o formato da resposta
+  fica fixo em "JSON": a resposta chega como o fluxo da conexão, sem ser lida. A API respondeu 200, mas o workflow 79
+  não achou nem o texto nem os tokens, e a conferência deu "json_invalido". A prova foi num n8n 2.40.5 local, com uma
+  API de mentira: com o formato fixo, o corpo é o fluxo; com o formato automático, é a mensagem lida. Como a API
+  respondeu 200, as chamadas da rodada podem ter sido cobradas, mesmo com o custo 0 no resumo.
+- **O conserto:** os 7 pedidos à API do Claude (os workflows 20, 31 e 79) passam ao formato automático, que lê a
+  resposta JSON, e a leitura trata um 200 sem a mensagem da API como falha do servidor (no 20, "a Dani volta logo" e o
+  aviso ao administrador), nunca mais como uma resposta vazia.
+- **O ensaio:** o 79 devolve à Action, por chamada, o status HTTP e o erro da API (o tipo e a mensagem, que só falam
+  dos cenários inventados). O `ensaio_dani.mjs` escreve no log da Action uma linha por resposta (o cenário, o modelo, o
+  passo, o status HTTP, a conferência, os tokens e o custo; nunca o texto) e termina vermelho quando nenhuma chamada deu
+  certo.
 
 ## DEC-194 — O Jean aprova os textos da Dani: os 4 textos fixos publicados, as instruções em rascunho até o ensaio
 
