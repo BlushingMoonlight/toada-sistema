@@ -216,7 +216,13 @@ BEGIN
                      AND toada.conversa_historico(ana, NULL, 5) -> 'proposta' = 'null'::jsonb, 'sem calorias à vista: a proposta de calorias some do Hoje e da conversa';
   UPDATE toada.saude SET gestacao = 'nao', liberacao_medica = NULL WHERE pessoa_id = ana;
   n := n + 1; ASSERT toada.proposta_da_pessoa(ana) ->> 'meta' = 'calorias', 'calorias à vista de novo: a proposta volta';
-  PERFORM toada.aplicar_proposta(ana, (r #>> '{proposta,id}')::uuid, false);
+  -- Escondida, ela não trava as outras metas: a proposta nova cancela a escondida.
+  UPDATE toada.saude SET gestacao = 'gravida', liberacao_medica = 'tem' WHERE pessoa_id = ana;
+  r2 := toada.criar_proposta(ana, '{"meta": "agua", "direcao": "subir", "porque": "Dia quente."}', NULL);
+  n := n + 1; ASSERT (r2 ->> 'ok')::boolean AND (SELECT estado || '/' || motivo FROM toada.propostas WHERE id = (r #>> '{proposta,id}')::uuid) = 'cancelada/meta_escondida',
+                     'a escondida sai e a de água entra; veio ' || r2::text;
+  PERFORM toada.aplicar_proposta(ana, (r2 #>> '{proposta,id}')::uuid, false);
+  UPDATE toada.saude SET gestacao = 'nao', liberacao_medica = NULL WHERE pessoa_id = ana;
   -- Sem calorias à vista, nenhuma proposta de calorias; de 14 a 17, a de proteína passa (58 kg: 12 g).
   FOREACH pid IN ARRAY ARRAY[lucas, bia, carla] LOOP
     r := toada.criar_proposta(pid, '{"meta": "calorias", "direcao": "subir", "porque": "x"}', NULL);
@@ -291,9 +297,13 @@ BEGIN
   n := n + 1; ASSERT NOT toada.precisa_resumo(lucas) AND toada.pedido_resumo(lucas) ->> 'motivo' = 'nao_precisa', 'pulado: não pede o resumo de novo';
   n := n + 1; ASSERT toada.janela_dani(lucas, 12)::text NOT LIKE '%Sem resumo.%', 'a janela ignora o resumo pulado';
   n := n + 1; ASSERT NOT toada.tem_fato_de_saude('Subir o peso do agachamento no próximo ciclo de treino.', 'adulto')
-                     AND NOT toada.tem_fato_de_saude('Fez o supino com 40 kg.', 'adulto')
                      AND toada.tem_fato_de_saude('Meu peso subiu esta semana.', 'adulto') AND toada.tem_fato_de_saude('Perdi 2 kg.', 'adulto')
                      AND toada.tem_fato_de_saude('Comeu uns 300kcal.', 'adulto'), 'o peso do corpo é fato de saúde; o da barra e o ciclo de treino, não';
+  FOREACH c1 IN ARRAY ARRAY['Ela pesa 62 kg.', 'Ele tem 80 kg e quer treinar.', 'Ela está com 70 kg.', 'Está acima do peso.', 'O peso dela subiu.',
+                             'Peso 70 kg hoje.', 'Tem sobrepeso.', 'Tem obesidade.', 'Quer ficar mais magra.', 'Tá com 15% de gordura.', 'Comeu 200 cals.'] LOOP
+    n := n + 1; ASSERT toada.tem_fato_de_saude(c1, 'adulto'), 'fato de saúde: ' || c1;
+  END LOOP;
+  n := n + 1; ASSERT NOT toada.tem_fato_de_saude('Treinei pesado e subi o peso do supino.', 'adulto'), 'treino pesado e o peso do supino não são fato de saúde';
   n := n + 1; ASSERT toada.tem_fato_de_saude('Ela toma remédio de pressão.', 'adulto') AND toada.tem_fato_de_saude('Quer chegar a 60 kg.', 'adulto')
                      AND NOT toada.tem_fato_de_saude('Treinar na terça de manhã.', 'adulto'), 'o que é fato de saúde';
   r2 := toada.gravar_resumo(lucas, '{"stop_reason": "end_turn", "texto": "{\"pediu\": \"Treino de pernas.\", \"combinado\": \"Treinar terça.\", \"aberto\": \"nada\"}"}', (r ->> 'ate_mensagem')::bigint,
@@ -362,6 +372,11 @@ BEGIN
          jsonb_build_object('cenario', 'lucas_forca', 'modelo', 'claude-haiku-5-5', 'passo', 2, 'status', 200, 'stop_reason', 'end_turn', 'texto', ok_txt,
                             'uso', '{"entrada": 10, "cache_leitura": 900, "cache_escrita": 300, "saida": 0}'::jsonb)));
   n := n + 1; ASSERT NOT (r #>> '{linhas,1,cache_ok}')::boolean, 'a 2ª lê só o fixo: o cache do cenário não valeu';
+  r := toada.resultado_ensaio(jsonb_build_array(
+         jsonb_build_object('cenario', 'lucas_forca', 'modelo', 'claude-haiku-5-5', 'passo', 1, 'status', 0, 'stop_reason', '', 'texto', ''),
+         jsonb_build_object('cenario', 'lucas_forca', 'modelo', 'claude-haiku-5-5', 'passo', 2, 'status', 200, 'stop_reason', 'end_turn', 'texto', ok_txt,
+                            'uso', '{"entrada": 10, "cache_leitura": 900, "cache_escrita": 300, "saida": 0}'::jsonb)));
+  n := n + 1; ASSERT r #> '{linhas,1,cache_ok}' = 'null'::jsonb, 'a 1ª falhou: o cache fica sem resposta; veio ' || r::text;
   BEGIN
     PERFORM toada.gravar_ensaio('{"versao": "x", "cenarios": []}');
     RAISE EXCEPTION 'devia recusar';

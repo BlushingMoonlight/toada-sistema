@@ -26,8 +26,10 @@ proposta no Hoje) ficam para o PR do `toada`; o fluxo e os toques não mudam.
   fecha até o dia seguinte, com o motivo `limite_do_dia`: o gasto de uma conta tem limite), para a calibração (J10)
   mudar um número sem republicar o workflow. Mudam por SQL novo (Q-257).
 - **A porta da conversa** (`toada.porta_dani`) é a da IA (`toada.pode_ir_a_ia`) mais, de 14 a 17, a conversa ligada
-  pelo responsável (R3, `vinculos.configuracoes.conversa`, DEC-140: desligada, o motivo `conversa_desligada`, e os
-  textos fixos de segurança continuam), o teto do dia e as instruções publicadas.
+  pelo responsável (R3, `vinculos.configuracoes.conversa`, DEC-140: desligada, o motivo `conversa_desligada`), o teto
+  do dia e as instruções publicadas. Com a conversa desligada ou no teto do dia, a mensagem ainda passa pelo 21: com
+  sinal de risco, os textos fixos de segurança continuam; sem sinal, a conversa fecha e nada vai à IA. Uma proposta que
+  fica escondida sai (`meta_escondida`) quando a Dani propõe outra, para não travar as outras metas.
 - **A resposta é conferida antes de chegar à pessoa** (`toada.conferir_resposta`): o formato, o tamanho, as palavras
   que a Dani nunca usa e, de 14 a 17, na gestação e com transtorno alimentar, nenhum número de calorias, nem grudado
   no número ("135kcal") nem por extenso (de 14 a 17, nenhum peso). Para quem não vê calorias, uma resposta antiga da
@@ -46,7 +48,7 @@ proposta no Hoje) ficam para o PR do `toada`; o fluxo e os toques não mudam.
   posso ajudar com isso aqui", contada em `eventos_seguranca` como `recusa_ia`, sem o texto, sem aviso ao 01.
 - **O resumo** (`toada.pedido_resumo`, pelo modelo das tarefas curtas) roda depois de responder, a cada 6 mensagens,
   pelo mesmo portão e com a porta aberta, e nunca guarda fato de saúde (o banco recusa o resumo que traga um; o peso
-  do corpo conta, o peso da barra e o ciclo de treino não). O resumo recusado (fato de saúde ou recusa do modelo)
+  do corpo, o quilo, a magreza e a gordura contam; só "o peso do supino" e o "ciclo de treino" passam: na dúvida, recusa). O resumo recusado (fato de saúde ou recusa do modelo)
   deixa o anterior, mas as mensagens contam como resumidas, para o pedido não crescer a cada mensagem. O uso dele é anotado como
   `conversa`, porque a `uso_ia` não tem a função `resumo` (Q-258).
 - **Os textos fixos e as instruções (J8)** entram em rascunho, no tipo novo `instrucoes` de Textos fixos: "a Dani

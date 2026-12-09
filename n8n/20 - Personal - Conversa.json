@@ -172,7 +172,7 @@
       ],
       "parameters": {
         "operation": "executeQuery",
-        "query": "-- A porta da Dani: o consentimento (toada.pode_ir_a_ia) e as instruções publicadas da faixa (J8, sql/031).\nSELECT toada.porta_dani($1::uuid) AS r;",
+        "query": "-- A porta da Dani: o consentimento (toada.pode_ir_a_ia), a conversa ligada, o teto do dia e as instruções publicadas\n-- (J8, sql/031). Com a conversa desligada pelo responsável ou no teto do dia, a mensagem ainda passa pelo 21: os textos\n-- fixos de segurança continuam (DEC-140); sem sinal, a toada.pedido_dani fecha e nada vai à IA.\nSELECT toada.porta_dani($1::uuid) AS r;",
         "options": {
           "queryReplacement": "={{ [ $json.pessoa_id ] }}"
         }
@@ -204,7 +204,7 @@
           "conditions": [
             {
               "id": "6167db8d-900d-5a2b-a938-ca7eab51b07d",
-              "leftValue": "={{ $json.r && $json.r.aberta === true }}",
+              "leftValue": "={{ $json.r && ($json.r.aberta === true || ['conversa_desligada', 'limite_do_dia'].includes($json.r.motivo)) }}",
               "rightValue": "",
               "operator": {
                 "type": "boolean",

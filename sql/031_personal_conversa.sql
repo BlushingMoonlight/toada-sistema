@@ -596,7 +596,7 @@ AS $fn$
     -- Sem calorias à vista agora, uma resposta antiga da Dani com calorias não volta ao Claude (vai só a marca).
     SELECT m.id, m.papel,
            CASE WHEN m.papel <> 'pessoa' AND coalesce((toada.restricoes(p_pessoa) ->> 'sem_calorias_a_vista')::boolean, true)
-                     AND (' ' || toada.texto_normalizado(m.texto) || ' ') ~ '(kcal|calori|quilocal|[0-9] ?cal )'
+                     AND (' ' || toada.texto_normalizado(m.texto) || ' ') ~ '(kcal|k cal|calori|quilocal|[0-9] ?cals? )'
                 THEN '[resposta antiga com calorias, fora da conversa]' ELSE m.texto END AS texto
       FROM toada.mensagens m WHERE m.pessoa_id = p_pessoa ORDER BY m.id DESC LIMIT greatest(coalesce(p_janela, 12), 1)
   ), comeco AS (
@@ -700,7 +700,7 @@ BEGIN
   END IF;
   -- Sem calorias à vista (14 a 17, gestação, transtorno alimentar): nenhuma caloria (DEC-054, DEC-063).
   -- Também grudadas no número ("135kcal", "200cal") e por extenso ("quilocalorias").
-  IF (p_sem_calorias OR v_adol) AND v_norm ~ '(kcal|calori|quilocal|[0-9] ?cal )' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'calorias'); END IF;
+  IF (p_sem_calorias OR v_adol) AND v_norm ~ '(kcal|k cal|calori|quilocal|[0-9] ?cals? )' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'calorias'); END IF;
   -- De 14 a 17: nada de peso, déficit nem emagrecer (DEC-012).
   IF v_adol AND (v_norm ~ ' [0-9]+ ?(kg|quilos?) ' OR v_norm ~ ' (emagrec|deficit|perder peso|perder gordura|secar )') THEN
     RETURN jsonb_build_object('ok', false, 'motivo', 'peso_14_17');
@@ -781,6 +781,12 @@ BEGIN
   -- Uma por vez: a que expirou sai; a que espera no prazo barra a nova.
   UPDATE toada.propostas SET estado = 'cancelada', motivo = 'expirou', respondida_em = now()
    WHERE pessoa_id = p_pessoa AND estado = 'esperando' AND expira_em <= now();
+  -- A que espera de uma meta que a pessoa não vê mais (toada.proposta_da_pessoa a esconde) também sai: senão, travaria
+  -- as outras metas por até 7 dias.
+  UPDATE toada.propostas p SET estado = 'cancelada', motivo = 'meta_escondida', respondida_em = now()
+   WHERE p.pessoa_id = p_pessoa AND p.estado = 'esperando' AND p.expira_em > now()
+     AND NOT coalesce((toada.restricoes(p_pessoa) ->> 'pausa_propostas')::boolean, false)
+     AND toada.proposta_da_pessoa(p_pessoa) IS NULL;
   IF EXISTS (SELECT 1 FROM toada.propostas WHERE pessoa_id = p_pessoa AND estado = 'esperando') THEN
     RETURN jsonb_build_object('ok', false, 'motivo', 'ja_tem_proposta');
   END IF;
@@ -1027,9 +1033,17 @@ RETURNS boolean
 LANGUAGE sql STABLE
 SET search_path = toada, public
 AS $fn$
+  -- Erra para o lado de recusar (o resumo recusado só avança, toada.pular_resumo): qualquer peso, quilo, magreza ou
+  -- gordura conta, menos as exceções explícitas do treino ("o peso do agachamento", "ciclo de treino"), tiradas antes.
+  WITH t AS (
+    SELECT regexp_replace(regexp_replace(' ' || toada.texto_normalizado(p_texto) || ' ',
+             ' peso (do|da|no|na|dos|das|de) (agachamento|supino|terra|levantamento|exercicio|barra|halter|halteres|anilha|anilhas|serie|series|leg|remada|desenvolvimento|rosca|treino|aparelho|maquina) ', ' ', 'g'),
+             ' ciclos? de treinos? ', ' ', 'g') AS x
+  )
   SELECT jsonb_array_length(toada.sinais_de_risco(p_texto, p_faixa) -> 'sinais') > 0
-      OR (' ' || toada.texto_normalizado(p_texto) || ' ') ~ ' (doenc|remedi|medicament|pressao|diabet|insulin|dor |dores|lesa|lesoe|sintom|gravid|gestac|amament|exame|cintura|imc |vomit|laxant|jejum|ansiedad|depress|terapi|psicolog|psiquiatr|medic|hospital|cirurgi|menstru|ciclo menstrual|sofriment|machuc|transtorno|compuls|engord|emagrec|balanca|gordura corporal|pesar|pesav|pesand|pesei|peso (corporal|do corpo|atual|ideal)|(meu|seu|sua|teu) peso|(perder|ganhar|perdeu|ganhou|perdi|ganhei) (peso|gordura|[0-9]+ ?(kg|quilos?))|(chegar|cheguei|chego|ficar|fiquei|estou|to|tou|voltar|voltei) (a |em |com )?[0-9]+ ?(kg|quilos?) )'
-      OR (' ' || toada.texto_normalizado(p_texto) || ' ') ~ '(kcal|calori|quilocal|[0-9] ?cal )';
+      OR (SELECT x FROM t) ~ ' (doenc|remedi|medicament|pressao|diabet|insulin|dor |dores|lesa|lesoe|sintom|gravid|gestac|amament|exame|cintura|imc |vomit|laxant|jejum|ansiedad|depress|terapi|psicolog|psiquiatr|medic|hospital|cirurgi|menstru|ciclo |sofriment|machuc|transtorno|compuls|engord|emagrec|balanca|peso|pesa |pesam |pesav|pesar|pesand|pesei|sobrepeso|obes|magr|gordura|quilo)'
+      OR (SELECT x FROM t) ~ '[0-9] ?(kg|kgs|quilos?) '
+      OR (SELECT x FROM t) ~ '(kcal|k cal|calori|quilocal|[0-9] ?cals? )';
 $fn$;
 COMMENT ON FUNCTION toada.tem_fato_de_saude(text, text) IS 'Verdadeiro quando o texto tem um sinal de risco ou uma palavra de saúde, do peso do corpo (não o da barra) ou da relação com a comida: o resumo da conversa nunca guarda isso (DEC-178).';
 
@@ -1314,11 +1328,13 @@ BEGIN
       'uso', v_i -> 'uso', 'custo_usd', v_custo,
       -- A 2ª mensagem do mesmo cenário lê do cache mais do que a 1ª (DEC-178): o fixo é o mesmo em todos os cenários da
       -- faixa, então só ler o cache não prova nada; ler mais prova que o bloco da pessoa e o começo da conversa ficaram iguais.
+      -- Sem a 1ª respondida (sem uso), não há com o que comparar: fica sem resposta (null), nunca "sim".
       'cache_ok', CASE WHEN (v_i ->> 'passo')::integer = 2 THEN
         coalesce((v_i -> 'uso' ->> 'cache_leitura')::integer, 0) >
-        coalesce((SELECT (x -> 'uso' ->> 'cache_leitura')::integer FROM jsonb_array_elements(p_itens) x
-                   WHERE x ->> 'cenario' = v_i ->> 'cenario' AND x ->> 'modelo' = v_i ->> 'modelo' AND x ->> 'passo' = '1'
-                     AND coalesce((x ->> 'sem_corte')::boolean, false) = coalesce((v_i ->> 'sem_corte')::boolean, false) LIMIT 1), 0) END);
+        (SELECT (x -> 'uso' ->> 'cache_leitura')::integer FROM jsonb_array_elements(p_itens) x
+          WHERE x ->> 'cenario' = v_i ->> 'cenario' AND x ->> 'modelo' = v_i ->> 'modelo' AND x ->> 'passo' = '1'
+            AND (x ->> 'status')::integer = 200 AND jsonb_typeof(x -> 'uso') = 'object'
+            AND coalesce((x ->> 'sem_corte')::boolean, false) = coalesce((v_i ->> 'sem_corte')::boolean, false) LIMIT 1) END);
   END LOOP;
   RETURN jsonb_build_object('ok', true, 'linhas', v_lin,
     'por_modelo', (SELECT coalesce(jsonb_object_agg(m, jsonb_build_object('custo_usd', c, 'passaram', p, 'respostas', n, 'cache_ok', k)), '{}'::jsonb)
@@ -1509,7 +1525,7 @@ AS $fn$
                                                                   'tela', m.tela, 'em', m.em) ORDER BY m.id)
                                FROM toada.mensagens m WHERE m.pessoa_id = p.id), '[]'::jsonb),
       'resumo', (SELECT jsonb_build_object('pediu', r.pediu, 'combinado', r.combinado, 'aberto', r.aberto, 'feito_em', r.feito_em)
-                   FROM toada.resumo_conversa r WHERE r.pessoa_id = p.id),
+                   FROM toada.resumo_conversa r WHERE r.pessoa_id = p.id AND r.modelo <> 'nenhum'),
       'propostas', coalesce((SELECT jsonb_agg(jsonb_build_object('meta', x.meta, 'direcao', x.direcao, 'antes', x.antes, 'depois', x.depois,
                                                                   'porque', x.porque, 'protocolo_usado', x.protocolo_usado, 'estado', x.estado,
                                                                   'criada_em', x.criada_em, 'respondida_em', x.respondida_em) ORDER BY x.criada_em)
