@@ -12,8 +12,8 @@ DEC-290), e o conteúdo fica mais rico, com a pesquisa e a engenharia do app con
 `toada-sistema` (o fluxo, [site.md](fluxo/site.md)) e no `toada` (a página inicial).
 
 - **O que entra:** duas partes novas, depois de "A Dani" e antes de "O que o Toada não é": **"Por dentro"** (a fase do
-  esforço, no túnel: o motor que calcula as metas por fórmulas estudadas, a Dani que conversa mas não inventa número,
-  a segurança que roda sem IA e pausa tudo diante de um sinal de risco, e os dados) e **"A pesquisa"** (a fase do
+  esforço, no túnel: o motor que calcula as metas por fórmulas estudadas, a Dani que conversa mas não dá o número
+  da proposta, a segurança que roda sem IA e para o que um sinal de risco pede, e onde ficam os dados) e **"A pesquisa"** (a fase do
   ritmo, na esfera: o número de fontes da DEC-295, por área, e as fontes mais fortes, com o nome, o ano e o link).
 - **Só o que existe:** cada frase sai do código ou dos documentos (o `app/motor.js` e a `toada.calcular_metas`,
   DEC-174; os passos da proposta, DEC-187; a segurança do workflow 21, `sql/024`; a Política, DEC-186), e cabe no
