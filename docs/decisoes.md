@@ -8,7 +8,7 @@ Próximo número livre: **DEC-208**.
 ## DEC-300 — A Polar: conectar e desconectar, com o token cifrado
 
 09/12/2026. Saiu no PR da conexão da Polar (entrega 3, a sessão F, a primeira da pilha), no `toada-sistema`: o
-`sql/069`, o workflow 43 e a Action. O número vem da faixa DEC-300 a DEC-309, que o orquestrador reservou à Polar. Aplica a DEC-086 e o acordo da Polar (3.3); a fila da Polar é só a Polar (DEC-203).
+`sql/045`, o workflow 43 e a Action. O número vem da faixa DEC-300 a DEC-309, que o orquestrador reservou à Polar. Aplica a DEC-086 e o acordo da Polar (3.3); a fila da Polar é só a Polar (DEC-203).
 
 - **As credenciais (o valor nunca entra no repositório):** o client id e o client secret ficam na credencial
   **"Polar AccessLink (Toada)"** do n8n, do tipo Basic Auth, que troca o código pelo token. O client id também fica no
