@@ -42,16 +42,24 @@ jobs:
       # A mesma versão do Playwright do toada (package.json de lá).
       - name: Instalar o Playwright
         run: npm install --no-save --no-package-lock playwright@1.63.0
-      - uses: actions/cache@v4
+      # O cache é gravado logo depois de instalar, mesmo que as jornadas quebrem depois (o actions/cache só grava no fim
+      # do job que passou, e a instalação do WebKit sem cache demora).
+      - uses: actions/cache/restore@v4
         id: cache
         with:
           path: ~/.cache/ms-playwright
           key: playwright-1.63.0-${{ matrix.navegador }}
       - name: Instalar o navegador
         if: steps.cache.outputs.cache-hit != 'true'
-        run: npx playwright install --with-deps ${{ matrix.navegador }}
+        timeout-minutes: 6
+        run: npx playwright install ${{ matrix.navegador }}
+      - uses: actions/cache/save@v4
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-1.63.0-${{ matrix.navegador }}
       - name: Dependências do navegador
-        if: steps.cache.outputs.cache-hit == 'true'
+        timeout-minutes: 8
         run: npx playwright install-deps ${{ matrix.navegador }}
       - name: Rodar as jornadas
         env:
