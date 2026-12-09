@@ -1,4 +1,4 @@
--- testes/sql/atividades.sql — O teste da corrida, da caminhada e da bike (sql/053, DEC-250, DEC-251): registrar, mudar,
+-- testes/sql/atividades.sql — O teste da corrida, da caminhada e da bike (sql/039, DEC-250, DEC-251): registrar, mudar,
 -- apagar e listar; o MET e o gasto; o maior treino dos últimos 30 dias; a semana do cardio com o limite 9 e o limite 14;
 -- a corrida de hoje com o preparo; os 14 a 17 anos; a conta à espera do responsável; o alerta que para o treino.
 --
