@@ -241,8 +241,9 @@ for (const ap of APARELHOS) {
     if (tipo !== 'firefox') opc.isMobile = ap.isMobile;
     const context = await browser.newContext(opc);
     let page = await context.newPage();
-    const erros = [];
+    const erros = [], chamadas = [];
     const ouvir = (page) => {
+    page.on('requestfailed', (r) => { if (r.url().includes('/webhook/')) chamadas.push(`falhou ${r.url().replace(/^.*\/webhook\//, '')}: ${r.failure()?.errorText || ''}`); });
     page.on('pageerror', (e) => erros.push({ caminho: page.url().replace(BASE, ''), o: `erro de JavaScript: ${String(e.message).split('\n')[0].slice(0, 160)}` }));
     page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) erros.push({ caminho: page.url().replace(BASE, ''), o: `console: ${m.text().slice(0, 160)}` }); });
     page.on('response', (r) => { if (r.url().startsWith(BASE) && r.status() === 404 && r.request().resourceType() !== 'document') erros.push({ caminho: page.url().replace(BASE, ''), o: `não carrega: ${r.url().replace(BASE, '')} (404)` }); });
@@ -257,6 +258,7 @@ for (const ap of APARELHOS) {
       if (req.method() === 'OPTIONS') { await route.fulfill({ status: 204, headers: cors }); return; }
       const caminho = new URL(req.url()).pathname.replace(/^.*\/webhook\//, '');
       let corpo = {}; try { corpo = JSON.parse(req.postData() || '{}'); } catch {}
+      chamadas.push(`${req.method()} ${caminho}`);
       await route.fulfill({ status: 200, contentType: 'application/json', headers: cors, body: JSON.stringify(resposta(caminho, corpo)) });
     });
     const ctx = {
@@ -274,7 +276,13 @@ for (const ap of APARELHOS) {
     };
     let ok = true, falha = '';
     try { await j.rodar(page, ctx); }
-    catch (e) { ok = false; falha = `${String(e.message).split('\n')[0].slice(0, 200)} (em ${page.url().replace(BASE, '')})`; }
+    catch (e) {
+      ok = false; falha = `${String(e.message).split('\n')[0].slice(0, 200)} (em ${page.url().replace(BASE, '')})`;
+      // O diagnóstico: o que a tela mostrava (erro, aviso) e as últimas chamadas ao servidor simulado.
+      const aviso = await page.evaluate(() => [...document.querySelectorAll('[role=alert], [role=status], .campo__erro')]
+        .filter((el) => !el.closest('[hidden]') && el.textContent.trim()).map((el) => el.textContent.trim().slice(0, 120)).join(' / ')).catch(() => '');
+      falha += `; a tela dizia: ${aviso || '(nada)'}; chamadas: ${chamadas.slice(-4).join(', ') || '(nenhuma)'}`;
+    }
     for (const e of erros) problemas.push({ jornada: j.nome, aparelho: ap.nome, ...e });
     resultado.push({ jornada: j.nome, aparelho: ap.nome, ok: ok && !problemas.some((p) => p.jornada === j.nome && p.aparelho === ap.nome), falha });
     await context.close();
