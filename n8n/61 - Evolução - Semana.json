@@ -1,0 +1,530 @@
+{
+  "name": "61 - Evolução - Semana",
+  "active": true,
+  "nodes": [
+    {
+      "id": "fcb2d11b-5f49-5755-a961-e2ed8112b2e8",
+      "name": "Leia-me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -560
+      ],
+      "parameters": {
+        "height": 640,
+        "width": 900,
+        "content": "## Evolução - Semana (o resumo e o ajuste da semana, E e E5)\n\nTodo dia às 19h (Brasília). As regras ficam no banco (sql/052, DEC-274); este workflow só as chama, uma pessoa de cada vez: o erro de uma não para as outras.\n\n1. **Ver a rodada** (toada.rodada_semana): marca a rodada do dia (a área do administrador acusa rotina parada depois de 26 horas) e devolve a semana a fechar: a desta semana no domingo, a anterior na segunda (quem ficou sem resumo no domingo). Nos outros dias, para aqui.\n2. **Listar as pessoas** (toada.pessoas_para_semana): as contas ativas, com o consentimento de saúde, ainda sem o resumo da semana (ou com o texto fixo que ainda pode ir à IA). Só o id.\n3. **Fechar a semana** (toada.fechar_semana): os números (fórmula fixa, nunca o peso), o texto fixo (fonte \"toada\") e, se a regra deixar (só 18 ou mais, 3 semanas de registro, 10 de 14 dias completos, sem outra proposta esperando), a proposta de ajuste da meta de calorias pelo gasto real, que a pessoa aplica pela rota de sempre (workflow 22). Não duplica: rodar de novo devolve o mesmo resumo.\n4. Se **vale a IA** (a porta aberta, as instruções da semana publicadas, a semana com registro): o **portão** (toada.exigir_ia) e o pedido pronto do banco (toada.pedido_resumo_semana: só os números, sem nome, sem peso, sem data de nascimento; uma vez por semana) → **Escrever o resumo** (a credencial \"Anthropic (Toada)\", saída estruturada, sem imagem) → **Salvar o resumo da Dani** (toada.salvar_resumo_semana: confere o texto; se não servir, fica o texto fixo; a proposta nunca vem da IA, só o porquê dela).\n\nA falha da IA vai ao administrador só com o tipo (DEC-018), pela própria toada.salvar_resumo_semana; o erro do banco, pelo \"Registrar falha do banco\". Nenhuma execução fica guardada (nem a de erro)."
+      }
+    },
+    {
+      "id": "28063d41-1e83-5dea-adb2-ec97dabb077a",
+      "name": "Todo dia às 19h",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        200
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 19,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "20894ce4-5480-5d00-9074-70315931a27b",
+      "name": "Ver a rodada",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        220,
+        200
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Marca a rodada do dia e devolve a semana a fechar: a desta semana no domingo, a anterior na segunda, vazia nos\n-- outros dias (toada.rodada_semana, sql/052).\nSELECT toada.rodada_semana() AS r;",
+        "options": {
+          "queryBatching": "independently"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "64f64bca-4357-5225-b0d5-38abe09d5dc1",
+      "name": "É dia de fechar?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        200
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "2f70cf5f-7b3b-54f2-ba1a-04ef9421eb64",
+              "leftValue": "={{ !!($json.r && $json.r.semana) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "6e8ed239-d398-5d46-8d53-2d6ae92b7c15",
+      "name": "Listar as pessoas",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        660,
+        120
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- As contas que ainda não têm o resumo da semana (toada.pessoas_para_semana, sql/052). Só o id, nunca dado de saúde.\nSELECT $1::date AS semana, pessoa_id FROM toada.pessoas_para_semana($1::date);",
+        "options": {
+          "queryReplacement": "={{ [ $json.r.semana ] }}",
+          "queryBatching": "independently"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "f0a2b80c-a2b5-5474-970e-6d25c15e95a9",
+      "name": "Fechar a semana",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        880,
+        120
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Os números, o texto fixo e, se a regra deixar, a proposta de ajuste (toada.fechar_semana, sql/052). Uma pessoa por\n-- vez, cada uma na sua transação: o erro de uma não para as outras. Não duplica.\nSELECT $1::uuid AS pessoa_id, toada.fechar_semana($1::uuid, $2::date) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.pessoa_id, $json.semana ] }}",
+          "queryBatching": "independently"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "dee2525f-73a7-5ec7-86ed-dd9e5093230a",
+      "name": "Vale a IA?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        120
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f7496b27-569e-5df6-9ae5-794dd1dfa421",
+              "leftValue": "={{ !!($json.r && $json.r.ok === true && $json.r.vale_ia === true) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "e14e59f7-8dbc-537a-91d3-c972c6d52ed1",
+      "name": "Montar o pedido do resumo",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1320,
+        40
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O portão (toada.exigir_ia, sql/019): sem o consentimento, a trava ou a IA ligada, para aqui e nada vai à IA. Depois, o\n-- corpo pronto do banco (toada.pedido_resumo_semana, sql/052): só os números da semana, sem nome nem peso, uma vez.\nSELECT $1::uuid AS pessoa_id, toada.exigir_ia($1::uuid) AS portao, toada.pedido_resumo_semana($1::uuid) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.pessoa_id ] }}",
+          "queryBatching": "independently"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "ebdfb6b4-3bf8-5512-b0c5-91852e51ecdd",
+      "name": "Pedido montado?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1540,
+        40
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "23db7273-eccc-56d0-b58e-19cd429b12b6",
+              "leftValue": "={{ !!($json.r && $json.r.ok === true) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "93dfbc5a-8357-5c3e-b415-cc63a656644e",
+      "name": "Escrever o resumo",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        1760,
+        -40
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "anthropicApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "anthropic-version",
+              "value": "2026-10-21"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $json.r.corpo }}",
+        "options": {
+          "timeout": 55000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          },
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 0
+            }
+          }
+        }
+      },
+      "credentials": {
+        "anthropicApi": {
+          "id": "ADvqsb6vqG9F9uK0",
+          "name": "Anthropic (Toada)"
+        }
+      }
+    },
+    {
+      "id": "a86dfaab-50f4-5d18-8972-583a994adc26",
+      "name": "Ler a resposta do resumo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1980,
+        -40
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Lê a resposta da API do Claude (a resposta inteira, sem erro de HTTP), uma pessoa por vez: o status, o stop_reason, o\n// texto da saída estruturada (o bloco de texto) e o uso em tokens, como o workflow 64. A falha vira um tipo para a\n// toada.salvar_resumo_semana (sql/052), nunca o texto do erro: 429 limite, 529 sobrecarga, 5xx servidor, 401 chave,\n// 403 permissão, sem crédito (o 400 que diz \"credit balance\"), outro 4xx pedido inválido, sem resposta rede. Um 200\n// sem a mensagem da API (sem o tipo \"message\") é falha do servidor (DEC-195). A recusa e a cortada vêm com 200: quem\n// diz que não serve é a conferência do banco (toada.conferir_semana_texto).\nconst pessoa = $('Montar o pedido do resumo').itemMatching($itemIndex).json.pessoa_id;\nconst j = $json || {};\nconst status = Number(j.statusCode || 0);\nconst b = j.body && typeof j.body === 'object' ? j.body : {};\nconst u = b.usage || {};\nconst uso = status === 200 && b.type === 'message' ? { modelo: String(b.model || ''), entrada: Number(u.input_tokens) || 0, cache_leitura: Number(u.cache_read_input_tokens) || 0,\n  cache_escrita: Number(u.cache_creation_input_tokens) || 0, saida: Number(u.output_tokens) || 0 } : null;\nlet tipo = '';\nif (!status) tipo = 'rede';\nelse if (status === 429) tipo = 'limite';\nelse if (status === 529) tipo = 'sobrecarga';\nelse if (status >= 500) tipo = 'servidor';\nelse if (status === 401) tipo = 'chave';\nelse if (status === 402 || (status === 400 && /credit balance/i.test(JSON.stringify(b.error || {})))) tipo = 'sem_credito';\nelse if (status === 403) tipo = 'permissao';\nelse if (status !== 200) tipo = 'pedido_invalido';\nelse if (b.type !== 'message') tipo = 'servidor';\nconst bloco = Array.isArray(b.content) ? b.content.find(c => c && c.type === 'text') : null;\nconst saida = { stop_reason: String(b.stop_reason || ''), texto: bloco ? String(bloco.text || '') : '' };\nreturn { json: { pessoa_id: pessoa, dados: JSON.stringify({ tipo, saida, uso }) } };\n"
+      }
+    },
+    {
+      "id": "722fc043-c122-571c-878e-2ed6b8120395",
+      "name": "Salvar o resumo da Dani",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        2200,
+        -40
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Confere o texto da Dani (toada.salvar_resumo_semana, sql/052): serviu, o resumo passa a ser dela e o porquê da\n-- proposta muda (o número nunca); não serviu ou falhou, fica o texto fixo, e a falha vai ao administrador só com o tipo.\nSELECT toada.salvar_resumo_semana($1::uuid, $2::jsonb) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.pessoa_id, $json.dados ] }}",
+          "queryBatching": "independently"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "f1d35f70-e0dd-522f-8cd5-2c78d9f0981f",
+      "name": "Registrar falha do banco",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1320,
+        420
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O banco falhou de verdade (as recusas das funções voltam pela saída normal): vai ao administrador só o workflow, o\n-- nó e o tipo (o código do Postgres), nunca a mensagem nem a pessoa, que podem ter dado de saúde (DEC-018). As outras\n-- pessoas seguem.\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '61 - Evolução - Semana', $prevNode.name, 'erro_do_banco' + (c => /^[0-9A-Z_]{4,20}$/.test(c) ? ':' + c : '')(String(($json.error && ($json.error.code || ($json.error.cause && $json.error.cause.code) || ($json.error.context && $json.error.context.code))) || '')) ] }}",
+          "queryBatching": "independently"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Todo dia às 19h": {
+      "main": [
+        [
+          {
+            "node": "Ver a rodada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ver a rodada": {
+      "main": [
+        [
+          {
+            "node": "É dia de fechar?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É dia de fechar?": {
+      "main": [
+        [
+          {
+            "node": "Listar as pessoas",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Listar as pessoas": {
+      "main": [
+        [
+          {
+            "node": "Fechar a semana",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fechar a semana": {
+      "main": [
+        [
+          {
+            "node": "Vale a IA?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vale a IA?": {
+      "main": [
+        [
+          {
+            "node": "Montar o pedido do resumo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Montar o pedido do resumo": {
+      "main": [
+        [
+          {
+            "node": "Pedido montado?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido montado?": {
+      "main": [
+        [
+          {
+            "node": "Escrever o resumo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Escrever o resumo": {
+      "main": [
+        [
+          {
+            "node": "Ler a resposta do resumo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ler a resposta do resumo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler a resposta do resumo": {
+      "main": [
+        [
+          {
+            "node": "Salvar o resumo da Dani",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Salvar o resumo da Dani": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "saveManualExecutions": false,
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "errorWorkflow": "nome:01 - Sistema - Falhas",
+    "timezone": "America/Sao_Paulo",
+    "executionOrder": "v1",
+    "availableInMCP": false,
+    "callerPolicy": "workflowsFromSameOwner"
+  }
+}

@@ -12,9 +12,9 @@
         -800
       ],
       "parameters": {
-        "height": 720,
+        "height": 820,
         "width": 680,
-        "content": "## Evolução - Dados (o app: E, E2, E3 e E4)\n\nQuatro webhooks do app (arvore.md, E, E2, E3 e E4). Todos leem o token do cabeçalho Authorization e chamam o **porteiro (workflow 03)**: só a própria pessoa (`quem` = pessoa) segue. POST (DEC-174).\n\n1. **/evolucao** {}: a **toada.evolucao** (sql/048, sql/049 e sql/051; DEC-270, DEC-271 e DEC-273): o que a seção Evolução mostra. O peso pela tendência e o resumo das medidas, de 18 anos em diante; de 14 a 17, o peso e a altura. Para todos, a constância (dias com treino na semana e no mês, contra o plano), a força (o recorde dos 30 dias, só 18+, e o exercício que subiu) e a corrida (os km da semana, o longão e a carga com a comparação, só 18+). As partes seguintes da entrega 4 acrescentam o resumo da semana, os marcos, os exames e os testes.\n2. **/evolucao/peso** {}: a **toada.evolucao_peso** (E2): a tendência e o gráfico das 8 semanas, as pesagens, a cintura, a cintura pela altura e a gordura estimada (as duas fechadas com o alerta de transtorno alimentar), com os dados do \"Por que este número\".\n3. **/evolucao/forca** {}: a **toada.evolucao_forca** (E3, sql/051, DEC-273): por exercício, nos últimos 28 dias, a carga do começo e do fim, as semanas e a máxima estimada pelo Epley (só 18+).\n4. **/evolucao/corrida** {}: a **toada.evolucao_corrida** (E4, sql/051, DEC-273): esta semana e as 3 anteriores (km, ritmo, longão), a carga da semana com a média das 4 anteriores e as sessões (só 18+; nunca \"risco\", DEC-063), o maior treino dos 30 dias e a Polar.\n\nSó lê as tabelas da musculação e da corrida (entregas 2 e 3). Sem o consentimento de saúde, ou com a conta à espera do responsável, nada. Sem IA. Nenhuma execução fica guardada."
+        "content": "## Evolução - Dados (o app: E, E2, E3, E4 e E5)\n\nCinco webhooks do app (arvore.md, E, E2, E3, E4 e E5). Todos leem o token do cabeçalho Authorization e chamam o **porteiro (workflow 03)**: só a própria pessoa (`quem` = pessoa) segue. POST (DEC-174).\n\n1. **/evolucao** {}: a **toada.evolucao** (sql/048, sql/049, sql/051 e sql/052; DEC-270, DEC-271, DEC-273 e DEC-274): o que a seção Evolução mostra. O peso pela tendência e o resumo das medidas, de 18 anos em diante; de 14 a 17, o peso e a altura. Para todos, a constância (dias com treino na semana e no mês, contra o plano), a força (o recorde dos 30 dias, só 18+, e o exercício que subiu) e a corrida (os km da semana, o longão e a carga com a comparação, só 18+). E o resumo da semana (o texto curto da última semana fechada, da Dani ou o fixo) e a proposta de ajuste que espera a resposta (só 18+; \"Aplicar\" vai à rota de sempre, workflow 22). As partes seguintes da entrega 4 acrescentam os marcos, os exames e os testes.\n2. **/evolucao/peso** {}: a **toada.evolucao_peso** (E2): a tendência e o gráfico das 8 semanas, as pesagens, a cintura, a cintura pela altura e a gordura estimada (as duas fechadas com o alerta de transtorno alimentar), com os dados do \"Por que este número\".\n3. **/evolucao/forca** {}: a **toada.evolucao_forca** (E3, sql/051, DEC-273): por exercício, nos últimos 28 dias, a carga do começo e do fim, as semanas e a máxima estimada pelo Epley (só 18+).\n4. **/evolucao/corrida** {}: a **toada.evolucao_corrida** (E4, sql/051, DEC-273): esta semana e as 3 anteriores (km, ritmo, longão), a carga da semana com a média das 4 anteriores e as sessões (só 18+; nunca \"risco\", DEC-063), o maior treino dos 30 dias e a Polar.\n5. **/evolucao/resumos** {}: a **toada.resumos_semana_lista** (E5, sql/052, DEC-274): os resumos da semana, do mais novo ao mais velho, até 52 (a semana, a fala, o que andou, o que travou, o que muda e a fonte). Quem escreve é o workflow 61.\n\nSó lê as tabelas da musculação e da corrida (entregas 2 e 3). Sem o consentimento de saúde, ou com a conta à espera do responsável, nada. Sem IA (o texto da Dani vem pronto do workflow 61). Nenhuma execução fica guardada."
       }
     },
     {
@@ -774,6 +774,173 @@
           "name": "Banco do Toada"
         }
       }
+    },
+    {
+      "id": "2c281d79-a99e-57fe-9a44-5f22c3564ebc",
+      "name": "Receber os resumos",
+      "webhookId": "cbb9596f-8515-5dea-b976-c564e32ee6a6",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        2200
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "evolucao/resumos",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      }
+    },
+    {
+      "id": "1af1aacf-22c0-52d8-af36-97a8d3eece28",
+      "name": "Ler os resumos",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        2200
+      ],
+      "parameters": {
+        "jsCode": "// Sem campos: Resumos da semana (E5).\nconst w = $('Receber os resumos').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\nreturn [{ json: { ok: true, token } }];\n"
+      }
+    },
+    {
+      "id": "a548818f-ab55-5218-8b30-07042c5cf696",
+      "name": "Pedido certo? (resumos)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "87575a8a-7a7a-524f-b03d-8af3123f208a",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "position": [
+        440,
+        2200
+      ]
+    },
+    {
+      "id": "0b99affd-9726-5131-9a22-5f7de652dbb2",
+      "name": "Conferir quem é (resumos)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        660,
+        2120
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "nome:03 - Sistema - Porteiro",
+          "mode": "id",
+          "cachedResultName": "03 - Sistema - Porteiro"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "cbacd637-169c-59cf-bf9b-2360796787d6",
+      "name": "É a própria pessoa? (resumos)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "51763918-2215-555c-994e-7fb09dcec15c",
+              "leftValue": "={{ $json.ok === true && $json.quem === 'pessoa' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "position": [
+        880,
+        2120
+      ]
+    },
+    {
+      "id": "43938a7c-cc88-5b43-8916-0936d5c6eae9",
+      "name": "Montar os resumos da semana",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1100,
+        2040
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- E5: os resumos da semana, do mais novo ao mais velho, até 52 (sql/052, DEC-274).\nSELECT toada.resumos_semana_lista($1::uuid) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.pessoa_id ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
     }
   ],
   "connections": {
@@ -1154,6 +1321,100 @@
       ]
     },
     "Montar a corrida e a bike": {
+      "main": [
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber os resumos": {
+      "main": [
+        [
+          {
+            "node": "Ler os resumos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler os resumos": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (resumos)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (resumos)": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é (resumos)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é (resumos)": {
+      "main": [
+        [
+          {
+            "node": "É a própria pessoa? (resumos)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É a própria pessoa? (resumos)": {
+      "main": [
+        [
+          {
+            "node": "Montar os resumos da semana",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar os resumos da semana": {
       "main": [
         [
           {

@@ -34,6 +34,9 @@ Em aberto da entrega 4 (evolução), de 09/12/2026 (reservadas Q-290 a Q-294):
 - **Q-290** (DEC-270) Com o alerta de transtorno alimentar, o peso pela tendência continua em Evolução (E e E2)? Os
   protocolos fecham a cintura pela altura e a gordura estimada, mas não dizem nada do peso. Sugestão: continua, como
   hoje, e o CRN decide na revisão dos protocolos (Q-155).
+- **Q-293** (DEC-274) O que é um dia completo no ajuste da semana? A DEC-062 tira os dias incompletos do gasto real e
+  deixa a regra para o protocolo, que ainda não diz. Hoje, completo é o dia com uma refeição ou mais. Sugestão: o dia
+  com 2 refeições ou mais e pelo menos metade da meta de calorias, até o CRN decidir na revisão dos protocolos (Q-155).
 
 ## Tarefas fora do esqueleto (DEC-031)
 

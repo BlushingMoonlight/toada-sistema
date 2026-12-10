@@ -143,6 +143,51 @@ Substitui o visual da página inicial da DEC-151 (o conteúdo, a ordem e a açã
 - **No `toada`:** `index.html`, `assets/design/pulso.css`, `assets/site/pulso.js`, `assets/vendor/three/` e os tokens
   (DEC-292), com o `verificar_design.mjs` (DEC-291). As capturas e o vídeo estão em [telas.md](design/telas.md).
 
+## DEC-274 — O resumo e o ajuste da semana
+
+09/12/2026. Entrega 4 (evolução), quinta parte. Saiu no `toada-sistema`: o `sql/052_resumo_semana.sql`, o workflow 61
+(`61 - Evolução - Semana`, novo), a rota `POST /evolucao/resumos` (E5) no workflow 62, as chaves `resumo` e `proposta`
+de `POST /evolucao` (E) e o teste `testes/sql/resumo_semana.sql`; as telas E e E5, no `toada`, usam estes nomes.
+Aplica as funcionalidades 8.05 e 8.06, a DEC-028, a DEC-029 e a DEC-062.
+
+- **A rotina:** o workflow 61 roda todo dia às 19h (Brasília) e marca a rodada todo dia, para a área do administrador
+  não acusar como parada uma rotina que só trabalha uma vez por semana (o aviso é depois de 26 horas). Ela só fecha a
+  semana no domingo (a semana de segunda a domingo) e na segunda (a semana anterior, para quem ficou sem resumo no
+  domingo). Uma pessoa por vez, cada uma na sua transação: o erro de uma não para as outras. Fechar de novo devolve o
+  mesmo resumo (uma linha por pessoa e semana).
+- **Os números (fórmula fixa, sem IA, nunca o peso):** os treinos feitos contra os do plano, os km de corrida, bike e
+  caminhada, o longão, o recorde da semana (só 18+), os dias com refeição, os dias com a proteína na meta (90% ou mais),
+  os dias com as calorias na meta (de 90% a 110%; só 18+ e com as calorias à vista), os dias com água registrada e os
+  abaixo da meta (menos de 90%; não entra com a restrição de líquido). Cada dia é comparado com a meta daquele dia.
+- **O texto fixo (fonte "toada"):** a fala (até 240 caracteres), o que andou (até 4), o que travou (até 3) e o que muda
+  (1 ou 2), em frases curtas sem emoji, sem promessa, sem "risco" e sem peso. É o que a pessoa vê sempre que a Dani
+  não escreve. Semana sem registro: "Nada registrado nesta semana".
+- **A Dani (fonte "dani"):** uma vez por semana, se a porta deixar (o consentimento da IA, a conversa aberta, que de 14
+  a 17 fica fechada até o trabalho de segurança para menores, e as instruções `semana.instrucoes` da faixa publicadas,
+  em rascunho até o Jean publicar). O pedido leva só os números da semana, sem nome, sem peso e sem data de
+  nascimento, e pede a saída estruturada (fala, andou, travou, muda e o porquê da proposta). A conferência no banco
+  (o tamanho, as listas, sem emoji, sem palavra proibida, sem caloria de 14 a 17 nem para quem esconde as calorias,
+  sem peso) decide: não serviu, fica o texto fixo; a recusa vai aos eventos de segurança; a falha do serviço vai ao
+  administrador só com o tipo (DEC-018). A proposta nunca vem da IA: a Dani só escreve o porquê dela.
+- **O ajuste (motor.md, peça 7):** só 18 ou mais, nunca com o alerta ou o histórico de transtorno alimentar, na
+  gestação, sem as calorias à vista, no modo cuidado, com as propostas pausadas, sem a meta calculada, nem quando a
+  meta de calorias que vale foi escolhida à mão em C8 (a que veio de uma proposta aplicada continua no ajuste). Só
+  depois de 3 semanas (a primeira refeição e a primeira pesagem 21 dias antes do domingo). A janela é de 14 dias; os
+  dias sem nenhuma refeição ficam fora (DEC-062); com menos de 10 dias completos, não ajusta; o peso é a tendência
+  (`sql/048`), com 2 dias de pesagem ou mais na janela. **Gasto real = média das calorias dos dias completos −
+  (variação da tendência em kg × 7700 ÷ 14).** A meta que ele pede guarda a diferença do objetivo (o déficit ou o
+  superávit do cálculo do dia). A proposta só sai com 50 kcal ou mais de diferença, muda no máximo 150 kcal (em
+  dezenas), fica dentro dos limites de "Mudar meta" e passa pela `toada.conferir_proposta`; se outra proposta espera
+  a resposta, não sai (uma por vez, J3). Vai à `propostas` (tipo "meta", calorias), com o `protocolo_usado` da regra
+  `ajuste_da_semana`, versão `rascunho-1`; "Aplicar" é a rota de sempre (workflow 22). O passo da proposta da semana é
+  o do gasto real, não o fixo de 100 kcal do J3.
+- **Para o app:** em E, `resumo` {semana, fala, fonte} ou nulo e `proposta` {id, meta, direcao, antes, depois, porque}
+  ou nula; em E5, `POST /evolucao/resumos` devolve {ok, resumos: [{semana, fala, andou, travou, muda, fonte}]}, do mais
+  novo ao mais velho, até 52. Os resumos entram em "Baixar meus dados" e saem com qualquer parte apagada.
+- **Fica para depois:** a energia disponível (motor.md, peça 9; DEC-055) e a chamada à conferência de segurança do
+  workflow 21 entram com a entrega da segurança: por enquanto, o 61 usa a `toada.conferir_proposta` direto, sem a
+  energia disponível. A definição de dia completo (hoje, uma refeição ou mais) espera o protocolo (Q-293).
+
 ## DEC-273 — A força, a corrida e a constância na evolução
 
 09/12/2026. Entrega 4 (evolução), quarta parte. Saiu no `toada-sistema`: o `sql/051_evolucao_treino.sql`, as rotas
