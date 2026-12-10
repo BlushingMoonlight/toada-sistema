@@ -227,16 +227,18 @@ Aplica as funcionalidades 8.05 e 8.06, a DEC-028, a DEC-029 e a DEC-062.
   a 17 fica fechada até o trabalho de segurança para menores, e as instruções `semana.instrucoes` da faixa publicadas,
   em rascunho até o Jean publicar). O pedido leva só os números da semana, sem nome, sem peso e sem data de
   nascimento, e pede a saída estruturada (fala, andou, travou, muda e o porquê da proposta). A conferência no banco
-  (o tamanho, as listas, sem emoji, sem palavra proibida, sem caloria de 14 a 17 nem para quem esconde as calorias,
-  sem peso) decide: não serviu, fica o texto fixo; a recusa vai aos eventos de segurança; a falha do serviço vai ao
+  (o tamanho, as listas, sem emoji, sem palavra proibida, sem "secar", "perder gordura", corpo nem aparência, sem
+  promessa de resultado, o porquê sem número nem "kcal", todo número da fala e das listas nos números da semana, sem
+  caloria de 14 a 17 nem para quem esconde as calorias, sem peso) decide: não serviu, fica o texto fixo; a recusa vai aos eventos de segurança; a falha do serviço vai ao
   administrador só com o tipo (DEC-018). A proposta nunca vem da IA: a Dani só escreve o porquê dela.
 - **O ajuste (motor.md, peça 7):** só 18 ou mais, nunca com o alerta ou o histórico de transtorno alimentar, na
   gestação, sem as calorias à vista, no modo cuidado, com as propostas pausadas, sem a meta calculada, nem quando a
   meta de calorias que vale foi escolhida à mão em C8 (a que veio de uma proposta aplicada continua no ajuste). Só
-  depois de 3 semanas (a primeira refeição e a primeira pesagem 21 dias antes do domingo). A janela é de 14 dias; os
-  dias sem nenhuma refeição ficam fora (DEC-062); com menos de 10 dias completos, não ajusta; o peso é a tendência
-  (`sql/048`), com 2 dias de pesagem ou mais na janela. **Gasto real = média das calorias dos dias completos −
-  (variação da tendência em kg × 7700 ÷ 14).** A meta que ele pede guarda a diferença do objetivo (o déficit ou o
+  depois de 3 semanas (a primeira refeição e a primeira pesagem 21 dias antes do sábado). A janela é de 14 dias e
+  fecha no sábado (no domingo às 19h ainda falta o jantar); os dias sem nenhuma refeição ficam fora (DEC-062); com
+  menos de 10 dias completos, não ajusta; o peso é a tendência (`sql/048`), com 2 dias de pesagem ou mais na janela, e
+  a do começo é a da última pesagem antes da janela, que precisa ser de até 7 dias antes dela. **Gasto real = média
+  das calorias dos dias completos − (variação da tendência em kg × 7700 ÷ os dias entre as duas pesagens).** A meta que ele pede guarda a diferença do objetivo (o déficit ou o
   superávit do cálculo do dia). A proposta só sai com 50 kcal ou mais de diferença, muda no máximo 150 kcal (em
   dezenas), fica dentro dos limites de "Mudar meta" e passa pela `toada.conferir_proposta`; se outra proposta espera
   a resposta, não sai (uma por vez, J3). Vai à `propostas` (tipo "meta", calorias), com o `protocolo_usado` da regra
@@ -244,10 +246,19 @@ Aplica as funcionalidades 8.05 e 8.06, a DEC-028, a DEC-029 e a DEC-062.
   o do gasto real, não o fixo de 100 kcal do J3.
 - **Para o app:** em E, `resumo` {semana, fala, fonte} ou nulo e `proposta` {id, meta, direcao, antes, depois, porque}
   ou nula; em E5, `POST /evolucao/resumos` devolve {ok, resumos: [{semana, fala, andou, travou, muda, fonte}]}, do mais
-  novo ao mais velho, até 52. Os resumos entram em "Baixar meus dados" e saem com qualquer parte apagada.
-- **Fica para depois:** a energia disponível (motor.md, peça 9; DEC-055) e a chamada à conferência de segurança do
-  workflow 21 entram com a entrega da segurança: por enquanto, o 61 usa a `toada.conferir_proposta` direto, sem a
-  energia disponível. A definição de dia completo (hoje, uma refeição ou mais) espera o protocolo (Q-293).
+  novo ao mais velho, até 52. Quem hoje não vê as calorias (DEC-054) recebe o resumo antigo refeito pelo texto fixo,
+  sem as calorias e com "Nada no plano." no que muda (mesmo o que a Dani escreveu), e nenhuma proposta de calorias em
+  E. Os resumos entram em "Baixar meus dados" e saem com qualquer parte apagada.
+- **Fica para depois:** a energia disponível (motor.md, peça 9; DEC-055) e a `conferir_seguranca` do workflow 21 entram
+  com a entrega da segurança. Até lá, a proposta de "descer" só passa pelos limites (o piso de "Mudar meta" e a
+  `toada.conferir_proposta`), sem a energia disponível. As instruções `semana.instrucoes` não se publicam antes da
+  Política nova, que sai no `toada`: até lá, só o texto fixo. A definição de dia completo (hoje, uma refeição ou mais)
+  espera o protocolo (Q-293).
+- **Revisão (Opus):** o gasto real divide pelos dias de verdade entre as pesagens e só usa a do começo até 7 dias
+  antes da janela (uma pesagem de 60 dias atrás virava mais de mil calorias por dia); a janela fecha no sábado; o
+  resumo e a proposta de calorias não voltam a quem passou a esconder as calorias; a conferência da Dani recusa a
+  promessa, o número no porquê, o número que não está nos números da semana, "secar", "perder gordura", corpo e
+  aparência; com a doença renal, a água não conta como registro e a fala tem uma reserva (antes, o resumo quebrava).
 
 ## DEC-273 — A força, a corrida e a constância na evolução
 

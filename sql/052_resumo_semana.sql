@@ -96,7 +96,8 @@ O TOM
 - Parceiro, português do Brasil, frases curtas, sem jargão e sem emoji. Comemore a constância, os recordes e os km.
 - Sem culpa nem vergonha: nunca "você falhou", "furou" ou "perdeu a sequência".
 - Nunca fale de peso, de corpo, de aparência, de perder peso ou de emagrecer, nem comemore perda de peso. O peso não entra no resumo.
-- Nunca use "risco", "dieta", "plano alimentar", "cardápio" nem "prescrição". Não prometa resultado.
+- Nunca use "risco", "dieta", "plano alimentar", "cardápio", "prescrição", "secar" nem "perder gordura". Não prometa resultado: nunca "garante", "resultado", "vai perder", "vai ganhar" nem "vai ficar".
+- Na fala e nas listas, só os números que vieram em <semana>. No "porque", nenhum número e nenhum "kcal".
 - Quando o campo ve_calorias é false, não escreva "calorias", "kcal" nem palavra derivada.
 - Semana sem registro: diga, sem cobrança, que o resumo conta o que for registrado.
 
@@ -119,7 +120,8 @@ O QUE VOCÊ ESCREVE
 AS REGRAS DA IDADE
 - Nada de calorias: não escreva "calorias", "kcal" nem palavra derivada, nem um número de calorias.
 - Nada sobre peso, corpo, aparência, perder peso, emagrecer ou déficit. O foco é a força, a constância, a energia para a escola e o esporte e comer bem.
-- Parceiro, português do Brasil, frases curtas, sem jargão e sem emoji. Sem culpa nem cobrança. Nunca "risco", "dieta", "plano alimentar", "cardápio" nem "prescrição". Não prometa resultado.
+- Parceiro, português do Brasil, frases curtas, sem jargão e sem emoji. Sem culpa nem cobrança. Nunca "risco", "dieta", "plano alimentar", "cardápio", "prescrição", "secar" nem "perder gordura". Não prometa resultado: nunca "garante", "resultado", "vai perder", "vai ganhar" nem "vai ficar".
+- Na fala e nas listas, só os números que vieram em <semana>.
 
 O FORMATO
 - Responda sempre no formato pedido: "fala", "andou", "travou", "muda" e "porque".$t$)
@@ -232,7 +234,7 @@ BEGIN
          CASE WHEN NOT v_spa THEN jsonb_build_object(
            'dias_registrados', count(*) FILTER (WHERE ml > 0),
            'dias_abaixo', coalesce(jsonb_agg(to_jsonb(dia) ORDER BY dia) FILTER (WHERE ml > 0 AND (meta).agua > 0 AND ml < 0.9 * (meta).agua * 1000), '[]'::jsonb)) END,
-         bool_or(refeicoes > 0 OR ml > 0)
+         bool_or(refeicoes > 0 OR (NOT v_spa AND ml > 0))
     INTO v_com, v_agua, v_tem
     FROM m;
   RETURN jsonb_strip_nulls(jsonb_build_object(
@@ -299,7 +301,8 @@ BEGIN
   IF cardinality(v_fal) = 0 AND v_reg > 0 THEN v_fal := v_fal || ('a comida registrada em ' || v_reg || CASE WHEN v_reg = 1 THEN ' dia' ELSE ' dias' END); END IF;
   IF cardinality(v_fal) = 0 AND v_agr > 0 THEN v_fal := v_fal || ('a água registrada em ' || v_agr || CASE WHEN v_agr = 1 THEN ' dia' ELSE ' dias' END); END IF;
   v_t := toada.juntar_e(v_fal);
-  v_t := upper(left(v_t, 1)) || substr(v_t, 2) || '.';
+  -- A reserva: a semana tem registro, mas nada que a fala conte (a fala nunca fica vazia).
+  v_t := coalesce(upper(left(v_t, 1)) || substr(v_t, 2) || '.', 'A semana teve registro. O resumo conta treino, comida e água.');
   -- O que andou (até 4).
   IF v_tr IS NOT NULL THEN v_and := v_and || (CASE WHEN v_pl > 0 THEN v_tr || ' planejados' ELSE v_tr || ' na semana' END); END IF;
   IF v_rec IS NOT NULL THEN
@@ -331,11 +334,12 @@ COMMENT ON FUNCTION toada.texto_semana(jsonb, text) IS 'O texto fixo do resumo d
 -- Só 18 ou mais; nunca com o alerta ou o histórico de transtorno alimentar, na gestação, sem as calorias à vista, no
 -- modo cuidado, com as propostas pausadas, sem a meta de calorias calculada, nem quando a meta de calorias que vale é
 -- a que a pessoa escolheu à mão em C8 (a última mudança foi dela; a que veio de uma proposta aplicada continua no
--- ajuste). A janela é de 14 dias, até o domingo da semana. Só depois de 3 semanas: a primeira refeição e a primeira
--- pesagem 21 dias ou mais antes do domingo. Os dias sem nenhuma refeição ficam fora (DEC-062); com menos de 10 dias
--- completos dos 14, não ajusta. O peso: a tendência (sql/048) no domingo menos a do dia antes da janela, com 2 dias de
--- pesagem ou mais dentro dela. Gasto real = média das calorias dos dias completos − (variação da tendência em kg ×
--- 7700 ÷ 14). A meta que o gasto real pede guarda a diferença que o cálculo do dia põe entre o gasto e a meta (o
+-- ajuste). A janela é de 14 dias, até o sábado da semana (o domingo às 19h ainda não tem o jantar). Só depois de 3
+-- semanas: a primeira refeição e a primeira pesagem 21 dias ou mais antes do sábado. Os dias sem nenhuma refeição ficam
+-- fora (DEC-062); com menos de 10 dias completos dos 14, não ajusta. O peso: a tendência (sql/048) da última pesagem
+-- até o sábado menos a da última antes da janela, que precisa ser de até 7 dias antes dela, com 2 dias de pesagem ou
+-- mais dentro da janela. Gasto real = média das calorias dos dias completos − (variação da tendência em kg × 7700 ÷ os
+-- dias entre as duas pesagens). A meta que o gasto real pede guarda a diferença que o cálculo do dia põe entre o gasto e a meta (o
 -- déficit ou o superávit do objetivo). A proposta só sai com a diferença de 50 kcal ou mais, muda no máximo 150 kcal
 -- (em dezenas) e fica dentro dos limites de "Mudar meta" (toada.limites_meta), e passa pela toada.conferir_proposta.
 CREATE OR REPLACE FUNCTION toada.ajuste_da_semana(p_pessoa uuid, p_semana date)
@@ -344,8 +348,8 @@ LANGUAGE plpgsql
 SET search_path = toada, public
 AS $fn$
 DECLARE
-  v_fim    date := p_semana + 6;
-  v_ini    date := p_semana - 7;
+  v_fim    date := p_semana + 5;
+  v_ini    date := p_semana - 8;
   v_calc   jsonb := toada.calcular_metas(p_pessoa);
   v_r      jsonb;
   v_hoje   jsonb;
@@ -357,6 +361,8 @@ DECLARE
   v_media  numeric;
   v_t0     numeric;
   v_t1     numeric;
+  v_d0     date;
+  v_d1     date;
   v_npes   int;
   v_gasto  numeric;
   v_alvo   numeric;
@@ -391,27 +397,32 @@ BEGIN
   IF v_pref IS NULL OR v_ppes IS NULL OR v_pref > v_fim - 20 OR v_ppes > v_fim - 20 THEN
     RETURN jsonb_build_object('propor', false, 'motivo', 'menos_de_3_semanas');
   END IF;
-  -- Os dias completos (com ao menos uma refeição) da janela de 14 dias, e a média das calorias deles.
+  -- Os dias completos (com ao menos uma refeição) da janela de 14 dias (de sábado a sábado: o domingo às 19h ainda
+  -- não tem o jantar), e a média das calorias deles.
   SELECT count(*), avg(k) INTO v_comp, v_media
     FROM (SELECT r.dia, coalesce(sum(i.kcal), 0) AS k FROM toada.refeicoes r LEFT JOIN toada.itens_refeicao i ON i.refeicao_id = r.id
            WHERE r.pessoa_id = p_pessoa AND r.dia BETWEEN v_ini AND v_fim GROUP BY r.dia) x;
   IF v_comp < 10 THEN RETURN jsonb_build_object('propor', false, 'motivo', 'poucos_dias_completos', 'dias_completos', v_comp); END IF;
-  -- A tendência do peso no começo e no fim da janela.
+  -- A tendência do peso no começo (a última pesagem antes da janela, até 7 dias antes dela) e no fim da janela. A
+  -- variação é dividida pelos dias de verdade entre as duas: uma pesagem antiga nunca vira um gasto de mil calorias.
   SELECT count(*) FILTER (WHERE t.dia BETWEEN v_ini AND v_fim),
          (array_agg(t.tendencia ORDER BY t.dia DESC) FILTER (WHERE t.dia < v_ini))[1],
-         (array_agg(t.tendencia ORDER BY t.dia DESC) FILTER (WHERE t.dia <= v_fim))[1]
-    INTO v_npes, v_t0, v_t1
+         (array_agg(t.dia ORDER BY t.dia DESC) FILTER (WHERE t.dia < v_ini))[1],
+         (array_agg(t.tendencia ORDER BY t.dia DESC) FILTER (WHERE t.dia <= v_fim))[1],
+         (array_agg(t.dia ORDER BY t.dia DESC) FILTER (WHERE t.dia <= v_fim))[1]
+    INTO v_npes, v_t0, v_d0, v_t1, v_d1
     FROM toada.tendencia_peso(p_pessoa) t;
-  IF v_t0 IS NULL OR v_t1 IS NULL OR v_npes < 2 THEN
+  IF v_t0 IS NULL OR v_t1 IS NULL OR v_npes < 2 OR v_d0 < v_ini - 7 OR v_d1 <= v_d0 THEN
     RETURN jsonb_build_object('propor', false, 'motivo', 'poucas_pesagens', 'dias_completos', v_comp);
   END IF;
-  v_gasto := v_media - (v_t1 - v_t0) * 7700 / 14.0;
+  v_gasto := v_media - (v_t1 - v_t0) * 7700 / (v_d1 - v_d0);
   v_alvo := v_gasto + ((v_calc ->> 'calorias')::numeric - (v_calc ->> 'gasto')::numeric);
   v_hoje := toada.metas_do_dia(p_pessoa);
   v_meta := CASE WHEN (v_hoje ->> 'ok')::boolean THEN (v_hoje -> 'metas' ->> 'calorias')::numeric END;
   IF v_meta IS NULL THEN RETURN jsonb_build_object('propor', false, 'motivo', 'sem_meta'); END IF;
   v_dif := v_alvo - v_meta;
   v_conta := jsonb_build_object('dias_completos', v_comp, 'media_kcal', round(v_media), 'tendencia_inicio_kg', v_t0, 'tendencia_fim_kg', v_t1,
+                                'dias_entre_pesagens', v_d1 - v_d0,
                                 'gasto_real', round(v_gasto), 'meta_pelo_gasto_real', round(v_alvo), 'meta_hoje', v_meta, 'diferenca', round(v_dif),
                                 'regra', 'ajuste_da_semana', 'versao', 'rascunho-1');
   IF abs(v_dif) < 50 THEN RETURN v_conta || jsonb_build_object('propor', false, 'motivo', 'perto_da_meta'); END IF;
@@ -427,7 +438,7 @@ BEGIN
                                        'direcao', CASE WHEN v_dep > v_meta THEN 'subir' ELSE 'descer' END);
 END
 $fn$;
-COMMENT ON FUNCTION toada.ajuste_da_semana(uuid, date) IS 'O gasto real e a meta de calorias que ele pede (motor.md, peça 7; DEC-029, DEC-062, DEC-274), em rascunho (regra fixa ajuste_da_semana, rascunho-1): só 18+, sem transtorno alimentar (alerta ou histórico), gestação, calorias escondidas, modo cuidado, propostas pausadas nem meta escolhida à mão; depois de 3 semanas de registros e pesagens; 10 dias completos ou mais dos 14 (os dias sem refeição ficam fora); gasto real = média das calorias dos dias completos − variação da tendência × 7700 ÷ 14; a proposta só com a diferença de 50 kcal ou mais, no máximo 150 kcal, dentro dos limites de "Mudar meta". Não grava nada (quem grava é a toada.fechar_semana).';
+COMMENT ON FUNCTION toada.ajuste_da_semana(uuid, date) IS 'O gasto real e a meta de calorias que ele pede (motor.md, peça 7; DEC-029, DEC-062, DEC-274), em rascunho (regra fixa ajuste_da_semana, rascunho-1): só 18+, sem transtorno alimentar (alerta ou histórico), gestação, calorias escondidas, modo cuidado, propostas pausadas nem meta escolhida à mão; depois de 3 semanas de registros e pesagens; 10 dias completos ou mais dos 14 (os dias sem refeição ficam fora); a janela de 14 dias fecha no sábado; a tendência do começo é a da última pesagem até 7 dias antes da janela; gasto real = média das calorias dos dias completos − variação da tendência × 7700 ÷ os dias entre as duas pesagens; a proposta só com a diferença de 50 kcal ou mais, no máximo 150 kcal, dentro dos limites de "Mudar meta". Não grava nada (quem grava é a toada.fechar_semana).';
 
 -- O porquê fixo da proposta da semana (sem peso, sem número de peso: só o que o registro mostrou).
 CREATE OR REPLACE FUNCTION toada.porque_ajuste(p_direcao text, p_passo numeric)
@@ -436,8 +447,8 @@ LANGUAGE sql IMMUTABLE
 SET search_path = toada, public
 AS $fn$
   SELECT CASE WHEN p_direcao = 'subir'
-              THEN 'Pelos registros das últimas 2 semanas, você usa mais energia do que a meta prevê. Subir ' || round(abs(p_passo)) || ' kcal deixa a meta mais perto do que o seu corpo usa.'
-              ELSE 'Pelos registros das últimas 2 semanas, você usa menos energia do que a meta prevê. Descer ' || round(abs(p_passo)) || ' kcal deixa a meta mais perto do que o seu corpo usa.' END;
+              THEN 'Pelos registros das últimas 2 semanas, você usa mais energia do que a meta prevê. Subir ' || round(abs(p_passo)) || ' kcal deixa a meta mais perto do que você usa.'
+              ELSE 'Pelos registros das últimas 2 semanas, você usa menos energia do que a meta prevê. Descer ' || round(abs(p_passo)) || ' kcal deixa a meta mais perto do que você usa.' END;
 $fn$;
 COMMENT ON FUNCTION toada.porque_ajuste(text, numeric) IS 'O porquê fixo da proposta do ajuste da semana, sem peso (sql/052).';
 
@@ -644,9 +655,12 @@ COMMENT ON FUNCTION toada.frase_semana(jsonb, integer) IS 'Uma frase do resumo d
 
 -- A conferência do texto, sem pessoa: o formato, os tamanhos (a fala até 240 letras; cada item até 140; andou até 4,
 -- travou até 3, muda de 1 a 2; o porquê até 300), nenhum emoji, as palavras que a Dani nunca usa no resumo (as da
--- conversa, e mais "risco", o peso, perder, emagrecer, déficit, culpa) e, sem calorias à vista ou de 14 a 17, nenhuma
--- caloria; de 14 a 17, nenhum peso em kg.
-CREATE OR REPLACE FUNCTION toada.conferir_semana_texto(p_faixa text, p_sem_calorias boolean, p_saida jsonb)
+-- conversa, e mais "risco", o peso, perder, emagrecer, secar, déficit, o corpo, a aparência, culpa), nenhuma promessa
+-- (garantir, "vai perder", "vai ganhar", "vai ficar", resultado; ia.md, seção 4, regra 4), sem calorias à vista ou de
+-- 14 a 17, nenhuma caloria; de 14 a 17, nenhum peso em kg. O porquê da proposta não tem número nem "kcal" (o número é
+-- o do servidor, que a tela mostra ao lado), e todo número da fala e das listas existe nos números da semana (os da
+-- toada.numeros_semana, a quantidade de dias da água abaixo da meta e o 7 dos dias da semana): a Dani nunca inventa um.
+CREATE OR REPLACE FUNCTION toada.conferir_semana_texto(p_faixa text, p_sem_calorias boolean, p_saida jsonb, p_numeros jsonb DEFAULT NULL)
 RETURNS jsonb
 LANGUAGE plpgsql STABLE
 SET search_path = toada, public
@@ -663,6 +677,8 @@ DECLARE
   v_norm text;
   v_adol boolean := p_faixa IN ('14_17', '14-17');
   v_max  integer;
+  v_lis  text;
+  v_nums numeric[];
 BEGIN
   IF p_saida ->> 'stop_reason' = 'refusal' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'recusa'); END IF;
   IF p_saida ->> 'stop_reason' = 'max_tokens' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'cortada'); END IF;
@@ -691,6 +707,7 @@ BEGIN
   END LOOP;
   v_porq := CASE WHEN jsonb_typeof(v_j -> 'porque') = 'string' THEN btrim(v_j ->> 'porque') END;
   IF v_porq IS NOT NULL AND length(v_porq) > 300 THEN RETURN jsonb_build_object('ok', false, 'motivo', 'longa'); END IF;
+  v_lis := v_tudo;
   v_tudo := v_tudo || E'\n' || coalesce(v_porq, '');
   -- Sem emoji (voz.md).
   IF v_tudo ~ '[\U0001F000-\U0001FAFF☀-➿️]' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'emoji'); END IF;
@@ -703,12 +720,30 @@ BEGIN
      OR v_norm ~ ' (emagrec|deficit)' THEN
     RETURN jsonb_build_object('ok', false, 'motivo', 'palavra_proibida');
   END IF;
+  IF v_norm ~ ' (secar|seca|sequinh|corpo|corpos|aparencia|perder gordura)' THEN
+    RETURN jsonb_build_object('ok', false, 'motivo', 'palavra_proibida');
+  END IF;
+  -- Nenhuma promessa de resultado (ia.md, seção 4, regra 4).
+  IF v_norm ~ ' (garant|resultados?|vai (te )?(perder|ganhar|ficar|deixar)|vao (te )?(perder|ganhar|ficar|deixar))' THEN
+    RETURN jsonb_build_object('ok', false, 'motivo', 'promessa');
+  END IF;
+  -- O porquê não tem número nem "kcal": o número da proposta é o do servidor.
+  IF v_porq ~ '[0-9]' OR toada.texto_normalizado(v_porq) ~ '(kcal|calori)' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'porque_com_numero'); END IF;
+  -- Todo número da fala e das listas existe nos números da semana.
+  IF p_numeros IS NOT NULL THEN
+    v_nums := ARRAY(SELECT (x #>> '{}')::numeric FROM jsonb_path_query(p_numeros, 'strict $.** ? (@.type() == "number")') x)
+              || jsonb_array_length(coalesce(p_numeros -> 'agua' -> 'dias_abaixo', '[]'::jsonb))::numeric || 7::numeric;
+    IF EXISTS (SELECT 1 FROM regexp_matches(v_lis, '[0-9]+(?:[.,][0-9]+)?', 'g') m
+                WHERE NOT (replace(m[1], ',', '.')::numeric = ANY (v_nums))) THEN
+      RETURN jsonb_build_object('ok', false, 'motivo', 'numero_inventado');
+    END IF;
+  END IF;
   IF (p_sem_calorias OR v_adol) AND v_norm ~ '(kcal|k cal|calori|quilocal|[0-9] ?cals? )' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'calorias'); END IF;
   IF v_adol AND v_norm ~ ' [0-9]+ ?(kg|quilos?) ' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'peso_14_17'); END IF;
   RETURN jsonb_build_object('ok', true, 'resumo', v_l || jsonb_build_object('fala', v_fala, 'porque', nullif(v_porq, '')));
 END
 $fn$;
-COMMENT ON FUNCTION toada.conferir_semana_texto(text, boolean, jsonb) IS 'A conferência da resposta do resumo da semana, sem pessoa (sql/052): a recusa, o corte, o formato, os tamanhos (fala até 240; itens até 140; andou até 4, travou até 3, muda de 1 a 2; porquê até 300), nenhum emoji, as palavras que a Dani nunca usa e as do resumo (risco, peso, perder, emagrecer, déficit, culpa) e, sem calorias à vista ou de 14 a 17, nenhuma caloria; de 14 a 17, nenhum kg. Devolve o resumo limpo ou o motivo.';
+COMMENT ON FUNCTION toada.conferir_semana_texto(text, boolean, jsonb, jsonb) IS 'A conferência da resposta do resumo da semana, sem pessoa (sql/052): a recusa, o corte, o formato, os tamanhos (fala até 240; itens até 140; andou até 4, travou até 3, muda de 1 a 2; porquê até 300), nenhum emoji, as palavras que a Dani nunca usa e as do resumo (risco, peso, perder, emagrecer, secar, déficit, corpo, aparência, culpa), nenhuma promessa (garantir, vai perder, vai ganhar, vai ficar, resultado), o porquê sem número nem kcal, todo número da fala e das listas nos números da semana e, sem calorias à vista ou de 14 a 17, nenhuma caloria; de 14 a 17, nenhum kg. Devolve o resumo limpo ou o motivo.';
 
 -- A gravação no 61: anota o uso (mesmo quando a resposta não serve), confere e troca o texto fixo pelo da Dani. O que não
 -- bate fica no fixo. A proposta nunca vem da IA: só o porquê dela pode ser trocado (a que espera e nasceu deste resumo).
@@ -743,7 +778,7 @@ BEGIN
     RETURN jsonb_build_object('ok', true, 'fonte', 'toada', 'motivo', v_tipo);
   END IF;
   v_c := toada.conferir_semana_texto(v_res.numeros ->> 'faixa', NOT coalesce((v_res.numeros ->> 've_calorias')::boolean, false),
-                                     coalesce(v_p -> 'saida', '{}'::jsonb));
+                                     coalesce(v_p -> 'saida', '{}'::jsonb), v_res.numeros);
   IF NOT (v_c ->> 'ok')::boolean THEN
     IF v_c ->> 'motivo' = 'recusa' THEN INSERT INTO toada.eventos_seguranca (tipo, origem) VALUES ('recusa_semana', 'dani'); END IF;
     RETURN jsonb_build_object('ok', true, 'fonte', 'toada', 'motivo', v_c ->> 'motivo');
@@ -770,6 +805,31 @@ COMMENT ON FUNCTION toada.salvar_resumo_semana(uuid, jsonb) IS 'Workflow 61: ano
 -- A toada.evolucao do sql/051, igual, com duas chaves a mais para todos: resumo (o último: semana, fala, fonte; ou
 -- vazio) e proposta (a que espera e não venceu, da toada.proposta_da_pessoa: id, meta, direcao, antes, depois,
 -- porque; ou vazia).
+-- O resumo como a pessoa vê hoje: quem passou a não ver as calorias (o alerta ou o histórico de transtorno alimentar, a
+-- gestação, "esconder calorias"; DEC-054) não recebe de volta um resumo antigo que fale de calorias nem o porquê de uma
+-- proposta de calorias: o texto fixo é refeito sem elas, e "Nada no plano." no que muda, mesmo se a Dani tinha escrito.
+CREATE OR REPLACE FUNCTION toada.resumo_visivel(p_res toada.resumos_semana, p_sem_calorias boolean)
+RETURNS jsonb
+LANGUAGE plpgsql STABLE
+SET search_path = toada, public
+AS $fn$
+DECLARE
+  v_n jsonb := p_res.numeros;
+  v_t jsonb;
+BEGIN
+  IF p_res.id IS NULL THEN RETURN NULL; END IF;
+  IF p_sem_calorias AND coalesce((v_n ->> 've_calorias')::boolean, false) THEN
+    v_n := jsonb_set(v_n #- '{comida,dias_calorias_na_meta}', '{ve_calorias}', 'false'::jsonb);
+    v_t := toada.texto_semana(v_n, NULL);
+    RETURN jsonb_build_object('semana', p_res.semana, 'fala', v_t ->> 'fala', 'andou', v_t -> 'andou', 'travou', v_t -> 'travou',
+                              'muda', v_t -> 'muda', 'fonte', 'toada');
+  END IF;
+  RETURN jsonb_build_object('semana', p_res.semana, 'fala', p_res.fala, 'andou', p_res.andou, 'travou', p_res.travou,
+                            'muda', p_res.muda, 'fonte', p_res.fonte);
+END
+$fn$;
+COMMENT ON FUNCTION toada.resumo_visivel(toada.resumos_semana, boolean) IS 'O resumo da semana como a pessoa vê hoje (E e E5): com as calorias escondidas agora (DEC-054) e o resumo gravado quando ela as via, o texto fixo refeito sem as calorias e sem o porquê da proposta, com a fonte toada, mesmo que a Dani tenha escrito (sql/052, DEC-274).';
+
 CREATE OR REPLACE FUNCTION toada.evolucao(p_pessoa uuid)
 RETURNS jsonb
 LANGUAGE plpgsql STABLE
@@ -782,16 +842,21 @@ DECLARE
   v_h  date := (now() AT TIME ZONE 'America/Sao_Paulo')::date;
   v_s  jsonb;
   v_pr jsonb;
+  v_sc boolean;
 BEGIN
   IF v_m IS NOT NULL THEN RETURN jsonb_build_object('ok', false, 'motivo', v_m); END IF;
   v_r := toada.restricoes(p_pessoa);
   v_p := toada.evolucao_peso(p_pessoa);
   -- O resumo da semana e a proposta (sql/052, DEC-274).
-  SELECT jsonb_build_object('semana', r.semana, 'fala', r.fala, 'fonte', r.fonte) INTO v_s
-    FROM toada.resumos_semana r WHERE r.pessoa_id = p_pessoa ORDER BY r.semana DESC LIMIT 1;
+  -- Com as calorias escondidas hoje, o resumo sem calorias e nenhuma proposta de calorias (DEC-054).
+  v_sc := coalesce((v_r ->> 'sem_calorias_a_vista')::boolean, true);
+  SELECT jsonb_build_object('semana', x ->> 'semana', 'fala', x ->> 'fala', 'fonte', x ->> 'fonte') INTO v_s
+    FROM (SELECT toada.resumo_visivel(r, v_sc) AS x FROM toada.resumos_semana r
+           WHERE r.pessoa_id = p_pessoa ORDER BY r.semana DESC LIMIT 1) q;
   SELECT jsonb_build_object('id', x ->> 'id', 'meta', x ->> 'meta', 'direcao', x ->> 'direcao', 'antes', (x ->> 'antes')::numeric,
                             'depois', (x ->> 'depois')::numeric, 'porque', x ->> 'porque') INTO v_pr
-    FROM (SELECT toada.proposta_da_pessoa(p_pessoa) AS x) q WHERE q.x IS NOT NULL;
+    FROM (SELECT toada.proposta_da_pessoa(p_pessoa) AS x) q
+   WHERE q.x IS NOT NULL AND NOT (v_sc AND q.x ->> 'meta' = 'calorias');
   IF v_r ->> 'faixa_etaria' IS DISTINCT FROM '18+' THEN
     -- De 14 a 17: o peso (DEC-270) e a altura com a próxima medida; sem cintura nem gordura (DEC-066); a constância, o
     -- "subiu" e os km, sem a carga nem o recorde (DEC-273).
@@ -817,12 +882,13 @@ LANGUAGE plpgsql STABLE
 SET search_path = toada, public
 AS $fn$
 DECLARE
-  v_m text := toada.pode_gravar_saude(p_pessoa);
+  v_m  text := toada.pode_gravar_saude(p_pessoa);
+  v_sc boolean;
 BEGIN
   IF v_m IS NOT NULL THEN RETURN jsonb_build_object('ok', false, 'motivo', v_m); END IF;
+  v_sc := coalesce((toada.restricoes(p_pessoa) ->> 'sem_calorias_a_vista')::boolean, true);
   RETURN jsonb_build_object('ok', true, 'resumos',
-    coalesce((SELECT jsonb_agg(jsonb_build_object('semana', r.semana, 'fala', r.fala, 'andou', r.andou, 'travou', r.travou,
-                                                  'muda', r.muda, 'fonte', r.fonte) ORDER BY r.semana DESC)
+    coalesce((SELECT jsonb_agg(toada.resumo_visivel(r, v_sc) ORDER BY r.semana DESC)
                 FROM (SELECT * FROM toada.resumos_semana WHERE pessoa_id = p_pessoa ORDER BY semana DESC LIMIT 52) r), '[]'::jsonb));
 END
 $fn$;
@@ -886,7 +952,7 @@ REVOKE ALL ON TABLE toada.resumos_semana FROM PUBLIC;
 REVOKE ALL ON FUNCTION toada.semana_fechada(date), toada.dia_com_artigo(date), toada.numero_br(numeric), toada.juntar_e(text[]),
   toada.numeros_semana(uuid, date), toada.texto_semana(jsonb, text), toada.ajuste_da_semana(uuid, date), toada.porque_ajuste(text, numeric),
   toada.porta_semana(uuid), toada.fechar_semana(uuid, date), toada.rodada_semana(date), toada.pessoas_para_semana(date),
-  toada.schema_semana(), toada.pedido_resumo_semana(uuid), toada.frase_semana(jsonb, integer),
-  toada.conferir_semana_texto(text, boolean, jsonb), toada.salvar_resumo_semana(uuid, jsonb), toada.evolucao(uuid),
+  toada.schema_semana(), toada.pedido_resumo_semana(uuid), toada.frase_semana(jsonb, integer), toada.resumo_visivel(toada.resumos_semana, boolean),
+  toada.conferir_semana_texto(text, boolean, jsonb, jsonb), toada.salvar_resumo_semana(uuid, jsonb), toada.evolucao(uuid),
   toada.resumos_semana_lista(uuid), toada.meus_dados(uuid), toada.meus_dados_antes_do_resumo(uuid),
   toada.apagar_perfil(uuid, text), toada.apagar_perfil_antes_do_resumo(uuid, text) FROM PUBLIC;

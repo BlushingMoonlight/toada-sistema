@@ -64,6 +64,8 @@ DECLARE
   carla  uuid := gen_random_uuid();   -- histórico de transtorno alimentar: sem calorias nem proposta
   gil    uuid := gen_random_uuid();   -- nada registrado
   hugo   uuid := gen_random_uuid();   -- sem o consentimento de saúde
+  ivo    uuid := gen_random_uuid();   -- a pesagem de antes da janela é de 60 dias atrás → não propõe
+  rui    uuid := gen_random_uuid();   -- doença renal, só a água registrada (a água não conta) → a semana sem registro
   n      int := 0;
   r      jsonb;
   r2     jsonb;
@@ -74,26 +76,35 @@ BEGIN
   INSERT INTO toada.pessoas (id, email, nome, data_nascimento, estado, rotina_trabalho)
   SELECT v.id, v.nome || '@exemplo.test', initcap(v.nome), (current_date - make_interval(years => v.idade, days => 10))::date, 'ativa', 'sentado'
     FROM (VALUES (ana, 'ana', 32), (dora, 'dora', 30), (caio, 'caio', 35), (joao, 'joao', 35), (edu, 'edu', 27), (fabi, 'fabi', 31),
-                 (lucas, 'lucas', 15), (carla, 'carla', 26), (gil, 'gil', 45), (hugo, 'hugo', 40)) v (id, nome, idade);
+                 (lucas, 'lucas', 15), (carla, 'carla', 26), (gil, 'gil', 45), (hugo, 'hugo', 40),
+                 (ivo, 'ivo', 38), (rui, 'rui', 50)) v (id, nome, idade);
   INSERT INTO toada.corpo (pessoa_id, sexo_calculo, altura_cm)
   VALUES (ana, 'feminino', 168), (dora, 'feminino', 168), (caio, 'masculino', 180), (joao, 'masculino', 180), (edu, 'feminino', 165),
-         (fabi, 'feminino', 165), (lucas, 'masculino', 172), (carla, 'feminino', 163), (gil, 'masculino', 175), (hugo, 'masculino', 175);
+         (fabi, 'feminino', 165), (lucas, 'masculino', 172), (carla, 'feminino', 163), (gil, 'masculino', 175), (hugo, 'masculino', 175),
+         (ivo, 'masculino', 178), (rui, 'masculino', 170);
   INSERT INTO toada.saude (pessoa_id, dor_peito, tontura_desmaio, problema_coracao, pressao_sem_controle, medico_evitar, osso_articulacao,
                            outra_cronica, remedio_cronico, doenca_renal, diabetes_insulina, remedio_emagrecer, historico_ta, gestacao, liberacao_medica)
-  SELECT x, false, false, false, false, false, false, false, false, false,
+  SELECT x, false, false, false, false, false, false, false, false, x = rui,
          CASE WHEN x = lucas THEN NULL ELSE 'nao' END, CASE WHEN x = lucas THEN NULL ELSE 'nao' END,
          CASE WHEN x = carla THEN 'sim' WHEN x = lucas THEN NULL ELSE 'nao' END, 'nao', NULL
-    FROM unnest(ARRAY[ana, dora, caio, joao, edu, fabi, lucas, carla, gil, hugo]) x;
+    FROM unnest(ARRAY[ana, dora, caio, joao, edu, fabi, lucas, carla, gil, hugo, ivo, rui]) x;
   INSERT INTO toada.objetivos (pessoa_id, objetivo, modalidades, local_treino, dias_treino)
   SELECT x, CASE WHEN x IN (ana, dora) THEN 'perder_gordura' WHEN x = lucas THEN 'ganhar_massa' ELSE 'manter' END,
          ARRAY['musculacao'], 'academia_completa', 3
-    FROM unnest(ARRAY[ana, dora, caio, joao, edu, fabi, lucas, carla, gil, hugo]) x;
+    FROM unnest(ARRAY[ana, dora, caio, joao, edu, fabi, lucas, carla, gil, hugo, ivo, rui]) x;
   INSERT INTO toada.consentimentos (pessoa_id, tipo, dado, versao_texto, registrado_em)
-  SELECT x, 'saude', true, 't1', now() - interval '60 days' FROM unnest(ARRAY[ana, dora, caio, joao, edu, fabi, lucas, carla, gil]) x;
+  SELECT x, 'saude', true, 't1', now() - interval '60 days' FROM unnest(ARRAY[ana, dora, caio, joao, edu, fabi, lucas, carla, gil, ivo, rui]) x;
 
-  -- Os pesos (iguais: a tendência não muda), um antes da janela de 14 dias e três dentro.
+  -- Os pesos (iguais: a tendência não muda): dois antes da janela de 14 dias (que vai de s − 8 ao sábado, s + 5), o
+  -- último deles até 7 dias antes dela, e três dentro.
   PERFORM pg_temp.pesar(x, d, CASE WHEN x IN (caio, joao) THEN 80 WHEN x = lucas THEN 58 ELSE 70 END)
-     FROM unnest(ARRAY[ana, dora, caio, joao, edu, fabi, lucas, carla]) x, unnest(ARRAY[s - 20, s - 5, s + 2, s + 5]) d;
+     FROM unnest(ARRAY[ana, dora, caio, joao, edu, fabi, lucas, carla]) x, unnest(ARRAY[s - 20, s - 12, s - 5, s + 2, s + 5]) d;
+  -- O Ivo: 80 kg há 60 dias e 78 kg dentro da janela; nenhuma pesagem perto do começo dela.
+  PERFORM pg_temp.pesar(ivo, s - 60, 80);
+  PERFORM pg_temp.pesar(ivo, d, 78) FROM unnest(ARRAY[s - 5, s + 2, s + 5]) d;
+  PERFORM pg_temp.comer(ivo, s - 60, s + 6, 1800, 130);
+  -- O Rui (doença renal: sem a meta de água): só a água registrada.
+  PERFORM pg_temp.beber(rui, s + k, 1000) FROM generate_series(0, 6) k;
   -- A comida.
   PERFORM pg_temp.comer(ana, s - 20, s + 6, 2000, 140);
   PERFORM pg_temp.comer(dora, s - 20, s + 6, 1400, 140);
@@ -141,7 +152,8 @@ BEGIN
     n := n + 1; ASSERT r ->> 'fala' = 'A proteína na meta em 7 dias.', 'Ana: a fala sem corrida; veio ' || (r ->> 'fala');
   END IF;
   n := n + 1; ASSERT (r -> 'muda' ->> 0) LIKE 'Pelos registros das últimas 2 semanas%Subir 150 kcal%', 'Ana: o que muda é o porquê da proposta; veio ' || (r -> 'muda')::text;
-  n := n + 1; ASSERT (r -> 'ajuste' ->> 'dias_completos')::int = 14 AND (r -> 'ajuste' ->> 'gasto_real')::int = 2000, 'Ana: 14 dias completos, gasto real 2.000; veio ' || (r -> 'ajuste')::text;
+  n := n + 1; ASSERT (r -> 'ajuste' ->> 'dias_completos')::int = 14 AND (r -> 'ajuste' ->> 'gasto_real')::int = 2000
+                 AND (r -> 'ajuste' ->> 'dias_entre_pesagens')::int = 17, 'Ana: 14 dias completos, gasto real 2.000, 17 dias entre as pesagens; veio ' || (r -> 'ajuste')::text;
   SELECT to_jsonb(p) INTO r2 FROM toada.propostas p WHERE p.pessoa_id = ana AND p.estado = 'esperando';
   n := n + 1; ASSERT r2 ->> 'meta' = 'calorias' AND r2 ->> 'direcao' = 'subir' AND (r2 ->> 'antes')::numeric = 1429 AND (r2 ->> 'depois')::numeric = 1579,
                  'Ana: sobe no máximo 150 kcal, de 1.429 para 1.579; veio ' || r2::text;
@@ -197,6 +209,28 @@ BEGIN
   n := n + 1; ASSERT pg_temp.texto(lucas) || pg_temp.texto(carla) !~* 'calori|kcal|peso', 'Lucas e Carla: nenhuma caloria nem peso no texto';
   n := n + 1; ASSERT (SELECT numeros ->> 'faixa' FROM toada.resumos_semana WHERE pessoa_id = lucas) = '14_17', 'Lucas: a faixa';
 
+  -- 9b. O gasto real: a pesagem de 60 dias atrás não serve de começo (seria 2 kg ÷ 14 dias, mais de mil calorias por
+  -- dia); com uma pesagem até 7 dias antes da janela, a variação é dividida pelos dias de verdade entre as duas.
+  PERFORM toada.fechar_semana(ivo, s);
+  n := n + 1; ASSERT (SELECT ajuste ->> 'motivo' FROM toada.resumos_semana WHERE pessoa_id = ivo) = 'poucas_pesagens', 'Ivo: a pesagem de 60 dias atrás não conta';
+  n := n + 1; ASSERT NOT EXISTS (SELECT 1 FROM toada.propostas WHERE pessoa_id = ivo), 'Ivo: nenhuma proposta';
+  PERFORM pg_temp.pesar(ivo, s - 12, 79);
+  r := toada.ajuste_da_semana(ivo, s);
+  n := n + 1; ASSERT (r ->> 'dias_entre_pesagens')::int = 17
+                 AND abs((r ->> 'gasto_real')::numeric - ((r ->> 'media_kcal')::numeric - ((r ->> 'tendencia_fim_kg')::numeric - (r ->> 'tendencia_inicio_kg')::numeric) * 7700 / 17)) <= 1
+                 AND (r ->> 'gasto_real')::numeric BETWEEN 1800 AND 2400, 'Ivo: a variação dividida pelos 17 dias entre as pesagens; veio ' || r::text;
+  -- A janela fecha no sábado: a comida do domingo não entra na média.
+  PERFORM pg_temp.comer(ana, s + 6, s + 6, 9000, 10);
+  n := n + 1; ASSERT (toada.ajuste_da_semana(ana, s) ->> 'media_kcal')::int = 2000, 'a janela fecha no sábado: o domingo fica fora';
+
+  -- 9c. A doença renal com só a água: a água não conta (sem a meta de água), a semana fica sem registro, e a fala
+  -- nunca fica vazia.
+  r := toada.fechar_semana(rui, s);
+  n := n + 1; ASSERT r ->> 'ok' = 'true', 'Rui: fecha sem quebrar; veio ' || r::text;
+  n := n + 1; ASSERT (SELECT (numeros ->> 'sem_registro')::boolean AND NOT numeros ? 'agua' AND fala LIKE 'Nada registrado%' FROM toada.resumos_semana WHERE pessoa_id = rui),
+                 'Rui: só a água que não conta, semana sem registro';
+  n := n + 1; ASSERT toada.texto_semana('{"sem_registro": false}'::jsonb, NULL) ->> 'fala' IS NOT NULL, 'a fala de reserva';
+
   -- 10. Nada registrado: o texto de quem ainda não registrou, sem cobrança, e nada vai à IA.
   r := toada.fechar_semana(gil, s);
   n := n + 1; ASSERT r ->> 'vale_ia' = 'false', 'Gil: semana vazia não vai à IA';
@@ -246,6 +280,37 @@ BEGIN
                    'texto', '{"fala": "Semana com risco de lesão.", "andou": [], "travou": [], "muda": ["Nada no plano."], "porque": ""}')) ->> 'motivo' = 'palavra_proibida',
                  'nunca "risco"';
   n := n + 1; ASSERT toada.conferir_semana_texto('adulto', false, jsonb_build_object('stop_reason', 'refusal', 'texto', '')) ->> 'motivo' = 'recusa', 'a recusa';
+  -- A promessa, o número no porquê, as palavras novas e o número inventado.
+  n := n + 1; ASSERT toada.conferir_semana_texto('adulto', false, jsonb_build_object('stop_reason', 'end_turn',
+                   'texto', '{"fala": "Boa semana.", "andou": [], "travou": [], "muda": ["Nada no plano."], "porque": "Descer 400 kcal vai te deixar mais leve e garante resultado."}')) ->> 'ok' = 'false',
+                 'o porquê com número e promessa: recusa';
+  n := n + 1; ASSERT toada.conferir_semana_texto('adulto', false, jsonb_build_object('stop_reason', 'end_turn',
+                   'texto', '{"fala": "Boa semana.", "andou": [], "travou": [], "muda": ["Nada no plano."], "porque": "Descer 150 kcal deixa a meta mais perto do que você usa."}')) ->> 'motivo' = 'porque_com_numero',
+                 'o porquê com número: recusa';
+  n := n + 1; ASSERT toada.conferir_semana_texto('adulto', false, jsonb_build_object('stop_reason', 'end_turn',
+                   'texto', '{"fala": "Boa semana.", "andou": [], "travou": [], "muda": ["Nada no plano."], "porque": "Descer a meta de calorias ajuda."}')) ->> 'motivo' = 'porque_com_numero',
+                 'o porquê com calorias: recusa';
+  n := n + 1; ASSERT toada.conferir_semana_texto('adulto', false, jsonb_build_object('stop_reason', 'end_turn',
+                   'texto', '{"fala": "Desse jeito você vai ficar mais forte.", "andou": [], "travou": [], "muda": ["Nada no plano."], "porque": ""}')) ->> 'motivo' = 'promessa',
+                 'a promessa na fala: recusa';
+  n := n + 1; ASSERT toada.conferir_semana_texto('adulto', false, jsonb_build_object('stop_reason', 'end_turn',
+                   'texto', '{"fala": "Boa semana.", "andou": ["Um passo para o resultado"], "travou": [], "muda": ["Nada no plano."], "porque": ""}')) ->> 'motivo' = 'promessa',
+                 'a promessa na lista: recusa';
+  n := n + 1; ASSERT toada.conferir_semana_texto('adulto', false, jsonb_build_object('stop_reason', 'end_turn',
+                   'texto', '{"fala": "Semana boa para secar.", "andou": [], "travou": [], "muda": ["Nada no plano."], "porque": ""}')) ->> 'motivo' = 'palavra_proibida'
+                 AND toada.conferir_semana_texto('adulto', false, jsonb_build_object('stop_reason', 'end_turn',
+                   'texto', '{"fala": "O seu corpo respondeu bem.", "andou": [], "travou": [], "muda": ["Nada no plano."], "porque": ""}')) ->> 'motivo' = 'palavra_proibida'
+                 AND toada.conferir_semana_texto('adulto', false, jsonb_build_object('stop_reason', 'end_turn',
+                   'texto', '{"fala": "Boa semana.", "andou": ["Foco em perder gordura"], "travou": [], "muda": ["Cuidar da aparência"], "porque": ""}')) ->> 'motivo' = 'palavra_proibida',
+                 'secar, corpo, perder gordura e aparência: recusa';
+  SELECT numeros INTO r2 FROM toada.resumos_semana WHERE pessoa_id = ana AND semana = s;
+  n := n + 1; ASSERT toada.conferir_semana_texto('adulto', false, jsonb_build_object('stop_reason', 'end_turn',
+                   'texto', '{"fala": "12 treinos e a proteína na meta em 7 dias.", "andou": [], "travou": [], "muda": ["Nada no plano."], "porque": ""}'), r2) ->> 'motivo' = 'numero_inventado',
+                 'o número que não está nos números da semana: recusa';
+  n := n + 1; ASSERT toada.conferir_semana_texto('adulto', false, jsonb_build_object('stop_reason', 'end_turn',
+                   'texto', '{"fala": "A proteína na meta em 7 dias.", "andou": [], "travou": ["A água ficou abaixo da meta em 2 dias"], "muda": ["Nada no plano."], "porque": ""}'), r2) ->> 'ok' = 'true',
+                 'os números da semana passam; veio ' || toada.conferir_semana_texto('adulto', false, jsonb_build_object('stop_reason', 'end_turn',
+                   'texto', '{"fala": "A proteína na meta em 7 dias.", "andou": [], "travou": ["A água ficou abaixo da meta em 2 dias"], "muda": ["Nada no plano."], "porque": ""}'), r2)::text;
   -- O Caio: a resposta boa troca o fixo pelo da Dani e o porquê da proposta; o número continua o do servidor.
   PERFORM toada.fechar_semana(caio, s);
   r := toada.pedido_resumo_semana(caio);
@@ -286,6 +351,21 @@ BEGIN
                  'E5: as chaves de cada resumo';
   n := n + 1; ASSERT (SELECT ajuste ->> 'motivo' FROM toada.resumos_semana WHERE pessoa_id = ana AND semana = s - 7) = 'menos_de_3_semanas',
                  'a semana anterior da Ana: ainda sem 3 semanas';
+
+  -- 12b. Quem passou a não ver as calorias (gestação, histórico de transtorno alimentar; DEC-054) não recebe de volta
+  -- o resumo que falava delas nem a proposta de calorias, mesmo o que a Dani escreveu.
+  n := n + 1; ASSERT (toada.resumos_semana_lista(dora) -> 'resumos' -> 0)::text ILIKE '%calorias%', 'Dora: antes, as calorias no resumo';
+  UPDATE toada.saude SET gestacao = 'gravida' WHERE pessoa_id IN (ana, dora);
+  UPDATE toada.saude SET historico_ta = 'sim' WHERE pessoa_id = caio;
+  r := toada.evolucao(dora);
+  n := n + 1; ASSERT r -> 'resumo' ->> 'fala' !~* 'calori|kcal' AND r -> 'resumo' ->> 'fonte' = 'toada', 'Dora: E sem as calorias; veio ' || (r -> 'resumo')::text;
+  n := n + 1; ASSERT (toada.resumos_semana_lista(dora) -> 'resumos' -> 0)::text !~* 'calori|kcal', 'Dora: E5 sem as calorias';
+  r := toada.evolucao(ana);
+  n := n + 1; ASSERT r -> 'proposta' = 'null'::jsonb, 'Ana: com as calorias escondidas, nenhuma proposta de calorias em E';
+  n := n + 1; ASSERT toada.resumos_semana_lista(ana) -> 'resumos' -> 0 -> 'muda' = '["Nada no plano."]'::jsonb, 'Ana: o "Subir 150 kcal" não volta';
+  r := toada.resumos_semana_lista(caio) -> 'resumos' -> 0;
+  n := n + 1; ASSERT r ->> 'fonte' = 'toada' AND r -> 'muda' = '["Nada no plano."]'::jsonb AND r::text !~* 'calori|kcal|energia pode descer',
+                 'Caio: o texto da Dani refeito sem calorias; veio ' || r::text;
 
   -- 13. Baixar meus dados e apagar.
   r := toada.meus_dados(caio);
