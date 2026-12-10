@@ -1,9 +1,10 @@
 # Índice das decisões que valem
 
-Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 197
+Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 198
 decisões valem; 22 substituídas por inteiro ficam de fora. Para ler uma, busque `## DEC-NNN` no decisoes.md e leia só
 o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 
+- **DEC-217** "Apagar a conversa" em V7, com a confirmação de nível 2 e o teto do dia que não abre de novo
 - **DEC-216** O Hoje completo: o nome, o consumo e a água no 23, o "Entendi" da energia baixa e a falha da IA na ordem
 - **DEC-215** A seção 7 do voz.md aprovada e publicada, com as palavras novas das listas de risco
 - **DEC-212** Os avisos no aparelho na entrega 1: a água, o "Avisos ligados" e a chave VAPID no banco
