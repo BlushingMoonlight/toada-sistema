@@ -46,11 +46,11 @@ DEC-290), e o conteúdo fica mais rico, com a pesquisa e a engenharia do app con
 continua **"Pedir para entrar"**, no começo e no fim, e "Entrar no app" continua discreto no topo. Nada muda no fluxo
 nem no site.
 
-## DEC-275 — Os exames: o servidor (workflow 65)
+## DEC-275 — Os exames: o servidor (workflow 65) e as telas E7, E7a, E7b e R7
 
 10/12/2026. Entrega 4 (evolução), sexta parte. Saiu no `toada-sistema`: o `sql/053_exames.sql`, o workflow
 `65 - Evolução - Exames` (as rotas `POST /exames`, `/exames/ler`, `/exames/salvar`, `/exames/marcador`,
-`/exames/corrigir`, `/exames/apagar` e `/exames/atendido`) e o teste `testes/sql/exames.sql`. Aplica as funcionalidades
+`/exames/corrigir`, `/exames/apagar` e `/exames/atendido`) e o teste `testes/sql/exames.sql`; no `toada`, as telas. Aplica as funcionalidades
 16.04, 16.05, 16.07 e 11.04 e as DEC-064, DEC-065, DEC-069, DEC-206 e DEC-209. As telas E7, E7a, E7b e R7, no `toada`,
 usam estes nomes.
 
@@ -72,7 +72,8 @@ usam estes nomes.
   marcador volta fora do corte num exame mais novo; apagar não o tira.
 - **O "falar com o médico":** de adulto, TFG abaixo de 30 sem doença renal marcada, ou glicemia de 126 ou mais, ou HbA1c
   de 6,5% ou mais sem diabetes com insulina marcado, abre o alerta novo `exame_medico`, que tira o déficit até "Já fui
-  atendido", e o app pergunta as condições (`perguntar_condicoes`).
+  atendido". A tela E7 mostra o aviso "Converse com um médico" com "Já falei com o médico"; a pergunta das condições
+  (`perguntar_condicoes`) fica para a tela das condições de saúde.
 - **De 14 a 17:** só o responsável envia, salva e corrige, pelo `vinculo_id` que o banco confere; o adolescente vê e
   apaga. Testosterona e estradiol não são aceitos. "Dentro" ou "fora" só com a faixa da idade do laudo. Tudo fica
   fechado até a chave `ia_14_a_17` (DEC-209).
@@ -82,6 +83,17 @@ usam estes nomes.
   margem de 2% quando o valor é convertido; o fator da HbA1c em mmol/mol, do cálcio e do magnésio; a glicose sem dizer o
   jejum lida como de jejum; o limite de 20 anos para a data da coleta; a linha com "idade" sai das linhas do PDF (a faixa
   por idade pode vir só pela foto).
+- **As telas (no `toada`, das pranchetas aprovadas, sem desenho novo):** Evolução ganha a linha "Exames" (E7). E7
+  mostra, nesta ordem, o valor crítico (a mensagem fixa, "Já tive atendimento" e "Ligar para o 192" como ação
+  principal), o "Converse com um médico", os exames, os marcadores com a faixa do laudo e, no fim e separado, "Apagar
+  exame" (com a escolha do exame e a pergunta na própria tela, nunca o `confirm()`). E7a: PDF ou foto, o consentimento
+  junto da primeira leitura, a coleta e o laboratório, um valor por vez ("Confere", "Mudar", "Não está no laudo"), o
+  crítico com o "Está igual no papel" a mais, e "Salvar" só com o conferido. E7b: o texto fixo, a linha do tempo, o
+  lado a lado com o diário (só adulto), e "Corrigir" e "Apagar este valor" no fim. R7: as mesmas telas na área do
+  responsável (`app/responsavel/`), com o `vinculo_id` do endereço, a partir de R2. O arquivo vive só na memória da
+  página até a leitura. Toques: E7 2; enviar, como a árvore (E7a); um marcador 3.
+- **Na Política:** a 2026-12-v9 diz que, pela foto do exame, vai só a tabela de resultados, e o que o papel mostrar vai
+  junto; o PDF é o caminho preferido, e o arquivo é apagado logo depois da leitura.
 - **O que ficou de fora:** a conversa da Dani sobre o exame (DEC-064), a tela das condições de saúde (o "Antes do uso")
   e o `exame_medico` em V6 (o Hoje não mostra esse alerta ainda).
 

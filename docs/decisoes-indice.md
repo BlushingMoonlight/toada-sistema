@@ -7,7 +7,7 @@ o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 - **DEC-296** Duas cenas novas na página inicial: "Por dentro" e "A pesquisa"
 - **DEC-295** As fontes do Toada, contadas por script
 - **DEC-294** A Q-295 respondida: a chamada continua "Pedir para entrar"
-- **DEC-275** Os exames: o servidor (workflow 65)
+- **DEC-275** Os exames: o servidor (workflow 65) e as telas E7, E7a, E7b e R7
 - **DEC-209** O laudo de 14 a 17 vai à IA para ser lido, como o de adulto
 - **DEC-208** O adolescente troca o e-mail do responsável a qualquer hora
 - **DEC-310** Os testes de ponta a ponta da entrega de sexta
