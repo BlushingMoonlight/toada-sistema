@@ -18,7 +18,7 @@ primeira e 32 px nas outras). Saiu no `toada` (os tokens, o `pulso.css` e a regr
   cada cena aparece. A primeira seção continua ocupando a tela (o anel e a chamada); a leitura do ritmo, embaixo, não
   cobre o texto dela.
 - **A conferência:** a regra 14 do `verificar_design.mjs` mede no navegador o espaço entre cada par de seções, no leve
-  e no 3D, em 390, 820 e 1024 px, e reprova se um deles divergir do token em mais de 1 px. Na versão de antes, ela
+  e no 3D, em 390, 820, 1024 e 1440 px, e reprova se um deles divergir do token em mais de 1 px. Na versão de antes, ela
   acusou 72 espaços fora.
 - **O desenho não muda:** as cenas, as formas, os ritmos e o texto ficam como estão (DEC-290, DEC-296).
 
