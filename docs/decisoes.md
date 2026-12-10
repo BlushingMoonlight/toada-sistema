@@ -170,7 +170,14 @@ funcionalidades 8.03, 8.04 e 8.10 e a DEC-063. Sem IA.
   de 0,8 ×, "mais leve"; no meio, "parecida". Sem 4 semanas desde o primeiro registro, sem média nem comparação. A
   carga nunca vira "risco": é uma comparação com a própria pessoa, sem alarme (DEC-063).
 - **De 14 a 17:** sem a carga (nem a da semana nem a de cada semana de E4), sem o recorde e sem a máxima estimada pelo
-  Epley; ficam a constância, o "subiu", os km e o longão, que a prancheta do adolescente mostra (DEC-120).
+  Epley; ficam a constância, o "subiu", os km e o longão, que a prancheta do adolescente mostra (DEC-120). Em E4, de
+  14 a 17, as barras são o longão de cada semana, com a regra do longão (sobe no máximo 5% por vez), sem a linha do
+  maior treino dos 30 dias, que é a regra de quem tem 18 ou mais.
+- **As telas (no `toada`):** as linhas Constância, Força e Corrida e bike em E, na ordem da árvore (a constância antes
+  do peso); E3, E4 e o "Por que esta carga da semana" (PQ), das pranchetas aprovadas (DEC-120). O toque de cada exercício
+  de E3 em T8 (a tela do exercício) entra num PR pequeno depois que a tela da entrega 2 estiver na `main`: até lá, a
+  lista só mostra os números, porque o site não publica um link para uma tela que ainda não existe. As barras de E4 não somam km de bike com km a pé: a pé quando há; senão,
+  a bike.
 
 ## DEC-272 — A bioimpedância pela foto: o servidor (workflow 64) e a tela E6a
 
