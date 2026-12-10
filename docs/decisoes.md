@@ -48,7 +48,7 @@ nem no site.
 
 ## DEC-275 — Os exames: o servidor (workflow 65) e as telas E7, E7a, E7b e R7
 
-10/12/2026. Entrega 4 (evolução), sexta parte. Saiu no `toada-sistema`: o `sql/053_exames.sql`, o workflow
+09/12/2026. Entrega 4 (evolução), sexta parte. Saiu no `toada-sistema`: o `sql/053_exames.sql`, o workflow
 `65 - Evolução - Exames` (as rotas `POST /exames`, `/exames/ler`, `/exames/salvar`, `/exames/marcador`,
 `/exames/corrigir`, `/exames/apagar` e `/exames/atendido`) e o teste `testes/sql/exames.sql`; no `toada`, as telas. Aplica as funcionalidades
 16.04, 16.05, 16.07 e 11.04 e as DEC-064, DEC-065, DEC-069, DEC-206 e DEC-209. As telas E7, E7a, E7b e R7, no `toada`,
