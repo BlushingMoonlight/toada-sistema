@@ -1,9 +1,10 @@
 # Índice das decisões que valem
 
-Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 195
+Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 196
 decisões valem; 22 substituídas por inteiro ficam de fora. Para ler uma, busque `## DEC-NNN` no decisoes.md e leia só
 o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 
+- **DEC-297** O mesmo respiro entre todas as seções da página inicial
 - **DEC-296** Duas cenas novas na página inicial: "Por dentro" e "A pesquisa"
 - **DEC-295** As fontes do Toada, contadas por script
 - **DEC-294** A Q-295 respondida: a chamada continua "Pedir para entrar"

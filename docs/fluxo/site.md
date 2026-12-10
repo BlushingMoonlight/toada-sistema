@@ -127,7 +127,8 @@ ficam como são; as do meio viram cenas, numeradas em ordem; "A pesquisa" ocupa 
 - **Os toques não mudam:** "Pedir para entrar" continua a 1 toque do início, no começo (a parte 2) e no fim (a
   chamada única, DEC-293 e DEC-294), e "Entrar no app" continua discreto no topo.
 - **Dois modos** (DEC-291): o **leve** é o padrão (sem JavaScript também): o anel desenhado, respirando devagar, e as
-  partes com a altura do texto. O **3D** entra por cima só no aparelho que aguenta; fica no leve com "Reduzir
+  partes com a altura do texto. Nos dois modos, o espaço entre o fim de uma parte e o começo da próxima é sempre o
+  mesmo (DEC-297): curto no leve; no 3D, a janela em que a forma de cada cena aparece. O **3D** entra por cima só no aparelho que aguenta; fica no leve com "Reduzir
   movimento" (aí o anel também fica parado), "Economia de dados", aparelho com menos de 4 núcleos ou de 4 GB, sem
   WebGL, ou quando o 3D não passa de 25 quadros por segundo (antes disso, ele desenha menos partículas e com menos
   resolução). O som e a inclinação só existem no 3D. O ritmo marcado pelo toque nunca passa de 160 por minuto. Para

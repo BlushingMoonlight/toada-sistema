@@ -1105,7 +1105,7 @@ Escrito em 06/12/2026. O fluxo está em [site.md](../fluxo/site.md). No `toada`,
 - **SI7 Um guia (o molde)** (`prototipo/site/guia.html`): [390 claro](capturas/site/guia-390-claro.png) · [escuro](capturas/site/guia-390-escuro.png) · [820 claro](capturas/site/guia-820-claro.png) · [escuro](capturas/site/guia-820-escuro.png)
 - **SI8 Política de Privacidade** (`prototipo/site/privacidade.html`): [390 claro](capturas/site/privacidade-390-claro.png) · [escuro](capturas/site/privacidade-390-escuro.png) · [820 claro](capturas/site/privacidade-820-claro.png) · [escuro](capturas/site/privacidade-820-escuro.png)
 
-**O Pulso: a página inicial em 3D (DEC-290 a DEC-296; capturas de 09/12/2026, no escuro, DEC-292):** cada parte é
+**O Pulso: a página inicial em 3D (DEC-290 a DEC-297; capturas de 10/12/2026, no escuro, DEC-292):** cada parte é
 uma cena, no 3D (as partículas) e na versão leve (o anel desenhado; "Reduzir movimento", aparelho fraco ou sem WebGL).
 As capturas do 3D saíram do Chromium sem placa de vídeo (desenho por software): no iPhone, as partículas aparecem
 mais lisas. O vídeo curto (31 s, 390 px) mostra os toques que marcam o ritmo e a rolagem do repouso ao esforço e de
@@ -1124,6 +1124,14 @@ volta: [pulso-390.mp4](capturas/site/pulso/pulso-390.mp4) (gravado antes de "Por
 - **11 Por que só por convite (o grupo pequeno)**: [3D 390](capturas/site/pulso/3d-390-11.png) · [3D 820](capturas/site/pulso/3d-820-11.png) · [leve 390](capturas/site/pulso/leve-390-11.png) · [leve 820](capturas/site/pulso/leve-820-11.png)
 - **12 Perguntas frequentes (Repouso)**: [3D 390](capturas/site/pulso/3d-390-12.png) · [3D 820](capturas/site/pulso/3d-820-12.png) · [leve 390](capturas/site/pulso/leve-390-12.png) · [leve 820](capturas/site/pulso/leve-820-12.png)
 - **13 Chamada final (Repouso, o anel)**: [3D 390](capturas/site/pulso/3d-390-13.png) · [3D 820](capturas/site/pulso/3d-820-13.png) · [leve 390](capturas/site/pulso/leve-390-13.png) · [leve 820](capturas/site/pulso/leve-820-13.png)
+
+**O respiro entre as seções (DEC-297; capturas de 10/12/2026):** a página inteira, antes e depois. Depois, o espaço
+entre o fim do texto de uma seção e o começo da próxima é o mesmo em todas: 40 px no leve e 60% da altura da tela no
+3D (506 px em 390, 708 px em 820 e 461 px em 1024 deitado), medido pela regra 14 do `verificar_design.mjs`. As
+capturas das 13 cenas acima já são as de depois.
+
+- **Leve**: [390 antes](capturas/site/pulso/respiro/antes-leve-390.png) → [depois](capturas/site/pulso/respiro/depois-leve-390.png) · [820 antes](capturas/site/pulso/respiro/antes-leve-820.png) → [depois](capturas/site/pulso/respiro/depois-leve-820.png) · [1024 antes](capturas/site/pulso/respiro/antes-leve-1024.png) → [depois](capturas/site/pulso/respiro/depois-leve-1024.png)
+- **3D (o desenho das seções, sem as partículas)**: [390 antes](capturas/site/pulso/respiro/antes-3d-390.png) → [depois](capturas/site/pulso/respiro/depois-3d-390.png) · [820 antes](capturas/site/pulso/respiro/antes-3d-820.png) → [depois](capturas/site/pulso/respiro/depois-3d-820.png) · [1024 antes](capturas/site/pulso/respiro/antes-3d-1024.png) → [depois](capturas/site/pulso/respiro/depois-3d-1024.png)
 
 **As páginas reais (na raiz do `toada`, sobre o workflow 16, com o servidor simulado; capturas de 06/12/2026):**
 

@@ -5,6 +5,23 @@ marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
 Próximo número livre: **DEC-210**.
 
+## DEC-297 — O mesmo respiro entre todas as seções da página inicial
+
+10/12/2026. Pedido do Jean, pelo orquestrador: o espaço entre as seções numeradas (01, 02, 03...) não era igual (no 3D,
+de 80 a 953 px, porque cada cena ocupava uma tela e o vazio dependia do tamanho do texto; no leve, 56 px depois da
+primeira e 32 px nas outras). Saiu no `toada` (os tokens, o `pulso.css` e a regra 14 do `verificar_design.mjs`) e aqui
+(a cópia do verificador, o [site.md](fluxo/site.md) e as capturas).
+
+- **O que vale:** a altura de cada seção acompanha o texto, e o espaço entre o fim do texto de uma e o começo do texto
+  da próxima é sempre o mesmo, o token `--cena-respiro`. Um token só, com um valor por modo, os dois no
+  `tokens.css`: 40 px (`--esp-8`) no leve e 60% da altura da tela no 3D, onde o respiro é a janela em que a forma de
+  cada cena aparece. A primeira seção continua ocupando a tela (o anel e a chamada); a leitura do ritmo, embaixo, não
+  cobre o texto dela.
+- **A conferência:** a regra 14 do `verificar_design.mjs` mede no navegador o espaço entre cada par de seções, no leve
+  e no 3D, em 390, 820 e 1024 px, e reprova se um deles divergir do token em mais de 1 px. Na versão de antes, ela
+  acusou 72 espaços fora.
+- **O desenho não muda:** as cenas, as formas, os ritmos e o texto ficam como estão (DEC-290, DEC-296).
+
 ## DEC-296 — Duas cenas novas na página inicial: "Por dentro" e "A pesquisa"
 
 09/12/2026. Pedido do Jean, pelo orquestrador: o site fica como está (o desenho, as cenas e o conceito do Pulso,
