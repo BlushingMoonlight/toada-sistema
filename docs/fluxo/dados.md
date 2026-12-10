@@ -204,7 +204,7 @@ Quase tudo aqui é calculado a partir dos grupos de cima.
 | `carga_sessao` / `carga_semana` | A carga de cada sessão (esforço de 1 a 10 × minutos), de todas as modalidades, e a soma da semana, comparada com as 4 semanas anteriores; sem "risco de lesão" como número (DEC-063, Q-114). Entrega 2 (cálculo, para o ciclo) e 4 (na tela) | unidades | — | Nunca | Cálculo | Motor, Telas, Personal | S | S |
 | `constancia` | Dias com treino feito e dias com registro, na semana e no mês | dias | — | Nunca | Cálculo | Telas, Personal | S | N |
 | `aderencia` | Quanto do plano foi feito: treinos, calorias dentro da faixa, água | % | — | Nunca | Cálculo | Personal | S | S |
-| `resumo_semana` | Texto curto da Dani sobre a semana: o que andou, o que travou, o que muda | texto | — | Nunca | IA | Telas, Avisos | S | S |
+| `resumo_semana` | Texto curto da Dani sobre a semana: o que andou, o que travou, o que muda. Sem a Dani, o texto fixo, pelos mesmos números (a `fonte`: toada ou dani; tabela `resumos_semana`, DEC-274) | texto | — | Nunca | Cálculo e IA | Telas, Avisos | S | S |
 | `marcos` | Conquistas: primeiro 5 km, recorde, 4 semanas seguidas | lista | — | Nunca | Cálculo | Telas, Personal | S | N |
 | `historico_metas` | Cada mudança de meta: o antes, o depois, o porquê, quem mudou (a pessoa ou a Dani com confirmação) e o `protocolo_usado` | registro | — | Nunca | Cálculo, IA ou Pessoa | Telas, Personal | S | S |
 | `retorno_mes` | O retorno do mês: o começo e o fim do mês (medidas, força, corrida, constância), o que foi difícil, o que muda e a proposta do mês, se houver (DEC-063, Q-112). Entrega 4 | registro | — | Nunca | Cálculo e IA | Telas, Personal | S | S |

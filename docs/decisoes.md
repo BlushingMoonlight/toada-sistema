@@ -5,6 +5,47 @@ marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
 Próximo número livre: **DEC-210**.
 
+## DEC-296 — Duas cenas novas na página inicial: "Por dentro" e "A pesquisa"
+
+09/12/2026. Pedido do Jean, pelo orquestrador: o site fica como está (o desenho, as cenas e o conceito do Pulso,
+DEC-290), e o conteúdo fica mais rico, com a pesquisa e a engenharia do app contadas para quem não é técnico. Saiu no
+`toada-sistema` (o fluxo, [site.md](fluxo/site.md)) e no `toada` (a página inicial).
+
+- **O que entra:** duas partes novas, depois de "A Dani" e antes de "O que o Toada não é": **"Por dentro"** (a fase do
+  esforço, no túnel: o motor que calcula as metas por fórmulas estudadas, a Dani que conversa mas não dá o número
+  da proposta, a segurança que roda sem IA e para o que um sinal de risco pede, e onde ficam os dados) e **"A pesquisa"** (a fase do
+  ritmo, na esfera: o número de fontes da DEC-295, por área, e as fontes mais fortes, com o nome, o ano e o link).
+- **Só o que existe:** cada frase sai do código ou dos documentos (o `app/motor.js` e a `toada.calcular_metas`,
+  DEC-174; os passos da proposta, DEC-187; a segurança do workflow 21, `sql/024`; a Política, DEC-186), e cabe no
+  [regulacao.md](pesquisa/regulacao.md): sem promessa de resultado, sem "substitui", sem "validado clinicamente". Os
+  protocolos ainda esperam a assinatura do CRN e do CREF (Q-155), e a página diz isso.
+- **As partículas como as fontes:** na cena "A pesquisa", o 3D acende exatamente uma partícula por fonte (as outras
+  apagam), como o "grupo pequeno" da cena do convite. O número vem do próprio texto da página, num lugar só.
+- **Os toques não mudam:** nada novo leva a outra página além dos links das fontes (que abrem o artigo); a ação
+  principal continua uma só (DEC-294).
+
+## DEC-295 — As fontes do Toada, contadas por script
+
+09/12/2026. Pedido do Jean, pelo orquestrador: o site diz quantas fontes o Toada usou, com o número real.
+
+- **Como conta:** o `scripts/contar_fontes.mjs` lê `docs/pesquisa/`, o `motor.md`, o `ia.md` e `conhecimento/` (os
+  protocolos que o banco recebe pelo workflow 04; o `sql/` não cita link) e grava o
+  [fontes.md](pesquisa/fontes.md), com o método, a tabela por área e a lista inteira. Uma fonte é um link único;
+  os links do próprio Toada não contam; citação sem link também não. O número é o mínimo que dá para conferir.
+- **Os números de 09/12/2026:** **910 fontes, sem repetir** (206 estudos, 115 diretrizes, normas e leis, e 589
+  outras); **413 na ciência** (treino, nutrição e saúde); por área, 265 do treino e do corpo, 122 da nutrição, 55 da
+  saúde, dos exames e da segurança, 65 da regulação e da privacidade, 337 do design e do produto e 128 da técnica (uma
+  fonte em duas áreas conta nas duas).
+- **O site cita só esses números.** Mudou a pesquisa: `node scripts/contar_fontes.mjs --gravar`, e o número do site
+  muda no mesmo par de PRs. O `--conferir` acusa o `fontes.md` velho e, com o `toada` ao lado, o número do site
+  diferente do contado.
+
+## DEC-294 — A Q-295 respondida: a chamada continua "Pedir para entrar"
+
+09/12/2026. Resposta do Jean, pelo orquestrador, à Q-295. Confirma a DEC-293: a ação principal da página inicial
+continua **"Pedir para entrar"**, no começo e no fim, e "Entrar no app" continua discreto no topo. Nada muda no fluxo
+nem no site.
+
 ## DEC-275 — Os exames: o servidor (workflow 65)
 
 10/12/2026. Entrega 4 (evolução), sexta parte. Saiu no `toada-sistema`: o `sql/053_exames.sql`, o workflow
@@ -114,6 +155,26 @@ pôr um e-mail dele). Ajuste o fluxo, as telas e a Política no mesmo par."
 - Substitui a DEC-207 por inteiro. Marca em parte a DEC-137 (o responsável confirmado não era trocado por outro
   convite), a DEC-138 e a DEC-200 (o "Trocar e-mail" só enquanto o convite espera).
 
+## DEC-310 — Os testes de ponta a ponta da entrega de sexta
+
+09/12/2026. Saiu no PR da sessão G (os testes), no `toada-sistema`. A entrega de sexta, 11/12, é feita em paralelo
+pelas sessões A a F; a sessão G confere o todo.
+
+- **O roteiro do Jean:** [`docs/testes/roteiro-sexta.md`](testes/roteiro-sexta.md), o caminho de um amigo do pedido
+  no site até cada seção, no iPhone e no iPad, com o que deve aparecer em cada passo e a sessão que conserta. O Jean faz
+  na quinta, 10/12, às 18h40.
+- **As jornadas automáticas:** `testes/jornadas/jornadas.mjs` abre a página publicada em 390 px e 820 px, clica o
+  Começo da Ana (32 anos) e do Lucas (15 anos) e passa por cada seção, e acusa erro de JavaScript, arquivo que não
+  carrega, página que rola para o lado, tela sem título e mais de uma ação principal. **O servidor é simulado:** toda
+  chamada a `/webhook/` é respondida pelo próprio teste, com dados inventados; o endereço da API vira um que não existe
+  (`api.exemplo.test`), o service worker fica bloqueado e nenhuma outra chamada sai do site, então nada chega ao n8n
+  nem ao banco, e nenhum e-mail sai. O que depende do servidor de verdade (o código no e-mail, a Dani, a foto) fica para o teste do Jean.
+- **O WebKit (o motor do Safari)** roda na Action "Jornadas do app", com o Chromium ao lado: no PR que mexe nas
+  jornadas e pelo "Run workflow", que o orquestrador dispara depois de cada Merge no `toada` até sexta. Sem rotina
+  agendada (ADR 0016). Na quinta e na sexta, com "estrito": seção que falta na barra (Hoje, Treino, Evolução) é
+  quebra, não nota.
+- **O registro:** cada rodada entra em [`docs/testes/jornadas.md`](testes/jornadas.md), com o que passou e o que
+  quebrou, por sessão. Conserto pequeno e óbvio é PR da sessão G; o resto vai ao orquestrador, que repassa.
 ## DEC-293 — A chamada única da página inicial continua "Pedir para entrar"
 
 09/12/2026. Saiu no PR do Pulso (DEC-290), no `toada-sistema` e no `toada`. O pedido do orquestrador dizia "uma
@@ -181,6 +242,51 @@ Substitui o visual da página inicial da DEC-151 (o conteúdo, a ordem e a açã
   o ritmo da página, e o rodapé diz que ele não mede nada da pessoa (regulacao.md).
 - **No `toada`:** `index.html`, `assets/design/pulso.css`, `assets/site/pulso.js`, `assets/vendor/three/` e os tokens
   (DEC-292), com o `verificar_design.mjs` (DEC-291). As capturas e o vídeo estão em [telas.md](design/telas.md).
+
+## DEC-274 — O resumo e o ajuste da semana
+
+09/12/2026. Entrega 4 (evolução), quinta parte. Saiu no `toada-sistema`: o `sql/052_resumo_semana.sql`, o workflow 61
+(`61 - Evolução - Semana`, novo), a rota `POST /evolucao/resumos` (E5) no workflow 62, as chaves `resumo` e `proposta`
+de `POST /evolucao` (E) e o teste `testes/sql/resumo_semana.sql`; as telas E e E5, no `toada`, usam estes nomes.
+Aplica as funcionalidades 8.05 e 8.06, a DEC-028, a DEC-029 e a DEC-062.
+
+- **A rotina:** o workflow 61 roda todo dia às 19h (Brasília) e marca a rodada todo dia, para a área do administrador
+  não acusar como parada uma rotina que só trabalha uma vez por semana (o aviso é depois de 26 horas). Ela só fecha a
+  semana no domingo (a semana de segunda a domingo) e na segunda (a semana anterior, para quem ficou sem resumo no
+  domingo). Uma pessoa por vez, cada uma na sua transação: o erro de uma não para as outras. Fechar de novo devolve o
+  mesmo resumo (uma linha por pessoa e semana).
+- **Os números (fórmula fixa, sem IA, nunca o peso):** os treinos feitos contra os do plano, os km de corrida, bike e
+  caminhada, o longão, o recorde da semana (só 18+), os dias com refeição, os dias com a proteína na meta (90% ou mais),
+  os dias com as calorias na meta (de 90% a 110%; só 18+ e com as calorias à vista), os dias com água registrada e os
+  abaixo da meta (menos de 90%; não entra com a restrição de líquido). Cada dia é comparado com a meta daquele dia.
+- **O texto fixo (fonte "toada"):** a fala (até 240 caracteres), o que andou (até 4), o que travou (até 3) e o que muda
+  (1 ou 2), em frases curtas sem emoji, sem promessa, sem "risco" e sem peso. É o que a pessoa vê sempre que a Dani
+  não escreve. Semana sem registro: "Nada registrado nesta semana".
+- **A Dani (fonte "dani"):** uma vez por semana, se a porta deixar (o consentimento da IA, a conversa aberta, que de 14
+  a 17 fica fechada até o trabalho de segurança para menores, e as instruções `semana.instrucoes` da faixa publicadas,
+  em rascunho até o Jean publicar). O pedido leva só os números da semana, sem nome, sem peso e sem data de
+  nascimento, e pede a saída estruturada (fala, andou, travou, muda e o porquê da proposta). A conferência no banco
+  (o tamanho, as listas, sem emoji, sem palavra proibida, sem caloria de 14 a 17 nem para quem esconde as calorias,
+  sem peso) decide: não serviu, fica o texto fixo; a recusa vai aos eventos de segurança; a falha do serviço vai ao
+  administrador só com o tipo (DEC-018). A proposta nunca vem da IA: a Dani só escreve o porquê dela.
+- **O ajuste (motor.md, peça 7):** só 18 ou mais, nunca com o alerta ou o histórico de transtorno alimentar, na
+  gestação, sem as calorias à vista, no modo cuidado, com as propostas pausadas, sem a meta calculada, nem quando a
+  meta de calorias que vale foi escolhida à mão em C8 (a que veio de uma proposta aplicada continua no ajuste). Só
+  depois de 3 semanas (a primeira refeição e a primeira pesagem 21 dias antes do domingo). A janela é de 14 dias; os
+  dias sem nenhuma refeição ficam fora (DEC-062); com menos de 10 dias completos, não ajusta; o peso é a tendência
+  (`sql/048`), com 2 dias de pesagem ou mais na janela. **Gasto real = média das calorias dos dias completos −
+  (variação da tendência em kg × 7700 ÷ 14).** A meta que ele pede guarda a diferença do objetivo (o déficit ou o
+  superávit do cálculo do dia). A proposta só sai com 50 kcal ou mais de diferença, muda no máximo 150 kcal (em
+  dezenas), fica dentro dos limites de "Mudar meta" e passa pela `toada.conferir_proposta`; se outra proposta espera
+  a resposta, não sai (uma por vez, J3). Vai à `propostas` (tipo "meta", calorias), com o `protocolo_usado` da regra
+  `ajuste_da_semana`, versão `rascunho-1`; "Aplicar" é a rota de sempre (workflow 22). O passo da proposta da semana é
+  o do gasto real, não o fixo de 100 kcal do J3.
+- **Para o app:** em E, `resumo` {semana, fala, fonte} ou nulo e `proposta` {id, meta, direcao, antes, depois, porque}
+  ou nula; em E5, `POST /evolucao/resumos` devolve {ok, resumos: [{semana, fala, andou, travou, muda, fonte}]}, do mais
+  novo ao mais velho, até 52. Os resumos entram em "Baixar meus dados" e saem com qualquer parte apagada.
+- **Fica para depois:** a energia disponível (motor.md, peça 9; DEC-055) e a chamada à conferência de segurança do
+  workflow 21 entram com a entrega da segurança: por enquanto, o 61 usa a `toada.conferir_proposta` direto, sem a
+  energia disponível. A definição de dia completo (hoje, uma refeição ou mais) espera o protocolo (Q-293).
 
 ## DEC-273 — A força, a corrida e a constância na evolução
 
