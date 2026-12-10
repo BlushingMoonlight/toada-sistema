@@ -5,6 +5,45 @@ marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
 Próximo número livre: **DEC-210**.
 
+## DEC-275 — Os exames: o servidor (workflow 65)
+
+10/12/2026. Entrega 4 (evolução), sexta parte. Saiu no `toada-sistema`: o `sql/053_exames.sql`, o workflow
+`65 - Evolução - Exames` (as rotas `POST /exames`, `/exames/ler`, `/exames/salvar`, `/exames/marcador`,
+`/exames/corrigir`, `/exames/apagar` e `/exames/atendido`) e o teste `testes/sql/exames.sql`. Aplica as funcionalidades
+16.04, 16.05, 16.07 e 11.04 e as DEC-064, DEC-065, DEC-069, DEC-206 e DEC-209. As telas E7, E7a, E7b e R7, no `toada`,
+usam estes nomes.
+
+- **O que fica guardado:** `exame_laboratorial` (a data da coleta, o laboratório, quem enviou) e `resultado_exame` (o
+  marcador, o nome do laudo, o valor como está escrito e o número, a unidade, a faixa do laudo, a marca do laudo, o
+  crítico, quando foi confirmado e corrigido). O arquivo nunca fica: não entra no banco nem nas execuções do n8n (do PDF,
+  o texto passa pela conferência das linhas e não é gravado; da foto, o banco só vê o tipo e o tamanho). Só o que a
+  pessoa confirmou entra. A lista fechada de marcadores, as unidades aceitas e os cortes ficam em `marcadores_exame`.
+- **A leitura:** do PDF, o texto é tirado no n8n, sem IA de visão, e o banco deixa só as linhas de resultado (fora nome,
+  CPF, nascimento, médico, convênio, endereço e telefone); sem texto, `pdf_sem_texto` e o app pede a foto. A IA só
+  transcreve (saída estruturada, o Sonnet) e o servidor confere: o marcador da lista (senão, "outro"), a unidade
+  conhecida, o valor possível, a data nunca no futuro e o crítico. Até 5 leituras por dia.
+- **O consentimento vem com a leitura:** o `autorizo_versao` de `/exames/ler` grava o consentimento dos exames (da
+  pessoa ou, de 14 a 17, do responsável no vínculo) antes de qualquer coisa ir à IA.
+- **O crítico é do servidor:** recalculado ao salvar e ao corrigir (pelo corte, depois da conversão de unidade; pela marca
+  do laudo; a CK de 5 vezes o máximo da faixa vira rabdomiólise). Sem a segunda confirmação (`confirmado_de_novo`),
+  nada é gravado (`conferir_de_novo`). Confirmado, abre o alerta (`exame_critico` ou `rabdomiolise`, sql/022) e devolve
+  o texto fixo (a 9.2 de ia.md, ou a 7.15 de voz.md na CK). O alerta do exame crítico sai pela regra quando o mesmo
+  marcador volta fora do corte num exame mais novo; apagar não o tira.
+- **O "falar com o médico":** de adulto, TFG abaixo de 30 sem doença renal marcada, ou glicemia de 126 ou mais, ou HbA1c
+  de 6,5% ou mais sem diabetes com insulina marcado, abre o alerta novo `exame_medico`, que tira o déficit até "Já fui
+  atendido", e o app pergunta as condições (`perguntar_condicoes`).
+- **De 14 a 17:** só o responsável envia, salva e corrige, pelo `vinculo_id` que o banco confere; o adolescente vê e
+  apaga. Testosterona e estradiol não são aceitos. "Dentro" ou "fora" só com a faixa da idade do laudo. Tudo fica
+  fechado até a chave `ia_14_a_17` (DEC-209).
+- **Os textos** que a pessoa lê (por marcador, o crítico, o "falar com o médico", o lado a lado com o diário) e as
+  instruções da leitura entram em rascunho: a leitura só abre quando o Jean publicar as instruções.
+- **Para o revisor e para o médico (Q-153):** os cortes do crítico e as faixas do possível são propostas a conferir; a
+  margem de 2% quando o valor é convertido; o fator da HbA1c em mmol/mol, do cálcio e do magnésio; a glicose sem dizer o
+  jejum lida como de jejum; o limite de 20 anos para a data da coleta; a linha com "idade" sai das linhas do PDF (a faixa
+  por idade pode vir só pela foto).
+- **O que ficou de fora:** a conversa da Dani sobre o exame (DEC-064), a tela das condições de saúde (o "Antes do uso")
+  e o `exame_medico` em V6 (o Hoje não mostra esse alerta ainda).
+
 ## DEC-209 — O laudo de 14 a 17 vai à IA para ser lido, como o de adulto
 
 09/12/2026. Saiu no PR das respostas do Jean de 09/12 (a terceira rodada), no `toada-sistema` e no `toada`. Decisão
