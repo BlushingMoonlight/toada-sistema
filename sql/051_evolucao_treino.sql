@@ -48,7 +48,7 @@ COMMENT ON FUNCTION toada.primeiro_treino(uuid) IS 'O dia do primeiro registro d
 -- Feitos: os dias distintos com uma sessão de musculação feita ou uma atividade (dias seguidos contam como qualquer
 -- outro; não existe sequência, DEC-027). A semana é a inteira, de segunda a domingo; o mês, do dia 1 até hoje.
 -- Planejados: os dias do plano em uso (o mais novo sem encerrado_em); no mês, os dias de 1 até hoje cujo dia da
--- semana (1 = segunda) está no plano. Sem plano, planejados vazio.
+-- semana (1 = segunda) está no plano, a partir do dia em que o plano nasceu. Sem plano, planejados vazio.
 CREATE OR REPLACE FUNCTION toada.evolucao_constancia(p_pessoa uuid, p_hoje date)
 RETURNS jsonb
 LANGUAGE plpgsql STABLE
@@ -64,6 +64,7 @@ DECLARE
   v_dsem  smallint[];
   v_ps    integer;
   v_pm    integer;
+  v_ini   date;
 BEGIN
   v_de := least(v_seg, v_mes);
   IF to_regclass('toada.sessoes_treino') IS NOT NULL THEN
@@ -77,10 +78,11 @@ BEGIN
     v_dias := v_dias || v_x;
   END IF;
   IF to_regclass('toada.planos_treino') IS NOT NULL AND to_regclass('toada.dias_plano') IS NOT NULL THEN
-    SELECT id INTO v_plano FROM toada.planos_treino WHERE pessoa_id = p_pessoa AND encerrado_em IS NULL ORDER BY id DESC LIMIT 1;
+    SELECT id, (criado_em AT TIME ZONE 'America/Sao_Paulo')::date INTO v_plano, v_ini
+      FROM toada.planos_treino WHERE pessoa_id = p_pessoa AND encerrado_em IS NULL ORDER BY id DESC LIMIT 1;
     IF v_plano IS NOT NULL THEN
       SELECT count(*), coalesce(array_agg(dia_semana), '{}') INTO v_ps, v_dsem FROM toada.dias_plano WHERE plano_id = v_plano;
-      SELECT count(*) INTO v_pm FROM generate_series(v_mes::timestamp, p_hoje::timestamp, interval '1 day') g
+      SELECT count(*) INTO v_pm FROM generate_series(greatest(v_mes, v_ini)::timestamp, p_hoje::timestamp, interval '1 day') g
        WHERE extract(isodow FROM g)::smallint = ANY (v_dsem);
     END IF;
   END IF;
@@ -130,7 +132,7 @@ BEGIN
   END IF;
   IF v_prim IS NOT NULL AND v_prim <= v_seg - 28 THEN v_media := v_ant / 4.0; END IF;
   RETURN jsonb_build_object('semana', v_sem::integer, 'media_4', round(v_media)::integer,
-    'comparacao', CASE WHEN v_media IS NULL THEN NULL
+    'comparacao', CASE WHEN v_media IS NULL OR v_media = 0 THEN NULL
                        WHEN v_sem > 1.2 * v_media THEN 'mais_pesada'
                        WHEN v_sem < 0.8 * v_media THEN 'mais_leve'
                        ELSE 'parecida' END);
@@ -193,7 +195,7 @@ BEGIN
     INTO v_r
     FROM toada.series_treino st JOIN toada.sessoes_treino se ON se.id = st.sessao_id
    WHERE st.pessoa_id = p_pessoa AND se.pessoa_id = p_pessoa AND se.estado = 'feita' AND NOT st.pulada
-     AND st.carga_kg IS NOT NULL AND se.dia > p_hoje - 30 AND se.dia <= p_hoje
+     AND st.carga_kg IS NOT NULL AND coalesce(st.repeticoes, 0) >= 1 AND se.dia > p_hoje - 30 AND se.dia <= p_hoje
      AND st.carga_kg > (SELECT max(a.carga_kg) FROM toada.series_treino a JOIN toada.sessoes_treino b ON b.id = a.sessao_id
                          WHERE a.pessoa_id = p_pessoa AND b.pessoa_id = p_pessoa AND a.exercicio_id = st.exercicio_id
                            AND b.estado = 'feita' AND NOT a.pulada AND a.carga_kg IS NOT NULL
@@ -371,22 +373,24 @@ BEGIN
       SELECT coalesce(jsonb_agg(jsonb_build_object('_em', extract(epoch FROM inicio), 'tipo', 'musculacao', 'titulo', titulo,
                                                    'esforco', como_foi * 2, 'minutos', duracao_min, 'carga', carga_sessao)), '[]'::jsonb)
         INTO v_a FROM toada.sessoes_treino
-       WHERE pessoa_id = p_pessoa AND estado = 'feita' AND dia BETWEEN v_seg AND v_seg + 6;
+       WHERE pessoa_id = p_pessoa AND estado = 'feita' AND carga_sessao IS NOT NULL AND dia BETWEEN v_seg AND v_seg + 6;
     END IF;
     IF to_regclass('toada.atividades') IS NOT NULL THEN
       SELECT coalesce(jsonb_agg(jsonb_build_object('_em', extract(epoch FROM iniciada_em), 'tipo', modalidade, 'titulo', NULL,
                                                    'esforco', esforco, 'minutos', round(duracao_min)::integer, 'carga', carga_sessao)), '[]'::jsonb)
         INTO v_b FROM toada.atividades
-       WHERE pessoa_id = p_pessoa AND dia BETWEEN v_seg AND v_seg + 6;
+       WHERE pessoa_id = p_pessoa AND carga_sessao IS NOT NULL AND dia BETWEEN v_seg AND v_seg + 6;
     END IF;
     v_carga := toada.carga_da_semana(p_pessoa, p_hoje)
       || jsonb_build_object('sessoes', (SELECT coalesce(jsonb_agg(x - '_em' ORDER BY (x ->> '_em')::numeric), '[]'::jsonb)
                                           FROM jsonb_array_elements(v_a || v_b) x));
   END IF;
   IF to_regclass('toada.atividades') IS NOT NULL THEN
+    -- A regra dos 30 dias é da corrida, pela distância (sql/039, toada.maior_recente): a bike conta pela duração e a
+    -- caminhada não tem. De 14 a 17, a regra é a do longão, e o maior treino não vai (minimização).
     SELECT jsonb_build_object('modalidade', modalidade, 'distancia_km', distancia_km, 'dia', dia) INTO v_maior
       FROM toada.atividades
-     WHERE pessoa_id = p_pessoa AND distancia_km IS NOT NULL AND dia > p_hoje - 30 AND dia <= p_hoje
+     WHERE v_ad AND pessoa_id = p_pessoa AND modalidade = 'corrida' AND distancia_km IS NOT NULL AND dia > p_hoje - 30 AND dia <= p_hoje
      ORDER BY distancia_km DESC, dia DESC LIMIT 1;
     v_polar := EXISTS (SELECT 1 FROM toada.atividades
                         WHERE pessoa_id = p_pessoa AND fonte = 'polar' AND dia > p_hoje - 30 AND dia <= p_hoje);

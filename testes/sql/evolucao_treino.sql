@@ -99,8 +99,8 @@ BEGIN
   VALUES (ana, '{}', 'corpo_inteiro', '2026-11-02', 6, now()) RETURNING id INTO pl;
   INSERT INTO toada.dias_plano (plano_id, ordem, dia_semana, tipo, treino, titulo)
   SELECT pl, d, d, 'musculacao', 'ci_a', 'Treino A' FROM generate_series(1, 7) d;
-  INSERT INTO toada.planos_treino (pessoa_id, base, divisao, ciclo_inicio, ciclo_semanas)
-  VALUES (ana, '{}', 'corpo_inteiro', '2026-12-07', 6) RETURNING id INTO pl;
+  INSERT INTO toada.planos_treino (pessoa_id, base, divisao, ciclo_inicio, ciclo_semanas, criado_em)
+  VALUES (ana, '{}', 'corpo_inteiro', '2026-12-07', 6, '2026-11-28 12:00-03') RETURNING id INTO pl;
   INSERT INTO toada.dias_plano (plano_id, ordem, dia_semana, tipo, treino, titulo) VALUES
     (pl, 1, 1, 'musculacao', 'ci_a', 'Treino A'), (pl, 2, 3, 'corrida', NULL, 'Corrida leve'), (pl, 3, 5, 'musculacao', 'ci_b', 'Treino B');
   PERFORM pg_temp.sessao(ana, '2026-11-30', '18:00', 3, 50);             -- a semana e o mês anteriores: fora
@@ -114,6 +114,10 @@ BEGIN
   n := n + 1; ASSERT r -> 'semana' = '{"feitos": 3, "planejados": 3}'::jsonb, 'a semana: 3 dias (seguidos contam), 3 do plano; veio ' || r::text;
   -- O mês, de 01/12 a 09/12: feitos 02, 07 e 08; planejados as segundas (07), quartas (02 e 09) e sextas (04).
   n := n + 1; ASSERT r -> 'mes' = '{"feitos": 3, "planejados": 4}'::jsonb, 'o mês até hoje: 3 feitos, 4 do plano; veio ' || r::text;
+  -- O plano que nasceu no meio do mês (05/12): os planejados do mês contam a partir dele (07 e 09).
+  UPDATE toada.planos_treino SET criado_em = '2026-12-05 12:00-03' WHERE id = pl;
+  n := n + 1; ASSERT toada.evolucao_constancia(ana, h) -> 'mes' = '{"feitos": 3, "planejados": 2}'::jsonb,
+                 'o plano novo no meio do mês: planejados desde o dia dele; veio ' || (toada.evolucao_constancia(ana, h) -> 'mes')::text;
   r := toada.evolucao_constancia(edu, h);
   n := n + 1; ASSERT r -> 'semana' ->> 'planejados' IS NULL AND r -> 'mes' ->> 'planejados' IS NULL, 'sem plano: planejados vazio';
 
@@ -143,6 +147,10 @@ BEGIN
                  'o recorde: o supino de 45 kg × 6 (o agachamento da primeira vez não conta); veio ' || r::text;
   n := n + 1; ASSERT r -> 'subiu' = '{"nome": "Supino reto", "de_kg": 42.5, "para_kg": 45.0}'::jsonb,
                  'subiu: o supino, de 42,5 para 45 (o agachamento só tem uma sessão); veio ' || (r -> 'subiu')::text;
+  -- Uma série de 0 repetições com mais carga não é recorde.
+  PERFORM pg_temp.serie(s - 1, 'remada-curvada', 'Remada curvada', 2, 1, 90, 0);
+  n := n + 1; ASSERT toada.evolucao_treino(davi, true, h) -> 'forca' -> 'recorde' ->> 'nome' = 'Supino reto', '0 repetições: não é recorde';
+  DELETE FROM toada.series_treino WHERE pessoa_id = davi AND repeticoes = 0;
   r := toada.evolucao_forca(davi, h);
   n := n + 1; ASSERT r ->> 'ok' = 'true' AND jsonb_array_length(r -> 'exercicios') = 3, 'E3: 3 exercícios na janela; veio ' || r::text;
   w := r -> 'exercicios' -> 0;
@@ -203,8 +211,11 @@ BEGIN
   n := n + 1; ASSERT r -> 'carga' -> 'sessoes' -> 1 = '{"tipo": "musculacao", "titulo": "Treino A", "esforco": 8, "minutos": 30, "carga": 240}'::jsonb
                  AND r -> 'carga' -> 'sessoes' -> 0 = '{"tipo": "corrida", "titulo": null, "esforco": 6, "minutos": 40, "carga": 240}'::jsonb,
                  'E4: as sessões na ordem, a musculação com o como foi × 2; veio ' || (r -> 'carga' -> 'sessoes')::text;
-  n := n + 1; ASSERT r -> 'maior_30d' = '{"modalidade": "bike", "distancia_km": 20.00, "dia": "2026-12-01"}'::jsonb,
-                 'o maior dos 30 dias: a bike de 20 km (a corrida de 02/11 ficou fora); veio ' || (r -> 'maior_30d')::text;
+  n := n + 1; ASSERT r -> 'maior_30d' = '{"modalidade": "corrida", "distancia_km": 10.00, "dia": "2026-11-24"}'::jsonb,
+                 'o maior dos 30 dias: só a corrida (a bike de 20 km não entra na regra dos 30 dias); veio ' || (r -> 'maior_30d')::text;
+  -- Uma atividade sem esforço desta semana: fora da carga e da lista do PQ.
+  PERFORM pg_temp.ativ(bia, '2026-12-09', '20:00', 'outra', NULL, 30, NULL);
+  n := n + 1; ASSERT jsonb_array_length(toada.evolucao_corrida(bia, h) -> 'carga' -> 'sessoes') = 4, 'sem esforço: fora da lista do PQ';
   n := n + 1; ASSERT (r ->> 'polar')::boolean, 'a Polar mandou uma atividade nos 30 dias';
 
   -- "Mais leve" e "parecida" (Caio): a média de 100.
@@ -217,6 +228,10 @@ BEGIN
   UPDATE toada.atividades SET duracao_min = 20 WHERE pessoa_id = caio AND dia = '2026-12-08';
   n := n + 1; ASSERT toada.carga_da_semana(caio, h) ->> 'comparacao' = 'parecida', '100 contra 100: parecida';
   n := n + 1; ASSERT NOT (toada.evolucao_corrida(caio, h)::text ~* 'risco'), 'a carga nunca vira risco (DEC-063)';
+  -- As 4 semanas anteriores sem esforço: a média 0 não compara.
+  UPDATE toada.atividades SET esforco = NULL WHERE pessoa_id = caio AND dia < '2026-12-07';
+  n := n + 1; ASSERT toada.carga_da_semana(caio, h) = '{"semana": 100, "media_4": 0, "comparacao": null}'::jsonb,
+                 'a média 0: sem comparação; veio ' || toada.carga_da_semana(caio, h)::text;
 
   -- Sem 4 semanas (Edu, o primeiro registro em 25/11): sem média; a corrida sem distância fica sem ritmo.
   PERFORM pg_temp.ativ(edu, '2026-11-25', '07:00', 'corrida', 5, 30, 5);
@@ -235,7 +250,8 @@ BEGIN
   r := toada.evolucao_treino(lucas, false, h) -> 'corrida';
   n := n + 1; ASSERT (r ->> 'longao_km')::numeric = 6 AND r -> 'carga' = 'null'::jsonb, '14 a 17: o longão, sem carga; veio ' || r::text;
   r := toada.evolucao_corrida(lucas, h);
-  n := n + 1; ASSERT r -> 'carga' = 'null'::jsonb AND r -> 'semanas' -> 0 -> 'carga' = 'null'::jsonb AND (r -> 'semanas' -> 0 ->> 'corrida_km')::numeric = 6,
+  n := n + 1; ASSERT r -> 'carga' = 'null'::jsonb AND r -> 'semanas' -> 0 -> 'carga' = 'null'::jsonb AND (r -> 'semanas' -> 0 ->> 'corrida_km')::numeric = 6
+                 AND r -> 'maior_30d' = 'null'::jsonb,
                  '14 a 17: E4 sem carga, com os km; veio ' || r::text;
 
   -- As funções do workflow (o dia de hoje): as chaves novas, sem mudar as que existem.

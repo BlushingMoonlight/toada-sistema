@@ -173,6 +173,11 @@ funcionalidades 8.03, 8.04 e 8.10 e a DEC-063. Sem IA.
   Epley; ficam a constância, o "subiu", os km e o longão, que a prancheta do adolescente mostra (DEC-120). Em E4, de
   14 a 17, as barras são o longão de cada semana, com a regra do longão (sobe no máximo 5% por vez), sem a linha do
   maior treino dos 30 dias, que é a regra de quem tem 18 ou mais.
+- **Os cuidados das contas (da revisão):** o maior treino dos últimos 30 dias é só o da corrida, pela distância (a
+  regra dos 30 dias do `sql/039`; a bike conta pela duração e a caminhada não tem), e só de 18 em diante; a média 0
+  das 4 semanas anteriores não compara; as sessões sem esforço ficam fora da carga e da lista do "Por que esta carga";
+  os planejados do mês contam a partir do dia em que o plano nasceu; uma série de 0 repetições não é recorde. De 14 a
+  17, quem só pedala vê os km da bike em E4.
 - **As telas (no `toada`):** as linhas Constância, Força e Corrida e bike em E, na ordem da árvore (a constância antes
   do peso); E3, E4 e o "Por que esta carga da semana" (PQ), das pranchetas aprovadas (DEC-120). O toque de cada exercício
   de E3 em T8 (a tela do exercício) entra num PR pequeno depois que a tela da entrega 2 estiver na `main`: até lá, a
