@@ -1,9 +1,16 @@
 # Índice das decisões que valem
 
+<<<<<<< HEAD
 Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 193
+=======
+Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 195
+>>>>>>> origin/main
 decisões valem; 22 substituídas por inteiro ficam de fora. Para ler uma, busque `## DEC-NNN` no decisoes.md e leia só
 o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 
+- **DEC-296** Duas cenas novas na página inicial: "Por dentro" e "A pesquisa"
+- **DEC-295** As fontes do Toada, contadas por script
+- **DEC-294** A Q-295 respondida: a chamada continua "Pedir para entrar"
 - **DEC-209** O laudo de 14 a 17 vai à IA para ser lido, como o de adulto
 - **DEC-208** O adolescente troca o e-mail do responsável a qualquer hora
 - **DEC-311** O e-mail e a conta do teste do Jean

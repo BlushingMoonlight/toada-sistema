@@ -192,13 +192,17 @@ const JORNADAS = [
       await ctx.ir('app/');
       await page.evaluate(() => localStorage.setItem('toada-sessao', JSON.stringify({ token: 'token-de-teste', email: 'ana@exemplo.com', faixa_etaria: '18+', estado: 'ativa', desde: new Date().toISOString() })));
       // O Início, e daí cada seção pela barra de seções.
-      await ctx.ir('app/pronta.html');
-      const inicio = await ctx.conferir();
-      const portas = ['app/pronta.html', 'app/hoje/index.html', 'app/comida/index.html', 'app/treino/index.html', 'app/evolucao/index.html', 'app/voce/index.html'];
+      // O Início: o Hoje (app/hoje/) quando ele existe; antes dele, "Sua conta foi criada" (app/pronta.html).
+      let inicio = { titulo: '' };
+      for (const c of ['app/hoje/index.html', 'app/pronta.html']) {
+        const r = await ctx.ir(c);
+        if (r && r.status() < 400) { inicio = await ctx.conferir(); break; }
+      }
+      const portas = ['app/hoje/index.html', 'app/comida/index.html', 'app/treino/index.html', 'app/evolucao/index.html', 'app/voce/index.html'];
       const vistas = new Set(), abertas = new Set();
       for (const p of portas) {
         const resp = await ctx.ir(p);
-        if (!resp || resp.status() >= 400) { (process.env.ESTRITO ? ctx.problema : ctx.nota)(`${p}: ainda não publicada (${resp ? resp.status() : 'sem resposta'})`); continue; }
+        if (!resp || resp.status() >= 400) { (process.env.ESTRITO && !/pronta/.test(p) ? ctx.problema : ctx.nota)(`${p}: ainda não publicada (${resp ? resp.status() : 'sem resposta'})`); continue; }
         const r = await ctx.conferir();
         for (const s of r.secoes) vistas.add(s);
         // Cada link da tela que fica dentro do app (um nível), para pegar página que não existe.
