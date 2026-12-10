@@ -1,0 +1,2674 @@
+{
+  "name": "65 - Evolução - Exames",
+  "active": true,
+  "nodes": [
+    {
+      "parameters": {
+        "height": 1180,
+        "width": 940,
+        "content": "## Evolução - Exames (o app: E7, E7a, E7b e R7)\n\nSete webhooks do app (arvore.md, E7, E7a, E7b e R7; DEC-275). Todos leem o token do cabeçalho Authorization e chamam o **porteiro (workflow 03)**: segue a pessoa (`quem` = pessoa) ou o responsável (`quem` = responsavel), que manda o `vinculo_id` no corpo; o banco (toada.exame_dono) confere que o vínculo é dele e está confirmado e usa o adolescente do vínculo, nunca um pessoa_id do pedido (DEC-206). De 14 a 17, no app dele, o adolescente só vê e apaga: quem envia, salva e corrige é o responsável. POST.\n\n1. **/exames** {}: a **toada.exames** (E7 e R7): a porta (`pode`), o alerta do valor crítico com o texto fixo e o id para \"Já fui atendido\", o \"falar com o médico\", os exames e o último valor de cada marcador (dentro, fora ou sem_faixa, só pela faixa do laudo). O responsável recebe também o `nome` (o primeiro nome do adolescente).\n2. **/exames/ler** { tipo: pdf ou foto, arquivo (base64), media_type, autorizo_versao? }: **\"Ler o pedido do laudo\"** confere o tipo, os primeiros bytes e o tamanho (PDF até 10 MB, foto até 3,75 MB) → **\"Abrir a leitura do laudo\"** (toada.abrir_leitura_exame: com o autorizo_versao, grava o consentimento dos exames antes de qualquer coisa ir à IA; depois, a porta toada.pode_exame) → do PDF, **\"Tirar o texto do PDF\"** (sem IA de visão); da foto, só o tipo e o tamanho → o **portão** (toada.exigir_ia) e o corpo pronto do banco (toada.pedido_exame: do PDF, só as linhas de resultado, sem nome, CPF, médico, convênio, endereço nem telefone; sem texto, pdf_sem_texto; da foto, o lugar \"__FOTO__\") → **\"Pôr o laudo\"** → **\"Ler o laudo\"** (a credencial \"Anthropic (Toada)\", saída estruturada, só transcrição) → a **conferência** (toada.conferir_leitura_exame: o marcador da lista, a unidade, o possível, o crítico, o hormônio, a data não futura; o uso anotado). Nada do que foi lido se grava aqui. A falha: **toada.registrar_falha_exame**.\n3. **/exames/salvar** { coletado_em, laboratorio, valores }: a **toada.salvar_exame** grava só os valores confirmados; o crítico é recalculado no banco e, sem `confirmado_de_novo`, recusa tudo (conferir_de_novo, com os ids); depois, o alerta, o texto fixo e o perguntar_condicoes.\n4. **/exames/marcador** { marcador, nome? }: a **toada.exame_marcador** (E7b).\n5. **/exames/corrigir** { resultado_id, valor, unidade?, confirmado_de_novo? }: a **toada.corrigir_resultado**.\n6. **/exames/apagar** { exame_id } ou { resultado_id }: a **toada.apagar_exame**; devolve E7.\n7. **/exames/atendido** { id }: o \"Já fui atendido\" do responsável em R7 (a pessoa usa a /perfil/alerta do workflow 11): a **toada.exame_atendido**; devolve E7.\n\n**O arquivo nunca fica guardado:** não entra no banco (do PDF, só o texto passa pela conferência das linhas, sem ser gravado; da foto, só o tipo e o tamanho), nenhuma execução fica guardada (nem a de erro), e a Anthropic recebe o laudo só na própria mensagem, sem a Files API (sql/053).\n"
+      },
+      "id": "aa0abc43-3926-5b8e-8817-70305a5329b4",
+      "name": "Leia-me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -760
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.r) }}",
+        "options": {}
+      },
+      "id": "dff4da46-b180-5808-979c-4206382392e1",
+      "name": "Responder o resultado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        4200
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'pedido_invalido' }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "677b2744-9635-5c67-83d6-9cad9468b1da",
+      "name": "Responder pedido inválido",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        4200
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: $json.ok === true ? 'so_a_pessoa' : ($json.motivo || 'sem_sessao') }) }}",
+        "options": {
+          "responseCode": 401
+        }
+      },
+      "id": "f93452ae-4cf1-5e15-a0eb-e8e99af37997",
+      "name": "Responder sem sessão",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        4200
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'erro' }) }}",
+        "options": {
+          "responseCode": 500
+        }
+      },
+      "id": "ab958093-fe91-5d7a-8eb7-a94b3b133201",
+      "name": "Responder erro do servidor",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1980,
+        4200
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O banco falhou de verdade (as recusas das funções, como sem_conta, voltam pela saída normal): vai ao administrador\n-- só o workflow, o nó e o tipo (o código do Postgres), nunca a mensagem nem o pedido, que podem ter dado de saúde\n-- (DEC-018). A pessoa vê a mesma resposta de erro, saia ou não o registro.\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '65 - Evolução - Exames', $prevNode.name, 'erro_do_banco' + (c => /^[0-9A-Z_]{4,20}$/.test(c) ? ':' + c : '')(String(($json.error && ($json.error.code || ($json.error.cause && $json.error.cause.code) || ($json.error.context && $json.error.context.code))) || '')) ] }}"
+        }
+      },
+      "id": "a1c1151c-66ab-588a-bd88-7e6eb4224358",
+      "name": "Registrar falha do banco",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1760,
+        4200
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "exames",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      },
+      "id": "c387399c-f3f0-5422-a344-cbd5cb9652e0",
+      "name": "Receber o ver",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "f328b17d-12af-57a2-8d45-2fb79a1715d3"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Sem campos (E7 e R7); o responsável manda o vinculo_id.\nconst w = $('Receber o ver').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\n// O responsável diz qual adolescente pelo vinculo_id (DEC-206); o banco confere que o vínculo é dele e está confirmado.\nconst vinculo_id = typeof b.vinculo_id === 'string' && /^[0-9a-f-]{36}$/i.test(b.vinculo_id) ? b.vinculo_id : '';\nreturn [{ json: { ok: true, token, vinculo_id } }];\n"
+      },
+      "id": "c416d9e3-fe55-53cc-8b66-c3dbadead571",
+      "name": "Ler o ver",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "2d86b8a8-e3eb-5dd1-9be0-af10e392448e",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "31590574-1c60-5bec-af9b-fca5b8de36f5",
+      "name": "Pedido certo? (ver)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "nome:03 - Sistema - Porteiro",
+          "mode": "id",
+          "cachedResultName": "03 - Sistema - Porteiro"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "a73572f2-b93d-53be-824f-15e2b0fc19d5",
+      "name": "Conferir quem é (ver)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        660,
+        -80
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a6653148-4245-571e-b364-ce6189771f85",
+              "leftValue": "={{ $json.ok === true && ($json.quem === 'pessoa' || $json.quem === 'responsavel') }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b9a090b4-2d0e-5a2a-a0fd-d7fcf9f38160",
+      "name": "É a pessoa ou o responsável? (ver)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- E7 e R7 (sql/053): a porta, o alerta do valor crítico com o texto fixo, o \"falar com o médico\", os exames e o último\n-- valor de cada marcador. O responsável recebe também o primeiro nome do adolescente.\nSELECT toada.exames($1::jsonb) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ JSON.stringify({ quem: $('É a pessoa ou o responsável? (ver)').first().json.quem, pessoa_id: $('É a pessoa ou o responsável? (ver)').first().json.pessoa_id || null, responsavel_id: $('É a pessoa ou o responsável? (ver)').first().json.responsavel_id || null, vinculo_id: $('Ler o ver').first().json.vinculo_id || null }) ] }}"
+        }
+      },
+      "id": "fc1a089a-971b-52f6-80b5-bdd3f765b86e",
+      "name": "Montar os exames",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1100,
+        -160
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "exames/marcador",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      },
+      "id": "4e49cfcc-f2fd-563b-ad80-c53c38844fe0",
+      "name": "Receber o marcador",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        440
+      ],
+      "webhookId": "e92a75d7-c389-5a8c-8e35-2d0fd41a3417"
+    },
+    {
+      "parameters": {
+        "jsCode": "// { marcador, nome? } (E7b; o nome só para o \"outro\").\nconst w = $('Receber o marcador').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\n// O responsável diz qual adolescente pelo vinculo_id (DEC-206); o banco confere que o vínculo é dele e está confirmado.\nconst vinculo_id = typeof b.vinculo_id === 'string' && /^[0-9a-f-]{36}$/i.test(b.vinculo_id) ? b.vinculo_id : '';\n// O corpo inteiro vai ao banco como JSON; o banco confere cada campo.\nconst dados = JSON.stringify(b);\nreturn [{ json: { ok: typeof b.marcador === 'string' && dados.length <= 2000, token, vinculo_id, dados } }];\n"
+      },
+      "id": "75fb1956-6d07-568d-9fe4-7857539ff63d",
+      "name": "Ler o marcador",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "784fff68-a649-55c5-a622-e8eacf58c2b7",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "15e4eecb-e450-5b1d-8c14-433d95615e4e",
+      "name": "Pedido certo? (marcador)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "nome:03 - Sistema - Porteiro",
+          "mode": "id",
+          "cachedResultName": "03 - Sistema - Porteiro"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "5ee8d83a-7423-5d68-b635-949bfcee7030",
+      "name": "Conferir quem é (marcador)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        660,
+        360
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "26808b31-d29e-5e55-afe9-9245f3dd95bf",
+              "leftValue": "={{ $json.ok === true && ($json.quem === 'pessoa' || $json.quem === 'responsavel') }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "4f08afb4-8428-57d2-bfc1-c9c183ca135d",
+      "name": "É a pessoa ou o responsável? (marcador)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- E7b (sql/053): o texto fixo, a linha do tempo da mesma unidade, os avisos e o lado a lado com o diário (só adulto).\nSELECT toada.exame_marcador($1::jsonb, $2::jsonb) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ JSON.stringify({ quem: $('É a pessoa ou o responsável? (marcador)').first().json.quem, pessoa_id: $('É a pessoa ou o responsável? (marcador)').first().json.pessoa_id || null, responsavel_id: $('É a pessoa ou o responsável? (marcador)').first().json.responsavel_id || null, vinculo_id: $('Ler o marcador').first().json.vinculo_id || null }), $('Ler o marcador').first().json.dados ] }}"
+        }
+      },
+      "id": "72df7556-14f2-5e6c-ad34-d28162ab2bd8",
+      "name": "Montar o marcador",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1100,
+        280
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "exames/salvar",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      },
+      "id": "8b5e8907-3565-5332-a99f-94b75f908183",
+      "name": "Receber o salvar",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        880
+      ],
+      "webhookId": "df38339c-8b0c-59ad-89ed-cc01ce95a5bb"
+    },
+    {
+      "parameters": {
+        "jsCode": "// { coletado_em, laboratorio, valores: [{ id, marcador, nome, valor, unidade, faixa, confirmado, confirmado_de_novo }] }.\nconst w = $('Receber o salvar').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\n// O responsável diz qual adolescente pelo vinculo_id (DEC-206); o banco confere que o vínculo é dele e está confirmado.\nconst vinculo_id = typeof b.vinculo_id === 'string' && /^[0-9a-f-]{36}$/i.test(b.vinculo_id) ? b.vinculo_id : '';\n// O corpo inteiro vai ao banco como JSON; o banco confere cada campo.\nconst dados = JSON.stringify(b);\nreturn [{ json: { ok: Array.isArray(b.valores) && dados.length <= 60000, token, vinculo_id, dados } }];\n"
+      },
+      "id": "9b0b9295-41e0-5679-87bc-7ddd9fc2a848",
+      "name": "Ler o salvar",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        880
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a452507e-0d58-5dea-83a2-5eae77937f27",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "e222d696-b329-53ad-a3d0-d0fd1d82b5a0",
+      "name": "Pedido certo? (salvar)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        880
+      ]
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "nome:03 - Sistema - Porteiro",
+          "mode": "id",
+          "cachedResultName": "03 - Sistema - Porteiro"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "c2c90e3d-8a5a-53c7-8075-cbde08dd2eb1",
+      "name": "Conferir quem é (salvar)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        660,
+        800
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "b7bd63af-e016-5d29-a551-1aa1380a66a3",
+              "leftValue": "={{ $json.ok === true && ($json.quem === 'pessoa' || $json.quem === 'responsavel') }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "0dda4f47-bdb4-5fba-96f5-9eacf5d9bc88",
+      "name": "É a pessoa ou o responsável? (salvar)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        800
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- \"Salvar\" de E7a e R7 (sql/053): só os valores confirmados; o crítico recalculado aqui (sem a segunda confirmação,\n-- conferir_de_novo, nada gravado); depois, o alerta, o texto fixo e o perguntar_condicoes.\nSELECT toada.salvar_exame($1::jsonb, $2::jsonb) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ JSON.stringify({ quem: $('É a pessoa ou o responsável? (salvar)').first().json.quem, pessoa_id: $('É a pessoa ou o responsável? (salvar)').first().json.pessoa_id || null, responsavel_id: $('É a pessoa ou o responsável? (salvar)').first().json.responsavel_id || null, vinculo_id: $('Ler o salvar').first().json.vinculo_id || null }), $('Ler o salvar').first().json.dados ] }}"
+        }
+      },
+      "id": "961de821-d5a4-57dd-8921-aa7138a0bdf9",
+      "name": "Salvar o exame",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1100,
+        720
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "exames/corrigir",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      },
+      "id": "5310791f-336d-5749-90a0-6435f2dc5ad6",
+      "name": "Receber o corrigir",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        1320
+      ],
+      "webhookId": "e80a16ff-6d1f-5ce9-a4a9-80c41fc6f931"
+    },
+    {
+      "parameters": {
+        "jsCode": "// { resultado_id, valor, unidade?, confirmado_de_novo? } (\"Corrigir\" de E7b).\nconst w = $('Receber o corrigir').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\n// O responsável diz qual adolescente pelo vinculo_id (DEC-206); o banco confere que o vínculo é dele e está confirmado.\nconst vinculo_id = typeof b.vinculo_id === 'string' && /^[0-9a-f-]{36}$/i.test(b.vinculo_id) ? b.vinculo_id : '';\n// O corpo inteiro vai ao banco como JSON; o banco confere cada campo.\nconst dados = JSON.stringify(b);\nreturn [{ json: { ok: b.resultado_id !== undefined && dados.length <= 2000, token, vinculo_id, dados } }];\n"
+      },
+      "id": "b294317f-ec61-5cd1-9a34-d457b44d92f7",
+      "name": "Ler o corrigir",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        1320
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "2cf73973-c3d7-59cb-82b4-4f743ae23039",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "ab728b66-99f1-5b13-8510-0b4a0e7e2167",
+      "name": "Pedido certo? (corrigir)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        1320
+      ]
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "nome:03 - Sistema - Porteiro",
+          "mode": "id",
+          "cachedResultName": "03 - Sistema - Porteiro"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "fbf98a16-2cee-5832-87a9-855f7f17b499",
+      "name": "Conferir quem é (corrigir)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        660,
+        1240
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "01c7ad60-12cd-5aa3-b0c1-2c91436bfe23",
+              "leftValue": "={{ $json.ok === true && ($json.quem === 'pessoa' || $json.quem === 'responsavel') }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "f4e6e2e7-2a18-5d7b-a4ef-4cc121f50bdb",
+      "name": "É a pessoa ou o responsável? (corrigir)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        1240
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- \"Corrigir\" de E7b (sql/053): o valor novo e o crítico de novo; depois, o alerta.\nSELECT toada.corrigir_resultado($1::jsonb, $2::jsonb) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ JSON.stringify({ quem: $('É a pessoa ou o responsável? (corrigir)').first().json.quem, pessoa_id: $('É a pessoa ou o responsável? (corrigir)').first().json.pessoa_id || null, responsavel_id: $('É a pessoa ou o responsável? (corrigir)').first().json.responsavel_id || null, vinculo_id: $('Ler o corrigir').first().json.vinculo_id || null }), $('Ler o corrigir').first().json.dados ] }}"
+        }
+      },
+      "id": "7c0ef5f7-c533-5bac-a6f7-24064459dc29",
+      "name": "Corrigir o valor",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1100,
+        1160
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "exames/apagar",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      },
+      "id": "1700181e-504e-5c89-af77-6802b010942d",
+      "name": "Receber o apagar",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        1760
+      ],
+      "webhookId": "9f77dc0d-634f-5079-a492-f77f52cbd370"
+    },
+    {
+      "parameters": {
+        "jsCode": "// { exame_id } (\"Apagar exame\" de E7) ou { resultado_id } (\"Apagar este valor\" de E7b).\nconst w = $('Receber o apagar').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\n// O responsável diz qual adolescente pelo vinculo_id (DEC-206); o banco confere que o vínculo é dele e está confirmado.\nconst vinculo_id = typeof b.vinculo_id === 'string' && /^[0-9a-f-]{36}$/i.test(b.vinculo_id) ? b.vinculo_id : '';\n// O corpo inteiro vai ao banco como JSON; o banco confere cada campo.\nconst dados = JSON.stringify(b);\nreturn [{ json: { ok: (b.exame_id !== undefined) !== (b.resultado_id !== undefined) && dados.length <= 2000, token, vinculo_id, dados } }];\n"
+      },
+      "id": "1a6e12fd-f77e-5edb-a09a-729012d4c94c",
+      "name": "Ler o apagar",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        1760
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e52581a8-9ac3-55cc-ad0f-ccfbf7c730e8",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "705f3dde-81e3-5f94-8c72-097705a3a1cb",
+      "name": "Pedido certo? (apagar)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        1760
+      ]
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "nome:03 - Sistema - Porteiro",
+          "mode": "id",
+          "cachedResultName": "03 - Sistema - Porteiro"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "033a3f9c-5990-5108-8cbb-b416e71cd06e",
+      "name": "Conferir quem é (apagar)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        660,
+        1680
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "abc11eda-188d-5ac8-8e40-b276fde37e29",
+              "leftValue": "={{ $json.ok === true && ($json.quem === 'pessoa' || $json.quem === 'responsavel') }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "d15b11bf-341b-5e09-9c09-2a7646b1f254",
+      "name": "É a pessoa ou o responsável? (apagar)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        1680
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- \"Apagar exame\" e \"Apagar este valor\" (sql/053): só o da pessoa; devolve E7.\nSELECT toada.apagar_exame($1::jsonb, $2::jsonb) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ JSON.stringify({ quem: $('É a pessoa ou o responsável? (apagar)').first().json.quem, pessoa_id: $('É a pessoa ou o responsável? (apagar)').first().json.pessoa_id || null, responsavel_id: $('É a pessoa ou o responsável? (apagar)').first().json.responsavel_id || null, vinculo_id: $('Ler o apagar').first().json.vinculo_id || null }), $('Ler o apagar').first().json.dados ] }}"
+        }
+      },
+      "id": "032d2d39-9cbe-53d6-9555-0b0021dcf47d",
+      "name": "Apagar o exame",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1100,
+        1600
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "exames/atendido",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      },
+      "id": "ca922e22-c966-503c-b22d-237f940ff163",
+      "name": "Receber o atendido",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        2200
+      ],
+      "webhookId": "79ef31fa-a7c3-5689-9f62-864524b8ca3b"
+    },
+    {
+      "parameters": {
+        "jsCode": "// { id } (\"Já fui atendido\" de R7, o responsável; a pessoa usa a /perfil/alerta do workflow 11).\nconst w = $('Receber o atendido').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\n// O responsável diz qual adolescente pelo vinculo_id (DEC-206); o banco confere que o vínculo é dele e está confirmado.\nconst vinculo_id = typeof b.vinculo_id === 'string' && /^[0-9a-f-]{36}$/i.test(b.vinculo_id) ? b.vinculo_id : '';\n// O corpo inteiro vai ao banco como JSON; o banco confere cada campo.\nconst dados = JSON.stringify(b);\nreturn [{ json: { ok: typeof b.id === 'string' && dados.length <= 2000, token, vinculo_id, dados } }];\n"
+      },
+      "id": "f7105ce7-3f76-556a-b2fb-0a77fceed5ec",
+      "name": "Ler o atendido",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        2200
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "fcfb3059-f4f2-55b2-bb26-d778d7024664",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "cdcdc6ff-d5a4-5474-a372-9bcefeca4222",
+      "name": "Pedido certo? (atendido)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        2200
+      ]
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "nome:03 - Sistema - Porteiro",
+          "mode": "id",
+          "cachedResultName": "03 - Sistema - Porteiro"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "7605fb58-617d-532b-ad79-5309eaec0434",
+      "name": "Conferir quem é (atendido)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        660,
+        2120
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "71b7e7ef-8d3e-5077-9b56-149937b8b130",
+              "leftValue": "={{ $json.ok === true && ($json.quem === 'pessoa' || $json.quem === 'responsavel') }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "72918204-ffbe-5e2e-918b-dfc0ea21a6ac",
+      "name": "É a pessoa ou o responsável? (atendido)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        2120
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- \"Já fui atendido\" (sql/053): o alerta do exame crítico, da rabdomiólise ou do \"falar com o médico\"; devolve E7.\nSELECT toada.exame_atendido($1::jsonb, $2::jsonb) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ JSON.stringify({ quem: $('É a pessoa ou o responsável? (atendido)').first().json.quem, pessoa_id: $('É a pessoa ou o responsável? (atendido)').first().json.pessoa_id || null, responsavel_id: $('É a pessoa ou o responsável? (atendido)').first().json.responsavel_id || null, vinculo_id: $('Ler o atendido').first().json.vinculo_id || null }), $('Ler o atendido').first().json.dados ] }}"
+        }
+      },
+      "id": "64581d33-81d6-567c-b29b-c2882bea64e9",
+      "name": "Encerrar o alerta do exame",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1100,
+        2040
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "exames/ler",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      },
+      "id": "dbde497f-0391-5217-9c6a-9af6cb193bb8",
+      "name": "Receber a leitura",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        2700
+      ],
+      "webhookId": "34a15c78-cd1c-5dc3-b28d-c195775777bd"
+    },
+    {
+      "parameters": {
+        "jsCode": "// { tipo: 'pdf' | 'foto', arquivo (base64, sem o prefixo data:), media_type, autorizo_versao? } e o token. O arquivo nunca\n// vai ao banco nem fica guardado: do PDF, o texto (tirado aqui, sem IA de visão); da foto, só o tipo e o tamanho\n// (toada.pedido_exame, sql/053). Nenhuma execução fica guardada.\nconst w = $('Receber a leitura').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\n// O responsável diz qual adolescente pelo vinculo_id (DEC-206); o banco confere que o vínculo é dele e está confirmado.\nconst vinculo_id = typeof b.vinculo_id === 'string' && /^[0-9a-f-]{36}$/i.test(b.vinculo_id) ? b.vinculo_id : '';\n// O PDF até 10 MB; a foto até 3,75 MB (o limite da imagem na API do Claude); o banco confere de novo.\nconst MAX = { pdf: 10000000, foto: 3750000 };\nconst tipo = b.tipo === 'pdf' || b.tipo === 'foto' ? b.tipo : '';\nconst arquivo = typeof b.arquivo === 'string' ? b.arquivo : '';\nconst media = tipo === 'pdf' ? 'application/pdf' : (['image/jpeg', 'image/png', 'image/webp'].includes(b.media_type) ? b.media_type : '');\nconst autorizo = typeof b.autorizo_versao === 'string' && /^[a-z0-9][a-z0-9._-]{0,39}$/.test(b.autorizo_versao) ? b.autorizo_versao : '';\nlet motivo = '';\nlet bytes = 0;\nif (!tipo || !media || (tipo === 'pdf' && b.media_type !== undefined && b.media_type !== 'application/pdf')) motivo = 'arquivo_invalido';\nelse if (!arquivo || arquivo.length % 4 !== 0 || !/^[A-Za-z0-9+/]+={0,2}$/.test(arquivo)) motivo = 'arquivo_invalido';\nelse {\n  bytes = arquivo.length / 4 * 3 - (arquivo.endsWith('==') ? 2 : arquivo.endsWith('=') ? 1 : 0);\n  const ini = Buffer.from(arquivo.slice(0, 24), 'base64');\n  const eh = { 'application/pdf': ini.slice(0, 5).toString('latin1') === '%PDF-',\n    'image/jpeg': ini[0] === 0xff && ini[1] === 0xd8 && ini[2] === 0xff,\n    'image/png': ini.slice(0, 8).toString('hex') === '89504e470d0a1a0a',\n    'image/webp': ini.slice(0, 4).toString('latin1') === 'RIFF' && ini.slice(8, 12).toString('latin1') === 'WEBP' };\n  if (!eh[media]) motivo = 'arquivo_invalido';\n  else if (bytes > MAX[tipo]) motivo = 'arquivo_grande';\n  else if (bytes < 100) motivo = 'arquivo_invalido';\n}\nreturn [{ json: { ok: motivo === '', motivo, token, vinculo_id, tipo, autorizo, foto: JSON.stringify({ tipo: 'foto', media_type: media, bytes }) } }];\n"
+      },
+      "id": "fdb4884f-380c-5170-8d75-5b138912f688",
+      "name": "Ler o pedido do laudo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        2700
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1d9ed93c-2f4f-59bd-b4b6-2ed923235791",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "8cdfed3b-3ca1-53f9-8842-4d28be57e71f",
+      "name": "Pedido certo? (leitura)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        2700
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: $('Ler o pedido do laudo').first().json.motivo || 'arquivo_invalido' }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "8af5a89f-d889-58d7-850b-e0f86f92b185",
+      "name": "Responder arquivo inválido",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        2900
+      ]
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "nome:03 - Sistema - Porteiro",
+          "mode": "id",
+          "cachedResultName": "03 - Sistema - Porteiro"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "5d2d8c1c-610b-5336-9bf7-85e1ce408732",
+      "name": "Conferir quem é (leitura)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        660,
+        2620
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a81fcde8-ec9e-5f90-a60d-69fb8ad8be7c",
+              "leftValue": "={{ $json.ok === true && ($json.quem === 'pessoa' || $json.quem === 'responsavel') }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "4333fe13-6983-5b82-888d-5e752e38f3a5",
+      "name": "É a pessoa ou o responsável? (leitura)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        2620
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O consentimento dos exames vem com a leitura: com o autorizo_versao, o banco grava (da pessoa ou do responsável no\n-- vínculo) antes de qualquer coisa ir à IA. Depois, a porta (toada.pode_exame, sql/053): o dono, a saúde, de 14 a 17 só\n-- o responsável, as instruções e a credencial, a porta da IA, o consentimento dos exames e o teto do dia.\nSELECT toada.abrir_leitura_exame($1::jsonb, $2) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ JSON.stringify({ quem: $('É a pessoa ou o responsável? (leitura)').first().json.quem, pessoa_id: $('É a pessoa ou o responsável? (leitura)').first().json.pessoa_id || null, responsavel_id: $('É a pessoa ou o responsável? (leitura)').first().json.responsavel_id || null, vinculo_id: $('Ler o pedido do laudo').first().json.vinculo_id || null }), $('Ler o pedido do laudo').first().json.autorizo || null ] }}"
+        }
+      },
+      "id": "7a885f98-c45e-591a-8034-434124f2b770",
+      "name": "Abrir a leitura do laudo",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1100,
+        2540
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "193f57a0-5487-5f3a-89a9-cd43a5bd0371",
+              "leftValue": "={{ $json.r && $json.r.pode === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "1bfe9132-4b8d-555c-bc19-5665abfa14be",
+      "name": "Leitura do laudo aberta?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        2540
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: ($json.r && $json.r.motivo) || 'fechada', detalhe: ($json.r && $json.r.detalhe) || null, texto: ($json.r && $json.r.texto) || null }) }}",
+        "options": {}
+      },
+      "id": "1d8c988c-f1a5-5afe-9f52-d0b2e137eb39",
+      "name": "Responder leitura fechada",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        2900
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "5edef14d-dc4f-5177-8e63-eead071ea808",
+              "leftValue": "={{ $('Ler o pedido do laudo').first().json.tipo === 'pdf' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "5d548470-5d22-5178-892d-a5fccc40cbe4",
+      "name": "É PDF?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1540,
+        2540
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// O PDF vira arquivo só aqui, para tirar o texto (sem IA de visão; leitura-e-confirmacao.md, seção 2). Não é gravado.\nconst arquivo = $('Receber a leitura').first().json.body.arquivo;\nreturn [{ json: {}, binary: { data: { data: arquivo, mimeType: 'application/pdf', fileName: 'laudo.pdf' } } }];\n"
+      },
+      "id": "0dbd273b-452a-5b41-bad9-066e1e25a1ed",
+      "name": "Pôr o PDF como arquivo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        2460
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "binaryPropertyName": "data",
+        "options": {
+          "maxPages": 20
+        }
+      },
+      "id": "023efc87-7505-5503-973c-0a15679bec88",
+      "name": "Tirar o texto do PDF",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        1980,
+        2460
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'arquivo_invalido' }) }}",
+        "options": {}
+      },
+      "id": "d2c29989-ac47-5b2f-bd6b-64d27881332f",
+      "name": "Responder PDF ilegível",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        2200,
+        2260
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Só o texto vai ao banco (até 200 mil letras), que tira as linhas de resultado (toada.linhas_de_resultado): nome, CPF,\n// médico, convênio, endereço e telefone ficam de fora do pedido à IA. Sem texto: pdf_sem_texto (o app pede a foto).\nconst texto = String($json.text || '').slice(0, 200000);\nreturn [{ json: { dados: JSON.stringify({ tipo: 'pdf', texto }) } }];\n"
+      },
+      "id": "447550f3-2f08-57d1-91b9-e41e4b67488f",
+      "name": "Juntar o texto do PDF",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2200,
+        2460
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Da foto, só o tipo e o tamanho vão ao banco; a imagem entra no pedido em \"Pôr o laudo\".\nreturn [{ json: { dados: $('Ler o pedido do laudo').first().json.foto } }];\n"
+      },
+      "id": "b3fed56a-b344-5e15-a683-5def3cfc042b",
+      "name": "Juntar a foto",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        2620
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O portão (toada.exigir_ia, sql/019): sem o consentimento, para aqui e nada vai à IA. Depois, o corpo pronto do banco\n-- (toada.pedido_exame, sql/053): do PDF, só as linhas de resultado; da foto, o lugar \"__FOTO__\"; as instruções com o cache.\nSELECT toada.exigir_ia($1::uuid) AS portao, toada.pedido_exame($2::jsonb, $3::jsonb) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $('Abrir a leitura do laudo').first().json.r.pessoa_id, JSON.stringify({ quem: $('É a pessoa ou o responsável? (leitura)').first().json.quem, pessoa_id: $('É a pessoa ou o responsável? (leitura)').first().json.pessoa_id || null, responsavel_id: $('É a pessoa ou o responsável? (leitura)').first().json.responsavel_id || null, vinculo_id: $('Ler o pedido do laudo').first().json.vinculo_id || null }), $json.dados ] }}"
+        }
+      },
+      "id": "a03a02bf-e15d-5145-ab57-b108ab1dbad1",
+      "name": "Montar o pedido do laudo",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        2420,
+        2540
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "43781f3f-5fbf-5700-8f81-853fc14eb32e",
+              "leftValue": "={{ $json.r && $json.r.ok === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "bc160ed4-3ac7-5b96-a10a-fcefd8f3e02a",
+      "name": "Pedido do laudo montado?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2640,
+        2540
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Da foto, troca o lugar \"__FOTO__\" do corpo pronto pela imagem, só aqui (a foto nunca passou pelo banco). Do PDF, o\n// corpo já vem inteiro (só as linhas de resultado).\nconst corpo = String($json.r.corpo || '');\nif (!$json.r.foto) return [{ json: { corpo } }];\nconst arquivo = $('Receber a leitura').first().json.body.arquivo;\nif (corpo.split('\"__FOTO__\"').length !== 2) throw new Error('corpo sem o lugar da foto');\nreturn [{ json: { corpo: corpo.replace('\"__FOTO__\"', () => JSON.stringify(arquivo)) } }];\n"
+      },
+      "id": "66f26cae-d61e-51ca-98d4-f20d11f2a116",
+      "name": "Pôr o laudo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2860,
+        2460
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "anthropicApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "anthropic-version",
+              "value": "2026-10-21"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $json.corpo }}",
+        "options": {
+          "timeout": 55000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "91fce545-a14b-53da-beba-cf4742e79ab5",
+      "name": "Ler o laudo",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3080,
+        2460
+      ],
+      "credentials": {
+        "anthropicApi": {
+          "id": "ADvqsb6vqG9F9uK0",
+          "name": "Anthropic (Toada)"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Lê a resposta da API do Claude (a resposta inteira, sem erro de HTTP): o status, o stop_reason, o texto da saída\n// estruturada (o bloco de texto) e o uso em tokens, como o workflow 64. A falha vira um tipo para a\n// toada.registrar_falha_exame (sql/053), nunca o texto do erro: 429 limite, 529 sobrecarga, 5xx servidor, 401 chave,\n// 403 permissão, sem crédito (o 400 que diz \"credit balance\"), outro 4xx pedido inválido, sem resposta rede. Um 200 sem\n// a mensagem da API é falha do servidor (DEC-195). A recusa e a cortada vêm com 200: quem diz que não serve é a\n// toada.conferir_leitura_exame. O laudo não é repetido.\nconst j = $input.first().json || {};\nconst status = Number(j.statusCode || 0);\nconst b = j.body && typeof j.body === 'object' ? j.body : {};\nconst u = b.usage || {};\nconst uso = status === 200 && b.type === 'message' ? { modelo: String(b.model || ''), entrada: Number(u.input_tokens) || 0, cache_leitura: Number(u.cache_read_input_tokens) || 0,\n  cache_escrita: Number(u.cache_creation_input_tokens) || 0, saida: Number(u.output_tokens) || 0 } : null;\nlet tipo = '';\nif (!status) tipo = 'rede';\nelse if (status === 429) tipo = 'limite';\nelse if (status === 529) tipo = 'sobrecarga';\nelse if (status >= 500) tipo = 'servidor';\nelse if (status === 401) tipo = 'chave';\nelse if (status === 402 || (status === 400 && /credit balance/i.test(JSON.stringify(b.error || {})))) tipo = 'sem_credito';\nelse if (status === 403) tipo = 'permissao';\nelse if (status !== 200) tipo = 'pedido_invalido';\nelse if (b.type !== 'message') tipo = 'servidor';\nconst bloco = Array.isArray(b.content) ? b.content.find(c => c && c.type === 'text') : null;\nconst stop = String(b.stop_reason || '');\nreturn [{ json: { estado: tipo ? 'falha' : 'ok', tipo, saida: { stop_reason: stop, texto: bloco ? String(bloco.text || '') : '' }, uso } }];\n"
+      },
+      "id": "e159de43-7e21-539c-8331-5f2374b3cbee",
+      "name": "Ler a resposta do laudo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3300,
+        2460
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "dd9746a9-c70b-525d-8607-28086d7b1467",
+              "leftValue": "={{ $json.estado === 'ok' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "877664c0-257e-530c-9463-6d0c7933e5c9",
+      "name": "Respondeu? (laudo)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3520,
+        2460
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- A conferência no banco (sql/053): a recusa, o corte, o formato, \"não é laudo\", cada valor (o marcador da lista, a\n-- unidade, o possível, o crítico, o hormônio), a data não futura; e o uso anotado. Nada do que foi lido é gravado.\nSELECT toada.conferir_leitura_exame($1::jsonb, $2::jsonb, $3::jsonb) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ JSON.stringify({ quem: $('É a pessoa ou o responsável? (leitura)').first().json.quem, pessoa_id: $('É a pessoa ou o responsável? (leitura)').first().json.pessoa_id || null, responsavel_id: $('É a pessoa ou o responsável? (leitura)').first().json.responsavel_id || null, vinculo_id: $('Ler o pedido do laudo').first().json.vinculo_id || null }), JSON.stringify($json.saida || {}), JSON.stringify($json.uso || null) ] }}"
+        }
+      },
+      "id": "3cbcade2-585e-5c00-8622-c4b0d0deda3e",
+      "name": "Conferir a leitura do laudo",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        3740,
+        2380
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "44763581-01df-5c8a-99b6-de3044132b9e",
+              "leftValue": "={{ $json.r && $json.r.ok === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "255d8912-d84d-515e-a2fc-470062b6272d",
+      "name": "Leitura do laudo conferida?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3960,
+        2380
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.r.resultado === 'nao_e_laudo' ? { ok: false, motivo: 'nao_e_laudo', texto: $json.r.texto || null } : { ok: true, coletado_em: $json.r.coletado_em || null, coletado_em_certeza: $json.r.coletado_em_certeza || null, laboratorio: $json.r.laboratorio || null, coletas: $json.r.coletas || [], valores: $json.r.valores || [], texto: $json.r.texto || null }) }}",
+        "options": {}
+      },
+      "id": "a3f47da2-28cd-583e-9c76-b3dec7930b7c",
+      "name": "Responder a leitura do laudo",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        4180,
+        2300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// A IA não respondeu (o tipo da falha do serviço), recusou ou a resposta não serviu (cortada, fora do formato): a pessoa\n// nunca fica sem resposta (sql/053). Só o tipo.\nconst api = $('Ler a resposta do laudo').first().json;\nconst c = $input.first().json.r;\nconst tipo = c && c.ok === false ? ({ recusa: 'recusa', cortada: 'cortada', json_invalido: 'json_invalido' }[c.motivo] || 'resposta_invalida') : (api.tipo || 'servidor');\nreturn [{ json: { dados: JSON.stringify({ tipo }) } }];\n"
+      },
+      "id": "e382c622-9957-57af-8db3-ec97c796fa24",
+      "name": "Montar a falha do laudo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4180,
+        2540
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- \"A Dani volta logo\" (o serviço), \"não consegui usar este arquivo\" (a recusa) ou \"não consegui ler\" (a resposta), o Hoje\n-- fora do ar e a falha ao administrador só com o tipo (toada.registrar_falha_exame, sql/053).\nSELECT toada.registrar_falha_exame($1::jsonb) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.dados ] }}"
+        }
+      },
+      "id": "71fb0288-160a-56c1-b024-7edb7c8aca1b",
+      "name": "Registrar a falha do laudo",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        4400,
+        2540
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: $json.r.motivo || 'nao_consegui', fora_do_ar: $json.r.fora_do_ar === true, texto: $json.r.texto || null }) }}",
+        "options": {}
+      },
+      "id": "4465babb-45ce-52a6-9812-d8570dd277b3",
+      "name": "Responder a falha do laudo",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        4620,
+        2540
+      ]
+    }
+  ],
+  "connections": {
+    "Registrar falha do banco": {
+      "main": [
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber o ver": {
+      "main": [
+        [
+          {
+            "node": "Ler o ver",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o ver": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (ver)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (ver)": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é (ver)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é (ver)": {
+      "main": [
+        [
+          {
+            "node": "É a pessoa ou o responsável? (ver)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É a pessoa ou o responsável? (ver)": {
+      "main": [
+        [
+          {
+            "node": "Montar os exames",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar os exames": {
+      "main": [
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber o marcador": {
+      "main": [
+        [
+          {
+            "node": "Ler o marcador",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o marcador": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (marcador)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (marcador)": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é (marcador)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é (marcador)": {
+      "main": [
+        [
+          {
+            "node": "É a pessoa ou o responsável? (marcador)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É a pessoa ou o responsável? (marcador)": {
+      "main": [
+        [
+          {
+            "node": "Montar o marcador",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar o marcador": {
+      "main": [
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber o salvar": {
+      "main": [
+        [
+          {
+            "node": "Ler o salvar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o salvar": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (salvar)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (salvar)": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é (salvar)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é (salvar)": {
+      "main": [
+        [
+          {
+            "node": "É a pessoa ou o responsável? (salvar)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É a pessoa ou o responsável? (salvar)": {
+      "main": [
+        [
+          {
+            "node": "Salvar o exame",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Salvar o exame": {
+      "main": [
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber o corrigir": {
+      "main": [
+        [
+          {
+            "node": "Ler o corrigir",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o corrigir": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (corrigir)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (corrigir)": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é (corrigir)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é (corrigir)": {
+      "main": [
+        [
+          {
+            "node": "É a pessoa ou o responsável? (corrigir)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É a pessoa ou o responsável? (corrigir)": {
+      "main": [
+        [
+          {
+            "node": "Corrigir o valor",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Corrigir o valor": {
+      "main": [
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber o apagar": {
+      "main": [
+        [
+          {
+            "node": "Ler o apagar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o apagar": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (apagar)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (apagar)": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é (apagar)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é (apagar)": {
+      "main": [
+        [
+          {
+            "node": "É a pessoa ou o responsável? (apagar)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É a pessoa ou o responsável? (apagar)": {
+      "main": [
+        [
+          {
+            "node": "Apagar o exame",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apagar o exame": {
+      "main": [
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber o atendido": {
+      "main": [
+        [
+          {
+            "node": "Ler o atendido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o atendido": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (atendido)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (atendido)": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é (atendido)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é (atendido)": {
+      "main": [
+        [
+          {
+            "node": "É a pessoa ou o responsável? (atendido)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É a pessoa ou o responsável? (atendido)": {
+      "main": [
+        [
+          {
+            "node": "Encerrar o alerta do exame",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Encerrar o alerta do exame": {
+      "main": [
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber a leitura": {
+      "main": [
+        [
+          {
+            "node": "Ler o pedido do laudo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o pedido do laudo": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (leitura)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (leitura)": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é (leitura)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder arquivo inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é (leitura)": {
+      "main": [
+        [
+          {
+            "node": "É a pessoa ou o responsável? (leitura)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É a pessoa ou o responsável? (leitura)": {
+      "main": [
+        [
+          {
+            "node": "Abrir a leitura do laudo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Abrir a leitura do laudo": {
+      "main": [
+        [
+          {
+            "node": "Leitura do laudo aberta?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leitura do laudo aberta?": {
+      "main": [
+        [
+          {
+            "node": "É PDF?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder leitura fechada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É PDF?": {
+      "main": [
+        [
+          {
+            "node": "Pôr o PDF como arquivo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Juntar a foto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pôr o PDF como arquivo": {
+      "main": [
+        [
+          {
+            "node": "Tirar o texto do PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tirar o texto do PDF": {
+      "main": [
+        [
+          {
+            "node": "Juntar o texto do PDF",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder PDF ilegível",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Juntar o texto do PDF": {
+      "main": [
+        [
+          {
+            "node": "Montar o pedido do laudo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Juntar a foto": {
+      "main": [
+        [
+          {
+            "node": "Montar o pedido do laudo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar o pedido do laudo": {
+      "main": [
+        [
+          {
+            "node": "Pedido do laudo montado?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido do laudo montado?": {
+      "main": [
+        [
+          {
+            "node": "Pôr o laudo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder leitura fechada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pôr o laudo": {
+      "main": [
+        [
+          {
+            "node": "Ler o laudo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o laudo": {
+      "main": [
+        [
+          {
+            "node": "Ler a resposta do laudo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ler a resposta do laudo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler a resposta do laudo": {
+      "main": [
+        [
+          {
+            "node": "Respondeu? (laudo)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respondeu? (laudo)": {
+      "main": [
+        [
+          {
+            "node": "Conferir a leitura do laudo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Montar a falha do laudo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir a leitura do laudo": {
+      "main": [
+        [
+          {
+            "node": "Leitura do laudo conferida?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leitura do laudo conferida?": {
+      "main": [
+        [
+          {
+            "node": "Responder a leitura do laudo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Montar a falha do laudo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar a falha do laudo": {
+      "main": [
+        [
+          {
+            "node": "Registrar a falha do laudo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar a falha do laudo": {
+      "main": [
+        [
+          {
+            "node": "Responder a falha do laudo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "saveManualExecutions": false,
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "errorWorkflow": "nome:01 - Sistema - Falhas",
+    "timezone": "America/Sao_Paulo",
+    "executionOrder": "v1",
+    "availableInMCP": false,
+    "callerPolicy": "workflowsFromSameOwner"
+  }
+}
