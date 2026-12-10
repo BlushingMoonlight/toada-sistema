@@ -32,3 +32,11 @@ Para quem mexe no banco do Toada. Os testes que rodam num Postgres de verdade (A
 
 Depois dos testes, o `scripts/testar_metas.mjs` confere, no mesmo banco, que a conta das metas do servidor dá o mesmo
 número que o motor do app (`app/motor.js` do `toada`) nos cenários de `cenarios/cenarios.json` (DEC-174).
+
+## As jornadas do app (DEC-310)
+
+`testes/jornadas/jornadas.mjs` clica as jornadas do app na página publicada do `toada`, em 390 px e 820 px, com o
+servidor simulado (nada chega ao n8n nem ao banco). Roda aqui com `node testes/jornadas/jornadas.mjs` (o WebKit, se
+estiver instalado; `NAVEGADOR=chromium` no Chromium) e na Action "Jornadas do app" (WebKit e Chromium). Cada rodada
+entra em [`docs/testes/jornadas.md`](../docs/testes/jornadas.md); o roteiro do Jean é o
+[`docs/testes/roteiro-sexta.md`](../docs/testes/roteiro-sexta.md).
