@@ -278,7 +278,7 @@ INSERT INTO toada.textos_fixos (chave, versao, tipo, faixa, texto, estado)
 SELECT n.chave, 1, 'mensagem', n.faixa, n.texto, 'rascunho'
   FROM (VALUES
     ('exames.critico_titulo', 'todas', $t$Procure um médico agora$t$),
-    ('exames.medico_logo', 'adulto', $t$Um valor deste exame pede uma conversa com o médico. Enquanto isso, a meta de calorias fica sem déficit. Conte se você tem alguma destas condições e toque em "Já falei com o médico" depois da consulta.$t$),
+    ('exames.medico_logo', 'adulto', $t$Um valor deste exame pede uma conversa com o médico. Até você dizer que falou com ele, o Toada não usa déficit nas metas.$t$),
     ('exames.faixa', 'todas', $t$No seu exame de [data], deu [valor] [unidade]. A faixa do laboratório é [faixa].$t$),
     ('exames.sem_faixa', 'todas', $t$No seu exame de [data], deu [valor] [unidade]. O laudo não trouxe a faixa do laboratório para este valor.$t$),
     ('exames.fora', 'adulto', $t$Este valor ficou fora da faixa do laboratório. Vale levar ao médico.$t$),
@@ -489,6 +489,18 @@ AS $fn$
          OR (p_marcador = 'hba1c' AND toada.exame_unidade(p_unidade) = 'mmol/mol')
     FROM toada.marcadores_exame m WHERE m.marcador = p_marcador;
 $fn$;
+-- O marcador tem corte de crítico (os cortes da lista ou a CK): com a unidade desconhecida, o servidor não sabe se o valor
+-- é crítico, e pede a conferência a mais (conferir_de_novo), sem marcar crítico (Revisão, DEC-275; os cortes, Q-153).
+CREATE OR REPLACE FUNCTION toada.exame_tem_corte(p_marcador text)
+RETURNS boolean
+LANGUAGE sql STABLE
+SET search_path = toada, public
+AS $fn$
+  SELECT coalesce((SELECT m.critico_baixo IS NOT NULL OR m.critico_alto IS NOT NULL OR m.ck_vezes_max IS NOT NULL
+                     FROM toada.marcadores_exame m WHERE m.marcador = p_marcador), false);
+$fn$;
+COMMENT ON FUNCTION toada.exame_tem_corte(text) IS 'Se o marcador tem corte de crítico (os da lista ou a CK de 5 vezes): com a unidade desconhecida, pede a conferência a mais (sql/053).';
+
 COMMENT ON FUNCTION toada.exame_unidade_conhecida(text, text) IS 'Se a unidade do laudo é uma das conhecidas do marcador (o "outro" aceita qualquer uma) (sql/053).';
 
 -- A regra de crítico (valores-criticos.md, seções 2 e 3), sempre no servidor: devolve exame_critico, rabdomiolise ou
@@ -621,15 +633,17 @@ RETURNS boolean
 LANGUAGE sql STABLE
 SET search_path = toada, public
 AS $fn$
-  SELECT coalesce((SELECT c.dado FROM toada.consentimentos c
+  -- O último registro do tipo exames é o que vale (como a toada.consentimentos_atuais): de 14 a 17, ele precisa ser o "sim"
+  -- do responsável do vínculo; a retirada do adolescente vale e só ele dá de novo (DEC-035, DEC-145).
+  SELECT coalesce((SELECT c.dado AND CASE WHEN p_dono ->> 'faixa' = '14-17'
+                                          THEN c.por = 'responsavel' AND c.responsavel_id IS NOT DISTINCT FROM (SELECT v.responsavel_id FROM toada.vinculos v
+                                                 WHERE v.adolescente_id = (p_dono ->> 'pessoa_id')::uuid AND v.estado = 'confirmado' LIMIT 1)
+                                          ELSE true END
+                     FROM toada.consentimentos c
                     WHERE c.pessoa_id = (p_dono ->> 'pessoa_id')::uuid AND c.tipo = 'exames'
-                      AND CASE WHEN p_dono ->> 'faixa' = '14-17'
-                               THEN c.por = 'responsavel' AND c.responsavel_id IS NOT DISTINCT FROM (SELECT v.responsavel_id FROM toada.vinculos v
-                                      WHERE v.adolescente_id = (p_dono ->> 'pessoa_id')::uuid AND v.estado = 'confirmado' LIMIT 1)
-                               ELSE c.por = 'pessoa' END
                     ORDER BY c.registrado_em DESC, c.id DESC LIMIT 1), false);
 $fn$;
-COMMENT ON FUNCTION toada.exames_consentido(jsonb) IS 'Se o consentimento próprio dos exames vale: o da pessoa adulta, ou, de 14 a 17, o do responsável do vínculo confirmado (sql/053).';
+COMMENT ON FUNCTION toada.exames_consentido(jsonb) IS 'Se o consentimento próprio dos exames vale: o último registro do tipo exames; de 14 a 17, ele precisa ser o do responsável do vínculo confirmado, e a retirada do adolescente vale (sql/053, DEC-145).';
 
 -- A porta da leitura: { pode, motivo, detalhe }. Os motivos que a tela entende: sem_conta, sem_vinculo,
 -- pedido_invalido, sem_consentimento (o de saúde), so_responsavel (o adolescente no app dele: só o responsável envia),
@@ -685,6 +699,11 @@ BEGIN
   END IF;
   IF v_d ->> 'quem' <> 'responsavel' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'so_responsavel'); END IF;
   IF toada.exames_consentido(v_d) = p_dado THEN RETURN jsonb_build_object('ok', true); END IF;
+  -- O que o adolescente retirou, só ele dá de novo (DEC-145, como a toada.mudar_consentimento_responsavel).
+  IF p_dado AND EXISTS (SELECT 1 FROM (SELECT c.dado, c.por FROM toada.consentimentos c WHERE c.pessoa_id = (v_d ->> 'pessoa_id')::uuid AND c.tipo = 'exames'
+                                        ORDER BY c.registrado_em DESC, c.id DESC LIMIT 1) u WHERE NOT u.dado AND u.por = 'pessoa') THEN
+    RETURN jsonb_build_object('ok', false, 'motivo', 'adolescente_retirou');
+  END IF;
   INSERT INTO toada.consentimentos (pessoa_id, tipo, dado, versao_texto, por, responsavel_id, registrado_em)
   VALUES ((v_d ->> 'pessoa_id')::uuid, 'exames', p_dado,
           coalesce(p_versao, (SELECT c.versao_texto FROM toada.consentimentos c WHERE c.pessoa_id = (v_d ->> 'pessoa_id')::uuid AND c.tipo = 'exames'
@@ -738,9 +757,10 @@ DECLARE
   v_n    text;
   v_out  text[] := '{}';
   v_data text;
-  v_ap   text[];
+  v_ap   text;
 BEGIN
-  SELECT coalesce(array_agg(a), '{}') INTO v_ap FROM toada.marcadores_exame m, unnest(m.apelidos) a;
+  -- Os apelidos dos marcadores, só como palavra inteira ("ast" não casa com "Sebastião").
+  SELECT '\m(' || string_agg(a, '|' ORDER BY length(a) DESC) || ')\M' INTO v_ap FROM toada.marcadores_exame m, unnest(m.apelidos) a;
   FOR v_l IN SELECT btrim(regexp_replace(l, '[[:cntrl:]]', ' ', 'g')) FROM regexp_split_to_table(left(coalesce(p_texto, ''), 200000), '\r?\n') AS l LOOP
     CONTINUE WHEN v_l = '' OR length(v_l) > 200;
     -- A marca "comunicado ao médico" fica, sem o nome de quem recebeu (o resto da linha sai).
@@ -753,14 +773,15 @@ BEGIN
       CONTINUE;
     END IF;
     -- O cabeçalho da pessoa e do pedido.
-    CONTINUE WHEN v_n ~ '(\mpaciente|\mnome\M|\mcpf\M|\mrg\M|\midentidade|\mnasc|\midade\M|\msexo\M|\mgenero\M|\mdra?\M|\mcrm|\mcrf\M|\mcrbm|\mconselho|\mconvenio|\mplano\M|\mpedido|\mrequisi|\mprotocolo|\matendimento|\mprontuario|\mcarteir|\mmatricula|\mcartao|\mendere|\mrua\M|\mavenida|\mav\M|\mbairro|\mcidade\M|\mcep\M|\mtelefone|\mfone\M|\mcelular|\mwhats|e-mail|\memail|@|\mcnpj|responsavel tecnic|\massinad|\mliberad|\mimpress|\mpagina|\memissao|\morigem|\mposto\M)';
+    CONTINUE WHEN v_n ~ '(\mpaciente|\mcliente|\msra?\M|\mdn\M|\md\.n\.|\mconv\M|\mconv\.|\msolicit|\mcodigo|\mficha|\mcns\M|\mr\.\s|\mnome\M|\mcpf\M|\mrg\M|\midentidade|\mnasc|\midade\M|\msexo\M|\mgenero\M|\mdra?\M|\mcrm|\mcrf\M|\mcrbm|\mconselho|\mconvenio|\mplano\M|\mpedido|\mrequisi|\mprotocolo|\matendimento|\mprontuario|\mcarteir|\mmatricula|\mcartao|\mendere|\mrua\M|\mavenida|\mav\M|\mbairro|\mcidade\M|\mcep\M|\mtelefone|\mfone\M|\mcelular|\mwhats|e-mail|\memail|@|\mcnpj|responsavel tecnic|\massinad|\mliberad|\mimpress|\mpagina|\memissao|\morigem|\mposto\M)';
     -- O médico do pedido sai; a marca "comunicado ao médico" fica.
     CONTINUE WHEN v_n ~ '\mmedic' AND v_n !~ 'comunicado ao medico';
     CONTINUE WHEN v_l ~ '[0-9]{3}\.?[0-9]{3}\.?[0-9]{3}-?[0-9]{2}' OR v_l ~ '[0-9]{5}-[0-9]{3}' OR v_l ~ '\(?[0-9]{2}\)?\s?9?[0-9]{4}-[0-9]{4}';
+    -- Com número, só a linha que tem o nome de um marcador da lista como palavra inteira (a linha de nome, documento ou
+    -- endereço que escapou da lista acima não tem). Sem número, só o cabeçalho da tabela e o laboratório.
     IF v_l ~ '[0-9]' THEN
-      v_out := v_out || v_l;
-    ELSIF v_n ~ '(resultado|unidade|referencia|valores de|valor de)' OR v_n ~ '(laborat|diagnostic)'
-          OR EXISTS (SELECT 1 FROM unnest(v_ap) a WHERE position(a IN v_n) > 0) THEN
+      IF v_n ~ v_ap THEN v_out := v_out || v_l; END IF;
+    ELSIF v_n ~ '(resultado|unidade|referencia|valores de|valor de)' OR v_n ~ '(laborat|diagnostic)' THEN
       v_out := v_out || v_l;
     END IF;
     EXIT WHEN array_length(v_out, 1) >= 400;
@@ -768,7 +789,7 @@ BEGIN
   RETURN array_to_string(v_out, E'\n');
 END
 $fn$;
-COMMENT ON FUNCTION toada.linhas_de_resultado(text) IS 'Do texto tirado do PDF, só as linhas de resultado (fora nome, CPF ou RG, nascimento, idade, sexo, médico e CRM, convênio, pedido, protocolo, endereço, telefone, e-mail): as linhas com número, o nome de um marcador conhecido, o cabeçalho da tabela, o laboratório sem número e a data da coleta reescrita só com a data. Até 400 linhas (sql/053, DEC-065, Q-122).';
+COMMENT ON FUNCTION toada.linhas_de_resultado(text) IS 'Do texto tirado do PDF, só as linhas de resultado (fora nome, CPF ou RG, nascimento, idade, sexo, médico e CRM, convênio, pedido, protocolo, endereço, telefone, e-mail): as linhas com número e o nome de um marcador da lista como palavra inteira, o cabeçalho da tabela, o laboratório sem número e a data da coleta reescrita só com a data. Até 400 linhas (sql/053, DEC-065, Q-122).';
 
 -- O formato da resposta (saída estruturada): o tipo, a data, o laboratório e os valores, cada um com os campos de
 -- leitura-e-confirmacao.md, seção 3. Sem campo opcional nem nulo: o que não foi lido vem como "".
@@ -941,14 +962,14 @@ BEGIN
   -- Hormônio de adulto: guardado sem faixa (DEC-065, Q-127); o crítico só pela marca do laudo.
   IF v_m.hormonio THEN v_fmin := NULL; v_fmax := NULL; v_ftx := NULL; END IF;
   v_crit := toada.exame_critico(v_mk, v_val, v_un, v_fmax, v_sl);
-  IF v_crit IS NOT NULL THEN v_av := v_av || 'conferir_de_novo'::text; END IF;
+  IF v_crit IS NOT NULL OR ('unidade_desconhecida' = ANY (v_av) AND toada.exame_tem_corte(v_mk)) THEN v_av := v_av || 'conferir_de_novo'::text; END IF;
   IF array_length(v_av, 1) > 0 THEN v_cert := 'conferir'; END IF;
   RETURN jsonb_build_object('id', p_id, 'marcador', v_mk, 'nome', v_nome, 'valor', v_val, 'unidade', v_un,
     'faixa', CASE WHEN v_ftx IS NOT NULL OR v_fmin IS NOT NULL OR v_fmax IS NOT NULL
                   THEN jsonb_build_object('texto', v_ftx, 'min', v_fmin, 'max', v_fmax) END,
     'faixa_da_idade', coalesce((p_v ->> 'faixa_por_idade')::boolean, false) AND NOT v_m.hormonio,
     'sinal_laudo', v_sl, 'trecho', toada.exame_texto(p_v ->> 'trecho', 200), 'certeza', v_cert,
-    'critico', v_crit IS NOT NULL, 'motivo_critico', v_crit, 'conferir_de_novo', v_crit IS NOT NULL,
+    'critico', v_crit IS NOT NULL, 'motivo_critico', v_crit, 'conferir_de_novo', 'conferir_de_novo' = ANY (v_av),
     'hormonio', v_m.hormonio, 'avisos', to_jsonb(v_av),
     'coletado_em', toada.exame_data(p_v ->> 'coletado_em'));
 END
@@ -1157,8 +1178,9 @@ $fn$;
 COMMENT ON FUNCTION toada.exame_depois(uuid, text, bigint[]) IS 'Depois de salvar ou corrigir valores (sql/053): abre o alerta de cada crítico (exame_critico ou rabdomiolise), encerra o exame_critico quando o mesmo marcador voltou para fora do corte, e abre o exame_medico (sem déficit) com TFG < 30, glicemia ≥ 126 ou HbA1c ≥ 6,5% sem a condição marcada.';
 
 -- "Salvar" de E7a e R7: { coletado_em, laboratorio, valores: [{ id, marcador, nome, valor, unidade, faixa: { texto, min,
--- max }, faixa_da_idade, sinal_laudo, confirmado: true, confirmado_de_novo }] }. Só o que foi confirmado; o crítico é
--- recalculado aqui, e o crítico sem confirmado_de_novo recusa tudo (conferir_de_novo, com os ids), sem gravar nada.
+-- max }, faixa_da_idade, sinal_laudo, coletado_em?, confirmado: true, confirmado_de_novo }] }. Só o que foi confirmado; o
+-- crítico é recalculado aqui, e o crítico sem confirmado_de_novo recusa tudo (conferir_de_novo, com os ids), sem gravar
+-- nada. O coletado_em de cada valor, quando vem (o laudo com duas coletas), separa um exame por coleta.
 CREATE OR REPLACE FUNCTION toada.salvar_exame(p_quem jsonb, p_dados jsonb)
 RETURNS jsonb
 LANGUAGE plpgsql
@@ -1187,6 +1209,9 @@ DECLARE
   v_rid  bigint;
   v_rids bigint[] := '{}';
   v_dep  jsonb;
+  v_vdt  date;
+  v_g    date;
+  v_exs  bigint[] := '{}';
 BEGIN
   IF NOT (v_d ->> 'ok')::boolean THEN RETURN jsonb_build_object('ok', false, 'motivo', v_d ->> 'motivo'); END IF;
   v_p := (v_d ->> 'pessoa_id')::uuid;
@@ -1195,8 +1220,10 @@ BEGIN
   IF v_d ->> 'faixa' = '14-17' AND v_d ->> 'quem' = 'pessoa' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'so_responsavel'); END IF;
   IF NOT toada.exames_consentido(v_d) THEN RETURN jsonb_build_object('ok', false, 'motivo', 'sem_consentimento_exames'); END IF;
   IF jsonb_typeof(p_dados) IS DISTINCT FROM 'object' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'pedido_invalido'); END IF;
-  v_dt := CASE WHEN jsonb_typeof(p_dados -> 'coletado_em') = 'string' THEN toada.exame_data(p_dados ->> 'coletado_em') END;
-  IF v_dt IS NULL THEN RETURN jsonb_build_object('ok', false, 'motivo', 'data_invalida'); END IF;
+  -- A data do exame; cada valor pode trazer a sua (o laudo com duas coletas: um exame por coleta).
+  IF coalesce(jsonb_typeof(p_dados -> 'coletado_em'), 'null') NOT IN ('null', 'string') THEN RETURN jsonb_build_object('ok', false, 'motivo', 'data_invalida'); END IF;
+  v_dt := toada.exame_data(p_dados ->> 'coletado_em');
+  IF p_dados ->> 'coletado_em' IS NOT NULL AND v_dt IS NULL THEN RETURN jsonb_build_object('ok', false, 'motivo', 'data_invalida'); END IF;
   v_lab := CASE WHEN jsonb_typeof(p_dados -> 'laboratorio') = 'string' AND length(btrim(p_dados ->> 'laboratorio')) <= 80
                 THEN toada.exame_texto(p_dados ->> 'laboratorio', 80) END;
   IF v_lab IS NULL THEN RETURN jsonb_build_object('ok', false, 'motivo', 'laboratorio_invalido'); END IF;
@@ -1227,6 +1254,11 @@ BEGIN
        OR coalesce(jsonb_typeof(v_v -> 'sinal_laudo'), 'null') NOT IN ('null', 'string') OR length(coalesce(v_v ->> 'sinal_laudo', '')) > 40 THEN
       RETURN jsonb_build_object('ok', false, 'motivo', 'pedido_invalido', 'ids', jsonb_build_array(v_v -> 'id'));
     END IF;
+    IF coalesce(jsonb_typeof(v_v -> 'coletado_em'), 'null') NOT IN ('null', 'string') THEN
+      RETURN jsonb_build_object('ok', false, 'motivo', 'data_invalida', 'ids', jsonb_build_array(v_v -> 'id'));
+    END IF;
+    v_vdt := coalesce(toada.exame_data(v_v ->> 'coletado_em'), CASE WHEN nullif(v_v ->> 'coletado_em', '') IS NULL THEN v_dt END);
+    IF v_vdt IS NULL THEN RETURN jsonb_build_object('ok', false, 'motivo', 'data_invalida', 'ids', jsonb_build_array(v_v -> 'id')); END IF;
     v_un := coalesce(toada.exame_texto(v_v ->> 'unidade', 30), '');
     v_nome := coalesce(toada.exame_texto(v_v ->> 'nome', 80), v_mk.nome);
     v_fmin := (v_v -> 'faixa' ->> 'min')::numeric;
@@ -1236,25 +1268,31 @@ BEGIN
     IF v_mk.hormonio THEN v_fmin := NULL; v_fmax := NULL; v_ftx := NULL; END IF;
     -- O crítico, sempre no servidor: nunca o que o app diz.
     v_crit := toada.exame_critico(v_mk.marcador, v_val, v_un, v_fmax, v_sl);
-    IF v_crit IS NOT NULL AND v_v -> 'confirmado_de_novo' IS DISTINCT FROM 'true'::jsonb THEN
+    -- A conferência a mais: o crítico, e a unidade desconhecida num marcador com corte (o servidor não sabe se é crítico).
+    IF (v_crit IS NOT NULL OR (NOT toada.exame_unidade_conhecida(v_mk.marcador, v_un) AND toada.exame_tem_corte(v_mk.marcador)))
+       AND v_v -> 'confirmado_de_novo' IS DISTINCT FROM 'true'::jsonb THEN
       v_ids := v_ids || coalesce(v_v ->> 'id', '');
     END IF;
     v_ok := v_ok || jsonb_build_object('marcador', v_mk.marcador, 'nome', v_nome, 'valor', v_val, 'numero', v_x -> 'numero', 'sinal', v_x -> 'sinal',
       'unidade', v_un, 'ftx', v_ftx, 'fmin', v_fmin, 'fmax', v_fmax,
       'fidade', coalesce(jsonb_typeof(v_v -> 'faixa_da_idade') = 'boolean' AND (v_v ->> 'faixa_da_idade')::boolean, false) AND NOT v_mk.hormonio,
-      'sl', v_sl, 'crit', v_crit);
+      'sl', v_sl, 'crit', v_crit, 'dt', v_vdt);
   END LOOP;
   IF array_length(v_ids, 1) > 0 THEN RETURN jsonb_build_object('ok', false, 'motivo', 'conferir_de_novo', 'ids', to_jsonb(v_ids)); END IF;
   -- Uma de cada vez por pessoa; o teto do dia (10 exames) contra um aparelho preso num laço.
   PERFORM 1 FROM toada.pessoas WHERE id = v_p FOR NO KEY UPDATE;
   IF (SELECT count(*) FROM toada.exame_laboratorial WHERE pessoa_id = v_p
-        AND criado_em >= ((now() AT TIME ZONE 'America/Sao_Paulo')::date::timestamp AT TIME ZONE 'America/Sao_Paulo')) >= 10 THEN
+        AND criado_em >= ((now() AT TIME ZONE 'America/Sao_Paulo')::date::timestamp AT TIME ZONE 'America/Sao_Paulo'))
+     + (SELECT count(DISTINCT e ->> 'dt') FROM jsonb_array_elements(v_ok) e) > 10 THEN
     RETURN jsonb_build_object('ok', false, 'motivo', 'limite_dia');
   END IF;
+  -- Um exame por coleta, da mais nova para a mais antiga.
+  FOR v_g IN SELECT DISTINCT (e ->> 'dt')::date FROM jsonb_array_elements(v_ok) e ORDER BY 1 DESC LOOP
   INSERT INTO toada.exame_laboratorial (pessoa_id, coletado_em, laboratorio, enviado_por, responsavel_id)
-  VALUES (v_p, v_dt, v_lab, v_d ->> 'quem', CASE WHEN v_d ->> 'quem' = 'responsavel' THEN (v_d ->> 'responsavel_id')::uuid END)
+  VALUES (v_p, v_g, v_lab, v_d ->> 'quem', CASE WHEN v_d ->> 'quem' = 'responsavel' THEN (v_d ->> 'responsavel_id')::uuid END)
   RETURNING id INTO v_ex;
-  FOR v_v IN SELECT e FROM jsonb_array_elements(v_ok) e LOOP
+  v_exs := v_exs || v_ex;
+  FOR v_v IN SELECT e FROM jsonb_array_elements(v_ok) e WHERE (e ->> 'dt')::date = v_g LOOP
     INSERT INTO toada.resultado_exame (exame_id, pessoa_id, marcador, nome_laudo, valor_texto, valor_numero, sinal, unidade, faixa_texto,
                                        faixa_min, faixa_max, faixa_da_idade, sinal_laudo, critico, motivo_critico)
     VALUES (v_ex, v_p, v_v ->> 'marcador', v_v ->> 'nome', v_v ->> 'valor', (v_v ->> 'numero')::numeric, v_v ->> 'sinal', v_v ->> 'unidade',
@@ -1263,11 +1301,12 @@ BEGIN
     RETURNING id INTO v_rid;
     v_rids := v_rids || v_rid;
   END LOOP;
+  END LOOP;
   v_dep := toada.exame_depois(v_p, v_d ->> 'faixa', v_rids);
-  RETURN jsonb_build_object('ok', true, 'exame_id', v_ex) || v_dep;
+  RETURN jsonb_build_object('ok', true, 'exame_id', v_exs[1], 'exame_ids', to_jsonb(v_exs)) || v_dep;
 END
 $fn$;
-COMMENT ON FUNCTION toada.salvar_exame(jsonb, jsonb) IS 'Workflow 65 (POST /exames/salvar, "Salvar" de E7a e R7): grava a data, o laboratório e só os valores confirmados (confirmado: true); o crítico é recalculado no servidor e, sem confirmado_de_novo, recusa tudo (conferir_de_novo, com os ids); hormônio de adulto sem faixa, de 14 a 17 recusado; de 14 a 17, só o responsável. Depois, a toada.exame_depois: o alerta, o texto fixo 9.2 (ou 7.15 na CK) e o perguntar_condicoes. Até 10 exames por dia (sql/053).';
+COMMENT ON FUNCTION toada.salvar_exame(jsonb, jsonb) IS 'Workflow 65 (POST /exames/salvar, "Salvar" de E7a e R7): grava a data, o laboratório e só os valores confirmados (confirmado: true), um exame por coleta (o coletado_em de cada valor, quando vem; exame_ids, do mais novo); a unidade desconhecida num marcador com corte também pede o confirmado_de_novo; o crítico é recalculado no servidor e, sem confirmado_de_novo, recusa tudo (conferir_de_novo, com os ids); hormônio de adulto sem faixa, de 14 a 17 recusado; de 14 a 17, só o responsável. Depois, a toada.exame_depois: o alerta, o texto fixo 9.2 (ou 7.15 na CK) e o perguntar_condicoes. Até 10 exames por dia (sql/053).';
 
 -- ---------------------------------------------------------------------------------------------------------------
 -- 9. E7, E7b, corrigir, apagar e o "Já fui atendido" do responsável
@@ -1453,7 +1492,10 @@ BEGIN
       v_dia := jsonb_build_object('texto', v_t || ' ' || toada.texto_exame('exames.diario_comida', v_f), 'dias', v_dias);
     END IF;
   END IF;
-  RETURN jsonb_build_object('ok', true, 'marcador', v_mk.marcador, 'nome', v_u.nome_laudo, 'hormonio', v_mk.hormonio,
+  RETURN jsonb_build_object('ok', true, 'faixa_etaria', v_f,
+    -- O adolescente no app dele vê e apaga; corrigir é do responsável (DEC-206).
+    'pode_corrigir', NOT (v_f = '14-17' AND v_d ->> 'quem' = 'pessoa'),
+    'marcador', v_mk.marcador, 'nome', v_u.nome_laudo, 'hormonio', v_mk.hormonio,
     'texto', v_txt, 'serie', v_serie, 'aviso_unidade', CASE WHEN array_length(v_avis, 1) > 0 THEN array_to_string(v_avis, ' ') END,
     'diario', v_dia);
 END
@@ -1568,8 +1610,10 @@ BEGIN
   EXCEPTION WHEN others THEN
     RETURN jsonb_build_object('ok', false, 'motivo', 'pedido_invalido');
   END;
-  IF NOT EXISTS (SELECT 1 FROM toada.alertas_seguranca WHERE id = v_id AND pessoa_id = v_p AND motivo IN ('exame_critico', 'rabdomiolise', 'exame_medico')
-                   AND encerrado_em IS NULL) THEN
+  -- A rabdomiólise só quando veio do exame (a CK), como em toada.exames: a da conversa sai pelo V6 (workflow 11).
+  IF NOT EXISTS (SELECT 1 FROM toada.alertas_seguranca a WHERE a.id = v_id AND a.pessoa_id = v_p AND a.encerrado_em IS NULL
+                   AND (a.motivo IN ('exame_critico', 'exame_medico')
+                        OR (a.motivo = 'rabdomiolise' AND EXISTS (SELECT 1 FROM toada.resultado_exame r WHERE r.pessoa_id = v_p AND r.motivo_critico = 'rabdomiolise')))) THEN
     RETURN jsonb_build_object('ok', false, 'motivo', 'sem_alerta');
   END IF;
   v_r := toada.encerrar_alerta(v_p, v_id);
@@ -1641,7 +1685,7 @@ COMMENT ON FUNCTION toada.apagar_perfil_antes_dos_exames(uuid, text) IS 'A apaga
 -- ---------------------------------------------------------------------------------------------------------------
 REVOKE ALL ON TABLE toada.marcadores_exame, toada.exame_laboratorial, toada.resultado_exame FROM PUBLIC;
 REVOKE ALL ON FUNCTION toada.exame_unidade(text), toada.restricoes(uuid), toada.restricoes_antes_dos_exames(uuid), toada.texto_exame(text, text),
-  toada.exame_num(text), toada.exame_valor(text), toada.exame_comum(text, text, numeric), toada.exame_unidade_conhecida(text, text),
+  toada.exame_num(text), toada.exame_valor(text), toada.exame_comum(text, text, numeric), toada.exame_unidade_conhecida(text, text), toada.exame_tem_corte(text),
   toada.exame_critico(text, text, text, numeric, text), toada.exame_situacao(text, numeric, numeric), toada.exame_dono(jsonb),
   toada.exames_lidos_hoje(uuid), toada.exames_consentido(jsonb), toada.pode_exame(jsonb), toada.consentir_exames(jsonb, boolean, text),
   toada.abrir_leitura_exame(jsonb, text), toada.linhas_de_resultado(text), toada.schema_exame(), toada.pedido_exame(jsonb, jsonb),

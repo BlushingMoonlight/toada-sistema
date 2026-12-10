@@ -94,6 +94,16 @@ usam estes nomes.
   página até a leitura. Toques: E7 2; enviar, como a árvore (E7a); um marcador 3.
 - **Na Política:** a 2026-12-v9 diz que, pela foto do exame, vai só a tabela de resultados, e o que o papel mostrar vai
   junto; o PDF é o caminho preferido, e o arquivo é apagado logo depois da leitura.
+- **Revisão (Opus):** das linhas do PDF, com número, só fica a linha com o nome de um marcador da lista como palavra
+  inteira (o "ast" de "Sebastião" não casa mais), e saem também cliente, Sr(a)., DN e D.N., convênio, solicitante,
+  código, ficha, CNS e "R." de rua; um exame que não está na lista não vem do PDF (a foto o traz como "outro"). O
+  `/exames/salvar` aceita o `coletado_em` em cada valor e grava um exame por coleta (`exame_ids`, do mais novo; o
+  `exame_id` é o primeiro). A unidade desconhecida num marcador com corte de crítico pede a conferência a mais
+  (`conferir_de_novo`), sem marcar crítico (para a Q-153). O `/exames/marcador` devolve `faixa_etaria` e
+  `pode_corrigir` (falso para o adolescente no app dele). O "Já fui atendido" do 65 só fecha a rabdomiólise que veio do
+  exame. O PDF sem texto legível volta `pdf_sem_texto`. De 14 a 17, a retirada do consentimento dos exames pelo
+  adolescente vale e o responsável não a dá de novo (`adolescente_retirou`, DEC-145). O texto do "falar com o médico"
+  diz só para conversar com o médico e que, até a pessoa dizer que falou com ele, o Toada não usa déficit nas metas.
 - **O que ficou de fora:** a conversa da Dani sobre o exame (DEC-064), a tela das condições de saúde (o "Antes do uso")
   e o `exame_medico` em V6 (o Hoje não mostra esse alerta ainda).
 

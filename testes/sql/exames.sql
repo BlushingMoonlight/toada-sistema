@@ -92,6 +92,14 @@ BEGIN
   n := n + 1; ASSERT t !~* '(ana exemplo|123\.456|1994|fulano|crm|rua exemplo|99999|posto)', 'nada da pessoa nem do médico nas linhas; veio ' || t;
   n := n + 1; ASSERT t ~ 'Data da coleta: 05/12/2026' AND t ~ 'Glicose 92 mg/dL 70 a 99' AND t ~ 'Plaquetas 250\.000' AND t ~ 'comunicado ao médico'
                      AND t ~ 'Laboratório Exemplo', 'as linhas de resultado ficam; veio ' || t;
+  -- A revisão: nomes, documento, convênio e endereço que escapavam (o apelido como pedaço de palavra) saem; o resultado fica.
+  t := toada.linhas_de_resultado(E'SEBASTIAO CASTRO DE ALMEIDA\nWALTER PATRICK THOMAS\nCliente: JOAO DA SILVA   Data: 01/12/2026\nDN: 03/04/1990\n'
+       || E'D.N.: 03/04/1990\nConv.: UNIMED 0012345678\nSr(a). Maria Souza 34a\nR. das Flores 123 apto 4\nCódigo: 998877\nFicha 4455\nCNS 700000000000000\n'
+       || E'Solicitante: Clínica Exemplo 12\nTGO (AST) 25 U/L até 40\nTGP (ALT) 30 U/L até 41\nCK 150 U/L 26 a 192\nHOMA-IR 1,8 até 2,7\nHemoglobina glicada 5,4 % 4,0 a 5,6\n'
+       || E'Vitamina D 25-OH 32 ng/mL 30 a 100\nResultado anterior: 28 em 01/06/2026\n');
+  n := n + 1; ASSERT t !~* '(sebastiao|walter|joao|1990|unimed|maria|flores|998877|4455|700000|clinica)', 'nada de nome, nascimento, convênio, endereço nem código; veio ' || t;
+  n := n + 1; ASSERT t ~ 'TGO \(AST\) 25' AND t ~ 'TGP \(ALT\) 30' AND t ~ 'CK 150' AND t ~ 'HOMA-IR 1,8' AND t ~ 'Hemoglobina glicada 5,4' AND t ~ 'Vitamina D 25-OH 32'
+                     AND t !~ 'Resultado anterior', 'as linhas de resultado de verdade passam; veio ' || t;
 
   -- 5. A porta: sem saúde, em preparo, sem o consentimento dos exames; o consentimento vem com a leitura.
   n := n + 1; ASSERT toada.pode_exame(qa) ->> 'motivo' = 'sem_consentimento', 'sem saúde: sem_consentimento';
@@ -227,6 +235,34 @@ BEGIN
                      AND EXISTS (SELECT 1 FROM toada.alertas_seguranca WHERE pessoa_id = carla AND motivo = 'rabdomiolise' AND encerrado_em IS NULL), 'CK: rabdomiólise; veio ' || r::text;
   n := n + 1; ASSERT toada.exames(qc) -> 'alerta' ->> 'motivo' = 'rabdomiolise', 'E7 mostra a rabdomiólise do exame';
 
+  -- 14a. Duas coletas no mesmo laudo: um exame por coleta, os exame_ids do mais novo para o mais antigo.
+  r := toada.salvar_exame(qc, jsonb_build_object('coletado_em', hoje - 10, 'laboratorio', 'Laboratório Exemplo', 'valores', jsonb_build_array(
+         jsonb_build_object('id', 'v1', 'marcador', 'glicose', 'nome', 'Glicose', 'valor', '90', 'unidade', 'mg/dL', 'coletado_em', to_char(hoje - 10, 'YYYY-MM-DD'), 'confirmado', true),
+         jsonb_build_object('id', 'v2', 'marcador', 'glicose', 'nome', 'Glicose', 'valor', '88', 'unidade', 'mg/dL', 'coletado_em', to_char(hoje - 40, 'YYYY-MM-DD'), 'confirmado', true),
+         jsonb_build_object('id', 'v3', 'marcador', 'ferritina', 'nome', 'Ferritina', 'valor', '80', 'unidade', 'ng/mL', 'confirmado', true))));
+  n := n + 1; ASSERT (r ->> 'ok')::boolean AND jsonb_array_length(r -> 'exame_ids') = 2 AND (r ->> 'exame_id')::bigint = (r -> 'exame_ids' ->> 0)::bigint
+                     AND (SELECT coletado_em FROM toada.exame_laboratorial WHERE id = (r -> 'exame_ids' ->> 0)::bigint) = hoje - 10
+                     AND (SELECT count(*) FROM toada.resultado_exame WHERE exame_id = (r -> 'exame_ids' ->> 0)::bigint) = 2
+                     AND (SELECT coletado_em FROM toada.exame_laboratorial WHERE id = (r -> 'exame_ids' ->> 1)::bigint) = hoje - 40, 'duas coletas, dois exames; veio ' || r::text;
+  n := n + 1; ASSERT toada.salvar_exame(qc, jsonb_build_object('laboratorio', 'Lab', 'valores', jsonb_build_array(
+                       jsonb_build_object('id', 'v9', 'marcador', 'glicose', 'valor', '90', 'unidade', 'mg/dL', 'coletado_em', to_char(hoje + 3, 'YYYY-MM-DD'), 'confirmado', true)))) ->> 'motivo' = 'data_invalida',
+                     'a coleta de um valor no futuro: data_invalida';
+  -- A unidade desconhecida num marcador com corte pede a conferência a mais (na leitura e ao salvar).
+  v := toada.conferir_valor_exame('{"marcador": "potassio", "nome": "Potássio", "valor": "4,0", "unidade": "mg/L", "certeza": "certo"}', 'v1', '18+');
+  n := n + 1; ASSERT (v ->> 'conferir_de_novo')::boolean AND NOT (v ->> 'critico')::boolean, 'unidade desconhecida no potássio: conferir_de_novo; veio ' || v::text;
+  n := n + 1; ASSERT toada.salvar_exame(qc, jsonb_build_object('coletado_em', hoje - 1, 'laboratorio', 'Lab', 'valores', jsonb_build_array(
+                       jsonb_build_object('id', 'v1', 'marcador', 'potassio', 'valor', '4,0', 'unidade', 'mg/L', 'confirmado', true)))) ->> 'motivo' = 'conferir_de_novo',
+                     'unidade desconhecida no potássio: salvar pede a segunda confirmação';
+  -- "Já fui atendido" pelo 65 só fecha a rabdomiólise que veio do exame.
+  r := toada.exame_atendido(qc, jsonb_build_object('id', (SELECT id FROM toada.alertas_seguranca WHERE pessoa_id = carla AND motivo = 'rabdomiolise' AND encerrado_em IS NULL)));
+  n := n + 1; ASSERT (r ->> 'ok')::boolean AND r -> 'alerta' = 'null'::jsonb, 'a rabdomiólise do exame sai pelo 65';
+  PERFORM toada.abrir_alerta(ana, 'rabdomiolise', 'dani');
+  n := n + 1; ASSERT toada.exame_atendido(qa, jsonb_build_object('id', (SELECT id FROM toada.alertas_seguranca WHERE pessoa_id = ana AND motivo = 'rabdomiolise' AND encerrado_em IS NULL))) ->> 'motivo' = 'sem_alerta',
+                     'a rabdomiólise da conversa não sai pelo 65';
+  PERFORM toada.encerrar_alerta(ana, (SELECT id FROM toada.alertas_seguranca WHERE pessoa_id = ana AND motivo = 'rabdomiolise' AND encerrado_em IS NULL));
+  n := n + 1; ASSERT toada.texto_exame('exames.medico_logo', '18+') !~* 'você tem' AND toada.texto_exame('exames.medico_logo', '18+') ~ 'déficit'
+                     AND toada.texto_exame('exames.medico_logo', '18+') !~* 'condiç', 'o texto do falar com o médico sem "você tem"';
+
   -- 15. De 14 a 17: o adolescente não envia; o responsável envia e vê; sem vínculo, nada.
   n := n + 1; ASSERT toada.pode_exame(ql) ->> 'motivo' = 'so_responsavel', '14 a 17 no app dele: so_responsavel';
   n := n + 1; ASSERT toada.salvar_exame(ql, jsonb_build_object('coletado_em', hoje, 'laboratorio', 'Lab', 'valores', jsonb_build_array(v || '{"confirmado_de_novo": true}'))) ->> 'motivo' = 'so_responsavel',
@@ -268,6 +304,12 @@ BEGIN
   n := n + 1; ASSERT (r ->> 'ok')::boolean AND jsonb_array_length(r -> 'exames') = 1 AND r -> 'pode' ->> 'motivo' = 'so_responsavel' AND NOT r ? 'nome', 'o adolescente vê o exame';
   r := toada.exame_marcador(ql, '{"marcador": "ferritina"}');
   n := n + 1; ASSERT (r ->> 'ok')::boolean AND r -> 'diario' = 'null'::jsonb, '14 a 17: sem o lado a lado com o diário';
+  n := n + 1; ASSERT r ->> 'faixa_etaria' = '14-17' AND NOT (r ->> 'pode_corrigir')::boolean AND (toada.exame_marcador(qm, '{"marcador": "ferritina"}') ->> 'pode_corrigir')::boolean
+                     AND (toada.exame_marcador(qc, '{"marcador": "glicose"}') ->> 'pode_corrigir')::boolean, 'E7b: faixa_etaria e pode_corrigir';
+  -- A retirada do adolescente vale: o responsável não dá de novo (DEC-145).
+  INSERT INTO toada.consentimentos (pessoa_id, tipo, dado, versao_texto, por, registrado_em) VALUES (lucas, 'exames', false, 'exames-v1-rascunho', 'pessoa', clock_timestamp());
+  n := n + 1; ASSERT toada.pode_exame(qm) ->> 'motivo' = 'sem_consentimento_exames', 'o adolescente retirou: o responsável não envia';
+  n := n + 1; ASSERT toada.abrir_leitura_exame(qm, 'exames-resp-v1-rascunho') ->> 'motivo' = 'adolescente_retirou', 'o responsável não dá de novo o que o adolescente retirou';
 
   -- 16. Os meus dados e o apagar a saúde.
   r := toada.meus_dados(ana);

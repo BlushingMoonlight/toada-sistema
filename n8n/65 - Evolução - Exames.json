@@ -1410,11 +1410,11 @@
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'arquivo_invalido' }) }}",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'pdf_sem_texto' }) }}",
         "options": {}
       },
       "id": "d2c29989-ac47-5b2f-bd6b-64d27881332f",
-      "name": "Responder PDF ilegível",
+      "name": "Responder PDF sem texto",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
@@ -2472,7 +2472,7 @@
         ],
         [
           {
-            "node": "Responder PDF ilegível",
+            "node": "Responder PDF sem texto",
             "type": "main",
             "index": 0
           }
