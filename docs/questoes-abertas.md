@@ -210,8 +210,5 @@ A lista do que o Jean faz à mão é a [saas-standards#2](https://github.com/Blu
 | Q-270 O site indexado com o Toada só para os amigos | DEC-205 |
 | Q-271 O que o responsável vê nos exames | DEC-206 |
 | Q-272 O "Trocar e-mail" do responsável | DEC-207, substituída pela DEC-208 (o adolescente troca a qualquer hora) |
-<<<<<<< HEAD
-| Q-305 e Q-306 O e-mail e a conta do teste do Jean | DEC-311 |
-=======
 | Q-295 A chamada única da página inicial | DEC-294 |
->>>>>>> origin/main
+| Q-305 e Q-306 O e-mail e a conta do teste do Jean | DEC-311 |
