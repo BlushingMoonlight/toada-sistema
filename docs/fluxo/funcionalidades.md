@@ -263,10 +263,10 @@ CNPJ; quem usa Amazfit registra à mão. Onde um item abaixo ainda cita um dado 
 
 | # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 17.01 | Conectar a Polar | OAuth 2.0 pela AccessLink, com o consentimento próprio; 4 toques no Toada | V9, V9a; workflow 43 | V9, V9a | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-075, DEC-086, DEC-300 |
+| 17.01 | Conectar a Polar | OAuth 2.0 pela AccessLink, com o consentimento próprio; 4 toques no Toada | V9, V9a; workflow 43 | V9, V9a | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-075, DEC-086, DEC-300, DEC-304 |
 | ~~17.02~~ | ~~Conectar a Zepp~~ | Saiu: a parceria da Zepp só aceita empresa, e o Toada não tem CNPJ; quem usa Amazfit registra à mão | V9, V9a; workflows 43 e 46 | V9, V9a | pessoa, adolescente | 6 | desenhado na Fase 2 (fora do caminho, DEC-203) | DEC-075, DEC-084, DEC-203 |
 | 17.03 | Consentimento de cada relógio | Lista todos os dados que entram, para quê, a fonte e a Anthropic como destino (DEC-186); um botão só | V9a; workflows 12 e 43 | V9a | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-086, DEC-300 |
-| 17.04 | Adolescente conecta sozinho | De 14 a 17, sem autorização do responsável; vê pelas regras do modo adolescente | V9a | V9a | adolescente | 3 | desenhado na Fase 2 | DEC-083, DEC-300 |
+| 17.04 | Adolescente conecta sozinho | De 14 a 17, sem autorização do responsável; vê pelas regras do modo adolescente | V9a | V9a | adolescente | 3 | desenhado na Fase 2 | DEC-083, DEC-300, DEC-304 |
 | 17.05 | Desconectar | Revoga no fabricante, apaga o token na hora e deixa escolher entre manter ou apagar os dados importados | V9b; workflow 43 | V9b | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-086, DEC-300 |
 | 17.06 | A fonte em todo dado | "Polar" ao lado de todo número que veio do relógio, no PQ e na fala da Dani (acordo da API da Polar) | todas as telas; dados.md (`fonte`) | T11, E4, T7 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-085 |
 | 17.07 | Treino importado | Treino, amostras, zonas e rota chegam sozinhos pelo webhook (as voltas e os arquivos FIT, TCX e GPX, num PR seguinte) | T6, T7; workflow 45 | T6, T7 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-082, DEC-301 |

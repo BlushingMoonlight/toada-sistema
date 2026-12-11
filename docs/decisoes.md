@@ -436,6 +436,28 @@ Substitui o visual da página inicial da DEC-151 (o conteúdo, a ordem e a açã
 - **No `toada`:** `index.html`, `assets/design/pulso.css`, `assets/site/pulso.js`, `assets/vendor/three/` e os tokens
   (DEC-292), com o `verificar_design.mjs` (DEC-291). As capturas e o vídeo estão em [telas.md](design/telas.md).
 
+## DEC-304 — A Polar: Apps conectados diz o que impede conectar antes do toque
+
+09/12/2026. Saiu no par de PRs do estado da Polar (a sessão F), no `toada-sistema` (`sql/051`) e no `toada` (V9, V9a e
+`apps.js`). Traz o que valia do rascunho da Polar da sessão C, que o orquestrador pediu para comparar (09/12, 20h05);
+o resto do rascunho fica substituído pela DEC-300 a DEC-303.
+
+- **O impedimento antes do toque:** a `toada.relogio_estado` devolve `impedimento`: `aguardando_responsavel` (de 14 a
+  17, a conta ainda espera o responsável), `conta_pausada` (o administrador pausou) ou `sem_consentimento` (falta a permissão dos dados de saúde). V9 mostra o
+  motivo ao abrir e esconde "Conectar a Polar", em vez de só recusar depois do "Autorizo". A conexão recusa o mesmo
+  de antes; nada muda no servidor além da leitura.
+- **V9a de 14 a 17:** uma frase a mais, só nessa faixa: conecta sozinho, o responsável não vê os dados do relógio
+  (DEC-083), e o Toada não mostra as calorias nem o peso (DEC-063). A lista do que chega não muda: ela diz o que a
+  Polar manda, e o consentimento continua na mesma versão.
+- **Acessibilidade:** os erros de V9a, V9b, Desconectar e Apagar são anunciados na hora (`role="alert"`); a lista de V9
+  fica `aria-busy` até carregar; o recado de manteve ou apagou fica 10 segundos.
+- **Os testes que faltavam:** a conta esperando o responsável não conecta; o state mal formado; o desconectar sem a
+  escolha; tirar a permissão de saúde depois de conectar.
+- **Do rascunho, não entra:** o "apagar" das pesagens da Polar (o Toada ainda não grava o peso da Polar; entra junto
+  com ele), o endereço de retorno no n8n e o segredo no `toada` (DEC-300 manda o contrário).
+
+Aplicada em `fluxo/funcionalidades.md`.
+
 ## DEC-303 — A Polar: o padrão de risco da FC de repouso e a pergunta da Dani na dúvida
 
 09/12/2026. Saiu no PR dos avisos do relógio (a sessão F, o quarto da pilha da Polar, depois da DEC-302), no
