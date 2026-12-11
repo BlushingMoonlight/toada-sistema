@@ -1,4 +1,4 @@
-# Política de Privacidade: os trechos do pedido de acesso, do tempo de uso, da Dani e do responsável
+# Política de Privacidade: os trechos do pedido de acesso, do tempo de uso, da Dani, do responsável e dos avisos
 
 A versão 2026-12-v3 foi aprovada pelo Jean em 06/12/2026 (tarefa jurídica, DEC-036; DEC-152 e DEC-159). A versão
 2026-12-v4 vem da decisão do Jean de 09/12/2026 (DEC-186: a IA é só o Claude), e o Jean confirmou a leitura jurídica
@@ -8,16 +8,21 @@ escolha do Jean: a LGPD pede a identidade e o contato do encarregado em público
 controlador (art. 9º, III), e a revisão do advogado olha esse ponto na Q-006. A versão 2026-12-v6 vem das
 respostas do Jean de 09/12/2026 (a terceira rodada): a troca do responsável pelo adolescente (DEC-208) e o exame de 14
 a 17 lido pela Anthropic como o de adulto (DEC-209). A versão 2026-12-v7 traz a cidade para o clima do dia (DEC-252),
-aprovada pelo Jean como está em 09/12/2026 (pelo orquestrador). A Política inteira do Toada ainda não
+aprovada pelo Jean como está em 09/12/2026 (pelo orquestrador). A versão 2026-12-v8 vem dos avisos no aparelho
+(DEC-212), que saíram na entrega 1. A Política inteira do Toada ainda não
 existe: este arquivo guarda os trechos que precisam estar nela **antes de o site ir ao ar** (o pedido
 de acesso, DEC-150 e DEC-153) e **antes do primeiro usuário de 14 a 17 anos** (o tempo de uso por aparelho, DEC-145).
 Quando a Política inteira for escrita, estes trechos entram nela como estão, com a versão e a data abaixo, e a
 página `privacidade/` do site mostra o texto aprovado.
 
-**Versão:** 2026-12-v7. **Data:** 09/12/2026. **Muda:** entra "A cidade, para o clima do dia": a cidade é opcional e
+**Versão:** 2026-12-v8. **Data:** 11/12/2026. **Muda:** entra "Os avisos no aparelho": o endereço e as chaves de
+cada aparelho guardados, o título e o texto cifrados pelo serviço de push (Apple, Google, Mozilla ou Microsoft),
+possivelmente fora do Brasil, e o registro dos avisos por 90 dias (DEC-212). O texto do consentimento dos avisos tem
+versão própria, `avisos-v1` (voz.md, 6.10b), e só quem liga os avisos o aceita. A 2026-12-v7, de 09/12/2026, trouxe
+"A cidade, para o clima do dia": a cidade é opcional e
 serve só para o clima do dia; ao Open-Meteo vão só o nome da cidade e as coordenadas do centro dela; o Toada guarda a
 cidade da pessoa e a previsão de cada cidade, sem dizer de quem é, por 3 dias; a pessoa muda ou apaga no mesmo lugar
-(DEC-252). Nenhum texto de autorização muda. A 2026-12-v6, também de 09/12/2026, trouxe: em "O que o responsável vê, de 14 a 17 anos", entra que o
+(DEC-252); nenhum texto de autorização mudou. A 2026-12-v6, também de 09/12/2026, trouxe: em "O que o responsável vê, de 14 a 17 anos", entra que o
 adolescente pode trocar o responsável a qualquer hora, com o convite ao e-mail novo, a troca só quando a pessoa do
 e-mail novo confirma, as autorizações dadas de novo por ela e o aviso ao e-mail antigo, que ainda não está aberta no
 app (DEC-208); e o exame de 14 a 17
@@ -151,6 +156,27 @@ vai à Anthropic do mesmo jeito, só as linhas de resultado, para ser lido; a Da
 
 **Hoje:** a conversa com a Dani ainda não está aberta, e nada de quem usa o Toada vai à Anthropic.
 
+## Os avisos no aparelho
+
+Se você ligar os avisos (em Você, Avisos), o Toada guarda, para cada aparelho, **o endereço que o serviço de avisos
+do aparelho dá e as chaves que cifram o aviso**. Servem só para mandar os avisos e não identificam o aparelho fora do
+Toada. Na cópia dos seus dados aparecem só o serviço e as datas.
+
+**Para onde vai:** o título e o texto de cada aviso vão **cifrados** ao serviço de avisos do seu aparelho (o da Apple,
+do Google, da Mozilla ou da Microsoft), que os entrega e pode ficar **fora do Brasil**. Esse serviço não lê o aviso:
+vê o endereço do aparelho, a hora e o tamanho. De 14 a 17 anos, o texto nunca traz peso, corpo nem calorias.
+
+**Por quanto tempo:** o endereço e as chaves ficam até você desligar os avisos naquele aparelho, retirar a permissão,
+sair de todos os aparelhos ou excluir a conta; o aparelho que o serviço diz que não existe mais sai na hora. O registro
+de cada aviso (o tipo, o título, o dia e se chegou, nunca o texto) fica 90 dias.
+
+**Base legal:** a sua permissão para os avisos, dada ao tocar em "Ligar os avisos", depois do texto que explica isso,
+e que você retira em Você, na parte de privacidade (LGPD, art. 7º, I). A ida do aviso cifrado ao serviço fora do
+Brasil é uma transferência internacional (art. 33). De 14 a 17 anos, os avisos só ligam com o
+vínculo do responsável confirmado, e o responsável pode desligá-los ou escolher nenhum por dia.
+
+**Hoje:** o Toada manda só o aviso de que os avisos foram ligados e o lembrete da água, à tarde.
+
 ## Quem cuida dos seus dados
 
 Quem decide o que o Toada faz com os seus dados (o controlador, LGPD, art. 5º, VI) e o encarregado pelo tratamento
@@ -188,4 +214,6 @@ excluída.
 Nenhuma. A leitura da regra de menores da Anthropic e da transferência vale (DEC-198); o encarregado de dados é o
 próprio Jean (DEC-199) e aparece na Política como "Admin", junto com o controlador (DEC-204); e o responsável de 14 a
 17 vê o vínculo, os avisos de segurança e os exames (DEC-200, DEC-206); o adolescente troca o responsável a qualquer
-hora (DEC-208); e o exame de 14 a 17 é lido pela Anthropic como o de adulto (DEC-209).
+hora (DEC-208); e o exame de 14 a 17 é lido pela Anthropic como o de adulto (DEC-209). Os avisos no aparelho (v8)
+seguem a DEC-212; a base legal (a permissão, art. 7º, I) e a transferência ao serviço de push fora do Brasil (art. 33) entram na revisão geral do
+advogado (Q-006).

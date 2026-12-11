@@ -118,7 +118,7 @@ metas, a comida e a água, o personal e os avisos. O catálogo `exercicios` entr
 
 **O que o Jean faz à mão para a entrega 1** (o detalhe; a lista é a saas-standards#2): o fuso do n8n (passo 2.8),
 antes do primeiro workflow com horário novo; a credencial do Resend no n8n, antes do PR 4 (feita em 05/12/2026: o
-Jean criou a chave sozinho, no Resend e no n8n, passo 5); a chave da Anthropic no n8n (a credencial "Anthropic (Toada)", seção 5), com o PR que troca o id dela, liga o 20 e o 79 e roda o "Ensaio da Dani" (DEC-188), antes do PR 20; as chaves VAPID do Web Push no n8n, antes do PR 25; e o teste no iPhone e no iPad no fim da entrega (Q-060). Os protocolos só valem depois do CRN e do CREF (Q-155): até lá, entram no banco em
+Jean criou a chave sozinho, no Resend e no n8n, passo 5); a chave da Anthropic no n8n (a credencial "Anthropic (Toada)", seção 5), com o PR que troca o id dela, liga o 20 e o 79 e roda o "Ensaio da Dani" (DEC-188), antes do PR 20; as chaves VAPID do Web Push não são mais tarefa dele (o banco as sorteia, DEC-212); e o teste no iPhone e no iPad no fim da entrega (Q-060). Os protocolos só valem depois do CRN e do CREF (Q-155): até lá, entram no banco em
 rascunho, e o motor e a Dani usam as fórmulas de `motor.md` e as regras fixas.
 
 ### O site de apresentação (DEC-151)
@@ -271,8 +271,8 @@ no histórico deste arquivo, no PR #96.
      do n8n), porta 5432, banco `toada`, usuário `toada_n8n`, SSL `disable` (DEC-110, passo 2.3);
    - **"Token do deploy (GitHub)"** (Header Auth, cabeçalho `X-Deploy-Token`, o valor do `DEPLOY_TOKEN`): a que o
      Webhook do workflow 00 confere (DEC-106), criada pelo Jean antes do primeiro deploy;
-   - as outras entram com a entrega que as usa: a "Anthropic (Toada)" (do tipo Anthropic, DEC-186), o envio de e-mail (a chave do Resend, DEC-111), as chaves VAPID do Web Push
-     (o Asaas saiu, DEC-150).
+   - as outras entram com a entrega que as usa: a "Anthropic (Toada)" (do tipo Anthropic, DEC-186), o envio de e-mail (a chave do Resend, DEC-111); a VAPID do Web Push fica no banco
+     (DEC-212), e o Asaas saiu (DEC-150).
 
 ### 4. O GitHub — feito em 01/12/2026
 

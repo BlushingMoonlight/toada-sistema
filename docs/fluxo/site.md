@@ -201,7 +201,8 @@ No `toada`, em `prototipo/site/` (com `noindex`), com as capturas em [telas.md](
    contato de privacidade (DEC-204), e o que o responsável de 14 a 17 vê, com os exames (DEC-200, DEC-206); e a
    2026-12-v6, também de 09/12/2026, a troca do responsável pelo adolescente, a qualquer hora (DEC-208), e o exame de
    14 a 17 lido pela Anthropic como o de adulto, sem a Dani conversar sobre ele (DEC-209); e a 2026-12-v7, também de
-   09/12/2026, a cidade para o clima do dia, com o Open-Meteo (DEC-252), aprovada pelo Jean como está.
+   09/12/2026, a cidade para o clima do dia, com o Open-Meteo (DEC-252), aprovada pelo Jean como está; e a 2026-12-v8, de
+   11/12/2026, os avisos no aparelho, com o serviço de push (DEC-212).
 
 ## Questões abertas para o Jean
 

@@ -445,6 +445,8 @@ nenhum aviso sobre peso, corpo ou calorias (ia.md, seção 3).
 | Lembrete de treino | Treino em 1 hora | "Treino A, 50 min. Bora?" |
 | Preparo da véspera | Amanhã tem 15 km | "Hoje à noite, capricha no carboidrato. Amanhã cedo, 500 ml de água antes de sair." |
 | Água baixa | Água | "Até agora foram 600 ml de 2,4 L. Um copo agora ajuda." |
+| Água baixa, sem nada registrado no dia (DEC-212) | Água | "Ainda não tem água registrada hoje. Um copo agora ajuda." |
+| Ligou os avisos neste aparelho (DEC-212) | Avisos ligados | "É por aqui que eu te aviso. Pode deixar o Toada fechado." |
 | Pergunta do dia | Uma pergunta rápida | "Para acertar seus lembretes: que horas você costuma acordar?" |
 | Sumiu, dia 2 | Oi, Ana | "Como estão as coisas? Se a semana apertou, a gente ajusta o plano." |
 | Sumiu, dia 5 | Seu resumo da semana | "Está pronto, com o que deu certo nos últimos dias." |
@@ -536,6 +538,21 @@ como na primeira foto (DEC-072). Rascunho; o texto final é tarefa jurídica do 
 | A conexão venceu | "A conexão com a Polar venceu. Conecte de novo para os treinos voltarem a chegar." · "Conectar de novo" |
 | Os padrões de risco | Os textos fixos 9.9 a 9.11 de [ia.md](../fluxo/ia.md), sem alarme e sem aviso no aparelho (DEC-082) |
 
+### 6.10b O consentimento dos avisos (V8, DEC-212)
+
+Versão `avisos-v1`, a que o app grava ao ligar (`Toada.VERSAO_AVISOS`) e o servidor aceita. Aparece em V8, acima de
+"Ligar os avisos", só enquanto os avisos não estão ligados neste aparelho. Mudar o texto é uma versão nova, no app e
+no `sql/` (a `toada.avisos_inscrever` confere a versão).
+
+> "Ao ligar, o Toada guarda o endereço e as chaves deste aparelho para mandar os avisos. O título e o texto de cada
+> aviso passam cifrados pelo serviço de avisos do aparelho (Apple, Google, Mozilla ou Microsoft), que pode ficar fora
+> do Brasil. O registro de cada aviso fica 90 dias. Dá para desligar aqui e retirar a permissão em Privacidade e
+> dados."
+
+Depois de ligar: "Avisos ligados. O primeiro está a caminho." De 14 a 17, com o "Nenhum" do responsável (R4), no lugar
+do botão, provisório até o Jean revisar: "O seu responsável escolheu nenhum aviso por dia. Enquanto for assim, os
+avisos não ligam neste aparelho. Só ele muda isso, na área dele."
+
 ### 6.11 Privacidade e dados: cada permissão (V10, DEC-136)
 
 Molde da linha: o nome, o que vai para onde e "aceito em" a data; retirada, "Retirada em" a data (ou "Retirada pelo
@@ -545,7 +562,7 @@ responsável em", de 14 a 17). A tela "Retirar a permissão" diz o que deixa de 
 | --- | --- | --- |
 | Dados de saúde (essencial) | "Corpo, comida e treino para as metas e para a Dani (Anthropic, fora do Brasil)" | "Sem esta permissão, o Toada para de usar o seu corpo, a comida e o treino: sem metas e sem a Dani. O que está guardado continua até você apagar ou excluir a conta, e dá para dar a permissão de novo aqui." Retirada, a linha ganha "Dar de novo" (de 14 a 17, só quando foi o próprio adolescente que retirou) |
 | Fotos das refeições à IA | "A foto é apagada depois da estimativa" | "Sem esta permissão, as fotos das refeições deixam de ir à IA. Você continua registrando pela busca, pelo código de barras e escrevendo." |
-| Avisos | "No aparelho" | "Sem esta permissão, o Toada deixa de mandar avisos ao aparelho. O que estava no Hoje continua lá." |
+| Avisos | "No aparelho" | "Sem esta permissão, o Toada deixa de mandar avisos e esquece os aparelhos inscritos. O que estava no Hoje continua lá." (DEC-212) |
 | Exames | "Só as linhas dos resultados vão à IA" | "Sem esta permissão, os exames novos deixam de ir à IA. Você continua anotando os valores à mão." |
 | Relatório de bioimpedância à IA | "A foto do relatório é apagada depois de lida" | "Sem esta permissão, a foto do relatório deixa de ir à IA. Você continua escrevendo os valores." |
 | Integração com outros apps | "Só o que você conectou" | "Sem esta permissão, o Toada para de receber dados de outros apps. O que já chegou continua no Toada." |

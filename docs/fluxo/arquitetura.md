@@ -82,7 +82,8 @@ flowchart LR
   confirma os números (DEC-065, DEC-066).
 - **A base técnica** fica em `conhecimento/` e chega ao banco pelo workflow 04; a Dani busca nela pelo workflow 24
   (seção "A base técnica", abaixo).
-- Chaves (IA, e-mail, push) só nas credenciais do n8n. Nada no repositório `toada`.
+- Chaves (IA e e-mail) só nas credenciais do n8n. A chave VAPID do Web Push é a exceção: é sorteada dentro do banco
+  (`toada.vapid`, sql/043) e nunca sai dele, a não ser para o workflow 51 assinar (DEC-212). Nada no repositório `toada`.
 - **Relógios (DEC-084 a DEC-087, DEC-203):** a Polar se conecta por OAuth 2.0 (workflow 43); a Zepp saiu (DEC-203), e
   o que segue sobre ela fica só como registro do desenho. O `client_secret` de cada
   uma fica nas credenciais do n8n; o token de cada pessoa fica **cifrado** no banco, com a chave nas credenciais do
@@ -191,9 +192,9 @@ Nome `NN - Área - Nome`, arquivo com o mesmo nome (ver o `CLAUDE.md`).
 | 48 | `48 - Treino - Análise da sessão` | Chamado pelo 47 e webhook | A peça 18: escolhe as sessões parecidas, mede as diferenças contra a menor mudança que importa, junta o contexto (sono, VFC, FC de repouso, carga, clima) e chama a IA só com isso (sem a rota, sem o traçado do ECG); grava `analise_sessao` com o `protocolo_usado` e pede ao 50 o aviso "chegou da Polar" (DEC-088) |
 | 49 | `49 - Treino - Relógios: conferência diária` | Todo dia, de madrugada | Na Polar: as *pull notifications* (o que o webhook perdeu) e os dados sem webhook (temperatura, contato com a pele, ECG e SpO2, pelos últimos 28 dias). Os tokens que vencem em 30 dias (a pessoa recebe "A conexão com a Polar venceu" na hora certa). O webhook da Polar desligado por 7 dias de falha: religa e registra a falha (DEC-018) |
 | 44 | `44 - Treino - Ciclo` | Chamado (pelo 40, 41, 42 e 61) e webhook | A fase do ciclo (`fase_treino`), a próxima semana leve (deload por calendário e por sinais), a carga da sessão (esforço × minutos) e a da semana, as séries por músculo contra a faixa (DEC-059, DEC-063). Saiu na entrega 2 (sql/038) como webhook, com o teste de campo (DEC-235 a DEC-237); a carga da semana entra com a Evolução |
-| 50 | `50 - Avisos - Agenda` | A cada 15 minutos | Vê quem tem gatilho agora ([ia.md](ia.md), seção 3), respeita limites e silêncio (21h às 8h até os horários serem confirmados, DEC-062), gera o texto com os trechos do 24 e manda para o 51 |
-| 51 | `51 - Avisos - Enviar` | Chamado | Manda pelo canal da pessoa (Web Push ou e-mail) e grava o `aviso_enviado`. Web Push exige assinar com chaves VAPID e cifrar o conteúdo; a RXSync já faz isso no n8n (`central_push`, `painel_push` e `scripts/vapid_teste.mjs` no `rxsync-sistema`) |
-| 52 | `52 - Avisos - Inscrição` | Webhook | Grava ou apaga a inscrição de Web Push do aparelho |
+| 50 | `50 - Avisos - Agenda` | A cada 15 minutos | Vê quem tem gatilho agora pela `toada.avisos_agenda` ([ia.md](ia.md), seção 3), respeita limites e silêncio (21h às 8h até os horários serem confirmados, DEC-062) e manda para o 51. Na entrega 1, só a água, com o texto fixo do [voz.md](voz.md) (6.9), sem IA (DEC-212) |
+| 51 | `51 - Avisos - Enviar` | Chamado | Manda por Web Push, assinado (VAPID, ES256) e com o conteúdo cifrado (aes128gcm), pelo `crypto` do Node no Code node (DEC-108), e anota em `avisos_enviados`; 404 ou 410 apaga a inscrição. A chave VAPID vem do banco (DEC-212). O e-mail como canal espera (DEC-212) |
+| 52 | `52 - Avisos - Inscrição` | Webhook | V8: o estado dos avisos, o "Salvar", e grava ou apaga a inscrição de Web Push do aparelho; ao ligar, dá o consentimento `avisos` e manda pelo 51 o "Avisos ligados" |
 | 60 | `60 - Evolução - Peso` | Webhook | Grava pesagens e a cintura; recalcula a tendência, a cintura pela altura e a gordura estimada (as outras medidas ficam no 64) |
 | 61 | `61 - Evolução - Semana` | Domingo à tarde | Ajuste da semana ([motor.md](motor.md), seção 7): gasto real, aderência, resumo e propostas. **Muda:** os dias incompletos ficam fora do gasto real (DEC-062); calcula a energia disponível e chama o 21 (DEC-055) |
 | 62 | `62 - Evolução - Dados` | Webhook | Devolve os números da seção Evolução |
@@ -225,7 +226,7 @@ restrito.
 | Sono | `registros_dia` (sono, disposição, dor) |
 | Relógios (DEC-082, DEC-086) | `conexoes_relogio` (fabricante, estado, datas, versão do consentimento, id da pessoa no fabricante), `tokens_relogio` (separada, cifrada, só os workflows 43, 45, 46 e 49 leem), `treinos_importados`, `amostras_treino`, `rotas_treino` (nunca vão à IA), `noites_relogio`, `recuperacao_relogio` (VFC, FC da noite, respiração, Nightly Recharge, "bateria do corpo"), `atividade_dia_relogio`, `saude_relogio` (SpO2, ECG com o traçado, temperatura, FC de 24 h, SleepWise, estresse), `padroes_risco_relogio`, `analises_sessao`, `relogio_eventos_vistos`. Tudo com `pessoa_id` e a `fonte`; apaga em cascata na exclusão da conta |
 | Personal | `mensagens` (a conversa, até a exclusão, J11; o `id_local` da mensagem da pessoa no `sql/041`, DEC-210), `propostas` (uma esperando por pessoa, J3) e `resumo_conversa` (uma linha por pessoa, DEC-178), no `sql/031` (DEC-188); `memoria` (com V7, DEC-198) |
-| Avisos | `inscricoes_push`, `avisos_enviados`, `preferencias_avisos` |
+| Avisos | `inscricoes_push`, `avisos_enviados`, `preferencias_avisos`, `vapid` (sql/043, DEC-212) |
 | Acesso (DEC-150) | `pedidos_acesso` (o e-mail, o estado, as datas, o resumo do código do link; [acesso.md](acesso.md)) |
 | Administrador | `admin_acesso`, `admin_codigos`, `admin_tentativas`, `admin_sessoes`, `admin_lembrancas`, `admin_registro` (as seis no `013_admin_entrada`, DEC-147), `admin_chaves` (`modo_profissional` e `foto_prato`: ligada ou não e quando; quem mudou fica no registro), `uso_ia`, `precos_ia` e `dolar` (as quatro no `016_admin_telas`, DEC-157; as falhas ficam no grupo Sistema) |
 | Base técnica (`sql/003_base_tecnica.sql`, DEC-124) | `protocolos` (id, versão, área, para quem vale, regras, fontes, estado, `aprovado_por`, `aprovado_em`), `trechos_protocolo` (os pedaços para a busca, com o índice de texto), `exercicios` (o catálogo, com `padrao_movimento` e `regiao_carga`), gravados pelo 04; as vistas `protocolos_vigentes` e `exercicios_vigentes` (só o aprovado); `amostras_plano` (os planos dos cenários, nunca de pessoas) entra com o 78 (DEC-051, DEC-067) |
@@ -291,6 +292,9 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
   confirmados.
 - **Quem decide:** o workflow 50, pelas regras de [ia.md](ia.md) (gatilhos, limite por dia, silêncio à noite,
   prioridade). O texto é gerado pela IA, menos os de segurança, que são fixos.
+- **Na entrega 1 (DEC-212):** só o aviso da água (das 14h às 15h59, com menos de 35% da meta do dia) e o "Avisos
+  ligados" ao ligar, com o texto fixo do [voz.md](voz.md), sem IA. O lembrete de treino espera o horário do treino
+  (V5); o resumo, a pergunta do dia, o bom dia e o e-mail como reserva entram depois.
 - **Conteúdo do aviso:** sem número de peso, de caloria nem de saúde no texto que aparece na tela bloqueada. Exemplo:
   "Seu resumo da semana está pronto", não "Você engordou 1 kg".
 

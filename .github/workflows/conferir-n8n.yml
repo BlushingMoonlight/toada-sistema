@@ -11,6 +11,7 @@ on:
       - 'dados/**'
       - 'scripts/gerar_alimentos.mjs'
       - 'scripts/conferir_n8n.mjs'
+      - 'scripts/testar_push.mjs'
       - 'scripts/trava_ia.mjs'
       - 'scripts/credenciais.json'
       - 'scripts/publicar_n8n.mjs'
@@ -43,5 +44,7 @@ jobs:
           node-version: 22
       - run: node scripts/trava_ia.mjs --testar
       - run: node scripts/conferir_n8n.mjs
+      # O Web Push do 51 (DEC-212): o JWT VAPID e o conteúdo cifrado conferidos com o crypto do Node.
+      - run: node scripts/testar_push.mjs
       - run: node scripts/gerar_alimentos.mjs --conferir
       - run: node scripts/conferir_publicacao.mjs --testar
