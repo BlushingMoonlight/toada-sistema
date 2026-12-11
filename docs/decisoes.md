@@ -3,7 +3,32 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-216**. (As DEC-250 a DEC-269 são da entrega 3, em paralelo; [fase3/plano.md](fase3/plano.md).)
+Próximo número livre: **DEC-217**. (As DEC-250 a DEC-269 são da entrega 3, em paralelo; [fase3/plano.md](fase3/plano.md).)
+
+## DEC-216 — O Hoje completo: o nome, o consumo e a água no 23, o "Entendi" da energia baixa e a falha da IA na ordem
+
+09/12/2026. Saiu no PR "O Hoje completo" (`toada-sistema`: `sql/045`, os workflows 23 e 20 e este registro; `toada`: o
+Hoje e as capturas). Responde a Q-279 com a sugestão dela, pedida pelo orquestrador, e fecha dois pontos que a DEC-211
+deixou de fora. O fluxo não muda: o Hoje (H) segue a [árvore](fluxo/arvore.md), e a 9.6 do [ia.md](fluxo/ia.md) já
+tinha o "Entendi".
+
+- **O 23 manda tudo o que o Hoje mostra (Q-279):** a `toada.hoje` devolve o primeiro nome do passo 4 (o Hoje diz "Oi,
+  Ana", como no `voz.md`; sem nome, "Hoje"), o que a pessoa comeu hoje (o mesmo total da Comida, pela mesma regra:
+  de 14 a 17, na gestação e com transtorno alimentar, sem as calorias, o carboidrato, a gordura e a faixa, nem a chave),
+  as refeições feitas, a água de hoje e se a foto do prato está aberta. Sem o consentimento de saúde, o consumo e a água
+  vêm vazios. O Hoje deixa de chamar o workflow 30: uma chamada só ao abrir.
+- **O "Entendi" da energia baixa (ia.md, 9.6):** a energia baixa é o alerta leve (DEC-176): sem telefone, com prazo, e
+  só tira o déficit. "Entendi" (`POST /hoje/entendi`, a `toada.entender_alerta`) tira o aviso do Hoje, sem confirmação,
+  porque nada se perde; o alerta continua valendo (sem déficit) e fica em V6, com "Já fui atendido", até sair pela
+  pessoa, pela regra ou pelo prazo. Um alerta novo de energia baixa volta ao Hoje. Só a energia baixa tem o "Entendi";
+  os outros alertas recusam (`so_atendido`). A data do "Entendi" fica no alerta (`entendido_em`) e vai em "Baixar meus
+  dados".
+- **A falha da IA na ordem certa (DEC-210):** a `toada.registrar_falha_ia` passa a gravar "a Dani volta logo" (ou "não
+  consegui") só na última mensagem da pessoa ainda sem resposta, com a mesma trava da `toada.gravar_conversa`. Se a
+  mensagem já tem resposta (dois pedidos ao mesmo tempo), volta a resposta gravada; se a pessoa já mandou outra depois
+  (de outra aba ou de outro aparelho), nada se grava e volta `reenvio_antigo`, e o app oferece "Mandar de novo". O
+  workflow 20 passa o `motivo` na resposta da falha. O uso e o aviso ao administrador ficam como antes.
+- **A confirmar pelo Jean (Q-300):** se o "Entendi" vale até o alerta sair (como ficou) ou só até o dia seguinte.
 
 ## DEC-296 — Duas cenas novas na página inicial: "Por dentro" e "A pesquisa"
 
