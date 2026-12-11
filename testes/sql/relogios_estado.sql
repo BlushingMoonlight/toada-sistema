@@ -1,4 +1,4 @@
--- testes/sql/relogios_estado.sql — O teste do que impede conectar a Polar, visto antes de qualquer toque (sql/049,
+-- testes/sql/relogios_estado.sql — O teste do que impede conectar a Polar, visto antes de qualquer toque (sql/051,
 -- DEC-304), e de quatro recusas da conexão que vieram da comparação com o rascunho da sessão C.
 --
 -- O que é: pessoas inventadas, numa transação que volta atrás no fim (o scripts/testar_sql.mjs roda com ROLLBACK).

@@ -1,4 +1,4 @@
--- testes/sql/relogios_avisos.sql — O teste do que o relógio pede à pessoa (sql/048, DEC-303): a FC de repouso alta
+-- testes/sql/relogios_avisos.sql — O teste do que o relógio pede à pessoa (sql/050, DEC-303): a FC de repouso alta
 -- (peça 17), o texto fixo da faixa, a resposta, e a pergunta da dúvida da regra que junta (peça 15, item 2).
 --
 -- O que é: pessoas e noites inventadas, numa transação que volta atrás no fim (o scripts/testar_sql.mjs roda com

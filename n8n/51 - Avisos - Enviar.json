@@ -1,0 +1,144 @@
+{
+  "id": "JHyiy7sFQ6Ri6zBt",
+  "name": "51 - Avisos - Enviar",
+  "active": true,
+  "nodes": [
+    {
+      "id": "62d3fe65-8f63-4b8b-9e27-62a647b31625",
+      "name": "Leia-me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        -420
+      ],
+      "parameters": {
+        "height": 520,
+        "width": 700,
+        "content": "## Avisos - Enviar\n\nChamado pelo **50** (a agenda, a cada 15 minutos, sempre: também com a lista vazia) e pelo **52** (o \"Avisos ligados\" ao ligar). Recebe { **envios** } (JSON em texto): cada um com o aviso_id, o título, o texto, o endereço que abre e os aparelhos.\n\n1. **Ler a chave**: a **toada.vapid_chave** (sql/043, DEC-212). A chave VAPID é sorteada no banco, como na RXSync: o Code node não lê credencial, e o Jean não grava nada.\n2. **Mandar os avisos**: o Web Push (RFC 8030), com o conteúdo cifrado (RFC 8291, aes128gcm) e assinado (VAPID, RFC 8292, ES256), pelo `crypto` do Node (DEC-108); só aos serviços de push conhecidos. Na primeira rodada, calcula a chave pública.\n3. **Anotar os envios**: a **toada.avisos_anotar** (2xx recebeu; 404 ou 410: o aparelho saiu e a inscrição é apagada) e a **toada.vapid_publica_gravar**.\n\nO texto e as chaves não ficam em lugar nenhum: não guarda execução (nem a com erro). O erro vai ao 01, só com o tipo."
+      }
+    },
+    {
+      "id": "5dd1fd94-a183-4aa9-96c6-11765d478410",
+      "name": "Receber os avisos",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        200
+      ],
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "envios",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "14ec0ce6-56c0-484d-a80f-8248a14b8ed8",
+      "name": "Ler a chave",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        220,
+        200
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- A chave VAPID (sql/043): a privada assina; a pública vai no cabeçalho (e é calculada na primeira rodada).\nSELECT toada.vapid_chave() AS k;",
+        "options": {}
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "e0903beb-bf4e-43b2-92fb-323fac2c3cf6",
+      "name": "Mandar os avisos",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        200
+      ],
+      "parameters": {
+        "jsCode": "// O Web Push dos avisos (DEC-212), com o crypto do Node (NODE_FUNCTION_ALLOW_BUILTIN=crypto, DEC-108); nenhuma\n// biblioteca de fora. O teste é o scripts/testar_push.mjs, que tira este código do nó e confere com o Node: o JWT\n// VAPID (RFC 8292, ES256) e o conteúdo cifrado (RFC 8291, aes128gcm), aberto como o aparelho abre.\nconst crypto = require('crypto');\n\n// ---- A chave VAPID: a privada (hex) do banco; a pública (65 bytes, base64url) sai dela.\nfunction chaveVapid(privHex) {\n  const d = Buffer.from(String(privHex || ''), 'hex');\n  if (d.length !== 32) throw new Error('chave_vapid_invalida');\n  const ecdh = crypto.createECDH('prime256v1'); ecdh.setPrivateKey(d);\n  const pub = ecdh.getPublicKey();\n  const chave = crypto.createPrivateKey({ format: 'jwk', key: { kty: 'EC', crv: 'P-256', d: d.toString('base64url'),\n    x: pub.subarray(1, 33).toString('base64url'), y: pub.subarray(33).toString('base64url') } });\n  return { chave, publica: pub.toString('base64url') };\n}\n\n// ---- O cabeçalho Authorization: \"vapid t=<JWT ES256>, k=<chave pública>\", para a origem do serviço; vale 12 horas.\nfunction cabecalhoVapid(endpoint, v, agoraSeg) {\n  const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url');\n  const ent = b64({ typ: 'JWT', alg: 'ES256' }) + '.' + b64({ aud: new URL(endpoint).origin, exp: agoraSeg + 12 * 3600, sub: 'mailto:conta@duartecavalheiro.com' });\n  const assinatura = crypto.sign('sha256', Buffer.from(ent), { key: v.chave, dsaEncoding: 'ieee-p1363' });\n  return 'vapid t=' + ent + '.' + assinatura.toString('base64url') + ', k=' + v.publica;\n}\n\n// ---- O conteúdo cifrado para um aparelho (RFC 8291, aes128gcm, um registro só).\nfunction cifrar(texto, p256dh, auth) {\n  const ua = Buffer.from(p256dh, 'base64url'), segredo = Buffer.from(auth, 'base64url');\n  if (ua.length !== 65 || segredo.length !== 16) throw new Error('inscricao_invalida');\n  const efemera = crypto.createECDH('prime256v1'); efemera.generateKeys();\n  const as = efemera.getPublicKey();\n  const compartilhado = efemera.computeSecret(ua);\n  const ikm = Buffer.from(crypto.hkdfSync('sha256', compartilhado, segredo, Buffer.concat([Buffer.from('WebPush: info\\0'), ua, as]), 32));\n  const sal = crypto.randomBytes(16);\n  const cek = Buffer.from(crypto.hkdfSync('sha256', ikm, sal, Buffer.from('Content-Encoding: aes128gcm\\0'), 16));\n  const nonce = Buffer.from(crypto.hkdfSync('sha256', ikm, sal, Buffer.from('Content-Encoding: nonce\\0'), 12));\n  const c = crypto.createCipheriv('aes-128-gcm', cek, nonce);\n  const corpo = Buffer.concat([c.update(Buffer.concat([Buffer.from(texto, 'utf8'), Buffer.from([2])])), c.final(), c.getAuthTag()]);\n  const rs = Buffer.alloc(4); rs.writeUInt32BE(4096);\n  return Buffer.concat([sal, rs, Buffer.from([as.length]), as, corpo]);\n}\n\n// ---- O envio. Só aos serviços de push conhecidos (o banco também confere na inscrição); até 300 aparelhos por rodada,\n// o mesmo teto da toada.avisos_agenda. O que passar do teto volta com status -1 (não tentado): o banco tira o aviso, e a\n// rodada seguinte o separa de novo.\nconst SERVICOS = /^https:\\/\\/(web\\.push\\.apple\\.com|fcm\\.googleapis\\.com|updates\\.push\\.services\\.mozilla\\.com|[a-z0-9-]+\\.notify\\.windows\\.com)\\//;\nconst k = ($('Ler a chave').first().json || {}).k || {};\nconst v = chaveVapid(k.privada);\nconst publicaNova = k.publica === v.publica ? '' : v.publica;\nlet envios = [];\ntry { const e = JSON.parse(String($('Receber os avisos').first().json.envios || '[]')); envios = Array.isArray(e) ? e : []; } catch (e) { envios = []; }\nconst agora = Math.floor(Date.now() / 1000), resultados = [];\nlet feitos = 0;\nfor (const a of envios) {\n  // O que o aparelho mostra (o service worker do app): o título, o texto e o endereço que abre, dentro do app.\n  const conteudo = JSON.stringify({ id: a.aviso_id, tipo: String(a.tipo || ''), titulo: String(a.titulo || '').slice(0, 60),\n    texto: String(a.texto || '').slice(0, 200), url: /^[a-z0-9/_.-]+\\.html$/.test(String(a.url || '')) ? a.url : '' });\n  for (const d of Array.isArray(a.destinos) ? a.destinos : []) {\n    if (!SERVICOS.test(String(d.endpoint || ''))) { resultados.push({ aviso_id: a.aviso_id, inscricao_id: d.inscricao_id, status: 0 }); continue; }\n    if (feitos++ >= 300) { resultados.push({ aviso_id: a.aviso_id, inscricao_id: d.inscricao_id, status: -1 }); continue; }\n    try {\n      const r = await this.helpers.httpRequest({ method: 'POST', url: d.endpoint, body: cifrar(conteudo, String(d.p256dh), String(d.auth)),\n        returnFullResponse: true, ignoreHttpStatusErrors: true, timeout: 10000, json: false,\n        // A água perde o sentido em 1 hora; a confirmação, em 10 minutos.\n        headers: { Authorization: cabecalhoVapid(d.endpoint, v, agora), TTL: a.tipo === 'confirmacao' ? '600' : '3600', Urgency: 'normal',\n          'Content-Encoding': 'aes128gcm', 'Content-Type': 'application/octet-stream' } });\n      resultados.push({ aviso_id: a.aviso_id, inscricao_id: d.inscricao_id, status: Number(r.statusCode) || 0 });\n    } catch (e) { resultados.push({ aviso_id: a.aviso_id, inscricao_id: d.inscricao_id, status: 0 }); }\n  }\n}\n// O que sai daqui: só os números de cada envio e a chave pública nova (nunca a privada nem o texto).\nreturn [{ json: { resultados, publica_nova: publicaNova } }];\n"
+      }
+    },
+    {
+      "id": "70132791-3291-44e2-aa0e-06186d9628ee",
+      "name": "Anotar os envios",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        660,
+        200
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O resultado de cada envio (2xx recebeu; 404 ou 410 apaga a inscrição) e a chave pública, se foi calculada agora.\nSELECT toada.avisos_anotar($1::jsonb) AS r, toada.vapid_publica_gravar($2) AS publica;",
+        "options": {
+          "queryReplacement": "={{ [ JSON.stringify($json.resultados || []), $json.publica_nova || '' ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Receber os avisos": {
+      "main": [
+        [
+          {
+            "node": "Ler a chave",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler a chave": {
+      "main": [
+        [
+          {
+            "node": "Mandar os avisos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mandar os avisos": {
+      "main": [
+        [
+          {
+            "node": "Anotar os envios",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "saveManualExecutions": false,
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "errorWorkflow": "gChPluWxeIJwqLg4",
+    "timezone": "America/Sao_Paulo",
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  }
+}

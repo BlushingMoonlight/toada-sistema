@@ -3,7 +3,280 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-210**.
+Próximo número livre: **DEC-218**. (As DEC-250 a DEC-269 são da entrega 3, em paralelo; [fase3/plano.md](fase3/plano.md).)
+
+## DEC-217 — "Apagar a conversa" em V7, com a confirmação de nível 2 e o teto do dia que não abre de novo
+
+09/12/2026. Saiu no PR "Apagar a conversa" (V7; `toada-sistema`: `sql/046` e este registro; `toada`: a tela e as
+capturas). Aplica a DEC-198 (a Q-255: "Apagar a conversa" no fim de V7, no PR da tela) e fecha o primeiro ponto que a
+DEC-211 deixou de fora.
+
+- **A tela (V7, "O que a Dani sabe"):** entra em Você, em "A Dani e o aparelho", como na prancheta. A `memoria` ainda
+  não existe no servidor (DEC-198), então a tela mostra o vazio da prancheta e, no fim e separado, "Apagar a conversa".
+  O "Apagar" de cada lembrança e o "Apagar tudo" entram com a memória.
+- **O que sai e o que fica (DEC-198):** saem as mensagens, o resumo da conversa e as propostas da Dani; as metas ficam,
+  e a meta que uma proposta já mudou continua como está. A conversa abre vazia. Nada mais muda: os alertas de segurança
+  que a Dani abriu continuam (a trava que protege a pessoa, DEC-176). O banco já fazia isso (a `apagar_perfil` do
+  `sql/031`, pelo workflow 11); o workflow 11 não muda.
+- **A confirmação é de nível 2:** apagar não dá para desfazer, então o primeiro toque só diz o que sai e o que fica, e
+  "Apagar a conversa", de novo, apaga, no próprio lugar, como "Apagar o histórico de peso" em V6. Toques: Você ›
+  O que a Dani sabe (2), mais 2 para apagar.
+- **O teto do dia não abre de novo:** o teto de mensagens por dia contava as mensagens de hoje da própria conversa, e
+  apagar a conversa zerava a conta. Agora o `sql/046` guarda, antes de apagar, quantas mensagens de hoje saíram (só o
+  número, em `conversa_apagada_dia`), e a porta da Dani soma as duas. Vale também para o "tudo". A linha de outro dia
+  não conta e sai no próximo apagar; ela vai em "Baixar meus dados" e sai com a conta.
+- **Os textos novos são provisórios (Q-301):** o vazio (a frase da prancheta e do `voz.md` prometia o que a Dani ainda
+  não faz), a confirmação, o "Conversa apagada" e o erro.
+
+## DEC-216 — O Hoje completo: o nome, o consumo e a água no 23, o "Entendi" da energia baixa e a falha da IA na ordem
+
+09/12/2026. Saiu no PR "O Hoje completo" (`toada-sistema`: `sql/045`, os workflows 23 e 20 e este registro; `toada`: o
+Hoje e as capturas). Responde a Q-279 com a sugestão dela, pedida pelo orquestrador, e fecha dois pontos que a DEC-211
+deixou de fora. O fluxo não muda: o Hoje (H) segue a [árvore](fluxo/arvore.md), e a 9.6 do [ia.md](fluxo/ia.md) já
+tinha o "Entendi".
+
+- **O 23 manda tudo o que o Hoje mostra (Q-279):** a `toada.hoje` devolve o primeiro nome do passo 4 (o Hoje diz "Oi,
+  Ana", como no `voz.md`; sem nome, "Hoje"), o que a pessoa comeu hoje (o mesmo total da Comida, pela mesma regra:
+  de 14 a 17, na gestação e com transtorno alimentar, sem as calorias, o carboidrato, a gordura e a faixa, nem a chave),
+  as refeições feitas, a água de hoje e se a foto do prato está aberta. Sem o consentimento de saúde, o consumo e a água
+  vêm vazios. O Hoje deixa de chamar o workflow 30: uma chamada só ao abrir.
+- **O "Entendi" da energia baixa (ia.md, 9.6):** a energia baixa é o alerta leve (DEC-176): sem telefone, com prazo, e
+  só tira o déficit. "Entendi" (`POST /hoje/entendi`, a `toada.entender_alerta`) tira o aviso do Hoje, sem confirmação,
+  porque nada se perde; o alerta continua valendo (sem déficit) e fica em V6, com "Já fui atendido", até sair pela
+  pessoa, pela regra ou pelo prazo. Um alerta novo de energia baixa volta ao Hoje. Só a energia baixa tem o "Entendi";
+  os outros alertas recusam (`so_atendido`). A data do "Entendi" fica no alerta (`entendido_em`) e vai em "Baixar meus
+  dados".
+- **A falha da IA na ordem certa (DEC-210):** a `toada.registrar_falha_ia` passa a gravar "a Dani volta logo" (ou "não
+  consegui") só na última mensagem da pessoa ainda sem resposta, com a mesma trava da `toada.gravar_conversa`. Se a
+  mensagem já tem resposta (dois pedidos ao mesmo tempo), volta a resposta gravada; se a pessoa já mandou outra depois
+  (de outra aba ou de outro aparelho), nada se grava e volta `reenvio_antigo`, e o app oferece "Mandar de novo". O
+  workflow 20 passa o `motivo` na resposta da falha. O uso e o aviso ao administrador ficam como antes.
+- **A confirmar pelo Jean (Q-300):** se o "Entendi" vale até o alerta sair (como ficou) ou só até o dia seguinte.
+
+## DEC-296 — Duas cenas novas na página inicial: "Por dentro" e "A pesquisa"
+
+09/12/2026. Pedido do Jean, pelo orquestrador: o site fica como está (o desenho, as cenas e o conceito do Pulso,
+DEC-290), e o conteúdo fica mais rico, com a pesquisa e a engenharia do app contadas para quem não é técnico. Saiu no
+`toada-sistema` (o fluxo, [site.md](fluxo/site.md)) e no `toada` (a página inicial).
+
+- **O que entra:** duas partes novas, depois de "A Dani" e antes de "O que o Toada não é": **"Por dentro"** (a fase do
+  esforço, no túnel: o motor que calcula as metas por fórmulas estudadas, a Dani que conversa mas não dá o número
+  da proposta, a segurança que roda sem IA e para o que um sinal de risco pede, e onde ficam os dados) e **"A pesquisa"** (a fase do
+  ritmo, na esfera: o número de fontes da DEC-295, por área, e as fontes mais fortes, com o nome, o ano e o link).
+- **Só o que existe:** cada frase sai do código ou dos documentos (o `app/motor.js` e a `toada.calcular_metas`,
+  DEC-174; os passos da proposta, DEC-187; a segurança do workflow 21, `sql/024`; a Política, DEC-186), e cabe no
+  [regulacao.md](pesquisa/regulacao.md): sem promessa de resultado, sem "substitui", sem "validado clinicamente". Os
+  protocolos ainda esperam a assinatura do CRN e do CREF (Q-155), e a página diz isso.
+- **As partículas como as fontes:** na cena "A pesquisa", o 3D acende exatamente uma partícula por fonte (as outras
+  apagam), como o "grupo pequeno" da cena do convite. O número vem do próprio texto da página, num lugar só.
+- **Os toques não mudam:** nada novo leva a outra página além dos links das fontes (que abrem o artigo); a ação
+  principal continua uma só (DEC-294).
+
+## DEC-295 — As fontes do Toada, contadas por script
+
+09/12/2026. Pedido do Jean, pelo orquestrador: o site diz quantas fontes o Toada usou, com o número real.
+
+- **Como conta:** o `scripts/contar_fontes.mjs` lê `docs/pesquisa/`, o `motor.md`, o `ia.md` e `conhecimento/` (os
+  protocolos que o banco recebe pelo workflow 04; o `sql/` não cita link) e grava o
+  [fontes.md](pesquisa/fontes.md), com o método, a tabela por área e a lista inteira. Uma fonte é um link único;
+  os links do próprio Toada não contam; citação sem link também não. O número é o mínimo que dá para conferir.
+- **Os números de 09/12/2026:** **910 fontes, sem repetir** (206 estudos, 115 diretrizes, normas e leis, e 589
+  outras); **413 na ciência** (treino, nutrição e saúde); por área, 265 do treino e do corpo, 122 da nutrição, 55 da
+  saúde, dos exames e da segurança, 65 da regulação e da privacidade, 337 do design e do produto e 128 da técnica (uma
+  fonte em duas áreas conta nas duas).
+- **O site cita só esses números.** Mudou a pesquisa: `node scripts/contar_fontes.mjs --gravar`, e o número do site
+  muda no mesmo par de PRs. O `--conferir` acusa o `fontes.md` velho e, com o `toada` ao lado, o número do site
+  diferente do contado.
+
+## DEC-294 — A Q-295 respondida: a chamada continua "Pedir para entrar"
+
+09/12/2026. Resposta do Jean, pelo orquestrador, à Q-295. Confirma a DEC-293: a ação principal da página inicial
+continua **"Pedir para entrar"**, no começo e no fim, e "Entrar no app" continua discreto no topo. Nada muda no fluxo
+nem no site.
+
+## DEC-215 — A seção 7 do voz.md aprovada e publicada, com as palavras novas das listas de risco
+
+09/12/2026. Saiu no PR da publicação da segurança, no `toada-sistema` (`sql/042`). Aplica a DEC-201. Decisão do Jean,
+pelo orquestrador: "o Jean aprovou a seção 7 do voz.md (DEC-201)", com as mensagens 7.2 a 7.15 como estão e as listas
+de palavras de risco com palavras novas.
+
+- **As mensagens:** a 7.2 a 7.15 saem publicadas com o texto do `voz.md` (a 7.1 já estava, DEC-071), conferidas palavra
+  por palavra; o registro do administrador guarda o Jean e a data. A conferência de segurança (o 21) e o Hoje passam a
+  mandar a publicada, sem `rascunho: true` por elas.
+- **As listas:** as 9 saem publicadas. Palavras novas: em `risco.sofrimento`, "quero morrer", "acabar com tudo", "não
+  aguento mais" e "me cortar"; em `risco.transtorno_alimentar`, "provocar vômito", "comer escondido" e "compulsão".
+- **Os padrões** (a lista casa com o começo de uma palavra, sem acento; o `*` vale uma ou duas palavras; não há fim de
+  mensagem nem exclusão): "não aguento mais" entra só como "não aguento mais viver", "não aguento mais * viver", "não
+  aguento mais * vida", "não aguento mais * vivo", "não aguento mais existir", "não aguento mais sofrer", "não aguento
+  mais isso tudo" e "não aguento mais tudo isso", para não disparar com "não aguento mais esse agachamento" nem com
+  "não aguento mais nadar" (o "não aguento mais" sozinho fica com o sinal da Dani); "me cortar" entra como está;
+  "provocar vômito" e "comer escondido" ganham "provocar * vômito", "provoquei vômito", "comer * escondido", "comi
+  escondido" e "comi * escondido".
+- **A confirmar pelo Jean (Q-274):** "quero morrer", "acabar com tudo" e "compulsão" (com "compulsões") entram como
+  estão, por serem os mais protetivos, mas disparam com fala de treino ("depois desse treino de perna eu quero morrer",
+  "compulsão por treinar"). O custo de um alarme à toa: o alerta de sofrimento bloqueia o treino, tira as calorias e o
+  déficit e pausa as propostas da Dani, até a pessoa encerrar; o de transtorno alimentar tira as metas de calorias e o
+  total do dia e o déficit e manda a 7.4.
+- **Onde:** `voz.md` (seção 7, sem as marcas de rascunho, e a 7.16 com as listas), `plano.md` (a trava 4 da seção 6,
+  concluída) e `ligar-dani-e-foto.md`. O advogado confere na revisão geral (Q-006).
+
+## DEC-213 — O "Trocar e-mail" do responsável abre no app, com a troca que espera a pessoa nova confirmar
+
+09/12/2026. Saiu no PR do "Trocar e-mail", no `toada-sistema` (`sql/044`, workflow 15) e no `toada` (V12 e a
+Política 2026-12-v9). Aplica a DEC-208, que o Jean decidiu ("o adolescente pode trocar o e-mail do responsável a
+qualquer hora, antes ou depois do vínculo confirmado"), sem decisão nova dele: o que este PR escolheu é como fazer.
+
+- **Antes do vínculo confirmado:** como já era (DEC-137): o convite novo, com o código, substitui o que espera.
+- **Depois:** a troca espera num vínculo próprio, no estado `trocando`, ao lado do confirmado (um por adolescente). O
+  convite vai ao e-mail novo, a pessoa entra pelo código como num primeiro convite e vê o adolescente na área dela como
+  um convite, sem os ajustes nem as permissões do responsável de antes; vê o estado da conta (`conta` e, com a exclusão
+  em andamento, `apagar_em`), como no primeiro convite. Até ela confirmar (R1), o responsável de antes
+  continua com tudo. "Reenviar convite" manda de novo ao e-mail novo; outro e-mail substitui a troca; o e-mail do
+  responsável de agora é recusado (`ja_e_o_responsavel`).
+- **Quando a troca vale:** na confirmação, o vínculo de antes é encerrado (o responsável de antes perde a área), os
+  ajustes dele (a conversa, os avisos por dia e o limite diário) passam ao novo, e as autorizações que ele deu (a
+  saúde e as fotos) ficam registradas como retiradas, com a versão `troca-de-responsavel`, antes das do novo. A IA fora
+  do Brasil já é só do responsável do vínculo confirmado, desde a confirmação (DEC-179). O que o adolescente retirou
+  continua retirado (DEC-145); o que o de antes deu e o novo não der fica fechado, e o novo pode dar depois em R3. A
+  retirada vale para o último registro de responsável de cada tipo, mesmo com um registro do adolescente depois dele
+  (as fotos que ele mesmo deu, por exemplo). Quando a última palavra é a retirada do próprio adolescente, nada é
+  gravado: ela já fechou o que o responsável deu, e um registro depois dela tiraria dele o "só ele dá de novo".
+- **O aviso ao e-mail antigo:** o workflow 15 manda o texto do `voz.md` (6.9) quando a troca vale, sem conteúdo de
+  saúde, com o contato de privacidade; o e-mail antigo nunca volta ao app. Avisar já quando o convite sai fica em
+  aberto (Q-298).
+- **A exclusão em andamento:** nada muda (`exclusao_em_andamento`), e uma troca que esperava não confirma até a
+  exclusão ser desfeita.
+- **O vínculo de antes acaba enquanto a troca espera** (o responsável encerrou, saiu ou a conta foi apagada pela
+  limpeza): a troca vira o convite de um primeiro responsável, para o mesmo e-mail; aos 18, acaba junto. A limpeza
+  guarda quem espera uma troca como guarda quem espera um convite.
+- **O limite:** 5 convites por dia por adolescente, somando o vínculo e a troca, e o limite da rede (DEC-137). A troca
+  não vence sozinha, como o convite (Q-299).
+- **As telas:** V12 mostra a troca que espera ("E-mail do novo responsável", com o e-mail escondido e a data, e a frase
+  do `voz.md`), "Trocar e-mail" sempre que há convite ou vínculo, e "Reenviar convite" também com a troca esperando; a
+  tela "Trocar e-mail" tem o campo "E-mail do novo responsável" e "Mandar convite" (3 toques de V12). As peças são as
+  das pranchetas aprovadas (o "Trocar e-mail" do código de entrada e o campo do passo 17). Os textos que o `voz.md`
+  não tinha entraram provisórios (Q-297).
+- **Na Política:** a 2026-12-v9 tira o "Hoje: a troca do e-mail do responsável ainda não está aberta no app"; o resto
+  do texto da v6 continua.
+
+## DEC-212 — Os avisos no aparelho na entrega 1: a água, o "Avisos ligados" e a chave VAPID no banco
+
+09/12/2026. Saiu nos PRs 25 e 26 da entrega 1 (o grupo 5 do `docs/fase3/plano.md`): o `sql/043` com os workflows 50
+a 52 no `toada-sistema` e Você › Avisos (V8) com o service worker e a Política v8 no `toada`. Merge: primeiro o
+`toada-sistema`, depois o `toada` (que vem depois do PR da Política v7, a da cidade). **A chave VAPID no banco** (o pedido era a credencial do n8n), confirmada pelo orquestrador em 09/12/2026.
+
+- **A chave VAPID é sorteada no banco**, na aplicação do `sql/043` (`toada.vapid`, 32 bytes do `pgcrypto`), e nunca sai
+  dele a não ser para o workflow 51 assinar; a pública é calculada pelo 51 na primeira rodada do 50 (até 15 minutos
+  depois do Merge) e é a que o app usa. Por quê: o Code node, que assina e cifra pelo `crypto` do Node (DEC-108), não lê
+  credencial do n8n, e as variáveis do n8n não estão no plano; é o mesmo caminho da RXSync. O Jean não grava nada.
+  Muda a linha "Chaves só nas credenciais do n8n" do `arquitetura.md` só para a VAPID. Trocar a chave é um SQL novo
+  que apaga a linha da `toada.vapid`: os aparelhos se inscrevem de novo ao abrir V8.
+- **O Web Push cifrado:** o 51 manda o título e o texto cifrados (RFC 8291, aes128gcm) e assinados (VAPID, ES256), só
+  aos serviços de push conhecidos (Apple, Google, Mozilla, Microsoft); 404 ou 410 apaga a inscrição. O texto do aviso
+  não fica em lugar nenhum (o `avisos_enviados` guarda o tipo, o dia, o título e se chegou), e as execuções não guardam
+  nada. As chaves ficam só em duas tabelas fechadas (sem acesso público, só o dono `toada_n8n`): a do servidor na
+  `toada.vapid` e as de cada aparelho (o endereço, `p256dh` e `auth`) na `toada.inscricoes_push`; nenhuma vai aos meus
+  dados, a log nem ao repositório.
+- **O teto por rodada:** 300 aparelhos, o mesmo na `toada.avisos_agenda` (quem não cabe fica para a rodada seguinte,
+  15 minutos depois, sem nada separado) e no nó "Mandar os avisos" do 51 (o que passar volta como "não tentado", e o
+  banco tira o aviso para a rodada seguinte, sem virar "falhou" nem travar o "uma vez por dia").
+- **Ligar é por aparelho, em V8:** acima do botão, o texto do consentimento, versão `avisos-v1` (voz.md, 6.10b: o
+  endereço e as chaves guardados, o título e o texto cifrados pelo serviço de push, possivelmente fora do Brasil, e o
+  registro por 90 dias); o servidor só aceita essa versão. "Ligar os avisos" pede a permissão do aparelho no mesmo
+  toque, inscreve o aparelho, dá o consentimento `avisos` e manda na hora o "Avisos ligados" (voz.md, 6.9), que testa
+  o caminho inteiro e não conta no limite; a tela diz "O primeiro está a caminho". "Desligar neste aparelho" apaga a
+  inscrição. As inscrições da pessoa saem todas quando o consentimento `avisos` é retirado (em Privacidade e dados ou
+  pelo responsável em R3, por um gatilho) e no "Sair de todos os aparelhos" (a `toada.sair` de novo no `sql/043`).
+  De 14 a 17, com o "Nenhum" do responsável (R4), não liga nem manda o "Avisos ligados", e V8 diz por quê (texto
+  provisório até o Jean revisar). No iPhone e no iPad, V8 explica a Tela de Início (iOS e iPadOS 16.4 ou mais novo) e, com a
+  permissão negada, o caminho Ajustes › Notificações › Toada. Até 10 aparelhos por pessoa; sair da conta desfaz a
+  inscrição deste aparelho.
+- **Na entrega 1, o único gatilho é a água baixa** (a 9.06 veio da entrega 3): das 14h às 15h59, com menos de 35% da
+  meta do dia, uma vez por dia, com o texto fixo do voz.md (o novo "Ainda não tem água registrada hoje" para quem não
+  registrou nada), sem IA. O lembrete de treino espera o horário do treino (V5, entrega 2); o bom dia, o resumo, a
+  pergunta do dia e o "quem some" entram com as entregas deles.
+- **As regras de ia.md, seção 3, no banco:** silêncio das 21h às 8h para todos (DEC-062); até 2 por dia (a pessoa
+  escolhe 1 ou 2); de 14 a 17, no máximo 1 e o menor com o do responsável (R4), nenhum antes do vínculo confirmado
+  (DEC-035), nenhum sobre peso, corpo ou calorias e sem o bom dia. Um `avisos_dia` do responsável fora do esperado
+  vale 1, o padrão protetor, sem derrubar a rodada.
+- **A Política de Privacidade 2026-12-v8** (no `toada` e no `docs/juridico/politica.md`) ganha "Os avisos no
+  aparelho": o que fica guardado, para onde vai, por quanto tempo, a base legal (a permissão) e o "Hoje:".
+- **O que espera:** o "Como receber" (o e-mail como reserva) e o pedido no Hoje ("Posso te lembrar...", jornada 1,
+  passo 7), que entra com o Hoje (PR 20) usando o mesmo `Toada.avisos.ligar`; a renovação da inscrição pelo próprio
+  aparelho (`pushsubscriptionchange`): até lá, abrir V8 liga de novo. Os registros de envio saem em 90 dias e entram no
+  "Baixar meus dados", sem o endereço nem as chaves do aparelho.
+- **As capturas** de V8 (ligar, ligados, a Tela de Início no iPhone, negados, de 14 a 17, o "Nenhum" do responsável e
+  sem o responsável), em
+  390 e 820 px, claro e escuro, com o servidor simulado: `docs/design/capturas/app/voce/avisos-*.png`.
+
+## DEC-211 — O Hoje real vira o Início, e a conversa com a Dani entra no app
+
+09/12/2026. Saiu no PR 20 da entrega 1 (`toada`, com as capturas e este registro no `toada-sistema`). Aplica a DEC-164
+(o PR 20 troca o Início e tira a tela "Sua conta foi criada"), a DEC-193 e o item 6 da seção 6 do
+[plano da Fase 3](fase3/plano.md) (o `id_local` da conversa), a DEC-198 e a DEC-210 (o reenvio da conversa). A
+trava da DEC-201 está cumprida: o Jean aprovou a seção 7 do `voz.md` em 09/12/2026, e a publicação dos textos, sem as
+marcas de rascunho, é o `sql/042` (DEC-215); as telas mostram o texto que o servidor manda. O fluxo não muda: o Hoje (H) e a conversa (P)
+seguem a [árvore](fluxo/arvore.md); o que fica de fora até o servidor ter está listado abaixo.
+
+- **O Início é o Hoje** (`app/hoje/index.html`): a constante `T.INICIO` do `app.js` aponta para ele, a abertura com a
+  sessão do aparelho abre direto nele, e a `app/pronta.html` saiu (DEC-164). A barra de seções das telas reais passa a
+  ter Hoje, Comida e Você; Treino e Evolução entram com as entregas 2 e 4. A Comida e a Você ganham a entrada da conversa
+  no alto, como nas pranchetas.
+- **O que o Hoje mostra** vem do workflow 23 (o estado, o que espera a pessoa, a proposta da Dani, as metas e a porta da
+  Dani) e, para o que a pessoa comeu e bebeu hoje, do 30, o mesmo da Comida, porque o 23 ainda devolve o consumo e a
+  água vazios (Q-279). Uma coisa espera por vez: o alerta de segurança (com o encerrar de V6), a conta pausada, o responsável que falta ("Reenviar convite")
+  ou a proposta ("Aplicar", "Agora não" e, depois de aplicar, "Desfazer" pela "Mudar meta"). Sem o treino de hoje (as
+  entregas 2 e 3), a ação principal é "Registrar refeição", e o "+ água" registra o copo da pessoa (com a fila sem
+  internet, como em C7). A mensagem da Dani para hoje fica vazia até a Q-226 (DEC-198); com a Dani fora do ar, aparece
+  o texto fixo de que ela volta logo. De 14 a 17, na gestação e com transtorno alimentar, o lugar das calorias não
+  aparece.
+- **Com um alerta de segurança aberto, a ação principal é a mais segura:** o primeiro telefone do alerta ("Ligar para
+  o 188" no sofrimento e no transtorno alimentar; "Ligar para o 192" na dor no peito, na rabdomiólise e no exame
+  crítico); na energia baixa, que não tem telefone, não há ação principal. "Registrar refeição" nunca é a principal com
+  um alerta aberto, e fica só como ação rápida. O vermelho segue só na dor no peito e na rabdomiólise (DEC-045). No
+  sofrimento, o resto do Hoje pausa (a 7.5: sem metas, sem ações rápidas e sem a fala da Dani do dia); no transtorno alimentar, o alerta vem sem
+  título, como fala da Dani, com "Continuar conversando", e as calorias e o total do dia somem (a 7.4).
+- **A conversa** (`app/hoje/conversa.html`) lê o histórico e a porta pelo 20 e manda cada mensagem com o `id_local`; o
+  "Tentar de novo" reenvia a mesma mensagem com o mesmo `id_local`, para o servidor não gravar duas vezes; o
+  "Tentar de novo" só aparece quando a mensagem não saiu (sem rede ou erro do servidor), nunca depois da "volta logo"
+  já gravada. Quando o 20 diz que o número já foi com outro texto ou que a mensagem já não é a última
+  (`id_local_repetido`), ela vai sozinha como mensagem nova, com número novo, uma vez só. Quando a conversa já seguiu
+  depois dela (`reenvio_antigo`, DEC-210), nada sai sozinho e não aparece erro: a pessoa escolhe "Mandar de novo", e
+  ela vai como mensagem nova, com número novo. Uma mensagem por vez: com uma esperando a Dani ou o "Tentar de novo", o
+  "Enviar" leva ao "Tentar de novo". Ao reabrir a tela, a que não saiu fica sempre, com o "Tentar de novo"; se o histórico
+  parece já tê-la, só o balão dela não se desenha de novo (o mesmo `id_local` não grava em dobro). A mensagem
+  que não saiu fica só naquela aba do aparelho até o "Tentar de novo". A porta fechada diz o motivo: o limite do dia e
+  a conversa desligada pelo responsável (a mensagem ainda passa pela segurança, DEC-140); a Dani fora do ar ou ainda
+  não publicada; de 14 a 17, a Dani fechada até a segurança infantil (DEC-198); e, sem a autorização da IA fora do
+  Brasil ou com a da versão 1, "Autorizar", que leva a V10 e volta para a conversa (DEC-186).
+- **Fica de fora até o servidor ter:** "Apagar a conversa" (em V7, num PR próprio), o registro de comida pela conversa
+  e o resumo do dia, a pergunta do dia (Q-227, DEC-198), o treino de hoje (entregas 2 e 3) e as mensagens mais antigas
+  que as últimas 50. Na energia baixa, falta o "Entendi" da 9.6 (do `ia.md`); até lá, o alerta tem só o
+  "Já falei com um profissional". Os textos que faltavam no `voz.md` entraram provisórios (Q-278).
+
+## DEC-210 — O "Tentar de novo" da conversa sem mensagem em dobro
+
+09/12/2026. Saiu no PR do reenvio da conversa, no `toada-sistema` (`sql/041` e o workflow 20). Aplica o item 6 da
+seção 6 do [plano.md](fase3/plano.md) e o último ponto da DEC-193.
+
+- **O id_local na mensagem da pessoa:** o app manda em `POST /conversa` um `id_local` (um uuid do aparelho, com ou sem
+  os hífens), o mesmo no "Tentar de novo", como nas refeições e na água (DEC-182). A coluna `id_local` de
+  `toada.mensagens` é única por pessoa; o mesmo número de outra pessoa não colide.
+- **No reenvio:** a mensagem já gravada é aproveitada: não se grava outra, não conta de novo no teto do dia
+  (`mensagens_dia`, nem quando ela foi a última do dia) e a Dani a lê uma vez só. Se ela já tem resposta, o 20 devolve
+  a resposta gravada (e a proposta que veio com ela, se ainda espera), sem a porta, a segurança nem a IA; senão, chama a
+  IA de novo. O mesmo `id_local` com outro texto não é reenvio (`id_local_repetido`). Vale também para o texto fixo de
+  segurança, que não sai em dobro.
+- **Só a última mensagem da pessoa é respondida:** se a mensagem sem resposta já não é a última (a pessoa mandou
+  outra depois), o reenvio não vai à IA e volta `{ ok: false, motivo: 'reenvio_antigo' }`, sem gravar nada; o app
+  oferece mandar o texto como mensagem nova. A resposta da IA a uma mensagem que já não é a última também não é
+  gravada (o uso fica anotado). Assim a resposta atrasada nunca entra depois da conversa nova nem conta como resposta
+  da outra mensagem.
+- **O que já está no histórico volta sem o portão:** o reenvio já respondido devolve a resposta gravada mesmo depois de
+  a pessoa retirar o consentimento da IA (é o que ela já vê no histórico); a conta em exclusão não lê nada (`sem_conta`).
+- **Sem id_local** (o app antigo), tudo segue como antes.
+- **A resposta da falha conta como resposta:** se o servidor gravou "a Dani volta logo" e a resposta se perdeu na rede,
+  o reenvio devolve essa mesma resposta; a pessoa manda de novo como mensagem nova.
 
 ## DEC-209 — O laudo de 14 a 17 vai à IA para ser lido, como o de adulto
 
@@ -75,6 +348,26 @@ pôr um e-mail dele). Ajuste o fluxo, as telas e a Política no mesmo par."
 - Substitui a DEC-207 por inteiro. Marca em parte a DEC-137 (o responsável confirmado não era trocado por outro
   convite), a DEC-138 e a DEC-200 (o "Trocar e-mail" só enquanto o convite espera).
 
+## DEC-310 — Os testes de ponta a ponta da entrega de sexta
+
+09/12/2026. Saiu no PR da sessão G (os testes), no `toada-sistema`. A entrega de sexta, 11/12, é feita em paralelo
+pelas sessões A a F; a sessão G confere o todo.
+
+- **O roteiro do Jean:** [`docs/testes/roteiro-sexta.md`](testes/roteiro-sexta.md), o caminho de um amigo do pedido
+  no site até cada seção, no iPhone e no iPad, com o que deve aparecer em cada passo e a sessão que conserta. O Jean faz
+  na quinta, 10/12, às 18h40.
+- **As jornadas automáticas:** `testes/jornadas/jornadas.mjs` abre a página publicada em 390 px e 820 px, clica o
+  Começo da Ana (32 anos) e do Lucas (15 anos) e passa por cada seção, e acusa erro de JavaScript, arquivo que não
+  carrega, página que rola para o lado, tela sem título e mais de uma ação principal. **O servidor é simulado:** toda
+  chamada a `/webhook/` é respondida pelo próprio teste, com dados inventados; o endereço da API vira um que não existe
+  (`api.exemplo.test`), o service worker fica bloqueado e nenhuma outra chamada sai do site, então nada chega ao n8n
+  nem ao banco, e nenhum e-mail sai. O que depende do servidor de verdade (o código no e-mail, a Dani, a foto) fica para o teste do Jean.
+- **O WebKit (o motor do Safari)** roda na Action "Jornadas do app", com o Chromium ao lado: no PR que mexe nas
+  jornadas e pelo "Run workflow", que o orquestrador dispara depois de cada Merge no `toada` até sexta. Sem rotina
+  agendada (ADR 0016). Na quinta e na sexta, com "estrito": seção que falta na barra (Hoje, Treino, Evolução) é
+  quebra, não nota.
+- **O registro:** cada rodada entra em [`docs/testes/jornadas.md`](testes/jornadas.md), com o que passou e o que
+  quebrou, por sessão. Conserto pequeno e óbvio é PR da sessão G; o resto vai ao orquestrador, que repassa.
 ## DEC-293 — A chamada única da página inicial continua "Pedir para entrar"
 
 09/12/2026. Saiu no PR do Pulso (DEC-290), no `toada-sistema` e no `toada`. O pedido do orquestrador dizia "uma
@@ -145,7 +438,7 @@ Substitui o visual da página inicial da DEC-151 (o conteúdo, a ordem e a açã
 
 ## DEC-304 — A Polar: Apps conectados diz o que impede conectar antes do toque
 
-09/12/2026. Saiu no par de PRs do estado da Polar (a sessão F), no `toada-sistema` (`sql/049`) e no `toada` (V9, V9a e
+09/12/2026. Saiu no par de PRs do estado da Polar (a sessão F), no `toada-sistema` (`sql/051`) e no `toada` (V9, V9a e
 `apps.js`). Traz o que valia do rascunho da Polar da sessão C, que o orquestrador pediu para comparar (09/12, 20h05);
 o resto do rascunho fica substituído pela DEC-300 a DEC-303.
 
@@ -168,7 +461,7 @@ Aplicada em `fluxo/funcionalidades.md`.
 ## DEC-303 — A Polar: o padrão de risco da FC de repouso e a pergunta da Dani na dúvida
 
 09/12/2026. Saiu no PR dos avisos do relógio (a sessão F, o quarto da pilha da Polar, depois da DEC-302), no
-`toada-sistema`: o `sql/048` e o workflow 47. Aplica a peça 17 de `motor.md` (DEC-082) e o item 2 da peça 15 (DEC-087),
+`toada-sistema`: o `sql/050` e o workflow 47. Aplica a peça 17 de `motor.md` (DEC-082) e o item 2 da peça 15 (DEC-087),
 com os textos fixos 9.9 a 9.11 de `ia.md`.
 
 - **O padrão de risco, só a FC de repouso por enquanto:** a FC de repouso da noite é a FC média da Nightly Recharge da
@@ -192,7 +485,7 @@ com os textos fixos 9.9 a 9.11 de `ia.md`.
   uma atividade da Polar (são dois trechos diferentes do relógio), e a resposta diz o motivo. Sem resposta em 7 dias,
   a pergunta sai do Hoje e conta só a atividade da pessoa, como na regra.
 - **O "apagar" do Desconectar** leva também os padrões de risco da Polar (a `toada.relogio_apagar_importados` do
-  `sql/047` passa a ser a do `sql/048`). Do mesmo padrão, o Hoje mostra só o mais novo.
+  `sql/049` passa a ser a do `sql/050`). Do mesmo padrão, o Hoje mostra só o mais novo.
 - **"Deixar o treino de hoje mais leve"** fica gravado como resposta; a proposta do treino mais leve é da entrega do
   treino (a musculação e a corrida), que lê a resposta do dia. Nada muda sozinho no treino.
 
@@ -201,7 +494,7 @@ Aplicada em `fluxo/arquitetura.md`, `fluxo/funcionalidades.md` e `n8n/LEIA-ME.md
 ## DEC-302 — A Polar: a regra que junta e os dois números das calorias, no banco
 
 09/12/2026. Saiu no PR da regra que junta (a sessão F, o terceiro da pilha da Polar, depois da DEC-301), no
-`toada-sistema`: o `sql/047`. Aplica a DEC-087 (peça 15 de `motor.md`) e a DEC-081 (peça 16), sobre a tabela das
+`toada-sistema`: o `sql/049`. Aplica a DEC-087 (peça 15 de `motor.md`) e a DEC-081 (peça 16), sobre a tabela das
 atividades da corrida, da caminhada e da bike (o SQL das atividades da sessão C, #178).
 
 - **Sem um workflow 47 à parte:** a regra fica no banco, e dois gatilhos a rodam sozinhos. Quando o 45 ou o 49 grava um
@@ -235,7 +528,7 @@ Aplicada em `fluxo/arquitetura.md` e `fluxo/funcionalidades.md`.
 ## DEC-301 — A Polar: o treino importado e a conferência diária
 
 09/12/2026. Saiu no PR do treino importado da Polar (a sessão F, o segundo da pilha, depois da DEC-300), no
-`toada-sistema`: o `sql/046` e os workflows 45 e 49. Aplica a DEC-082 e a DEC-085.
+`toada-sistema`: o `sql/048` e os workflows 45 e 49. Aplica a DEC-082 e a DEC-085.
 
 - **O webhook (45):** a Polar manda um aviso por dado novo ao `/webhook/polar`. O PING responde 200; os outros só valem
   com o HMAC SHA-256 do corpo cru certo (a chave do webhook, cifrada no banco), conferido em tempo constante. O 45
@@ -268,7 +561,7 @@ Aplicada em `fluxo/arquitetura.md`, `fluxo/funcionalidades.md` e `n8n/LEIA-ME.md
 ## DEC-300 — A Polar: conectar e desconectar, com o token cifrado
 
 09/12/2026. Saiu no PR da conexão da Polar (entrega 3, a sessão F, a primeira da pilha), no `toada-sistema`: o
-`sql/045`, o workflow 43 e a Action. O número vem da faixa DEC-300 a DEC-309, que o orquestrador reservou à Polar. Aplica a DEC-086 e o acordo da Polar (3.3); a fila da Polar é só a Polar (DEC-203).
+`sql/047`, o workflow 43 e a Action. O número vem da faixa DEC-300 a DEC-309, que o orquestrador reservou à Polar. Aplica a DEC-086 e o acordo da Polar (3.3); a fila da Polar é só a Polar (DEC-203).
 
 - **As credenciais (o valor nunca entra no repositório):** o client id e o client secret ficam na credencial
   **"Polar AccessLink (Toada)"** do n8n, do tipo Basic Auth, que troca o código pelo token. O client id também fica no
@@ -302,6 +595,272 @@ Aplicada em `fluxo/arquitetura.md`, `fluxo/funcionalidades.md` e `n8n/LEIA-ME.md
 Aplicada em `fluxo/arquitetura.md`, `fluxo/funcionalidades.md`, `n8n/LEIA-ME.md`, `fase3/plano.md` e
 `questoes-abertas.md`.
 
+## DEC-254 — A entrega 3 sai sem a Polar se ela não fechar até quinta
+
+09/12/2026. Saiu no PR 1 da entrega 3 (os documentos), no `toada-sistema`. Pedido do Jean, pelo orquestrador.
+
+- **A ordem da entrega 3:** primeiro o que não depende de ninguém (os planos até 21 km, o preparo do dia, registrar a
+  atividade à mão e o clima), depois a Polar (DEC-084).
+- **Se a Polar não fechar até quinta, 10/12, à noite** (os amigos do Jean começam na sexta, 11/12), a entrega sai sem ela: os amigos registram à mão, como quem
+  não tem relógio (DEC-077), e a Polar entra depois, em PRs próprios, sem travar o resto. O passo a passo do que o Jean
+  faz para ela está em [fase3/ligar-polar.md](fase3/ligar-polar.md).
+
+## DEC-253 — A Polar: as credenciais, a chave do webhook e o token cifrado no banco
+
+09/12/2026. Saiu no PR 1 da entrega 3 (os documentos), no `toada-sistema`. Encaixe técnico da DEC-086 e da DEC-084,
+sem mudar o fluxo.
+
+- **A credencial do n8n:** uma só, do tipo Basic Auth, com o nome exato **"Polar AccessLink (Toada)"** (o Client ID e o
+  Client secret do cliente da AccessLink). O 43 troca o código pelo token com ela, e o 49 cria e religa o webhook. Até o
+  Jean criar, o id fica `pendente` no `scripts/credenciais.json` e os workflows que a usam ficam desligados (DEC-188).
+- **O Client ID na página de autorização:** o botão de V9a leva a pessoa a `flow.polar.com/oauth2/authorization`, que
+  pede o Client ID. Ele vai no segredo **`POLAR_CLIENT_ID`** do `toada`, gravado pela Action "Publicar o site" só no que
+  vai para o Pages, como o `N8N_URL` (DEC-128). O Client ID não é segredo (aparece no endereço para quem conecta), mas
+  não fica escrito no repositório.
+- **O `state`:** o 43 cria um `state` aleatório de uso único, guardado só como resumo (SHA-256), que vale 10 minutos e
+  diz de quem é a volta; a volta sem `state` válido não grava nada.
+- **A chave de assinatura do webhook:** a Polar a devolve uma vez, quando o webhook é criado (`POST /v3/webhooks`). O 49
+  cria o webhook na primeira rodada (a Polar manda um *ping* que o 45 precisa responder com 200, então o 45 liga no
+  mesmo Merge, antes da primeira rodada do 49) e grava a chave numa tabela própria do banco, que nenhuma tela lê; o 45 confere o
+  HMAC SHA-256 de cada aviso pelo banco, com ela.
+- **O token da pessoa:** cifrado no banco (`pgp_sym_encrypt` do pgcrypto), numa tabela separada da conexão, com uma
+  chave aleatória criada pelo próprio SQL e guardada numa tabela que só as funções dos relógios leem. Protege o token de
+  uma cópia de tabela, de um log e de uma tela; não protege de quem tem o banco inteiro (Q-285). O token nunca sai do
+  banco a não ser para o nó que chama a Polar, e nunca vai a log, tela ou IA (DEC-085).
+
+**Substituída pela DEC-300:** a conexão da Polar saiu com o client id no segredo `POLAR_CLIENT_ID` do `toada-sistema`
+(gravado no banco pela Action), o endereço de retorno na tela Apps conectados do app e a volta pelo 43 com a sessão; o
+passo a passo do Jean segue a DEC-300 ([ligar-polar.md](fase3/ligar-polar.md)).
+
+## DEC-252 — O clima pela cidade, no Open-Meteo
+
+09/12/2026. Saiu no PR 1 da entrega 3 (os documentos), no `toada-sistema`. Encaixe do workflow 63 (`clima_dia`).
+
+- **De onde:** o Open-Meteo (sem chave, gratuito para uso não comercial, que é o do Toada, DEC-203): a busca da cidade
+  (geocoding) e a previsão do dia (a temperatura máxima e a da hora do treino, a umidade). Só o nome da cidade e as
+  coordenadas dela saem do Toada; nenhum dado da pessoa.
+- **A cidade (`cidade`, dados.md):** a pessoa diz uma vez, no próprio T5, quando ela falta e o clima ajudaria (o
+  "Aos poucos" do dicionário): uma linha "Clima: diga a sua cidade" no "Antes de sair", que abre um passo com o campo e
+  "Salvar" (2 toques e a digitação). Sem cidade, T5 não mostra o clima e nada mais muda. Ela muda ou apaga a cidade no
+  mesmo passo. A cidade entra na Política no PR que a coleta.
+- **Quando:** o 63 roda todo dia às 5h (Brasília) para as cidades das pessoas com corrida, caminhada ou bike, e guarda
+  um dia por cidade (`clima_dia`), sem `pessoa_id`. A cidade que ninguém usa sai na limpeza.
+- **Para que serve agora:** o "Antes de sair" de T5 (o calor muda a água e o sal) e o contexto da análise da sessão
+  (peça 18). A meta de água do dia com o treino e o calor (peça 3) é do 34 (entrega 1): o `sql` da entrega 3 deixa
+  pronta a conta (`toada.agua_treino_calor`), e o 34 passa a somá-la num PR da base.
+
+## DEC-251 — Os planos até 21 km por regra fixa, até os protocolos aprovados
+
+09/12/2026. Saiu no PR 1 da entrega 3 (os documentos), no `toada-sistema`. Os protocolos `treino.corrida`,
+`treino.bike` e `nutricao.hidratacao-sodio` seguem em rascunho para o CREF e o CRN (Q-155); até a aprovação, o motor
+usa só os **limites fixos** e os modelos já citados nos protocolos, com `protocolo_usado` = "regra fixa", como as metas
+(DEC-174).
+
+- **Os modelos:** corrida do zero aos 5 km (9 semanas, 3 vezes, caminhada e corrida alternadas, o Couch to 5K do NHS,
+  Q-286); de 5 a 10 km (8 semanas); de 10 a 21 km (14 semanas, o longão até 18 km); manter, para quem já passa dos 21
+  km. Caminhada por tempo, de 5 em 5 minutos por semana, até 150 a 300 minutos na semana. Bike por tempo, como a
+  corrida. Escolhido pelo `maior_treino_recente` e pela `experiencia` de cada modalidade.
+- **Por cima de tudo (limite 9):** nenhuma sessão passa de 10% acima do maior treino dos últimos 30 dias (na primeira
+  semana, o começo da faixa, DEC-068); de 14 a 17, 5% e no máximo 10 km (limite 14). Acima de 21,1 km, nunca fora do
+  Modo profissional. A conta é feita na hora de mostrar T5, com os registros do dia.
+- **A semana mais leve:** a cada 4 semanas, 25% a menos, sem tiros. Tiros só depois de 4 semanas de base, uma sessão
+  por semana.
+- **As zonas:** pela fala e pelo esforço (leve 2 a 4, moderada 5 a 6, forte 7 a 9). A FC por fórmula fica para
+  quando a pessoa pedir (não sai nesta entrega).
+- **O gasto (peça 2):** o MET do Compendium 2024 pela velocidade (corrida, caminhada, bike) e pelos minutos; com o
+  peso da última pesagem. De 14 a 17, nenhuma caloria sai (DEC-063).
+- **O preparo do dia (peça 3, só a parte de antes de sair):** a água antes (até 500 ml até 30 minutos antes) e, em
+  treino de mais de 1 hora, levar água; o sal só quando o treino passa de 2 horas, ou de 1 hora com 30 °C ou mais, e
+  só com 18 ou mais, `condicoes_saude` respondido sem pressão alta, doença renal nem coração, sem gestação e sem alerta
+  (limite 8, DEC-029); o que comer antes, em treino longo, como texto fixo (sem número de caloria).
+
+## DEC-250 — O plano de corrida, caminhada e bike no workflow 42, sem esperar o 40
+
+09/12/2026. Saiu no PR 1 da entrega 3 (os documentos), no `toada-sistema`. A entrega 3 corre em paralelo com a 2
+(musculação), que é dona do 40, do 41 e do 44 e do plano da semana; para as duas não mexerem no mesmo lugar:
+
+- **O plano de corrida, caminhada e bike** (`plano_corrida`, `plano_bike`) fica numa tabela própria
+  (`planos_cardio`, uma linha por pessoa e modalidade: o modelo, a semana 1 e o `protocolo_usado`) e no workflow 42,
+  que já grava as atividades. O 42 devolve a semana de cada modalidade (quantas sessões e quais) e **a próxima sessão
+  da semana que ainda não foi feita**; T5 mostra essa. O dia da semana de cada sessão fica com o plano da semana (o 40,
+  da entrega 2), que lê a semana do cardio pela `toada.cardio_semana` em vez de montá-la.
+- **As telas:** T5 (`app/treino/corrida.html`) e T6 (`app/treino/registrar.html`) são da entrega 3; T (a seção Treino)
+  e T7 (o Histórico) são da 2, e ligam para T5 e T6 e leem as atividades pelo 42 (`POST /atividades`).
+- **A Polar** segue nos workflows 43, 45, 47, 48 e 49 (DEC-084). O 47 não chama o 44 enquanto o 44 não existir: os
+  sinais do deload com o relógio (17.16) entram com o 44.
+- **Os meus dados e o apagar por parte:** a `toada.meus_dados` e a `toada.apagar_perfil` são de todas as entregas, e as
+  quatro sessões em paralelo as reescreveriam umas por cima das outras. O SQL da entrega 3 não as reescreve: as
+  atividades e os relógios entram nelas num PR curto, depois do Merge das entregas 1 e 2, a partir da versão da `main`
+  daquele momento. Até lá, a exclusão da conta já apaga tudo (`ON DELETE CASCADE`).
+
+## DEC-239 — Os cortes do teste de campo pela tabela de Cooper, valendo (Q-284)
+
+09/12/2026. Resposta do Jean, pelo orquestrador: os cortes entram valendo, e não em rascunho, com a referência do
+teste de Cooper. Saiu no PR do ciclo do treino (entrega 2, o sql/038 e o workflow 44), no `toada-sistema`.
+
+- **A referência:** Cooper, K. H. (1968), "A means of assessing maximal oxygen uptake", JAMA 203: 201-204, na tabela
+  de normas de 12 minutos publicada pela Topend Sports (lida em 09/12/2026).
+- **O que mudou:** os cortes de antes (1,6 e 2,2 km) são os dos homens de 20 a 29 anos. A tabela pede outros para as
+  mulheres e para as outras idades, e agora eles valem por sexo e idade:
+
+  | Faixa | Homens: "começando" abaixo de | Homens: "já treina" a partir de | Mulheres: "começando" abaixo de | Mulheres: "já treina" a partir de |
+  |---|---|---|---|---|
+  | 18 a 29 | 1.600 m | 2.200 m | 1.500 m | 1.800 m |
+  | 30 a 39 | 1.500 m | 1.900 m | 1.400 m | 1.700 m |
+  | 40 a 49 | 1.400 m | 1.700 m | 1.200 m | 1.500 m |
+  | 50 ou mais | 1.300 m | 1.600 m | 1.100 m | 1.400 m |
+
+  Entre os dois cortes, ou se caminhou, "voltando". "Começando" é abaixo do Poor da tabela; "já treina", do Average
+  para cima.
+- **O que a tabela não diz:** ela começa aos 20; de 18 a 19, vale a faixa de 20 a 29. Sem o sexo ("prefiro não
+  dizer"), valem os cortes dos homens, os mais altos: na dúvida, o nível mais leve. De 14 a 17, nenhum teste (DEC-237).
+- **Fato e opinião:** os números são da tabela (fato); levar "Poor" a "começando" e "Average" a "já treina" é a regra
+  do Toada (opinião), aprovada pelo Jean.
+
+## DEC-238 — As respostas do Jean sobre a musculação (Q-280 a Q-283)
+
+09/12/2026. Respostas do Jean, pelo orquestrador. Saiu no PR da musculação (entrega 2, o sql/037 e o workflow 41), no
+`toada-sistema`, e nas telas do treino, no `toada`.
+
+- **O esforço (Q-280):** fica o "como foi" de 1 a 5, vezes 2, na carga da sessão (DEC-233). Nada muda na tela.
+- **A dor na articulação em "Outro lugar" (Q-281):** a folha do "Senti dor" pergunta "Em qual parte?" (punho,
+  cotovelo, quadril, tornozelo ou "Outra parte") antes da 7.3. Com a parte escolhida, a lesão entra com a região, a 7.3
+  sai com ela e os exercícios da região saem da sessão. No "Outra parte", a lesão fica como `outra` e a tela só diz para
+  parar o exercício. Toques: "Senti dor" › "Outro lugar" › "Na articulação" › a parte › "Pronto", 5 (o pescoço não
+  entrou: não está nas regiões do catálogo das lesões).
+- **De 14 a 17, a série a mais (Q-282):** primeiro as repetições até 15, depois a terceira série com a mesma carga
+  (as repetições voltam ao início da faixa), e só então a carga, nas mesmas regras de folga e de prazo. A terceira série,
+  depois de feita uma vez, fica (`toada.series_adolescente`); na semana leve e na versão leve, sai uma série, como para
+  todos.
+- **A dor no peito nos eventos de segurança (Q-283):** o "Senti dor" no peito conta na tela Segurança das pessoas, sem
+  pessoa nem texto, com a origem `pessoa` (a regra da `eventos_seguranca` passou a aceitá-la).
+
+## DEC-237 — O teste de campo: uma oferta, o resultado vira o nível de corrida
+
+09/12/2026. Saiu no PR do ciclo do treino (entrega 2, o sql/038 e o workflow 44), no `toada-sistema`.
+
+- **Quem recebe a oferta (DEC-060):** quem tem 18 ou mais, tem corrida nas modalidades e tem conta há 2 semanas, sem
+  triagem positiva (o modo cuidado, a gestação, o problema no coração), sem alerta de segurança e sem lesão aberta. A
+  oferta é uma só: a `toada.teste_campo_oferta` a registra quando cabe (para a pergunta do dia no Hoje, da sessão da
+  base), e ela fica até a pessoa aceitar ou recusar. De 14 a 17, nunca.
+- **O teste:** correr ou caminhar 12 minutos num ritmo confortável; a pessoa registra a distância e se precisou
+  caminhar. O Toada não grava o percurso.
+- **O resultado:** pelos cortes da tabela de Cooper, por sexo e idade (DEC-239): abaixo do "fraco", "começando"; até o
+  "abaixo da média", ou se caminhou, "voltando"; da média para cima, "já treina". O nível vira a experiência de corrida
+  (o plano se monta de novo, com o ciclo mantido). Os testes repetidos de Evolução (E9) só comparam (DEC-063).
+- **O que muda no entrada.md:** o teste era 1 km com o tempo, gravado em `teste_fisico`; passa a ser 12 minutos com a
+  distância, gravado em `testes_campo`, como na prancheta aprovada (`prototipo/treino/teste-campo.html`).
+- **O que ainda não sai:** a oferta chega pela pergunta do dia no Hoje, que é da sessão da base (o 23 chama a
+  `toada.teste_campo_oferta`); até lá, a tela do teste existe, mas nada leva a ela. O teste aceito não vira a atividade
+  do dia em T5 (isso entra com a corrida, entrega 3). Depois de "apagar a saúde", a linha do teste sai, e a oferta
+  pode voltar uma vez (a pessoa pediu para apagar).
+
+## DEC-236 — Na semana leve, o treino é a versão mais leve
+
+09/12/2026. Saiu no PR do ciclo do treino (entrega 2, o sql/038 e o workflow 44), no `toada-sistema`.
+
+- Na semana leve (pelo calendário ou pelos sinais aceitos), o treino de hoje já abre na versão mais leve de T2 (uma
+  série a menos por exercício e a mesma carga, sem subir), e o "Começar" sempre começa assim. Com 2 ou 3 séries, uma a
+  menos fica perto da metade, que é a forma do deload da pesquisa (treino-profissional.md, seção 4).
+- A prancheta de T10 dizia "a carga um pouco menor"; vale a mesma carga, como na regra fixa da pesquisa.
+
+## DEC-235 — A semana leve pelo calendário e pelos sinais, como proposta
+
+09/12/2026. Saiu no PR do ciclo do treino (entrega 2, o sql/038 e o workflow 44), no `toada-sistema`.
+
+- **O calendário:** a última semana do ciclo é leve (6 semanas para adultos e 4 de 14 a 17, sql/037). Ela é pulada
+  quando uma semana leve pelos sinais veio nas 2 semanas antes dela.
+- **Os sinais (motor.md, peça 14), nos últimos 7 dias, um basta:** a disposição baixa ("Com cansaço" ou "Com dor") em
+  2 treinos; a carga da semana 30% ou mais acima da média das 4 anteriores (com pelo menos 3 delas com treino); as
+  repetições da primeira série caindo com a mesma carga em 2 sessões seguidas no mesmo exercício; e a dor (uma lesão
+  nova, ou o cansaço do músculo anotado em 2 treinos). Sem relógio, a VFC e a FC ficam para a entrega das integrações;
+  o sono, para quando o Toada perguntar.
+- **A proposta:** nasce ao abrir T10, para a semana seguinte, uma vez por semana, com os sinais escritos. Não nasce
+  com a conta pausada, o treino pausado, as propostas pausadas por um alerta, na semana leve, a menos de 2 semanas da
+  leve do calendário, nem nas 3 semanas depois de outra aceita. "Aplicar" deixa a semana seguinte leve; "Agora não"
+  não volta naquela semana.
+- **Onde fica:** na tabela `semanas_leves`, e não nas propostas da Dani (sql/031), que só aceitam meta; juntar as duas
+  fica para quando a Dani puder propor treino.
+- **As séries por grupo em T10:** peito, costas, pernas e ombros, contra a faixa do nível (começando 4 a 8, voltando
+  6 a 10, já treina 10 a 20, de 14 a 17 4 a 8), em rascunho até o CREF (DEC-232). A série conta inteira em cada grupo
+  que o exercício trabalha (o supino entra em peito e em ombros), e a do treino em andamento já conta.
+- **Quando a proposta some:** com o treino pausado, o modo cuidado ou as propostas pausadas, a proposta que já existia
+  não aparece e não pode ser respondida.
+
+## DEC-234 — O "Senti dor" no treino, com texto fixo e sem IA
+
+09/12/2026. Saiu no PR da musculação (entrega 2, o sql/037 e o workflow 41), no `toada-sistema`.
+
+- **Onde:** "Senti dor" fica em T3, no treino em andamento (arvore.md). A pessoa diz onde (ombro, joelho, costas ou
+  outro lugar) e como (cansaço do músculo, dor na articulação ou dor no peito). Sem conversa e sem IA: o texto é o fixo
+  da segurança (`toada.texto_fixo`), na faixa da pessoa.
+- **Dor no peito:** abre o alerta `dor_peito` (origem `pessoa`), mostra a 7.1 (parar, o SAMU 192), termina a sessão e
+  pausa o treino até o alerta fechar ("Já fui atendido", DEC-175).
+- **Dor na articulação:** grava a lesão da região (costas vira lombar; outro lugar vira `outra`), mostra a 7.3 com a
+  região ("Vou tirar os exercícios do joelho...") e tira da sessão os exercícios que carregam a região (ficam marcados
+  na sessão, e a série deles é recusada enquanto a lesão estiver aberta). Em outro lugar, a região vem de uma lista
+  curta (DEC-238); só no "Outra parte" a 7.3 não sai.
+- **Cansaço do músculo:** só fica anotado na sessão, sem texto de segurança.
+- **O que fica de fora:** o alerta aberto por aqui não avisa o responsável de 14 a 17 (o aviso segue na Q-225). Ele
+  conta nos eventos de segurança do administrador, com a origem `pessoa` (DEC-238).
+
+## DEC-233 — O esforço da musculação é o "como foi" vezes 2
+
+09/12/2026. Saiu no PR da musculação (entrega 2), no `toada-sistema`. Confirmada pelo Jean (Q-280, DEC-238).
+
+- O fim do treino (T4) pergunta "Como foi?" de 1 a 5. O esforço da sessão é esse número vezes 2 (de 2 a 10, a escala
+  da percepção de esforço da sessão), e a carga da sessão é o esforço vezes os minutos (motor.md, peça 13; a coluna
+  `carga_sessao`, gerada no banco). O histórico mostra "esforço 8 × 52 min".
+- A sessão esquecida aberta (mais de 12 horas) fecha sozinha quando a pessoa começa outra, sem o "como foi": a
+  carga dela fica vazia e não entra na soma da semana.
+
+## DEC-232 — A musculação usa o catálogo e os protocolos em rascunho até o CREF assinar
+
+09/12/2026. Saiu no PR da musculação (entrega 2), no `toada-sistema`.
+
+- Enquanto o profissional de educação física não assina (Q-155), o plano e o treino usam o catálogo
+  (`conhecimento/exercicios.json`) e os protocolos de treino no estado em que estão publicados, pela view
+  `toada.exercicios_em_uso` (o aprovado; sem aprovado, o mais novo publicado). A resposta leva `rascunho: true`, e o
+  app diz isso na tela. Quando o CREF aprovar, a view passa a usar o aprovado sem mudar nada no resto.
+- Os amigos do Jean (DEC-203) usam com essa marca; a assinatura continua tarefa antes de abrir para mais gente.
+
+## DEC-231 — O plano de musculação por regra fixa, sem IA
+
+09/12/2026. Saiu no PR da musculação (entrega 2, o sql/037 e o workflow 40), no `toada-sistema`.
+
+- **A semana** é a mesma do modelo do app (`app/motor.js`, `semana()`), portada para o banco (`toada.semana_modelo`):
+  os dias, a divisão (corpo inteiro até 3 dias de musculação, superior e inferior com 4 ou mais), a perna leve antes do
+  treino longo e a corrida longa. Os dias de partida: 1 dia na quarta; 2 na segunda e na quinta; 3 na segunda, quarta
+  e sexta; 4 na segunda, terça, quinta e sexta; 5 na segunda, terça, quarta, sexta e sábado. A pessoa muda em T9
+  ("Mudar o dia").
+- **Os exercícios** saem do molde de 5 padrões de movimento de cada treino (treino.divisoes-por-dias), na ordem de
+  escolha do local. Em casa, a lista só com o peso do corpo, até os equipamentos serem perguntados. São escolhidos na
+  hora de abrir o treino, então uma lesão nova vale no mesmo dia.
+- **O volume** pela faixa e pela experiência (treino.volume-intensidade): de 14 a 17, 2 × 10 a 15 com 3 de folga, só os
+  exercícios liberados e do nível iniciante, ciclo de 4 semanas; quem começa, 2 × 10 a 12; quem já treina ou volta,
+  3 × 8 a 12. O ciclo é de 6 semanas (a prancheta mostra 4; vale o protocolo).
+- **A carga sugerida** pela dupla progressão (treino.progressao-deload): todas as séries no topo da faixa com folga,
+  sobe um degrau (2,5 kg em máquina e polia, 2 kg em barra e halteres) e as repetições voltam ao início; o degrau acima
+  de 5% da carga espera as repetições até 20; duas sessões abaixo do início da faixa voltam um degrau; com alerta
+  aberto, a mesma carga. De 14 a 17 (treino.adolescentes): as repetições nunca passam de 15, a carga só sobe com a
+  folga de 3 dita pela pessoa, nunca nas 3 primeiras semanas do exercício (a técnica antes da carga) e no máximo a cada
+  2 semanas; antes da carga, uma série a mais (DEC-238).
+- **LGPD:** os planos, as sessões e as séries entram no "Baixar meus dados" e saem com "Apagar a saúde" e "Apagar
+  tudo" (a `toada.meus_dados` e a `toada.apagar_perfil` refeitas a partir do sql/031).
+- **Fica de fora:** o modo cuidado não monta plano; a IA do workflow 40 e as propostas de treino da Dani ficam para
+  depois da entrega 2 (o plano é o da regra até lá).
+
+## DEC-230 — A entrega 2 (musculação) em PRs empilhados
+
+09/12/2026. Saiu no PR da musculação (entrega 2), no `toada-sistema`. Pedido do Jean, pelo orquestrador: a musculação
+no ar e testada até 10/12, para os amigos começarem em 11/12.
+
+- **Os pares, na ordem do Merge:** (1) o sql/037 com os workflows 40 e 41 (`toada-sistema`) e (2) as telas T, T2, T3,
+  T4, T7, T8 e T9 (`toada`); depois, (3) o ciclo, o deload e o teste de campo (o sql/038, o workflow 44, `toada-sistema`)
+  e (4) as telas T10 e do teste de campo (`toada`).
+- **O que a base faz:** o workflow 23 chama a `toada.treino_do_hoje` no lugar do treino vazio, o Treino entra na
+  navegação das telas reais e a ação principal do Hoje passa a "Começar o treino de hoje". Combinado pelo orquestrador
+  com a sessão da base.
 ## DEC-207 — O "Trocar e-mail" do responsável pelo padrão de mercado (a confirmar pelo Jean)
 
 09/12/2026. Saiu no PR das respostas do Jean de 09/12 (a segunda rodada), no `toada-sistema`. Responde a Q-272.

@@ -90,8 +90,9 @@ BEGIN
                      = ARRAY['seguranca.7_5', 'seguranca.7_1', 'seguranca.7_15', 'ia.9_2', 'seguranca.7_4', 'ia.9_6'], 'o texto fixo de cada alerta';
   n := n + 1; ASSERT NOT EXISTS (SELECT 1 FROM jsonb_array_elements(r -> 'espera') e WHERE e ->> 'texto' IS NULL OR e -> 'rascunho' IS NULL OR e -> 'versao' IS NULL),
                      'cada alerta com o texto, a versão e o rascunho';
-  n := n + 1; ASSERT (r -> 'espera' -> 1 ->> 'rascunho')::boolean = false AND (r -> 'espera' -> 0 ->> 'rascunho')::boolean,
-                     'a 7.1 publicada; a 7.5 em rascunho (Q-224)';
+  n := n + 1; ASSERT (r -> 'espera' -> 1 ->> 'rascunho')::boolean = false AND (r -> 'espera' -> 0 ->> 'rascunho')::boolean = false
+                     AND (r -> 'espera' -> 3 ->> 'rascunho')::boolean,
+                     'a 7.1 e a 7.5 publicadas (sql/042, DEC-215); a 9.2 em rascunho (Q-224)';
   n := n + 1; ASSERT (r -> 'espera' -> 5 ->> 'pode_encerrar')::boolean AND r -> 'espera' -> 5 -> 'sai_em' <> 'null'::jsonb, 'a energia baixa: "Já fui atendido" e o prazo';
   -- Com o transtorno alimentar, as calorias e o gasto saem das metas (as chaves, não só o número).
   n := n + 1; ASSERT (r -> 'metas' ->> 'ok')::boolean AND (r -> 'metas')::text !~ com_calorias AND r -> 'metas' -> 'metas' ? 'proteina',
