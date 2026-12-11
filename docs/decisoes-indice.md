@@ -1,6 +1,6 @@
 # Índice das decisões que valem
 
-Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 214
+Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 215
 decisões valem; 22 substituídas por inteiro ficam de fora. Para ler uma, busque `## DEC-NNN` no decisoes.md e leia só
 o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 
@@ -8,6 +8,7 @@ o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 - **DEC-295** As fontes do Toada, contadas por script
 - **DEC-294** A Q-295 respondida: a chamada continua "Pedir para entrar"
 - **DEC-215** A seção 7 do voz.md aprovada e publicada, com as palavras novas das listas de risco
+- **DEC-213** O "Trocar e-mail" do responsável abre no app, com a troca que espera a pessoa nova confirmar
 - **DEC-212** Os avisos no aparelho na entrega 1: a água, o "Avisos ligados" e a chave VAPID no banco
 - **DEC-211** O Hoje real vira o Início, e a conversa com a Dani entra no app
 - **DEC-210** O "Tentar de novo" da conversa sem mensagem em dobro
