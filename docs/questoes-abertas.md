@@ -74,7 +74,7 @@ Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas qu
 Da entrega 3 (corrida, caminhada e bike; [fase3/plano.md](fase3/plano.md)), com a sugestão de cada uma; até o Jean
 responder, vale a sugestão (DEC-251 a DEC-253):
 
-- **Q-285** A chave que cifra os tokens da Polar fica numa tabela do próprio banco (DEC-253): protege de uma cópia de
+- **Q-285** A chave que cifra os tokens da Polar fica numa tabela do próprio banco (DEC-300): protege de uma cópia de
   tabela, de um log e de uma tela, mas não de quem tem o banco inteiro. Mover a chave para fora do banco (uma variável
   do n8n no Dokploy) protege mais e pede um passo a mais do Jean no Dokploy. **Sugestão:** fica no banco para os
   amigos; muda antes de abrir para mais gente.
@@ -113,7 +113,7 @@ A lista do que o Jean faz à mão é a [saas-standards#2](https://github.com/Blu
   o CRN e o CREF (DEC-058, DEC-065).
 - **Criar o cliente na Polar AccessLink** (`admin.polaraccesslink.com`, com a conta Polar Flow do Toada) antes da
   Polar da entrega 3, aceitando o acordo da API (DEC-080, DEC-084), com a credencial "Polar AccessLink (Toada)" no n8n e
-  o segredo `POLAR_CLIENT_ID` no `toada` (DEC-253). O passo a passo: [fase3/ligar-polar.md](fase3/ligar-polar.md).
+  o segredo `POLAR_CLIENT_ID` no `toada-sistema` (DEC-300). O passo a passo: [fase3/ligar-polar.md](fase3/ligar-polar.md).
 - **Q-152** Pedir à PAR-Q+ Collaboration a licença para usar a PAR-Q+ brasileira no app (os termos pedem autorização
   por escrito, e pode haver taxa). Com ela, a triagem passa para a PAR-Q+ (DEC-061).
 - **Dar de novo a IA fora do Brasil nas contas de teste antes do PR 20** (DEC-198, a antiga Q-251): o passo 5 de

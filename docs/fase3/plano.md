@@ -310,7 +310,8 @@ O detalhe; a lista é a saas-standards#2.
   gravou direto no n8n como a credencial "Resend (Toada)" em 05/12/2026, antes do PR 4 da entrega 1 (o workflow 10); ela
   não passou pelo orquestrador nem por chat. O workflow a cita pelo nome.
 - **Polar** (antes da Polar da entrega 3): o passo a passo em [ligar-polar.md](ligar-polar.md) (a credencial
-  "Polar AccessLink (Toada)" e o segredo `POLAR_CLIENT_ID`, DEC-253). A Zepp saiu (DEC-203).
+  "Polar AccessLink (Toada)", o endereço de retorno na tela Apps conectados e o segredo `POLAR_CLIENT_ID` no
+  `toada-sistema`, DEC-300). A Zepp saiu (DEC-203).
 
 ### 6. Antes do primeiro usuário de verdade
 

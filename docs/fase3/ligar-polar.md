@@ -1,7 +1,7 @@
 # Ligar a Polar: o que o Jean faz, em ordem
 
 Para o Jean (e para o orquestrador, que passa um passo de cada vez). É o detalhe do que falta para a Polar funcionar na
-entrega 3 (DEC-084, DEC-253). A lista oficial das tarefas do Jean continua sendo a
+entrega 3 (DEC-084, DEC-300). A lista oficial das tarefas do Jean continua sendo a
 [saas-standards#2](https://github.com/BlushingMoonlight/saas-standards/issues/2); este documento é o detalhe dela.
 
 Estado em 09/12/2026: o resto da entrega 3 (os planos até 21 km, o preparo do dia, registrar a atividade à mão e o
@@ -13,7 +13,7 @@ até o id da credencial entrar no repositório (`scripts/credenciais.json`, DEC-
 flowchart TD
   A[1. A conta Polar Flow] --> B[2. O cliente na AccessLink]
   B --> C[3. A credencial no n8n]
-  B --> D[4. O Client ID no GitHub do toada]
+  B --> D[4. O Client ID no GitHub do toada-sistema]
   C --> E[5. Avisar o orquestrador]
   D --> E
   E --> F[O PR da Polar liga a conexão]
@@ -36,10 +36,11 @@ flowchart TD
   2. Cria um cliente novo ("Create client" ou "New client"), com:
      - **Nome do aplicativo:** `Toada`
      - **Site:** `https://blushingmoonlight.github.io/toada/`
-     - **Endereço de retorno** (o campo "Authorization callback domain", ou "Redirect URL"), exatamente:
-       `https://toada-n8nwithpostgres-21aa04-187-127-49-110.sslip.io/webhook/relogio/polar/volta`
-       (se o campo aceitar só o domínio, ponha `toada-n8nwithpostgres-21aa04-187-127-49-110.sslip.io`; o Toada manda
-       o endereço inteiro em cada autorização)
+     - **Endereço de retorno** (o campo "Authorization callback domain", ou "Redirect URL"), como o padrão, a tela
+       Apps conectados do app, exatamente:
+       `https://blushingmoonlight.github.io/toada/app/voce/apps.html`
+       (a tela recebe a volta e a manda ao workflow 43 com a sessão da pessoa; nenhum webhook recebe a volta sem
+       sessão, DEC-300)
      - **Contato:** `privacidade@duartecavalheiro.com` (o contato de privacidade do Toada, o mesmo da Política).
   3. A tela mostra o **Client ID** e o **Client secret**. Deixe a tela aberta para os passos 3 e 4.
 - **Cuidado:** o Client secret nunca vai ao chat, ao GitHub nem a um arquivo; só ao n8n, no passo 3. Se ele vazar, o
@@ -56,13 +57,15 @@ flowchart TD
   da Polar, os dois com essa credencial (é o jeito que a Polar pede: o Client ID e o secret pelo Basic Auth).
 - **Deu certo quando:** a credencial aparece na lista com esse nome.
 
-## 4. O Client ID no GitHub do `toada`
+## 4. O Client ID no GitHub do `toada-sistema`
 
-- **Onde:** o repositório `toada` no GitHub, Settings › Secrets and variables › Actions › "New repository secret".
+- **Onde:** o repositório `toada-sistema` no GitHub, Settings › Secrets and variables › Actions › "New repository
+  secret".
 - **O que faz:** nome **`POLAR_CLIENT_ID`**, valor = o Client ID (só ele, sem o secret).
 - **Para que serve:** o botão "Autorizo e conectar a Polar" (V9a) leva a pessoa à página de autorização da Polar, e
-  essa página precisa do Client ID. A Action "Publicar o site" grava o Client ID só no que vai para o Pages, como já faz
-  com o `N8N_URL` (DEC-128); ele não fica escrito no repositório.
+  essa página precisa do Client ID. A cada Merge, a Action "Publicar no banco e no n8n" grava o Client ID no banco pelo
+  workflow 43 (`scripts/polar_cliente.mjs`), e o 43 monta o endereço de autorização (DEC-300). Ele não é segredo
+  (aparece no endereço), mas não fica escrito no repositório.
 - **Deu certo quando:** o segredo aparece na lista, ao lado do `N8N_URL`.
 
 ## 5. Avisar o orquestrador
@@ -70,7 +73,7 @@ flowchart TD
 - **O que faz:** escreve ao orquestrador "credencial da Polar criada".
 - **O que acontece depois:** o orquestrador lê o id da credencial pelo conector "n8n Toada" (o id não é segredo), e o
   PR da Polar troca o `pendente` do `scripts/credenciais.json` por ele. No Merge, os workflows 43, 45 e 49 ligam
-  (o 45 primeiro: ele responde ao *ping* da Polar); o 49 cria o webhook da Polar na primeira rodada e guarda a chave de assinatura no banco (DEC-253). Nada disso pede outro
+  (o 45 primeiro: ele responde ao *ping* da Polar); o 49 cria o webhook da Polar na primeira rodada e guarda a chave de assinatura no banco (DEC-300). Nada disso pede outro
   passo do Jean.
 
 ## Antes de abrir para os amigos

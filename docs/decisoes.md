@@ -436,6 +436,43 @@ Substitui o visual da página inicial da DEC-151 (o conteúdo, a ordem e a açã
 - **No `toada`:** `index.html`, `assets/design/pulso.css`, `assets/site/pulso.js`, `assets/vendor/three/` e os tokens
   (DEC-292), com o `verificar_design.mjs` (DEC-291). As capturas e o vídeo estão em [telas.md](design/telas.md).
 
+## DEC-300 — A Polar: conectar e desconectar, com o token cifrado
+
+09/12/2026. Saiu no PR da conexão da Polar (entrega 3, a sessão F, a primeira da pilha), no `toada-sistema`: o
+`sql/047`, o workflow 43 e a Action. O número vem da faixa DEC-300 a DEC-309, que o orquestrador reservou à Polar. Aplica a DEC-086 e o acordo da Polar (3.3); a fila da Polar é só a Polar (DEC-203).
+
+- **As credenciais (o valor nunca entra no repositório):** o client id e o client secret ficam na credencial
+  **"Polar AccessLink (Toada)"** do n8n, do tipo Basic Auth, que troca o código pelo token. O client id também fica no
+  segredo **`POLAR_CLIENT_ID`** do `toada-sistema`, porque monta o endereço de autorização (ele não é segredo: aparece
+  no endereço); a Action o grava no banco pelo 43 a cada Merge (`scripts/polar_cliente.mjs`), junto com o endereço do webhook 45 (o `N8N_URL` seguido de `/webhook/polar`), que o 49 cadastra na Polar. Até a credencial existir,
+  ela fica "pendente" (DEC-188): o 43 fica desligado e a Polar aparece indisponível em Apps conectados.
+- **O endereço de retorno é a própria tela do app:** `https://blushingmoonlight.github.io/toada/app/voce/apps.html`
+  (Você › Apps conectados), o padrão cadastrado na Polar. A tela tira o código e o state do endereço na hora e os manda
+  ao 43 (`/relogio/polar/concluir`) **com a sessão**: o state só vale para a pessoa que pediu (contra a volta trocada,
+  RFC 6749, 10.12, achado do revisor). Nenhum webhook do n8n recebe a volta sem sessão.
+- **O token cifrado numa tabela separada:** `toada.tokens_relogio`, com `pgp_sym_encrypt` (AES-256, em texto) e uma
+  chave que nasce no banco (`toada.relogio_chave`) e nunca sai dele, como a do `sql/015`. Protege do vazamento de uma
+  tabela, de uma consulta ou de um log; a cópia inteira do banco leva a chave junto. Quem decifra é o usuário do n8n, pelas
+  funções do 43, do 45 e do 49 (o mesmo dono do esquema: a separação é por função, não por papel do banco); o token nunca vai à resposta do app, a log nem à IA, e as execuções não ficam guardadas.
+- **Contra a volta falsificada:** um `state` de 32 bytes, de uso único, que vale 10 minutos (o tempo do código da
+  Polar), guardado só como resumo, preso à pessoa da sessão; a volta e a gravação do token conferem de novo os dois
+  consentimentos (o de saúde e o `relogio_polar`), e o token que chega sem eles é revogado na Polar na hora. À Polar vai
+  um `member-id` que é um HMAC da pessoa (com uma chave derivada), nunca o id do Toada. O 403 da Polar (a pessoa ainda
+  não aceitou os consentimentos da Polar) volta como `polar_consentimentos`, sem alarme ao administrador.
+- **O consentimento antes:** "Autorizo e conectar a Polar" grava o `relogio_polar` com a versão do texto lido (V9a) e
+  só então devolve o endereço; sem o consentimento dos dados de saúde, não conecta. De 14 a 17, conecta sozinho
+  (DEC-083).
+- **Desconectar:** revoga na Polar (`DELETE /v3/users/{id}`), apaga o token na hora, retira o consentimento e mantém ou
+  apaga os dados importados, como a pessoa escolheu. Se a Polar não responde, o token sai do Toada igual e vai a uma
+  fila (`toada.relogio_revogar`) que o 49 revoga (o 49 entra no PR seguinte, o do treino importado). A mesma fila
+  recebe o token, por gatilho no banco, quando a conta é pedida para excluir, quando o consentimento `relogio_polar` ou o
+  dos dados de saúde é retirado (pela pessoa ou, de 14 a 17, pelo responsável): o 14 e o 15 não mudam.
+- **Uma conta da Polar, uma pessoa:** a mesma conta da Polar conectada a outra pessoa do Toada desconecta a primeira
+  e retira o `relogio_polar` dela.
+
+Aplicada em `fluxo/arquitetura.md`, `fluxo/funcionalidades.md`, `n8n/LEIA-ME.md`, `fase3/plano.md` e
+`questoes-abertas.md`.
+
 ## DEC-254 — A entrega 3 sai sem a Polar se ela não fechar até quinta
 
 09/12/2026. Saiu no PR 1 da entrega 3 (os documentos), no `toada-sistema`. Pedido do Jean, pelo orquestrador.
@@ -468,6 +505,10 @@ sem mudar o fluxo.
   chave aleatória criada pelo próprio SQL e guardada numa tabela que só as funções dos relógios leem. Protege o token de
   uma cópia de tabela, de um log e de uma tela; não protege de quem tem o banco inteiro (Q-285). O token nunca sai do
   banco a não ser para o nó que chama a Polar, e nunca vai a log, tela ou IA (DEC-085).
+
+**Substituída pela DEC-300:** a conexão da Polar saiu com o client id no segredo `POLAR_CLIENT_ID` do `toada-sistema`
+(gravado no banco pela Action), o endereço de retorno na tela Apps conectados do app e a volta pelo 43 com a sessão; o
+passo a passo do Jean segue a DEC-300 ([ligar-polar.md](fase3/ligar-polar.md)).
 
 ## DEC-252 — O clima pela cidade, no Open-Meteo
 
@@ -698,7 +739,6 @@ no ar e testada até 10/12, para os amigos começarem em 11/12.
 - **O que a base faz:** o workflow 23 chama a `toada.treino_do_hoje` no lugar do treino vazio, o Treino entra na
   navegação das telas reais e a ação principal do Hoje passa a "Começar o treino de hoje". Combinado pelo orquestrador
   com a sessão da base.
-
 ## DEC-207 — O "Trocar e-mail" do responsável pelo padrão de mercado (a confirmar pelo Jean)
 
 09/12/2026. Saiu no PR das respostas do Jean de 09/12 (a segunda rodada), no `toada-sistema`. Responde a Q-272.
