@@ -472,11 +472,11 @@ AS $fn$
 $fn$;
 COMMENT ON FUNCTION toada.c25k(integer, integer) IS 'O plano do zero aos 5 km: o Couch to 5K do NHS (9 semanas, 3 vezes), sessão a sessão (DEC-251, Q-286). Depois da semana 9, a sessão da semana 9.';
 
-CREATE OR REPLACE FUNCTION toada.km_texto(p numeric)
+CREATE OR REPLACE FUNCTION toada.km_texto_cardio(p numeric)
 RETURNS text
 LANGUAGE sql IMMUTABLE
 AS $fn$ SELECT replace(trim(trailing '.' FROM trim(trailing '0' FROM to_char(floor(p * 10) / 10, 'FM9990.0'))), '.', ','); $fn$;
-COMMENT ON FUNCTION toada.km_texto(numeric) IS 'O número com uma casa, para baixo e com vírgula ("5,5"; "10").';
+COMMENT ON FUNCTION toada.km_texto_cardio(numeric) IS 'O número com uma casa, para baixo e com vírgula ("5,5"; "10"), para a corrida, a caminhada e a bike. Outra função da km_texto do sql/037 (a musculação, duas casas), para uma não trocar a outra.';
 
 CREATE OR REPLACE FUNCTION toada.minutos_texto(p numeric)
 RETURNS text
@@ -592,7 +592,7 @@ BEGIN
       FOR k IN 1..v_qtd LOOP
         IF k = v_qtd THEN
           v_s := jsonb_build_object('titulo', CASE WHEN v_mod = 'corrida' THEN 'Corrida leve, a mais longa' ELSE 'Pedal leve, o mais longo' END,
-                   'detalhe', CASE WHEN v_mod = 'corrida' THEN 'Até ' || toada.km_texto(v_longo) || ' km, num ritmo em que dá para conversar'
+                   'detalhe', CASE WHEN v_mod = 'corrida' THEN 'Até ' || toada.km_texto_cardio(v_longo) || ' km, num ritmo em que dá para conversar'
                                    ELSE 'Até ' || toada.minutos_texto(v_longo) || ', num ritmo em que dá para conversar' END,
                    'zona', 'leve', 'longo', true);
           v_s := v_s || CASE WHEN v_mod = 'corrida' THEN jsonb_build_object('alvo_km', round(floor(v_longo * 10) / 10, 1))
@@ -602,7 +602,7 @@ BEGIN
                    'detalhe', '10 min leve; 5 vezes: 3 min em frases curtas e 2 min leve; 5 min leve', 'zona', 'moderada', 'alvo_min', 35);
         ELSE
           v_s := jsonb_build_object('titulo', CASE WHEN v_mod = 'corrida' THEN 'Corrida leve' ELSE 'Pedal leve' END,
-                   'detalhe', CASE WHEN v_mod = 'corrida' THEN toada.km_texto(v_outro) || ' km, num ritmo em que dá para conversar'
+                   'detalhe', CASE WHEN v_mod = 'corrida' THEN toada.km_texto_cardio(v_outro) || ' km, num ritmo em que dá para conversar'
                                    ELSE toada.minutos_texto(v_outro) || ', num ritmo em que dá para conversar' END,
                    'zona', 'leve');
           v_s := v_s || CASE WHEN v_mod = 'corrida' THEN jsonb_build_object('alvo_km', round(floor(v_outro * 10) / 10, 1))

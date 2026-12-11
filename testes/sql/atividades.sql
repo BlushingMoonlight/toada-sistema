@@ -140,7 +140,7 @@ BEGIN
   n := n + 1; ASSERT toada.agua_treino_calor(camila, hoje - 1, 31) = 1.3, 'água: 0,8 L do treino e 0,5 L do calor (com uma casa)';
 
   -- A revisão do PR E3-2: o texto do km, os números absurdos e o piso que nunca passa do longão.
-  n := n + 1; ASSERT toada.km_texto(2) = '2' AND toada.km_texto(10) = '10' AND toada.km_texto(5.58) = '5,5', 'km sem vírgula sobrando';
+  n := n + 1; ASSERT toada.km_texto_cardio(2) = '2' AND toada.km_texto_cardio(10) = '10' AND toada.km_texto_cardio(5.58) = '5,5', 'km sem vírgula sobrando';
   n := n + 1; ASSERT toada.registrar_atividade(camila, '{"id_local": "cam-ativ-x1", "modalidade": "corrida", "duracao_min": 30, "distancia_km": 4, "esforco": 1e20}') ->> 'motivo' = 'esforco_invalido', 'esforço absurdo vira motivo, não erro';
   n := n + 1; ASSERT toada.registrar_atividade(camila, '{"id_local": "cam-ativ-x2", "modalidade": "corrida", "duracao_min": 30, "distancia_km": 0.001}') ->> 'motivo' = 'distancia_invalida', 'distância que vira zero';
   n := n + 1; ASSERT toada.mudar_atividade(camila, '{"id": "------------------------------------", "duracao_min": 30}') ->> 'motivo' = 'registro_invalido', 'id que não é uuid';
