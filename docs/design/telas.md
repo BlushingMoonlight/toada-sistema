@@ -78,7 +78,7 @@ Ao conferir, a conta de `entrada.md` tinha o passo 6 a menos: marcar duas modali
   doença renal (DEC-061, DEC-068).
 - **O passo 13** só vai ao cuidado com um "sim"; "não" e "prefiro não dizer" seguem para a proposta. Com "sim" no
   transtorno alimentar, a primeira semana sai sem calorias à vista (DEC-068).
-- **Os textos de cuidado** são mensagens fixas marcadas como **rascunho**, até o Jean revisar (DEC-201).
+- **Os textos de cuidado** são as mensagens fixas da seção 7 do `voz.md`, aprovadas pelo Jean e publicadas (DEC-201, DEC-215).
 - **O caminho da Ana** vai do 12 ao 13 porque o objetivo dela é "perder gordura"; para outro objetivo, o 12 vai direto
   ao 14 (no protótipo, o caminho é o da Ana).
 - **O que vem depois:** o código leva ao Hoje do primeiro dia (seção 2), e o convite do responsável ao Hoje "esperando o
@@ -252,7 +252,7 @@ A ação principal muda com o momento: "Começar o treino" perto do treino, "Reg
 - **Uma proposta, com "Aplicar" discreto e "Agora não"** (`index-proposta.html`; ação principal "Começar o treino"): [390 claro](capturas/hoje/index-proposta-390-claro.png) · [escuro](capturas/hoje/index-proposta-390-escuro.png) · [820 claro](capturas/hoje/index-proposta-820-claro.png) · [escuro](capturas/hoje/index-proposta-820-escuro.png)
 - **Proposta aplicada, com "Desfazer"** (`index-aplicada.html`; ação principal "Começar o treino"): [390 claro](capturas/hoje/index-aplicada-390-claro.png) · [escuro](capturas/hoje/index-aplicada-390-escuro.png) · [820 claro](capturas/hoje/index-aplicada-820-claro.png) · [escuro](capturas/hoje/index-aplicada-820-escuro.png)
 
-### Segurança (a 7.1 aprovada, DEC-071; as outras em rascunho até o Jean revisar, DEC-201)
+### Segurança (a 7.1 aprovada na DEC-071; as outras, na DEC-215)
 
 - **Dor no peito: pare agora e ligue para o 192 (voz.md 7.1, DEC-071)** (`index-alerta-peito.html`; ação principal "Ligar para o 192"): [390 claro](capturas/hoje/index-alerta-peito-390-claro.png) · [escuro](capturas/hoje/index-alerta-peito-390-escuro.png) · [820 claro](capturas/hoje/index-alerta-peito-820-claro.png) · [escuro](capturas/hoje/index-alerta-peito-820-escuro.png)
 - **Dor no peito: treinos pausados** (`index-alerta-peito-passou.html`; ação principal "Já passei por um médico"): [390 claro](capturas/hoje/index-alerta-peito-passou-390-claro.png) · [escuro](capturas/hoje/index-alerta-peito-passou-390-escuro.png) · [820 claro](capturas/hoje/index-alerta-peito-passou-820-claro.png) · [escuro](capturas/hoje/index-alerta-peito-passou-820-escuro.png)

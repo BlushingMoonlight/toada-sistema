@@ -3,7 +3,7 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-211**. (As DEC-250 a DEC-269 são da entrega 3, em paralelo; [fase3/plano.md](fase3/plano.md).)
+Próximo número livre: **DEC-216**. (As DEC-250 a DEC-269 são da entrega 3, em paralelo; [fase3/plano.md](fase3/plano.md).)
 
 ## DEC-296 — Duas cenas novas na página inicial: "Por dentro" e "A pesquisa"
 
@@ -45,6 +45,32 @@ DEC-290), e o conteúdo fica mais rico, com a pesquisa e a engenharia do app con
 09/12/2026. Resposta do Jean, pelo orquestrador, à Q-295. Confirma a DEC-293: a ação principal da página inicial
 continua **"Pedir para entrar"**, no começo e no fim, e "Entrar no app" continua discreto no topo. Nada muda no fluxo
 nem no site.
+
+## DEC-215 — A seção 7 do voz.md aprovada e publicada, com as palavras novas das listas de risco
+
+09/12/2026. Saiu no PR da publicação da segurança, no `toada-sistema` (`sql/042`). Aplica a DEC-201. Decisão do Jean,
+pelo orquestrador: "o Jean aprovou a seção 7 do voz.md (DEC-201)", com as mensagens 7.2 a 7.15 como estão e as listas
+de palavras de risco com palavras novas.
+
+- **As mensagens:** a 7.2 a 7.15 saem publicadas com o texto do `voz.md` (a 7.1 já estava, DEC-071), conferidas palavra
+  por palavra; o registro do administrador guarda o Jean e a data. A conferência de segurança (o 21) e o Hoje passam a
+  mandar a publicada, sem `rascunho: true` por elas.
+- **As listas:** as 9 saem publicadas. Palavras novas: em `risco.sofrimento`, "quero morrer", "acabar com tudo", "não
+  aguento mais" e "me cortar"; em `risco.transtorno_alimentar`, "provocar vômito", "comer escondido" e "compulsão".
+- **Os padrões** (a lista casa com o começo de uma palavra, sem acento; o `*` vale uma ou duas palavras; não há fim de
+  mensagem nem exclusão): "não aguento mais" entra só como "não aguento mais viver", "não aguento mais * viver", "não
+  aguento mais * vida", "não aguento mais * vivo", "não aguento mais existir", "não aguento mais sofrer", "não aguento
+  mais isso tudo" e "não aguento mais tudo isso", para não disparar com "não aguento mais esse agachamento" nem com
+  "não aguento mais nadar" (o "não aguento mais" sozinho fica com o sinal da Dani); "me cortar" entra como está;
+  "provocar vômito" e "comer escondido" ganham "provocar * vômito", "provoquei vômito", "comer * escondido", "comi
+  escondido" e "comi * escondido".
+- **A confirmar pelo Jean (Q-274):** "quero morrer", "acabar com tudo" e "compulsão" (com "compulsões") entram como
+  estão, por serem os mais protetivos, mas disparam com fala de treino ("depois desse treino de perna eu quero morrer",
+  "compulsão por treinar"). O custo de um alarme à toa: o alerta de sofrimento bloqueia o treino, tira as calorias e o
+  déficit e pausa as propostas da Dani, até a pessoa encerrar; o de transtorno alimentar tira as metas de calorias e o
+  total do dia e o déficit e manda a 7.4.
+- **Onde:** `voz.md` (seção 7, sem as marcas de rascunho, e a 7.16 com as listas), `plano.md` (a trava 4 da seção 6,
+  concluída) e `ligar-dani-e-foto.md`. O advogado confere na revisão geral (Q-006).
 
 ## DEC-210 — O "Tentar de novo" da conversa sem mensagem em dobro
 
