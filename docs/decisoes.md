@@ -3,7 +3,30 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-217**. (As DEC-250 a DEC-269 são da entrega 3, em paralelo; [fase3/plano.md](fase3/plano.md).)
+Próximo número livre: **DEC-218**. (As DEC-250 a DEC-269 são da entrega 3, em paralelo; [fase3/plano.md](fase3/plano.md).)
+
+## DEC-217 — "Apagar a conversa" em V7, com a confirmação de nível 2 e o teto do dia que não abre de novo
+
+09/12/2026. Saiu no PR "Apagar a conversa" (V7; `toada-sistema`: `sql/046` e este registro; `toada`: a tela e as
+capturas). Aplica a DEC-198 (a Q-255: "Apagar a conversa" no fim de V7, no PR da tela) e fecha o primeiro ponto que a
+DEC-211 deixou de fora.
+
+- **A tela (V7, "O que a Dani sabe"):** entra em Você, em "A Dani e o aparelho", como na prancheta. A `memoria` ainda
+  não existe no servidor (DEC-198), então a tela mostra o vazio da prancheta e, no fim e separado, "Apagar a conversa".
+  O "Apagar" de cada lembrança e o "Apagar tudo" entram com a memória.
+- **O que sai e o que fica (DEC-198):** saem as mensagens, o resumo da conversa e as propostas da Dani; as metas ficam,
+  e a meta que uma proposta já mudou continua como está. A conversa abre vazia. Nada mais muda: os alertas de segurança
+  que a Dani abriu continuam (a trava que protege a pessoa, DEC-176). O banco já fazia isso (a `apagar_perfil` do
+  `sql/031`, pelo workflow 11); o workflow 11 não muda.
+- **A confirmação é de nível 2:** apagar não dá para desfazer, então o primeiro toque só diz o que sai e o que fica, e
+  "Apagar a conversa", de novo, apaga, no próprio lugar, como "Apagar o histórico de peso" em V6. Toques: Você ›
+  O que a Dani sabe (2), mais 2 para apagar.
+- **O teto do dia não abre de novo:** o teto de mensagens por dia contava as mensagens de hoje da própria conversa, e
+  apagar a conversa zerava a conta. Agora o `sql/046` guarda, antes de apagar, quantas mensagens de hoje saíram (só o
+  número, em `conversa_apagada_dia`), e a porta da Dani soma as duas. Vale também para o "tudo". A linha de outro dia
+  não conta e sai no próximo apagar; ela vai em "Baixar meus dados" e sai com a conta.
+- **Os textos novos são provisórios (Q-301):** o vazio (a frase da prancheta e do `voz.md` prometia o que a Dani ainda
+  não faz), a confirmação, o "Conversa apagada" e o erro.
 
 ## DEC-216 — O Hoje completo: o nome, o consumo e a água no 23, o "Entendi" da energia baixa e a falha da IA na ordem
 
