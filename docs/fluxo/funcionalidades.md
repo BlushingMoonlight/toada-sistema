@@ -85,7 +85,7 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 4.01 | "+ água" | Um toque registra o copo ou a garrafa de sempre; os registros do dia, para mudar ou apagar | H, C7; workflow 33 | H, C7 | pessoa, adolescente | 1 | desenhado na Fase 2; o servidor saiu no PR 21a (`sql/026`, workflow 33; DEC-182), a tela no PR 22 (DEC-183) | DEC-182, DEC-183 |
 | 4.02 | Meta de água do dia | Base, treino e calor, com o motivo e um teto | C7; workflow 34 | C7 | pessoa, adolescente | 1 | desenhado na Fase 2; o servidor saiu no PR 17 (`sql/021`, workflow 34; a conta do Começo, DEC-174), a tela no PR 18 | DEC-174 |
-| 4.03 | Clima do dia | O calor da cidade entra na meta de água | workflow 63 | T5 (calor) | rotina | 3 | desenhado na Fase 2 | — |
+| 4.03 | Clima do dia | O calor da cidade (pelo Open-Meteo, só o nome da cidade sai) entra no preparo do dia e na meta de água | workflow 63 | T5 (calor) | rotina | 3 | desenhado em 09/12/2026; o servidor e a tela saíram no PR E3-3 (`sql/040`, o 63, o passo da cidade em T5); a meta de água com o calor, no 34 (entrega 1) | DEC-252 |
 | 4.04 | Sugestão de sal | Só com treino longo ou calor, saúde respondida e sem impedimento; nunca de 14 a 17 | T5, C7; motor.md | T5, C7 | pessoa | 3 | desenhado na Fase 2 | DEC-029 |
 | 4.05 | Sódio pela lupa | O sódio só pelos industrializados com a lupa, com o aviso de que o sal de casa não entra; de 14 a 17, só a lupa explicada; o número fica no Modo profissional (15.10) | C10; workflow 36 | C10 | pessoa, adolescente | 1 | desenhado na Fase 2; a lupa de cada alimento e o sal do dia em C7 saíram no PR 21a (`sql/026` e `sql/027`, DEC-182); e o sal da semana em C10 saiu com o 36 (`sql/029`, DEC-185) | DEC-064, DEC-182, DEC-185 |
 
@@ -93,34 +93,34 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 
 | # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 5.01 | Plano de musculação | Divisão, exercícios, séries, cargas; a IA monta dentro de regras fixas, pelos protocolos aprovados e pelo lugar onde a pessoa treina | T, T9; workflow 40 | T, T9 | pessoa, adolescente | 2 | desenhado na Fase 2 | DEC-053, DEC-061, DEC-161 |
-| 5.02 | Treino de hoje | A lista e "como você está?"; versão mais leve se preciso | T2 | T2 | pessoa, adolescente | 2 | desenhado na Fase 2 | — |
-| 5.03 | Treino em andamento | "Feita" com a carga sugerida; descanso; trocar exercício; "Senti dor" | T3; workflow 41 | T3 | pessoa, adolescente | 2 | desenhado na Fase 2 | — |
-| 5.04 | Fim do treino | Resumo, recordes, "como foi?" | T4 | T4 | pessoa, adolescente | 2 | desenhado na Fase 2 | — |
-| 5.05 | Histórico e exercício | Sessões passadas; como fazer; cargas de cada exercício | T7, T8 | T7, T8 | pessoa, adolescente | 2 | desenhado na Fase 2 | — |
-| 5.06 | Progressão mais lenta de 14 a 17 | Sem teste de carga máxima nem série até a falha | motor.md, peça 5 | T10 (14 a 17) | adolescente | 2 | desenhado na Fase 2 | DEC-012 |
-| 5.07 | O ciclo do treino | A fase, a semana do ciclo, a próxima semana leve, a data da troca e as séries por músculo na semana contra a faixa | T10; workflow 44 | T10 | pessoa, adolescente | 2 | desenhado na Fase 2 | DEC-059, DEC-063 |
-| 5.08 | Semana leve (deload) | Pelo calendário e pelos sinais (os dois) | T10, motor.md; workflow 44 | T10 | pessoa, adolescente | 2 | desenhado na Fase 2 | DEC-059 |
+| 5.01 | Plano de musculação | Divisão, exercícios, séries, cargas; a IA monta dentro de regras fixas, pelos protocolos aprovados e pelo lugar onde a pessoa treina; "Mudar o dia" em T9 | T, T9; workflow 40 | T, T9 | pessoa, adolescente | 2 | desenhado na Fase 2; o servidor saiu na entrega 2 (`sql/037`, workflow 40), por regra fixa e sem IA (a mesma semana do modelo do app, o molde de 5 padrões, DEC-231), com o catálogo em rascunho até o CREF (DEC-232); as telas reais no par do `toada`; a IA do plano fica para depois | DEC-053, DEC-061, DEC-161, DEC-231, DEC-232 |
+| 5.02 | Treino de hoje | A lista e "como você está?"; versão mais leve se preciso; trocar, encurtar e reordenar antes de começar | T2; workflow 41 | T2 | pessoa, adolescente | 2 | desenhado na Fase 2; o servidor saiu na entrega 2 (`sql/037`, workflow 41: `/treino/hoje`, `/treino/trocas`, `/treino/comecar`), com o que saiu por lesão | DEC-231 |
+| 5.03 | Treino em andamento | "Feita" com a carga sugerida; descanso; trocar exercício; "Senti dor" | T3; workflow 41 | T3 | pessoa, adolescente | 2 | desenhado na Fase 2; o servidor saiu na entrega 2 (`sql/037`, workflow 41: `/treino/serie`, sem duplicar pela fila sem internet, e `/treino/dor`, com texto fixo e sem IA, DEC-234) | DEC-231, DEC-234 |
+| 5.04 | Fim do treino | Resumo, recordes, "como foi?" | T4; workflow 41 | T4 | pessoa, adolescente | 2 | desenhado na Fase 2; o servidor saiu na entrega 2 (`sql/037`, workflow 41: `/treino/fim` e `/treino/desfazer-fim`), com a carga da sessão pelo esforço (DEC-233) | DEC-233 |
+| 5.05 | Histórico e exercício | Sessões passadas; como fazer; cargas de cada exercício | T7, T8; workflow 41 | T7, T8 | pessoa, adolescente | 2 | desenhado na Fase 2; o servidor saiu na entrega 2 (`sql/037`, workflow 41: `/treino/historico`, `/treino/sessao`, `/treino/exercicio`) | — |
+| 5.06 | Progressão mais lenta de 14 a 17 | Sem teste de carga máxima nem série até a falha | motor.md, peça 5 | T10 (14 a 17) | adolescente | 2 | desenhado na Fase 2; no servidor da entrega 2 (`sql/037`): 2 × 10 a 15 com 3 de folga, só os exercícios liberados, a carga no máximo a cada 2 semanas, ciclo de 4 semanas | DEC-012, DEC-231 |
+| 5.07 | O ciclo do treino | A fase, a semana do ciclo, a próxima semana leve, a data da troca e as séries por músculo na semana contra a faixa | T10; workflow 44 | T10 | pessoa, adolescente | 2 | desenhado na Fase 2; o servidor saiu na entrega 2 (`sql/038`, workflow 44: `/treino/ciclo`), com as séries por grupo (peito, costas, pernas, ombros) contra a faixa do nível | DEC-059, DEC-063, DEC-235 |
+| 5.08 | Semana leve (deload) | Pelo calendário e pelos sinais (os dois) | T10, motor.md; workflow 44 | T10 | pessoa, adolescente | 2 | desenhado na Fase 2; o servidor saiu na entrega 2 (`sql/038`, workflow 44: `/treino/ciclo/semana-leve`): a última do ciclo e, pelos sinais, a proposta para a semana seguinte; na semana leve, o treino é a versão mais leve | DEC-059, DEC-235, DEC-236 |
 | 5.09 | Catálogo com padrão de movimento e região | Cada exercício com o padrão de movimento e a região que carrega; publicado de `conhecimento/` | T8; workflow 04 | T8 | rotina | 2 | desenhado na Fase 2 | DEC-059 |
 
 ## 6. Corrida e caminhada
 
 | # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 6.01 | Plano de corrida | Sessões da semana; nenhum treino muito maior que o mais longo dos últimos 30 dias; começa do maior treino recente; até 21 km (maratona e ultra só no Modo profissional, 15.12) | T, T5; workflow 40 | T, T5 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-059, DEC-061 |
-| 6.02 | Preparo do dia | Comida, água e sal (se cabe) antes de um treino longo | T5 | T5 | pessoa, adolescente | 3 | desenhado na Fase 2 | — |
-| 6.03 | Registrar como foi | Distância, tempo, esforço; sem GPS | T6; workflow 42 | T6 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-027 |
+| 6.01 | Plano de corrida | Sessões da semana; nenhum treino muito maior que o mais longo dos últimos 30 dias; começa do maior treino recente; até 21 km (maratona e ultra só no Modo profissional, 15.12) | T, T5; workflow 42 (DEC-250) | T, T5 | pessoa, adolescente | 3 | desenhado na Fase 2; o servidor saiu no PR E3-2 (`sql/039`, workflow 42, DEC-251) | DEC-059, DEC-061, DEC-250, DEC-251 |
+| 6.02 | Preparo do dia | Comida, água e sal (se cabe) antes de um treino longo | T5 | T5 | pessoa, adolescente | 3 | desenhado na Fase 2; o servidor saiu no PR E3-2 (`sql/039`, workflow 42, DEC-251) | DEC-251 |
+| 6.03 | Registrar como foi | Distância, tempo, esforço; sem GPS | T6; workflow 42 | T6 | pessoa, adolescente | 3 | desenhado na Fase 2; o servidor saiu no PR E3-2 (`sql/039`, workflow 42, DEC-251) | DEC-027 |
 | 6.04 | Importar | Da Polar (entrega 3); os dados só para a própria pessoa; ver a seção 17 | T6, T11, V9; workflows 43, 45, 47 a 49 | T6, T11, V9 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-075 a DEC-088 |
-| 6.05 | Zonas pela fala e pelo esforço | As zonas pela fala e pelo esforço percebido; a frequência cardíaca por fórmula é opcional, com aviso | T5, PQ; workflow 40 | T5, PQ | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-059 |
-| 6.06 | Longão de 14 a 17 | O treino longo sobe no máximo 5% por vez | motor.md; workflow 40 | T5 (14 a 17) | adolescente | 3 | desenhado na Fase 2 | DEC-059 |
-| 6.07 | Teste de campo | Oferta única e opcional depois de 2 semanas: correr ou caminhar 12 minutos em ritmo confortável; só 18 ou mais e sem triagem positiva | entrada, "Aos poucos"; T5 | T5 | pessoa | 2 | desenhado na Fase 2 | DEC-060 |
+| 6.05 | Zonas pela fala e pelo esforço | As zonas pela fala e pelo esforço percebido; a frequência cardíaca por fórmula é opcional, com aviso | T5, PQ; workflow 42 | T5, PQ | pessoa, adolescente | 3 | desenhado na Fase 2; o servidor saiu no PR E3-2 (`sql/039`, workflow 42, DEC-251) | DEC-059 |
+| 6.06 | Longão de 14 a 17 | O treino longo sobe no máximo 5% por vez | motor.md; workflow 42 | T5 (14 a 17) | adolescente | 3 | desenhado na Fase 2; o servidor saiu no PR E3-2 (`sql/039`, workflow 42, DEC-251) | DEC-059 |
+| 6.07 | Teste de campo | Oferta única e opcional depois de 2 semanas: correr ou caminhar 12 minutos em ritmo confortável; só 18 ou mais e sem triagem positiva | entrada, "Aos poucos"; T5 | T5 | pessoa | 2 | desenhado na Fase 2; o servidor saiu na entrega 2 (`sql/038`, workflow 44: `/treino/teste-campo`, `/responder`, `/resultado`; a tela no `toada`); a oferta no Hoje espera a sessão da base chamar a `toada.teste_campo_oferta`, com o resultado virando a experiência de corrida | DEC-060, DEC-237 |
 
 ## 7. Bike
 
 | # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 7.01 | Plano de bike | Sessões da semana: tipo, tempo, intensidade; começa do maior treino recente | T, T5; workflow 40 | T, T5 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-061 |
-| 7.02 | Registrar o pedal | Rua, estrada, trilha, ergométrica, aula; distância, tempo, esforço | T6; workflow 42 | T6 | pessoa, adolescente | 3 | desenhado na Fase 2 | — |
+| 7.01 | Plano de bike | Sessões da semana: tipo, tempo, intensidade; começa do maior treino recente | T, T5; workflow 42 (DEC-250) | T, T5 | pessoa, adolescente | 3 | desenhado na Fase 2; o servidor saiu no PR E3-2 (`sql/039`, workflow 42, DEC-251) | DEC-061, DEC-250, DEC-251 |
+| 7.02 | Registrar o pedal | Rua, estrada, trilha, ergométrica, aula; distância, tempo, esforço | T6; workflow 42 | T6 | pessoa, adolescente | 3 | desenhado na Fase 2; o servidor saiu no PR E3-2 (`sql/039`, workflow 42, DEC-251) | DEC-251 |
 | 7.03 | Importar | Da Polar (entrega 3), com a potência na bike; ver a seção 17 | T6, T11, V9; workflows 43, 45, 47 a 49 | T6, T11, V9 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-075 a DEC-088 |
 
 ## 8. Evolução

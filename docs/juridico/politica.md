@@ -7,13 +7,17 @@ encarregado como "Admin" (DEC-204) e o que o responsável de 14 a 17 vê, com os
 escolha do Jean: a LGPD pede a identidade e o contato do encarregado em público (art. 41, § 1º) e a identificação do
 controlador (art. 9º, III), e a revisão do advogado olha esse ponto na Q-006. A versão 2026-12-v6 vem das
 respostas do Jean de 09/12/2026 (a terceira rodada): a troca do responsável pelo adolescente (DEC-208) e o exame de 14
-a 17 lido pela Anthropic como o de adulto (DEC-209). A Política inteira do Toada ainda não
+a 17 lido pela Anthropic como o de adulto (DEC-209). A versão 2026-12-v7 traz a cidade para o clima do dia (DEC-252),
+aprovada pelo Jean como está em 09/12/2026 (pelo orquestrador). A Política inteira do Toada ainda não
 existe: este arquivo guarda os trechos que precisam estar nela **antes de o site ir ao ar** (o pedido
 de acesso, DEC-150 e DEC-153) e **antes do primeiro usuário de 14 a 17 anos** (o tempo de uso por aparelho, DEC-145).
 Quando a Política inteira for escrita, estes trechos entram nela como estão, com a versão e a data abaixo, e a
 página `privacidade/` do site mostra o texto aprovado.
 
-**Versão:** 2026-12-v6. **Data:** 09/12/2026. **Muda:** em "O que o responsável vê, de 14 a 17 anos", entra que o
+**Versão:** 2026-12-v7. **Data:** 09/12/2026. **Muda:** entra "A cidade, para o clima do dia": a cidade é opcional e
+serve só para o clima do dia; ao Open-Meteo vão só o nome da cidade e as coordenadas do centro dela; o Toada guarda a
+cidade da pessoa e a previsão de cada cidade, sem dizer de quem é, por 3 dias; a pessoa muda ou apaga no mesmo lugar
+(DEC-252). Nenhum texto de autorização muda. A 2026-12-v6, também de 09/12/2026, trouxe: em "O que o responsável vê, de 14 a 17 anos", entra que o
 adolescente pode trocar o responsável a qualquer hora, com o convite ao e-mail novo, a troca só quando a pessoa do
 e-mail novo confirma, as autorizações dadas de novo por ela e o aviso ao e-mail antigo, que ainda não está aberta no
 app (DEC-208); e o exame de 14 a 17
@@ -154,6 +158,19 @@ de dados pessoais (art. 41) aparecem aqui como **Admin**, o administrador do Toa
 privacidade, privacidade@duartecavalheiro.com. É por ele que você pede para ver, corrigir, levar ou apagar os seus
 dados, retira uma autorização ou tira dúvidas, e é por ele que a Autoridade Nacional de Proteção de Dados fala com o
 Toada.
+
+## A cidade, para o clima do dia
+
+Se você quiser, diz a sua cidade na Corrida de hoje. Ela serve só para o clima do dia: o calor muda o que levar e,
+para adultos, o sal de antes de sair. Sem a cidade, o Toada funciona igual, sem o clima.
+
+**O que vai para fora:** para achar a cidade e a previsão, o Toada pergunta ao Open-Meteo, um serviço aberto de
+previsão do tempo. Vai a ele só o nome da cidade que você escreveu e, depois, as coordenadas do centro da cidade. Nada
+que diga quem você é: nem o seu nome, nem o e-mail, nem os seus treinos. O Toada guarda o nome da cidade, o estado e
+essas coordenadas, e a previsão do dia de cada cidade, sem dizer de quem é, por 3 dias (hoje e os 2 antes).
+
+**Para mudar ou apagar:** no mesmo lugar em que você disse a cidade, a qualquer hora. Ela também sai quando a conta é
+excluída.
 
 ---
 
