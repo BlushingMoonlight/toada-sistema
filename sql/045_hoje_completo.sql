@@ -1,4 +1,4 @@
--- 046_hoje_completo.sql — O Hoje completo: o nome, o consumo e a água do dia no workflow 23, o "Entendi" da energia
+-- 045_hoje_completo.sql — O Hoje completo: o nome, o consumo e a água do dia no workflow 23, o "Entendi" da energia
 -- baixa e a falha da IA que não entra depois de outra mensagem (DEC-216; a Q-279 respondida).
 --
 -- O que é: a toada.hoje (a do sql/031) passa a devolver o primeiro nome da pessoa, o total do que ela comeu hoje (o

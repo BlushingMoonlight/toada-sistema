@@ -7,7 +7,7 @@ Próximo número livre: **DEC-217**. (As DEC-250 a DEC-269 são da entrega 3, em
 
 ## DEC-216 — O Hoje completo: o nome, o consumo e a água no 23, o "Entendi" da energia baixa e a falha da IA na ordem
 
-09/12/2026. Saiu no PR "O Hoje completo" (`toada-sistema`: `sql/046`, os workflows 23 e 20 e este registro; `toada`: o
+09/12/2026. Saiu no PR "O Hoje completo" (`toada-sistema`: `sql/045`, os workflows 23 e 20 e este registro; `toada`: o
 Hoje e as capturas). Responde a Q-279 com a sugestão dela, pedida pelo orquestrador, e fecha dois pontos que a DEC-211
 deixou de fora. O fluxo não muda: o Hoje (H) segue a [árvore](fluxo/arvore.md), e a 9.6 do [ia.md](fluxo/ia.md) já
 tinha o "Entendi".
