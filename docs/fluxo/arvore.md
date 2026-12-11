@@ -354,7 +354,7 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 - **O que mostra:** o exercício atual, a série atual, o que fez da última vez neste exercício, o descanso contando
   depois de "Feita", o próximo exercício.
 - **Ações:** mudar carga ou repetições antes de "Feita"; dizer quanto ainda dava (opcional); pular a série; trocar o
-  exercício; "Senti dor" (leva a `dor_alerta`, ver [ia.md](ia.md)); terminar o treino.
+  exercício; "Senti dor" (onde e como; em "Outro lugar" na articulação, "Em qual parte?" antes da 7.3, DEC-238; leva a `dor_alerta`, ver [ia.md](ia.md)); terminar o treino.
 - **Toques por série:** 1 (como sugerido) ou 2 a 3 (com ajuste).
 
 #### Fim do treino (T4)
@@ -370,14 +370,18 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
   relógio ou o celular, e registra aqui; com a Polar conectada, o treino chega importado (DEC-075, DEC-203; o encaixe
   está em [integracoes-relogios.md](../pesquisa/integracoes-relogios.md)).
 - **O que mostra:** o que fazer (tipo, distância ou tempo, ritmo ou intensidade); o preparo do dia: água antes,
-  `sugestao_sal` quando faz sentido, o que comer antes; o clima, quando for relevante.
+  `sugestao_sal` quando faz sentido, o que comer antes; o clima, quando for relevante. Sem `cidade`, uma linha "Clima:
+  diga a sua cidade" abre um passo com o campo e "Salvar" (DEC-252, a confirmar na Q-287).
+- **Qual sessão (DEC-250):** a próxima sessão da semana da modalidade que ainda não foi feita, do plano de corrida,
+  caminhada e bike do workflow 42; o dia de cada sessão fica com o plano da semana (T9).
 - **Muda (DEC-059):** a intensidade vem pelas **zonas da fala e do esforço** ("dá para conversar", "frases curtas",
   "só palavras soltas"; esforço de 1 a 10); a frequência cardíaca por fórmula é opcional, com o aviso do erro
   (`zonas_corrida`); a zona abre PQ. O plano vai sozinho até 21 km; maratona e ultra só no Modo profissional, com
   plano assinado. De 14 a 17, o longão sobe no máximo 5% por vez. O longão nunca passa muito do maior treino dos
   últimos 30 dias (`maior_treino_recente`).
 - **O teste de campo (DEC-060):** depois de 2 semanas, só 18 ou mais e sem triagem positiva, a Dani oferece uma vez
-  (pergunta do dia no Hoje) um teste confortável de 12 minutos; aceito, ele vira a atividade do dia aqui.
+  (pergunta do dia no Hoje) um teste confortável de 12 minutos; aceito, ele vira a atividade do dia aqui (com a
+  corrida, entrega 3; até lá, a tela do teste fica em Treino, DEC-237).
 
 #### Registrar atividade (T6) — 2 toques
 
@@ -407,6 +411,9 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
      alta);
   3. a data da troca do treino;
   4. as séries por músculo na semana contra a faixa do protocolo; cada número abre PQ.
+- **A proposta da semana leve pelos sinais (DEC-235):** aparece no alto de T10, para a semana seguinte, com os sinais
+  escritos; "Aplicar" (1 toque) deixa a semana seguinte leve, "Agora não" (1 toque) a tira daquela semana. Toques do
+  início: Treino › "O ciclo do treino" › "Aplicar", 3.
 - **Dados:** `fase_treino` (workflow 44), `plano_musculacao`, `serie`, `carga_semana`.
 - **Vai para:** T9 (a próxima semana), conversa (pedir mudança).
 - **De 14 a 17:** igual, com a progressão mais lenta do modelo para adolescentes.
@@ -818,7 +825,7 @@ estão aqui, sem redesenhar. A frente profissional (20/11/2026) acrescenta itens
 | Entrega | O que entra | Telas |
 | --- | --- | --- |
 | 1. Base | Começo (com o modo adolescente e o responsável), Hoje, conversa, comida (foto, código de barras, busca, repetir, texto), água, metas, segurança, avisos básicos (treino, sumiu), Você e privacidade, o **pedido de acesso** (DEC-150) e a **área do administrador** (DEC-027), a ligação do n8n com o GitHub. **Frente profissional:** a base e a busca da Dani (workflows 24 e 04), a chave do Modo profissional, "Por que este número", o gasto visível, as ideias de refeição por grupos, os grupos da semana, o sal pela lupa, o começo novo, a inferência com confirmação, a energia disponível, o teto de suplemento, a gestação sem meta, o rim sem meta de proteína, o Hoje de 14 a 17 sem calorias e a cintura no ponto médio | H, P, PQ, C, C2, C3, C4, C6, C7, C8, C9 (grupos), C10 (grupos), V a V13, R a R6, administrador |
-| 2. Musculação | Planos, treino de hoje, treino em andamento, fim do treino, histórico, exercício, plano da semana. **Frente profissional:** o ciclo do treino e o deload, o catálogo com padrão de movimento e região que carrega, o teste de campo | T, T2, T3, T4, T7, T8, T9, T10 |
+| 2. Musculação | Planos, treino de hoje, treino em andamento, fim do treino, histórico, exercício, plano da semana. **Frente profissional:** o ciclo do treino e o deload, o catálogo com padrão de movimento e região que carrega, o teste de campo. **Em PRs empilhados (DEC-230):** o plano por regra fixa, sem IA (DEC-231), com o catálogo em rascunho até o CREF (DEC-232); o "Senti dor" com texto fixo (DEC-234); a semana leve pelo calendário e pelos sinais, como proposta (DEC-235), com o treino na versão mais leve (DEC-236); o teste de campo com o resultado virando o nível de corrida (DEC-237) | T, T2, T3, T4, T7, T8, T9, T10 |
 | 3. Corrida, caminhada e bike | Planos, preparo do dia (água, sal e comida), registro, clima. **Frente profissional:** as zonas pela fala e pelo esforço, os planos até 21 km, o longão de 14 a 17 com no máximo 5%. **Relógios (DEC-084):** a Polar inteira: conectar com o consentimento, desconectar, o treino importado com a regra que junta, a análise da sessão, o gasto com os dois números, o sono e a recuperação, os padrões de risco e a fonte em todo dado | T5, T6, T7, T11, V9, V9a, V9b |
 | 4. Evolução | Peso pela tendência, medidas, gordura estimada, força, corrida e bike, resumo da semana, ajuste da semana, marcos. **Frente profissional:** a cintura pela altura, a carga da semana, as medidas do corpo e a bioimpedância, os exames (e os do adolescente, pelo responsável), o retorno do mês e o relatório para o profissional, os testes, e os itens do Modo profissional (plano de refeições com substituições, proteína por refeição, miligramas, dobras uma a uma, maratona e ultra, sugestão por exame, acréscimo da gestação) | E, E2, E3, E4, E5, E6, E6a, E7, E7a, E7b, E8, E9, R7; C9 e C10 no Modo profissional. Com a Polar: a evolução da corrida e da bike em E4 (DEC-088) |
 | 5. Voz | Registrar falando; entrar com Apple ou Google (DEC-027). A Polar foi para a entrega 3 (DEC-084) | C2 (voz), passo 15 da entrada |
