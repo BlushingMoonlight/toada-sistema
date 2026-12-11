@@ -13,9 +13,9 @@
         -560
       ],
       "parameters": {
-        "height": 520,
+        "height": 640,
         "width": 620,
-        "content": "## Hoje (o Início, H)\n\nUm webhook do app (arvore.md, Hoje; arquitetura.md, workflow 23). **POST /hoje**, com o token no cabeçalho Authorization (no lugar do `GET /hoje` da arquitetura, como os outros caminhos do app, DEC-174). O **porteiro (workflow 03)** diz quem é; só a própria pessoa (`quem` = pessoa) segue.\n\nA **toada.hoje** (sql/025, DEC-181) devolve numa chamada só, sem esperar pela IA: o estado da conta; o que espera a pessoa, na ordem da árvore (os alertas de segurança com o texto fixo da faixa, depois a conta pausada ou aguardando o responsável); as metas de hoje (as da toada.metas_do_dia, sem os limites e, de 14 a 17, na gestação e com transtorno alimentar, sem gasto nem calorias; sem o consentimento de saúde, o motivo); e se a Dani está aberta, com o motivo.\n\nAinda vazios: a proposta (PR 19b), a mensagem do dia (Q-226), o treino (entrega 2), o consumo e a água (PRs 21 e 22). Sem IA aqui. Nenhuma execução fica guardada."
+        "content": "## Hoje (o Início, H)\n\nDois webhooks do app (arvore.md, Hoje; arquitetura.md, workflow 23), com o token no cabeçalho Authorization (no lugar do `GET /hoje` da arquitetura, como os outros caminhos do app, DEC-174). O **porteiro (workflow 03)** diz quem é; só a própria pessoa (`quem` = pessoa) segue.\n\n1. **POST /hoje**: a **toada.hoje** (sql/045, DEC-181, DEC-216) devolve numa chamada só, sem esperar pela IA: o estado da conta; o primeiro nome (\"Oi, Ana\"); o que espera a pessoa, na ordem da árvore (os alertas de segurança com o texto fixo da faixa, sem a energia baixa já entendida; depois a conta pausada ou aguardando o responsável; depois a proposta da Dani); as metas de hoje (as da toada.metas_do_dia, sem os limites e, de 14 a 17, na gestação e com transtorno alimentar, sem gasto nem calorias; sem o consentimento de saúde, o motivo); o que a pessoa comeu e bebeu hoje (o mesmo total da Comida, sem as calorias quando ela não as vê, e a água); se a foto do prato está aberta; e se a Dani está aberta, com o motivo. O Hoje não chama mais o workflow 30.\n2. **POST /hoje/entendi** { id }: a **toada.entender_alerta** marca o \"Entendi\" da energia baixa (ia.md, 9.6): o aviso sai do Hoje, e o alerta continua valendo (sem déficit, em V6) até sair. Os outros alertas: so_atendido.\n\nAinda vazios: a mensagem do dia (Q-226) e o treino (entrega 2). Sem IA aqui. Nenhuma execução fica guardada."
       }
     },
     {
@@ -173,7 +173,7 @@
       ],
       "parameters": {
         "operation": "executeQuery",
-        "query": "-- O Hoje sem esperar pela IA: o estado, o que espera a pessoa, as metas e a porta da Dani (DEC-181).\nSELECT toada.hoje($1::uuid) AS r;",
+        "query": "-- O Hoje sem esperar pela IA: o estado, o nome, o que espera a pessoa, as metas, o que comeu e bebeu hoje e a porta\n-- da Dani (DEC-181, DEC-216).\nSELECT toada.hoje($1::uuid) AS r;",
         "options": {
           "queryReplacement": "={{ [ $json.pessoa_id ] }}"
         }
@@ -266,6 +266,173 @@
         "query": "-- O banco falhou de verdade (as recusas das funções, como sem_conta, voltam pela saída normal): vai ao administrador\n-- só o workflow, o nó e o tipo (o código do Postgres), nunca a mensagem nem o pedido, que podem ter dado de saúde\n-- (DEC-018). A pessoa vê a mesma resposta de erro, saia ou não o registro.\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
         "options": {
           "queryReplacement": "={{ [ '23 - Personal - Hoje', $prevNode.name, 'erro_do_banco' + (c => /^[0-9A-Z_]{4,20}$/.test(c) ? ':' + c : '')(String(($json.error && ($json.error.code || ($json.error.cause && $json.error.cause.code) || ($json.error.context && $json.error.context.code))) || '')) ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "2d8a7507-64e6-4c2c-b9fc-f587f5f494eb",
+      "name": "Receber o entendi",
+      "webhookId": "d01d6f9e-6ed9-4d9a-b788-ea76c3d3e0c0",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        700
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "hoje/entendi",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      }
+    },
+    {
+      "id": "5121005c-a850-4795-99bb-37d9dcef4625",
+      "name": "Ler o entendi",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        700
+      ],
+      "parameters": {
+        "jsCode": "// Qual alerta (o id): o \"Entendi\" da energia baixa (ia.md, 9.6). Só o da própria pessoa muda.\nconst w = $('Receber o entendi').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\nconst ehUuid = (x) => typeof x === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(x);\nreturn [{ json: { ok: ehUuid(b.id), token, id: ehUuid(b.id) ? b.id.toLowerCase() : '' } }];\n"
+      }
+    },
+    {
+      "id": "5384c094-e586-4d95-93b0-76c2378f62e3",
+      "name": "Pedido certo? (entendi)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        700
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "73402bda-38c6-413e-bd08-51c97cb6f7de",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "69559e5a-4cf9-4935-a910-52323256d2c5",
+      "name": "Conferir quem é (entendi)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        660,
+        620
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "D12Ei2v8sUdg56VG",
+          "mode": "id",
+          "cachedResultName": "03 - Sistema - Porteiro"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "c5f2fb93-1f81-4128-9b17-81ecf945ec45",
+      "name": "É a própria pessoa? (entendi)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        620
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f7dd55c7-8256-43e4-8dfb-ce4ed7f8ba5f",
+              "leftValue": "={{ $json.ok === true && $json.quem === 'pessoa' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "69610f6c-a209-40c0-9100-73c8ec3dbddf",
+      "name": "Marcar o alerta entendido",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1100,
+        540
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- \"Entendi\" na energia baixa: o aviso sai do Hoje; o alerta continua valendo até sair (sql/045, DEC-216).\nSELECT toada.entender_alerta($1::uuid, $2::uuid) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o entendi').first().json.id ] }}"
         }
       },
       "credentials": {
@@ -383,6 +550,100 @@
         [
           {
             "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber o entendi": {
+      "main": [
+        [
+          {
+            "node": "Ler o entendi",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o entendi": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (entendi)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (entendi)": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é (entendi)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é (entendi)": {
+      "main": [
+        [
+          {
+            "node": "É a própria pessoa? (entendi)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É a própria pessoa? (entendi)": {
+      "main": [
+        [
+          {
+            "node": "Marcar o alerta entendido",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Marcar o alerta entendido": {
+      "main": [
+        [
+          {
+            "node": "Responder o Hoje",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do banco",
             "type": "main",
             "index": 0
           }
