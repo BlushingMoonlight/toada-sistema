@@ -204,6 +204,30 @@ Substitui o visual da página inicial da DEC-151 (o conteúdo, a ordem e a açã
 - **No `toada`:** `index.html`, `assets/design/pulso.css`, `assets/site/pulso.js`, `assets/vendor/three/` e os tokens
   (DEC-292), com o `verificar_design.mjs` (DEC-291). As capturas e o vídeo estão em [telas.md](design/telas.md).
 
+## DEC-239 — Os cortes do teste de campo pela tabela de Cooper, valendo (Q-284)
+
+09/12/2026. Resposta do Jean, pelo orquestrador: os cortes entram valendo, e não em rascunho, com a referência do
+teste de Cooper. Saiu no PR do ciclo do treino (entrega 2, o sql/038 e o workflow 44), no `toada-sistema`.
+
+- **A referência:** Cooper, K. H. (1968), "A means of assessing maximal oxygen uptake", JAMA 203: 201-204, na tabela
+  de normas de 12 minutos publicada pela Topend Sports (lida em 09/12/2026).
+- **O que mudou:** os cortes de antes (1,6 e 2,2 km) são os dos homens de 20 a 29 anos. A tabela pede outros para as
+  mulheres e para as outras idades, e agora eles valem por sexo e idade:
+
+  | Faixa | Homens: "começando" abaixo de | Homens: "já treina" a partir de | Mulheres: "começando" abaixo de | Mulheres: "já treina" a partir de |
+  |---|---|---|---|---|
+  | 18 a 29 | 1.600 m | 2.200 m | 1.500 m | 1.800 m |
+  | 30 a 39 | 1.500 m | 1.900 m | 1.400 m | 1.700 m |
+  | 40 a 49 | 1.400 m | 1.700 m | 1.200 m | 1.500 m |
+  | 50 ou mais | 1.300 m | 1.600 m | 1.100 m | 1.400 m |
+
+  Entre os dois cortes, ou se caminhou, "voltando". "Começando" é abaixo do Poor da tabela; "já treina", do Average
+  para cima.
+- **O que a tabela não diz:** ela começa aos 20; de 18 a 19, vale a faixa de 20 a 29. Sem o sexo ("prefiro não
+  dizer"), valem os cortes dos homens, os mais altos: na dúvida, o nível mais leve. De 14 a 17, nenhum teste (DEC-237).
+- **Fato e opinião:** os números são da tabela (fato); levar "Poor" a "começando" e "Average" a "já treina" é a regra
+  do Toada (opinião), aprovada pelo Jean.
+
 ## DEC-238 — As respostas do Jean sobre a musculação (Q-280 a Q-283)
 
 09/12/2026. Respostas do Jean, pelo orquestrador. Saiu no PR da musculação (entrega 2, o sql/037 e o workflow 41), no
@@ -221,6 +245,58 @@ Substitui o visual da página inicial da DEC-151 (o conteúdo, a ordem e a açã
   todos.
 - **A dor no peito nos eventos de segurança (Q-283):** o "Senti dor" no peito conta na tela Segurança das pessoas, sem
   pessoa nem texto, com a origem `pessoa` (a regra da `eventos_seguranca` passou a aceitá-la).
+
+## DEC-237 — O teste de campo: uma oferta, o resultado vira o nível de corrida
+
+09/12/2026. Saiu no PR do ciclo do treino (entrega 2, o sql/038 e o workflow 44), no `toada-sistema`.
+
+- **Quem recebe a oferta (DEC-060):** quem tem 18 ou mais, tem corrida nas modalidades e tem conta há 2 semanas, sem
+  triagem positiva (o modo cuidado, a gestação, o problema no coração), sem alerta de segurança e sem lesão aberta. A
+  oferta é uma só: a `toada.teste_campo_oferta` a registra quando cabe (para a pergunta do dia no Hoje, da sessão da
+  base), e ela fica até a pessoa aceitar ou recusar. De 14 a 17, nunca.
+- **O teste:** correr ou caminhar 12 minutos num ritmo confortável; a pessoa registra a distância e se precisou
+  caminhar. O Toada não grava o percurso.
+- **O resultado:** pelos cortes da tabela de Cooper, por sexo e idade (DEC-239): abaixo do "fraco", "começando"; até o
+  "abaixo da média", ou se caminhou, "voltando"; da média para cima, "já treina". O nível vira a experiência de corrida
+  (o plano se monta de novo, com o ciclo mantido). Os testes repetidos de Evolução (E9) só comparam (DEC-063).
+- **O que muda no entrada.md:** o teste era 1 km com o tempo, gravado em `teste_fisico`; passa a ser 12 minutos com a
+  distância, gravado em `testes_campo`, como na prancheta aprovada (`prototipo/treino/teste-campo.html`).
+- **O que ainda não sai:** a oferta chega pela pergunta do dia no Hoje, que é da sessão da base (o 23 chama a
+  `toada.teste_campo_oferta`); até lá, a tela do teste existe, mas nada leva a ela. O teste aceito não vira a atividade
+  do dia em T5 (isso entra com a corrida, entrega 3). Depois de "apagar a saúde", a linha do teste sai, e a oferta
+  pode voltar uma vez (a pessoa pediu para apagar).
+
+## DEC-236 — Na semana leve, o treino é a versão mais leve
+
+09/12/2026. Saiu no PR do ciclo do treino (entrega 2, o sql/038 e o workflow 44), no `toada-sistema`.
+
+- Na semana leve (pelo calendário ou pelos sinais aceitos), o treino de hoje já abre na versão mais leve de T2 (uma
+  série a menos por exercício e a mesma carga, sem subir), e o "Começar" sempre começa assim. Com 2 ou 3 séries, uma a
+  menos fica perto da metade, que é a forma do deload da pesquisa (treino-profissional.md, seção 4).
+- A prancheta de T10 dizia "a carga um pouco menor"; vale a mesma carga, como na regra fixa da pesquisa.
+
+## DEC-235 — A semana leve pelo calendário e pelos sinais, como proposta
+
+09/12/2026. Saiu no PR do ciclo do treino (entrega 2, o sql/038 e o workflow 44), no `toada-sistema`.
+
+- **O calendário:** a última semana do ciclo é leve (6 semanas para adultos e 4 de 14 a 17, sql/037). Ela é pulada
+  quando uma semana leve pelos sinais veio nas 2 semanas antes dela.
+- **Os sinais (motor.md, peça 14), nos últimos 7 dias, um basta:** a disposição baixa ("Com cansaço" ou "Com dor") em
+  2 treinos; a carga da semana 30% ou mais acima da média das 4 anteriores (com pelo menos 3 delas com treino); as
+  repetições da primeira série caindo com a mesma carga em 2 sessões seguidas no mesmo exercício; e a dor (uma lesão
+  nova, ou o cansaço do músculo anotado em 2 treinos). Sem relógio, a VFC e a FC ficam para a entrega das integrações;
+  o sono, para quando o Toada perguntar.
+- **A proposta:** nasce ao abrir T10, para a semana seguinte, uma vez por semana, com os sinais escritos. Não nasce
+  com a conta pausada, o treino pausado, as propostas pausadas por um alerta, na semana leve, a menos de 2 semanas da
+  leve do calendário, nem nas 3 semanas depois de outra aceita. "Aplicar" deixa a semana seguinte leve; "Agora não"
+  não volta naquela semana.
+- **Onde fica:** na tabela `semanas_leves`, e não nas propostas da Dani (sql/031), que só aceitam meta; juntar as duas
+  fica para quando a Dani puder propor treino.
+- **As séries por grupo em T10:** peito, costas, pernas e ombros, contra a faixa do nível (começando 4 a 8, voltando
+  6 a 10, já treina 10 a 20, de 14 a 17 4 a 8), em rascunho até o CREF (DEC-232). A série conta inteira em cada grupo
+  que o exercício trabalha (o supino entra em peito e em ombros), e a do treino em andamento já conta.
+- **Quando a proposta some:** com o treino pausado, o modo cuidado ou as propostas pausadas, a proposta que já existia
+  não aparece e não pode ser respondida.
 
 ## DEC-234 — O "Senti dor" no treino, com texto fixo e sem IA
 

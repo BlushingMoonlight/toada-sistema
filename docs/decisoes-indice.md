@@ -1,6 +1,6 @@
 # Índice das decisões que valem
 
-Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 201
+Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 205
 decisões valem; 22 substituídas por inteiro ficam de fora. Para ler uma, busque `## DEC-NNN` no decisoes.md e leia só
 o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 
@@ -14,7 +14,11 @@ o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 - **DEC-292** A página inicial sempre no escuro, com os tokens do Pulso
 - **DEC-291** O 3D do site: o Three.js copiado e enxuto, sem GSAP, e a versão leve como padrão
 - **DEC-290** O Pulso: a página inicial do site como uma batida, em 3D
+- **DEC-239** Os cortes do teste de campo pela tabela de Cooper, valendo (Q-284)
 - **DEC-238** As respostas do Jean sobre a musculação (Q-280 a Q-283)
+- **DEC-237** O teste de campo: uma oferta, o resultado vira o nível de corrida
+- **DEC-236** Na semana leve, o treino é a versão mais leve
+- **DEC-235** A semana leve pelo calendário e pelos sinais, como proposta
 - **DEC-234** O "Senti dor" no treino, com texto fixo e sem IA
 - **DEC-233** O esforço da musculação é o "como foi" vezes 2
 - **DEC-232** A musculação usa o catálogo e os protocolos em rascunho até o CREF assinar
