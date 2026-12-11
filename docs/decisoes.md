@@ -72,6 +72,51 @@ de palavras de risco com palavras novas.
 - **Onde:** `voz.md` (seção 7, sem as marcas de rascunho, e a 7.16 com as listas), `plano.md` (a trava 4 da seção 6,
   concluída) e `ligar-dani-e-foto.md`. O advogado confere na revisão geral (Q-006).
 
+## DEC-211 — O Hoje real vira o Início, e a conversa com a Dani entra no app
+
+09/12/2026. Saiu no PR 20 da entrega 1 (`toada`, com as capturas e este registro no `toada-sistema`). Aplica a DEC-164
+(o PR 20 troca o Início e tira a tela "Sua conta foi criada"), a DEC-193 e o item 6 da seção 6 do
+[plano da Fase 3](fase3/plano.md) (o `id_local` da conversa), a DEC-198 e a DEC-210 (o reenvio da conversa). A
+trava da DEC-201 está cumprida: o Jean aprovou a seção 7 do `voz.md` em 09/12/2026, e a publicação dos textos, sem as
+marcas de rascunho, é o `sql/042` (DEC-215); as telas mostram o texto que o servidor manda. O fluxo não muda: o Hoje (H) e a conversa (P)
+seguem a [árvore](fluxo/arvore.md); o que fica de fora até o servidor ter está listado abaixo.
+
+- **O Início é o Hoje** (`app/hoje/index.html`): a constante `T.INICIO` do `app.js` aponta para ele, a abertura com a
+  sessão do aparelho abre direto nele, e a `app/pronta.html` saiu (DEC-164). A barra de seções das telas reais passa a
+  ter Hoje, Comida e Você; Treino e Evolução entram com as entregas 2 e 4. A Comida e a Você ganham a entrada da conversa
+  no alto, como nas pranchetas.
+- **O que o Hoje mostra** vem do workflow 23 (o estado, o que espera a pessoa, a proposta da Dani, as metas e a porta da
+  Dani) e, para o que a pessoa comeu e bebeu hoje, do 30, o mesmo da Comida, porque o 23 ainda devolve o consumo e a
+  água vazios (Q-279). Uma coisa espera por vez: o alerta de segurança (com o encerrar de V6), a conta pausada, o responsável que falta ("Reenviar convite")
+  ou a proposta ("Aplicar", "Agora não" e, depois de aplicar, "Desfazer" pela "Mudar meta"). Sem o treino de hoje (as
+  entregas 2 e 3), a ação principal é "Registrar refeição", e o "+ água" registra o copo da pessoa (com a fila sem
+  internet, como em C7). A mensagem da Dani para hoje fica vazia até a Q-226 (DEC-198); com a Dani fora do ar, aparece
+  o texto fixo de que ela volta logo. De 14 a 17, na gestação e com transtorno alimentar, o lugar das calorias não
+  aparece.
+- **Com um alerta de segurança aberto, a ação principal é a mais segura:** o primeiro telefone do alerta ("Ligar para
+  o 188" no sofrimento e no transtorno alimentar; "Ligar para o 192" na dor no peito, na rabdomiólise e no exame
+  crítico); na energia baixa, que não tem telefone, não há ação principal. "Registrar refeição" nunca é a principal com
+  um alerta aberto, e fica só como ação rápida. O vermelho segue só na dor no peito e na rabdomiólise (DEC-045). No
+  sofrimento, o resto do Hoje pausa (a 7.5: sem metas, sem ações rápidas e sem a fala da Dani do dia); no transtorno alimentar, o alerta vem sem
+  título, como fala da Dani, com "Continuar conversando", e as calorias e o total do dia somem (a 7.4).
+- **A conversa** (`app/hoje/conversa.html`) lê o histórico e a porta pelo 20 e manda cada mensagem com o `id_local`; o
+  "Tentar de novo" reenvia a mesma mensagem com o mesmo `id_local`, para o servidor não gravar duas vezes; o
+  "Tentar de novo" só aparece quando a mensagem não saiu (sem rede ou erro do servidor), nunca depois da "volta logo"
+  já gravada. Quando o 20 diz que o número já foi com outro texto ou que a mensagem já não é a última
+  (`id_local_repetido`), ela vai sozinha como mensagem nova, com número novo, uma vez só. Quando a conversa já seguiu
+  depois dela (`reenvio_antigo`, DEC-210), nada sai sozinho e não aparece erro: a pessoa escolhe "Mandar de novo", e
+  ela vai como mensagem nova, com número novo. Uma mensagem por vez: com uma esperando a Dani ou o "Tentar de novo", o
+  "Enviar" leva ao "Tentar de novo". Ao reabrir a tela, a que não saiu fica sempre, com o "Tentar de novo"; se o histórico
+  parece já tê-la, só o balão dela não se desenha de novo (o mesmo `id_local` não grava em dobro). A mensagem
+  que não saiu fica só naquela aba do aparelho até o "Tentar de novo". A porta fechada diz o motivo: o limite do dia e
+  a conversa desligada pelo responsável (a mensagem ainda passa pela segurança, DEC-140); a Dani fora do ar ou ainda
+  não publicada; de 14 a 17, a Dani fechada até a segurança infantil (DEC-198); e, sem a autorização da IA fora do
+  Brasil ou com a da versão 1, "Autorizar", que leva a V10 e volta para a conversa (DEC-186).
+- **Fica de fora até o servidor ter:** "Apagar a conversa" (em V7, num PR próprio), o registro de comida pela conversa
+  e o resumo do dia, a pergunta do dia (Q-227, DEC-198), o treino de hoje (entregas 2 e 3) e as mensagens mais antigas
+  que as últimas 50. Na energia baixa, falta o "Entendi" da 9.6 (do `ia.md`); até lá, o alerta tem só o
+  "Já falei com um profissional". Os textos que faltavam no `voz.md` entraram provisórios (Q-278).
+
 ## DEC-210 — O "Tentar de novo" da conversa sem mensagem em dobro
 
 09/12/2026. Saiu no PR do reenvio da conversa, no `toada-sistema` (`sql/041` e o workflow 20). Aplica o item 6 da
