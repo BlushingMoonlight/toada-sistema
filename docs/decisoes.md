@@ -3,7 +3,7 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-217**.
+Próximo número livre: **DEC-217**. (As DEC-250 a DEC-269 são da entrega 3, em paralelo; [fase3/plano.md](fase3/plano.md).)
 
 ## DEC-216 — O Hoje completo: o nome, o consumo e a água no 23, o "Entendi" da energia baixa e a falha da IA na ordem
 
@@ -29,6 +29,47 @@ tinha o "Entendi".
   (de outra aba ou de outro aparelho), nada se grava e volta `reenvio_antigo`, e o app oferece "Mandar de novo". O
   workflow 20 passa o `motivo` na resposta da falha. O uso e o aviso ao administrador ficam como antes.
 - **A confirmar pelo Jean (Q-283):** se o "Entendi" vale até o alerta sair (como ficou) ou só até o dia seguinte.
+
+## DEC-296 — Duas cenas novas na página inicial: "Por dentro" e "A pesquisa"
+
+09/12/2026. Pedido do Jean, pelo orquestrador: o site fica como está (o desenho, as cenas e o conceito do Pulso,
+DEC-290), e o conteúdo fica mais rico, com a pesquisa e a engenharia do app contadas para quem não é técnico. Saiu no
+`toada-sistema` (o fluxo, [site.md](fluxo/site.md)) e no `toada` (a página inicial).
+
+- **O que entra:** duas partes novas, depois de "A Dani" e antes de "O que o Toada não é": **"Por dentro"** (a fase do
+  esforço, no túnel: o motor que calcula as metas por fórmulas estudadas, a Dani que conversa mas não dá o número
+  da proposta, a segurança que roda sem IA e para o que um sinal de risco pede, e onde ficam os dados) e **"A pesquisa"** (a fase do
+  ritmo, na esfera: o número de fontes da DEC-295, por área, e as fontes mais fortes, com o nome, o ano e o link).
+- **Só o que existe:** cada frase sai do código ou dos documentos (o `app/motor.js` e a `toada.calcular_metas`,
+  DEC-174; os passos da proposta, DEC-187; a segurança do workflow 21, `sql/024`; a Política, DEC-186), e cabe no
+  [regulacao.md](pesquisa/regulacao.md): sem promessa de resultado, sem "substitui", sem "validado clinicamente". Os
+  protocolos ainda esperam a assinatura do CRN e do CREF (Q-155), e a página diz isso.
+- **As partículas como as fontes:** na cena "A pesquisa", o 3D acende exatamente uma partícula por fonte (as outras
+  apagam), como o "grupo pequeno" da cena do convite. O número vem do próprio texto da página, num lugar só.
+- **Os toques não mudam:** nada novo leva a outra página além dos links das fontes (que abrem o artigo); a ação
+  principal continua uma só (DEC-294).
+
+## DEC-295 — As fontes do Toada, contadas por script
+
+09/12/2026. Pedido do Jean, pelo orquestrador: o site diz quantas fontes o Toada usou, com o número real.
+
+- **Como conta:** o `scripts/contar_fontes.mjs` lê `docs/pesquisa/`, o `motor.md`, o `ia.md` e `conhecimento/` (os
+  protocolos que o banco recebe pelo workflow 04; o `sql/` não cita link) e grava o
+  [fontes.md](pesquisa/fontes.md), com o método, a tabela por área e a lista inteira. Uma fonte é um link único;
+  os links do próprio Toada não contam; citação sem link também não. O número é o mínimo que dá para conferir.
+- **Os números de 09/12/2026:** **910 fontes, sem repetir** (206 estudos, 115 diretrizes, normas e leis, e 589
+  outras); **413 na ciência** (treino, nutrição e saúde); por área, 265 do treino e do corpo, 122 da nutrição, 55 da
+  saúde, dos exames e da segurança, 65 da regulação e da privacidade, 337 do design e do produto e 128 da técnica (uma
+  fonte em duas áreas conta nas duas).
+- **O site cita só esses números.** Mudou a pesquisa: `node scripts/contar_fontes.mjs --gravar`, e o número do site
+  muda no mesmo par de PRs. O `--conferir` acusa o `fontes.md` velho e, com o `toada` ao lado, o número do site
+  diferente do contado.
+
+## DEC-294 — A Q-295 respondida: a chamada continua "Pedir para entrar"
+
+09/12/2026. Resposta do Jean, pelo orquestrador, à Q-295. Confirma a DEC-293: a ação principal da página inicial
+continua **"Pedir para entrar"**, no começo e no fim, e "Entrar no app" continua discreto no topo. Nada muda no fluxo
+nem no site.
 
 ## DEC-215 — A seção 7 do voz.md aprovada e publicada, com as palavras novas das listas de risco
 
@@ -59,8 +100,8 @@ de palavras de risco com palavras novas.
 ## DEC-212 — Os avisos no aparelho na entrega 1: a água, o "Avisos ligados" e a chave VAPID no banco
 
 09/12/2026. Saiu nos PRs 25 e 26 da entrega 1 (o grupo 5 do `docs/fase3/plano.md`): o `sql/043` com os workflows 50
-a 52 no `toada-sistema` e Você › Avisos (V8) com o service worker e a Política v7 no `toada`. Merge: primeiro o
-`toada-sistema`, depois o `toada` (que vem depois do PR da Política v6). **A chave VAPID no banco** (o pedido era a credencial do n8n), confirmada pelo orquestrador em 09/12/2026.
+a 52 no `toada-sistema` e Você › Avisos (V8) com o service worker e a Política v8 no `toada`. Merge: primeiro o
+`toada-sistema`, depois o `toada` (que vem depois do PR da Política v7, a da cidade). **A chave VAPID no banco** (o pedido era a credencial do n8n), confirmada pelo orquestrador em 09/12/2026.
 
 - **A chave VAPID é sorteada no banco**, na aplicação do `sql/043` (`toada.vapid`, 32 bytes do `pgcrypto`), e nunca sai
   dele a não ser para o workflow 51 assinar; a pública é calculada pelo 51 na primeira rodada do 50 (até 15 minutos
@@ -96,7 +137,7 @@ a 52 no `toada-sistema` e Você › Avisos (V8) com o service worker e a Políti
   escolhe 1 ou 2); de 14 a 17, no máximo 1 e o menor com o do responsável (R4), nenhum antes do vínculo confirmado
   (DEC-035), nenhum sobre peso, corpo ou calorias e sem o bom dia. Um `avisos_dia` do responsável fora do esperado
   vale 1, o padrão protetor, sem derrubar a rodada.
-- **A Política de Privacidade 2026-12-v7** (no `toada` e no `docs/juridico/politica.md`) ganha "Os avisos no
+- **A Política de Privacidade 2026-12-v8** (no `toada` e no `docs/juridico/politica.md`) ganha "Os avisos no
   aparelho": o que fica guardado, para onde vai, por quanto tempo, a base legal (a permissão) e o "Hoje:".
 - **O que espera:** o "Como receber" (o e-mail como reserva) e o pedido no Hoje ("Posso te lembrar...", jornada 1,
   passo 7), que entra com o Hoje (PR 20) usando o mesmo `Toada.avisos.ligar`; a renovação da inscrição pelo próprio
@@ -332,6 +373,269 @@ Substitui o visual da página inicial da DEC-151 (o conteúdo, a ordem e a açã
   o ritmo da página, e o rodapé diz que ele não mede nada da pessoa (regulacao.md).
 - **No `toada`:** `index.html`, `assets/design/pulso.css`, `assets/site/pulso.js`, `assets/vendor/three/` e os tokens
   (DEC-292), com o `verificar_design.mjs` (DEC-291). As capturas e o vídeo estão em [telas.md](design/telas.md).
+
+## DEC-254 — A entrega 3 sai sem a Polar se ela não fechar até quinta
+
+09/12/2026. Saiu no PR 1 da entrega 3 (os documentos), no `toada-sistema`. Pedido do Jean, pelo orquestrador.
+
+- **A ordem da entrega 3:** primeiro o que não depende de ninguém (os planos até 21 km, o preparo do dia, registrar a
+  atividade à mão e o clima), depois a Polar (DEC-084).
+- **Se a Polar não fechar até quinta, 10/12, à noite** (os amigos do Jean começam na sexta, 11/12), a entrega sai sem ela: os amigos registram à mão, como quem
+  não tem relógio (DEC-077), e a Polar entra depois, em PRs próprios, sem travar o resto. O passo a passo do que o Jean
+  faz para ela está em [fase3/ligar-polar.md](fase3/ligar-polar.md).
+
+## DEC-253 — A Polar: as credenciais, a chave do webhook e o token cifrado no banco
+
+09/12/2026. Saiu no PR 1 da entrega 3 (os documentos), no `toada-sistema`. Encaixe técnico da DEC-086 e da DEC-084,
+sem mudar o fluxo.
+
+- **A credencial do n8n:** uma só, do tipo Basic Auth, com o nome exato **"Polar AccessLink (Toada)"** (o Client ID e o
+  Client secret do cliente da AccessLink). O 43 troca o código pelo token com ela, e o 49 cria e religa o webhook. Até o
+  Jean criar, o id fica `pendente` no `scripts/credenciais.json` e os workflows que a usam ficam desligados (DEC-188).
+- **O Client ID na página de autorização:** o botão de V9a leva a pessoa a `flow.polar.com/oauth2/authorization`, que
+  pede o Client ID. Ele vai no segredo **`POLAR_CLIENT_ID`** do `toada`, gravado pela Action "Publicar o site" só no que
+  vai para o Pages, como o `N8N_URL` (DEC-128). O Client ID não é segredo (aparece no endereço para quem conecta), mas
+  não fica escrito no repositório.
+- **O `state`:** o 43 cria um `state` aleatório de uso único, guardado só como resumo (SHA-256), que vale 10 minutos e
+  diz de quem é a volta; a volta sem `state` válido não grava nada.
+- **A chave de assinatura do webhook:** a Polar a devolve uma vez, quando o webhook é criado (`POST /v3/webhooks`). O 49
+  cria o webhook na primeira rodada (a Polar manda um *ping* que o 45 precisa responder com 200, então o 45 liga no
+  mesmo Merge, antes da primeira rodada do 49) e grava a chave numa tabela própria do banco, que nenhuma tela lê; o 45 confere o
+  HMAC SHA-256 de cada aviso pelo banco, com ela.
+- **O token da pessoa:** cifrado no banco (`pgp_sym_encrypt` do pgcrypto), numa tabela separada da conexão, com uma
+  chave aleatória criada pelo próprio SQL e guardada numa tabela que só as funções dos relógios leem. Protege o token de
+  uma cópia de tabela, de um log e de uma tela; não protege de quem tem o banco inteiro (Q-285). O token nunca sai do
+  banco a não ser para o nó que chama a Polar, e nunca vai a log, tela ou IA (DEC-085).
+
+## DEC-252 — O clima pela cidade, no Open-Meteo
+
+09/12/2026. Saiu no PR 1 da entrega 3 (os documentos), no `toada-sistema`. Encaixe do workflow 63 (`clima_dia`).
+
+- **De onde:** o Open-Meteo (sem chave, gratuito para uso não comercial, que é o do Toada, DEC-203): a busca da cidade
+  (geocoding) e a previsão do dia (a temperatura máxima e a da hora do treino, a umidade). Só o nome da cidade e as
+  coordenadas dela saem do Toada; nenhum dado da pessoa.
+- **A cidade (`cidade`, dados.md):** a pessoa diz uma vez, no próprio T5, quando ela falta e o clima ajudaria (o
+  "Aos poucos" do dicionário): uma linha "Clima: diga a sua cidade" no "Antes de sair", que abre um passo com o campo e
+  "Salvar" (2 toques e a digitação). Sem cidade, T5 não mostra o clima e nada mais muda. Ela muda ou apaga a cidade no
+  mesmo passo. A cidade entra na Política no PR que a coleta.
+- **Quando:** o 63 roda todo dia às 5h (Brasília) para as cidades das pessoas com corrida, caminhada ou bike, e guarda
+  um dia por cidade (`clima_dia`), sem `pessoa_id`. A cidade que ninguém usa sai na limpeza.
+- **Para que serve agora:** o "Antes de sair" de T5 (o calor muda a água e o sal) e o contexto da análise da sessão
+  (peça 18). A meta de água do dia com o treino e o calor (peça 3) é do 34 (entrega 1): o `sql` da entrega 3 deixa
+  pronta a conta (`toada.agua_treino_calor`), e o 34 passa a somá-la num PR da base.
+
+## DEC-251 — Os planos até 21 km por regra fixa, até os protocolos aprovados
+
+09/12/2026. Saiu no PR 1 da entrega 3 (os documentos), no `toada-sistema`. Os protocolos `treino.corrida`,
+`treino.bike` e `nutricao.hidratacao-sodio` seguem em rascunho para o CREF e o CRN (Q-155); até a aprovação, o motor
+usa só os **limites fixos** e os modelos já citados nos protocolos, com `protocolo_usado` = "regra fixa", como as metas
+(DEC-174).
+
+- **Os modelos:** corrida do zero aos 5 km (9 semanas, 3 vezes, caminhada e corrida alternadas, o Couch to 5K do NHS,
+  Q-286); de 5 a 10 km (8 semanas); de 10 a 21 km (14 semanas, o longão até 18 km); manter, para quem já passa dos 21
+  km. Caminhada por tempo, de 5 em 5 minutos por semana, até 150 a 300 minutos na semana. Bike por tempo, como a
+  corrida. Escolhido pelo `maior_treino_recente` e pela `experiencia` de cada modalidade.
+- **Por cima de tudo (limite 9):** nenhuma sessão passa de 10% acima do maior treino dos últimos 30 dias (na primeira
+  semana, o começo da faixa, DEC-068); de 14 a 17, 5% e no máximo 10 km (limite 14). Acima de 21,1 km, nunca fora do
+  Modo profissional. A conta é feita na hora de mostrar T5, com os registros do dia.
+- **A semana mais leve:** a cada 4 semanas, 25% a menos, sem tiros. Tiros só depois de 4 semanas de base, uma sessão
+  por semana.
+- **As zonas:** pela fala e pelo esforço (leve 2 a 4, moderada 5 a 6, forte 7 a 9). A FC por fórmula fica para
+  quando a pessoa pedir (não sai nesta entrega).
+- **O gasto (peça 2):** o MET do Compendium 2024 pela velocidade (corrida, caminhada, bike) e pelos minutos; com o
+  peso da última pesagem. De 14 a 17, nenhuma caloria sai (DEC-063).
+- **O preparo do dia (peça 3, só a parte de antes de sair):** a água antes (até 500 ml até 30 minutos antes) e, em
+  treino de mais de 1 hora, levar água; o sal só quando o treino passa de 2 horas, ou de 1 hora com 30 °C ou mais, e
+  só com 18 ou mais, `condicoes_saude` respondido sem pressão alta, doença renal nem coração, sem gestação e sem alerta
+  (limite 8, DEC-029); o que comer antes, em treino longo, como texto fixo (sem número de caloria).
+
+## DEC-250 — O plano de corrida, caminhada e bike no workflow 42, sem esperar o 40
+
+09/12/2026. Saiu no PR 1 da entrega 3 (os documentos), no `toada-sistema`. A entrega 3 corre em paralelo com a 2
+(musculação), que é dona do 40, do 41 e do 44 e do plano da semana; para as duas não mexerem no mesmo lugar:
+
+- **O plano de corrida, caminhada e bike** (`plano_corrida`, `plano_bike`) fica numa tabela própria
+  (`planos_cardio`, uma linha por pessoa e modalidade: o modelo, a semana 1 e o `protocolo_usado`) e no workflow 42,
+  que já grava as atividades. O 42 devolve a semana de cada modalidade (quantas sessões e quais) e **a próxima sessão
+  da semana que ainda não foi feita**; T5 mostra essa. O dia da semana de cada sessão fica com o plano da semana (o 40,
+  da entrega 2), que lê a semana do cardio pela `toada.cardio_semana` em vez de montá-la.
+- **As telas:** T5 (`app/treino/corrida.html`) e T6 (`app/treino/registrar.html`) são da entrega 3; T (a seção Treino)
+  e T7 (o Histórico) são da 2, e ligam para T5 e T6 e leem as atividades pelo 42 (`POST /atividades`).
+- **A Polar** segue nos workflows 43, 45, 47, 48 e 49 (DEC-084). O 47 não chama o 44 enquanto o 44 não existir: os
+  sinais do deload com o relógio (17.16) entram com o 44.
+- **Os meus dados e o apagar por parte:** a `toada.meus_dados` e a `toada.apagar_perfil` são de todas as entregas, e as
+  quatro sessões em paralelo as reescreveriam umas por cima das outras. O SQL da entrega 3 não as reescreve: as
+  atividades e os relógios entram nelas num PR curto, depois do Merge das entregas 1 e 2, a partir da versão da `main`
+  daquele momento. Até lá, a exclusão da conta já apaga tudo (`ON DELETE CASCADE`).
+
+## DEC-239 — Os cortes do teste de campo pela tabela de Cooper, valendo (Q-284)
+
+09/12/2026. Resposta do Jean, pelo orquestrador: os cortes entram valendo, e não em rascunho, com a referência do
+teste de Cooper. Saiu no PR do ciclo do treino (entrega 2, o sql/038 e o workflow 44), no `toada-sistema`.
+
+- **A referência:** Cooper, K. H. (1968), "A means of assessing maximal oxygen uptake", JAMA 203: 201-204, na tabela
+  de normas de 12 minutos publicada pela Topend Sports (lida em 09/12/2026).
+- **O que mudou:** os cortes de antes (1,6 e 2,2 km) são os dos homens de 20 a 29 anos. A tabela pede outros para as
+  mulheres e para as outras idades, e agora eles valem por sexo e idade:
+
+  | Faixa | Homens: "começando" abaixo de | Homens: "já treina" a partir de | Mulheres: "começando" abaixo de | Mulheres: "já treina" a partir de |
+  |---|---|---|---|---|
+  | 18 a 29 | 1.600 m | 2.200 m | 1.500 m | 1.800 m |
+  | 30 a 39 | 1.500 m | 1.900 m | 1.400 m | 1.700 m |
+  | 40 a 49 | 1.400 m | 1.700 m | 1.200 m | 1.500 m |
+  | 50 ou mais | 1.300 m | 1.600 m | 1.100 m | 1.400 m |
+
+  Entre os dois cortes, ou se caminhou, "voltando". "Começando" é abaixo do Poor da tabela; "já treina", do Average
+  para cima.
+- **O que a tabela não diz:** ela começa aos 20; de 18 a 19, vale a faixa de 20 a 29. Sem o sexo ("prefiro não
+  dizer"), valem os cortes dos homens, os mais altos: na dúvida, o nível mais leve. De 14 a 17, nenhum teste (DEC-237).
+- **Fato e opinião:** os números são da tabela (fato); levar "Poor" a "começando" e "Average" a "já treina" é a regra
+  do Toada (opinião), aprovada pelo Jean.
+
+## DEC-238 — As respostas do Jean sobre a musculação (Q-280 a Q-283)
+
+09/12/2026. Respostas do Jean, pelo orquestrador. Saiu no PR da musculação (entrega 2, o sql/037 e o workflow 41), no
+`toada-sistema`, e nas telas do treino, no `toada`.
+
+- **O esforço (Q-280):** fica o "como foi" de 1 a 5, vezes 2, na carga da sessão (DEC-233). Nada muda na tela.
+- **A dor na articulação em "Outro lugar" (Q-281):** a folha do "Senti dor" pergunta "Em qual parte?" (punho,
+  cotovelo, quadril, tornozelo ou "Outra parte") antes da 7.3. Com a parte escolhida, a lesão entra com a região, a 7.3
+  sai com ela e os exercícios da região saem da sessão. No "Outra parte", a lesão fica como `outra` e a tela só diz para
+  parar o exercício. Toques: "Senti dor" › "Outro lugar" › "Na articulação" › a parte › "Pronto", 5 (o pescoço não
+  entrou: não está nas regiões do catálogo das lesões).
+- **De 14 a 17, a série a mais (Q-282):** primeiro as repetições até 15, depois a terceira série com a mesma carga
+  (as repetições voltam ao início da faixa), e só então a carga, nas mesmas regras de folga e de prazo. A terceira série,
+  depois de feita uma vez, fica (`toada.series_adolescente`); na semana leve e na versão leve, sai uma série, como para
+  todos.
+- **A dor no peito nos eventos de segurança (Q-283):** o "Senti dor" no peito conta na tela Segurança das pessoas, sem
+  pessoa nem texto, com a origem `pessoa` (a regra da `eventos_seguranca` passou a aceitá-la).
+
+## DEC-237 — O teste de campo: uma oferta, o resultado vira o nível de corrida
+
+09/12/2026. Saiu no PR do ciclo do treino (entrega 2, o sql/038 e o workflow 44), no `toada-sistema`.
+
+- **Quem recebe a oferta (DEC-060):** quem tem 18 ou mais, tem corrida nas modalidades e tem conta há 2 semanas, sem
+  triagem positiva (o modo cuidado, a gestação, o problema no coração), sem alerta de segurança e sem lesão aberta. A
+  oferta é uma só: a `toada.teste_campo_oferta` a registra quando cabe (para a pergunta do dia no Hoje, da sessão da
+  base), e ela fica até a pessoa aceitar ou recusar. De 14 a 17, nunca.
+- **O teste:** correr ou caminhar 12 minutos num ritmo confortável; a pessoa registra a distância e se precisou
+  caminhar. O Toada não grava o percurso.
+- **O resultado:** pelos cortes da tabela de Cooper, por sexo e idade (DEC-239): abaixo do "fraco", "começando"; até o
+  "abaixo da média", ou se caminhou, "voltando"; da média para cima, "já treina". O nível vira a experiência de corrida
+  (o plano se monta de novo, com o ciclo mantido). Os testes repetidos de Evolução (E9) só comparam (DEC-063).
+- **O que muda no entrada.md:** o teste era 1 km com o tempo, gravado em `teste_fisico`; passa a ser 12 minutos com a
+  distância, gravado em `testes_campo`, como na prancheta aprovada (`prototipo/treino/teste-campo.html`).
+- **O que ainda não sai:** a oferta chega pela pergunta do dia no Hoje, que é da sessão da base (o 23 chama a
+  `toada.teste_campo_oferta`); até lá, a tela do teste existe, mas nada leva a ela. O teste aceito não vira a atividade
+  do dia em T5 (isso entra com a corrida, entrega 3). Depois de "apagar a saúde", a linha do teste sai, e a oferta
+  pode voltar uma vez (a pessoa pediu para apagar).
+
+## DEC-236 — Na semana leve, o treino é a versão mais leve
+
+09/12/2026. Saiu no PR do ciclo do treino (entrega 2, o sql/038 e o workflow 44), no `toada-sistema`.
+
+- Na semana leve (pelo calendário ou pelos sinais aceitos), o treino de hoje já abre na versão mais leve de T2 (uma
+  série a menos por exercício e a mesma carga, sem subir), e o "Começar" sempre começa assim. Com 2 ou 3 séries, uma a
+  menos fica perto da metade, que é a forma do deload da pesquisa (treino-profissional.md, seção 4).
+- A prancheta de T10 dizia "a carga um pouco menor"; vale a mesma carga, como na regra fixa da pesquisa.
+
+## DEC-235 — A semana leve pelo calendário e pelos sinais, como proposta
+
+09/12/2026. Saiu no PR do ciclo do treino (entrega 2, o sql/038 e o workflow 44), no `toada-sistema`.
+
+- **O calendário:** a última semana do ciclo é leve (6 semanas para adultos e 4 de 14 a 17, sql/037). Ela é pulada
+  quando uma semana leve pelos sinais veio nas 2 semanas antes dela.
+- **Os sinais (motor.md, peça 14), nos últimos 7 dias, um basta:** a disposição baixa ("Com cansaço" ou "Com dor") em
+  2 treinos; a carga da semana 30% ou mais acima da média das 4 anteriores (com pelo menos 3 delas com treino); as
+  repetições da primeira série caindo com a mesma carga em 2 sessões seguidas no mesmo exercício; e a dor (uma lesão
+  nova, ou o cansaço do músculo anotado em 2 treinos). Sem relógio, a VFC e a FC ficam para a entrega das integrações;
+  o sono, para quando o Toada perguntar.
+- **A proposta:** nasce ao abrir T10, para a semana seguinte, uma vez por semana, com os sinais escritos. Não nasce
+  com a conta pausada, o treino pausado, as propostas pausadas por um alerta, na semana leve, a menos de 2 semanas da
+  leve do calendário, nem nas 3 semanas depois de outra aceita. "Aplicar" deixa a semana seguinte leve; "Agora não"
+  não volta naquela semana.
+- **Onde fica:** na tabela `semanas_leves`, e não nas propostas da Dani (sql/031), que só aceitam meta; juntar as duas
+  fica para quando a Dani puder propor treino.
+- **As séries por grupo em T10:** peito, costas, pernas e ombros, contra a faixa do nível (começando 4 a 8, voltando
+  6 a 10, já treina 10 a 20, de 14 a 17 4 a 8), em rascunho até o CREF (DEC-232). A série conta inteira em cada grupo
+  que o exercício trabalha (o supino entra em peito e em ombros), e a do treino em andamento já conta.
+- **Quando a proposta some:** com o treino pausado, o modo cuidado ou as propostas pausadas, a proposta que já existia
+  não aparece e não pode ser respondida.
+
+## DEC-234 — O "Senti dor" no treino, com texto fixo e sem IA
+
+09/12/2026. Saiu no PR da musculação (entrega 2, o sql/037 e o workflow 41), no `toada-sistema`.
+
+- **Onde:** "Senti dor" fica em T3, no treino em andamento (arvore.md). A pessoa diz onde (ombro, joelho, costas ou
+  outro lugar) e como (cansaço do músculo, dor na articulação ou dor no peito). Sem conversa e sem IA: o texto é o fixo
+  da segurança (`toada.texto_fixo`), na faixa da pessoa.
+- **Dor no peito:** abre o alerta `dor_peito` (origem `pessoa`), mostra a 7.1 (parar, o SAMU 192), termina a sessão e
+  pausa o treino até o alerta fechar ("Já fui atendido", DEC-175).
+- **Dor na articulação:** grava a lesão da região (costas vira lombar; outro lugar vira `outra`), mostra a 7.3 com a
+  região ("Vou tirar os exercícios do joelho...") e tira da sessão os exercícios que carregam a região (ficam marcados
+  na sessão, e a série deles é recusada enquanto a lesão estiver aberta). Em outro lugar, a região vem de uma lista
+  curta (DEC-238); só no "Outra parte" a 7.3 não sai.
+- **Cansaço do músculo:** só fica anotado na sessão, sem texto de segurança.
+- **O que fica de fora:** o alerta aberto por aqui não avisa o responsável de 14 a 17 (o aviso segue na Q-225). Ele
+  conta nos eventos de segurança do administrador, com a origem `pessoa` (DEC-238).
+
+## DEC-233 — O esforço da musculação é o "como foi" vezes 2
+
+09/12/2026. Saiu no PR da musculação (entrega 2), no `toada-sistema`. Confirmada pelo Jean (Q-280, DEC-238).
+
+- O fim do treino (T4) pergunta "Como foi?" de 1 a 5. O esforço da sessão é esse número vezes 2 (de 2 a 10, a escala
+  da percepção de esforço da sessão), e a carga da sessão é o esforço vezes os minutos (motor.md, peça 13; a coluna
+  `carga_sessao`, gerada no banco). O histórico mostra "esforço 8 × 52 min".
+- A sessão esquecida aberta (mais de 12 horas) fecha sozinha quando a pessoa começa outra, sem o "como foi": a
+  carga dela fica vazia e não entra na soma da semana.
+
+## DEC-232 — A musculação usa o catálogo e os protocolos em rascunho até o CREF assinar
+
+09/12/2026. Saiu no PR da musculação (entrega 2), no `toada-sistema`.
+
+- Enquanto o profissional de educação física não assina (Q-155), o plano e o treino usam o catálogo
+  (`conhecimento/exercicios.json`) e os protocolos de treino no estado em que estão publicados, pela view
+  `toada.exercicios_em_uso` (o aprovado; sem aprovado, o mais novo publicado). A resposta leva `rascunho: true`, e o
+  app diz isso na tela. Quando o CREF aprovar, a view passa a usar o aprovado sem mudar nada no resto.
+- Os amigos do Jean (DEC-203) usam com essa marca; a assinatura continua tarefa antes de abrir para mais gente.
+
+## DEC-231 — O plano de musculação por regra fixa, sem IA
+
+09/12/2026. Saiu no PR da musculação (entrega 2, o sql/037 e o workflow 40), no `toada-sistema`.
+
+- **A semana** é a mesma do modelo do app (`app/motor.js`, `semana()`), portada para o banco (`toada.semana_modelo`):
+  os dias, a divisão (corpo inteiro até 3 dias de musculação, superior e inferior com 4 ou mais), a perna leve antes do
+  treino longo e a corrida longa. Os dias de partida: 1 dia na quarta; 2 na segunda e na quinta; 3 na segunda, quarta
+  e sexta; 4 na segunda, terça, quinta e sexta; 5 na segunda, terça, quarta, sexta e sábado. A pessoa muda em T9
+  ("Mudar o dia").
+- **Os exercícios** saem do molde de 5 padrões de movimento de cada treino (treino.divisoes-por-dias), na ordem de
+  escolha do local. Em casa, a lista só com o peso do corpo, até os equipamentos serem perguntados. São escolhidos na
+  hora de abrir o treino, então uma lesão nova vale no mesmo dia.
+- **O volume** pela faixa e pela experiência (treino.volume-intensidade): de 14 a 17, 2 × 10 a 15 com 3 de folga, só os
+  exercícios liberados e do nível iniciante, ciclo de 4 semanas; quem começa, 2 × 10 a 12; quem já treina ou volta,
+  3 × 8 a 12. O ciclo é de 6 semanas (a prancheta mostra 4; vale o protocolo).
+- **A carga sugerida** pela dupla progressão (treino.progressao-deload): todas as séries no topo da faixa com folga,
+  sobe um degrau (2,5 kg em máquina e polia, 2 kg em barra e halteres) e as repetições voltam ao início; o degrau acima
+  de 5% da carga espera as repetições até 20; duas sessões abaixo do início da faixa voltam um degrau; com alerta
+  aberto, a mesma carga. De 14 a 17 (treino.adolescentes): as repetições nunca passam de 15, a carga só sobe com a
+  folga de 3 dita pela pessoa, nunca nas 3 primeiras semanas do exercício (a técnica antes da carga) e no máximo a cada
+  2 semanas; antes da carga, uma série a mais (DEC-238).
+- **LGPD:** os planos, as sessões e as séries entram no "Baixar meus dados" e saem com "Apagar a saúde" e "Apagar
+  tudo" (a `toada.meus_dados` e a `toada.apagar_perfil` refeitas a partir do sql/031).
+- **Fica de fora:** o modo cuidado não monta plano; a IA do workflow 40 e as propostas de treino da Dani ficam para
+  depois da entrega 2 (o plano é o da regra até lá).
+
+## DEC-230 — A entrega 2 (musculação) em PRs empilhados
+
+09/12/2026. Saiu no PR da musculação (entrega 2), no `toada-sistema`. Pedido do Jean, pelo orquestrador: a musculação
+no ar e testada até 10/12, para os amigos começarem em 11/12.
+
+- **Os pares, na ordem do Merge:** (1) o sql/037 com os workflows 40 e 41 (`toada-sistema`) e (2) as telas T, T2, T3,
+  T4, T7, T8 e T9 (`toada`); depois, (3) o ciclo, o deload e o teste de campo (o sql/038, o workflow 44, `toada-sistema`)
+  e (4) as telas T10 e do teste de campo (`toada`).
+- **O que a base faz:** o workflow 23 chama a `toada.treino_do_hoje` no lugar do treino vazio, o Treino entra na
+  navegação das telas reais e a ação principal do Hoje passa a "Começar o treino de hoje". Combinado pelo orquestrador
+  com a sessão da base.
 
 ## DEC-207 — O "Trocar e-mail" do responsável pelo padrão de mercado (a confirmar pelo Jean)
 

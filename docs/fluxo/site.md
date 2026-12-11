@@ -64,6 +64,8 @@ o Toada não é, de 14 a 17 anos, os dados, por que só por convite, as pergunta
 | 3 | Para quem é | Quem quer evoluir na academia: começar, voltar, ganhar massa, perder gordura ou ser mais saudável; musculação, corrida, caminhada, bike ou tudo junto | — |
 | 4 | Como funciona | Quatro passos: o começo de uns 2 minutos; o Hoje diz o que fazer; registrar sem trabalho (foto do prato, código de barras, água em um toque, o treino em poucos toques); a evolução aparece | — |
 | 5 | A Dani | O que ela faz (sugere, estima, ajusta o dia, puxa conversa quando a pessoa some, sem cobrança) e como fala (sem culpa); cada número diz de onde veio e pode ser corrigido | — |
+| 5a | Por dentro (DEC-296) | Como o Toada funciona por dentro, para quem não é técnico: o motor calcula as metas por fórmulas estudadas, a mesma conta no app e no servidor; a Dani conversa, mas o número da proposta sai da conta do servidor, um passo por vez e dentro dos limites, e a pessoa aceita ou recusa; a segurança roda sem IA e, diante de um sinal de risco, troca a resposta da IA por um texto escrito antes e para o que o sinal pede (o treino, o déficit ou as propostas); o servidor e o banco ficam no Brasil, e a IA de fora só com a autorização da pessoa | — |
+| 5b | A pesquisa (DEC-295, DEC-296) | Quantas fontes o Toada usou (o número do [fontes.md](../pesquisa/fontes.md)), por área, e as mais fortes, com o nome, o ano e o link; que os protocolos ainda esperam a assinatura do CRN e do CREF (Q-155) | Abrir uma fonte (o link sai do site) |
 | 6 | O que o Toada não é | Não é nutricionista nem profissional de educação física; não promete resultado; estima e sugere; nos sinais de atenção, a Dani pausa as metas e indica um profissional; a frase fixa de [regulacao.md](../pesquisa/regulacao.md) | — |
 | 7 | De 14 a 17 anos | O modo próprio: sem meta de perder peso nem déficit, sem fotos do corpo, mais protegido, com um responsável que vê só o que é dele | — |
 | 8 | Seus dados | Dado de saúde é sensível; o Toada pede só o que usa e diz para quê; você vê, corrige, baixa e apaga; o que vai à IA; sem venda de dado nem publicidade | "Política de Privacidade" (link) |
@@ -84,12 +86,13 @@ sem número de quilos (DEC-011, [regulacao.md](../pesquisa/regulacao.md)).
 | De um guia ao pedido enviado | 4 | "Pedir para entrar" no fim do guia e os 3 do pedido |
 | Do Início a um guia | 2 | "Guias" no rodapé; o guia |
 | Do Início a uma resposta frequente | 1 | abrir a pergunta |
+| Do Início a uma fonte da pesquisa | 1 | o link da fonte, na parte "A pesquisa" (abre o artigo, fora do site) |
 | Do Início ao app (quem já tem conta) | 1 | "Entrar no app" |
 
 ## O Pulso: a página inicial como uma batida (DEC-290)
 
-A página inicial conta as mesmas 12 partes, na mesma ordem e com o mesmo texto da tabela acima (o topo e o rodapé
-ficam como são; as 10 do meio viram cenas); o Pulso só muda **como** elas aparecem (DEC-039: o design decide o como, nunca o quê). "Toada" é ritmo: cada parte é uma cena com uma
+A página inicial conta as mesmas partes, na mesma ordem e com o mesmo texto da tabela acima (o topo e o rodapé
+ficam como são; as do meio viram cenas, numeradas em ordem; "A pesquisa" ocupa duas); o Pulso só muda **como** elas aparecem (DEC-039: o design decide o como, nunca o quê). "Toada" é ritmo: cada parte é uma cena com uma
 **fase** (o ritmo da página) e uma **forma** do mesmo objeto, o "o" do logotipo feito de partículas.
 
 | # | Parte | Fase (por minuto) | Forma | Por quê |
@@ -98,6 +101,9 @@ ficam como são; as 10 do meio viram cenas); o Pulso só muda **como** elas apar
 | 3 | Para quem é | Aquecimento (~86) | a onda | o corpo começa a se mexer |
 | 4 | Como funciona | Ritmo (120) | a onda | os quatro passos, no compasso |
 | 5 | A Dani | Esforço (~158) | o túnel | o ponto mais forte da página |
+| 5a | Por dentro | Esforço | o túnel | dentro do túnel: a parte de dentro do app, logo depois da Dani |
+| 5b | A pesquisa: o número e as áreas | Ritmo (120) | a esfera com uma partícula acesa por fonte (DEC-296) | as fontes juntas, uma a uma |
+| 5b | A pesquisa: as principais fontes | Ritmo | a mesma esfera | a lista, com o link de cada uma |
 | 6 | O que o Toada não é | Pausa (~64) | o anel | nos sinais de atenção, a Dani pausa as metas: a página pausa junto |
 | 7 | De 14 a 17 anos | Recuperação (~73) | a esfera | mais protegido |
 | 8 | Seus dados | Recuperação | a esfera | fechado, guardado |
@@ -119,7 +125,7 @@ ficam como são; as 10 do meio viram cenas); o Pulso só muda **como** elas apar
   página**, nunca um dado da pessoa: o leitor de tela ouve "O ritmo da página, não uma medição sua", e o rodapé diz
   "O ritmo da página é só o desenho do site: não mede nada de você."
 - **Os toques não mudam:** "Pedir para entrar" continua a 1 toque do início, no começo (a parte 2) e no fim (a
-  chamada única, DEC-293), e "Entrar no app" continua discreto no topo.
+  chamada única, DEC-293 e DEC-294), e "Entrar no app" continua discreto no topo.
 - **Dois modos** (DEC-291): o **leve** é o padrão (sem JavaScript também): o anel desenhado, respirando devagar, e as
   partes com a altura do texto. O **3D** entra por cima só no aparelho que aguenta; fica no leve com "Reduzir
   movimento" (aí o anel também fica parado), "Economia de dados", aparelho com menos de 4 núcleos ou de 4 GB, sem
@@ -183,6 +189,8 @@ No `toada`, em `prototipo/site/` (com `noindex`), com as capturas em [telas.md](
 3. Os guias (SI7), um PR por guia; os guias 5, 6 e 9 depois da leitura jurídica do Jean (DEC-036).
 3a. **Feito (09/12/2026):** o Pulso na página inicial (DEC-290 a DEC-293): o 3D, as cenas, os gestos, a versão leve,
    com a pesquisa em [site-3d.md](../pesquisa/site-3d.md).
+3b. **Feito (09/12/2026):** "Por dentro" e "A pesquisa" na página inicial (DEC-295, DEC-296), com as fontes contadas
+   pelo `scripts/contar_fontes.mjs` ([fontes.md](../pesquisa/fontes.md)).
 4. **Feito (06/12/2026):** a Política de Privacidade com o pedido de acesso e o tempo de uso
    ([politica.md](../juridico/politica.md)), aprovada pelo Jean com a base legal do tempo de uso e o contato de
    privacidade ajustados (DEC-152, DEC-159), na página `privacidade/`; a versão 2026-12-v2 trouxe a seção da Dani,
@@ -192,12 +200,14 @@ No `toada`, em `prototipo/site/` (com `noindex`), com as capturas em [telas.md](
    2026-12-v5, também de 09/12/2026, "Quem cuida dos seus dados", com o controlador e o encarregado como "Admin" e o
    contato de privacidade (DEC-204), e o que o responsável de 14 a 17 vê, com os exames (DEC-200, DEC-206); e a
    2026-12-v6, também de 09/12/2026, a troca do responsável pelo adolescente, a qualquer hora (DEC-208), e o exame de
-   14 a 17 lido pela Anthropic como o de adulto, sem a Dani conversar sobre ele (DEC-209).
+   14 a 17 lido pela Anthropic como o de adulto, sem a Dani conversar sobre ele (DEC-209); e a 2026-12-v7, também de
+   09/12/2026, a cidade para o clima do dia, com o Open-Meteo (DEC-252), aprovada pelo Jean como está; e a 2026-12-v8, de
+   11/12/2026, os avisos no aparelho, com o serviço de push (DEC-212).
 
 ## Questões abertas para o Jean
 
-- Q-295: a chamada única da página inicial continua "Pedir para entrar", ou vira "Entrar no app" (ver
-  [questoes-abertas.md](../questoes-abertas.md)).
+- Q-296: publicar a lista inteira das fontes numa página do site, ou manter só as principais na página inicial (ver
+  [questoes-abertas.md](../questoes-abertas.md)). A Q-295 virou a DEC-294: a chamada continua "Pedir para entrar".
 
 As anteriores: as do site viraram as DEC-154 e DEC-155, e as do pedido, a DEC-153 (06/12/2026). A Q-270 (o site indexado)
 virou a DEC-205 (09/12/2026).

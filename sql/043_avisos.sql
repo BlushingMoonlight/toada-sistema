@@ -292,7 +292,7 @@ BEGIN
     RETURN jsonb_build_object('ok', false, 'motivo', 'inscricao_invalida');
   END IF;
   IF v_f = 'sem_consentimento' THEN
-    -- O texto do consentimento é o de V8 (avisos-v1, o mesmo do voz.md e da Política v7).
+    -- O texto do consentimento é o de V8 (avisos-v1, o mesmo do voz.md e da Política v8).
     IF p_dados ->> 'versao' IS DISTINCT FROM 'avisos-v1' THEN RETURN jsonb_build_object('ok', false, 'motivo', 'versao_invalida'); END IF;
     v_c := toada.mudar_consentimento(p_pessoa, 'avisos', true, p_dados ->> 'versao');
     IF NOT (v_c ->> 'ok')::boolean THEN RETURN jsonb_build_object('ok', false, 'motivo', v_c ->> 'motivo'); END IF;
