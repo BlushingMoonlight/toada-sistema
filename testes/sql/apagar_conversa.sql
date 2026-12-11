@@ -1,4 +1,4 @@
--- testes/sql/apagar_conversa.sql — O teste de "Apagar a conversa" em V7 (sql/047, DEC-217): saem as mensagens, o
+-- testes/sql/apagar_conversa.sql — O teste de "Apagar a conversa" em V7 (sql/046, DEC-217): saem as mensagens, o
 -- resumo e as propostas, e as metas ficam; só a conversa da própria pessoa; o teto do dia continua contando com as
 -- mensagens de hoje que saíram (também com "tudo"), e a de ontem não conta; os meus dados com a contagem; o arquivo
 -- rodando de novo.
@@ -7,7 +7,7 @@
 -- Nenhum dado de pessoa real: e-mails @exemplo.test, a Ana (32) de jornadas.md e a Bia, inventada.
 
 -- O arquivo roda de novo sem estragar nada.
-\i sql/047_apagar_conversa.sql
+\i sql/046_apagar_conversa.sql
 
 ALTER TABLE toada.pessoas DISABLE TRIGGER pessoa_aceita;
 

@@ -10,11 +10,29 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-285**. (A Q-129, a Q-228 e a Q-229 ficaram sem uso. As Q-273 a Q-277 e as Q-280 a Q-282 são de outros PRs em paralelo.)
+Próximo número livre: **Q-302**. (A Q-129, a Q-228 e a Q-229 ficaram sem uso; as Q-275 a Q-277 são de outros PRs em paralelo.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
 ## Em aberto
+
+**Do "Trocar e-mail" do responsável** (DEC-213)
+- **Q-297** Os textos que o `voz.md` não tinha e entraram provisórios no "Trocar e-mail" (V12): a linha "E-mail do novo
+  responsável" com "convite enviado em", na tela de troca "O convite, com o código, vai para este e-mail.", antes do
+  vínculo confirmado "O convite de antes deixa de valer.", depois "Ela dá as autorizações dela, e o seu responsável de
+  agora recebe um e-mail avisando da troca.", e as recusas "Esse já é o e-mail do seu responsável. Escreva o da outra
+  pessoa." e "Com a exclusão da conta em andamento, o responsável não muda.". O convite à pessoa nova é o mesmo do
+  primeiro convite (6.9), e o aviso ao e-mail antigo é o rascunho do 6.9. Sugestão: o Jean lê nas capturas e no 6.9 e,
+  se servirem, entram no `voz.md` como estão. (`design/voz.md`, `design/telas.md`)
+- **Q-298** Avisar o e-mail antigo já quando o convite da troca sai, para o adulto saber antes de a troca valer (o
+  desenho que a DEC-208 deixou para o PR dos textos). Hoje o aviso sai só quando a troca vale. Sugestão: manter assim:
+  avisar antes diria ao responsável de agora cada convite que o adolescente manda, inclusive os que ninguém confirma, e
+  ele já fica sabendo quando a troca vale. (`fluxo/arvore.md`, V12; `design/voz.md`, 6.9)
+- **Q-299** A troca sem prazo: o e-mail de um terceiro fica no vínculo `trocando` enquanto ninguém confirma. O convite
+  também não tem prazo próprio (só o código vale 10 minutos, e a conta que nunca teve a confirmação sai em 90 dias,
+  DEC-140), mas a troca fica ao lado de um vínculo confirmado, que não vence. Sugestão: a troca que ninguém confirmou
+  em 7 dias sai na limpeza diária, com o e-mail, e o adolescente manda outra se quiser. (`fluxo/arvore.md`, V12;
+  `sql/044`)
 
 **Das telas reais do Hoje e da conversa** (PR 20, DEC-211)
 - **Q-278** Os textos que o `voz.md` não tinha e entraram provisórios nas telas reais: a conversa fechada de 14 a 17
@@ -26,7 +44,7 @@ Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas qu
   Sugestão: o Jean lê nas capturas e, se servirem, eles entram no `voz.md` como estão. (`design/voz.md`, `design/telas.md`)
 
 **De "Apagar a conversa"** (V7, DEC-217)
-- **Q-284** Os textos de V7 que entraram provisórios: o vazio ("Nada guardado" com "A Dani ainda não guarda lembranças
+- **Q-301** Os textos de V7 que entraram provisórios: o vazio ("Nada guardado" com "A Dani ainda não guarda lembranças
   sobre você. Quando guardar, elas aparecem aqui, com a data, e você apaga quando quiser.", no lugar da frase do
   `voz.md`, que dizia que o que a pessoa conta já aparece ali), a confirmação ("Apagar a conversa?" e "As mensagens com
   a Dani, o resumo que ela guarda da conversa e as propostas dela saem do Toada. As suas metas ficam como estão. Isto
@@ -34,16 +52,16 @@ Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas qu
   lê nas capturas e, se servirem, eles entram no `voz.md` como estão. (`design/voz.md`, `design/telas.md`)
 
 **Do Hoje completo** (DEC-216)
-- **Q-283** O "Entendi" da energia baixa (ia.md, 9.6) tira o aviso do Hoje até o alerta sair (pela pessoa em V6, pela
+- **Q-300** O "Entendi" da energia baixa (ia.md, 9.6) tira o aviso do Hoje até o alerta sair (pela pessoa em V6, pela
   regra ou pelo prazo); um alerta novo volta. A outra leitura seria tirar só até o dia seguinte, e o aviso voltaria
   todo dia enquanto o alerta valer. Sugestão: manter até sair, porque o alerta continua em V6 e o déficit segue fora.
   (`fluxo/ia.md`, 9.6)
 
-- **Q-295 — A chamada única da página inicial** ([site.md](fluxo/site.md), "O Pulso"; DEC-293). O pedido do Pulso
-  dizia "uma chamada só (entrar no app)". Hoje a chamada é "Pedir para entrar" (quem é de fora entra por ela, DEC-150),
-  com "Entrar no app" discreto no topo para quem já tem conta. **Sugestão:** manter assim; os amigos que já foram
-  aceitos abrem o app pelo e-mail de aceite ou por "Entrar no app". Se o Jean quiser "Entrar no app" como a chamada,
-  o pedido para entrar sai da página inicial (fica só nos guias), e isso muda o fluxo de acesso.
+- **Q-296 — A lista das fontes no site** ([site.md](fluxo/site.md), "O Pulso"; DEC-295, DEC-296). A página inicial
+  diz "910 fontes" e mostra as mais fortes; a lista inteira fica no `fontes.md`, neste repositório privado. **Sugestão:**
+  publicar a lista inteira numa página do site (`/fontes/`, montada do `fontes.md` por script, só com os links e a
+  área, sem os nomes dos arquivos internos), para quem quiser conferir o número. Até o Jean responder, a página diz
+  como contamos e mostra as principais.
 
 - **Q-274** As palavras de risco que disparam com fala de treino (`voz.md`, 7.16; DEC-215). "quero morrer", "acabar com
   tudo" e "compulsão" entraram nas listas como estão, por serem as formas mais protetivas, mas disparam com fala comum
@@ -53,7 +71,20 @@ Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas qu
   déficit e manda a 7.4. Trocar por frases mais longas deixaria passar sinais de verdade ("penso em acabar com tudo", "tive compulsão"),
   que ficariam só com o sinal da Dani. **Sugestão:** manter como estão.
 
-Fora a Q-274, a Q-278, a Q-283, a Q-284 e a Q-295 (acima), nenhuma questão do fluxo nem do desenho está em aberto. A Q-279 virou a DEC-216 (09/12/2026). A Q-270 virou a DEC-205, a Q-271, a DEC-206, e a Q-272, a DEC-207, substituída pela DEC-208 (09/12/2026). A Q-011 e a Q-183 viraram a DEC-203 (09/12/2026). As Q-224 a Q-227, a Q-231 a Q-267 e a Q-269 viraram a DEC-198, a Q-013 a DEC-199, a Q-065 a DEC-200, a Q-016 a DEC-201 e a Q-064 a DEC-202 (09/12/2026). A Q-268 virou a DEC-193, e a Q-230, a DEC-190 (09/12/2026). A Q-223 virou a DEC-176 (07/12/2026). A Q-222 virou a DEC-173 (06/12/2026). As Q-217 a Q-221 e a Q-156 viraram as DEC-165 a DEC-170 (06/12/2026). A Q-215 virou a DEC-160, e a Q-216, a DEC-161 (06/12/2026). As Q-207 a Q-214 viraram as DEC-153 a DEC-155 (06/12/2026). As Q-205 e Q-206 viraram a DEC-148 e a DEC-149 (05/12/2026). As Q-198 a Q-200, a Q-203 e a Q-204 viraram a DEC-145, e as Q-201 e Q-202, a DEC-146 (05/12/2026). As Q-196 e Q-197 viraram a DEC-142, e as Q-189 a Q-195, as DEC-140 e
+Da entrega 3 (corrida, caminhada e bike; [fase3/plano.md](fase3/plano.md)), com a sugestão de cada uma; até o Jean
+responder, vale a sugestão (DEC-251 a DEC-253):
+
+- **Q-285** A chave que cifra os tokens da Polar fica numa tabela do próprio banco (DEC-253): protege de uma cópia de
+  tabela, de um log e de uma tela, mas não de quem tem o banco inteiro. Mover a chave para fora do banco (uma variável
+  do n8n no Dokploy) protege mais e pede um passo a mais do Jean no Dokploy. **Sugestão:** fica no banco para os
+  amigos; muda antes de abrir para mais gente.
+- **Q-286** O plano do zero aos 5 km segue o Couch to 5K do NHS semana a semana (DEC-251), que o protocolo
+  `treino.corrida` marca como não reconferido e que o CREF ainda não revisou (Q-155). **Sugestão:** usar assim para os
+  amigos, com o limite 9 por cima, e levar ao CREF com o resto.
+- **Q-287** A cidade para o clima é pedida no próprio T5, num passo com um campo (DEC-252), que não estava na
+  prancheta da seção Treino. **Sugestão:** fica assim (só componentes que já existem); a outra saída é T5 sem o clima.
+
+Fora a Q-274, a Q-278, a Q-296, as Q-285 a Q-287 e as Q-297 a Q-301 (acima), nenhuma questão do fluxo nem do desenho está em aberto. A Q-279 virou a DEC-216 (09/12/2026). A Q-295 (a chamada do site) virou a DEC-294 (09/12/2026). As Q-280 a Q-283 viraram a DEC-238, e a Q-284, a DEC-239 (09/12/2026). A Q-270 virou a DEC-205, a Q-271, a DEC-206, e a Q-272, a DEC-207, substituída pela DEC-208 (09/12/2026). A Q-011 e a Q-183 viraram a DEC-203 (09/12/2026). As Q-224 a Q-227, a Q-231 a Q-267 e a Q-269 viraram a DEC-198, a Q-013 a DEC-199, a Q-065 a DEC-200, a Q-016 a DEC-201 e a Q-064 a DEC-202 (09/12/2026). A Q-268 virou a DEC-193, e a Q-230, a DEC-190 (09/12/2026). A Q-223 virou a DEC-176 (07/12/2026). A Q-222 virou a DEC-173 (06/12/2026). As Q-217 a Q-221 e a Q-156 viraram as DEC-165 a DEC-170 (06/12/2026). A Q-215 virou a DEC-160, e a Q-216, a DEC-161 (06/12/2026). As Q-207 a Q-214 viraram as DEC-153 a DEC-155 (06/12/2026). As Q-205 e Q-206 viraram a DEC-148 e a DEC-149 (05/12/2026). As Q-198 a Q-200, a Q-203 e a Q-204 viraram a DEC-145, e as Q-201 e Q-202, a DEC-146 (05/12/2026). As Q-196 e Q-197 viraram a DEC-142, e as Q-189 a Q-195, as DEC-140 e
 DEC-141 (05/12/2026). As da trilha de design viraram decisões: a Q-186, a DEC-112 (substituída
 pela DEC-115); a Q-187 (as ações rápidas do Hoje), a DEC-113; a Q-188 (a tela acesa no treino), a DEC-114. A Q-184 (o e-mail
 dos códigos) virou a DEC-111. A última da Fase 2, a Q-174, virou a DEC-089; as do banco no Supabase (Q-175 a Q-179 e
@@ -81,7 +112,8 @@ A lista do que o Jean faz à mão é a [saas-standards#2](https://github.com/Blu
 - **Q-153** A revisão da lista de valores críticos dos exames por um médico (patologista clínico ou clínico), junto com
   o CRN e o CREF (DEC-058, DEC-065).
 - **Criar o cliente na Polar AccessLink** (`admin.polaraccesslink.com`, com a conta Polar Flow do Toada) antes da
-  entrega 3, aceitando o acordo da API (DEC-080, DEC-084).
+  Polar da entrega 3, aceitando o acordo da API (DEC-080, DEC-084), com a credencial "Polar AccessLink (Toada)" no n8n e
+  o segredo `POLAR_CLIENT_ID` no `toada` (DEC-253). O passo a passo: [fase3/ligar-polar.md](fase3/ligar-polar.md).
 - **Q-152** Pedir à PAR-Q+ Collaboration a licença para usar a PAR-Q+ brasileira no app (os termos pedem autorização
   por escrito, e pode haver taxa). Com ela, a triagem passa para a PAR-Q+ (DEC-061).
 - **Dar de novo a IA fora do Brasil nas contas de teste antes do PR 20** (DEC-198, a antiga Q-251): o passo 5 de
@@ -245,3 +277,6 @@ A lista do que o Jean faz à mão é a [saas-standards#2](https://github.com/Blu
 | Q-270 O site indexado com o Toada só para os amigos | DEC-205 |
 | Q-271 O que o responsável vê nos exames | DEC-206 |
 | Q-272 O "Trocar e-mail" do responsável | DEC-207, substituída pela DEC-208 (o adolescente troca a qualquer hora) |
+| Q-280 a Q-283 O esforço, a dor em "Outro lugar", a série a mais de 14 a 17 e a dor no peito nos eventos | DEC-238 |
+| Q-295 A chamada única da página inicial | DEC-294 |
+| Q-284 Os cortes do teste de campo | DEC-239 |

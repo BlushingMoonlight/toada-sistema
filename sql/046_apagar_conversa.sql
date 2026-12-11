@@ -1,12 +1,12 @@
--- 047_apagar_conversa.sql — "Apagar a conversa" em V7 sem abrir de novo o teto do dia (DEC-217).
+-- 046_apagar_conversa.sql — "Apagar a conversa" em V7 sem abrir de novo o teto do dia (DEC-217).
 --
 -- O que é: a pessoa apaga a conversa com a Dani em "O que a Dani sabe" (V7): as mensagens, o resumo e as propostas,
 --   sem as metas (DEC-198), pela toada.apagar_perfil(pessoa, 'conversa') do sql/031, que o workflow 11 já chama. O teto
 --   de mensagens por dia (ia_config.mensagens_dia) contava as mensagens de hoje na própria toada.mensagens: apagar a
 --   conversa zerava a conta, e o limite de gasto voltava a abrir no mesmo dia. Agora a contagem das mensagens de hoje
 --   que saíram fica numa tabela pequena (conversa_apagada_dia, só o número, sem texto), e a porta soma as duas.
---   Funções: mensagens_de_hoje (nova); porta_dani (a do sql/031, com a soma); apagar_perfil (a do sql/031, com a
---   contagem antes de apagar); meus_dados (a do sql/046, com a contagem).
+--   Funções: mensagens_de_hoje (nova); porta_dani (a do sql/031, com a soma); apagar_perfil (a de antes, a do sql/038, com a
+--   contagem antes de apagar); meus_dados (a do sql/045, com a contagem).
 -- Quem usa: o workflow 11 (POST /perfil/apagar), o 20 e o 23 (a porta) e o 13 (meus dados). O teste é o
 --   testes/sql/apagar_conversa.sql.
 -- Pode rodar de novo: sim (CREATE TABLE IF NOT EXISTS, CREATE OR REPLACE).
@@ -117,7 +117,7 @@ COMMENT ON FUNCTION toada.apagar_perfil(uuid, text) IS 'Workflow 11: apaga a par
 COMMENT ON FUNCTION toada.apagar_perfil_antes_da_contagem(uuid, text) IS 'A apagar_perfil do sql/031 (a saúde, as pesagens, o corpo, os objetivos, as metas, a comida, a conversa com o resumo e as propostas, ou tudo). A toada.apagar_perfil a chama depois de contar as mensagens de hoje (DEC-217).';
 
 -- ---------------------------------------------------------------------------------------------------------------
--- 4. Os meus dados com a contagem (a do sql/046, mais conversa.apagadas_hoje; o resto igual)
+-- 4. Os meus dados com a contagem (a do sql/045, mais conversa.apagadas_hoje; o resto igual)
 -- ---------------------------------------------------------------------------------------------------------------
 DO $do$
 BEGIN
@@ -138,7 +138,7 @@ AS $fn$
     FROM (SELECT toada.meus_dados_antes_da_contagem(p_pessoa) AS d) d;
 $fn$;
 COMMENT ON FUNCTION toada.meus_dados(uuid) IS 'Workflow 13: tudo o que o Toada guarda da pessoa (a toada.meus_dados_antes_da_contagem) e, na conversa, quantas mensagens do dia saíram com "Apagar a conversa" (só o número, DEC-217).';
-COMMENT ON FUNCTION toada.meus_dados_antes_da_contagem(uuid) IS 'A meus_dados do sql/046 (tudo o que o Toada guarda da pessoa, com os avisos e o "Entendi"). A toada.meus_dados a chama e acrescenta a contagem da conversa apagada (DEC-217).';
+COMMENT ON FUNCTION toada.meus_dados_antes_da_contagem(uuid) IS 'A meus_dados do sql/045 (tudo o que o Toada guarda da pessoa, com os avisos e o "Entendi"). A toada.meus_dados a chama e acrescenta a contagem da conversa apagada (DEC-217).';
 
 REVOKE ALL ON FUNCTION toada.mensagens_de_hoje(uuid), toada.porta_dani(uuid), toada.apagar_perfil(uuid, text),
   toada.apagar_perfil_antes_da_contagem(uuid, text), toada.meus_dados(uuid), toada.meus_dados_antes_da_contagem(uuid) FROM PUBLIC;

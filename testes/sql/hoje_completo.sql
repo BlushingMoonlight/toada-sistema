@@ -1,4 +1,4 @@
--- testes/sql/hoje_completo.sql — O teste do Hoje completo (sql/046, DEC-216): o primeiro nome, o consumo e a água do
+-- testes/sql/hoje_completo.sql — O teste do Hoje completo (sql/045, DEC-216): o primeiro nome, o consumo e a água do
 -- dia no Hoje (sem as calorias de 14 a 17 e com transtorno alimentar; vazios sem o consentimento de saúde), o
 -- "Entendi" da energia baixa (o aviso sai do Hoje, o alerta continua em V6; só na energia baixa; um alerta novo volta)
 -- e a falha da IA que não entra depois de outra mensagem (registrar_falha_ia com reenvio_antigo e a resposta já
@@ -8,7 +8,7 @@
 -- Nenhum dado de pessoa real: e-mails @exemplo.test, a Ana (32) e o Lucas (15) de jornadas.md, e a Bia, inventada.
 
 -- O arquivo roda de novo sem estragar nada.
-\i sql/046_hoje_completo.sql
+\i sql/045_hoje_completo.sql
 
 ALTER TABLE toada.pessoas DISABLE TRIGGER pessoa_aceita;
 
@@ -131,7 +131,7 @@ BEGIN
   PERFORM toada.abrir_alerta(ana, 'energia_baixa', 'regra', 7);
   n := n + 1; ASSERT (toada.hoje(ana) -> 'espera') @> '[{"motivo": "energia_baixa"}]', 'o alerta novo volta ao Hoje';
 
-  -- 6. A falha da IA só na última mensagem da pessoa (sql/046; DEC-210).
+  -- 6. A falha da IA só na última mensagem da pessoa (sql/045; DEC-210).
   UPDATE toada.textos_fixos SET estado = 'publicada', publicado_em = now() WHERE chave = 'dani.instrucoes' AND estado <> 'publicada';
   INSERT INTO toada.consentimentos (pessoa_id, tipo, dado, versao_texto, registrado_em) VALUES (bia, 'ia_fora_do_brasil', true, 't1', now() - interval '1 hour');
   ma := (toada.pedido_dani(bia, jsonb_build_object('texto', 'Mensagem A', 'id_local', gen_random_uuid()), '{}') ->> 'mensagem_id')::bigint;

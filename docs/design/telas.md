@@ -778,7 +778,7 @@ do Toada e não foram desenhados. "Retirar" uma permissão mostra o caso das fot
 **As telas reais de V7 (`app/voce/dani-sabe.html` no `toada`, sobre o workflow 11; servidor simulado, dados inventados;
 capturas de 09/12/2026; DEC-217):** a `memoria` ainda não existe no servidor (DEC-198), então a tela mostra o vazio e,
 no fim e separado, "Apagar a conversa", com a confirmação de nível 2 no próprio lugar, como em "Apagar o histórico de
-peso" (V6). Os textos do vazio, da confirmação e do feito são provisórios (Q-284).
+peso" (V6). Os textos do vazio, da confirmação e do feito são provisórios (Q-301).
 
 - **Você, com "O que a Dani sabe" em "A Dani e o aparelho"** (`voce/index.html`; sem ação principal): [390 claro](capturas/app/voce/voce-normal-390-claro.png) · [escuro](capturas/app/voce/voce-normal-390-escuro.png) · [820 claro](capturas/app/voce/voce-normal-820-claro.png) · [escuro](capturas/app/voce/voce-normal-820-escuro.png)
 - **O que a Dani sabe: nada guardado; "Apagar a conversa" no fim** (`voce/dani-sabe.html`; sem ação principal): [390 claro](capturas/app/voce/dani-sabe-390-claro.png) · [escuro](capturas/app/voce/dani-sabe-390-escuro.png) · [820 claro](capturas/app/voce/dani-sabe-820-claro.png) · [escuro](capturas/app/voce/dani-sabe-820-escuro.png)
@@ -830,6 +830,11 @@ peso" (V6). Os textos do vazio, da confirmação e do feito são provisórios (Q
 - **Assinatura: paga pela responsável; "Avisar o responsável"** (`voce/assinatura-adolescente.html`; ação principal "Avisar o responsável"): [390 claro](capturas/voce/assinatura-adolescente-390-claro.png) · [escuro](capturas/voce/assinatura-adolescente-390-escuro.png) · [820 claro](capturas/voce/assinatura-adolescente-820-claro.png) · [escuro](capturas/voce/assinatura-adolescente-820-escuro.png)
 - **Responsável: o que ela vê (o vínculo, os avisos de segurança e os exames) e o que não vê, sem o "Compartilhar com o responsável"** (DEC-200, DEC-206; `voce/responsavel.html`; sem ação principal): [390 claro](capturas/voce/responsavel-390-claro.png) · [escuro](capturas/voce/responsavel-390-escuro.png) · [820 claro](capturas/voce/responsavel-820-claro.png) · [escuro](capturas/voce/responsavel-820-escuro.png)
 - **Esperando a confirmação: "Reenviar convite", sem o "Compartilhar com o responsável"** (DEC-200, DEC-206; `voce/responsavel-aguardando.html`; ação principal "Reenviar convite"): [390 claro](capturas/voce/responsavel-aguardando-390-claro.png) · [escuro](capturas/voce/responsavel-aguardando-390-escuro.png) · [820 claro](capturas/voce/responsavel-aguardando-820-claro.png) · [escuro](capturas/voce/responsavel-aguardando-820-escuro.png)
+- **App real, vínculo confirmado, com "Trocar e-mail"** (DEC-213; `app/voce/responsavel.html`; ação principal nenhuma): [390 claro](capturas/app/voce/responsavel-confirmado-390-claro.png) · [escuro](capturas/app/voce/responsavel-confirmado-390-escuro.png) · [820 claro](capturas/app/voce/responsavel-confirmado-820-claro.png) · [escuro](capturas/app/voce/responsavel-confirmado-820-escuro.png)
+- **App real, a troca esperando: o e-mail novo e "O seu responsável continua o mesmo"** (DEC-213; `app/voce/responsavel.html`; ação principal "Reenviar convite"): [390 claro](capturas/app/voce/responsavel-troca-390-claro.png) · [escuro](capturas/app/voce/responsavel-troca-390-escuro.png) · [820 claro](capturas/app/voce/responsavel-troca-820-claro.png) · [escuro](capturas/app/voce/responsavel-troca-820-escuro.png)
+- **App real, "Trocar e-mail" depois do vínculo confirmado** (DEC-213; `app/voce/trocar-responsavel.html`; ação principal "Mandar convite"): [390 claro](capturas/app/voce/trocar-390-claro.png) · [escuro](capturas/app/voce/trocar-390-escuro.png) · [820 claro](capturas/app/voce/trocar-820-claro.png) · [escuro](capturas/app/voce/trocar-820-escuro.png)
+- **App real, "Trocar e-mail" antes do vínculo confirmado** (DEC-213; `app/voce/trocar-responsavel.html`; ação principal "Mandar convite"): [390 claro](capturas/app/voce/trocar-convidado-390-claro.png) · [escuro](capturas/app/voce/trocar-convidado-390-escuro.png) · [820 claro](capturas/app/voce/trocar-convidado-820-claro.png) · [escuro](capturas/app/voce/trocar-convidado-820-escuro.png)
+- **App real, o e-mail do responsável de agora, recusado** (DEC-213; `app/voce/trocar-responsavel.html`; ação principal "Mandar convite"): [390 claro](capturas/app/voce/trocar-erro-390-claro.png) · [escuro](capturas/app/voce/trocar-erro-390-escuro.png) · [820 claro](capturas/app/voce/trocar-erro-820-claro.png) · [escuro](capturas/app/voce/trocar-erro-820-escuro.png)
 
 ### Vazio, carregando e erro
 
@@ -1157,22 +1162,25 @@ Escrito em 06/12/2026. O fluxo está em [site.md](../fluxo/site.md). No `toada`,
 - **SI7 Um guia (o molde)** (`prototipo/site/guia.html`): [390 claro](capturas/site/guia-390-claro.png) · [escuro](capturas/site/guia-390-escuro.png) · [820 claro](capturas/site/guia-820-claro.png) · [escuro](capturas/site/guia-820-escuro.png)
 - **SI8 Política de Privacidade** (`prototipo/site/privacidade.html`): [390 claro](capturas/site/privacidade-390-claro.png) · [escuro](capturas/site/privacidade-390-escuro.png) · [820 claro](capturas/site/privacidade-820-claro.png) · [escuro](capturas/site/privacidade-820-escuro.png)
 
-**O Pulso: a página inicial em 3D (DEC-290 a DEC-293; capturas de 09/12/2026, no escuro, DEC-292):** cada parte é
+**O Pulso: a página inicial em 3D (DEC-290 a DEC-296; capturas de 09/12/2026, no escuro, DEC-292):** cada parte é
 uma cena, no 3D (as partículas) e na versão leve (o anel desenhado; "Reduzir movimento", aparelho fraco ou sem WebGL).
 As capturas do 3D saíram do Chromium sem placa de vídeo (desenho por software): no iPhone, as partículas aparecem
 mais lisas. O vídeo curto (31 s, 390 px) mostra os toques que marcam o ritmo e a rolagem do repouso ao esforço e de
-volta: [pulso-390.mp4](capturas/site/pulso/pulso-390.mp4).
+volta: [pulso-390.mp4](capturas/site/pulso/pulso-390.mp4) (gravado antes de "Por dentro" e "A pesquisa", DEC-296).
 
 - **01 O que é (Repouso, o anel)**: [3D 390](capturas/site/pulso/3d-390-01.png) · [3D 820](capturas/site/pulso/3d-820-01.png) · [leve 390](capturas/site/pulso/leve-390-01.png) · [leve 820](capturas/site/pulso/leve-820-01.png)
 - **02 Para quem é (Aquecimento, a onda)**: [3D 390](capturas/site/pulso/3d-390-02.png) · [3D 820](capturas/site/pulso/3d-820-02.png) · [leve 390](capturas/site/pulso/leve-390-02.png) · [leve 820](capturas/site/pulso/leve-820-02.png)
 - **03 Como funciona (Ritmo, a onda)**: [3D 390](capturas/site/pulso/3d-390-03.png) · [3D 820](capturas/site/pulso/3d-820-03.png) · [leve 390](capturas/site/pulso/leve-390-03.png) · [leve 820](capturas/site/pulso/leve-820-03.png)
 - **04 A Dani (Esforço, o túnel)**: [3D 390](capturas/site/pulso/3d-390-04.png) · [3D 820](capturas/site/pulso/3d-820-04.png) · [leve 390](capturas/site/pulso/leve-390-04.png) · [leve 820](capturas/site/pulso/leve-820-04.png)
-- **05 O que o Toada não é (Pausa, o anel)**: [3D 390](capturas/site/pulso/3d-390-05.png) · [3D 820](capturas/site/pulso/3d-820-05.png) · [leve 390](capturas/site/pulso/leve-390-05.png) · [leve 820](capturas/site/pulso/leve-820-05.png)
-- **06 De 14 a 17 anos (Recuperação, a esfera)**: [3D 390](capturas/site/pulso/3d-390-06.png) · [3D 820](capturas/site/pulso/3d-820-06.png) · [leve 390](capturas/site/pulso/leve-390-06.png) · [leve 820](capturas/site/pulso/leve-820-06.png)
-- **07 Seus dados (Recuperação, a esfera)**: [3D 390](capturas/site/pulso/3d-390-07.png) · [3D 820](capturas/site/pulso/3d-820-07.png) · [leve 390](capturas/site/pulso/leve-390-07.png) · [leve 820](capturas/site/pulso/leve-820-07.png)
-- **08 Por que só por convite (o grupo pequeno)**: [3D 390](capturas/site/pulso/3d-390-08.png) · [3D 820](capturas/site/pulso/3d-820-08.png) · [leve 390](capturas/site/pulso/leve-390-08.png) · [leve 820](capturas/site/pulso/leve-820-08.png)
-- **09 Perguntas frequentes (Repouso)**: [3D 390](capturas/site/pulso/3d-390-09.png) · [3D 820](capturas/site/pulso/3d-820-09.png) · [leve 390](capturas/site/pulso/leve-390-09.png) · [leve 820](capturas/site/pulso/leve-820-09.png)
-- **10 Chamada final (Repouso, o anel)**: [3D 390](capturas/site/pulso/3d-390-10.png) · [3D 820](capturas/site/pulso/3d-820-10.png) · [leve 390](capturas/site/pulso/leve-390-10.png) · [leve 820](capturas/site/pulso/leve-820-10.png)
+- **05 Por dentro (Esforço, o túnel)**: [3D 390](capturas/site/pulso/3d-390-05.png) · [3D 820](capturas/site/pulso/3d-820-05.png) · [leve 390](capturas/site/pulso/leve-390-05.png) · [leve 820](capturas/site/pulso/leve-820-05.png)
+- **06 A pesquisa: 910 fontes (Ritmo, a esfera com uma partícula acesa por fonte)**: [3D 390](capturas/site/pulso/3d-390-06.png) · [3D 820](capturas/site/pulso/3d-820-06.png) · [leve 390](capturas/site/pulso/leve-390-06.png) · [leve 820](capturas/site/pulso/leve-820-06.png)
+- **07 A pesquisa: as principais fontes (Ritmo, a esfera)**: [3D 390](capturas/site/pulso/3d-390-07.png) · [3D 820](capturas/site/pulso/3d-820-07.png) · [leve 390](capturas/site/pulso/leve-390-07.png) · [leve 820](capturas/site/pulso/leve-820-07.png)
+- **08 O que o Toada não é (Pausa, o anel)**: [3D 390](capturas/site/pulso/3d-390-08.png) · [3D 820](capturas/site/pulso/3d-820-08.png) · [leve 390](capturas/site/pulso/leve-390-08.png) · [leve 820](capturas/site/pulso/leve-820-08.png)
+- **09 De 14 a 17 anos (Recuperação, a esfera)**: [3D 390](capturas/site/pulso/3d-390-09.png) · [3D 820](capturas/site/pulso/3d-820-09.png) · [leve 390](capturas/site/pulso/leve-390-09.png) · [leve 820](capturas/site/pulso/leve-820-09.png)
+- **10 Seus dados (Recuperação, a esfera)**: [3D 390](capturas/site/pulso/3d-390-10.png) · [3D 820](capturas/site/pulso/3d-820-10.png) · [leve 390](capturas/site/pulso/leve-390-10.png) · [leve 820](capturas/site/pulso/leve-820-10.png)
+- **11 Por que só por convite (o grupo pequeno)**: [3D 390](capturas/site/pulso/3d-390-11.png) · [3D 820](capturas/site/pulso/3d-820-11.png) · [leve 390](capturas/site/pulso/leve-390-11.png) · [leve 820](capturas/site/pulso/leve-820-11.png)
+- **12 Perguntas frequentes (Repouso)**: [3D 390](capturas/site/pulso/3d-390-12.png) · [3D 820](capturas/site/pulso/3d-820-12.png) · [leve 390](capturas/site/pulso/leve-390-12.png) · [leve 820](capturas/site/pulso/leve-820-12.png)
+- **13 Chamada final (Repouso, o anel)**: [3D 390](capturas/site/pulso/3d-390-13.png) · [3D 820](capturas/site/pulso/3d-820-13.png) · [leve 390](capturas/site/pulso/leve-390-13.png) · [leve 820](capturas/site/pulso/leve-820-13.png)
 
 **As páginas reais (na raiz do `toada`, sobre o workflow 16, com o servidor simulado; capturas de 06/12/2026):**
 
