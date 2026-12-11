@@ -1,6 +1,6 @@
 # Índice das decisões que valem
 
-Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 217
+Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 218
 decisões valem; 23 substituídas por inteiro ficam de fora. Para ler uma, busque `## DEC-NNN` no decisoes.md e leia só
 o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 
@@ -21,6 +21,7 @@ o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 - **DEC-292** A página inicial sempre no escuro, com os tokens do Pulso
 - **DEC-291** O 3D do site: o Three.js copiado e enxuto, sem GSAP, e a versão leve como padrão
 - **DEC-290** O Pulso: a página inicial do site como uma batida, em 3D
+- **DEC-301** A Polar: o treino importado e a conferência diária
 - **DEC-300** A Polar: conectar e desconectar, com o token cifrado
 - **DEC-254** A entrega 3 sai sem a Polar se ela não fechar até quinta
 - **DEC-252** O clima pela cidade, no Open-Meteo
