@@ -3,7 +3,7 @@
 Toda decisão do projeto, da mais nova para a mais antiga. O próximo número entra **no topo**. Decisão que muda outra
 marca a antiga como "substituída por DEC-NNN". PRs e Issues citam o número.
 
-Próximo número livre: **DEC-210**. (As DEC-250 a DEC-269 são da entrega 3, em paralelo; [fase3/plano.md](fase3/plano.md).)
+Próximo número livre: **DEC-211**. (As DEC-250 a DEC-269 são da entrega 3, em paralelo; [fase3/plano.md](fase3/plano.md).)
 
 ## DEC-296 — Duas cenas novas na página inicial: "Por dentro" e "A pesquisa"
 
@@ -45,6 +45,30 @@ DEC-290), e o conteúdo fica mais rico, com a pesquisa e a engenharia do app con
 09/12/2026. Resposta do Jean, pelo orquestrador, à Q-295. Confirma a DEC-293: a ação principal da página inicial
 continua **"Pedir para entrar"**, no começo e no fim, e "Entrar no app" continua discreto no topo. Nada muda no fluxo
 nem no site.
+
+## DEC-210 — O "Tentar de novo" da conversa sem mensagem em dobro
+
+09/12/2026. Saiu no PR do reenvio da conversa, no `toada-sistema` (`sql/041` e o workflow 20). Aplica o item 6 da
+seção 6 do [plano.md](fase3/plano.md) e o último ponto da DEC-193.
+
+- **O id_local na mensagem da pessoa:** o app manda em `POST /conversa` um `id_local` (um uuid do aparelho, com ou sem
+  os hífens), o mesmo no "Tentar de novo", como nas refeições e na água (DEC-182). A coluna `id_local` de
+  `toada.mensagens` é única por pessoa; o mesmo número de outra pessoa não colide.
+- **No reenvio:** a mensagem já gravada é aproveitada: não se grava outra, não conta de novo no teto do dia
+  (`mensagens_dia`, nem quando ela foi a última do dia) e a Dani a lê uma vez só. Se ela já tem resposta, o 20 devolve
+  a resposta gravada (e a proposta que veio com ela, se ainda espera), sem a porta, a segurança nem a IA; senão, chama a
+  IA de novo. O mesmo `id_local` com outro texto não é reenvio (`id_local_repetido`). Vale também para o texto fixo de
+  segurança, que não sai em dobro.
+- **Só a última mensagem da pessoa é respondida:** se a mensagem sem resposta já não é a última (a pessoa mandou
+  outra depois), o reenvio não vai à IA e volta `{ ok: false, motivo: 'reenvio_antigo' }`, sem gravar nada; o app
+  oferece mandar o texto como mensagem nova. A resposta da IA a uma mensagem que já não é a última também não é
+  gravada (o uso fica anotado). Assim a resposta atrasada nunca entra depois da conversa nova nem conta como resposta
+  da outra mensagem.
+- **O que já está no histórico volta sem o portão:** o reenvio já respondido devolve a resposta gravada mesmo depois de
+  a pessoa retirar o consentimento da IA (é o que ela já vê no histórico); a conta em exclusão não lê nada (`sem_conta`).
+- **Sem id_local** (o app antigo), tudo segue como antes.
+- **A resposta da falha conta como resposta:** se o servidor gravou "a Dani volta logo" e a resposta se perdeu na rede,
+  o reenvio devolve essa mesma resposta; a pessoa manda de novo como mensagem nova.
 
 ## DEC-209 — O laudo de 14 a 17 vai à IA para ser lido, como o de adulto
 
