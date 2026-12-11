@@ -57,7 +57,7 @@ anterior e de o Jean testar num iPhone e num iPad de verdade (Q-060).
 | Entrega | O que a pessoa ganha | Workflows | SQL (proposta de arquivos) |
 | --- | --- | --- | --- |
 | **1. Base** | O começo (com 14 a 17 e o responsável), o Hoje, a conversa com a Dani, a comida (foto, código, busca, repetir, texto), a água, as metas e o "Por que", a segurança, os avisos básicos, Você e privacidade, o pedido de acesso e a área do administrador | 00 a 04; 10 a 16; 20 a 24; 30 a 36; 50 a 52; 75 a 78 | `001_sistema` (os SQL aplicados, o estado dos workflows, as falhas, os textos fixos); `003_base_tecnica`; `004_conta`; `005_entrar`; o do administrador; depois o corpo e a saúde, os objetivos e as metas, a comida e a água, o personal e os avisos (DEC-123; a assinatura saiu, DEC-150) |
-| **2. Musculação** | Os planos, o treino de hoje, o treino em andamento, o fim do treino, o histórico, o exercício, o plano da semana, o ciclo e o deload, o teste de campo | 40, 41 e 44 | `012_treino` (planos, sessões, séries; o catálogo de exercícios veio no `003_base_tecnica`) |
+| **2. Musculação** | Os planos, o treino de hoje, o treino em andamento, o fim do treino, o histórico, o exercício, o plano da semana, o ciclo e o deload, o teste de campo | 40, 41 e 44 | `037_treino` (planos, dias, sessões, séries, a carga sugerida; o catálogo de exercícios veio no `003_base_tecnica`); o ciclo, o deload e o teste de campo no `038_ciclo_treino` (DEC-235 a DEC-237). Em PRs empilhados (DEC-230) |
 | **3. Corrida, caminhada e bike** | Os planos até 21 km, o preparo do dia (água, sal e comida), registrar a atividade, o clima. A Polar inteira: conectar com o consentimento, o treino importado, a regra que junta, a análise da sessão, os padrões de risco, desconectar | 42 e 63; 43, 45, 47, 48 e 49 | `013_atividades_clima`; `014_relogios` (conexões, tokens cifrados numa tabela separada, treinos importados, amostras, dados do dia) |
 | **4. Evolução** | O peso pela tendência, as medidas e a bioimpedância, a gordura estimada, a força, a corrida e a bike, o resumo e o ajuste da semana, os exames (e os do adolescente, pelo responsável), o retorno do mês e o relatório, os testes, os itens do Modo profissional | 60 a 62; 64 a 66; o Modo profissional no 35, 36 e 40 | `015_evolucao` (pesagens e medidas, se não vieram na 1); `016_exames`; `017_testes_retorno` |
 | **5. Voz** | Registrar falando; entrar com a Apple ou o Google | a voz no 30; Apple e Google no 10 | — (as tabelas da 1 bastam) |
@@ -113,12 +113,12 @@ metas, a comida e a água, o personal e os avisos. O catálogo `exercicios` entr
 | **1. O sistema** (item 1) | 1 e 2 | 1: a auditoria das tarefas do Jean e este plano. 2: o workflow 04 e o `003_base_tecnica` (`protocolos`, `trechos_protocolo`, `exercicios`), com a publicação de `conhecimento/` no Merge |
 | **2. A conta** (item 2) | 3 a 11 | 3: o `004_conta` (as tabelas da conta, o porteiro de verdade e a limpeza das sessões e dos códigos). 4 e 5: o 10 (entrar pelo código no e-mail) e a base do app real (o manifesto, o service worker, a sessão, a fila sem internet) com as telas da entrada. 6 e 7: o `007_corpo_saude_objetivos` (o corpo, a saúde e os objetivos que o começo grava, com o modo de 14 a 17 anos, DEC-130) e o 11 (o começo), e as telas do Começo. 8 e 9: o 12, o 13 e o 14 (consentimentos, meus dados, excluir) e as telas de privacidade de Você. 10 e 11: o `010_responsavel` e a primeira metade do 15 (o convite, a entrada do responsável, a área e a confirmação; aos 18, a limpeza encerra o vínculo) e as telas deles (o passo 17, V12, a entrada e a confirmação, R e R2). 11a e 11b: a segunda metade do 15 (as permissões, os avisos, o tempo de uso, encerrar e excluir pelo responsável) e as telas de R3 a R5; o par foi dividido em dois (DEC-137). O fluxo deles está na árvore (DEC-139, decidido pela DEC-140), com o e-mail novo do "Desfazer" (DEC-141) e as respostas às Q-196 e Q-197 (DEC-142); o servidor deles é o `011_responsavel_ajustes` e o resto do 15, com o 13, o 14 e o 02 (DEC-143) |
 | **3. O administrador** (item 3) | 12 a 16 | 12 e 13: o `013_admin_entrada` e o 75 (a entrada do administrador, com o e-mail do segredo `ADMIN_EMAIL` pelo 00, DEC-146 e DEC-147) e as telas da entrada. 14 e 15: o 76 e o 77 (as telas, as ações e o custo de IA), o pedido de acesso (o `014_acesso`, o workflow 16 e o 10 só com e-mail aceito, DEC-150) e as telas do administrador (com os Pedidos de acesso, AQ) e o passo 1 do app. 16: o 78 (os protocolos e os cenários) e a Action "Rodar os cenários" |
-| **4. O personal e a comida** (item 4) | 17 a 24 | 17, 17b e 18: o SQL das metas com o 34 (metas, "Mudar meta" e "Por que este número"; saiu no PR 17, `sql/021`, DEC-174), no PR 17b, o que a entrega 1 usa do resto do corpo e da saúde: a cintura, as lesões, o histórico de peso e o alerta de segurança (saiu, `sql/022` e o 11, DEC-175; as medidas de E6, a bioimpedância e os testes ficam com as entregas 2 e 4; o corpo, a saúde do começo e os objetivos já entraram no PR 6, DEC-130); e as telas das metas, da cintura e de V6 no PR 18 (saíram, com a Comida provisória até o registro, DEC-177). Antes do 19, a gravação da IA fora do Brasil (o passo 3b, a V10, a R1 e a R3; saiu, `sql/023`, DEC-179). 19 e 20: o SQL do personal, com o 21 (segurança) e o 24 (base) no PR 19a (saiu, `sql/024`, DEC-180), o 23 (Hoje, sem IA) no PR 19c (saiu, `sql/025`, DEC-181), o 20 (conversa), o 22 (propostas) e o 79 (o ensaio da Dani) no PR 19b (saiu, `sql/031`, DEC-188, com a J3, a J8, a J10 e a J11 da DEC-187; o 20 e o 79 ligados no PR da credencial "Anthropic (Toada)", DEC-193), e as telas do Hoje e da conversa no PR 20 (o 20 abre o app e não entra sem a revisão da seção 7 do `voz.md` pelo Jean, DEC-201). 21 e 22: o SQL da comida e da água, com o 30 a 33, e as telas de registrar: o PR 21a saiu (`sql/026` e `sql/027`, a base da TACO com as medidas do IBGE, o 30 e o 33, DEC-182; a foto, o 31, saiu num PR próprio, `sql/032`, DEC-190, com a credencial desde a DEC-193 e desligado até o ensaio das 50 fotos); as telas de registrar saíram no PR 22 (C, C2/C3, C6, C7 e V4, DEC-183); o 21b saiu, em par com a tela C4 (`sql/028`, o 32, o código de barras pelo Open Food Facts, com o crédito da ODbL, DEC-184). 23 e 24: o 35 e o 36 (ideias e nutrientes) e as telas deles; o 36 saiu, em par com a tela C10 (`sql/029`, os grupos e o sal da semana, DEC-185); o 35 e a C9 esperam a regra dos alergênicos, que o CRN escreve (DEC-198) |
+| **4. O personal e a comida** (item 4) | 17 a 24 | 17, 17b e 18: o SQL das metas com o 34 (metas, "Mudar meta" e "Por que este número"; saiu no PR 17, `sql/021`, DEC-174), no PR 17b, o que a entrega 1 usa do resto do corpo e da saúde: a cintura, as lesões, o histórico de peso e o alerta de segurança (saiu, `sql/022` e o 11, DEC-175; as medidas de E6, a bioimpedância e os testes ficam com as entregas 2 e 4; o corpo, a saúde do começo e os objetivos já entraram no PR 6, DEC-130); e as telas das metas, da cintura e de V6 no PR 18 (saíram, com a Comida provisória até o registro, DEC-177). Antes do 19, a gravação da IA fora do Brasil (o passo 3b, a V10, a R1 e a R3; saiu, `sql/023`, DEC-179). 19 e 20: o SQL do personal, com o 21 (segurança) e o 24 (base) no PR 19a (saiu, `sql/024`, DEC-180), o 23 (Hoje, sem IA) no PR 19c (saiu, `sql/025`, DEC-181), o 20 (conversa), o 22 (propostas) e o 79 (o ensaio da Dani) no PR 19b (saiu, `sql/031`, DEC-188, com a J3, a J8, a J10 e a J11 da DEC-187; o 20 e o 79 ligados no PR da credencial "Anthropic (Toada)", DEC-193), e as telas do Hoje e da conversa no PR 20 (saíram, DEC-211; o 20 abre o app, e a trava da DEC-201 foi cumprida: o Jean aprovou a seção 7 do `voz.md` em 09/12/2026, e a publicação é o `sql/042`, DEC-215). 21 e 22: o SQL da comida e da água, com o 30 a 33, e as telas de registrar: o PR 21a saiu (`sql/026` e `sql/027`, a base da TACO com as medidas do IBGE, o 30 e o 33, DEC-182; a foto, o 31, saiu num PR próprio, `sql/032`, DEC-190, com a credencial desde a DEC-193 e desligado até o ensaio das 50 fotos); as telas de registrar saíram no PR 22 (C, C2/C3, C6, C7 e V4, DEC-183); o 21b saiu, em par com a tela C4 (`sql/028`, o 32, o código de barras pelo Open Food Facts, com o crédito da ODbL, DEC-184). 23 e 24: o 35 e o 36 (ideias e nutrientes) e as telas deles; o 36 saiu, em par com a tela C10 (`sql/029`, os grupos e o sal da semana, DEC-185); o 35 e a C9 esperam a regra dos alergênicos, que o CRN escreve (DEC-198) |
 | **5. Os avisos** (item 5) | 25 e 26 | 25 e 26: o SQL dos avisos, com o 50 a 52, e as telas dos avisos com a inscrição no aparelho (o service worker e o Web Push). Os PRs 27 e 28 (a assinatura) saíram (DEC-150) |
 
 **O que o Jean faz à mão para a entrega 1** (o detalhe; a lista é a saas-standards#2): o fuso do n8n (passo 2.8),
 antes do primeiro workflow com horário novo; a credencial do Resend no n8n, antes do PR 4 (feita em 05/12/2026: o
-Jean criou a chave sozinho, no Resend e no n8n, passo 5); a chave da Anthropic no n8n (a credencial "Anthropic (Toada)", seção 5), com o PR que troca o id dela, liga o 20 e o 79 e roda o "Ensaio da Dani" (DEC-188), antes do PR 20; as chaves VAPID do Web Push no n8n, antes do PR 25; e o teste no iPhone e no iPad no fim da entrega (Q-060). Os protocolos só valem depois do CRN e do CREF (Q-155): até lá, entram no banco em
+Jean criou a chave sozinho, no Resend e no n8n, passo 5); a chave da Anthropic no n8n (a credencial "Anthropic (Toada)", seção 5), com o PR que troca o id dela, liga o 20 e o 79 e roda o "Ensaio da Dani" (DEC-188), antes do PR 20; as chaves VAPID do Web Push não são mais tarefa dele (o banco as sorteia, DEC-212); e o teste no iPhone e no iPad no fim da entrega (Q-060). Os protocolos só valem depois do CRN e do CREF (Q-155): até lá, entram no banco em
 rascunho, e o motor e a Dani usam as fórmulas de `motor.md` e as regras fixas.
 
 ### O site de apresentação (DEC-151)
@@ -129,6 +129,27 @@ Uma trilha à parte, que não trava a entrega 1: o fluxo do site (a árvore e os
 que entrou no PR 14 (com o `014_acesso`, a nota do 10 e a primeira parte do 76: o Hoje e os Pedidos de acesso); o
 protótipo do site não fala com o servidor. O site de verdade entrou na raiz do `toada` em 06/12/2026, ligado ao 16,
 com a Política de Privacidade aprovada (DEC-152, DEC-159); os guias seguem, um PR por guia.
+
+## A entrega 3 em PRs (DEC-250 a DEC-254)
+
+Em paralelo com as entregas 1, 2 e 4, a partir de 09/12/2026, para os amigos do Jean começarem na sexta, 11/12. Os
+números reservados: DEC-250 a DEC-269 e Q-285 a Q-289; os workflows 42, 43, 45, 47, 48, 49 e 63.
+O que não depende de ninguém vem primeiro; a Polar, por último, e a entrega sai sem ela se ela não fechar (DEC-254).
+Em 09/12/2026, o orquestrador passou a Polar (os workflows 43, 45, 47, 48 e 49, as linhas E3-4 a E3-6 abaixo) para a
+sessão F; esta entrega fica com os planos, o preparo do dia, o registro à mão e o clima (o 42 e o 63).
+
+| PR | O quê | `toada-sistema` | `toada` |
+| --- | --- | --- | --- |
+| E3-1 | As decisões do encaixe e o passo a passo da Polar ([ligar-polar.md](ligar-polar.md)) | DEC-250 a DEC-254, Q-285 a Q-287 | — |
+| E3-2 | Registrar a atividade à mão, os planos até 21 km e o preparo do dia | `sql/039_atividades`, o 42 | T5 e T6 |
+| E3-3 | O clima e a cidade | `sql/040_clima`, o 63 | a cidade em T5, a Política |
+| E3-4 | (sessão F) A Polar: conectar e desconectar | um `sql/` dos relógios, o 43 | V9, V9a e V9b |
+| E3-5 | (sessão F) A Polar: o treino importado, a regra que junta e a conferência diária | um `sql/` dos treinos importados, o 45, o 47 e o 49 | T6 ("É o mesmo?") |
+| E3-6 | (sessão F) A análise da sessão e os padrões de risco | um `sql/` da análise, o 48 | T11 |
+
+O número do `sql/` é o próximo livre, na ordem em que os PRs ficam prontos (a publicação não aceita número pulado;
+pedido do orquestrador em 09/12/2026): a musculação com o `sql/037` e o `038`, esta entrega com o `039` (E3-2) e o `040`
+(E3-3), e a base com o `041` em diante; o Merge da entrega 3 vem depois do `037` e do `038`.
 
 ## Os testes
 
@@ -250,8 +271,8 @@ no histórico deste arquivo, no PR #96.
      do n8n), porta 5432, banco `toada`, usuário `toada_n8n`, SSL `disable` (DEC-110, passo 2.3);
    - **"Token do deploy (GitHub)"** (Header Auth, cabeçalho `X-Deploy-Token`, o valor do `DEPLOY_TOKEN`): a que o
      Webhook do workflow 00 confere (DEC-106), criada pelo Jean antes do primeiro deploy;
-   - as outras entram com a entrega que as usa: a "Anthropic (Toada)" (do tipo Anthropic, DEC-186), o envio de e-mail (a chave do Resend, DEC-111), as chaves VAPID do Web Push
-     (o Asaas saiu, DEC-150).
+   - as outras entram com a entrega que as usa: a "Anthropic (Toada)" (do tipo Anthropic, DEC-186), o envio de e-mail (a chave do Resend, DEC-111); a VAPID do Web Push fica no banco
+     (DEC-212), e o Asaas saiu (DEC-150).
 
 ### 4. O GitHub — feito em 01/12/2026
 
@@ -288,19 +309,9 @@ O detalhe; a lista é a saas-standards#2.
   (DEC-203: o Toada não tem domínio próprio). O Jean criou a chave sozinho no Resend ("Toada n8n (envio)", só envio) e a
   gravou direto no n8n como a credencial "Resend (Toada)" em 05/12/2026, antes do PR 4 da entrega 1 (o workflow 10); ela
   não passou pelo orquestrador nem por chat. O workflow a cita pelo nome.
-- **Polar** (antes de ligar a Polar, DEC-300). A Zepp saiu (DEC-203). **O que o Jean faz:**
-  1. Entra em `flow.polar.com` com uma conta Polar Flow (a dele serve; criar é de graça) e aceita os consentimentos.
-  2. Em `admin.polaraccesslink.com`, com a mesma conta, cria o cliente: nome **Toada**, descrição "App de treino e
-     alimentação para amigos, sem fins comerciais", o endereço do app e o e-mail dele; o **endereço de retorno**
-     (redirect URL), como o padrão, é a tela Apps conectados do app,
-     `https://blushingmoonlight.github.io/toada/app/voce/apps.html`; aceita o acordo da API.
-  3. A Polar mostra o **client id** e o **client secret** (o secret pode não aparecer de novo; uma cópia no Bitwarden).
-  4. No n8n do Toada, cria a credencial do tipo **Basic Auth** com o nome exato **"Polar AccessLink (Toada)"**: User é
-     o client id, Password é o client secret.
-  5. No GitHub, `toada-sistema` › Settings › Secrets and variables › Actions, o segredo **`POLAR_CLIENT_ID`**, só com o
-     client id (nunca o secret).
-  6. Avisa o orquestrador: ele lê o id da credencial pelo conector "n8n Toada", e um PR troca o "pendente" de
-     `scripts/credenciais.json` e liga o 43. O webhook da Polar não é tarefa do Jean: o 49 o cria e o religa.
+- **Polar** (antes da Polar da entrega 3): o passo a passo em [ligar-polar.md](ligar-polar.md) (a credencial
+  "Polar AccessLink (Toada)", o endereço de retorno na tela Apps conectados e o segredo `POLAR_CLIENT_ID` no
+  `toada-sistema`, DEC-300). A Zepp saiu (DEC-203).
 
 ### 6. Antes do primeiro usuário de verdade
 
@@ -312,25 +323,24 @@ O detalhe; a lista é a saas-standards#2.
    duartecavalheiro.com (DEC-111).
 3. As tarefas jurídicas de `questoes-abertas.md` que valem antes do primeiro usuário de verdade: a revisão geral de dados e saúde (Q-006)
    com um advogado (DEC-110); o Resend na Política de Privacidade e, se for o caso, nas cláusulas-padrão (DEC-111);
-   a Política que nomeia o encarregado de dados, o próprio Jean (DEC-199); a revisão dos textos fixos de segurança
-   pelo Jean (DEC-201), que o advogado confere na Q-006; e a licença do n8n para os tokens dos relógios (Q-173, antes
+   a Política que nomeia o encarregado de dados, o próprio Jean (DEC-199); a conferência, pelo advogado na Q-006, dos
+   textos fixos de segurança que o Jean aprovou (DEC-201, DEC-215); e a licença do n8n para os tokens dos relógios (Q-173, antes
    da entrega 3). A aferição de idade (só o código no e-mail, DEC-202) e o que o responsável vê (DEC-200) já estão
    decididos.
-4. **A seção 7 do `voz.md` revisada antes do PR 20 (DEC-201).** O PR 20 (as telas do Hoje e da conversa) é o que
-   abre o app: ele não entra antes de o Jean revisar as mensagens fixas de segurança e a lista de palavras de risco
-   (a seção 7 do `voz.md`) e publicá-las. A tarefa é do Jean e fica na lista dele (saas-standards#2); a descrição do
-   PR 20 repete esta trava.
+4. ~~**A seção 7 do `voz.md` revisada antes do PR 20 (DEC-201).**~~ Concluída: o Jean aprovou em 09/12/2026 as
+   mensagens fixas de segurança (7.2 a 7.15; a 7.1 já estava, DEC-071) e as listas de palavras de risco, com palavras
+   novas no sofrimento e no transtorno alimentar, e elas saíram publicadas no `sql/042` (DEC-215). O PR 20 (as telas
+   do Hoje e da conversa) não espera mais por esta trava.
 5. **A versão 2 do consentimento da IA antes da Dani abrir (DEC-186, DEC-198).** O PR 20 não abre a Dani para quem deu o
    consentimento da IA fora do Brasil na versão 1, que citava a OpenAI: a porta passa a pedir a versão 2, e a pessoa
    autoriza de novo. De 14 a 17, a Dani segue fechada até a chave `ia_14_a_17` ligar, no PR que puser o system prompt
    de segurança infantil da Anthropic (DEC-198).
-6. **O "Tentar de novo" sem mensagem em dobro (DEC-193).** O workflow 20 grava a mensagem da pessoa (a
-   `toada.pedido_dani`) antes de chamar a IA; se ele responde com erro do servidor depois disso, o "Tentar de novo"
-   grava a mesma mensagem outra vez. O dobro conta duas vezes no teto do dia (`mensagens_dia`) e a janela junta as duas
-   num turno só, e a Dani lê o texto repetido. O PR 20 traz: no app, o reenvio com o mesmo identificador da mensagem (o
-   `id_local`, como as refeições e a água); e um SQL novo, com a coluna `id_local` em `toada.mensagens`, única por
-   pessoa, e a `toada.pedido_dani` que, no reenvio, aproveita a mensagem já gravada em vez de gravar outra e só chama a
-   IA de novo se ela ainda não tiver resposta. A descrição do PR 20 repete este item.
+6. **O "Tentar de novo" sem mensagem em dobro (DEC-193, DEC-210):** saiu no PR do reenvio (`sql/041` e o workflow 20).
+   A `toada.mensagens` tem o `id_local`, único por pessoa, e o app manda o mesmo no reenvio, como as refeições e a água.
+   No reenvio, a mensagem já gravada é aproveitada (não se grava outra nem conta de novo no teto do dia); já
+   respondida, o 20 devolve a resposta gravada sem chamar a IA; sem resposta, só então chama a IA, e só se ela ainda for a
+   última mensagem da pessoa (senão, `reenvio_antigo`, e o app oferece mandar como mensagem nova). A tela da
+   conversa (o PR 20) manda o `id_local`, e a descrição do PR 20 repete este item.
 
 ## Questões abertas para o Jean
 

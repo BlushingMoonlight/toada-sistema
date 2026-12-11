@@ -1,16 +1,40 @@
 # Índice das decisões que valem
 
-Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 192
-decisões valem; 22 substituídas por inteiro ficam de fora. Para ler uma, busque `## DEC-NNN` no decisoes.md e leia só
+Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 216
+decisões valem; 23 substituídas por inteiro ficam de fora. Para ler uma, busque `## DEC-NNN` no decisoes.md e leia só
 o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 
+- **DEC-216** O Hoje completo: o nome, o consumo e a água no 23, o "Entendi" da energia baixa e a falha da IA na ordem
+- **DEC-296** Duas cenas novas na página inicial: "Por dentro" e "A pesquisa"
+- **DEC-295** As fontes do Toada, contadas por script
+- **DEC-294** A Q-295 respondida: a chamada continua "Pedir para entrar"
+- **DEC-215** A seção 7 do voz.md aprovada e publicada, com as palavras novas das listas de risco
+- **DEC-213** O "Trocar e-mail" do responsável abre no app, com a troca que espera a pessoa nova confirmar
+- **DEC-212** Os avisos no aparelho na entrega 1: a água, o "Avisos ligados" e a chave VAPID no banco
+- **DEC-211** O Hoje real vira o Início, e a conversa com a Dani entra no app
+- **DEC-210** O "Tentar de novo" da conversa sem mensagem em dobro
 - **DEC-209** O laudo de 14 a 17 vai à IA para ser lido, como o de adulto
 - **DEC-208** O adolescente troca o e-mail do responsável a qualquer hora
+- **DEC-310** Os testes de ponta a ponta da entrega de sexta
 - **DEC-293** A chamada única da página inicial continua "Pedir para entrar"
 - **DEC-292** A página inicial sempre no escuro, com os tokens do Pulso
 - **DEC-291** O 3D do site: o Three.js copiado e enxuto, sem GSAP, e a versão leve como padrão
 - **DEC-290** O Pulso: a página inicial do site como uma batida, em 3D
 - **DEC-300** A Polar: conectar e desconectar, com o token cifrado
+- **DEC-254** A entrega 3 sai sem a Polar se ela não fechar até quinta
+- **DEC-252** O clima pela cidade, no Open-Meteo
+- **DEC-251** Os planos até 21 km por regra fixa, até os protocolos aprovados
+- **DEC-250** O plano de corrida, caminhada e bike no workflow 42, sem esperar o 40
+- **DEC-239** Os cortes do teste de campo pela tabela de Cooper, valendo (Q-284)
+- **DEC-238** As respostas do Jean sobre a musculação (Q-280 a Q-283)
+- **DEC-237** O teste de campo: uma oferta, o resultado vira o nível de corrida
+- **DEC-236** Na semana leve, o treino é a versão mais leve
+- **DEC-235** A semana leve pelo calendário e pelos sinais, como proposta
+- **DEC-234** O "Senti dor" no treino, com texto fixo e sem IA
+- **DEC-233** O esforço da musculação é o "como foi" vezes 2
+- **DEC-232** A musculação usa o catálogo e os protocolos em rascunho até o CREF assinar
+- **DEC-231** O plano de musculação por regra fixa, sem IA
+- **DEC-230** A entrega 2 (musculação) em PRs empilhados
 - **DEC-206** O responsável de 14 a 17 vê os exames
 - **DEC-205** O site do Toada continua indexado
 - **DEC-204** O controlador e o encarregado aparecem na Política como "Admin"

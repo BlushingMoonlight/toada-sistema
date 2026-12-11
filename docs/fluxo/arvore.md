@@ -354,7 +354,7 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 - **O que mostra:** o exercício atual, a série atual, o que fez da última vez neste exercício, o descanso contando
   depois de "Feita", o próximo exercício.
 - **Ações:** mudar carga ou repetições antes de "Feita"; dizer quanto ainda dava (opcional); pular a série; trocar o
-  exercício; "Senti dor" (leva a `dor_alerta`, ver [ia.md](ia.md)); terminar o treino.
+  exercício; "Senti dor" (onde e como; em "Outro lugar" na articulação, "Em qual parte?" antes da 7.3, DEC-238; leva a `dor_alerta`, ver [ia.md](ia.md)); terminar o treino.
 - **Toques por série:** 1 (como sugerido) ou 2 a 3 (com ajuste).
 
 #### Fim do treino (T4)
@@ -370,14 +370,18 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
   relógio ou o celular, e registra aqui; com a Polar conectada, o treino chega importado (DEC-075, DEC-203; o encaixe
   está em [integracoes-relogios.md](../pesquisa/integracoes-relogios.md)).
 - **O que mostra:** o que fazer (tipo, distância ou tempo, ritmo ou intensidade); o preparo do dia: água antes,
-  `sugestao_sal` quando faz sentido, o que comer antes; o clima, quando for relevante.
+  `sugestao_sal` quando faz sentido, o que comer antes; o clima, quando for relevante. Sem `cidade`, uma linha "Clima:
+  diga a sua cidade" abre um passo com o campo e "Salvar" (DEC-252, a confirmar na Q-287).
+- **Qual sessão (DEC-250):** a próxima sessão da semana da modalidade que ainda não foi feita, do plano de corrida,
+  caminhada e bike do workflow 42; o dia de cada sessão fica com o plano da semana (T9).
 - **Muda (DEC-059):** a intensidade vem pelas **zonas da fala e do esforço** ("dá para conversar", "frases curtas",
   "só palavras soltas"; esforço de 1 a 10); a frequência cardíaca por fórmula é opcional, com o aviso do erro
   (`zonas_corrida`); a zona abre PQ. O plano vai sozinho até 21 km; maratona e ultra só no Modo profissional, com
   plano assinado. De 14 a 17, o longão sobe no máximo 5% por vez. O longão nunca passa muito do maior treino dos
   últimos 30 dias (`maior_treino_recente`).
 - **O teste de campo (DEC-060):** depois de 2 semanas, só 18 ou mais e sem triagem positiva, a Dani oferece uma vez
-  (pergunta do dia no Hoje) um teste confortável de 12 minutos; aceito, ele vira a atividade do dia aqui.
+  (pergunta do dia no Hoje) um teste confortável de 12 minutos; aceito, ele vira a atividade do dia aqui (com a
+  corrida, entrega 3; até lá, a tela do teste fica em Treino, DEC-237).
 
 #### Registrar atividade (T6) — 2 toques
 
@@ -407,6 +411,9 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
      alta);
   3. a data da troca do treino;
   4. as séries por músculo na semana contra a faixa do protocolo; cada número abre PQ.
+- **A proposta da semana leve pelos sinais (DEC-235):** aparece no alto de T10, para a semana seguinte, com os sinais
+  escritos; "Aplicar" (1 toque) deixa a semana seguinte leve, "Agora não" (1 toque) a tira daquela semana. Toques do
+  início: Treino › "O ciclo do treino" › "Aplicar", 3.
 - **Dados:** `fase_treino` (workflow 44), `plano_musculacao`, `serie`, `carga_semana`.
 - **Vai para:** T9 (a próxima semana), conversa (pedir mudança).
 - **De 14 a 17:** igual, com a progressão mais lenta do modelo para adolescentes.
@@ -599,7 +606,7 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 | Treino (V5) | "Salvar" | `local_treino`, `equipamentos`, `dias_treino`, `dias_horarios_treino` (inferidos e confirmados, DEC-062), `tempo_por_treino`, `experiencia` **por modalidade** e o `maior_treino_recente` de corrida e bike (DEC-061) | 2 |
 | Saúde e segurança (V6) | "Salvar" | `triagem_seguranca`, `gestacao`, `condicoes_saude`, `medicamentos_relevantes`, `lesoes_dores`, `historico_ta` (DEC-061), `historico_peso` (opcional, 18 ou mais, DEC-062), `suplementos` com a dose que a pessoa usa (para o teto, DEC-056), e o estado do `alerta_seguranca` (com "Já fui atendido" em cada alerta que vale, menos o de IMC por idade, que nunca aparece ao adolescente; DEC-175). Até a correção da saúde ganhar tela, a ação principal é "Registrar lesão ou dor" e o resto fica para leitura (DEC-177) | 2 |
 | O que a Dani sabe (V7) | "Apagar" (em cada item) | a `memoria`, item por item, com a data; apagar um item ou tudo; no fim e separado, "Apagar a conversa" (as mensagens, o resumo e as propostas, sem as metas; DEC-198) | 2 |
-| Avisos (V8) | "Salvar" | `canal_aviso`, `limite_avisos`, horários de silêncio (de `horario_dormir` a `horario_acordar`; das 21h às 8h até a pessoa confirmar os horários, DEC-062), quais tipos de aviso receber | 2 |
+| Avisos (V8) | "Salvar" | `canal_aviso`, `limite_avisos`, horários de silêncio (de `horario_dormir` a `horario_acordar`; das 21h às 8h até a pessoa confirmar os horários, DEC-062), quais tipos de aviso receber. Na entrega 1 (DEC-212): "Ligar os avisos" neste aparelho (a permissão e o consentimento `avisos` num toque) e "Desligar neste aparelho"; o "Como receber" (o e-mail) e os tipos além da água esperam, e o silêncio é o fixo, das 21h às 8h | 2 |
 | Apps conectados (V9) | "Conectar a Polar" | A Polar, com o estado (conectada, a conexão venceu, desconectada) e a última vez que mandou dados; abrir a conectada vai a V9b (DEC-075, DEC-084). A Zepp saiu (DEC-203): quem usa Amazfit registra à mão | 2 |
 | Conectar um relógio (V9a), tela de passo | "Autorizo e conectar a Polar" | o consentimento (DEC-086): todos os dados que entram, para quê, a fonte e a Anthropic como destino (DEC-186); "Agora não". O botão leva à conta da Polar (fora do Toada: entrar e aceitar) e volta a V9 com "Polar conectada". De 14 a 17, o adolescente conecta sozinho (DEC-083) | 3 (+ os toques no site da Polar) |
 | Um relógio conectado (V9b) | nenhuma (é leitura) | o que chega e desde quando, a versão do consentimento, a última sincronização; no fim e separado, "Desconectar", com a escolha entre manter ou apagar os dados que vieram dele (DEC-086) | 3 (desconectar: 5; 6 para apagar os dados, com a confirmação de nível 2) |
@@ -607,7 +614,7 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
 | Privacidade e dados (V10) | "Baixar meus dados" | os `consentimentos` (e retirar cada um, inclusive o dos exames e o dos dados de saúde; o de saúde retirado se dá de novo ali mesmo, depois de ler o texto do passo 3, +1 toque, e, de 14 a 17, só se o próprio adolescente retirou, DEC-135, DEC-136; a IA fora do Brasil se dá ou se retira ali, depois de ler o texto do passo 3b, +1 toque, e, de 14 a 17, a do adolescente sozinha não abre a Dani, DEC-167), o que é guardado e onde; no fim e separado, "Excluir conta" | 2 |
 | Excluir conta (V11) | "Excluir conta e dados" | o que será apagado, quando, e o que não dá para desfazer; confirmação escrevendo uma palavra | 3 |
 | Desfazer a exclusão (V11a), tela de passo, fora do app: abre pelo link do e-mail do pedido (DEC-136) | "Desfazer a exclusão" | que a conta volta como estava e que a pessoa entra de novo pelo código no e-mail; feito, "A conta voltou" e "Entrar"; link usado ou vencido, o aviso e "Entrar". Só desfaz com o toque, nunca só por abrir o link. Quem perdeu o e-mail: na entrada, depois do código, a conta sendo excluída mostra "Mandar o e-mail de novo", e o código novo troca o anterior (DEC-141); na exclusão pedida pelo responsável, o e-mail novo vai para ele, que pediu, e o adolescente vê isso (DEC-142) | 1 (do e-mail) |
-| Responsável (V12), só de 14 a 17 | "Reenviar convite" (enquanto não confirmado) | quem é o responsável, o estado do vínculo e o que ele vê e controla: vê o vínculo, os avisos de segurança e, na entrega 4, os exames que envia (R7, com os mesmos textos fixos que o adolescente vê; DEC-206), nunca a conversa com a Dani, a comida nem o peso (DEC-200); controla as permissões, os avisos e o tempo de uso (R3, R4). "Trocar e-mail" (DEC-208), a qualquer hora, antes ou depois do vínculo confirmado: o convite novo, com o código, vai ao e-mail novo (3 toques de V12: "Trocar e-mail", escrever o e-mail novo e "Mandar convite"). Antes do vínculo confirmado, substitui o convite que espera; depois, a troca só vale quando a pessoa do e-mail novo confirma o vínculo, e até lá o responsável de antes continua; ao confirmar, ela passa a ser o responsável, dá as autorizações dela (as do anterior deixam de valer, e o que ela não der fica fechado), e um aviso sem conteúdo de saúde vai ao e-mail antigo | 2 |
+| Responsável (V12), só de 14 a 17 | "Reenviar convite" (enquanto não confirmado) | quem é o responsável, o estado do vínculo e o que ele vê e controla: vê o vínculo, os avisos de segurança e, na entrega 4, os exames que envia (R7, com os mesmos textos fixos que o adolescente vê; DEC-206), nunca a conversa com a Dani, a comida nem o peso (DEC-200); controla as permissões, os avisos e o tempo de uso (R3, R4). "Trocar e-mail" (DEC-208), a qualquer hora, antes ou depois do vínculo confirmado: o convite novo, com o código, vai ao e-mail novo (3 toques de V12: "Trocar e-mail", escrever o e-mail novo e "Mandar convite"). Antes do vínculo confirmado, substitui o convite que espera; depois, a troca só vale quando a pessoa do e-mail novo confirma o vínculo, e até lá o responsável de antes continua; ao confirmar, ela passa a ser o responsável, dá as autorizações dela (as do anterior deixam de valer, e o que ela não der fica fechado), e um aviso sem conteúdo de saúde vai ao e-mail antigo. Com a troca esperando, V12 mostra o e-mail novo, escondido, e "Reenviar convite" manda de novo a ele; com a exclusão da conta em andamento, nada muda (DEC-213) | 2 |
 
 ### O que muda de 14 a 17 anos (modo adolescente, DEC-012)
 
@@ -681,6 +688,9 @@ O responsável entra pelo convite (código no e-mail) e vê só o que é dele.
   não tem "Trocar e-mail". Depois do vínculo confirmado, a troca vale quando a pessoa do e-mail novo confirma (R1, com
   as autorizações dela, como num primeiro convite); até lá, o responsável de antes continua com tudo o que deu e
   ajustou. Quando a troca vale, ele perde o acesso à área, e um aviso vai ao e-mail dele, sem conteúdo de saúde.
+  Enquanto espera, a pessoa do e-mail novo entra pelo código e vê o adolescente como um convite, sem os ajustes nem as
+  permissões do responsável de antes. Se o vínculo de antes acaba enquanto a troca espera (o responsável encerrou ou
+  saiu), a troca vira o convite de um primeiro responsável, para o mesmo e-mail (DEC-213).
 - **A confirmação do vínculo (R1)** tem duas autorizações separadas, cada uma com a sua caixa desmarcada: a dos dados
   de saúde, obrigatória para confirmar (DEC-091), e a da IA fora do Brasil (DEC-167, DEC-168), que diz que a Dani é uma
   IA da Anthropic, nos Estados Unidos (DEC-186), e o que vai para lá. Sem a segunda, o vínculo é confirmado e a Dani fica fechada
@@ -818,7 +828,7 @@ estão aqui, sem redesenhar. A frente profissional (20/11/2026) acrescenta itens
 | Entrega | O que entra | Telas |
 | --- | --- | --- |
 | 1. Base | Começo (com o modo adolescente e o responsável), Hoje, conversa, comida (foto, código de barras, busca, repetir, texto), água, metas, segurança, avisos básicos (treino, sumiu), Você e privacidade, o **pedido de acesso** (DEC-150) e a **área do administrador** (DEC-027), a ligação do n8n com o GitHub. **Frente profissional:** a base e a busca da Dani (workflows 24 e 04), a chave do Modo profissional, "Por que este número", o gasto visível, as ideias de refeição por grupos, os grupos da semana, o sal pela lupa, o começo novo, a inferência com confirmação, a energia disponível, o teto de suplemento, a gestação sem meta, o rim sem meta de proteína, o Hoje de 14 a 17 sem calorias e a cintura no ponto médio | H, P, PQ, C, C2, C3, C4, C6, C7, C8, C9 (grupos), C10 (grupos), V a V13, R a R6, administrador |
-| 2. Musculação | Planos, treino de hoje, treino em andamento, fim do treino, histórico, exercício, plano da semana. **Frente profissional:** o ciclo do treino e o deload, o catálogo com padrão de movimento e região que carrega, o teste de campo | T, T2, T3, T4, T7, T8, T9, T10 |
+| 2. Musculação | Planos, treino de hoje, treino em andamento, fim do treino, histórico, exercício, plano da semana. **Frente profissional:** o ciclo do treino e o deload, o catálogo com padrão de movimento e região que carrega, o teste de campo. **Em PRs empilhados (DEC-230):** o plano por regra fixa, sem IA (DEC-231), com o catálogo em rascunho até o CREF (DEC-232); o "Senti dor" com texto fixo (DEC-234); a semana leve pelo calendário e pelos sinais, como proposta (DEC-235), com o treino na versão mais leve (DEC-236); o teste de campo com o resultado virando o nível de corrida (DEC-237) | T, T2, T3, T4, T7, T8, T9, T10 |
 | 3. Corrida, caminhada e bike | Planos, preparo do dia (água, sal e comida), registro, clima. **Frente profissional:** as zonas pela fala e pelo esforço, os planos até 21 km, o longão de 14 a 17 com no máximo 5%. **Relógios (DEC-084):** a Polar inteira: conectar com o consentimento, desconectar, o treino importado com a regra que junta, a análise da sessão, o gasto com os dois números, o sono e a recuperação, os padrões de risco e a fonte em todo dado | T5, T6, T7, T11, V9, V9a, V9b |
 | 4. Evolução | Peso pela tendência, medidas, gordura estimada, força, corrida e bike, resumo da semana, ajuste da semana, marcos. **Frente profissional:** a cintura pela altura, a carga da semana, as medidas do corpo e a bioimpedância, os exames (e os do adolescente, pelo responsável), o retorno do mês e o relatório para o profissional, os testes, e os itens do Modo profissional (plano de refeições com substituições, proteína por refeição, miligramas, dobras uma a uma, maratona e ultra, sugestão por exame, acréscimo da gestação) | E, E2, E3, E4, E5, E6, E6a, E7, E7a, E7b, E8, E9, R7; C9 e C10 no Modo profissional. Com a Polar: a evolução da corrida e da bike em E4 (DEC-088) |
 | 5. Voz | Registrar falando; entrar com Apple ou Google (DEC-027). A Polar foi para a entrega 3 (DEC-084) | C2 (voz), passo 15 da entrada |

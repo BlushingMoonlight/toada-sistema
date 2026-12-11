@@ -1,4 +1,4 @@
--- 045_relogios_conexao.sql — Conectar e desconectar a Polar: a conexão, o token cifrado e o estado do OAuth (DEC-300).
+-- 047_relogios_conexao.sql — Conectar e desconectar a Polar: a conexão, o token cifrado e o estado do OAuth (DEC-300).
 --
 -- O que é: a parte da conexão da Polar (entrega 3, workflow 43; V9, V9a e V9b): a conexão de cada pessoa, o token da
 --   Polar cifrado numa tabela separada (pgp_sym_encrypt, AES-256, com uma chave que nasce aqui e nunca sai do banco), o
