@@ -197,7 +197,7 @@ Nome `NN - Área - Nome`, arquivo com o mesmo nome (ver o `CLAUDE.md`).
 | 60 | `60 - Evolução - Peso` | Webhook | Grava pesagens e a cintura; recalcula a tendência, a cintura pela altura e a gordura estimada (as outras medidas ficam no 64) |
 | 61 | `61 - Evolução - Semana` | Domingo à tarde | Ajuste da semana ([motor.md](motor.md), seção 7): gasto real, aderência, resumo e propostas. **Muda:** os dias incompletos ficam fora do gasto real (DEC-062); calcula a energia disponível e chama o 21 (DEC-055) |
 | 62 | `62 - Evolução - Dados` | Webhook | Devolve os números da seção Evolução |
-| 63 | `63 - Evolução - Clima` | Todo dia, de manhã | Busca o clima das cidades das pessoas |
+| 63 | `63 - Evolução - Clima` | Todo dia às 5h e webhook | Busca o clima das cidades das pessoas. Saiu no PR E3-3 (`sql/040`, DEC-252): a cidade da pessoa pelo passo de T5 (`POST /cidade`, `/cidade/salvar`, o nome buscado no Open-Meteo, só no Brasil), e às 5h a previsão do dia de cada cidade de quem tem corrida, caminhada ou bike (`cidades_pessoa`, `clima_dia`, sem `pessoa_id`); a `toada.cardio_de_hoje` põe o clima no "Antes de sair" de T5 |
 | 64 | `64 - Evolução - Medidas` | Webhook | Grava as medidas do corpo e os testes (`teste_fisico`); lê a foto do relatório de bioimpedância pela IA, devolve os números para a pessoa conferir, grava o confirmado e apaga a foto; de 14 a 17, só a altura e o IMC por idade interno (DEC-063, DEC-066) |
 | 65 | `65 - Evolução - Exames` | Webhook | Lê o laudo (do PDF, o texto sem IA de visão, e só as linhas de resultado vão à IA; da foto, só a tabela), devolve para a pessoa conferir, grava o confirmado, apaga o arquivo e chama o 21 para os valores críticos; de 14 a 17, só o responsável envia (DEC-065) |
 | 66 | `66 - Evolução - Retorno do mês` | Todo mês e webhook | O retorno do mês (começo e fim do mês, o que foi difícil, o que muda), a proposta do mês e o relatório para o profissional, que a pessoa escolhe e baixa (DEC-063) |
@@ -220,7 +220,7 @@ restrito.
 | Exames | `exames` (data da coleta, laboratório, quem enviou; o arquivo não fica), `resultados_exame` (marcador, valor, unidade, faixa do laudo, confirmado, crítico) (DEC-065) |
 | Objetivos e metas | `objetivos`, `experiencias` (por modalidade, DEC-061), `metas_dia`, `historico_metas` (as duas com o `protocolo_usado`). O `007_corpo_saude_objetivos` (DEC-130) cria a `objetivos`, a `experiencias` e a `historico_perfil` (o histórico do que muda no perfil); o `021_metas` (DEC-174) cria a `metas_dia`, a `metas_escolhidas` e a `historico_metas` |
 | Comida (`sql/026_comida_agua.sql` e `sql/027_alimentos.sql`, DEC-182) | `refeicoes` (com o `id_local` da fila sem internet), `itens_refeicao` (os números copiados na hora do registro, com a faixa de confiança), `alimentos` (TACO, Open Food Facts, próprios; o 027 traz os 597 da TACO), `medidas_caseiras` (as do IBGE), `codigos_sem_produto` (7 dias, para o 32), `preferencias_comida`; a `metas_dia` ganha o carboidrato e a gordura. O `sql/028` (DEC-184) põe a `consultas_off` (a hora de cada pergunta ao Open Food Facts, sem pessoa, por 1 hora); o `sql/029` (DEC-185), só a função `grupos_semana`, sem tabela nova |
-| Água e sal | `registros_agua` (`sql/026`, DEC-182), `clima_dia` |
+| Água e sal | `registros_agua` (`sql/026`, DEC-182); `cidades_pessoa` (a cidade, uma por pessoa) e `clima_dia` (por cidade, sem `pessoa_id`), no `sql/040` (DEC-252) |
 | Treino | `planos` (com a `fase_treino` e o `protocolo_usado`), `planos_itens`, `sessoes_treino` (com a carga da sessão), `series`; `atividades` e `planos_cardio` (`sql/039`, DEC-250) |
 | Sono | `registros_dia` (sono, disposição, dor) |
 | Relógios (DEC-082, DEC-086) | `conexoes_relogio` (fabricante, estado, datas, versão do consentimento, id da pessoa no fabricante), `tokens_relogio` (separada, cifrada, só os workflows 43, 45, 46 e 49 leem), `treinos_importados`, `amostras_treino`, `rotas_treino` (nunca vão à IA), `noites_relogio`, `recuperacao_relogio` (VFC, FC da noite, respiração, Nightly Recharge, "bateria do corpo"), `atividade_dia_relogio`, `saude_relogio` (SpO2, ECG com o traçado, temperatura, FC de 24 h, SleepWise, estresse), `padroes_risco_relogio`, `analises_sessao`, `relogio_eventos_vistos`. Tudo com `pessoa_id` e a `fonte`; apaga em cascata na exclusão da conta |
@@ -261,6 +261,7 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
 | `POST /treino/hoje`, `/treino/trocas`, `/treino/comecar`, `/treino/serie`, `/treino/dor`, `/treino/fim`, `/treino/desfazer-fim`, `/treino/historico`, `/treino/sessao`, `/treino/exercicio` | 41 | O treino (T2, T3, T4, T7, T8) |
 | `POST /treino/ciclo`, `/treino/ciclo/semana-leve`, `/treino/teste-campo`, `/treino/teste-campo/responder`, `/treino/teste-campo/resultado` | 44 | O ciclo do treino (T10), a semana leve e o teste de campo |
 | `POST /atividade`, `/atividade/mudar`, `/atividade/apagar`, `/atividades`, `/cardio/hoje` | 42 | Corrida, caminhada, bike (e o esforço de um treino importado); o Histórico; T5 (DEC-250) |
+| `POST /cidade`, `/cidade/salvar` | 63 | A cidade do clima, no passo de T5 (DEC-252) |
 | `GET /relogios`, `POST /relogio/:fabricante/conectar`, `GET /relogio/:fabricante/volta`, `POST /relogio/:fabricante/desconectar` | 43 | Apps conectados (V9, V9a, V9b); a volta é o endereço de retorno do OAuth |
 | `POST /polar` | 45 | Webhook da Polar (não é chamado pelo app) |
 | ~~`POST /zepp`~~ | ~~46~~ | Saiu com a Zepp (DEC-203) |
@@ -323,8 +324,7 @@ caminho se escreve `:nome`. Abaixo, o caminho depois de `/webhook`.
 - Criptografia no caminho (HTTPS) e no disco. As execuções do n8n não guardam o conteúdo das chamadas com sucesso.
 - Registro de acesso aos dados sensíveis.
 - **Exames e bioimpedância (DEC-065, DEC-066):** o arquivo do laudo e a foto do relatório são apagados logo depois da
-  confirmação; do PDF, só as linhas de resultado vão à IA; da foto, só a tabela. De 14 a 17, o laudo que o responsável
-  envia vai do mesmo jeito (DEC-209), pela mesma porta da IA da faixa, fechada até a segurança infantil (DEC-198). A Anthropic apaga o que recebe em até 30 dias, a não ser o conteúdo sinalizado pela
+  confirmação; do PDF, só as linhas de resultado vão à IA; da foto, só a tabela. A Anthropic apaga o que recebe em até 30 dias, a não ser o conteúdo sinalizado pela
   política de uso dela ou o que a lei pedir (DEC-186). A
   transferência internacional vale pelo consentimento do art. 33, VIII, numa tela própria (DEC-167, DEC-172).
 - **Foto do corpo** nunca vai à IA (DEC-066).
