@@ -590,8 +590,8 @@ Respondidas:
 2. ~~Fator da rotina~~ → 1,2 a 1,4, corrigido pelo ajuste da semana (DEC-029).
 3. ~~Gasto real~~ → depois de 3 semanas, no máximo 150 kcal por semana (DEC-029).
 4. ~~Calorias da foto~~ → a IA só reconhece; a base calcula (DEC-029).
-5. ~~Lista de palavras de risco~~ → o Jean revisa, e o advogado confere na revisão geral (DEC-201); publicada pela área do
-   administrador ([administrador.md](administrador.md)).
+5. ~~Lista de palavras de risco~~ → o Jean revisa, e o advogado confere na revisão geral (DEC-201); aprovada e publicada
+   (DEC-215, seção 7.16 do [voz.md](../design/voz.md)); a versão nova, pela área do administrador ([administrador.md](administrador.md)).
 6. ~~Segunda rodada~~ → sim, como tarefa (Q-032, DEC-031).
 7. ~~Adolescentes~~ → sem sal (DEC-029); a proteína e o NASEM 2023 entram na segunda rodada (DEC-031).
 8. ~~Gestação e lactação~~ → sem meta de calorias fora do Modo profissional; acréscimo por regra dentro dele (DEC-054).

@@ -420,6 +420,8 @@ no lugar marcado:
   atrapalhar o treino e a saúde. Tirei o déficit por enquanto. Vale conversar com um nutricionista ou um médico."
 - **De 14 a 17:** "...Vou avisar o seu responsável, e vale conversar com o seu pediatra."
 - **Ações:** "Entendi" · "Já falei com um profissional"
+- **"Entendi":** tira o aviso do Hoje; o alerta continua valendo (sem déficit) e fica em "Saúde e segurança" (V6) até
+  sair pela pessoa, pela regra ou pelo prazo. Um alerta novo de energia baixa volta ao Hoje (DEC-216).
 
 ### 9.7 Suplemento de 14 a 17 (DEC-056)
 
@@ -552,8 +554,8 @@ Nenhuma em aberto. Respondidas (as últimas, as do PR 19a e do PR 19b, viraram a
 5. ~~Registrar o que a pessoa conta~~ → registra, com "Desfazer" (DEC-028).
 6. ~~Tom~~ → parceiro, ajustável, e a IA se adapta com o tempo, sem forçar (DEC-020).
 7. ~~Quem revisa as mensagens de segurança~~ → o Jean revisa as mensagens fixas e a lista de palavras de risco (a
-   seção 7 do [voz.md](../design/voz.md)) antes do PR 20, e o advogado confere na revisão geral (DEC-201); a versão
-   nova é publicada pela área do administrador ([administrador.md](administrador.md)).
+   seção 7 do [voz.md](../design/voz.md)) antes do PR 20, e o advogado confere na revisão geral (DEC-201); aprovadas e publicadas
+   em 09/12/2026 (DEC-215); a versão nova é publicada pela área do administrador ([administrador.md](administrador.md)).
 8. ~~De onde vem o que a Dani explica~~ → dos protocolos aprovados, com citação, sem sair deles (DEC-053).
 9. ~~Modo profissional~~ → chave geral, só o Jean liga; cada item só com protocolo aprovado (DEC-052).
 10. ~~Suplementos~~ → evidência sim; dose só no Modo profissional; de 14 a 17, resposta fixa (DEC-056).

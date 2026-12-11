@@ -1,4 +1,4 @@
--- testes/sql/relogios_dados.sql — O teste do que chega da Polar (sql/046, DEC-301): o aviso tratado uma vez só, o token
+-- testes/sql/relogios_dados.sql — O teste do que chega da Polar (sql/048, DEC-301): o aviso tratado uma vez só, o token
 -- só para o endereço da API da Polar, o treino com as amostras e a rota, os dados do dia, o "apagar" do Desconectar, o
 -- webhook e a fila de revogar.
 --

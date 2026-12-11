@@ -1,0 +1,1305 @@
+{
+  "id": "Ev63ClimaE3b",
+  "name": "63 - Evolução - Clima",
+  "active": true,
+  "nodes": [
+    {
+      "id": "28144fa5-e6a5-5d72-b5f2-5a12f3c6aedf",
+      "name": "Leia-me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -760
+      ],
+      "parameters": {
+        "height": 560,
+        "width": 700,
+        "content": "## Evolução - Clima (o clima do dia pela cidade, DEC-252)\n\n**O app (T5, o passo da cidade):** dois webhooks POST, com o porteiro (workflow 03): só a própria pessoa segue.\n\n1. **/cidade**: a cidade da pessoa (toada.ver_cidade).\n2. **/cidade/salvar**: { nome } busca a cidade no Open-Meteo (só o nome sai do Toada, só no Brasil) e grava a primeira que ele achar (toada.salvar_cidade); { apagar: true } apaga.\n\n**Todo dia às 5h (Brasília):** as cidades de quem tem corrida, caminhada ou bike (toada.cidades_para_clima, só as coordenadas) → a previsão do dia no Open-Meteo, uma por vez → toada.gravar_clima. O Open-Meteo fora vai ao administrador (DEC-018) e T5 mostra \"a previsão ainda não chegou\".\n\nO Open-Meteo não pede chave (uso não comercial, DEC-203). Nenhuma execução fica guardada."
+      }
+    },
+    {
+      "id": "8984b431-7368-500f-8224-660f68bdaa0e",
+      "name": "Receber o pedido (ver)",
+      "webhookId": "55168f60-6a54-5146-9492-cf567e95100a",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "cidade",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      }
+    },
+    {
+      "id": "0c95a291-6f2d-540e-96c4-289306b8c3a8",
+      "name": "Ler o pedido (ver)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// POST /cidade: nada no corpo.\nconst w = $('Receber o pedido (ver)').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\nreturn [{ json: { ok: true, token } }];\n"
+      }
+    },
+    {
+      "id": "985a58b7-f666-569f-92ef-51ae2a279e13",
+      "name": "Pedido certo? (ver)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "26871fef-891b-5ae9-8605-3537ed2a5ebe",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "c5c56bc5-9e64-5749-b04e-ed8e188febb8",
+      "name": "Conferir quem é (ver)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        660,
+        -80
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "D12Ei2v8sUdg56VG",
+          "mode": "id",
+          "cachedResultName": "03 - Sistema - Porteiro"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "a852ffc5-c542-56f6-bd14-67f56737bfb3",
+      "name": "É a própria pessoa? (ver)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        -80
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "77fdad95-4cb0-53d3-8342-99f3acb03345",
+              "leftValue": "={{ $json.ok === true && $json.quem === 'pessoa' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "99da80e1-4c32-5d42-90ee-4805196c4121",
+      "name": "Ler a cidade",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1100,
+        -160
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- T5 e o passo da cidade: o nome e o estado (as coordenadas não saem).\nSELECT toada.ver_cidade($1::uuid) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.pessoa_id ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "941c6af0-40cb-5ac0-9d43-6dc668433d37",
+      "name": "Receber o pedido (salvar)",
+      "webhookId": "0f6899a4-4971-51a3-bc3b-32ba9759e592",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        480
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "cidade/salvar",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      }
+    },
+    {
+      "id": "3ae7acab-d51c-5e8b-ad62-aebbcc3b3c92",
+      "name": "Ler o pedido (salvar)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        480
+      ],
+      "parameters": {
+        "jsCode": "// POST /cidade/salvar.\nconst w = $('Receber o pedido (salvar)').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\n// { nome } (a cidade como a pessoa escreveu) ou { apagar: true }.\nconst apagar = b.apagar === true;\nconst nome = typeof b.nome === 'string' ? b.nome.trim().replace(/\\s+/g, ' ') : '';\nconst ok = apagar || (nome.length >= 2 && nome.length <= 80 && !/[<>{}\\\\]/.test(nome));\nreturn [{ json: { ok, token, apagar, nome } }];\n"
+      }
+    },
+    {
+      "id": "9a095a41-5775-5e85-ad91-4a89b7a37039",
+      "name": "Pedido certo? (salvar)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        480
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "ba2b7ba9-a1ee-5553-9e86-c2ef6dd9fc57",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "68a786e5-60b6-5ef1-a75e-60e560ae86c4",
+      "name": "Conferir quem é (salvar)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        660,
+        400
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "D12Ei2v8sUdg56VG",
+          "mode": "id",
+          "cachedResultName": "03 - Sistema - Porteiro"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "ec3d7b3b-2513-570d-8a86-14f0171b7684",
+      "name": "É a própria pessoa? (salvar)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        400
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "9c8c1ed1-ffa6-5784-880f-7fe9b658e0b2",
+              "leftValue": "={{ $json.ok === true && $json.quem === 'pessoa' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "96ff1ec8-54f5-594e-8bd1-f07550db726b",
+      "name": "É para apagar?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        400
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c0168cb7-f617-5226-a945-06b369034b7c",
+              "leftValue": "={{ $('Ler o pedido (salvar)').first().json.apagar }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "22620701-c63f-5c62-b58f-2de3290eff5b",
+      "name": "Buscar a cidade",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        1320,
+        480
+      ],
+      "parameters": {
+        "url": "=https://geocoding-api.open-meteo.com/v1/search?name={{ encodeURIComponent($('Ler o pedido (salvar)').first().json.nome) }}&count=5&language=pt&countryCode=BR&format=json",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "Toada/1.0 (https://blushingmoonlight.github.io/toada/)"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 8000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "d5c829c3-0847-594a-9223-4850aa540395",
+      "name": "Escolher a cidade",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        480
+      ],
+      "parameters": {
+        "jsCode": "// A primeira cidade do Brasil que o Open-Meteo achou (ele ordena pela população). Só o nome saiu do Toada.\nconst r = $json;\nif (r.statusCode !== 200 || !r.body || typeof r.body !== 'object') return [{ json: { respondeu: false } }];\nconst c = (Array.isArray(r.body.results) ? r.body.results : []).find(x => x && x.country_code === 'BR' && typeof x.latitude === 'number' && typeof x.longitude === 'number');\nconst dados = c ? { nome: String(c.name || '').slice(0, 80), estado: c.admin1 ? String(c.admin1).slice(0, 40) : null, latitude: c.latitude, longitude: c.longitude } : { nao_achou: true };\nreturn [{ json: { respondeu: true, dados: JSON.stringify(dados) } }];\n"
+      }
+    },
+    {
+      "id": "f631fc8d-63e5-574c-bb8c-0fc79aa6af17",
+      "name": "O Open-Meteo respondeu?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1760,
+        480
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "4566801a-de29-5b58-b771-989dffa47ca1",
+              "leftValue": "={{ $json.respondeu }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "87e269bb-bcd0-5bb9-af25-8d6ba700ee98",
+      "name": "Salvar a cidade",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1980,
+        400
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Grava a cidade achada (só no Brasil), ou devolve cidade_nao_achada.\nSELECT toada.salvar_cidade($1::uuid, $2::jsonb) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $('É a própria pessoa? (salvar)').first().json.pessoa_id, $json.dados ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "0e2c27ba-b1c3-59b0-9fb9-d31b46cc7238",
+      "name": "Apagar a cidade",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1320,
+        320
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O passo da cidade, \"Apagar a cidade\".\nSELECT toada.salvar_cidade($1::uuid, '{\"apagar\": true}'::jsonb) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $('É a própria pessoa? (salvar)').first().json.pessoa_id ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "a85d7bec-7a0a-50ff-a6d1-bf3a06eef7bb",
+      "name": "Avisar que o Open-Meteo falhou (cidade)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1980,
+        600
+      ],
+      "parameters": {
+        "jsCode": "// Vai ao administrador só o workflow, o nó e o tipo (DEC-018); a cidade que a pessoa escreveu, nunca.\nreturn [{ json: { tipo: 'open_meteo_fora' } }];\n"
+      }
+    },
+    {
+      "id": "f749aa55-e704-572a-9604-b46907bfda60",
+      "name": "Registrar o Open-Meteo fora (cidade)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        2200,
+        600
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '63 - Evolução - Clima', 'Buscar a cidade', $json.tipo ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "19c2a70c-1d29-5efb-95ef-1cf63e40c9c6",
+      "name": "Todo dia às 5h",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        1000
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 5,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "1c7e91a5-741b-519f-8d48-16ef91bfae65",
+      "name": "Ler as cidades",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        220,
+        1000
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Só as coordenadas das cidades de quem tem corrida, caminhada ou bike, sem o clima de hoje (até 500).\nSELECT latitude, longitude FROM toada.cidades_para_clima();",
+        "options": {}
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "b3ad6f5f-28d4-5cb0-9637-f938b00fb051",
+      "name": "Buscar a previsão",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        440,
+        1000
+      ],
+      "parameters": {
+        "url": "=https://api.open-meteo.com/v1/forecast?latitude={{ Number($json.latitude) }}&longitude={{ Number($json.longitude) }}&daily=temperature_2m_max,temperature_2m_min,relative_humidity_2m_max,precipitation_probability_max&timezone=America%2FSao_Paulo&forecast_days=1",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "Toada/1.0 (https://blushingmoonlight.github.io/toada/)"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 10000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          },
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 300
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "57de1de4-435b-5532-99df-f7b2eab6cddc",
+      "name": "Juntar a previsão",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        1000
+      ],
+      "parameters": {
+        "jsCode": "// Uma linha por cidade, na mesma ordem das cidades lidas; o que não veio fica de fora e conta como falha.\n// A cidade de cada resposta vem pelo item de origem (itemMatching), nunca pela posição: a que caiu pela saída de erro\n// do \"Buscar a previsão\" vai direto ao registro da falha e não chega aqui.\nconst dados = []; let falhas = 0;\n$input.all().forEach((it, i) => {\n  const c = $('Ler as cidades').itemMatching(i).json || {}; const r = it.json || {};\n  const d = r.statusCode === 200 && r.body && r.body.daily ? r.body.daily : null;\n  const max = d && Array.isArray(d.temperature_2m_max) ? d.temperature_2m_max[0] : null;\n  if (!d || typeof max !== 'number' || !Array.isArray(d.time)) { falhas++; return; }\n  const um = (k) => Array.isArray(d[k]) && typeof d[k][0] === 'number' ? d[k][0] : null;\n  dados.push({ latitude: Number(c.latitude), longitude: Number(c.longitude), dia: d.time[0], temp_max: max,\n    temp_min: um('temperature_2m_min'), umidade_max: um('relative_humidity_2m_max'), chuva_prob: um('precipitation_probability_max') });\n});\nreturn [{ json: { dados: JSON.stringify(dados), falhas } }];\n",
+        "mode": "runOnceForAllItems"
+      }
+    },
+    {
+      "id": "6bd03385-644d-5770-bbb9-635c2668c0b0",
+      "name": "Gravar o clima",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        880,
+        920
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Grava o clima do dia de cada cidade e tira o que tem mais de 3 dias.\nSELECT toada.gravar_clima($1::jsonb) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.dados ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "6aaf7ae7-15c1-5d2d-b2f6-6e8896033348",
+      "name": "O Open-Meteo falhou?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        920
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "5056cdb8-72c8-5c53-979b-457cac660947",
+              "leftValue": "={{ $('Juntar a previsão').first().json.falhas > 0 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "4e493fd3-8f33-5b0a-b436-e09f106f3285",
+      "name": "Registrar o Open-Meteo fora",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1320,
+        840
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Alguma cidade sem previsão hoje: o administrador vê (DEC-018); T5 diz que a previsão não chegou.\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '63 - Evolução - Clima', 'Buscar a previsão', 'open_meteo_fora' ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "03af02fd-5b16-5b19-8a31-cc992501e280",
+      "name": "Tem cidade?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        330,
+        1160
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "7c2cc0b0-d56c-5163-80cc-deef5ebc682e",
+              "leftValue": "={{ typeof $json.latitude !== \"undefined\" && $json.latitude !== null }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "6c25340b-c3a4-5fac-b9e2-320040365ba2",
+      "name": "Responder o resultado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        2420,
+        0
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.r) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "35998fd4-ca6d-56b4-a19f-1871dce9ac4f",
+      "name": "Responder pedido inválido",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        2420,
+        200
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'pedido_invalido' }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    },
+    {
+      "id": "fbfbe699-4ca1-5865-95eb-b7db741c8c44",
+      "name": "Responder sem sessão",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        2420,
+        400
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: $json.ok === true ? 'so_a_pessoa' : ($json.motivo || 'sem_sessao') }) }}",
+        "options": {
+          "responseCode": 401
+        }
+      }
+    },
+    {
+      "id": "e1a03057-3d80-5dae-a9b1-65dbf616d270",
+      "name": "Responder erro do servidor",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        2420,
+        600
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'erro' }) }}",
+        "options": {
+          "responseCode": 500
+        }
+      }
+    },
+    {
+      "id": "eb784e35-1451-50c5-a4e3-a5824b178faf",
+      "name": "Registrar falha do banco",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        2420,
+        800
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O banco falhou de verdade (as recusas das funções, como sem_conta, voltam pela saída normal): vai ao administrador\n-- só o workflow, o nó e o tipo (o código do Postgres), nunca a mensagem nem o pedido, que podem ter dado de saúde\n-- (DEC-018). A pessoa vê a mesma resposta de erro, saia ou não o registro.\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '63 - Evolução - Clima', $prevNode.name, 'erro_do_banco' + (c => /^[0-9A-Z_]{4,20}$/.test(c) ? ':' + c : '')(String(($json.error && ($json.error.code || ($json.error.cause && $json.error.cause.code) || ($json.error.context && $json.error.context.code))) || '')) ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "901af78a-ea01-5dd9-b09b-7763141247cf",
+      "name": "Veio de um pedido?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2640,
+        800
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "584f08a4-5ff2-59e0-ba26-9a20281ab2bd",
+              "leftValue": "={{ $('Todo dia às 5h').isExecuted !== true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Receber o pedido (ver)": {
+      "main": [
+        [
+          {
+            "node": "Ler o pedido (ver)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o pedido (ver)": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (ver)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (ver)": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é (ver)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é (ver)": {
+      "main": [
+        [
+          {
+            "node": "É a própria pessoa? (ver)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É a própria pessoa? (ver)": {
+      "main": [
+        [
+          {
+            "node": "Ler a cidade",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler a cidade": {
+      "main": [
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber o pedido (salvar)": {
+      "main": [
+        [
+          {
+            "node": "Ler o pedido (salvar)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o pedido (salvar)": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (salvar)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (salvar)": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é (salvar)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é (salvar)": {
+      "main": [
+        [
+          {
+            "node": "É a própria pessoa? (salvar)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É a própria pessoa? (salvar)": {
+      "main": [
+        [
+          {
+            "node": "É para apagar?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É para apagar?": {
+      "main": [
+        [
+          {
+            "node": "Apagar a cidade",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Buscar a cidade",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apagar a cidade": {
+      "main": [
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar a cidade": {
+      "main": [
+        [
+          {
+            "node": "Escolher a cidade",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Escolher a cidade",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Escolher a cidade": {
+      "main": [
+        [
+          {
+            "node": "O Open-Meteo respondeu?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "O Open-Meteo respondeu?": {
+      "main": [
+        [
+          {
+            "node": "Salvar a cidade",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Avisar que o Open-Meteo falhou (cidade)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Salvar a cidade": {
+      "main": [
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Avisar que o Open-Meteo falhou (cidade)": {
+      "main": [
+        [
+          {
+            "node": "Registrar o Open-Meteo fora (cidade)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar o Open-Meteo fora (cidade)": {
+      "main": [
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Todo dia às 5h": {
+      "main": [
+        [
+          {
+            "node": "Ler as cidades",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler as cidades": {
+      "main": [
+        [
+          {
+            "node": "Tem cidade?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tem cidade?": {
+      "main": [
+        [
+          {
+            "node": "Buscar a previsão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar a previsão": {
+      "main": [
+        [
+          {
+            "node": "Juntar a previsão",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar o Open-Meteo fora",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Juntar a previsão": {
+      "main": [
+        [
+          {
+            "node": "Gravar o clima",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gravar o clima": {
+      "main": [
+        [
+          {
+            "node": "O Open-Meteo falhou?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "O Open-Meteo falhou?": {
+      "main": [
+        [
+          {
+            "node": "Registrar o Open-Meteo fora",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar falha do banco": {
+      "main": [
+        [
+          {
+            "node": "Veio de um pedido?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Veio de um pedido?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Veio de um pedido?": {
+      "main": [
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "saveManualExecutions": false,
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "errorWorkflow": "gChPluWxeIJwqLg4",
+    "timezone": "America/Sao_Paulo",
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  }
+}

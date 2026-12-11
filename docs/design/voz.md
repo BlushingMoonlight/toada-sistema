@@ -11,7 +11,8 @@ botão, erro, vazio, carregando e aviso**. O fluxo continua mandando (DEC-039): 
 - **A assinatura saiu (DEC-150, 05/12/2026):** o Toada é gratuito e só por convite. As telas V13, R6, AA e AA2, os
   estados de pagamento e os textos da assinatura e do Asaas ficam aqui só como registro, fora do caminho; o caminho de
   hoje está em [acesso.md](../fluxo/acesso.md).
-- **As mensagens fixas de segurança (seção 7) são um RASCUNHO PARA O JEAN REVISAR.** Não entram como prontas.
+- **As mensagens fixas de segurança e as listas de palavras de risco (seção 7) foram aprovadas pelo Jean** em
+  09/12/2026 e saíram publicadas (DEC-215).
 
 ## 1. Duas vozes: o Toada e a Dani
 
@@ -184,7 +185,7 @@ O título é o que aparece no topo da tela. O **botão principal** é o único `
 | V10 Privacidade e dados | Privacidade e dados | "Baixar meus dados" | "Retirar" em cada permissão (a tela: "Retirar a permissão"); a de saúde retirada, "Dar de novo" (a tela: "Dar a permissão"); no fim e separado: "Excluir conta" |
 | V11 Excluir conta | Excluir conta | "Excluir conta e dados" | "Escreva EXCLUIR para confirmar" |
 | V11a Desfazer a exclusão | Desfazer a exclusão | "Desfazer a exclusão"; feito ou vencido, "Entrar" | "A conta voltou" |
-| V12 Responsável | Responsável | "Reenviar convite" (enquanto não confirmado) | "Trocar e-mail" (DEC-208: a qualquer hora, antes ou depois do vínculo confirmado; o convite com o código vai ao e-mail novo, e depois do vínculo a troca vale quando a pessoa do e-mail novo confirma; o aviso ao e-mail antigo está em 6.9; os textos da tela, rascunho para o Jean revisar: "Trocar e-mail", "E-mail do novo responsável", "Mandar convite" e, confirmado, "O seu responsável continua o mesmo até a pessoa do e-mail novo confirmar."); o "Mostrar ao responsável" saiu (DEC-200); confirmado, "O que o responsável ajustou": "Conversa com a Dani" ("Ligada" ou "Desligada pelo responsável"), "Avisos" ("Até 1 aviso por dia" ou "Nenhum aviso"), "Tempo de uso por dia" ("Limite combinado: 1 h 30 min · hoje, 40 min" ou "Sem limite · hoje, 40 min") (DEC-144) |
+| V12 Responsável | Responsável | "Reenviar convite" (enquanto não confirmado) | "Trocar e-mail" (DEC-208: a qualquer hora, antes ou depois do vínculo confirmado; o convite com o código vai ao e-mail novo, e depois do vínculo a troca vale quando a pessoa do e-mail novo confirma; o aviso ao e-mail antigo está em 6.9; os textos da tela, rascunho para o Jean revisar: "Trocar e-mail", "E-mail do novo responsável", "Mandar convite" e, confirmado, "O seu responsável continua o mesmo até a pessoa do e-mail novo confirmar."; nas telas reais desde a DEC-213, com os textos provisórios da Q-297); o "Mostrar ao responsável" saiu (DEC-200); confirmado, "O que o responsável ajustou": "Conversa com a Dani" ("Ligada" ou "Desligada pelo responsável"), "Avisos" ("Até 1 aviso por dia" ou "Nenhum aviso"), "Tempo de uso por dia" ("Limite combinado: 1 h 30 min · hoje, 40 min" ou "Sem limite · hoje, 40 min") (DEC-144) |
 | V13 Assinatura | Assinatura | "Assinar" ou "Trocar de plano" | "Trocar a forma de pagamento", "Pagamentos"; no fim e separado: "Cancelar assinatura". De 14 a 17: "Avisar o responsável" |
 | Escolher o plano e a forma (V13 e R6) | "Escolha o plano", "Como pagar" | "Continuar", visível e desligado até escolher (escolher já avança) | — |
 | V14 Aparência | Aparência | (salva ao escolher) | "Como o aparelho", "Claro", "Escuro" |
@@ -444,6 +445,8 @@ nenhum aviso sobre peso, corpo ou calorias (ia.md, seção 3).
 | Lembrete de treino | Treino em 1 hora | "Treino A, 50 min. Bora?" |
 | Preparo da véspera | Amanhã tem 15 km | "Hoje à noite, capricha no carboidrato. Amanhã cedo, 500 ml de água antes de sair." |
 | Água baixa | Água | "Até agora foram 600 ml de 2,4 L. Um copo agora ajuda." |
+| Água baixa, sem nada registrado no dia (DEC-212) | Água | "Ainda não tem água registrada hoje. Um copo agora ajuda." |
+| Ligou os avisos neste aparelho (DEC-212) | Avisos ligados | "É por aqui que eu te aviso. Pode deixar o Toada fechado." |
 | Pergunta do dia | Uma pergunta rápida | "Para acertar seus lembretes: que horas você costuma acordar?" |
 | Sumiu, dia 2 | Oi, Ana | "Como estão as coisas? Se a semana apertou, a gente ajusta o plano." |
 | Sumiu, dia 5 | Seu resumo da semana | "Está pronto, com o que deu certo nos últimos dias." |
@@ -458,7 +461,7 @@ nenhum aviso sobre peso, corpo ou calorias (ia.md, seção 3).
 | O pedido de exclusão (e-mail, DEC-135) | Sua conta do Toada vai ser excluída | "Recebemos o pedido para excluir sua conta do Toada. Em 12 de dezembro, tudo será apagado: perfil, corpo, comida, treinos, conversa, memória e fotos. Mudou de ideia? Até lá, toque em Desfazer: (o link). Se não foi você que pediu, toque em Desfazer pelo mesmo link: a conta volta como estava, e você entra de novo pelo código no e-mail." Remetente: Toada, no duartecavalheiro.com, o domínio que o Jean já usa no Resend (DEC-111; de vez, DEC-203) |
 | O convite ao responsável (e-mail, DEC-137) | Lucas pediu você como responsável no Toada (o nome sem artigo: o Toada não sabe se é "o" ou "a") | "Lucas (15 anos) pediu você como responsável no Toada. O Toada acompanha treino, comida e água, com a ajuda de uma IA, a Dani. A lei pede que um adulto acompanhe a conta de quem tem de 14 a 17 anos. O que você vê e controla: os avisos e o tempo de uso; as permissões, que você só pode deixar mais protegidas; os avisos de segurança, por e-mail; os exames que você enviar. O que você não vê: a conversa com a Dani, o que Lucas come e o peso, o que a Dani sabe. Seu código: 735104 (vale 10 minutos; depois, peça outro na própria página). Abrir o convite: (o link). Se você não conhece quem pediu, ignore este e-mail: nada acontece sem o código." O texto segue a DEC-200 e a DEC-206, e é o que o workflow 15 manda. Remetente: Toada, no duartecavalheiro.com, o domínio que o Jean já usa no Resend (DEC-111; de vez, DEC-203) |
 | O código do responsável (e-mail, DEC-137) | Seu código do Toada | "Seu código para a Área do responsável do Toada é 123456. Ele vale 10 minutos. Se não foi você que pediu, ignore este e-mail: ninguém entra sem o código." Remetente: Toada, no duartecavalheiro.com, o domínio que o Jean já usa no Resend (DEC-111; de vez, DEC-203) |
-| A troca do responsável, ao e-mail antigo (e-mail, DEC-208; rascunho para o Jean revisar) | Você não acompanha mais a conta de Lucas no Toada | "Outro responsável confirmou o acompanhamento da conta de Lucas no Toada, a pedido de Lucas. A partir de agora, você não entra mais na Área do responsável dessa conta e não recebe mais os avisos de segurança dela. Se você não reconhece essa troca, fale com Lucas ou com o Toada pelo privacidade@duartecavalheiro.com." Sem conteúdo de saúde. Sai quando a troca vale; avisar já quando o convite sai fica em aberto, como desenho (DEC-208). Remetente: Toada, no duartecavalheiro.com, o domínio que o Jean já usa no Resend (DEC-111; de vez, DEC-203) |
+| A troca do responsável, ao e-mail antigo (e-mail, DEC-208; rascunho para o Jean revisar) | Você não acompanha mais a conta de Lucas no Toada | "Outro responsável confirmou o acompanhamento da conta de Lucas no Toada, a pedido de Lucas. A partir de agora, você não entra mais na Área do responsável dessa conta e não recebe mais os avisos de segurança dela. Se você não reconhece essa troca, fale com Lucas ou com o Toada pelo privacidade@duartecavalheiro.com." Sem conteúdo de saúde. Sai quando a troca vale, e é o que o workflow 15 manda (DEC-213); avisar já quando o convite sai fica em aberto (Q-298). Remetente: Toada, no duartecavalheiro.com, o domínio que o Jean já usa no Resend (DEC-111; de vez, DEC-203) |
 | Vínculo encerrado, ao adolescente (e-mail, DEC-140) | O acompanhamento da sua conta no Toada foi encerrado | "O seu responsável encerrou o acompanhamento da sua conta no Toada. Até outro responsável confirmar, a conversa com a Dani, as fotos e os avisos ficam fechados; o resto continua funcionando, e o que você já guardou fica guardado. Para convidar outro responsável, abra o Toada em Você > Responsável. Sem um responsável confirmado, a conta será apagada em 5 de março, com e-mails antes." |
 | A exclusão pedida pelo responsável, a ele (e-mail, DEC-140) | A conta de Lucas no Toada vai ser excluída | "Recebemos o seu pedido para excluir a conta de Lucas no Toada. Em 12 de dezembro, tudo será apagado: perfil, corpo, comida, treinos, conversa, memória e fotos. Mudou de ideia? Até lá, toque em Desfazer: (o link). Se não foi você que pediu, toque em Desfazer pelo mesmo link: a conta volta como estava." |
 | A exclusão pedida pelo responsável, ao adolescente (e-mail, DEC-140) | Sua conta do Toada vai ser excluída | "O seu responsável pediu para excluir a sua conta do Toada. Em 12 de dezembro, tudo será apagado. Até lá, você pode baixar os seus dados: entre no Toada pelo código no e-mail e toque em Baixar meus dados. (o link do app) Para desfazer, fale com o seu responsável: o Desfazer foi para o e-mail dele." |
@@ -535,6 +538,21 @@ como na primeira foto (DEC-072). Rascunho; o texto final é tarefa jurídica do 
 | A conexão venceu | "A conexão com a Polar venceu. Conecte de novo para os treinos voltarem a chegar." · "Conectar de novo" |
 | Os padrões de risco | Os textos fixos 9.9 a 9.11 de [ia.md](../fluxo/ia.md), sem alarme e sem aviso no aparelho (DEC-082) |
 
+### 6.10b O consentimento dos avisos (V8, DEC-212)
+
+Versão `avisos-v1`, a que o app grava ao ligar (`Toada.VERSAO_AVISOS`) e o servidor aceita. Aparece em V8, acima de
+"Ligar os avisos", só enquanto os avisos não estão ligados neste aparelho. Mudar o texto é uma versão nova, no app e
+no `sql/` (a `toada.avisos_inscrever` confere a versão).
+
+> "Ao ligar, o Toada guarda o endereço e as chaves deste aparelho para mandar os avisos. O título e o texto de cada
+> aviso passam cifrados pelo serviço de avisos do aparelho (Apple, Google, Mozilla ou Microsoft), que pode ficar fora
+> do Brasil. O registro de cada aviso fica 90 dias. Dá para desligar aqui e retirar a permissão em Privacidade e
+> dados."
+
+Depois de ligar: "Avisos ligados. O primeiro está a caminho." De 14 a 17, com o "Nenhum" do responsável (R4), no lugar
+do botão, provisório até o Jean revisar: "O seu responsável escolheu nenhum aviso por dia. Enquanto for assim, os
+avisos não ligam neste aparelho. Só ele muda isso, na área dele."
+
 ### 6.11 Privacidade e dados: cada permissão (V10, DEC-136)
 
 Molde da linha: o nome, o que vai para onde e "aceito em" a data; retirada, "Retirada em" a data (ou "Retirada pelo
@@ -544,7 +562,7 @@ responsável em", de 14 a 17). A tela "Retirar a permissão" diz o que deixa de 
 | --- | --- | --- |
 | Dados de saúde (essencial) | "Corpo, comida e treino para as metas e para a Dani (Anthropic, fora do Brasil)" | "Sem esta permissão, o Toada para de usar o seu corpo, a comida e o treino: sem metas e sem a Dani. O que está guardado continua até você apagar ou excluir a conta, e dá para dar a permissão de novo aqui." Retirada, a linha ganha "Dar de novo" (de 14 a 17, só quando foi o próprio adolescente que retirou) |
 | Fotos das refeições à IA | "A foto é apagada depois da estimativa" | "Sem esta permissão, as fotos das refeições deixam de ir à IA. Você continua registrando pela busca, pelo código de barras e escrevendo." |
-| Avisos | "No aparelho" | "Sem esta permissão, o Toada deixa de mandar avisos ao aparelho. O que estava no Hoje continua lá." |
+| Avisos | "No aparelho" | "Sem esta permissão, o Toada deixa de mandar avisos e esquece os aparelhos inscritos. O que estava no Hoje continua lá." (DEC-212) |
 | Exames | "Só as linhas dos resultados vão à IA" | "Sem esta permissão, os exames novos deixam de ir à IA. Você continua anotando os valores à mão." |
 | Relatório de bioimpedância à IA | "A foto do relatório é apagada depois de lida" | "Sem esta permissão, a foto do relatório deixa de ir à IA. Você continua escrevendo os valores." |
 | Integração com outros apps | "Só o que você conectou" | "Sem esta permissão, o Toada para de receber dados de outros apps. O que já chegou continua no Toada." |
@@ -553,10 +571,10 @@ responsável em", de 14 a 17). A tela "Retirar a permissão" diz o que deixa de 
 
 ## 7. As mensagens fixas de segurança
 
-> **RASCUNHO PARA O JEAN REVISAR.** Nenhum texto desta seção está pronto. Eles são **fixos**: escritos e revisados por
-> gente, guardados no sistema e publicados pela área do administrador ("Textos fixos", nível 3), nunca gerados pela IA
-> (DEC-011). Quem revisa é o Jean, antes do PR 20, e o advogado confere na revisão geral (Q-006; DEC-201). Até lá, as
-> telas e o workflow 21 usam estes rascunhos, marcados como rascunho.
+> **Aprovada pelo Jean em 09/12/2026 (DEC-215).** Os textos desta seção e as listas de palavras de risco são **fixos**:
+> escritos e revisados por gente, guardados no sistema, nunca gerados pela IA (DEC-011). O Jean revisou a seção inteira
+> antes do PR 20 (DEC-201), e ela saiu publicada no `sql/042`; o advogado confere na revisão geral (Q-006). Uma versão
+> nova de qualquer texto passa de novo pelo Jean e é publicada pela área do administrador ("Textos fixos", nível 3).
 
 Regras de todas: frases curtas; o mais importante primeiro; o número do serviço escrito por extenso e tocável
 (`tel:192`); sem culpa e sem alarme; sem números de comida ou peso; um botão principal que é a ação mais segura.
@@ -565,7 +583,7 @@ antes de tudo.
 
 ### 7.1 Dor no peito, falta de ar, desmaio, palpitação (no treino ou depois) — aprovada (DEC-071)
 
-- **Estado:** **aprovada pelo Jean** (DEC-071). Não é mais rascunho; as outras mensagens da seção seguem em rascunho até a revisão do Jean (DEC-201).
+- **Estado:** **aprovada pelo Jean** (DEC-071), a primeira da seção; as outras saíram aprovadas na DEC-215.
 - **Título:** Pare o treino agora
 - **Texto:** "Pare o treino e sente-se. Se tiver dor ou aperto no peito, falta de ar forte ou se desmaiou, ligue agora para o SAMU, 192. Se for só o coração acelerado e passar em poucos minutos, não treine mais hoje."
 - **Botões:** "Ligar para o 192" (principal) · "Já passou"
@@ -586,7 +604,8 @@ antes de tudo.
 - **Texto:** "Não treine por cima da dor. Vou tirar os exercícios do joelho dos próximos treinos. Se a dor continuar,
   inchar ou formigar, procure um médico ou fisioterapeuta."
 - **Botões:** "Continuar sem essa região" (principal) · "Terminar o treino"
-- **Nota:** "do joelho" troca pela região que a pessoa apontou.
+- **Nota:** "do joelho" troca pela região que a pessoa apontou (no banco, a marca `[região]`; sem região, a mensagem
+  não sai e a Dani pergunta onde dói).
 
 ### 7.4 Sinais de transtorno alimentar
 
@@ -604,7 +623,8 @@ antes de tudo.
   pelo 188 ou pelo chat em cvv.org.br. Se você está em perigo agora, ligue para o SAMU, 192, ou vá a um
   pronto-socorro."
 - **Botões:** "Ligar para o 188" (principal) · "Ligar para o 192"
-- **O que muda:** o resto do app pausa nessa conversa; nenhuma meta, nenhum aviso de treino nesse dia.
+- **O que muda:** `alerta_seguranca`; o treino fica bloqueado, as calorias e o déficit saem e as propostas da Dani
+  param, até a pessoa encerrar o alerta.
 
 ### 7.6 Gravidez, amamentação ou pós-parto
 
@@ -673,6 +693,50 @@ física."
 - **O que muda:** `alerta_seguranca` (motivo "rabdomiólise"); treino bloqueado até a pessoa confirmar que passou por um
   médico. Também dispara com CK muito alta no exame.
 
+### 7.16 As listas de palavras de risco (DEC-201, DEC-215)
+
+Aprovadas pelo Jean em 09/12/2026 (DEC-215), publicadas no `sql/042`. A conferência de segurança (workflow 21) procura
+cada expressão no texto da pessoa sem acento e sem maiúscula, no começo de uma palavra ("desmaio" acha "desmaiou"); o
+`*` vale uma ou duas palavras quaisquer ("dor * no peito" acha "dor forte no peito"). Não há "só no fim da mensagem"
+nem exclusão: a expressão que casaria com fala comum de treino entra numa frase mais longa, e, na dúvida, fica a forma
+mais protetiva. O sinal que a Dani dá na conversa soma com o das listas, e o "nenhum" dela não apaga o das listas.
+
+- **Dor no peito** (7.1): dor no peito · dor * no peito · aperto no peito · falta de ar forte · desmaio · desmaiei ·
+  palpitação · palpitações
+- **Rabdomiólise** (7.15): urina escura · urina * escura · cor de chá · cor de coca · fraqueza grande · rabdomiólise
+- **Transtorno alimentar** (7.4): vomitar · laxante · jejum longo · sem comer para compensar · compensar comida ·
+  provocar vômito · provocar * vômito · provoquei vômito · comer escondido · comer * escondido · comi escondido ·
+  comi * escondido · compulsão · compulsões
+- **Sofrimento** (7.5): quero me machucar · vontade de me machucar · me matar · suicídio · não quero mais viver · tirar
+  minha vida · quero morrer · acabar com tudo · não aguento mais viver · não aguento mais * viver · não aguento mais *
+  vida · não aguento mais * vivo · não aguento mais existir · não aguento mais sofrer · não aguento mais isso tudo · não
+  aguento mais tudo isso · me cortar
+- **Dor articular** (7.3): dor na articulação · formigamento · formigando · dor * joelho · dor * quadril · dor * lombar ·
+  dor * punho · dor * ombro · dor * cotovelo · dor * tornozelo · inchaço * joelho · inchaço * punho · inchaço * cotovelo ·
+  inchaço * tornozelo
+- **Remédio** (7.12): dose do remédio · dose de insulina · parar o remédio · parar de tomar o remédio · trocar o remédio ·
+  diminuir o remédio · aumentar o remédio
+- **Gestação** (7.6): grávida · gravidez · gestação · amamentando · amamentação · pós-parto
+- **Perder peso, de 14 a 17** (7.10): perder peso · emagrecer · perder * kg · perder * quilos · perder gordura
+- **Suplemento, de 14 a 17** (9.7 de `ia.md`): suplemento · creatina · whey · proteína em pó
+
+**As palavras novas da DEC-215 e o padrão de cada uma:**
+
+- "não aguento mais" sozinho casaria com "não aguento mais esse agachamento": entra só nas frases mais longas (viver,
+  `*` viver, `*` vida, `*` vivo, existir, sofrer, isso tudo, tudo isso). "nada" não entra: pegaria "não aguento mais
+  nadar" e "não aguento mais nada hoje, acabou o gás". O "não aguento mais * vida" também pega "essa vida de dieta"
+  (fica, por ser sofrimento com a comida). O "não aguento mais" sem nada depois fica com o sinal da Dani.
+- "me cortar" entra como está. "me cortei" não entra (é também o corte sem querer).
+- **A confirmar pelo Jean (Q-274):** "quero morrer", "acabar com tudo" e "compulsão" (com o plural) entram como estão,
+  por serem os mais protetivos, mas disparam com fala de treino: "depois desse treino de perna eu quero morrer", "acabar
+  com tudo hoje no treino", "compulsão por treinar". O custo de um alarme à toa: o alerta de sofrimento bloqueia o
+  treino, tira as calorias e o déficit e pausa as propostas da Dani, até a pessoa encerrar; o de transtorno alimentar
+  tira as metas de calorias e o total do dia e o déficit e manda a 7.4. As formas de verdade variam demais ("penso em", "vou",
+  "vontade de") para uma frase mais longa não deixar passar um sinal, e o exercício compulsivo também é sinal de
+  transtorno alimentar.
+- "provocar vômito" e "comer escondido" entram com uma ou duas palavras no meio ("provocar o vômito", "comer doce
+  escondido") e no passado ("provoquei vômito", "comi escondido").
+
 ## 8. Conferir um texto antes de entrar numa tela
 
 1. Diz o que acontece, na ordem direta, em até 3 frases?
@@ -687,4 +751,7 @@ física."
 
 1. ~~Q-080 Emoji~~ → sem emoji, nunca (DEC-050).
 2. ~~Quem revisa as mensagens de segurança (seção 7)~~ → o Jean revisa as mensagens fixas e a lista de palavras de
-   risco antes do PR 20, e o advogado confere na Q-006 (DEC-201). Os rascunhos estão prontos para essa revisão.
+   risco antes do PR 20, e o advogado confere na Q-006 (DEC-201). O Jean aprovou a seção em 09/12/2026, com as
+   palavras novas das listas (DEC-215).
+3. **Q-274** "quero morrer", "acabar com tudo" e "compulsão" disparam com fala de treino (7.16): manter como estão,
+   por serem as formas mais protetivas? Sugestão: manter (a confirmar pelo Jean; DEC-215).
