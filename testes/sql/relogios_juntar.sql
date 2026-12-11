@@ -1,4 +1,4 @@
--- testes/sql/relogios_juntar.sql — O teste da regra que junta (sql/047, DEC-302, peça 15 e 16 de motor.md): o treino
+-- testes/sql/relogios_juntar.sql — O teste da regra que junta (sql/049, DEC-302, peça 15 e 16 de motor.md): o treino
 -- da Polar que completa a atividade registrada, a dúvida, a atividade nova com a fonte "polar", a registrada depois que
 -- junta com a da Polar, a musculação de fora, o gasto combinado e o "apagar" que devolve os números da pessoa.
 --

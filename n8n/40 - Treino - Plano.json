@@ -1,0 +1,924 @@
+{
+  "name": "40 - Treino - Plano",
+  "active": true,
+  "nodes": [
+    {
+      "id": "15183103-f03c-5c8a-9e17-e59dbdaf1957",
+      "name": "Leia-me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -640
+      ],
+      "parameters": {
+        "height": 600,
+        "width": 700,
+        "content": "## Treino - Plano (o app: T e T9)\n\nTrês webhooks do app (arvore.md, T e T9; sql/037, DEC-231). Todos leem o token do cabeçalho Authorization e chamam o **porteiro (workflow 03)**: só a própria pessoa (`quem` = pessoa) segue. Tudo POST (DEC-174).\n\n1. **/treino/semana** {}: a **toada.treino_semana** (a tela T: a semana, o de hoje, o plano em uso). Monta o plano pela regra fixa, sem IA, a mesma semana do modelo do app; a base mudou, monta de novo.\n2. **/treino/plano** {}: a **toada.plano_semana** (T9: os dias, o ciclo e a divisão).\n3. **/treino/plano/mudar-dia** { ordem, dia_semana, hora }: a **toada.mudar_dia_treino** (\"Mudar o dia\"; o dia ocupado troca com o outro).\n\nO plano e o catálogo ficam em rascunho até o CREF assinar (DEC-232): a resposta diz `rascunho`. Sem o consentimento de saúde, ou com a conta à espera do responsável, nada se lê. A IA do plano e as propostas de treino ficam para depois. Nenhuma execução fica guardada."
+      }
+    },
+    {
+      "id": "fe208042-527a-5f85-8c6b-1ad4f7fa6d05",
+      "name": "Receber o pedido (semana)",
+      "webhookId": "70d88a78-fc73-537f-a21e-5cd7dd9ec919",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "treino/semana",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      }
+    },
+    {
+      "id": "c1ebe91b-b28e-56c5-b7e9-00b5483ba7d2",
+      "name": "Ler o pedido (semana)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Nada no corpo: a semana da própria pessoa.\nconst w = $('Receber o pedido (semana)').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\n// O corpo inteiro vai ao banco como JSON; o banco confere cada campo.\nconst dados = JSON.stringify(b);\nreturn [{ json: { ok: true, token, dados } }];\n"
+      }
+    },
+    {
+      "id": "c0bae107-7cd5-5cb5-81d8-67410b9e2662",
+      "name": "Pedido certo? (semana)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c723abe5-fbf3-5479-a140-abd7fb61d76a",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "f9a64eb7-6618-5693-a8a6-b8b67df50fcf",
+      "name": "Conferir quem é (semana)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        660,
+        -80
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "D12Ei2v8sUdg56VG",
+          "mode": "id",
+          "cachedResultName": "03 - Sistema - Porteiro"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "15652d74-3d86-5c7d-b200-9e84e57480fe",
+      "name": "É a própria pessoa? (semana)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        -80
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1f63e014-d362-5590-bf46-072ecb169497",
+              "leftValue": "={{ $json.ok === true && $json.quem === 'pessoa' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "373d9c47-81f9-54d6-8a6b-b347b3ed7424",
+      "name": "Montar a semana",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1100,
+        -160
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- T: a semana e o plano em uso (monta pela regra fixa quando falta).\nSELECT toada.treino_semana($1::uuid) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.pessoa_id ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "a99b7027-3b01-53c8-9f75-1d49124d7a9e",
+      "name": "Receber o pedido (plano)",
+      "webhookId": "671872ec-ded1-5af3-a0b2-52b0e3f0f97a",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        480
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "treino/plano",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      }
+    },
+    {
+      "id": "d0124cb6-9564-5173-a2a4-b18f2476fff2",
+      "name": "Ler o pedido (plano)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        480
+      ],
+      "parameters": {
+        "jsCode": "// Nada no corpo: o plano da semana (T9).\nconst w = $('Receber o pedido (plano)').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\n// O corpo inteiro vai ao banco como JSON; o banco confere cada campo.\nconst dados = JSON.stringify(b);\nreturn [{ json: { ok: true, token, dados } }];\n"
+      }
+    },
+    {
+      "id": "a6d7674d-aee2-555a-bcb3-d8437763d968",
+      "name": "Pedido certo? (plano)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        480
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "7eda3d88-e5b9-57c4-a5d5-ade3234af44a",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "495b68c2-a9d9-542b-b679-17b04b8bf13a",
+      "name": "Conferir quem é (plano)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        660,
+        400
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "D12Ei2v8sUdg56VG",
+          "mode": "id",
+          "cachedResultName": "03 - Sistema - Porteiro"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "3cbf1278-b55a-5bae-83ed-665acabf7578",
+      "name": "É a própria pessoa? (plano)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        400
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3821326f-9ba6-5e29-9bd4-2a3704821634",
+              "leftValue": "={{ $json.ok === true && $json.quem === 'pessoa' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "6664320a-26ba-5524-b8a4-8edc2dd6690e",
+      "name": "Montar o plano",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1100,
+        320
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- T9: os dias do plano, o ciclo e a divisão.\nSELECT toada.plano_semana($1::uuid) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.pessoa_id ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "f500e861-0ab4-581e-b06a-215626b4a8f2",
+      "name": "Receber o pedido (mudar dia)",
+      "webhookId": "f2f1b5a7-f44a-5ea7-8bea-b81644ffbb4d",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        960
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "treino/plano/mudar-dia",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://blushingmoonlight.github.io"
+        }
+      }
+    },
+    {
+      "id": "1ff641e1-a4ea-5930-a979-b12b9ff0f2da",
+      "name": "Ler o pedido (mudar dia)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        960
+      ],
+      "parameters": {
+        "jsCode": "// { ordem, dia_semana (1 a 7), hora }: \"Mudar o dia\" de um treino do plano.\nconst w = $('Receber o pedido (mudar dia)').first().json;\nconst h = w.headers || {};\n// O token vem no cabeçalho Authorization: Bearer <token>. Nunca sai daqui nem vai para log; quem é a pessoa diz o\n// porteiro (workflow 03), nunca o pedido.\nconst m = String(h.authorization || '').match(/^Bearer ([A-Za-z0-9_-]{43,128})$/);\nconst token = m ? m[1] : '';\nconst b = w.body && typeof w.body === 'object' && !Array.isArray(w.body) ? w.body : {};\n// O corpo inteiro vai ao banco como JSON; o banco confere cada campo.\nconst dados = JSON.stringify(b);\nreturn [{ json: { ok: Number.isInteger(b.ordem) && Number.isInteger(b.dia_semana) && dados.length <= 4000, token, dados } }];\n"
+      }
+    },
+    {
+      "id": "addc6167-04fd-55ba-96fd-32cdf5452e08",
+      "name": "Pedido certo? (mudar dia)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        960
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3a64716b-10b3-5856-8a4f-0bac1d8789df",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "97bbfa76-7a73-59d1-b87b-aaba79c31ede",
+      "name": "Conferir quem é (mudar dia)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        660,
+        880
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "D12Ei2v8sUdg56VG",
+          "mode": "id",
+          "cachedResultName": "03 - Sistema - Porteiro"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "token": "={{ $json.token }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "token",
+              "displayName": "token",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "98d4c298-a8b9-5eed-912e-6e6ceca5aa8f",
+      "name": "É a própria pessoa? (mudar dia)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        880
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "0ca8c004-ddad-5dd4-aef8-db803e658fe1",
+              "leftValue": "={{ $json.ok === true && $json.quem === 'pessoa' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "53ff23f4-e8f8-5702-9ffd-f5ddb45cbc1f",
+      "name": "Mudar o dia do treino",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1100,
+        800
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- T9: muda o dia (o ocupado troca) e devolve o plano.\nSELECT toada.mudar_dia_treino($1::uuid, $2::jsonb) AS r;",
+        "options": {
+          "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o pedido (mudar dia)').first().json.dados ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "4cb1f3e8-6238-5896-8212-e2c693f7a7ef",
+      "name": "Responder o resultado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        240
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.r) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "559170a0-cdf0-57e1-a0c5-6dbc8a4cf1a6",
+      "name": "Responder pedido inválido",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        1440
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'pedido_invalido' }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    },
+    {
+      "id": "f4bc97f9-c142-59f0-b96c-d9d48a1a0db9",
+      "name": "Responder sem sessão",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        720
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: $json.ok === true ? 'so_a_pessoa' : ($json.motivo || 'sem_sessao') }) }}",
+        "options": {
+          "responseCode": 401
+        }
+      }
+    },
+    {
+      "id": "19b453f8-89b1-5398-ba15-164ea1537c93",
+      "name": "Responder erro do servidor",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        1200
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, motivo: 'erro' }) }}",
+        "options": {
+          "responseCode": 500
+        }
+      }
+    },
+    {
+      "id": "fc3639a8-2a6d-5b7d-8258-ce36d9e1d555",
+      "name": "Registrar falha do banco",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        1320,
+        1400
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O banco falhou de verdade (as recusas das funções, como sem_conta, voltam pela saída normal): vai ao administrador\n-- só o workflow, o nó e o tipo (o código do Postgres), nunca a mensagem nem o pedido, que podem ter dado de saúde\n-- (DEC-018). A pessoa vê a mesma resposta de erro, saia ou não o registro.\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '40 - Treino - Plano', $prevNode.name, 'erro_do_banco' + (c => /^[0-9A-Z_]{4,20}$/.test(c) ? ':' + c : '')(String(($json.error && ($json.error.code || ($json.error.cause && $json.error.cause.code) || ($json.error.context && $json.error.context.code))) || '')) ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Receber o pedido (semana)": {
+      "main": [
+        [
+          {
+            "node": "Ler o pedido (semana)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o pedido (semana)": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (semana)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (semana)": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é (semana)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é (semana)": {
+      "main": [
+        [
+          {
+            "node": "É a própria pessoa? (semana)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É a própria pessoa? (semana)": {
+      "main": [
+        [
+          {
+            "node": "Montar a semana",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar a semana": {
+      "main": [
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber o pedido (plano)": {
+      "main": [
+        [
+          {
+            "node": "Ler o pedido (plano)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o pedido (plano)": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (plano)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (plano)": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é (plano)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é (plano)": {
+      "main": [
+        [
+          {
+            "node": "É a própria pessoa? (plano)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É a própria pessoa? (plano)": {
+      "main": [
+        [
+          {
+            "node": "Montar o plano",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar o plano": {
+      "main": [
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receber o pedido (mudar dia)": {
+      "main": [
+        [
+          {
+            "node": "Ler o pedido (mudar dia)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler o pedido (mudar dia)": {
+      "main": [
+        [
+          {
+            "node": "Pedido certo? (mudar dia)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedido certo? (mudar dia)": {
+      "main": [
+        [
+          {
+            "node": "Conferir quem é (mudar dia)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder pedido inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir quem é (mudar dia)": {
+      "main": [
+        [
+          {
+            "node": "É a própria pessoa? (mudar dia)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "É a própria pessoa? (mudar dia)": {
+      "main": [
+        [
+          {
+            "node": "Mudar o dia do treino",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder sem sessão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mudar o dia do treino": {
+      "main": [
+        [
+          {
+            "node": "Responder o resultado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar falha do banco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar falha do banco": {
+      "main": [
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro do servidor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "saveManualExecutions": false,
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "errorWorkflow": "nome:01 - Sistema - Falhas",
+    "timezone": "America/Sao_Paulo",
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  }
+}

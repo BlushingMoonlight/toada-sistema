@@ -171,7 +171,7 @@
       ],
       "parameters": {
         "operation": "executeQuery",
-        "query": "-- O portão (toada.exigir_ia, sql/019) quando a porta da IA está aberta; fechada, a toada.pedido_analise devolve o texto\n-- analise.sem_ia (não é falha) e nada vai ao Claude. Depois, a análise pronta ou o corpo do pedido (sql/050).\nSELECT CASE WHEN (toada.pode_ir_a_ia($1::uuid) ->> 'ok')::boolean THEN toada.exigir_ia($1::uuid) END AS portao,\n       toada.pedido_analise($1::uuid, $2::uuid) AS r;",
+        "query": "-- O portão (toada.exigir_ia, sql/019) quando a porta da IA está aberta; fechada, a toada.pedido_analise devolve o texto\n-- analise.sem_ia (não é falha) e nada vai ao Claude. Depois, a análise pronta ou o corpo do pedido (sql/052).\nSELECT CASE WHEN (toada.pode_ir_a_ia($1::uuid) ->> 'ok')::boolean THEN toada.exigir_ia($1::uuid) END AS portao,\n       toada.pedido_analise($1::uuid, $2::uuid) AS r;",
         "options": {
           "queryReplacement": "={{ [ $json.pessoa_id, $('Ler o pedido').first().json.atividade ] }}"
         }
@@ -321,7 +321,7 @@
       ],
       "parameters": {
         "operation": "executeQuery",
-        "query": "-- Anota o uso, confere e guarda só se a regra for a mesma que foi ao Claude (sql/050); devolve a análise pronta.\nSELECT toada.conferir_analise($1::uuid, $2::uuid, $3::jsonb, $4::jsonb, $5::int, $6) AS r;",
+        "query": "-- Anota o uso, confere e guarda só se a regra for a mesma que foi ao Claude (sql/052); devolve a análise pronta.\nSELECT toada.conferir_analise($1::uuid, $2::uuid, $3::jsonb, $4::jsonb, $5::int, $6) AS r;",
         "options": {
           "queryReplacement": "={{ [ $('Conferir quem é').first().json.pessoa_id, $('Ler o pedido').first().json.atividade, JSON.stringify($json.saida || {}), JSON.stringify($json.uso || null), Number($('Montar o pedido').first().json.r.instrucoes_versao) || null, String($('Montar o pedido').first().json.r.regras_hash || '') ] }}"
         }

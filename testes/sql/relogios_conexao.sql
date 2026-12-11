@@ -1,4 +1,4 @@
--- testes/sql/relogios_conexao.sql — O teste da conexão da Polar (sql/045, DEC-300): o client id, o consentimento antes
+-- testes/sql/relogios_conexao.sql — O teste da conexão da Polar (sql/047, DEC-300): o client id, o consentimento antes
 -- do endereço, o state de uso único e de 10 minutos, o token cifrado numa tabela separada, o estado de V9, o desconectar
 -- (com e sem a Polar revogar), o retirar em Privacidade e a fila de revogar na exclusão da conta.
 --

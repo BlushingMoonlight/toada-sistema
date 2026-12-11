@@ -1,4 +1,4 @@
--- testes/sql/relogios_analise.sql — O teste da análise da sessão (sql/050, DEC-305): a regra fixa (as parecidas, as
+-- testes/sql/relogios_analise.sql — O teste da análise da sessão (sql/052, DEC-305): a regra fixa (as parecidas, as
 -- diferenças acima da menor mudança que importa, o contexto), o portão da IA, o pedido, a conferência e a gravação.
 --
 -- O que é: pessoas e treinos inventados, numa transação que volta atrás no fim (o scripts/testar_sql.mjs roda com

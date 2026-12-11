@@ -67,6 +67,9 @@ jobs:
       # O índice das decisões que valem (ADR 0017, item 9): gerado do decisoes.md, sem navegador.
       - name: Conferir o índice das decisões
         run: node scripts/indice_decisoes.mjs --conferir
+      # As fontes contadas (DEC-295): o fontes.md em dia e os números da página inicial do site iguais aos contados.
+      - name: Conferir as fontes contadas
+        run: node scripts/contar_fontes.mjs --conferir --toada toada
       - name: Conferir a Fase 2 (parte estática)
         run: node scripts/conferir_fase2.mjs --estatico --toada toada
       - name: Precisa das telas?
