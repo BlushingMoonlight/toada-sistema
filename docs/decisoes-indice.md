@@ -1,6 +1,6 @@
 # Índice das decisões que valem
 
-Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 205
+Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 210
 decisões valem; 22 substituídas por inteiro ficam de fora. Para ler uma, busque `## DEC-NNN` no decisoes.md e leia só
 o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 
@@ -14,6 +14,11 @@ o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 - **DEC-292** A página inicial sempre no escuro, com os tokens do Pulso
 - **DEC-291** O 3D do site: o Three.js copiado e enxuto, sem GSAP, e a versão leve como padrão
 - **DEC-290** O Pulso: a página inicial do site como uma batida, em 3D
+- **DEC-254** A entrega 3 sai sem a Polar se ela não fechar até quinta
+- **DEC-253** A Polar: as credenciais, a chave do webhook e o token cifrado no banco
+- **DEC-252** O clima pela cidade, no Open-Meteo
+- **DEC-251** Os planos até 21 km por regra fixa, até os protocolos aprovados
+- **DEC-250** O plano de corrida, caminhada e bike no workflow 42, sem esperar o 40
 - **DEC-239** Os cortes do teste de campo pela tabela de Cooper, valendo (Q-284)
 - **DEC-238** As respostas do Jean sobre a musculação (Q-280 a Q-283)
 - **DEC-237** O teste de campo: uma oferta, o resultado vira o nível de corrida

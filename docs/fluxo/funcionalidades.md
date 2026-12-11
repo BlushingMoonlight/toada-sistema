@@ -85,7 +85,7 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 4.01 | "+ água" | Um toque registra o copo ou a garrafa de sempre; os registros do dia, para mudar ou apagar | H, C7; workflow 33 | H, C7 | pessoa, adolescente | 1 | desenhado na Fase 2; o servidor saiu no PR 21a (`sql/026`, workflow 33; DEC-182), a tela no PR 22 (DEC-183) | DEC-182, DEC-183 |
 | 4.02 | Meta de água do dia | Base, treino e calor, com o motivo e um teto | C7; workflow 34 | C7 | pessoa, adolescente | 1 | desenhado na Fase 2; o servidor saiu no PR 17 (`sql/021`, workflow 34; a conta do Começo, DEC-174), a tela no PR 18 | DEC-174 |
-| 4.03 | Clima do dia | O calor da cidade entra na meta de água | workflow 63 | T5 (calor) | rotina | 3 | desenhado na Fase 2 | — |
+| 4.03 | Clima do dia | O calor da cidade (pelo Open-Meteo, só o nome da cidade sai) entra no preparo do dia e na meta de água | workflow 63 | T5 (calor) | rotina | 3 | desenhado na Fase 2 | DEC-252 |
 | 4.04 | Sugestão de sal | Só com treino longo ou calor, saúde respondida e sem impedimento; nunca de 14 a 17 | T5, C7; motor.md | T5, C7 | pessoa | 3 | desenhado na Fase 2 | DEC-029 |
 | 4.05 | Sódio pela lupa | O sódio só pelos industrializados com a lupa, com o aviso de que o sal de casa não entra; de 14 a 17, só a lupa explicada; o número fica no Modo profissional (15.10) | C10; workflow 36 | C10 | pessoa, adolescente | 1 | desenhado na Fase 2; a lupa de cada alimento e o sal do dia em C7 saíram no PR 21a (`sql/026` e `sql/027`, DEC-182); e o sal da semana em C10 saiu com o 36 (`sql/029`, DEC-185) | DEC-064, DEC-182, DEC-185 |
 
@@ -107,7 +107,7 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 
 | # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 6.01 | Plano de corrida | Sessões da semana; nenhum treino muito maior que o mais longo dos últimos 30 dias; começa do maior treino recente; até 21 km (maratona e ultra só no Modo profissional, 15.12) | T, T5; workflow 40 | T, T5 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-059, DEC-061 |
+| 6.01 | Plano de corrida | Sessões da semana; nenhum treino muito maior que o mais longo dos últimos 30 dias; começa do maior treino recente; até 21 km (maratona e ultra só no Modo profissional, 15.12) | T, T5; workflow 42 (DEC-250) | T, T5 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-059, DEC-061, DEC-250, DEC-251 |
 | 6.02 | Preparo do dia | Comida, água e sal (se cabe) antes de um treino longo | T5 | T5 | pessoa, adolescente | 3 | desenhado na Fase 2 | — |
 | 6.03 | Registrar como foi | Distância, tempo, esforço; sem GPS | T6; workflow 42 | T6 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-027 |
 | 6.04 | Importar | Da Polar (entrega 3); os dados só para a própria pessoa; ver a seção 17 | T6, T11, V9; workflows 43, 45, 47 a 49 | T6, T11, V9 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-075 a DEC-088 |
@@ -119,7 +119,7 @@ DEC-067, e as seções 15 e 16; e em 20/11/2026 (Fase 2, Comida), a Situação d
 
 | # | Funcionalidade | O que faz | Onde | Tela | Quem | Entrega | Situação | DEC |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 7.01 | Plano de bike | Sessões da semana: tipo, tempo, intensidade; começa do maior treino recente | T, T5; workflow 40 | T, T5 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-061 |
+| 7.01 | Plano de bike | Sessões da semana: tipo, tempo, intensidade; começa do maior treino recente | T, T5; workflow 42 (DEC-250) | T, T5 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-061, DEC-250, DEC-251 |
 | 7.02 | Registrar o pedal | Rua, estrada, trilha, ergométrica, aula; distância, tempo, esforço | T6; workflow 42 | T6 | pessoa, adolescente | 3 | desenhado na Fase 2 | — |
 | 7.03 | Importar | Da Polar (entrega 3), com a potência na bike; ver a seção 17 | T6, T11, V9; workflows 43, 45, 47 a 49 | T6, T11, V9 | pessoa, adolescente | 3 | desenhado na Fase 2 | DEC-075 a DEC-088 |
 

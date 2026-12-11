@@ -370,7 +370,10 @@ conteúdo, depois o resto), de onde vêm os dados, para onde vai cada ação e *
   relógio ou o celular, e registra aqui; com a Polar conectada, o treino chega importado (DEC-075, DEC-203; o encaixe
   está em [integracoes-relogios.md](../pesquisa/integracoes-relogios.md)).
 - **O que mostra:** o que fazer (tipo, distância ou tempo, ritmo ou intensidade); o preparo do dia: água antes,
-  `sugestao_sal` quando faz sentido, o que comer antes; o clima, quando for relevante.
+  `sugestao_sal` quando faz sentido, o que comer antes; o clima, quando for relevante. Sem `cidade`, uma linha "Clima:
+  diga a sua cidade" abre um passo com o campo e "Salvar" (DEC-252, a confirmar na Q-287).
+- **Qual sessão (DEC-250):** a próxima sessão da semana da modalidade que ainda não foi feita, do plano de corrida,
+  caminhada e bike do workflow 42; o dia de cada sessão fica com o plano da semana (T9).
 - **Muda (DEC-059):** a intensidade vem pelas **zonas da fala e do esforço** ("dá para conversar", "frases curtas",
   "só palavras soltas"; esforço de 1 a 10); a frequência cardíaca por fórmula é opcional, com o aviso do erro
   (`zonas_corrida`); a zona abre PQ. O plano vai sozinho até 21 km; maratona e ultra só no Modo profissional, com
