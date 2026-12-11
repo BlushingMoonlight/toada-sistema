@@ -13,7 +13,7 @@
       "parameters": {
         "width": 700,
         "height": 560,
-        "content": "## Treino - Conferência dos relógios (todo dia às 4h40; DEC-301)\n\nTrês partes, independentes:\n\n1. **O webhook da Polar:** lista o webhook do cliente (Basic, credencial **\"Polar AccessLink (Toada)\"**). Sem webhook, cria (o endereço vem do banco, gravado pela Action) e guarda a chave de assinatura **cifrada** (**toada.relogio_polar_webhook_gravar**); a Polar mostra a chave uma vez só, então webhook sem chave guardada ou com outro endereço é apagado e criado de novo. Desligado (7 dias de falha): religa e avisa o administrador (DEC-018).\n2. **Os treinos que o webhook perdeu:** para cada conexão viva (**toada.relogio_polar_conexoes_vivas**), lista os treinos dos últimos 30 dias, busca os que faltam (**toada.relogio_polar_treinos_faltando**) e grava (**toada.relogio_polar_gravar_treino**).\n3. **A fila de revogar** (sql/045): revoga na Polar (DELETE /v3/users/{id}) e anota (**toada.relogio_revogar_resultado**; depois de 7 tentativas, a falha vai ao administrador).\n\nDesligado até a credencial existir (DEC-188). Não guarda execução."
+        "content": "## Treino - Conferência dos relógios (todo dia às 4h40; DEC-301)\n\nTrês partes, independentes:\n\n1. **O webhook da Polar:** lista o webhook do cliente (Basic, credencial **\"Polar AccessLink (Toada)\"**). Sem webhook, cria (o endereço vem do banco, gravado pela Action) e guarda a chave de assinatura **cifrada** (**toada.relogio_polar_webhook_gravar**); a Polar mostra a chave uma vez só, então webhook sem chave guardada ou com outro endereço é apagado e criado de novo. Desligado (7 dias de falha): religa e avisa o administrador (DEC-018).\n2. **Os treinos que o webhook perdeu:** para cada conexão viva (**toada.relogio_polar_conexoes_vivas**), lista os treinos dos últimos 30 dias, busca os que faltam (**toada.relogio_polar_treinos_faltando**) e grava (**toada.relogio_polar_gravar_treino**); o gatilho do banco junta cada treino com o que a pessoa registrou, e os que ficaram sem juntar passam de novo (**toada.relogio_juntar_pendentes**, DEC-302).\n3. **A fila de revogar** (sql/047): revoga na Polar (DELETE /v3/users/{id}) e anota (**toada.relogio_revogar_resultado**; depois de 7 tentativas, a falha vai ao administrador).\n\nDesligado até a credencial existir (DEC-188). Não guarda execução."
       }
     },
     {
@@ -1017,6 +1017,52 @@
       }
     },
     {
+      "id": "d4254034-9676-5582-a3e5-235887d6b08c",
+      "name": "Juntar os treinos que ficaram",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        220,
+        900
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Os treinos que o gatilho não juntou e as dúvidas cuja atividade a pessoa apagou passam de novo pela regra que junta.\nSELECT toada.relogio_juntar_pendentes() AS n;",
+        "options": {}
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
+      "id": "4f2246ff-dbdb-52d8-9f7a-25d0cd6047e6",
+      "name": "Registrar falha do banco (juntar)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "onError": "continueErrorOutput",
+      "position": [
+        440,
+        900
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- O banco falhou: vai ao administrador só o workflow, o nó e o tipo (DEC-018).\nSELECT toada.registrar_falha($1, $2, $3) AS id;",
+        "options": {
+          "queryReplacement": "={{ [ '49 - Treino - Conferência dos relógios', $prevNode.name, 'erro_do_banco' ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "LXuazMbC2K8NLMJo",
+          "name": "Banco do Toada"
+        }
+      }
+    },
+    {
       "id": "dd2b0361-c7cb-5236-a908-43f188af692e",
       "name": "Ler a fila de revogar",
       "type": "n8n-nodes-base.postgres",
@@ -1150,6 +1196,11 @@
           },
           {
             "node": "Ler as conexões vivas",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Juntar os treinos que ficaram",
             "type": "main",
             "index": 0
           },
@@ -1623,6 +1674,18 @@
         [
           {
             "node": "Registrar o treino recusado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Juntar os treinos que ficaram": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Registrar falha do banco (juntar)",
             "type": "main",
             "index": 0
           }
