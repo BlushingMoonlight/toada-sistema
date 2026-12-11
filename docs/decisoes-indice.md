@@ -1,9 +1,10 @@
 # Índice das decisões que valem
 
-Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 216
+Gerado pelo `scripts/indice_decisoes.mjs` a partir do [decisoes.md](decisoes.md); não edite à mão. 217
 decisões valem; 22 substituídas por inteiro ficam de fora. Para ler uma, busque `## DEC-NNN` no decisoes.md e leia só
 o trecho dela. "Em parte" diz qual decisão mais nova muda um pedaço dela.
 
+- **DEC-217** "Apagar a conversa" em V7, com a confirmação de nível 2 e o teto do dia que não abre de novo
 - **DEC-216** O Hoje completo: o nome, o consumo e a água no 23, o "Entendi" da energia baixa e a falha da IA na ordem
 - **DEC-296** Duas cenas novas na página inicial: "Por dentro" e "A pesquisa"
 - **DEC-295** As fontes do Toada, contadas por script

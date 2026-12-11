@@ -774,6 +774,19 @@ do Toada e não foram desenhados. "Retirar" uma permissão mostra o caso das fot
 - **Avisos desligados no iPhone** (`voce/avisos-negados.html`; ação principal "Receber por e-mail"): [390 claro](capturas/voce/avisos-negados-390-claro.png) · [escuro](capturas/voce/avisos-negados-390-escuro.png) · [820 claro](capturas/voce/avisos-negados-820-claro.png) · [escuro](capturas/voce/avisos-negados-820-escuro.png)
 - **Aparência: o tema salva ao escolher** (`voce/aparencia.html`; sem ação principal): [390 claro](capturas/voce/aparencia-390-claro.png) · [escuro](capturas/voce/aparencia-390-escuro.png) · [820 claro](capturas/voce/aparencia-820-claro.png) · [escuro](capturas/voce/aparencia-820-escuro.png)
 
+
+**As telas reais de V7 (`app/voce/dani-sabe.html` no `toada`, sobre o workflow 11; servidor simulado, dados inventados;
+capturas de 09/12/2026; DEC-217):** a `memoria` ainda não existe no servidor (DEC-198), então a tela mostra o vazio e,
+no fim e separado, "Apagar a conversa", com a confirmação de nível 2 no próprio lugar, como em "Apagar o histórico de
+peso" (V6). Os textos do vazio, da confirmação e do feito são provisórios (Q-301).
+
+- **Você, com "O que a Dani sabe" em "A Dani e o aparelho"** (`voce/index.html`; sem ação principal): [390 claro](capturas/app/voce/voce-normal-390-claro.png) · [escuro](capturas/app/voce/voce-normal-390-escuro.png) · [820 claro](capturas/app/voce/voce-normal-820-claro.png) · [escuro](capturas/app/voce/voce-normal-820-escuro.png)
+- **O que a Dani sabe: nada guardado; "Apagar a conversa" no fim** (`voce/dani-sabe.html`; sem ação principal): [390 claro](capturas/app/voce/dani-sabe-390-claro.png) · [escuro](capturas/app/voce/dani-sabe-390-escuro.png) · [820 claro](capturas/app/voce/dani-sabe-820-claro.png) · [escuro](capturas/app/voce/dani-sabe-820-escuro.png)
+- **O mesmo de 14 a 17** (`voce/dani-sabe.html`; sem ação principal): [390 claro](capturas/app/voce/dani-sabe-adolescente-390-claro.png) · [escuro](capturas/app/voce/dani-sabe-adolescente-390-escuro.png) · [820 claro](capturas/app/voce/dani-sabe-adolescente-820-claro.png) · [escuro](capturas/app/voce/dani-sabe-adolescente-820-escuro.png)
+- **Apagar a conversa? O que sai e o que fica (nível 2)** (`voce/dani-sabe.html`; sem ação principal): [390 claro](capturas/app/voce/dani-sabe-confirmar-390-claro.png) · [escuro](capturas/app/voce/dani-sabe-confirmar-390-escuro.png) · [820 claro](capturas/app/voce/dani-sabe-confirmar-820-claro.png) · [escuro](capturas/app/voce/dani-sabe-confirmar-820-escuro.png)
+- **Conversa apagada** (`voce/dani-sabe.html`; sem ação principal): [390 claro](capturas/app/voce/dani-sabe-apagada-390-claro.png) · [escuro](capturas/app/voce/dani-sabe-apagada-390-escuro.png) · [820 claro](capturas/app/voce/dani-sabe-apagada-820-claro.png) · [escuro](capturas/app/voce/dani-sabe-apagada-820-escuro.png)
+- **Não deu para apagar** (`voce/dani-sabe.html`; sem ação principal): [390 claro](capturas/app/voce/dani-sabe-erro-390-claro.png) · [escuro](capturas/app/voce/dani-sabe-erro-390-escuro.png) · [820 claro](capturas/app/voce/dani-sabe-erro-820-claro.png) · [escuro](capturas/app/voce/dani-sabe-erro-820-escuro.png)
+
 ### V9. Apps conectados (DEC-075, DEC-083 a DEC-086)
 
 - **A Polar (a Zepp saiu, DEC-203; as capturas são de antes, com a linha da Zepp)** (`voce/apps.html`; ação principal "Conectar a Polar"): [390 claro](capturas/voce/apps-390-claro.png) · [escuro](capturas/voce/apps-390-escuro.png) · [820 claro](capturas/voce/apps-820-claro.png) · [escuro](capturas/voce/apps-820-escuro.png)

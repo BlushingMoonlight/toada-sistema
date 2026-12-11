@@ -10,7 +10,7 @@ Como funciona:
   daqui, no mesmo PR;
 - a lista completa da Fase 1 está na Issue "Fase 1 — índice".
 
-Próximo número livre: **Q-301**. (A Q-129, a Q-228 e a Q-229 ficaram sem uso; as Q-275 a Q-277 são de outros PRs em paralelo.)
+Próximo número livre: **Q-302**. (A Q-129, a Q-228 e a Q-229 ficaram sem uso; as Q-275 a Q-277 são de outros PRs em paralelo.)
 
 Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas questões no fim, com mais contexto.
 
@@ -42,6 +42,14 @@ Entre parênteses, os documentos de onde a questão veio. Cada um tem as suas qu
   conversa, o reenvio: "A conversa seguiu depois desta mensagem", "Dá para mandar de novo, como mensagem nova.",
   "Mandar de novo" e "Primeiro, mande de novo a mensagem que não saiu".
   Sugestão: o Jean lê nas capturas e, se servirem, eles entram no `voz.md` como estão. (`design/voz.md`, `design/telas.md`)
+
+**De "Apagar a conversa"** (V7, DEC-217)
+- **Q-301** Os textos de V7 que entraram provisórios: o vazio ("Nada guardado" com "A Dani ainda não guarda lembranças
+  sobre você. Quando guardar, elas aparecem aqui, com a data, e você apaga quando quiser.", no lugar da frase do
+  `voz.md`, que dizia que o que a pessoa conta já aparece ali), a confirmação ("Apagar a conversa?" e "As mensagens com
+  a Dani, o resumo que ela guarda da conversa e as propostas dela saem do Toada. As suas metas ficam como estão. Isto
+  não dá para desfazer."), o feito ("Conversa apagada") e a linha de Você ("A conversa com a Dani"). Sugestão: o Jean
+  lê nas capturas e, se servirem, eles entram no `voz.md` como estão. (`design/voz.md`, `design/telas.md`)
 
 **Do Hoje completo** (DEC-216)
 - **Q-300** O "Entendi" da energia baixa (ia.md, 9.6) tira o aviso do Hoje até o alerta sair (pela pessoa em V6, pela
@@ -76,7 +84,7 @@ responder, vale a sugestão (DEC-251 a DEC-253):
 - **Q-287** A cidade para o clima é pedida no próprio T5, num passo com um campo (DEC-252), que não estava na
   prancheta da seção Treino. **Sugestão:** fica assim (só componentes que já existem); a outra saída é T5 sem o clima.
 
-Fora a Q-274, a Q-278, a Q-296, as Q-285 a Q-287 e as Q-297 a Q-300 (acima), nenhuma questão do fluxo nem do desenho está em aberto. A Q-279 virou a DEC-216 (09/12/2026). A Q-295 (a chamada do site) virou a DEC-294 (09/12/2026). As Q-280 a Q-283 viraram a DEC-238, e a Q-284, a DEC-239 (09/12/2026). A Q-270 virou a DEC-205, a Q-271, a DEC-206, e a Q-272, a DEC-207, substituída pela DEC-208 (09/12/2026). A Q-011 e a Q-183 viraram a DEC-203 (09/12/2026). As Q-224 a Q-227, a Q-231 a Q-267 e a Q-269 viraram a DEC-198, a Q-013 a DEC-199, a Q-065 a DEC-200, a Q-016 a DEC-201 e a Q-064 a DEC-202 (09/12/2026). A Q-268 virou a DEC-193, e a Q-230, a DEC-190 (09/12/2026). A Q-223 virou a DEC-176 (07/12/2026). A Q-222 virou a DEC-173 (06/12/2026). As Q-217 a Q-221 e a Q-156 viraram as DEC-165 a DEC-170 (06/12/2026). A Q-215 virou a DEC-160, e a Q-216, a DEC-161 (06/12/2026). As Q-207 a Q-214 viraram as DEC-153 a DEC-155 (06/12/2026). As Q-205 e Q-206 viraram a DEC-148 e a DEC-149 (05/12/2026). As Q-198 a Q-200, a Q-203 e a Q-204 viraram a DEC-145, e as Q-201 e Q-202, a DEC-146 (05/12/2026). As Q-196 e Q-197 viraram a DEC-142, e as Q-189 a Q-195, as DEC-140 e
+Fora a Q-274, a Q-278, a Q-296, as Q-285 a Q-287 e as Q-297 a Q-301 (acima), nenhuma questão do fluxo nem do desenho está em aberto. A Q-279 virou a DEC-216 (09/12/2026). A Q-295 (a chamada do site) virou a DEC-294 (09/12/2026). As Q-280 a Q-283 viraram a DEC-238, e a Q-284, a DEC-239 (09/12/2026). A Q-270 virou a DEC-205, a Q-271, a DEC-206, e a Q-272, a DEC-207, substituída pela DEC-208 (09/12/2026). A Q-011 e a Q-183 viraram a DEC-203 (09/12/2026). As Q-224 a Q-227, a Q-231 a Q-267 e a Q-269 viraram a DEC-198, a Q-013 a DEC-199, a Q-065 a DEC-200, a Q-016 a DEC-201 e a Q-064 a DEC-202 (09/12/2026). A Q-268 virou a DEC-193, e a Q-230, a DEC-190 (09/12/2026). A Q-223 virou a DEC-176 (07/12/2026). A Q-222 virou a DEC-173 (06/12/2026). As Q-217 a Q-221 e a Q-156 viraram as DEC-165 a DEC-170 (06/12/2026). A Q-215 virou a DEC-160, e a Q-216, a DEC-161 (06/12/2026). As Q-207 a Q-214 viraram as DEC-153 a DEC-155 (06/12/2026). As Q-205 e Q-206 viraram a DEC-148 e a DEC-149 (05/12/2026). As Q-198 a Q-200, a Q-203 e a Q-204 viraram a DEC-145, e as Q-201 e Q-202, a DEC-146 (05/12/2026). As Q-196 e Q-197 viraram a DEC-142, e as Q-189 a Q-195, as DEC-140 e
 DEC-141 (05/12/2026). As da trilha de design viraram decisões: a Q-186, a DEC-112 (substituída
 pela DEC-115); a Q-187 (as ações rápidas do Hoje), a DEC-113; a Q-188 (a tela acesa no treino), a DEC-114. A Q-184 (o e-mail
 dos códigos) virou a DEC-111. A última da Fase 2, a Q-174, virou a DEC-089; as do banco no Supabase (Q-175 a Q-179 e
