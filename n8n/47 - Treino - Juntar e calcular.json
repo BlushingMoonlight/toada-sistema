@@ -1,5 +1,7 @@
 {
+  "id": "599unfo2wnzhUkop",
   "name": "47 - Treino - Juntar e calcular",
+  "active": true,
   "nodes": [
     {
       "id": "b43d8194-34d8-54e4-b6fd-3e1ad44b9afd",
@@ -649,12 +651,11 @@
       ]
     }
   },
-  "active": true,
   "settings": {
     "saveManualExecutions": false,
     "saveDataErrorExecution": "none",
     "saveDataSuccessExecution": "none",
-    "errorWorkflow": "nome:01 - Sistema - Falhas",
+    "errorWorkflow": "gChPluWxeIJwqLg4",
     "timezone": "America/Sao_Paulo",
     "executionOrder": "v1",
     "callerPolicy": "workflowsFromSameOwner",

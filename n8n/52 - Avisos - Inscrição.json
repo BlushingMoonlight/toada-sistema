@@ -1,5 +1,5 @@
 {
-  "id": "WTQhs8C8oNcjpSpl",
+  "id": "RCST81ojXtMxQEwG",
   "name": "52 - Avisos - Inscrição",
   "active": true,
   "nodes": [
@@ -581,7 +581,7 @@
         "source": "database",
         "workflowId": {
           "__rl": true,
-          "value": "nome:51 - Avisos - Enviar",
+          "value": "QkH31BpheKuEdwDk",
           "mode": "id",
           "cachedResultName": "51 - Avisos - Enviar"
         },

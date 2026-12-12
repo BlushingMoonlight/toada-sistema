@@ -1,4 +1,5 @@
 {
+  "id": "JJRs54Kk6wl5gj6C",
   "name": "44 - Treino - Ciclo",
   "active": true,
   "nodes": [
@@ -1437,7 +1438,7 @@
     "saveManualExecutions": false,
     "saveDataErrorExecution": "none",
     "saveDataSuccessExecution": "none",
-    "errorWorkflow": "nome:01 - Sistema - Falhas",
+    "errorWorkflow": "gChPluWxeIJwqLg4",
     "timezone": "America/Sao_Paulo",
     "executionOrder": "v1",
     "callerPolicy": "workflowsFromSameOwner",

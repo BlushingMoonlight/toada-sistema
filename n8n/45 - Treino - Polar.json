@@ -1,5 +1,7 @@
 {
+  "id": "Z47j6EKiPr9TkZQR",
   "name": "45 - Treino - Polar",
+  "active": true,
   "nodes": [
     {
       "id": "30d9f1e3-c08f-5d64-9f18-fcd11fdf0562",
@@ -1063,12 +1065,11 @@
       ]
     }
   },
-  "active": true,
   "settings": {
     "saveManualExecutions": false,
     "saveDataErrorExecution": "none",
     "saveDataSuccessExecution": "none",
-    "errorWorkflow": "nome:01 - Sistema - Falhas",
+    "errorWorkflow": "gChPluWxeIJwqLg4",
     "timezone": "America/Sao_Paulo",
     "executionOrder": "v1",
     "callerPolicy": "workflowsFromSameOwner",
